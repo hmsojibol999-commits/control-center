@@ -13,6 +13,7 @@ Rule for editing: put a line in A only after a real test (say how and when). Unt
 - Runner network is open: api.github.com, api.iconify.design, api.polyhaven.com, api.openverse.org and context7.com answered HTTP 200. kaggle.com and ghcr.io are reachable (404/401 on unauthenticated probes, which is expected).
 - Repo `video_generator` is public: Actions and Pages are free for it. The Worker token is account-wide (it also sees private repos).
 - Project memory: `project_start`, `project_checkpoint`, `project_resume`.
+- Blender 4.0.2, CPU only: in `run_command` (setup none) run `sudo apt-get update && sudo apt-get install -y --no-install-recommends blender python3-numpy` (~30 s), then `blender -b --factory-startup --python-exit-code 1 -P scripts/blender_demo.py -- <outdir>` (glb + Cycles preview, 8 s for a small model). `commit_message` saves the files. Not in the render image on purpose.
 - GitHub Pages is on: commit to `projects/<name>/` on dev, then `ship`; `pages.yml` publishes to https://hmsojibol999-commits.github.io/video_generator/<name>/ (public). Test 2026-12-13: run 49014075242, /hello/ loads.
 - Screenshot workflow (`screenshot.yml`): headless Chromium with software WebGL renders a Three.js scene to jpg in about 1 min (test 2026-12-13, run 49012764122). The `screenshot` MCP tool itself is deployed but not yet called.
 - `command_result` shows trimmed output (first 60 + last 200 lines) by default; `grep`, `tail` and `head` search the full log, kept about an hour (test 2026-12-13: grep found a line in the middle of 1202 lines). The image tag :latest builds on main.
@@ -36,7 +37,7 @@ Cannot (by design or by the tools):
 
 Not verified yet (no test done):
 - `gh_create_repo`, `gh_commit` and `gh_run_workflow` on other repos.
-- Running Blender, rembg, or the Kaggle API; Context7 free terms; Workers AI free quota.
+- Running rembg or the Kaggle API; Context7 free terms; Workers AI free quota.
 
 
 ## D. Update log
