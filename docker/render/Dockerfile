@@ -10,7 +10,7 @@ ENV DEBIAN_FRONTEND=noninteractive \
     GSAP_JS=/opt/libs/node_modules/gsap/dist/gsap.min.js
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
-      ca-certificates curl git sudo xz-utils unzip \
+      ca-certificates curl git sudo xz-utils unzip libatomic1 \
       python3 python3-pip python-is-python3 nodejs npm \
       ffmpeg \
       fonts-noto-core fonts-noto-color-emoji fonts-inter fonts-montserrat fonts-open-sans fonts-lato fonts-roboto \
