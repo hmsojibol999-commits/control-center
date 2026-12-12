@@ -4,22 +4,22 @@
  "goal": "Turn the DocuVideo MCP into a strong free all-in-one workbench for building videos, websites, 3D models and apps from a phone, with no credit card and no second connector. Make it faster (cache, Docker image, render ref), more visible (full logs, screenshot tool), able to publish (GitHub Pages) and richer (Blender, rembg, free asset APIs, docs lookup, optional Kaggle GPU). Also keep a verified CAPABILITIES.md so new agents trust what exists, and a safety net so work survives any session or limit cutoff. Everything lives in this repo (video_generator), on dev, shipped to main only after check passes. PLANNING ONLY until the user says start: do not write code before that.",
  "status": "active",
  "created": "2026-12-12T18:04:01.968Z",
- "updated": "2026-12-12T18:08:02.392Z",
+ "updated": "2026-12-12T18:08:55.642Z",
  "tasks": [
   {
    "id": 1,
    "title": "Write CAPABILITIES.md (verified-only can/cannot list, each line with proof and date); link it from HANDOFF.md and add a one-line pointer in server INSTRUCTIONS",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 2,
    "title": "Verify each capability by a real test before listing it; failed or untested ones go under 'Cannot / not verified' with the error",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 3,
    "title": "Safety net: confirm autoLog records repo_commit, gh_commit and run_command; extend if not; document resume-after-cutoff steps in HANDOFF.md",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 4,
@@ -98,30 +98,32 @@
   }
  ],
  "decisions": [
-  "Planning only; no code until the user says start. Stay in this repo, no new repos, no cards."
+  "Planning only; no code until the user says start. Stay in this repo, no new repos, no cards.",
+  "CAPABILITIES.md is at repo root (not docs/). Pointer added to INSTRUCTIONS; check PASS. autoLog now also covers gh_commit, ship, gh_run_workflow, render_html."
  ],
- "next": "Test real capabilities (run_command probe, check), read autoLog wiring, then write docs/CAPABILITIES.md and HANDOFF recovery section on dev.",
- "last_sha": "66d79cf7a5676b0cda70ae65c4f654f50e40f769",
+ "next": "Task 4: add ref input to render-html + sharded workflows and the render_html/dispatch code (default main). Commit to dev, check, update CAPABILITIES.md. A real render test comes last.",
+ "last_sha": "ab93381883fb3221b1aa264ae70f30087b56f524",
  "log": [
   "12-12T18:06 User said start 2026-12-13. Foundation tasks 1-3 in progress.",
   "12-12T18:06 auto: run_command 868edd9c: echo \"== cpu\"; nproc; echo \"== mem\"; free -m | head -2; echo \"== disk\"; df -h / | tail -1; echo \"== ",
-  "12-12T18:08 auto: commit ab93381 to dev: capabilities list, recovery notes, autoLog for gh_commit/ship/gh_run_workflow/re"
+  "12-12T18:08 auto: commit ab93381 to dev: capabilities list, recovery notes, autoLog for gh_commit/ship/gh_run_workflow/re",
+  "12-12T18:08 Foundation done on dev (commit ab93381); not shipped yet."
  ],
  "notes": [
   "User writes Bangla (dictated), phone-only Android Claude app, free account, ONE connector only (this MCP). Reply in simple Bangla. Put all power inside this MCP/worker.",
-  "STATUS: planning done. DO NOT write code until the user explicitly says start. Then work in the background on dev, commit, check, ship; never touch main directly.",
+  "STATUS: user said start on 2026-12-13. Work on dev in the background; commit, check; never touch main directly; ship only at milestones after check passes.",
   "No credit card, no paid or complex signups. Rejected: Oracle VM, Hugging Face Spaces, Colab, R2 storage (user downloads outputs himself). Kaggle GPU only optional and last.",
   "Everything stays in repo video_generator (public). No new repos. Projects go in projects/<name>/ ; one Pages site per repo, so subfolders. Skip the 'repo' parameter for other repos unless truly needed.",
-  "Verified 2026-12-13: Worker token CAN write .github/workflows on dev (probe commit 41e4754 added, 66d79cf removed). Repo is public, so Actions and Pages are free. No token needed from the user.",
-  "Token is account-wide (sees 5 private repos). run_command output goes into a release note on a public repo for a short time: never put secrets in commands.",
-  "Verified in code: render dispatch uses GH_REF=main and render-html.yml has no ref input; ci/exec have no npm cache; command_result keeps first 60 + last 200 lines, each cut at 400 chars.",
+  "READ CAPABILITIES.md (repo root) first: section A is tested (runner has 4 CPU/16 GB, no ffmpeg/blender, open network, workflow files writable). Update it after each shipped tool, only after a real test.",
+  "Token is account-wide (sees 5 private repos). run_command output goes into a release note on a public repo briefly: never put secrets in commands.",
+  "Task 4 detail: render_html already has a ref input, but it only chooses where html_path is read. The engine (render_html.py, workflows) always comes from main via GH_REF; fix by passing ref to dispatch and checkout.",
   "Already exist, do not rebuild: check, ship, wait_render, repo_outline, repo_commit check:true, project tools, autoLog, make_image (Workers AI flux), sharded render, budget.test.ts.",
-  "New tools: keep descriptions short (budget.test.ts), put long guidance in list_toolbox. After a ship, Cloudflare deploys main; the user must refresh the connector if tools changed.",
-  "CAPABILITIES.md rule: list only abilities proven by a real test (tag how and date). Failed or untested go in 'Cannot / not verified' with the error. A new agent trusts the list and re-checks only if in doubt.",
-  "Safety net: checkpoint 'doing' BEFORE each task (exact files + next step) and 'done' AFTER. Keep tasks small. On resume read 'Changed since last checkpoint' first, verify, checkpoint, then continue.",
-  "Blender: take it only if free and not slow; CPU only (Cycles or workbench), export glTF; run inside the Docker image. Web 3D uses Three.js, not Blender.",
-  "Free APIs to wrap inside the worker (no extra connector): Iconify, Poly Haven (CC0), Openverse, Pixabay (key exists), rembg locally, Workers AI. Verify license and limits before use.",
-  "Kaggle GPU (optional): run a script, collect output, machine stops itself; weekly quota (about 30h, unverified); needs the user's account and API token; not real-time.",
+  "New tools: keep descriptions short (budget.test.ts: tool text 19000, INSTRUCTIONS 3300 chars, near the limit), long guidance in list_toolbox. After a ship, the user must refresh the connector if tools changed.",
+  "CAPABILITIES.md rule: list only abilities proven by a real test (tag how and date). Failed or untested go in section C with the error.",
+  "Safety net: checkpoint 'doing' BEFORE each task (exact files + next step) and 'done' AFTER. Keep tasks small. Resume steps are in HANDOFF.md.",
+  "Blender: take it only if free and not slow; CPU only (Cycles or workbench), glTF export, inside the Docker image. apt has blender 4.0.2. Web 3D uses Three.js, not Blender.",
+  "Free APIs to wrap inside the worker (no extra connector): Iconify, Poly Haven (CC0), Openverse, Pixabay (key exists), rembg locally, Workers AI. Runner can reach them (HTTP 200). Verify license and limits.",
+  "Kaggle GPU (optional): run a script, collect output; weekly quota (about 30h, unverified); needs the user's account and API token; not real-time.",
   "Server rules: do all non-render work first, render only last; a render over 2-3 minutes: start once, give job_id, do not poll. Manual steps for the user come last: enable Pages once, Kaggle token if used."
  ]
 }
