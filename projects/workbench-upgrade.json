@@ -4,7 +4,7 @@
  "goal": "Turn the DocuVideo MCP into a strong free all-in-one workbench for building videos, websites, 3D models and apps from a phone, with no credit card and no second connector. Make it faster (cache, Docker image, render ref), more visible (full logs, screenshot tool), able to publish (GitHub Pages) and richer (Blender, rembg, free asset APIs, docs lookup, optional Kaggle GPU). Also keep a verified CAPABILITIES.md so new agents trust what exists, and a safety net so work survives any session or limit cutoff. Everything lives in this repo (video_generator), on dev, shipped to main only after check passes. PLANNING ONLY until the user says start: do not write code before that.",
  "status": "active",
  "created": "2026-12-12T18:04:01.968Z",
- "updated": "2026-12-12T18:09:21.499Z",
+ "updated": "2026-12-12T18:10:25.491Z",
  "tasks": [
   {
    "id": 1,
@@ -108,7 +108,8 @@
   "12-12T18:06 auto: run_command 868edd9c: echo \"== cpu\"; nproc; echo \"== mem\"; free -m | head -2; echo \"== disk\"; df -h / | tail -1; echo \"== ",
   "12-12T18:08 auto: commit ab93381 to dev: capabilities list, recovery notes, autoLog for gh_commit/ship/gh_run_workflow/re",
   "12-12T18:08 Foundation done on dev (commit ab93381); not shipped yet.",
-  "12-12T18:09 auto: commit d3bd07e to dev: render_html: engine_ref input runs the render workflow and scripts from any bran"
+  "12-12T18:09 auto: commit d3bd07e to dev: render_html: engine_ref input runs the render workflow and scripts from any bran",
+  "12-12T18:10 auto: commit 4ba9182 to dev: CI and exec workflows: cache npm downloads (setup-node cache: npm)"
  ],
  "notes": [
   "User writes Bangla (dictated), phone-only Android Claude app, free account, ONE connector only (this MCP). Reply in simple Bangla. Put all power inside this MCP/worker.",
