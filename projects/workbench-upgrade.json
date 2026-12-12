@@ -4,7 +4,7 @@
  "goal": "Turn the DocuVideo MCP into a strong free all-in-one workbench for building videos, websites, 3D models and apps from a phone, with no credit card and no second connector. Make it faster (cache, Docker image, render ref), more visible (full logs, screenshot tool), able to publish (GitHub Pages) and richer (Blender, rembg, free asset APIs, docs lookup, optional Kaggle GPU). Also keep a verified CAPABILITIES.md so new agents trust what exists, and a safety net so work survives any session or limit cutoff. Everything lives in this repo (video_generator), on dev, shipped to main only after check passes. PLANNING ONLY until the user says start: do not write code before that.",
  "status": "active",
  "created": "2026-12-12T18:04:01.968Z",
- "updated": "2026-12-12T18:46:27.284Z",
+ "updated": "2026-12-12T18:47:18.433Z",
  "tasks": [
   {
    "id": 1,
@@ -134,7 +134,8 @@
   "12-12T18:42 auto: run_command ee5cf313: for i in $(seq 1 600); do echo \"line $i\"; done; echo NEEDLE-middle; for i in $(seq 1 600); do echo \"",
   "12-12T18:43 auto: commit 5dcae64 to dev: capabilities: full command log with grep verified; image :latest built on main",
   "12-12T18:46 auto: commit 9569fdb to dev: screenshot tool: render a URL or repo HTML in headless Chromium (software WebGL)",
-  "12-12T18:46 auto: commit c82e4b0 to dev: screenshot: register import and add a Three.js test scene\n\nCo-Authored-By: Claud"
+  "12-12T18:46 auto: commit c82e4b0 to dev: screenshot: register import and add a Three.js test scene\n\nCo-Authored-By: Claud",
+  "12-12T18:47 auto: run_command c481832d: pip install -q \"playwright>=1.48\" 2>&1 | tail -1; playwright install --with-deps chromium >/dev/null"
  ],
  "notes": [
   "User writes Bangla (dictated), phone-only Android Claude app, free account, ONE connector only (this MCP). Reply in simple Bangla. Put all power inside this MCP/worker.",
