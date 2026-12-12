@@ -224,13 +224,13 @@ function buildServer(env: Env, origin: string): McpServer {
 
   server.registerTool("render_html", {
     description:
-      "Render your own HTML animation to MP4 on GitHub Actions with synced voice-over (English default, Bangla optional), sound effects and music. Call list_toolbox first for the page contract and helpers. Use preview:true to check frames before the final render. The page has no internet access; pass files in assets. Max 500 KB. No secrets. Prefer html_path (a file already in the repo) over resending html. Returns job_id; then use wait_render.",
+      "Render an HTML animation to MP4 with voice-over (English, or Bangla), sound effects and music. Read list_toolbox first. preview:true checks frames. No internet in the page (use assets), max 500 KB, no secrets. Prefer html_path. Returns job_id; use wait_render.",
     inputSchema: {
       ...HtmlSpecShape,
       html: z.string().optional().describe("Complete self-contained HTML. Must define DURATION (seconds) and seek(t). Give html OR html_path."),
-      html_path: z.string().max(300).optional().describe("Render an HTML file already in the repo; saves tokens because the HTML is not resent. Branch: ref, default dev."),
+      html_path: z.string().max(300).optional().describe("HTML file in the repo (branch: ref)."),
       ref: z.string().max(200).optional().describe("Branch for html_path. Default dev."),
-      engine_ref: z.string().max(200).optional().describe("Branch whose render engine runs. Default main; use dev to test engine changes."),
+      engine_ref: z.string().max(200).optional().describe("Render engine branch. Default main."),
       edits: z.array(z.object({ old: z.string().min(1), new: z.string(), all: z.boolean().optional() })).max(50).optional()
         .describe("Optional find/replace applied to html_path in memory before rendering (not committed). Save with repo_commit edits."),
     },
@@ -310,7 +310,7 @@ function buildServer(env: Env, origin: string): McpServer {
 
   server.registerTool("check_render", {
     description:
-      "Check a GitHub Actions render job. Returns queued/in_progress or, when complete, done with video_url and credits_url. On failure, returns error_summary and workflow_url. Poll every 30-60 seconds; do not call continuously.",
+      "Check a render job: status, then video_url or error_summary. Poll every 30-60 s.",
     inputSchema: { job_id: z.string().regex(JOB_ID_RE, "job_id must come from make_video or render_html") },
   }, async ({ job_id }) => {
     try {

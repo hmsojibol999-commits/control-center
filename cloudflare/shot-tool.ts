@@ -10,21 +10,22 @@ const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve,
 export function registerShotTool(server: McpServer, env: RepoEnv, readImage: (apiUrl: string) => Promise<string>): void {
   server.registerTool("screenshot", {
     description:
-      "See a web page or 3D scene: headless Chromium (software WebGL) screenshot of a url or a repo HTML file, with console errors. Takes about 1 min; if it returns a job_id, call again with only job_id.",
+      "Screenshot (WebGL works) of a url or repo HTML file, plus console errors. ~1 min; if only job_id returns, call again with it.",
     inputSchema: {
       url: z.string().max(2000).optional(),
-      path: z.string().max(300).optional().describe("HTML file in the repo"),
-      ref: z.string().max(200).optional().describe("Branch for path. Default dev."),
-      width: z.number().int().optional().describe("Default 1280; phone 390"),
-      height: z.number().int().optional(),
+      path: z.string().max(300).optional(),
+      ref: z.string().optional().describe("Default dev"),
+      width: z.number().optional().describe("1280; phone 390"),
+      height: z.number().optional(),
       full_page: z.boolean().optional(),
-      wait_ms: z.number().int().optional().describe("Wait after load. Default 2000."),
-      time: z.number().optional().describe("Call window.seek(time) first"),
-      job_id: z.string().regex(/^[a-f0-9]{32}$/).optional(),
+      wait_ms: z.number().optional(),
+      time: z.number().optional().describe("seek(time)"),
+      job_id: z.string().optional(),
     },
   }, async ({ job_id, ref, ...spec }) => {
     try {
       let jobId = job_id;
+      if (jobId && !/^[a-f0-9]{32}$/.test(jobId)) throw new Error("Bad job_id.");
       if (!jobId) {
         if (!spec.url === !spec.path) throw new Error("Give url or path (one of them).");
         jobId = crypto.randomUUID().replaceAll("-", "");
