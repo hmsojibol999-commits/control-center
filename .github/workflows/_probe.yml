@@ -1,0 +1,9 @@
+name: Probe
+# Temporary file to test whether the MCP token may write workflow files. Removed right after.
+on:
+  workflow_dispatch:
+jobs:
+  noop:
+    runs-on: ubuntu-24.04
+    steps:
+      - run: echo probe
