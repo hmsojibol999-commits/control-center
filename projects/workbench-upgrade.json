@@ -4,22 +4,22 @@
  "goal": "Turn the DocuVideo MCP into a strong free all-in-one workbench for building videos, websites, 3D models and apps from a phone, with no credit card and no second connector. Make it faster (cache, Docker image, render ref), more visible (full logs, screenshot tool), able to publish (GitHub Pages) and richer (Blender, rembg, free asset APIs, docs lookup, optional Kaggle GPU). Also keep a verified CAPABILITIES.md so new agents trust what exists, and a safety net so work survives any session or limit cutoff. Everything lives in this repo (video_generator), on dev, shipped to main only after check passes. PLANNING ONLY until the user says start: do not write code before that.",
  "status": "active",
  "created": "2026-12-12T18:04:01.968Z",
- "updated": "2026-12-12T18:04:14.249Z",
+ "updated": "2026-12-12T18:06:25.762Z",
  "tasks": [
   {
    "id": 1,
    "title": "Write CAPABILITIES.md (verified-only can/cannot list, each line with proof and date); link it from HANDOFF.md and add a one-line pointer in server INSTRUCTIONS",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 2,
    "title": "Verify each capability by a real test before listing it; failed or untested ones go under 'Cannot / not verified' with the error",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 3,
    "title": "Safety net: confirm autoLog records repo_commit, gh_commit and run_command; extend if not; document resume-after-cutoff steps in HANDOFF.md",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 4,
@@ -100,9 +100,11 @@
  "decisions": [
   "Planning only; no code until the user says start. Stay in this repo, no new repos, no cards."
  ],
- "next": "WAIT for the user's explicit 'start'. Then task 1 (CAPABILITIES.md), tasks 1-3 first as the foundation.",
+ "next": "Test real capabilities (run_command probe, check), read autoLog wiring, then write docs/CAPABILITIES.md and HANDOFF recovery section on dev.",
  "last_sha": "66d79cf7a5676b0cda70ae65c4f654f50e40f769",
- "log": [],
+ "log": [
+  "12-12T18:06 User said start 2026-12-13. Foundation tasks 1-3 in progress."
+ ],
  "notes": [
   "User writes Bangla (dictated), phone-only Android Claude app, free account, ONE connector only (this MCP). Reply in simple Bangla. Put all power inside this MCP/worker.",
   "STATUS: planning done. DO NOT write code until the user explicitly says start. Then work in the background on dev, commit, check, ship; never touch main directly.",
