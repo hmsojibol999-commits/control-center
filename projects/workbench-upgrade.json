@@ -4,7 +4,7 @@
  "goal": "Turn the DocuVideo MCP into a strong free all-in-one workbench for building videos, websites, 3D models and apps from a phone, with no credit card and no second connector. Make it faster (cache, Docker image, render ref), more visible (full logs, screenshot tool), able to publish (GitHub Pages) and richer (Blender, rembg, free asset APIs, docs lookup, optional Kaggle GPU). Also keep a verified CAPABILITIES.md so new agents trust what exists, and a safety net so work survives any session or limit cutoff. Everything lives in this repo (video_generator), on dev, shipped to main only after check passes. PLANNING ONLY until the user says start: do not write code before that.",
  "status": "active",
  "created": "2026-12-12T18:04:01.968Z",
- "updated": "2026-12-12T19:08:11.188Z",
+ "updated": "2026-12-12T19:10:02.804Z",
  "tasks": [
   {
    "id": 1,
@@ -54,7 +54,7 @@
   {
    "id": 10,
    "title": "Add Blender to the image; headless bpy script to glTF plus preview; test on a small model and record the time",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 11,
@@ -116,7 +116,7 @@
   "Pages workflow shipped (df85fd9), run 49013733669 green but skipped deploy: has_pages=false. No new tool: commit to projects/<name>/ then ship.",
   "Pages enabled by user; run 49014075242 deployed, https://hmsojibol999-commits.github.io/video_generator/hello/ verified. CAPABILITIES updated on dev."
  ],
- "next": "Task 8: call screenshot tool once visible in a chat (workflow already verified). Then task 10 (Blender in render image; check size/time first).",
+ "next": "Task 10: scripts/blender_demo.py (glb + Cycles CPU preview); measure apt install time on runner before deciding image vs on-demand.",
  "last_sha": "27576e9d9a2464f77bd0c5b998b409f53fe4be73",
  "log": [
   "12-12T18:06 User said start 2026-12-13. Foundation tasks 1-3 in progress.",
