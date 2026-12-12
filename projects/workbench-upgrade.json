@@ -4,7 +4,7 @@
  "goal": "Turn the DocuVideo MCP into a strong free all-in-one workbench for building videos, websites, 3D models and apps from a phone, with no credit card and no second connector. Make it faster (cache, Docker image, render ref), more visible (full logs, screenshot tool), able to publish (GitHub Pages) and richer (Blender, rembg, free asset APIs, docs lookup, optional Kaggle GPU). Also keep a verified CAPABILITIES.md so new agents trust what exists, and a safety net so work survives any session or limit cutoff. Everything lives in this repo (video_generator), on dev, shipped to main only after check passes. PLANNING ONLY until the user says start: do not write code before that.",
  "status": "active",
  "created": "2026-12-12T18:04:01.968Z",
- "updated": "2026-12-12T19:10:14.805Z",
+ "updated": "2026-12-12T19:12:25.661Z",
  "tasks": [
   {
    "id": 1,
@@ -151,7 +151,8 @@
   "12-12T19:06 auto: gh_run_workflow pages.yml on video_generator@main",
   "12-12T19:08 auto: commit 27576e9 to dev: capabilities: Pages deployment verified\n\nCo-Authored-By: Claude Sonnet 5.5 <nore",
   "12-12T19:10 auto: commit f840b87 to dev: blender: headless demo script (model to glb plus Cycles CPU preview)\n\nCo-Authore",
-  "12-12T19:10 auto: run_command 9e938ba8: S=$(date +%s); sudo apt-get update -qq >/dev/null && sudo apt-get install -y -qq --no-install-recomm"
+  "12-12T19:10 auto: run_command 9e938ba8: S=$(date +%s); sudo apt-get update -qq >/dev/null && sudo apt-get install -y -qq --no-install-recomm",
+  "12-12T19:12 auto: commit b6b5293 to dev: 3d demo project: model viewer page\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@a"
  ],
  "notes": [
   "User writes Bangla (dictated), phone-only Android Claude app, free account, ONE connector only (this MCP). Reply in simple Bangla. Put all power inside this MCP/worker.",
