@@ -13,6 +13,7 @@ Rule for editing: put a line in A only after a real test (say how and when). Unt
 - Runner network is open: api.github.com, api.iconify.design, api.polyhaven.com, api.openverse.org and context7.com answered HTTP 200. kaggle.com and ghcr.io are reachable (404/401 on unauthenticated probes, which is expected).
 - Repo `video_generator` is public: Actions and Pages are free for it. The Worker token is account-wide (it also sees private repos).
 - Project memory: `project_start`, `project_checkpoint`, `project_resume`.
+- Screenshot workflow (`screenshot.yml`): headless Chromium with software WebGL renders a Three.js scene to jpg in about 1 min (test 2026-12-13, run 49012764122). The `screenshot` MCP tool itself is deployed but not yet called.
 - `command_result` shows trimmed output (first 60 + last 200 lines) by default; `grep`, `tail` and `head` search the full log, kept about an hour (test 2026-12-13: grep found a line in the middle of 1202 lines). The image tag :latest builds on main.
 - Render image (ghcr.io/<owner>/docuvideo-render, ffmpeg + fonts + Chromium) builds in Actions and the sharded render runs inside it (test: build run 49008935740, render run 49009379902 from dev).
 - A sharded render runs from a branch when the workflow is started on that branch (same test, `gh_run_workflow` with ref dev).
@@ -34,7 +35,6 @@ Cannot (by design or by the tools):
 
 Not verified yet (no test done):
 - `gh_create_repo`, `gh_commit` and `gh_run_workflow` on other repos.
-- Headless Chromium with WebGL (software rendering) for screenshots.
 - Running Blender, rembg, or the Kaggle API; Context7 free terms; Workers AI free quota.
 - Pages deployment from this repo.
 
