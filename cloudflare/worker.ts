@@ -112,26 +112,26 @@ async function dispatchRender(env: Env, jobId: string, specJson: string): Promis
   });
 }
 
-async function dispatchHtmlWorkflow(env: Env, workflowFile: string, jobId: string, payload: string): Promise<void> {
+async function dispatchHtmlWorkflow(env: Env, workflowFile: string, jobId: string, payload: string, engineRef?: string): Promise<void> {
   await githubRequest<void>(env, repoPath(env, `/actions/workflows/${workflowFile}/dispatches`), {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ ref: env.GH_REF || "main", inputs: { job_id: jobId, payload } }),
+    body: JSON.stringify({ ref: engineRef || env.GH_REF || "main", inputs: { job_id: jobId, payload } }),
   });
 }
 
 // Final renders run on the sharded workflow (many runners at once); previews and any
 // sharded dispatch failure fall back to the legacy single-runner workflow.
-async function dispatchHtmlRender(env: Env, jobId: string, payload: string, preview = false): Promise<void> {
+async function dispatchHtmlRender(env: Env, jobId: string, payload: string, preview = false, engineRef?: string): Promise<void> {
   if (!preview) {
     try {
-      await dispatchHtmlWorkflow(env, HTML_SHARDED_WORKFLOW_FILE, jobId, payload);
+      await dispatchHtmlWorkflow(env, HTML_SHARDED_WORKFLOW_FILE, jobId, payload, engineRef);
       return;
     } catch (error) {
       console.warn("sharded dispatch failed, using legacy workflow", error instanceof Error ? error.message : error);
     }
   }
-  await dispatchHtmlWorkflow(env, HTML_WORKFLOW_FILE, jobId, payload);
+  await dispatchHtmlWorkflow(env, HTML_WORKFLOW_FILE, jobId, payload, engineRef);
 }
 
 async function findRunIn(env: Env, workflowFile: string, jobId: string): Promise<GitHubRun | null> {
@@ -229,12 +229,13 @@ function buildServer(env: Env, origin: string): McpServer {
       html: z.string().optional().describe("Complete self-contained HTML. Must define DURATION (seconds) and seek(t). Give html OR html_path."),
       html_path: z.string().max(300).optional().describe("Render an HTML file already in the repo; saves tokens because the HTML is not resent. Branch: ref, default dev."),
       ref: z.string().max(200).optional().describe("Branch for html_path. Default dev."),
+      engine_ref: z.string().max(200).optional().describe("Branch whose render engine runs. Default main; use dev to test engine changes."),
       edits: z.array(z.object({ old: z.string().min(1), new: z.string(), all: z.boolean().optional() })).max(50).optional()
         .describe("Optional find/replace applied to html_path in memory before rendering (not committed). Save with repo_commit edits."),
     },
   }, async (input) => {
     try {
-      const { html_path, ref, edits, ...rest } = input;
+      const { html_path, ref, engine_ref, edits, ...rest } = input;
       let html = rest.html;
       if (html_path) {
         let text = await rawFile(env, html_path.replace(/^\/+/, ""), ref || "dev");
@@ -247,7 +248,7 @@ function buildServer(env: Env, origin: string): McpServer {
       const args = { ...rest, html };
       const payload = await packHtmlSpec(args);
       const jobId = crypto.randomUUID().replaceAll("-", "");
-      await dispatchHtmlRender(env, jobId, payload, args.preview === true);
+      await dispatchHtmlRender(env, jobId, payload, args.preview === true, engine_ref);
       await autoLog(env, `render_html job ${jobId}${args.preview === true ? " (preview)" : ""}`);
       return textResult({
         job_id: jobId,
