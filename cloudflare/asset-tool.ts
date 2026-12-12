@@ -33,12 +33,13 @@ export async function findAssets(source: string, query: string, limit = 8): Prom
   type Asset = { name: string; tags?: string[]; categories?: string[]; download_count?: number };
   const all = await getJson<Record<string, Asset>>(`https://api.polyhaven.com/assets?t=${types[source]}`);
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+  const named = ([id, a]: [string, Asset]) => words.every((w) => `${id} ${a.name}`.toLowerCase().includes(w));
   const hits = Object.entries(all)
     .filter(([id, a]) => {
       const text = [id, a.name, ...(a.tags ?? []), ...(a.categories ?? [])].join(" ").toLowerCase();
       return words.every((w) => text.includes(w));
     })
-    .sort((a, b) => (b[1].download_count ?? 0) - (a[1].download_count ?? 0))
+    .sort((a, b) => Number(named(b)) - Number(named(a)) || (b[1].download_count ?? 0) - (a[1].download_count ?? 0))
     .slice(0, max);
   if (!hits.length) return "Nothing found on Poly Haven; try one simple word.";
   const lines = hits.map(([id, a]) => `${id}: ${a.name} (files: https://api.polyhaven.com/files/${id})`);
