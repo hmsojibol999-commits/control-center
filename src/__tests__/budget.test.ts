@@ -27,7 +27,8 @@ function toolTextSize(): number {
 }
 
 // Raise these only on purpose, and only after trying to make the new tool smaller.
-const TOOL_TEXT_BUDGET = 19_000;
+// 19_500 since 2026-12-13: room for the screenshot and find_asset tools.
+const TOOL_TEXT_BUDGET = 19_500;
 const INSTRUCTIONS_BUDGET = 3_300;
 
 test("tool definitions stay within the token budget", () => {
