@@ -4,7 +4,7 @@
  "goal": "Turn the DocuVideo MCP into a strong free all-in-one workbench for building videos, websites, 3D models and apps from a phone, with no credit card and no second connector. Make it faster (cache, Docker image, render ref), more visible (full logs, screenshot tool), able to publish (GitHub Pages) and richer (Blender, rembg, free asset APIs, docs lookup, optional Kaggle GPU). Also keep a verified CAPABILITIES.md so new agents trust what exists, and a safety net so work survives any session or limit cutoff. Everything lives in this repo (video_generator), on dev, shipped to main only after check passes. PLANNING ONLY until the user says start: do not write code before that.",
  "status": "active",
  "created": "2026-12-12T18:04:01.968Z",
- "updated": "2026-12-12T19:19:31.550Z",
+ "updated": "2026-12-12T19:20:23.938Z",
  "tasks": [
   {
    "id": 1,
@@ -54,7 +54,7 @@
   {
    "id": 10,
    "title": "Add Blender to the image; headless bpy script to glTF plus preview; test on a small model and record the time",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 11,
@@ -114,10 +114,11 @@
   "Main deploy verified: command_result grep works, :latest image built. CAPABILITIES.md updated on dev (5dcae64, not yet on main).",
   "screenshot shipped (e29e129), Cloudflare build OK, workflow tested on main (run 49012764122). Tool itself untested: connector cache needs user refresh.",
   "Pages workflow shipped (df85fd9), run 49013733669 green but skipped deploy: has_pages=false. No new tool: commit to projects/<name>/ then ship.",
-  "Pages enabled by user; run 49014075242 deployed, https://hmsojibol999-commits.github.io/video_generator/hello/ verified. CAPABILITIES updated on dev."
+  "Pages enabled by user; run 49014075242 deployed, https://hmsojibol999-commits.github.io/video_generator/hello/ verified. CAPABILITIES updated on dev.",
+  "Blender on demand (apt ~30 s, render 8 s), not in image. Demo live at /3d-demo/, screenshot run shows model, no console errors. Shipped 4a7345d."
  ],
- "next": "Task 10: scripts/blender_demo.py (glb + Cycles CPU preview); measure apt install time on runner before deciding image vs on-demand.",
- "last_sha": "27576e9d9a2464f77bd0c5b998b409f53fe4be73",
+ "next": "Task 11: rembg helper on demand (pip install, test one image). Then 12 (asset APIs), 13. Task 8: call screenshot tool once visible in a chat.",
+ "last_sha": "019c718e8ba6e5c4a3c38a5ef50b315617d2e638",
  "log": [
   "12-12T18:06 User said start 2026-12-13. Foundation tasks 1-3 in progress.",
   "12-12T18:06 auto: run_command 868edd9c: echo \"== cpu\"; nproc; echo \"== mem\"; free -m | head -2; echo \"== disk\"; df -h / | tail -1; echo \"== ",
