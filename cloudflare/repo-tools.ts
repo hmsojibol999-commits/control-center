@@ -203,6 +203,25 @@ async function jobLogs(env: RepoEnv, runId: number, lines: number): Promise<stri
   return out.join("\n");
 }
 
+function pickLines(text: string, grep?: string, tail?: number, head?: number): string {
+  const lines = text.split("\n");
+  let out: string[];
+  if (grep) {
+    let re: RegExp;
+    try { re = new RegExp(grep, "i"); } catch { throw new Error("grep is not a valid regex."); }
+    const keep = new Set<number>();
+    lines.forEach((l, i) => { if (re.test(l)) for (let k = Math.max(0, i - 2); k <= Math.min(lines.length - 1, i + 2); k++) keep.add(k); });
+    out = [...keep].sort((a, b) => a - b).map((i) => `${i + 1}: ${lines[i].slice(0, 400)}`);
+    if (!out.length) return `No line matches /${grep}/ in ${lines.length} lines.`;
+  } else {
+    out = lines.map((l, i) => `${i + 1}: ${l.slice(0, 400)}`);
+  }
+  if (head) out = out.slice(0, head);
+  if (tail) out = out.slice(-tail);
+  else if (out.length > 400) out = out.slice(0, 400);
+  return `${lines.length} lines in the full log\n${out.join("\n")}`;
+}
+
 export function registerRepoTools(server: McpServer, env: RepoEnv, onEvent?: (text: string) => Promise<void>, afterCommit?: (branch: string) => Promise<string>): void {
   const where = `${env.GH_OWNER}/${env.GH_REPO}`;
 
@@ -502,21 +521,36 @@ export function registerRepoTools(server: McpServer, env: RepoEnv, onEvent?: (te
   });
 
   server.registerTool("command_result", {
-    description: "Get the result of run_command: status, exit code and trimmed output (first 60 + last 200 lines). Poll every 30-60 s.",
-    inputSchema: { job_id: z.string().regex(JOB_ID_RE) },
-  }, async ({ job_id }) => {
+    description: "Get the result of run_command: status, exit code and trimmed output (first 60 + last 200 lines). Poll every 30-60 s. grep/tail/head read the full log (kept ~1 h).",
+    inputSchema: {
+      job_id: z.string().regex(JOB_ID_RE),
+      grep: z.string().max(200).optional().describe("Regex; matching lines (+2 context) from the full log"),
+      tail: z.number().int().min(1).max(2000).optional().describe("Last N lines of the full log"),
+      head: z.number().int().min(1).max(2000).optional().describe("First N lines of the full log"),
+    },
+  }, async ({ job_id, grep, tail, head }) => {
     try {
       const run = await findExecRun(env, job_id);
       if (!run) return ok(JSON.stringify({ job_id, status: "queued" }));
       if (run.status !== "completed") return ok(JSON.stringify({ job_id, status: run.status, run_id: run.id }));
       const tag = `exec-${job_id}`;
-      let release: { id: number; body?: string } | null = null;
+      let release: { id: number; body?: string; assets?: Array<{ name: string; browser_download_url: string }> } | null = null;
       try { release = await ghJson(env, `/releases/tags/${encodeURIComponent(tag)}`); } catch { release = null; }
       if (!release) {
         return ok(`status: ${run.conclusion} (no output published)\n${await jobLogs(env, run.id, 60)}`);
       }
       const body = release.body ?? "";
-      // Clean up: the release only carried the output.
+      const full = release.assets?.find((a) => a.name === "full.txt");
+      if (full) {
+        // The exec workflow removes old exec- releases, so the full log stays about an hour and can be asked again.
+        if (grep || tail || head) {
+          const text = await (await fetch(full.browser_download_url)).text();
+          return ok(`status: ${run.conclusion}\n${pickLines(text, grep, tail, head)}`);
+        }
+        return ok(`status: ${run.conclusion}\n${body}\n(full log kept ~1 h: call again with grep, tail or head)`);
+      }
+      if (grep || tail || head) return ok(`status: ${run.conclusion}\nNo full log for this job (older exec workflow). Output:\n${body}`);
+      // Runs without a full log: the release only carried the output, so remove it.
       await gh(env, `/releases/${release.id}`, { method: "DELETE" }).catch(() => undefined);
       await gh(env, `/git/refs/tags/${encodeURIComponent(tag)}`, { method: "DELETE" }).catch(() => undefined);
       return ok(`status: ${run.conclusion}\n${body}`);

@@ -117,7 +117,11 @@ jobs:
               cat "$OUT"
             fi
           } | sed 's/\x1b\[[0-9;]*[A-Za-z]//g' | cut -c1-400 | head -c 60000 > "$RUNNER_TEMP/notes.txt"
-          gh release create "exec-$JOB_ID" --prerelease \
+          head -c 5000000 "$OUT" | sed 's/\x1b\[[0-9;]*[A-Za-z]//g' > "$RUNNER_TEMP/full.txt"
+          # Full logs stay about an hour so command_result can grep them; drop older exec- releases.
+          gh release list --limit 100 --json tagName,createdAt --jq '.[] | select(.tagName | startswith("exec-")) | select(.createdAt < (now - 3600 | todate)) | .tagName' | xargs -r -n1 gh release delete --cleanup-tag -y || true
+          gh release create "exec-$JOB_ID" "$RUNNER_TEMP/full.txt" --prerelease \
             --title "Claude exec $JOB_ID" \
             --notes-file "$RUNNER_TEMP/notes.txt" \
             --target "$GITHUB_SHA"
+          echo "assets: $(gh release view "exec-$JOB_ID" --json assets --jq '[.assets[].name] | join(",")')"
