@@ -4,7 +4,7 @@
  "goal": "Turn the DocuVideo MCP into a strong free all-in-one workbench for building videos, websites, 3D models and apps from a phone, with no credit card and no second connector. Make it faster (cache, Docker image, render ref), more visible (full logs, screenshot tool), able to publish (GitHub Pages) and richer (Blender, rembg, free asset APIs, docs lookup, optional Kaggle GPU). Also keep a verified CAPABILITIES.md so new agents trust what exists, and a safety net so work survives any session or limit cutoff. Everything lives in this repo (video_generator), on dev, shipped to main only after check passes. PLANNING ONLY until the user says start: do not write code before that.",
  "status": "active",
  "created": "2026-12-12T18:04:01.968Z",
- "updated": "2026-12-12T18:43:50.614Z",
+ "updated": "2026-12-12T18:43:57.919Z",
  "tasks": [
   {
    "id": 1,
@@ -110,10 +110,11 @@
   "New workflows cannot be dispatched from dev until the file is on main (404), so the image build runs on push to dev (paths) and pushes tag :dev; main pushes :latest. Image excludes the voice stack (torch/chatterbox).",
   "Task 6: exec workflow part verified on dev (release asset 'full.txt' created); command_result grep/tail/head code PASS check but only testable after ship. Task 7 wiring committed 89537f9: image job + container via fromJSON, PREBUILT env skips installs; fallback if image missing.",
   "Image :dev built and pushed OK (e906bc1, libatomic1 fix); actionlint exit 0.",
-  "Shipped tasks 1-7 to main (60d79de). Dev render 49009379902 in image succeeded; video 15.8 s, audio balanced. Task 17 is recurring: repeat after each milestone."
+  "Shipped tasks 1-7 to main (60d79de). Dev render 49009379902 in image succeeded; video 15.8 s, audio balanced. Task 17 is recurring: repeat after each milestone.",
+  "Main deploy verified: command_result grep works, :latest image built. CAPABILITIES.md updated on dev (5dcae64, not yet on main)."
  ],
- "next": "Confirm main deploy + :latest image build green; test command_result grep once connector refreshed. Then task 8 (screenshot tool).",
- "last_sha": "613602af4206659784c4f750ec7273ca6fb4872d",
+ "next": "Task 8: screenshot tool (headless Chromium in the render image, software WebGL, returns jpg; test with a Three.js scene). User must refresh the connector to see new tool inputs.",
+ "last_sha": "5dcae64d03bd510cdb4489bee39d40a14cbf268f",
  "log": [
   "12-12T18:06 User said start 2026-12-13. Foundation tasks 1-3 in progress.",
   "12-12T18:06 auto: run_command 868edd9c: echo \"== cpu\"; nproc; echo \"== mem\"; free -m | head -2; echo \"== disk\"; df -h / | tail -1; echo \"== ",
@@ -135,19 +136,16 @@
  ],
  "notes": [
   "User writes Bangla (dictated), phone-only Android Claude app, free account, ONE connector only (this MCP). Reply in simple Bangla. Put all power inside this MCP/worker.",
-  "STATUS: user said start on 2026-12-13. Work on dev in the background; commit, check; never touch main directly; ship only at milestones after check passes.",
-  "No credit card, no paid or complex signups. Rejected: Oracle VM, Hugging Face Spaces, Colab, R2 storage (user downloads outputs himself). Kaggle GPU only optional and last.",
-  "Everything stays in repo video_generator (public). No new repos. Projects go in projects/<name>/ ; one Pages site per repo, so subfolders. Skip the 'repo' parameter for other repos unless truly needed.",
-  "READ CAPABILITIES.md (repo root) first: section A is tested (runner has 4 CPU/16 GB, no ffmpeg/blender, open network, workflow files writable). Update it after each shipped tool, only after a real test.",
-  "Token is account-wide (sees 5 private repos). run_command output goes into a release note on a public repo briefly: never put secrets in commands.",
-  "Task 4 detail: render_html already has a ref input, but it only chooses where html_path is read. The engine (render_html.py, workflows) always comes from main via GH_REF; fix by passing ref to dispatch and checkout.",
-  "Already exist, do not rebuild: check, ship, wait_render, repo_outline, repo_commit check:true, project tools, autoLog, make_image (Workers AI flux), sharded render, budget.test.ts.",
-  "New tools: keep descriptions short (budget.test.ts: tool text 19000, INSTRUCTIONS 3300 chars, near the limit), long guidance in list_toolbox. After a ship, the user must refresh the connector if tools changed.",
-  "CAPABILITIES.md rule: list only abilities proven by a real test (tag how and date). Failed or untested go in section C with the error.",
-  "Safety net: checkpoint 'doing' BEFORE each task (exact files + next step) and 'done' AFTER. Keep tasks small. Resume steps are in HANDOFF.md.",
-  "Blender: take it only if free and not slow; CPU only (Cycles or workbench), glTF export, inside the Docker image. apt has blender 4.0.2. Web 3D uses Three.js, not Blender.",
-  "Free APIs to wrap inside the worker (no extra connector): Iconify, Poly Haven (CC0), Openverse, Pixabay (key exists), rembg locally, Workers AI. Runner can reach them (HTTP 200). Verify license and limits.",
-  "Kaggle GPU (optional): run a script, collect output; weekly quota (about 30h, unverified); needs the user's account and API token; not real-time.",
-  "Server rules: do all non-render work first, render only last; a render over 2-3 minutes: start once, give job_id, do not poll. Manual steps for the user come last: enable Pages once, Kaggle token if used."
+  "User said start 2026-12-13. Work on dev; never touch main directly; ship only at milestones after check passes. Tasks 1-7 shipped (60d79de).",
+  "No credit card, no paid or complex signups. Rejected: Oracle VM, HF Spaces, Colab, R2. Kaggle GPU only optional and last.",
+  "Everything stays in repo video_generator (public). Projects in projects/<name>/; one Pages site, subfolders.",
+  "Read CAPABILITIES.md first; add to it only after a real test.",
+  "Token is account-wide: never put secrets in commands.",
+  "New tools: short descriptions (budget.test.ts: tool text 19000, INSTRUCTIONS 3300), long guidance in list_toolbox. After ship, user refreshes connector.",
+  "Checkpoint 'doing' before each task and 'done' after; keep tasks small.",
+  "Blender only if free and not slow (CPU, in Docker image); web 3D uses Three.js.",
+  "Free APIs inside worker: Iconify, Poly Haven, Openverse, Pixabay, rembg, Workers AI.",
+  "Render last; renders over 2-3 min: start once, give job_id, don't poll. Manual user steps last (enable Pages once, Kaggle token).",
+  "Don't read whole CI logs; use command_result grep."
  ]
 }
