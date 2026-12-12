@@ -248,6 +248,7 @@ function buildServer(env: Env, origin: string): McpServer {
       const payload = await packHtmlSpec(args);
       const jobId = crypto.randomUUID().replaceAll("-", "");
       await dispatchHtmlRender(env, jobId, payload, args.preview === true);
+      await autoLog(env, `render_html job ${jobId}${args.preview === true ? " (preview)" : ""}`);
       return textResult({
         job_id: jobId,
         status: "queued",
@@ -428,9 +429,9 @@ function buildServer(env: Env, origin: string): McpServer {
   }));
 
   registerRepoTools(server, env, (text) => autoLog(env, text), (branch) => runCheck(env, branch, ["typecheck", "build", "test"], 90));
-  registerDevTools(server, env);
+  registerDevTools(server, env, (text) => autoLog(env, text));
   registerProjectTools(server, env);
-  registerAccountTools(server, env);
+  registerAccountTools(server, env, (text) => autoLog(env, text));
 
   return server;
 }
