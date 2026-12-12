@@ -2,9 +2,9 @@
  "slug": "fix-voice-caption-sync",
  "name": "fix-voice-caption-sync",
  "goal": "video_generator: user reports in Test Video 2 (made before the 3D engine) that midway the voice stalls / says something else / drifts from subtitles, and the karaoke caption yellow word highlight is not in time with the speech. Find the root cause in TTS + word timing + FX.captions, fix it for all future videos, prove with a re-render of test video 2. Work on branch dev, ship after CI. Effects and visuals were fine. User is phone-only, replies in Bangla. Previous project engine-v4-3d-and-fx is finished and shipped (c4a528e).",
- "status": "active",
+ "status": "done",
  "created": "2026-12-12T15:55:16.140Z",
- "updated": "2026-12-12T17:16:05.778Z",
+ "updated": "2026-12-12T17:16:56.024Z",
  "tasks": [
   {
    "id": 1,
@@ -39,7 +39,7 @@
   {
    "id": 7,
    "title": "Ship dev to main and update docs",
-   "status": "todo"
+   "status": "done"
   }
  ],
  "decisions": [
@@ -48,8 +48,8 @@
   "Short render failed 'voice lines missing' again on main: likely single voice shard unpacked into out/parts (not parts/voice-0). Fixed in render_stages.py (1ccc9b1), shipped 71c2295. Unverified until test render passes.",
   "Short test render OK on main (850887e3): 6.27s, per-word timings present (5 and 10 words matching text), 3 takes for 2 sentences. Video: github release docuvideo-850887e3..."
  ],
- "next": "Task 7: update docs (voice sync notes), mark project done. User to watch test video 2 + short test for sync.",
- "last_sha": "1ccc9b15e389ce1167d72d7a0c1ea731463ce9c2",
+ "next": "Nothing. Project complete.",
+ "last_sha": "3eea68604ea832cd9df81fe5eb3a638aa37b3395",
  "log": [
   "12-12T15:56 auto: commit 719234c to dev: voice: remove dead air, reject dragging takes, forced-align word timings for kar",
   "12-12T15:57 auto: run_command 7881851c: pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu && pi",
@@ -62,6 +62,7 @@
   "12-12T16:41 Test video 2 re-render started: job eb29baa535bd4122bc791db6de37a6bb",
   "12-12T16:42 No subtitles in short test = my test page bug (1920 stage in 1280x720 viewport). Fixed test job 547434c4e3c745f2be8edbf60d665a82; test video 2 job eb29baa535bd4122bc791db6de37a6bb pending.",
   "12-12T17:06 Test video 2 rendered on main (eb29baa5): all 14 lines have word timings matching text. Warnings: line3 'Cards flip in three D' heard 81%, donut line 75% (best of 5 takes). Short test 547434c4 ok.",
-  "12-12T17:16 auto: commit 3eea686 to dev: docs: voice take selection, forced word alignment, single-shard note"
+  "12-12T17:16 auto: commit 3eea686 to dev: docs: voice take selection, forced word alignment, single-shard note",
+  "12-12T17:16 User watched test videos, sync looked good. README updated, shipped 9deb295."
  ]
 }
