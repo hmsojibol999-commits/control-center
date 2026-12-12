@@ -4,7 +4,7 @@
  "goal": "Turn the DocuVideo MCP into a strong free all-in-one workbench for building videos, websites, 3D models and apps from a phone, with no credit card and no second connector. Make it faster (cache, Docker image, render ref), more visible (full logs, screenshot tool), able to publish (GitHub Pages) and richer (Blender, rembg, free asset APIs, docs lookup, optional Kaggle GPU). Also keep a verified CAPABILITIES.md so new agents trust what exists, and a safety net so work survives any session or limit cutoff. Everything lives in this repo (video_generator), on dev, shipped to main only after check passes. PLANNING ONLY until the user says start: do not write code before that.",
  "status": "active",
  "created": "2026-12-12T18:04:01.968Z",
- "updated": "2026-12-12T18:26:55.899Z",
+ "updated": "2026-12-12T18:29:01.341Z",
  "tasks": [
   {
    "id": 1,
@@ -126,7 +126,8 @@
   "12-12T18:14 auto: commit 89537f9 to dev: sharded render: use the prebuilt render image when it exists, fall back to the n",
   "12-12T18:15 auto: run_command f25e474a: set -e",
   "12-12T18:16 auto: commit e906bc1 to dev: render image: add libatomic1 (Playwright's bundled node needs it)",
-  "12-12T18:16 auto: run_command e58a5843: curl -sSfL https://raw.githubusercontent.com/rhysd/actionlint/main/scripts/download-actionlint.bash "
+  "12-12T18:16 auto: run_command e58a5843: curl -sSfL https://raw.githubusercontent.com/rhysd/actionlint/main/scripts/download-actionlint.bash ",
+  "12-12T18:29 auto: run_command 3eb6697d: curl -s https://api.github.com/repos/hmsojibol999-commits/video_generator/actions/runs/49009379902/j"
  ],
  "notes": [
   "User writes Bangla (dictated), phone-only Android Claude app, free account, ONE connector only (this MCP). Reply in simple Bangla. Put all power inside this MCP/worker.",
