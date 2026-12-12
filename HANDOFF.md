@@ -33,6 +33,10 @@ Sound names and voices are validated on the server (`cloudflare/htmlspec.ts`), n
 
 Call-saving: `repo_commit` with `check:true` commits and runs typecheck+build+test in one call. Use `check` / `ship` / `project_checkpoint` as before.
 
+Project memory (`project_start` / `project_checkpoint` / `project_resume`): every project keeps three parts, shown as sections by `project_resume`: PLAN (goal + ordered task list), PROGRESS (each task done / doing / todo / blocked) and SESSION NOTES (the important points of the chat with the user that the tasks do not hold). Session notes are sent with each checkpoint and REPLACE the old ones, so a new session always starts from the latest chat context without a growing transcript.
+
+Working order (also in the server instructions): do all non-render work and every test the agent can run itself first; do the real render only as the last step; for a big or final render start `render_html` once, do not wait or poll, hand the user the job_id and continue when they say the render is finished.
+
 Not done on purpose: a template/JSON video builder (it would make videos look alike) and cutting the quality rules in the toolbox/agent prompt.
 
 ## Secrets
