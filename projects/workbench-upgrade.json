@@ -4,7 +4,7 @@
  "goal": "Turn the DocuVideo MCP into a strong free all-in-one workbench for building videos, websites, 3D models and apps from a phone, with no credit card and no second connector. Make it faster (cache, Docker image, render ref), more visible (full logs, screenshot tool), able to publish (GitHub Pages) and richer (Blender, rembg, free asset APIs, docs lookup, optional Kaggle GPU). Also keep a verified CAPABILITIES.md so new agents trust what exists, and a safety net so work survives any session or limit cutoff. Everything lives in this repo (video_generator), on dev, shipped to main only after check passes. PLANNING ONLY until the user says start: do not write code before that.",
  "status": "active",
  "created": "2026-12-12T18:04:01.968Z",
- "updated": "2026-12-12T19:03:19.614Z",
+ "updated": "2026-12-12T19:04:13.280Z",
  "tasks": [
   {
    "id": 1,
@@ -112,10 +112,11 @@
   "Image :dev built and pushed OK (e906bc1, libatomic1 fix); actionlint exit 0.",
   "Shipped tasks 1-7 to main (60d79de). Dev render 49009379902 in image succeeded; video 15.8 s, audio balanced. Task 17 is recurring: repeat after each milestone.",
   "Main deploy verified: command_result grep works, :latest image built. CAPABILITIES.md updated on dev (5dcae64, not yet on main).",
-  "screenshot shipped (e29e129), Cloudflare build OK, workflow tested on main (run 49012764122). Tool itself untested: connector cache needs user refresh."
+  "screenshot shipped (e29e129), Cloudflare build OK, workflow tested on main (run 49012764122). Tool itself untested: connector cache needs user refresh.",
+  "Pages workflow shipped (df85fd9), run 49013733669 green but skipped deploy: has_pages=false. No new tool: commit to projects/<name>/ then ship."
  ],
- "next": "Task 9: .github/workflows/pages.yml publishes projects/ on push to main (no new tool); sample projects/hello/. Task 8 still needs live screenshot call in a chat that lists the tool.",
- "last_sha": "a98613720394bdb283ed3ba74d55ab65dda75fc7",
+ "next": "User enables Pages (Settings>Pages>Source: GitHub Actions) then gh_run_workflow pages.yml, check the site, mark 9 done. Task 8: call screenshot tool once visible. Then task 10 (Blender in image).",
+ "last_sha": "8dc4e82025da91bce7aced0273aae08489614e27",
  "log": [
   "12-12T18:06 User said start 2026-12-13. Foundation tasks 1-3 in progress.",
   "12-12T18:06 auto: run_command 868edd9c: echo \"== cpu\"; nproc; echo \"== mem\"; free -m | head -2; echo \"== disk\"; df -h / | tail -1; echo \"== ",
