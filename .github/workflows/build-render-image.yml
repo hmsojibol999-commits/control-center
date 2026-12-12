@@ -2,8 +2,14 @@ name: Build render image
 run-name: Build render image ${{ github.ref_name }}
 
 # Builds docker/render/Dockerfile, smoke-tests it, and pushes it to GitHub's container registry.
-# Run it by hand (workflow_dispatch) whenever the Dockerfile changes.
+# On dev it pushes the tag :dev, on main the tag :latest. Runs when the Dockerfile or this file changes (dev),
+# or by hand (workflow_dispatch, only possible once this file is on main).
 on:
+  push:
+    branches: [dev]
+    paths:
+      - docker/render/**
+      - .github/workflows/build-render-image.yml
   workflow_dispatch:
 
 permissions:
@@ -51,6 +57,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           OWNER="${GITHUB_REPOSITORY_OWNER,,}"
+          TAG=latest; [ "$GITHUB_REF_NAME" = main ] || TAG=dev
           echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
-          docker tag "ghcr.io/$OWNER/docuvideo-render:test" "ghcr.io/$OWNER/docuvideo-render:latest"
-          docker push "ghcr.io/$OWNER/docuvideo-render:latest"
+          docker tag "ghcr.io/$OWNER/docuvideo-render:test" "ghcr.io/$OWNER/docuvideo-render:$TAG"
+          docker push "ghcr.io/$OWNER/docuvideo-render:$TAG"
