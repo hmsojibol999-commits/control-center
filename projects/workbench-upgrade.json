@@ -4,7 +4,7 @@
  "goal": "Turn the DocuVideo MCP into a strong free all-in-one workbench for building videos, websites, 3D models and apps from a phone, with no credit card and no second connector. Make it faster (cache, Docker image, render ref), more visible (full logs, screenshot tool), able to publish (GitHub Pages) and richer (Blender, rembg, free asset APIs, docs lookup, optional Kaggle GPU). Also keep a verified CAPABILITIES.md so new agents trust what exists, and a safety net so work survives any session or limit cutoff. Everything lives in this repo (video_generator), on dev, shipped to main only after check passes. PLANNING ONLY until the user says start: do not write code before that.",
  "status": "active",
  "created": "2026-12-12T18:04:01.968Z",
- "updated": "2026-12-12T18:15:01.931Z",
+ "updated": "2026-12-12T18:15:10.858Z",
  "tasks": [
   {
    "id": 1,
@@ -107,10 +107,11 @@
   "CAPABILITIES.md is at repo root (not docs/). Pointer added to INSTRUCTIONS; check PASS. autoLog now also covers gh_commit, ship, gh_run_workflow, render_html.",
   "engine_ref (not workflow input): dispatching the workflow on a branch makes workflow, scripts and local actions all come from that branch. Code on dev d3bd07e, check PASS; live render test deferred to the end.",
   "npm cache hit confirmed in CI (npm ci 8 s; cache ~271 MB restored in ~5 s; baseline not measured). Never read whole CI logs with actions lines=400: it costs many tokens; use grep once task 6 ships.",
-  "New workflows cannot be dispatched from dev until the file is on main (404), so the image build runs on push to dev (paths) and pushes tag :dev; main pushes :latest. Image excludes the voice stack (torch/chatterbox)."
+  "New workflows cannot be dispatched from dev until the file is on main (404), so the image build runs on push to dev (paths) and pushes tag :dev; main pushes :latest. Image excludes the voice stack (torch/chatterbox).",
+  "Task 6: exec workflow part verified on dev (release asset 'full.txt' created); command_result grep/tail/head code PASS check but only testable after ship. Task 7 wiring committed 89537f9: image job + container via fromJSON, PREBUILT env skips installs; fallback if image missing."
  ],
- "next": "Task 6: read the tail of the dev claude-exec test run (job a1b2c3d4...) for the 'assets:' line. Task 7: check the build-render-image run on dev (size, smoke test incl. WebGL), then wire render jobs to use the image with a fallback.",
- "last_sha": "f8ca9c434a6ccfae526715046ee3cdb52233e7c6",
+ "next": "Check: actionlint result (job f25e474a...), image build run 49008609346 (size, smoke test incl. WebGL). Then test a small dev render (engine_ref=dev) before shipping. Ship milestone: tasks 1-7; user must refresh the connector.",
+ "last_sha": "89537f97d325147f6a49e2997043d1fafd11e4a2",
  "log": [
   "12-12T18:06 User said start 2026-12-13. Foundation tasks 1-3 in progress.",
   "12-12T18:06 auto: run_command 868edd9c: echo \"== cpu\"; nproc; echo \"== mem\"; free -m | head -2; echo \"== disk\"; df -h / | tail -1; echo \"== ",
