@@ -89,7 +89,7 @@ export async function runCheck(env: RepoEnv, ref: string, steps: string[], waitS
   return JSON.stringify({ job_id: jobId, status: "running", hint: "call command_result with this job_id in about 30 s" });
 }
 
-export function registerDevTools(server: McpServer, env: RepoEnv): void {
+export function registerDevTools(server: McpServer, env: RepoEnv, onEvent?: (text: string) => Promise<void>): void {
   server.registerTool("repo_outline", {
     description:
       "Cheap overview of files: line numbers of functions, classes, types, exports, tool names and markdown headings. Use it before repo_read so you read only the lines you need.",
@@ -149,6 +149,7 @@ export function registerDevTools(server: McpServer, env: RepoEnv): void {
       });
       if (res.status === 204) return ok(`Nothing to merge: ${target} already contains ${head}.`);
       const m = (await res.json()) as { sha: string };
+      await onEvent?.(`ship ${head} -> ${target} ${m.sha.slice(0, 7)}`);
       return ok(`Merged ${head} into ${target}: ${m.sha.slice(0, 7)}${target === defRef(env) ? ". Cloudflare will deploy it; refresh the connector if tools changed." : ""}`);
     } catch (e) { return fail(e); }
   });

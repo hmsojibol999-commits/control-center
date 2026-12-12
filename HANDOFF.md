@@ -39,6 +39,18 @@ Working order (also in the server instructions): do all non-render work and ever
 
 Not done on purpose: a template/JSON video builder (it would make videos look alike) and cutting the quality rules in the toolbox/agent prompt.
 
+## Capabilities
+
+Read `CAPABILITIES.md` first. Section A lists only what a real test proved, so do not re-test it. Add a line there only after a test; failures and guesses go in section C.
+
+## If a session ends mid-task (limit reached, new agent)
+
+1. Call `project_resume`. Read SESSION NOTES, NEXT and any `doing` task first.
+2. If it shows `Changed since last checkpoint` or `auto:` log lines, the last agent stopped before saving. Read those files, run `check`, then checkpoint them (done or doing) before new work. Never redo what the commits already hold.
+3. Before each task: checkpoint it as `doing` with the exact files and the next step. After it: checkpoint `done`. Then at most one small step is ever lost.
+4. `autoLog` writes a line for `repo_commit`, `gh_commit`, `ship`, `gh_run_workflow`, `run_command` and `render_html` (with the job_id), so even unsaved work leaves a trail.
+5. Keep tasks small: one verifiable step each.
+
 ## Secrets
 
 - Cloudflare: `GH_TOKEN`, `MCP_API_KEY`

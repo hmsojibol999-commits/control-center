@@ -19,13 +19,43 @@ on:
 
 permissions:
   contents: read
+  packages: read
 
 env:
   HTML_PAYLOAD_VALUE: ${{ inputs.payload }}
 
 jobs:
+  # Is the prebuilt render image available? If not, every job installs its tools the slow way (as before).
+  image:
+    name: Check render image
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      ok: ${{ steps.check.outputs.ok }}
+      image: ${{ steps.check.outputs.image }}
+    steps:
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          OWNER="${GITHUB_REPOSITORY_OWNER,,}"
+          TAG=latest; [ "$GITHUB_REF_NAME" = main ] || TAG=dev
+          IMAGE="ghcr.io/$OWNER/docuvideo-render:$TAG"
+          echo "image=$IMAGE" >> "$GITHUB_OUTPUT"
+          echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin > /dev/null 2>&1 || true
+          if docker manifest inspect "$IMAGE" > /dev/null 2>&1; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Render image $IMAGE not found; installing tools the slow way"
+          fi
+
   plan:
     name: Plan
+    needs: image
+    container: ${{ needs.image.outputs.ok == 'true' && fromJSON(format('{{"image":"{0}","credentials":{{"username":"{1}","password":"{2}"}}}}', needs.image.outputs.image, github.actor, github.token)) || null }}
+    env:
+      PREBUILT: ${{ needs.image.outputs.ok }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     outputs:
@@ -51,7 +81,10 @@ jobs:
 
   voice:
     name: Voice ${{ matrix.shard }}
-    needs: plan
+    needs: [plan, image]
+    container: ${{ needs.image.outputs.ok == 'true' && fromJSON(format('{{"image":"{0}","credentials":{{"username":"{1}","password":"{2}"}}}}', needs.image.outputs.image, github.actor, github.token)) || null }}
+    env:
+      PREBUILT: ${{ needs.image.outputs.ok }}
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     strategy:
@@ -87,7 +120,10 @@ jobs:
 
   timeline:
     name: Timeline
-    needs: [plan, voice]
+    needs: [plan, voice, image]
+    container: ${{ needs.image.outputs.ok == 'true' && fromJSON(format('{{"image":"{0}","credentials":{{"username":"{1}","password":"{2}"}}}}', needs.image.outputs.image, github.actor, github.token)) || null }}
+    env:
+      PREBUILT: ${{ needs.image.outputs.ok }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     outputs:
@@ -126,7 +162,10 @@ jobs:
 
   frames:
     name: Frames ${{ matrix.shard }}
-    needs: timeline
+    needs: [timeline, image]
+    container: ${{ needs.image.outputs.ok == 'true' && fromJSON(format('{{"image":"{0}","credentials":{{"username":"{1}","password":"{2}"}}}}', needs.image.outputs.image, github.actor, github.token)) || null }}
+    env:
+      PREBUILT: ${{ needs.image.outputs.ok }}
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     strategy:
@@ -156,7 +195,10 @@ jobs:
 
   final:
     name: Join and mix
-    needs: [timeline, frames]
+    needs: [timeline, frames, image]
+    container: ${{ needs.image.outputs.ok == 'true' && fromJSON(format('{{"image":"{0}","credentials":{{"username":"{1}","password":"{2}"}}}}', needs.image.outputs.image, github.actor, github.token)) || null }}
+    env:
+      PREBUILT: ${{ needs.image.outputs.ok }}
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:

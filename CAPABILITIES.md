@@ -1,0 +1,43 @@
+# CAPABILITIES
+
+What this MCP can and cannot do. A new agent: trust section A, do not re-test it. Re-check only if a call fails or something looks wrong.
+Rule for editing: put a line in A only after a real test (say how and when). Untested or failed things go in C with the error. Never list a guess in A.
+
+## A. Verified by a real test (2026-12-13)
+
+- Read: `repo_tree`, `repo_read`, `repo_outline`, `gh_repos` (15 repos: 10 public, 5 private), `gh_tree`, `gh_read`, `project_resume`.
+- Write: `repo_commit` to `dev` works, including files in `.github/workflows/` (test: probe workflow added 41e4754 and removed 66d79cf). `main` is locked for writes by the tools.
+- `check` (typecheck+build+test on dev) returns PASS/FAIL in one call, done within 90 s.
+- `run_command` + `command_result`: runs bash on a fresh GitHub runner and returns the output. The first poll can still say in_progress; poll again.
+- Runner facts (ubuntu-24.04): 4 CPU, ~16 GB RAM, ~85 GB free disk. Node 22.23, npm 10.9, Python 3.12.3, git, curl and Docker 28 are installed. `ffmpeg` and `blender` are NOT installed (apt has blender 4.0.2).
+- Runner network is open: api.github.com, api.iconify.design, api.polyhaven.com, api.openverse.org and context7.com answered HTTP 200. kaggle.com and ghcr.io are reachable (404/401 on unauthenticated probes, which is expected).
+- Repo `video_generator` is public: Actions and Pages are free for it. The Worker token is account-wide (it also sees private repos).
+- Project memory: `project_start`, `project_checkpoint`, `project_resume`.
+- Render image (ghcr.io/<owner>/docuvideo-render, ffmpeg + fonts + Chromium) builds in Actions and the sharded render runs inside it (test: build run 49008935740, render run 49009379902 from dev).
+- A sharded render runs from a branch when the workflow is started on that branch (same test, `gh_run_workflow` with ref dev).
+
+## B. Documented by earlier work, not re-tested on 2026-12-13
+
+- `render_html` (HTML animation + edge-tts voice, GSAP), `wait_render`, `check_render`, `make_video` (Pixabay + Remotion), `make_image` (Workers AI flux-1-schnell), `list_toolbox`, `list_presets`, sharded render workflow with fallback to the single-runner workflow.
+- `ship` (merge dev into main when CI passed; main then deploys to Cloudflare; the user must refresh the connector if tools changed), `repo_git`, `repo_search`, `actions`.
+
+## C. Cannot, or not verified
+
+Cannot (by design or by the tools):
+- Write to `main` directly (lock in the tools; only `ship` merges).
+- Turn on GitHub Pages or change repo settings (no tool for it; the user does it once in the repo settings).
+- Use a GPU (GitHub runners have none).
+- Command output is trimmed: first 60 and last 200 lines, each cut at 400 characters. Full logs are not kept (planned: workbench-upgrade task 6).
+- `run_command`, `check` and `repo_*` only work on this repo, `video_generator`.
+- `render_html` uses the engine from `main` unless `engine_ref` is given; `ref` only chooses where `html_path` is read from (`engine_ref` not yet tried through the live tool).
+- Do not put secrets in commands: on a public repo the output sits in a release note for a short time.
+
+Not verified yet (no test done):
+- `gh_create_repo`, `gh_commit` and `gh_run_workflow` on other repos.
+- Headless Chromium with WebGL (software rendering) for screenshots.
+- Running Blender, rembg, or the Kaggle API; Context7 free terms; Workers AI free quota.
+- Pages deployment from this repo.
+
+## D. Update log
+
+- 2026-12-13: first version (workbench-upgrade tasks 1-2).

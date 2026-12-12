@@ -1,0 +1,63 @@
+name: Build render image
+run-name: Build render image ${{ github.ref_name }}
+
+# Builds docker/render/Dockerfile, smoke-tests it, and pushes it to GitHub's container registry.
+# On dev it pushes the tag :dev, on main the tag :latest. Runs when the Dockerfile or this file changes,
+# or by hand (workflow_dispatch).
+on:
+  push:
+    branches: [dev, main]
+    paths:
+      - docker/render/**
+      - .github/workflows/build-render-image.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build:
+    name: Build, test, push
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Build image
+        run: |
+          OWNER="${GITHUB_REPOSITORY_OWNER,,}"
+          docker build -t "ghcr.io/$OWNER/docuvideo-render:test" \
+            --label "org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY" docker/render
+          docker image ls "ghcr.io/$OWNER/docuvideo-render" --format 'image size: {{.Size}}'
+
+      - name: Smoke test (tools, fonts, Chromium, WebGL)
+        run: |
+          OWNER="${GITHUB_REPOSITORY_OWNER,,}"
+          cat > "$RUNNER_TEMP/smoke.py" <<'PY'
+          import subprocess, shutil
+          from playwright.sync_api import sync_playwright
+          print("ffmpeg:", shutil.which("ffmpeg"), "| python:", shutil.which("python"))
+          print("fonts:", subprocess.run(["fc-list", ":family=Inter"], capture_output=True, text=True).stdout.count("\n"), "Inter faces")
+          with sync_playwright() as p:
+              b = p.chromium.launch(args=["--no-sandbox", "--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"])
+              pg = b.new_page()
+              pg.set_content("<canvas id=c></canvas>")
+              info = pg.evaluate("""() => { const g = document.getElementById('c').getContext('webgl'); if (!g) return 'NO WEBGL'; const e = g.getExtension('WEBGL_debug_renderer_info'); return e ? g.getParameter(e.UNMASKED_RENDERER_WEBGL) : 'webgl ok (no renderer info)'; }""")
+              print("chromium:", b.version, "| webgl:", info)
+              b.close()
+          PY
+          docker run --rm -v "$RUNNER_TEMP/smoke.py:/smoke.py:ro" "ghcr.io/$OWNER/docuvideo-render:test" \
+            bash -c 'ffmpeg -version | head -1; python --version; ls "$GSAP_JS"; python /smoke.py'
+
+      - name: Push image
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          OWNER="${GITHUB_REPOSITORY_OWNER,,}"
+          TAG=latest; [ "$GITHUB_REF_NAME" = main ] || TAG=dev
+          echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker tag "ghcr.io/$OWNER/docuvideo-render:test" "ghcr.io/$OWNER/docuvideo-render:$TAG"
+          docker push "ghcr.io/$OWNER/docuvideo-render:$TAG"

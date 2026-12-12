@@ -1,4 +1,6 @@
 # Shared install steps for the sharded render workflow.
+# When the calling job sets env PREBUILT=true it runs inside the prebuilt render image (docker/render),
+# so the system, Python, Chromium and GSAP installs are skipped. The voice stack is always installed here.
 name: Set up render tools
 description: Python packages, and optionally FFmpeg, fonts, Chromium with GSAP, and the Chatterbox voice stack.
 
@@ -17,10 +19,12 @@ runs:
   using: composite
   steps:
     - uses: actions/setup-python@v7
+      if: env.PREBUILT != 'true'
       with:
         python-version: "3.12"
 
     - name: System packages
+      if: env.PREBUILT != 'true'
       shell: bash
       run: |
         PKGS=""
@@ -43,11 +47,12 @@ runs:
         key: pip-voice-chatterbox-0.1.7-v1
 
     - name: Python packages
+      if: env.PREBUILT != 'true'
       shell: bash
       run: pip install "playwright>=1.48" numpy pillow "edge-tts>=7.2"
 
     - name: Chromium and GSAP
-      if: inputs.browser == 'true'
+      if: inputs.browser == 'true' && env.PREBUILT != 'true'
       shell: bash
       run: |
         playwright install --with-deps chromium
