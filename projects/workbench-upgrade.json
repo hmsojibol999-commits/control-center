@@ -4,7 +4,7 @@
  "goal": "Turn the DocuVideo MCP into a strong free all-in-one workbench for building videos, websites, 3D models and apps from a phone, with no credit card and no second connector. Make it faster (cache, Docker image, render ref), more visible (full logs, screenshot tool), able to publish (GitHub Pages) and richer (Blender, rembg, free asset APIs, docs lookup, optional Kaggle GPU). Also keep a verified CAPABILITIES.md so new agents trust what exists, and a safety net so work survives any session or limit cutoff. Everything lives in this repo (video_generator), on dev, shipped to main only after check passes. PLANNING ONLY until the user says start: do not write code before that.",
  "status": "active",
  "created": "2026-12-12T18:04:01.968Z",
- "updated": "2026-12-12T19:01:52.847Z",
+ "updated": "2026-12-12T19:03:19.614Z",
  "tasks": [
   {
    "id": 1,
@@ -144,7 +144,8 @@
   "12-12T18:56 auto: commit a986137 to dev: capabilities: screenshot workflow verified\n\nCo-Authored-By: Claude Sonnet 5.5 <n",
   "12-12T18:59 auto: run_command 4701b845: for r in actions/configure-pages actions/upload-pages-artifact actions/deploy-pages; do echo \"$r $(g",
   "12-12T19:00 auto: commit 8dc4e82 to dev: pages: publish projects/ to GitHub Pages on push to main, with a sample project\n",
-  "12-12T19:01 auto: run_command cb626568: python3 scripts/build_pages.py && find _site -type f && cat _site/index.html"
+  "12-12T19:01 auto: run_command cb626568: python3 scripts/build_pages.py && find _site -type f && cat _site/index.html",
+  "12-12T19:03 auto: ship dev -> main df85fd9"
  ],
  "notes": [
   "User writes Bangla (dictated), phone-only Android Claude app, free account, ONE connector only (this MCP). Reply in simple Bangla. Put all power inside this MCP/worker.",
