@@ -4,7 +4,7 @@
  "goal": "Turn the DocuVideo MCP into a strong free all-in-one workbench for building videos, websites, 3D models and apps from a phone, with no credit card and no second connector. Make it faster (cache, Docker image, render ref), more visible (full logs, screenshot tool), able to publish (GitHub Pages) and richer (Blender, rembg, free asset APIs, docs lookup, optional Kaggle GPU). Also keep a verified CAPABILITIES.md so new agents trust what exists, and a safety net so work survives any session or limit cutoff. Everything lives in this repo (video_generator), on dev, shipped to main only after check passes. PLANNING ONLY until the user says start: do not write code before that.",
  "status": "active",
  "created": "2026-12-12T18:04:01.968Z",
- "updated": "2026-12-12T18:36:24.247Z",
+ "updated": "2026-12-12T18:40:32.651Z",
  "tasks": [
   {
    "id": 1,
@@ -34,12 +34,12 @@
   {
    "id": 6,
    "title": "Save the full command log (artifact or claude-state) and add grep/lines options to command_result",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 7,
    "title": "Build a Docker image (ffmpeg, fonts, Chromium, Playwright, Python deps) on GHCR via a workflow; use it in render jobs with a fallback",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 8,
@@ -89,7 +89,7 @@
   {
    "id": 17,
    "title": "After each milestone: run check, ship dev to main, tell the user to refresh the connector",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": 18,
@@ -109,10 +109,11 @@
   "npm cache hit confirmed in CI (npm ci 8 s; cache ~271 MB restored in ~5 s; baseline not measured). Never read whole CI logs with actions lines=400: it costs many tokens; use grep once task 6 ships.",
   "New workflows cannot be dispatched from dev until the file is on main (404), so the image build runs on push to dev (paths) and pushes tag :dev; main pushes :latest. Image excludes the voice stack (torch/chatterbox).",
   "Task 6: exec workflow part verified on dev (release asset 'full.txt' created); command_result grep/tail/head code PASS check but only testable after ship. Task 7 wiring committed 89537f9: image job + container via fromJSON, PREBUILT env skips installs; fallback if image missing.",
-  "Image :dev built and pushed OK (e906bc1, libatomic1 fix); actionlint exit 0."
+  "Image :dev built and pushed OK (e906bc1, libatomic1 fix); actionlint exit 0.",
+  "Shipped tasks 1-7 to main (60d79de). Dev render 49009379902 in image succeeded; video 15.8 s, audio balanced. Task 17 is recurring: repeat after each milestone."
  ],
- "next": "Dev test render run 49009379902 (job_id d0c0d0c0d0c0d0c0d0c0d0c0d0c0d001, payload repo:examples/html/voice-sample.spec.json). When success: check jobs used the container, then ship tasks 1-7, verify command_result grep, update CAPABILITIES.md, tell user to refresh connector.",
- "last_sha": "e906bc107266a6998fc3f34c58e31f66e05a01d0",
+ "next": "Confirm main deploy + :latest image build green; test command_result grep once connector refreshed. Then task 8 (screenshot tool).",
+ "last_sha": "613602af4206659784c4f750ec7273ca6fb4872d",
  "log": [
   "12-12T18:06 User said start 2026-12-13. Foundation tasks 1-3 in progress.",
   "12-12T18:06 auto: run_command 868edd9c: echo \"== cpu\"; nproc; echo \"== mem\"; free -m | head -2; echo \"== disk\"; df -h / | tail -1; echo \"== ",
