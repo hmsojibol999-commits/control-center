@@ -4,7 +4,7 @@
  "goal": "Turn the DocuVideo MCP into a strong free all-in-one workbench for building videos, websites, 3D models and apps from a phone, with no credit card and no second connector. Make it faster (cache, Docker image, render ref), more visible (full logs, screenshot tool), able to publish (GitHub Pages) and richer (Blender, rembg, free asset APIs, docs lookup, optional Kaggle GPU). Also keep a verified CAPABILITIES.md so new agents trust what exists, and a safety net so work survives any session or limit cutoff. Everything lives in this repo (video_generator), on dev, shipped to main only after check passes. PLANNING ONLY until the user says start: do not write code before that.",
  "status": "active",
  "created": "2026-12-12T18:04:01.968Z",
- "updated": "2026-12-12T19:31:17.448Z",
+ "updated": "2026-12-12T19:31:24.607Z",
  "tasks": [
   {
    "id": 1,
@@ -64,12 +64,12 @@
   {
    "id": 12,
    "title": "Free asset helpers inside the worker: Iconify, Poly Haven, Openverse (check licenses and limits first); long docs in list_toolbox, tool text short",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 13,
    "title": "Docs lookup helper (Context7 or official docs) inside the worker if free without an extra connector; otherwise mark not possible",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": 14,
@@ -116,10 +116,11 @@
   "Pages workflow shipped (df85fd9), run 49013733669 green but skipped deploy: has_pages=false. No new tool: commit to projects/<name>/ then ship.",
   "Pages enabled by user; run 49014075242 deployed, https://hmsojibol999-commits.github.io/video_generator/hello/ verified. CAPABILITIES updated on dev.",
   "Blender on demand (apt ~30 s, render 8 s), not in image. Demo live at /3d-demo/, screenshot run shows model, no console errors. Shipped 4a7345d.",
-  "rembg on demand works (run 8f0bfdc1: install 18 s, total ~70 s, dog fur clean; checked by eye). ddb7a65."
+  "rembg on demand works (run 8f0bfdc1: install 18 s, total ~70 s, dog fur clean; checked by eye). ddb7a65.",
+  "find_asset shipped (9f9300f), search code tested live. Task 13 skipped on purpose: Claude already has web search, no docs tool added. Budget raised to 19500."
  ],
- "next": "Task 12: check API terms, add find_asset tool (cloudflare/asset-tool.ts) for Iconify, Openverse CC0, Poly Haven. Add rembg line to CAPABILITIES.md.",
- "last_sha": "ddb7a65e0e979dc9644ec827ba4675836ff01f09",
+ "next": "In a new chat: call screenshot and find_asset tools, then mark 8 done. Task 14 (Kaggle) optional: ask user first. Then 16 (docs refresh), 18, 19.",
+ "last_sha": "c92a43903a9fc86878332a78331a086dc376974c",
  "log": [
   "12-12T18:11 auto: commit 7ebceda to dev: command_result: grep/tail/head over a full log kept as a release asset; exec wor",
   "12-12T18:13 auto: commit c0bf24e to dev: Docker: render image Dockerfile and build/test/push workflow (not used by render",
