@@ -4,7 +4,7 @@
  "goal": "video_generator: user reports in Test Video 2 (made before the 3D engine) that midway the voice stalls / says something else / drifts from subtitles, and the karaoke caption yellow word highlight is not in time with the speech. Find the root cause in TTS + word timing + FX.captions, fix it for all future videos, prove with a re-render of test video 2. Work on branch dev, ship after CI. Effects and visuals were fine. User is phone-only, replies in Bangla. Previous project engine-v4-3d-and-fx is finished and shipped (c4a528e).",
  "status": "active",
  "created": "2026-12-12T15:55:16.140Z",
- "updated": "2026-12-12T17:06:15.119Z",
+ "updated": "2026-12-12T17:16:05.778Z",
  "tasks": [
   {
    "id": 1,
@@ -61,6 +61,7 @@
   "12-12T16:24 auto: commit 1ccc9b1 to dev: render: accept a single voice shard unpacked directly into out/parts (short vide",
   "12-12T16:41 Test video 2 re-render started: job eb29baa535bd4122bc791db6de37a6bb",
   "12-12T16:42 No subtitles in short test = my test page bug (1920 stage in 1280x720 viewport). Fixed test job 547434c4e3c745f2be8edbf60d665a82; test video 2 job eb29baa535bd4122bc791db6de37a6bb pending.",
-  "12-12T17:06 Test video 2 rendered on main (eb29baa5): all 14 lines have word timings matching text. Warnings: line3 'Cards flip in three D' heard 81%, donut line 75% (best of 5 takes). Short test 547434c4 ok."
+  "12-12T17:06 Test video 2 rendered on main (eb29baa5): all 14 lines have word timings matching text. Warnings: line3 'Cards flip in three D' heard 81%, donut line 75% (best of 5 takes). Short test 547434c4 ok.",
+  "12-12T17:16 auto: commit 3eea686 to dev: docs: voice take selection, forced word alignment, single-shard note"
  ]
 }
