@@ -4,7 +4,7 @@
  "goal": "video_generator: user reports in Test Video 2 (made before the 3D engine) that midway the voice stalls / says something else / drifts from subtitles, and the karaoke caption yellow word highlight is not in time with the speech. Find the root cause in TTS + word timing + FX.captions, fix it for all future videos, prove with a re-render of test video 2. Work on branch dev, ship after CI. Effects and visuals were fine. User is phone-only, replies in Bangla. Previous project engine-v4-3d-and-fx is finished and shipped (c4a528e).",
  "status": "active",
  "created": "2026-12-12T15:55:16.140Z",
- "updated": "2026-12-12T16:41:17.409Z",
+ "updated": "2026-12-12T16:41:26.765Z",
  "tasks": [
   {
    "id": 1,
@@ -48,7 +48,7 @@
   "Short render failed 'voice lines missing' again on main: likely single voice shard unpacked into out/parts (not parts/voice-0). Fixed in render_stages.py (1ccc9b1), shipped 71c2295. Unverified until test render passes.",
   "Short test render OK on main (850887e3): 6.27s, per-word timings present (5 and 10 words matching text), 3 takes for 2 sentences. Video: github release docuvideo-850887e3..."
  ],
- "next": "Re-render examples/test-video-2.html from main with its LINES as voiceover (not draft), verify sync report; then update docs; mark done.",
+ "next": "Check render job eb29baa535bd4122bc791db6de37a6bb (test video 2 final, main, chatterbox); read report for sync; then docs + mark done.",
  "last_sha": "1ccc9b15e389ce1167d72d7a0c1ea731463ce9c2",
  "log": [
   "12-12T15:56 auto: commit 719234c to dev: voice: remove dead air, reject dragging takes, forced-align word timings for kar",
@@ -58,6 +58,7 @@
   "12-12T16:13 Short sync test render job 3d0df4844b3b42e08f9d3ab9f9a7615d (draft, 2 lines, chatterbox, inline html) running. User wants: verify short video first, THEN ship.",
   "12-12T16:17 Short test render 3d0df484 FAILED: 'Voice lines missing from shards [0,1]'. Workflow ran on main (old pipeline), not dev.",
   "12-12T16:18 Shipped 10d0e5f. Earlier failed job 3d0df484 'voice lines missing from shards' was on old main code.",
-  "12-12T16:24 auto: commit 1ccc9b1 to dev: render: accept a single voice shard unpacked directly into out/parts (short vide"
+  "12-12T16:24 auto: commit 1ccc9b1 to dev: render: accept a single voice shard unpacked directly into out/parts (short vide",
+  "12-12T16:41 Test video 2 re-render started: job eb29baa535bd4122bc791db6de37a6bb"
  ]
 }
