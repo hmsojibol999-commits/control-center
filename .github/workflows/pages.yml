@@ -1,0 +1,55 @@
+name: Pages
+run-name: Pages ${{ github.ref_name }}
+
+# Publishes projects/ to GitHub Pages: https://<owner>.github.io/<repo>/<name>/
+# Needs one manual step: repo Settings > Pages > Source: GitHub Actions. Until then it only prints a notice.
+on:
+  push:
+    branches: [main]
+    paths:
+      - projects/**
+      - scripts/build_pages.py
+      - .github/workflows/pages.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$(gh api "repos/$GITHUB_REPOSITORY" --jq .has_pages)" = true ]; then
+            echo "on=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::GitHub Pages is off. Enable it once: Settings > Pages > Source: GitHub Actions."
+          fi
+      - uses: actions/checkout@v7
+        if: steps.check.outputs.on == 'true'
+        with:
+          persist-credentials: false
+      - name: Build site
+        if: steps.check.outputs.on == 'true'
+        run: python3 scripts/build_pages.py
+      - uses: actions/upload-pages-artifact@v5
+        if: steps.check.outputs.on == 'true'
+        with:
+          path: _site
+      - id: deploy
+        if: steps.check.outputs.on == 'true'
+        uses: actions/deploy-pages@v5

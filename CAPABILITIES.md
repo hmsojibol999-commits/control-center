@@ -36,7 +36,7 @@ Cannot (by design or by the tools):
 Not verified yet (no test done):
 - `gh_create_repo`, `gh_commit` and `gh_run_workflow` on other repos.
 - Running Blender, rembg, or the Kaggle API; Context7 free terms; Workers AI free quota.
-- Pages deployment from this repo.
+- Pages deployment from this repo (`pages.yml` publishes `projects/<name>/` on push to main; Pages is still off: the user enables Settings > Pages > Source: GitHub Actions once, then run `pages.yml`).
 
 ## D. Update log
 
