@@ -4,7 +4,7 @@
  "goal": "Turn the DocuVideo MCP into a strong free all-in-one workbench for building videos, websites, 3D models and apps from a phone, with no credit card and no second connector. Make it faster (cache, Docker image, render ref), more visible (full logs, screenshot tool), able to publish (GitHub Pages) and richer (Blender, rembg, free asset APIs, docs lookup, optional Kaggle GPU). Also keep a verified CAPABILITIES.md so new agents trust what exists, and a safety net so work survives any session or limit cutoff. Everything lives in this repo (video_generator), on dev, shipped to main only after check passes. PLANNING ONLY until the user says start: do not write code before that.",
  "status": "active",
  "created": "2026-12-12T18:04:01.968Z",
- "updated": "2026-12-12T19:23:03.535Z",
+ "updated": "2026-12-12T19:23:08.643Z",
  "tasks": [
   {
    "id": 1,
@@ -158,7 +158,8 @@
   "12-12T19:14 auto: commit 019c718 to dev: capabilities: Blender on demand verified\n\nCo-Authored-By: Claude Sonnet 5.5 <nor",
   "12-12T19:16 auto: ship dev -> main 4a7345d",
   "12-12T19:17 auto: gh_run_workflow screenshot.yml on video_generator@main",
-  "12-12T19:19 auto: run_command 41d5b31b: curl -s https://api.github.com/repos/hmsojibol999-commits/video_generator/releases/tags/shot-5c5c5c5"
+  "12-12T19:19 auto: run_command 41d5b31b: curl -s https://api.github.com/repos/hmsojibol999-commits/video_generator/releases/tags/shot-5c5c5c5",
+  "12-12T19:23 auto: commit 4807f14 to dev: remove_bg: rembg background removal helper (run on demand)\n\nCo-Authored-By: Clau"
  ],
  "notes": [
   "User writes Bangla (dictated), phone-only Android Claude app, free account, ONE connector only (this MCP). Reply in simple Bangla. Put all power inside this MCP/worker.",
