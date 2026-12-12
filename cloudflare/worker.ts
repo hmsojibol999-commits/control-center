@@ -10,6 +10,7 @@ import { registerRepoTools, rawFile, applyEdits } from "./repo-tools.js";
 import { registerDevTools, runCheck } from "./dev-tools.js";
 import { registerAccountTools } from "./account-tools.js";
 import { registerProjectTools, autoLog, INSTRUCTIONS } from "./project-tools.js";
+import { registerShotTool } from "./shot-tool.js";
 
 export { ImageStore };
 
