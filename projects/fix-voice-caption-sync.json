@@ -4,7 +4,7 @@
  "goal": "video_generator: user reports in Test Video 2 (made before the 3D engine) that midway the voice stalls / says something else / drifts from subtitles, and the karaoke caption yellow word highlight is not in time with the speech. Find the root cause in TTS + word timing + FX.captions, fix it for all future videos, prove with a re-render of test video 2. Work on branch dev, ship after CI. Effects and visuals were fine. User is phone-only, replies in Bangla. Previous project engine-v4-3d-and-fx is finished and shipped (c4a528e).",
  "status": "active",
  "created": "2026-12-12T15:55:16.140Z",
- "updated": "2026-12-12T16:41:26.765Z",
+ "updated": "2026-12-12T16:42:39.160Z",
  "tasks": [
   {
    "id": 1,
@@ -48,7 +48,7 @@
   "Short render failed 'voice lines missing' again on main: likely single voice shard unpacked into out/parts (not parts/voice-0). Fixed in render_stages.py (1ccc9b1), shipped 71c2295. Unverified until test render passes.",
   "Short test render OK on main (850887e3): 6.27s, per-word timings present (5 and 10 words matching text), 3 takes for 2 sentences. Video: github release docuvideo-850887e3..."
  ],
- "next": "Check render job eb29baa535bd4122bc791db6de37a6bb (test video 2 final, main, chatterbox); read report for sync; then docs + mark done.",
+ "next": "Check 547434c4 (captions + highlight) and eb29baa5 (test video 2 report); then docs; mark done.",
  "last_sha": "1ccc9b15e389ce1167d72d7a0c1ea731463ce9c2",
  "log": [
   "12-12T15:56 auto: commit 719234c to dev: voice: remove dead air, reject dragging takes, forced-align word timings for kar",
@@ -59,6 +59,7 @@
   "12-12T16:17 Short test render 3d0df484 FAILED: 'Voice lines missing from shards [0,1]'. Workflow ran on main (old pipeline), not dev.",
   "12-12T16:18 Shipped 10d0e5f. Earlier failed job 3d0df484 'voice lines missing from shards' was on old main code.",
   "12-12T16:24 auto: commit 1ccc9b1 to dev: render: accept a single voice shard unpacked directly into out/parts (short vide",
-  "12-12T16:41 Test video 2 re-render started: job eb29baa535bd4122bc791db6de37a6bb"
+  "12-12T16:41 Test video 2 re-render started: job eb29baa535bd4122bc791db6de37a6bb",
+  "12-12T16:42 No subtitles in short test = my test page bug (1920 stage in 1280x720 viewport). Fixed test job 547434c4e3c745f2be8edbf60d665a82; test video 2 job eb29baa535bd4122bc791db6de37a6bb pending."
  ]
 }
