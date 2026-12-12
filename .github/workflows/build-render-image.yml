@@ -2,11 +2,11 @@ name: Build render image
 run-name: Build render image ${{ github.ref_name }}
 
 # Builds docker/render/Dockerfile, smoke-tests it, and pushes it to GitHub's container registry.
-# On dev it pushes the tag :dev, on main the tag :latest. Runs when the Dockerfile or this file changes (dev),
-# or by hand (workflow_dispatch, only possible once this file is on main).
+# On dev it pushes the tag :dev, on main the tag :latest. Runs when the Dockerfile or this file changes,
+# or by hand (workflow_dispatch).
 on:
   push:
-    branches: [dev]
+    branches: [dev, main]
     paths:
       - docker/render/**
       - .github/workflows/build-render-image.yml

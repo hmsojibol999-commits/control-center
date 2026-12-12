@@ -13,6 +13,8 @@ Rule for editing: put a line in A only after a real test (say how and when). Unt
 - Runner network is open: api.github.com, api.iconify.design, api.polyhaven.com, api.openverse.org and context7.com answered HTTP 200. kaggle.com and ghcr.io are reachable (404/401 on unauthenticated probes, which is expected).
 - Repo `video_generator` is public: Actions and Pages are free for it. The Worker token is account-wide (it also sees private repos).
 - Project memory: `project_start`, `project_checkpoint`, `project_resume`.
+- Render image (ghcr.io/<owner>/docuvideo-render, ffmpeg + fonts + Chromium) builds in Actions and the sharded render runs inside it (test: build run 49008935740, render run 49009379902 from dev).
+- A sharded render runs from a branch when the workflow is started on that branch (same test, `gh_run_workflow` with ref dev).
 
 ## B. Documented by earlier work, not re-tested on 2026-12-13
 
@@ -27,12 +29,11 @@ Cannot (by design or by the tools):
 - Use a GPU (GitHub runners have none).
 - Command output is trimmed: first 60 and last 200 lines, each cut at 400 characters. Full logs are not kept (planned: workbench-upgrade task 6).
 - `run_command`, `check` and `repo_*` only work on this repo, `video_generator`.
-- The render engine (`scripts/render_html.py`) always runs from `main` (planned: task 4). `render_html` has a `ref` input, but it only chooses where `html_path` is read from.
+- `render_html` uses the engine from `main` unless `engine_ref` is given; `ref` only chooses where `html_path` is read from (`engine_ref` not yet tried through the live tool).
 - Do not put secrets in commands: on a public repo the output sits in a release note for a short time.
 
 Not verified yet (no test done):
 - `gh_create_repo`, `gh_commit` and `gh_run_workflow` on other repos.
-- Building and pushing a Docker image to ghcr.io from Actions.
 - Headless Chromium with WebGL (software rendering) for screenshots.
 - Running Blender, rembg, or the Kaggle API; Context7 free terms; Workers AI free quota.
 - Pages deployment from this repo.
