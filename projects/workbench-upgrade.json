@@ -4,7 +4,7 @@
  "goal": "Turn the DocuVideo MCP into a strong free all-in-one workbench for building videos, websites, 3D models and apps from a phone, with no credit card and no second connector. Make it faster (cache, Docker image, render ref), more visible (full logs, screenshot tool), able to publish (GitHub Pages) and richer (Blender, rembg, free asset APIs, docs lookup, optional Kaggle GPU). Also keep a verified CAPABILITIES.md so new agents trust what exists, and a safety net so work survives any session or limit cutoff. Everything lives in this repo (video_generator), on dev, shipped to main only after check passes. PLANNING ONLY until the user says start: do not write code before that.",
  "status": "active",
  "created": "2026-12-12T18:04:01.968Z",
- "updated": "2026-12-12T18:43:57.919Z",
+ "updated": "2026-12-12T18:45:23.559Z",
  "tasks": [
   {
    "id": 1,
@@ -44,7 +44,7 @@
   {
    "id": 8,
    "title": "screenshot tool: render a URL or repo HTML in headless Chromium (software WebGL) and return a jpg; test with a Three.js scene",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 9,
@@ -113,7 +113,7 @@
   "Shipped tasks 1-7 to main (60d79de). Dev render 49009379902 in image succeeded; video 15.8 s, audio balanced. Task 17 is recurring: repeat after each milestone.",
   "Main deploy verified: command_result grep works, :latest image built. CAPABILITIES.md updated on dev (5dcae64, not yet on main)."
  ],
- "next": "Task 8: screenshot tool (headless Chromium in the render image, software WebGL, returns jpg; test with a Three.js scene). User must refresh the connector to see new tool inputs.",
+ "next": "Task 8: add scripts/screenshot.py + .github/workflows/screenshot.yml (render image) + screenshot tool in cloudflare/worker.ts returning jpg; test from dev with a Three.js scene.",
  "last_sha": "5dcae64d03bd510cdb4489bee39d40a14cbf268f",
  "log": [
   "12-12T18:06 User said start 2026-12-13. Foundation tasks 1-3 in progress.",
