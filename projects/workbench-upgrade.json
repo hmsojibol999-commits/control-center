@@ -1,0 +1,121 @@
+{
+ "slug": "workbench-upgrade",
+ "name": "workbench-upgrade",
+ "goal": "Turn the DocuVideo MCP into a strong free all-in-one workbench for building videos, websites, 3D models and apps from a phone, with no credit card and no second connector. Make it faster (cache, Docker image, render ref), more visible (full logs, screenshot tool), able to publish (GitHub Pages) and richer (Blender, rembg, free asset APIs, docs lookup, optional Kaggle GPU). Also keep a verified CAPABILITIES.md so new agents trust what exists, and a safety net so work survives any session or limit cutoff. Everything lives in this repo (video_generator), on dev, shipped to main only after check passes. PLANNING ONLY until the user says start: do not write code before that.",
+ "status": "active",
+ "created": "2026-12-12T18:04:01.968Z",
+ "updated": "2026-12-12T18:04:01.968Z",
+ "tasks": [
+  {
+   "id": 1,
+   "title": "Write CAPABILITIES.md (verified-only can/cannot list, each line with proof and date); link it from HANDOFF.md and add a one-line pointer in server INSTRUCTIONS",
+   "status": "todo"
+  },
+  {
+   "id": 2,
+   "title": "Verify each capability by a real test before listing it; failed or untested ones go under 'Cannot / not verified' with the error",
+   "status": "todo"
+  },
+  {
+   "id": 3,
+   "title": "Safety net: confirm autoLog records repo_commit, gh_commit and run_command; extend if not; document resume-after-cutoff steps in HANDOFF.md",
+   "status": "todo"
+  },
+  {
+   "id": 4,
+   "title": "Add optional ref input to render-html and sharded workflows and to the render_html tool (default main); test a render from dev",
+   "status": "todo"
+  },
+  {
+   "id": 5,
+   "title": "Add cache: npm to setup-node in ci.yml and claude-exec.yml; measure time saved",
+   "status": "todo"
+  },
+  {
+   "id": 6,
+   "title": "Save the full command log (artifact or claude-state) and add grep/lines options to command_result",
+   "status": "todo"
+  },
+  {
+   "id": 7,
+   "title": "Build a Docker image (ffmpeg, fonts, Chromium, Playwright, Python deps) on GHCR via a workflow; use it in render jobs with a fallback",
+   "status": "todo"
+  },
+  {
+   "id": 8,
+   "title": "screenshot tool: render a URL or repo HTML in headless Chromium (software WebGL) and return a jpg; test with a Three.js scene",
+   "status": "todo"
+  },
+  {
+   "id": 9,
+   "title": "deploy tool/workflow: publish projects/<name>/ to GitHub Pages from this repo; test with a sample page",
+   "status": "todo"
+  },
+  {
+   "id": 10,
+   "title": "Add Blender to the image; headless bpy script to glTF plus preview; test on a small model and record the time",
+   "status": "todo"
+  },
+  {
+   "id": 11,
+   "title": "Add rembg background-removal helper; test on one image",
+   "status": "todo"
+  },
+  {
+   "id": 12,
+   "title": "Free asset helpers inside the worker: Iconify, Poly Haven, Openverse (check licenses and limits first); long docs in list_toolbox, tool text short",
+   "status": "todo"
+  },
+  {
+   "id": 13,
+   "title": "Docs lookup helper (Context7 or official docs) inside the worker if free without an extra connector; otherwise mark not possible",
+   "status": "todo"
+  },
+  {
+   "id": 14,
+   "title": "Optional, last: Kaggle GPU job runner (needs the user's Kaggle token); verify free quota and API before building",
+   "status": "todo"
+  },
+  {
+   "id": 15,
+   "title": "Keep budget.test.ts green; raise a limit only on purpose and note why",
+   "status": "todo"
+  },
+  {
+   "id": 16,
+   "title": "Refresh SETUP.md and HANDOFF.md (token scope, new tools, Pages, Docker); update CAPABILITIES.md as each tool ships",
+   "status": "todo"
+  },
+  {
+   "id": 17,
+   "title": "After each milestone: run check, ship dev to main, tell the user to refresh the connector",
+   "status": "todo"
+  },
+  {
+   "id": 18,
+   "title": "Final report to the user: what shipped, manual steps left (enable Pages once, Kaggle token if used)",
+   "status": "todo"
+  }
+ ],
+ "decisions": [],
+ "next": "Write CAPABILITIES.md (verified-only can/cannot list, each line with proof and date); link it from HANDOFF.md and add a one-line pointer in server INSTRUCTIONS",
+ "last_sha": "66d79cf7a5676b0cda70ae65c4f654f50e40f769",
+ "log": [],
+ "notes": [
+  "User writes Bangla (dictated), phone-only Android Claude app, free account, ONE connector only (this MCP). Reply in simple Bangla. Put all power inside this MCP/worker.",
+  "STATUS: planning done. DO NOT write code until the user explicitly says start. Then work in the background on dev, commit, check, ship; never touch main directly.",
+  "No credit card, no paid or complex signups. Rejected: Oracle VM, Hugging Face Spaces, Colab, R2 storage (user downloads outputs himself). Kaggle GPU only optional and last.",
+  "Everything stays in repo video_generator (public). No new repos. Projects go in projects/<name>/ ; one Pages site per repo, so subfolders. Skip the 'repo' parameter for other repos unless truly needed.",
+  "Verified 2026-12-13: Worker token CAN write .github/workflows on dev (probe commit 41e4754 added, 66d79cf removed). Repo is public, so Actions and Pages are free. No token needed from the user.",
+  "Token is account-wide (sees 5 private repos). run_command output goes into a release note on a public repo for a short time: never put secrets in commands.",
+  "Verified in code: render dispatch uses GH_REF=main and render-html.yml has no ref input; ci/exec have no npm cache; command_result keeps first 60 + last 200 lines, each cut at 400 chars.",
+  "Already exist, do not rebuild: check, ship, wait_render, repo_outline, repo_commit check:true, project tools, autoLog, make_image (Workers AI flux), sharded render, budget.test.ts.",
+  "New tools: keep descriptions short (budget.test.ts), put long guidance in list_toolbox. After a ship, Cloudflare deploys main; the user must refresh the connector if tools changed.",
+  "CAPABILITIES.md rule: list only abilities proven by a real test (tag how and date). Failed or untested go in 'Cannot / not verified' with the error. A new agent trusts the list and re-checks only if in doubt.",
+  "Safety net: checkpoint 'doing' BEFORE each task (exact files + next step) and 'done' AFTER. Keep tasks small. On resume read 'Changed since last checkpoint' first, verify, checkpoint, then continue.",
+  "Blender: take it only if free and not slow; CPU only (Cycles or workbench), export glTF; run inside the Docker image. Web 3D uses Three.js, not Blender.",
+  "Free APIs to wrap inside the worker (no extra connector): Iconify, Poly Haven (CC0), Openverse, Pixabay (key exists), rembg locally, Workers AI. Verify license and limits before use.",
+  "Kaggle GPU (optional): run a script, collect output, machine stops itself; weekly quota (about 30h, unverified); needs the user's account and API token; not real-time.",
+  "Server rules: do all non-render work first, render only last; a render over 2-3 minutes: start once, give job_id, do not poll. Manual steps for the user come last: enable Pages once, Kaggle token if used."
+ ]
+}
