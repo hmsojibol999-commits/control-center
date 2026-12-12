@@ -32,6 +32,17 @@ Poll `check_render` approximately every 30–60 seconds. See [SETUP.md](SETUP.md
 - `src/pipeline.ts` — narration, captions, footage, render, assembly and credits.
 - `scripts/run-workflow-job.mjs` — GitHub Actions render entry point.
 
+## Voice and caption sync (Chatterbox engine)
+
+`scripts/voice_chatterbox.py` makes each voice line in up to 5 takes and keeps the best one:
+
+- Long inner silences are squeezed out (`squeeze_silence`).
+- Takes that drag or babble are rejected (`too_long`), and takes where the speech check hears too little of the text are ranked lower (the render report lists these as `heard only N%`).
+- Per-word times for `FX.captions` (the karaoke highlight) come from forced CTC alignment of the final audio (`ctc_align`), not from a separate transcription.
+- The voice cache key is v3, so older cached lines are not reused.
+
+Render workflows check out `main`, so a change to the voice or render scripts can only be render-tested after it is merged. Very short videos use a single voice shard: `scripts/render_stages.py` accepts it whether it is unpacked into `out/parts/voice-0/` or straight into `out/parts/`.
+
 ## Privacy and costs
 
 For a public repository, workflow logs, Releases, and generated videos are public. Use a private repository for private content, while accounting for the GitHub Actions quota. Do not place API keys or personal data in a video specification. Standard GitHub runner availability and free usage are subject to GitHub's current limits.
