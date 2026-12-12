@@ -11,6 +11,7 @@ import { registerDevTools, runCheck } from "./dev-tools.js";
 import { registerAccountTools } from "./account-tools.js";
 import { registerProjectTools, autoLog, INSTRUCTIONS } from "./project-tools.js";
 import { registerShotTool } from "./shot-tool.js";
+import { registerAssetTool } from "./asset-tool.js";
 
 export { ImageStore };
 
@@ -433,6 +434,7 @@ function buildServer(env: Env, origin: string): McpServer {
   registerRepoTools(server, env, (text) => autoLog(env, text), (branch) => runCheck(env, branch, ["typecheck", "build", "test"], 90));
   registerDevTools(server, env, (text) => autoLog(env, text));
   registerProjectTools(server, env);
+  registerAssetTool(server);
   registerShotTool(server, env, async (apiUrl) => toBase64(await readAsset(env, apiUrl)));
   registerAccountTools(server, env, (text) => autoLog(env, text));
 
