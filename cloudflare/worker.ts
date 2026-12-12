@@ -432,6 +432,7 @@ function buildServer(env: Env, origin: string): McpServer {
   registerRepoTools(server, env, (text) => autoLog(env, text), (branch) => runCheck(env, branch, ["typecheck", "build", "test"], 90));
   registerDevTools(server, env, (text) => autoLog(env, text));
   registerProjectTools(server, env);
+  registerShotTool(server, env, async (apiUrl) => toBase64(await readAsset(env, apiUrl)));
   registerAccountTools(server, env, (text) => autoLog(env, text));
 
   return server;
