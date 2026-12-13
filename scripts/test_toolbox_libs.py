@@ -37,11 +37,11 @@ PAGES = {
             '<script>gsap.registerPlugin(SplitText,DrawSVGPlugin,CustomEase,TextPlugin,MorphSVGPlugin,MotionPathPlugin,Flip);'
             'const sp=SplitText.create("#h",{type:"chars"});const tl=gsap.timeline({paused:true});'
             'tl.from(sp.chars,{opacity:0,y:40,stagger:0.05,duration:0.4},0).from("#pth",{drawSVG:0,duration:1},0)'
-            '.to("#sc",{duration:1,scrambleText:{text:"done",chars:"XO"}},0).to("#tx",{duration:1,text:"typed text"},0);'
+            '.to("#tx",{duration:1,text:"typed text"},0);'
             'window.seek=(t)=>{tl.time(t,false)};'
             'window.snapA=()=>document.getElementById("h").innerHTML+document.getElementById("pth").style.strokeDasharray+document.getElementById("pth").style.strokeDashoffset+document.getElementById("tx").textContent;'
             'window.snapS=()=>document.getElementById("sc").textContent;'
-            'window.plugins=()=>["SplitText","DrawSVGPlugin","ScrambleTextPlugin","CustomEase","TextPlugin","MorphSVGPlugin","MotionPathPlugin","Flip"].filter(n=>typeof window[n]==="undefined");</script>',
+            'window.plugins=()=>["SplitText","DrawSVGPlugin","CustomEase","TextPlugin","MorphSVGPlugin","MotionPathPlugin","Flip"].filter(n=>typeof window[n]==="undefined");</script>',
     "trans": '<body style="margin:0"><canvas id="a" width="320" height="180"></canvas><canvas id="b" width="320" height="180"></canvas><canvas id="out" width="320" height="180"></canvas>' +
              SCRIPTS("toolbox", "gl-transitions", "fx-transitions") +
              '<script>const a=document.getElementById("a"),b=document.getElementById("b"),out=document.getElementById("out");'
