@@ -4,7 +4,7 @@
  "goal": "Turn the DocuVideo MCP into a strong free all-in-one workbench for building videos, websites, 3D models and apps from a phone, with no credit card and no second connector. Make it faster (cache, Docker image, render ref), more visible (full logs, screenshot tool), able to publish (GitHub Pages) and richer (Blender, rembg, free asset APIs, docs lookup, optional Kaggle GPU). Also keep a verified CAPABILITIES.md so new agents trust what exists, and a safety net so work survives any session or limit cutoff. Everything lives in this repo (video_generator), on dev, shipped to main only after check passes. PLANNING ONLY until the user says start: do not write code before that.",
  "status": "active",
  "created": "2026-12-12T18:04:01.968Z",
- "updated": "2026-12-13T02:07:56.669Z",
+ "updated": "2026-12-13T02:08:36.214Z",
  "tasks": [
   {
    "id": 1,
@@ -126,7 +126,6 @@
  "next": "New chat (connector refreshed): kaggle action=status slug=dv-bbbb00000002; kaggle action=quota via the tool. If GPU output OK, mark 14 and 18 done and update CAPABILITIES.md.",
  "last_sha": "7f96d856a397729e06abf217923683487d69f5a8",
  "log": [
-  "12-12T19:10 auto: commit f840b87 to dev: blender: headless demo script (model to glb plus Cycles CPU preview)\n\nCo-Authore",
   "12-12T19:10 auto: run_command 9e938ba8: S=$(date +%s); sudo apt-get update -qq >/dev/null && sudo apt-get install -y -qq --no-install-recomm",
   "12-12T19:12 auto: commit b6b5293 to dev: 3d demo project: model viewer page\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@a",
   "12-12T19:12 auto: run_command d03dcab2: sudo apt-get update -qq >/dev/null && sudo apt-get install -y -qq --no-install-recommends blender py",
@@ -165,7 +164,8 @@
   "12-13T02:02 auto: run_command 635fb8d3: curl -s https://api.github.com/repos/hmsojibol999-commits/video_generator/releases/tags/kaggle-eeee0",
   "12-13T02:02 auto: commit 7f96d85 to dev: capabilities: Kaggle quota and CPU run verified; GPU run still queued at last ch",
   "12-13T02:05 auto: ship dev -> main e47636a",
-  "12-13T02:07 auto: commit e6323ef to dev: capabilities: Kaggle GPU run and kaggle tool verified\n\nCo-Authored-By: Claude So"
+  "12-13T02:07 auto: commit e6323ef to dev: capabilities: Kaggle GPU run and kaggle tool verified\n\nCo-Authored-By: Claude So",
+  "12-13T02:08 auto: commit b7e0b44 to dev: capabilities: engine_ref was tried through the live tool\n\nCo-Authored-By: Claude"
  ],
  "notes": [
   "User writes Bangla (dictated), phone-only Android Claude app, free account, ONE connector only (this MCP). Reply in simple Bangla. Put all power inside this MCP/worker.",
