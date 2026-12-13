@@ -4,7 +4,7 @@
  "goal": "Make the video engine ready before any real or big video test. Parts: (1) loudness auto-fix at render time (too quiet, clipping), (2) live-test screenshot and find_asset (never called yet), (3) re-test render_html, make_image, make_video on small samples, (6) let a run pick the :dev render image. Free only. Real/big video tests come LAST in a later project, not here. Work on dev, ship after check.",
  "status": "active",
  "created": "2026-12-13T06:16:24.341Z",
- "updated": "2026-12-13T06:22:34.849Z",
+ "updated": "2026-12-13T06:28:13.729Z",
  "tasks": [
   {
    "id": 1,
@@ -34,12 +34,12 @@
   {
    "id": 6,
    "title": "Re-test render_html with a small draft (few seconds), then analyze_media on it; record",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 7,
    "title": "Re-test make_image (Workers AI) once, and make_video with a very short clip; record, failures go to C",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 8,
@@ -56,9 +56,10 @@
   "Found: render_html.py mux() ALREADY sets voice -16 LUFS, music -26, final loudnorm -16 TP -1.5 + audio_report (no work needed). Gap is only make_video (src/media.ts addMusic/pipeline.ts): no loudness step. Tasks 2-3 = add levelAudio there + test.",
   "Tasks 2-3 done (c9a7291, check PASS). Filter test job 4e045617 on pink-noise samples: quiet -53.0 LUFS -> -16.3 (peak -1.5); clipping +6.5 dBFS -> -16.0 LUFS (peak -3.3); audio 48000. Not run inside real make_video yet (task 7).",
   "Task 4 done: screenshot OK for url (github pages /hello/, 390px, status 200, no console errors) and repo file (examples/three-test.html 640x360, cube drawn). voice-sample.html fails: needs VOICE injected by render engine; `time` param not verified on a working page. GAPS line needed.",
-  "Task 5 done: find_asset live OK: icon (iconify, 'rocket' 3 svg urls, Apache-2.0), photo ('mountain lake' 3 Wikimedia CC0 urls with sizes), model ('chair' 3 Poly Haven CC0 ids with file-list urls). Urls not downloaded/opened."
+  "Task 5 done: find_asset live OK: icon (iconify, 'rocket' 3 svg urls, Apache-2.0), photo ('mountain lake' 3 Wikimedia CC0 urls with sizes), model ('chair' 3 Poly Haven CC0 ids with file-list urls). Urls not downloaded/opened.",
+  "Task 6 done: render_html draft (job 498d3d17, edge voice, 2 lines, 1080x1920, 5.4 s) -> wait_render done after ~5 waits; report -15.7 LUFS, TP -1.6; analyze_media: script match 13/13, 0 faults, words timed OK; plain first second flagged blurry UNSURE (expected, blank start); music tag 4.3-5.4 s."
  ],
- "next": "Task 6: render_html draft with examples/html/voice-sample.html (html_path, ref dev, engine edge, 2 short voice lines, width 1080 height 1920), wait_render, analyze_media on job_id.",
+ "next": "Task 7: make_image once (preview true), list_presets for the make_video spec, make_video 1 scene ~4 s, check_render, analyze_media; record loudness with new levelAudio (needs dev deploy: make_video runs from main, so levelAudio only shows after ship).",
  "last_sha": "c9a729101565e87ecb5c84961e03e23f887050f3",
  "log": [
   "12-13T06:16 auto: commit c9a7291 to dev: make_video: set final loudness to -16 LUFS / -1.5 dBTP like render_html (task 2)",
