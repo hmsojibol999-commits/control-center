@@ -9,7 +9,7 @@ const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve,
 
 export function registerKaggleTool(server: McpServer, env: RepoEnv): void {
   server.registerTool("kaggle", {
-    description: "Kaggle compute: quota; run a repo .py (gpu optional); status of a run (slug) with output links (public). ~1 min; else call again with job_id.",
+    description: "Kaggle: quota, run a repo .py, status(slug) with public output links. Slow: recall with job_id.",
     inputSchema: {
       action: z.enum(["quota", "run", "status"]).optional(),
       script: z.string().max(300).optional(),
