@@ -4,7 +4,7 @@
  "goal": "Two parts. (A) Fix the GAPS.md items that slowed work: command_result wait option, running-job progress, a way to get an image/file from a run back to Claude, Cloudflare neurons-left check (or say clearly it is not possible). (B) Run the live tests still not proven for analyze_media: music/laughter/applause detection, Cloudflare quota fallback, Worker compare mode (param 'before'). Free only. Work on dev, ship only after check passes. Non-render work first, real renders last.",
  "status": "active",
  "created": "2026-12-13T05:05:34.560Z",
- "updated": "2026-12-13T05:18:37.282Z",
+ "updated": "2026-12-13T05:18:40.768Z",
  "tasks": [
   {
    "id": 1,
@@ -34,12 +34,12 @@
   {
    "id": 6,
    "title": "check on dev, ship Part A, update GAPS.md (remove fixed, keep open)",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 7,
    "title": "LIVE TEST 1: test audio with known music, laughter, applause (ffmpeg lavfi or CC0 clips via find_asset); run analyze_media; record caught/missed/false alarms",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 8,
@@ -65,10 +65,11 @@
  "decisions": [
   "Plan: G1 wait loop in command_result; G2 actions shows step progress; G3 exec workflow uploads $CLAUDE_OUT images (runs from main: ship before live test); G4 needs CF API token, likely not possible.",
   "G1-G3 code on dev (040d6ee, 3d9d200; check PASS): wait_seconds, actions step progress, claude-exec.yml uploads $CLAUDE_OUT images + command_result returns them. Not live-tested: needs ship first (workflow runs from main).",
-  "Task 5: neurons-left not possible now (Worker has only GH_TOKEN, MCP_API_KEY; CF analytics needs token with Account Analytics: Read). Part A shipped main d0203a2. G3 LIVE OK: job 09e09ecc returned gradient.png image + text."
+  "Task 5: neurons-left not possible now (Worker has only GH_TOKEN, MCP_API_KEY; CF analytics needs token with Account Analytics: Read). Part A shipped main d0203a2. G3 LIVE OK: job 09e09ecc returned gradient.png image + text.",
+  "Part A done & live-tested (wait_seconds, actions progress, image return). Docs on dev 01fd972 (docs only; ship together with later work)."
  ],
- "next": "Live-test G1 wait_seconds and G2 actions progress with a new sleep job; then update GAPS.md/CAPABILITIES.md",
- "last_sha": "3d9d2001e8f2f4aa3178ff1e82c9aa640747e3c9",
+ "next": "Task 7: build test audio with music, laughter, applause (find_asset CC0 or lavfi) in run_command; run analyze_media; record numbers",
+ "last_sha": "01fd972cdf8d366caaaea68891013e0000ce1ce5",
  "log": [
   "12-13T05:06 auto: commit bf6c183 to dev: gaps: command_result wait_seconds; actions shows step progress while running (ta",
   "12-13T05:07 auto: commit b3690c2 to dev: gaps: trim tool text to fit budget (tasks 2-3)\n\nCo-Authored-By: Claude Sonnet 5.",
