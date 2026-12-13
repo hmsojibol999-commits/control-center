@@ -4,7 +4,7 @@
  "goal": "Two parts. (A) Fix the GAPS.md items that slowed work: command_result wait option, running-job progress, a way to get an image/file from a run back to Claude, Cloudflare neurons-left check (or say clearly it is not possible). (B) Run the live tests still not proven for analyze_media: music/laughter/applause detection, Cloudflare quota fallback, Worker compare mode (param 'before'). Free only. Work on dev, ship only after check passes. Non-render work first, real renders last.",
  "status": "active",
  "created": "2026-12-13T05:05:34.560Z",
- "updated": "2026-12-13T05:06:16.552Z",
+ "updated": "2026-12-13T05:07:08.073Z",
  "tasks": [
   {
    "id": 1,
@@ -68,7 +68,8 @@
  "next": "Edit cloudflare/repo-tools.ts: command_result wait_seconds + actions step progress; check (budget)",
  "last_sha": "71dc5283d73702166f30752849f43c132d864e74",
  "log": [
-  "12-13T05:06 auto: commit bf6c183 to dev: gaps: command_result wait_seconds; actions shows step progress while running (ta"
+  "12-13T05:06 auto: commit bf6c183 to dev: gaps: command_result wait_seconds; actions shows step progress while running (ta",
+  "12-13T05:07 auto: commit b3690c2 to dev: gaps: trim tool text to fit budget (tasks 2-3)\n\nCo-Authored-By: Claude Sonnet 5."
  ],
  "notes": [
   "User writes/dictates Bangla; reply in simple Bangla, short. Project is active: keep going, no extra questions.",
