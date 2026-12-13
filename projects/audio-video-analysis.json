@@ -4,7 +4,7 @@
  "goal": "PLAN SAVED, NOT STARTED (start only when the user says so). Give the agent a reliable way to check English audio and video by itself: transcript with word times, script match, exact sound measurements, frame and picture checks, with a clear 'unsure' flag instead of guesses. Free only, inside this MCP/repo (video_generator). Work on dev, ship only after check passes.",
  "status": "active",
  "created": "2026-12-13T02:29:07.109Z",
- "updated": "2026-12-13T04:10:55.933Z",
+ "updated": "2026-12-13T04:11:46.276Z",
  "tasks": [
   {
    "id": 1,
@@ -64,7 +64,7 @@
   {
    "id": 12,
    "title": "12. Sound events, free CPU model (YAMNet or PANNs): tag music, laughter, applause, noise with times; low confidence = 'unsure'; no GPU",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 13,
@@ -129,10 +129,11 @@
   "Accuracy (job 9ba9ed32, fallback transcript): 8/8 faults caught, 0 false alarms, 6 unsure (TTS 'wins' heard as 'winds'). Synthetic fixtures only; CF Whisper not in this test. Scripts e69de85.",
   "LIVE OK on render a47d2e90: CF Whisper 41/41, injected 'much' caught with 2nd model. Fixed freeze noise 0.0001 and hyphen/number match (0bed504, main 3f35b9d). Worker fallback path not tested live.",
   "Task 11 verified (job 8ea88fc0): sine 110/220/330 Hz exact, female TTS 197, male 158 Hz; speed unit-tested. scripts/voice_measures.py (1247935).",
-  "Task 12 code on dev (89ced03, scripts/sound_events.py, YAMNet): music/noise/speech+music correct (job cf1973de); synthetic applause/cheer not detected; real Wikimedia samples test = job a7678ee9 (result not read)."
+  "Task 12 code on dev (89ced03, scripts/sound_events.py, YAMNet): music/noise/speech+music correct (job cf1973de); synthetic applause/cheer not detected; real Wikimedia samples test = job a7678ee9 (result not read).",
+  "Task 12 done, limits: real Wikimedia applause detected (0.99, 0.98); 'Clapping hurray' got only weak 'music' (file content not checked); laughter and cheering NOT verified (no good sample). check passed on a69e211."
  ],
- "next": "Read command_result a7678ee9 (rerun if expired; script was /tmp only). Note applause/laughter/cheer result, run check, mark 12 done. Then 13-18, then 9. Ship after 12: dev 1247935+89ced03 not on main.",
- "last_sha": "89ced03b5b1d0fb538cc363aafba84145ea9dc81",
+ "next": "Ship dev (a69e211) to main, then live-test voice+sounds lines in analyze_media. Then tasks 13-18, then 9. In task 18 find real laughter/cheering samples.",
+ "last_sha": "a69e21193670026a472725a63fa4f0583724f685",
  "log": [
   "12-13T03:10 Fallback not yet verified to work: first run crashed (PyAV), re-run job b1d6a8dc pending.",
   "12-13T03:12 auto: commit 3a7fef7 to dev: compare: script match with word alignment, missing/extra/changed with times, uns",
