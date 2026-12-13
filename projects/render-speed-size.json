@@ -4,12 +4,12 @@
  "goal": "Make video renders much faster and the MP4 much smaller with no visible quality loss. Speed up the CPU path on GitHub runners first; use Kaggle GPU only for very heavy, high-quality jobs where CPU would take far too long. Real video test comes after this project.",
  "status": "active",
  "created": "2026-12-13T07:03:33.307Z",
- "updated": "2026-12-13T07:03:33.307Z",
+ "updated": "2026-12-13T07:05:52.343Z",
  "tasks": [
   {
    "id": 1,
    "title": "Baseline: pick fixed test videos (short ~6 s, ~40 s with heavy animation); record time per stage, MB, quality reference",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 2,
@@ -53,14 +53,14 @@
   }
  ],
  "decisions": [],
- "next": "Baseline: pick fixed test videos (short ~6 s, ~40 s with heavy animation); record time per stage, MB, quality reference",
+ "next": "Task 1: choose test pages in examples/, start baseline renders, record job_ids, per-stage times and MB.",
  "last_sha": "5104aa39b6208c16e6d5eff51e3d23a8059fda56",
  "log": [],
  "notes": [
   "User writes Bangla (also in Latin letters); reply simple, short. No guessing; say 'not verified' when unsure.",
-  "DO NOT start work until the user says so (project only written so far).",
+  "User said START on 2026-12-13; do what you judge best.",
   "User rule: quality must not drop; size should be much smaller, done in a smart, planned way.",
-  "User rule: GPU (Kaggle) only when a very high-quality, heavy video would take too long on CPU. Never keep GPU on; it must stop when the job ends.",
+  "User rule: GPU (Kaggle) ONLY for heavy work and only to save time. Never keep GPU on; it must stop when the job ends.",
   "Kaggle GPU for audio still needs the user's yes. Free only: no card, no paid service, no Gemini API.",
   "Keep 1080p, 60 fps and 2x supersampling unless the user agrees otherwise.",
   "Measured: 253 s render had 163 s in 'Initialize containers'; 40 s video = 164 MB; final encode is x264 crf 15 slow (scripts/render_html.py ~line 528).",
