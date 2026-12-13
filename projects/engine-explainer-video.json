@@ -4,7 +4,7 @@
  "goal": "A professional long explainer video (English voice) showing how the whole setup works in the backend: phone + Claude AI, Cloudflare Worker, GitHub repo/Actions/Releases/Pages, Kaggle, voice/image/analysis services: who calls what and how they connect. Told with motion graphics, maps/routes, 3D and pictures, using all of the engine's features.",
  "status": "active",
  "created": "2026-12-13T12:16:55.706Z",
- "updated": "2026-12-13T12:38:26.033Z",
+ "updated": "2026-12-13T12:41:59.269Z",
  "tasks": [
   {
    "id": 1,
@@ -68,7 +68,8 @@
   "12-13T12:35 auto: commit 4809094 to dev: engine-explainer: effects layer for S1,S2; add S3 claude+worker and S4 factory",
   "12-13T12:35 auto: render_html job 9bd4dbb8aafd4d808e2237fc92ef97f6 (preview)",
   "12-13T12:38 auto: commit b12029e to dev: engine-explainer: fix invalid ease in S4, smaller package cube in S3",
-  "12-13T12:38 auto: render_html job 4262a5e44c6949f88a713508c9e385bd (preview)"
+  "12-13T12:38 auto: render_html job 4262a5e44c6949f88a713508c9e385bd (preview)",
+  "12-13T12:41 auto: commit 948da35 to dev: engine-explainer: fix smoke color; add S5 voice and S6 timeline+frames"
  ],
  "notes": [
   "User writes Bangla (also Latin letters); reply simple, short. No guessing; say 'not verified'.",
