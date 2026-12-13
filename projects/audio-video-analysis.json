@@ -4,7 +4,7 @@
  "goal": "PLAN SAVED, NOT STARTED (start only when the user says so). Give the agent a reliable way to check English audio and video by itself: transcript with word times, script match, exact sound measurements, frame and picture checks, with a clear 'unsure' flag instead of guesses. Free only, inside this MCP/repo (video_generator). Work on dev, ship only after check passes.",
  "status": "active",
  "created": "2026-12-13T02:29:07.109Z",
- "updated": "2026-12-13T03:26:06.803Z",
+ "updated": "2026-12-13T03:26:15.184Z",
  "tasks": [
   {
    "id": 1,
@@ -39,7 +39,7 @@
   {
    "id": 7,
    "title": "analyze_media MCP tool: takes a render job_id or https url, returns short report plus images; short description, keep budget test green",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 8,
@@ -95,6 +95,16 @@
    "id": 18,
    "title": "18. Extend the accuracy test (task 8) to tasks 11-16 fixtures; report caught, missed, false alarms with numbers; fix; show the user",
    "status": "todo"
+  },
+  {
+   "id": 19,
+   "title": "7a runner: scripts/analyze_job.py + analyze-media.yml (228d4c5, 375ec72); docker-tested; workflow dispatch test after ship",
+   "status": "todo"
+  },
+  {
+   "id": 20,
+   "title": "7b Worker tool analyze_media (cloudflare/): dispatch, poll release, CF Whisper via env.AI, compare, fallback on failure; budget green; live test after ship",
+   "status": "todo"
   }
  ],
  "decisions": [
@@ -112,10 +122,11 @@
   "Fallback verified (job b1d6a8dc): small.en caught missing 'simple', extra 'really', changed 'hardest', cut 'habit' heard as 'hack'; times within ~0.1 s. Mishear 'wins'->'winds' on 3 files, so match marks 1-2 letter slips unsure (12d04b8).",
   "Second-opinion model: wav2vec2-base-960h (CTC, different family from Whisper, CPU). Added scripts/transcribe_check.py and scripts/compare_cli.mjs (15fe030); torch installed per run, not baked into image.",
   "Real data (f7ad3022): Whisper vs script caught all 4 word faults, 0 false FAULTs; 'wins'->'winds' is UNSURE on every file. wav2vec2 alone gives many false faults (spells by sound), so it only confirms or doubts a Whisper fault (crossCheck b3c4859, 2750214).",
-  "Task 6 verified (job 6627bd7e): all 4 word faults found with times and '2nd model agrees'; 0 false FAULTs; wins/winds only UNSURE. Rule: wav2vec2 only confirms/doubts a Whisper fault."
+  "Task 6 verified (job 6627bd7e): all 4 word faults found with times and '2nd model agrees'; 0 false FAULTs; wins/winds only UNSURE. Rule: wav2vec2 only confirms/doubts a Whisper fault.",
+  "New workflow file cannot be dispatched from dev (404, not on main). Runner scripts are tested via docker in run_command; workflow and Worker are tested after ship. Task 7 split in 7a (runner) and 7b (Worker)."
  ],
- "next": "Task 7: design analyze_media tool. Read cloudflare/worker.ts + project how render jobs return results (release/job_id), tool-text budget in budget.test.ts; decide where CF Whisper runs (only Worker has env.AI).",
- "last_sha": "27502147eec9d0016a83bc83fb2d65e031e6b8c6",
+ "next": "Read command_result ac68d9bf0524412584d7e3b42f12d417 (analyze_job.py: measure, fallback, bad url, image url, bad job_id). Fix errors, then write 7b (cloudflare/analyze-tool.ts).",
+ "last_sha": "375ec720b53879a54d7d22cdf49902ac844d8b23",
  "log": [
   "12-13T02:37 Project started by the user. Working on tasks 1 and 10.",
   "12-13T02:37 auto: run_command 3141380b: set -e",
