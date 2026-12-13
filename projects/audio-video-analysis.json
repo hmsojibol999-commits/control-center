@@ -1,0 +1,70 @@
+{
+ "slug": "audio-video-analysis",
+ "name": "audio-video-analysis",
+ "goal": "PLAN SAVED, NOT STARTED (start only when the user says so). Give the agent a reliable way to check English audio and video by itself: transcript with word times, script match, exact sound measurements, frame and picture checks, with a clear 'unsure' flag instead of guesses. Free only, inside this MCP/repo (video_generator). Work on dev, ship only after check passes.",
+ "status": "active",
+ "created": "2026-12-13T02:29:07.109Z",
+ "updated": "2026-12-13T02:29:07.109Z",
+ "tasks": [
+  {
+   "id": 1,
+   "title": "Read first: CAPABILITIES.md, render report code, faster-whisper use in scripts/voice_chatterbox.py; confirm CF Whisper input size limit and free quota from official docs",
+   "status": "todo"
+  },
+  {
+   "id": 2,
+   "title": "Test fixtures: from one of our renders make copies with known faults (word cut, extra word, long silence, clipping, black part, frozen frame) with an answer list",
+   "status": "todo"
+  },
+  {
+   "id": 3,
+   "title": "scripts/analyze_media.py: ffmpeg measurements without AI (loudness, true peak, silence, clipping, black/frozen frames, duration), plus spectrogram and frame-sheet images",
+   "status": "todo"
+  },
+  {
+   "id": 4,
+   "title": "Primary transcript: Cloudflare Workers AI whisper-large-v3-turbo with word times; split long audio into chunks",
+   "status": "todo"
+  },
+  {
+   "id": 5,
+   "title": "Fallback transcript: faster-whisper on GitHub Actions; switch automatically when the Cloudflare quota or call fails, and say which source was used",
+   "status": "todo"
+  },
+  {
+   "id": 6,
+   "title": "Compare transcript with the script: missing, extra, changed words with times; on doubt re-check with a different model family (e.g. wav2vec2); disagreement = 'unsure'",
+   "status": "todo"
+  },
+  {
+   "id": 7,
+   "title": "analyze_media MCP tool: takes a render job_id or https url, returns short report plus images; short description, keep budget test green",
+   "status": "todo"
+  },
+  {
+   "id": 8,
+   "title": "Accuracy test on the fixtures: record what was caught, missed and falsely flagged; fix; show the user the numbers",
+   "status": "todo"
+  },
+  {
+   "id": 9,
+   "title": "Add rule to server instructions/toolbox: after any audio/video render, run analyze_media before delivering; update CAPABILITIES.md and HANDOFF.md; ship; user refreshes connector",
+   "status": "todo"
+  }
+ ],
+ "decisions": [],
+ "next": "Read first: CAPABILITIES.md, render report code, faster-whisper use in scripts/voice_chatterbox.py; confirm CF Whisper input size limit and free quota from official docs",
+ "last_sha": "b7e0b4455ef0e35d397652d86032743fc7692be3",
+ "log": [],
+ "notes": [
+  "User writes/dictates Bangla; reply in simple Bangla. Plan saved; DO NOT start until the user says so.",
+  "English audio only for now. Bangla audio is out of scope.",
+  "Never spend Kaggle GPU on audio. Only if truly unavoidable AND the user agrees first.",
+  "No Google Gemini API. No credit card, no paid service. User trusts other AI little.",
+  "When audio/video work comes up, run the analysis yourself; do not just say you cannot hear or analyze it.",
+  "Never claim more than measured: state results from the tools; mark doubtful spots 'unsure' with the time so the user can listen.",
+  "Sources order: Cloudflare Whisper, then faster-whisper on GitHub Actions. Exact measurements by ffmpeg.",
+  "Not in this project: phone upload and website/app testing (see later-upload-and-web-testing).",
+  "Work on dev, never main directly. Test before writing to CAPABILITIES.md. Checkpoint each task."
+ ]
+}
