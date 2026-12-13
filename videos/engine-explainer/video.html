@@ -5,7 +5,7 @@ canvas{position:absolute;left:0;top:0}
 .scene{position:absolute;inset:0;z-index:3;display:none}
 .a{position:absolute;box-sizing:border-box}
 .card{background:rgba(20,30,58,.92);border:2px solid #2e4a8f;border-radius:28px;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center}
-#cap{position:absolute;left:160px;right:160px;bottom:54px;z-index:10;text-align:center;font:600 46px 'Manrope',sans-serif;text-shadow:0 3px 14px #000}
+#cap{position:absolute;left:160px;right:160px;bottom:54px;z-index:10;text-align:center;font:600 46px 'Manrope',sans-serif;text-shadow:0 3px 14px #000,0 0 8px #000,0 0 26px #000}
 #chip{position:absolute;right:80px;top:64px;z-index:9;padding:14px 30px;border-radius:40px;background:#ffb703;color:#111;font:700 34px 'JetBrains Mono',monospace}
 </style></head><body>
 <div id="root"></div><div id="chip">JOB 7</div><div id="cap"></div>
@@ -267,9 +267,12 @@ scene('The factory has helpers', { style: 'bokeh', base: '#0d0a1c', colors: ['#6
   const lic = ['source', 'licence'].map((n, m) => mk(el, 500 + m * 500, 620, 420, 150, big(n), 'border-color:#34d399'));
   const second = ['Pixabay', 'Kokoro', 'Remotion'].map((n, m) => mk(el, 200 + m * 560, 330, 400, 240, big(n), 'border-color:#f472b6'));
   const kag = mk(el, 660, 260, 600, 360, FX.icon('bulb', { size: 140, color: '#38bdf8' }) + big('Kaggle'), 'border-color:#38bdf8');
+  const hd = $('<div class="a" style="left:0;top:90px;width:1920px;text-align:center;font:800 100px Sora"></div>', el);
+  FX.sfx(at(0, 'helpers'), 'slide', .2); FX.sfx(at(1, 'libraries'), 'slide', .2);
   FX.sfx(at(0, 'paint'), 'magic', .3); ['icons', 'photos', 'models'].forEach((w) => FX.sfx(at(1, w), 'pop', .25)); FX.sfx(at(1, 'source'), 'stamp', .3); FX.sfx(at(1, 'licence'), 'stamp', .3); ['pixabay', 'kokoro', 'remotion'].forEach((w) => FX.sfx(at(2, w), 'slide', .25)); FX.sfx(at(3, 'kaggle'), 'bubble', .3);
   return (t) => {
     const a = t < st(1) - .1, b = t >= st(1) - .1 && t < st(2) - .1, c = t >= st(2) - .1 && t < st(3) - .1, d = t >= st(3) - .1;
+    show(hd, (a && t >= at(0, 'helpers') && t < at(0, 'cloudflare')) || (b && t >= at(1, 'libraries'))); hd.textContent = a ? 'helpers' : 'Open libraries'; hd.style.top = a ? '420px' : '60px'; pop(hd, t, a ? at(0, 'helpers') : at(1, 'libraries'), 'up');
     show(paint, a && t >= at(0, 'cloudflare')); pop(paint, t, at(0, 'cloudflare'), 'blur', .8); FX.camera(paint.firstChild, t, { at: st(0), dur: 6, from: 1, to: 1.2 });
     FX.maskReveal(paint, t, { at: at(0, 'cloudflare'), dur: 1.2, dir: 'right', soft: 80 });
     lib.forEach((o) => { show(o.c, b); pop(o.c, t, at(1, o.n), 'up'); });
@@ -322,7 +325,7 @@ scene('Everything you just watched', { style: 'bokeh', base: '#05041a', colors: 
   return (t) => {
     const cur = list.filter((o) => t >= o.t).pop(), w = cur?.w, since = cur?.t ?? st(0);
     word.textContent = cur ? cur.txt : ''; pop(word, t, since, 'zoom', .3); FX.chroma(word, t, { at: since, dur: .35, power: 20 });
-    core.style.opacity = w === 'three' || w === 'charts' ? .15 : .75; FX.camera(core.firstChild, t, { at: st(0), dur: Math.max(4, DURATION - st(0)), from: 1, to: 1.35 });
+    core.style.opacity = ['three', 'charts', 'rain', 'snow', 'lightning', 'fire', 'smoke'].includes(w) ? .15 : .55; FX.camera(core.firstChild, t, { at: st(0), dur: Math.max(4, DURATION - st(0)), from: 1, to: 1.35 });
     FX.grade(core, t, { look: w === 'idea' || w === 'system' ? 'warm' : w === 'vision' ? 'cinema' : 'neon', at: since, dur: .4, amount: .8 });
     if (w === 'three' || w === 'cameras') { const cam = FX.d3.orbit(t, { at: st(1), dur: 3, radius: 11, height: 3, turns: .7, target: [0, 0, 0] });
       FX.d3.draw(d3c, t, { camera: cam, lights: [{ dir: [.5, .8, 1], i: 1 }], ambient: .4, objects: FX.d3.ring(8, 4, (m, p) => ({ geo: ['box', 'sphere', 'cone', 'torus'][m % 4], pos: p, rot: [t * 50, t * 70, 0], scale: [.8, .8, .8], mat: { color: ['#22d3ee', '#f59e0b', '#a78bfa', '#f472b6'][m % 4], metal: .5, shine: 40 } })) });
