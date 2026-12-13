@@ -42,6 +42,9 @@ Rule for editing: put a line in A only after a real test (say how and when). Unt
 - `make_video` loudness filter (test job 4e045617, pink noise, filter only): -53.0 to -16.3 LUFS; +6.5 dBFS clipping to -16.0 LUFS, peak -3.3.
 - `:dev` render image pulls and runs (run 0685daf5); `screenshot.yml` started on dev succeeded (run 49077598756). Sharded render, screenshot and analyze-media pick `:dev` on a non-main branch, `:latest` on main (analyze-media on dev not run). In `run_command`, pull `:dev` by name.
 
+- Sharded render speed and size (2026-12-13, one run each, old -> new): 17 s 1080p 741 -> 538 s, 80.6 -> 51.5 MB; 35.8 s vertical 974 -> 591 s, 138.5 -> 81.3 MB (CRF 18, 2.5 s chunks, all 4 cores). SSIM new vs old mean 0.975, min 0.959, no dip at chunk joins. A 6 s voice video: 115 s when the line is cached, 252-287 s with a new line. A prebuilt voice image gave no gain (252 -> 268 s).
+- Chromium frame probe (`scripts/kaggle_gpu_probe.py`, one run, small test page), s/frame with swiftshader / egl / vulkan flags: GitHub runner 1.13 / 0.55 / 0.56, Kaggle CPU 1.78 / 1.16 / 0.83. No GPU was used in these (all software renderers).
+
 ## B. Documented by earlier work, not re-tested on 2026-12-13
 
 - `check_render`, `list_toolbox`, `list_presets`, sharded render workflow with fallback to the single-runner workflow.
@@ -57,7 +60,10 @@ Weak or unreliable (measured 2026-12-13):
 - Whisper writes words such as 'Thank you.' over applause or music. Words inside applause, music, cheering or laughter now get an 'UNSURE words' line (code e5bbad2; live test 2026-12-13 passed, see A).
 - From a runner: api.openverse.org answers a Cloudflare challenge (403) now; commons.wikimedia.org upload files answer 429 unless you wait between downloads.
 
+Kaggle GPU for frames: speed NOT measured (2026-12-13 the probe stayed QUEUED over 20 min; paused by the user).
+
 Cannot (by design or by the tools):
+- `run_command` with `commit_message` could not push a change to `.github/workflows/` (run fe1d1728); use `repo_commit`.
 - Show Cloudflare neurons left today: the Worker has no Cloudflare API token (only `GH_TOKEN`, `MCP_API_KEY`).
 - Write to `main` directly (lock in the tools; only `ship` merges).
 - Turn on GitHub Pages or change repo settings (no tool for it; the user does it once in the repo settings).
