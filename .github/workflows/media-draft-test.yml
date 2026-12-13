@@ -80,8 +80,42 @@ jobs:
           cat "$R"
           { echo "report<<EOF_REPORT"; cat "$R"; echo "EOF_REPORT"; } >> "$GITHUB_OUTPUT"
 
+  script_test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      report: ${{ steps.t.outputs.report }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - id: t
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -u
+          R=/tmp/r3.txt; : > "$R"
+          dd if=/dev/urandom of="/tmp/my clip (1).mp4" bs=1M count=20 status=none
+          dd if=/dev/urandom of=/tmp/photo.jpg bs=1K count=300 status=none
+          SHA=$(sha256sum "/tmp/my clip (1).mp4" | cut -d' ' -f1)
+          OUT=$(bash scripts/termux_upload.sh "/tmp/my clip (1).mp4" /tmp/photo.jpg 2>&1) || echo "termux_upload.sh exit code: $?" >> "$R"
+          echo "$OUT" | tail -n 4 >> "$R"
+          MID=$(echo "$OUT" | sed -n 's/^MEDIA_ID=//p')
+          echo "script gave id: ${MID:-NONE}" >> "$R"
+          python3 scripts/media_fetch.py list >> "$R" 2>&1 || echo "list failed" >> "$R"
+          mkdir -p /tmp/got
+          python3 scripts/media_fetch.py get "$MID" /tmp/got >> "$R" 2>&1 || echo "get failed" >> "$R"
+          GOT=$(sha256sum /tmp/got/my_clip__1_.mp4 2>/dev/null | cut -d' ' -f1 || true)
+          if [ "$GOT" = "$SHA" ]; then echo "checksum of sanitized file name my_clip__1_.mp4: MATCH" >> "$R"; else echo "checksum: DIFFERENT or file missing" >> "$R"; fi
+          python3 scripts/media_fetch.py prune 36500 >> "$R" 2>&1 || true
+          python3 scripts/media_fetch.py delete "$MID" >> "$R" 2>&1 || true
+          python3 scripts/media_fetch.py list >> "$R" 2>&1 || true
+          cat "$R"
+          { echo "report<<EOF_REPORT"; cat "$R"; echo "EOF_REPORT"; } >> "$GITHUB_OUTPUT"
+
   read_only:
-    needs: [upload, download_write]
+    needs: [upload, download_write, script_test]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
@@ -92,9 +126,11 @@ jobs:
           TAG: ${{ needs.upload.outputs.tag }}
           REPORT_UP: ${{ needs.upload.outputs.report }}
           REPORT_DL: ${{ needs.download_write.outputs.report }}
+          REPORT_SCRIPT: ${{ needs.script_test.outputs.report }}
         run: |
           echo "=== upload job ==="; echo "$REPORT_UP"
           echo "=== contents:write download job ==="; echo "$REPORT_DL"
+          echo "=== termux_upload.sh + media_fetch.py job ==="; echo "$REPORT_SCRIPT"
           echo "=== contents:read job ==="
           ID=$(gh api "repos/$GITHUB_REPOSITORY/releases" --paginate --jq ".[] | select(.tag_name==\"$TAG\") | .id" || true)
           echo "contents:read job sees draft: ${ID:-NO}"

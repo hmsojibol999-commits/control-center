@@ -102,20 +102,18 @@ def scene_cuts(path):
 
 
 def pick_times(duration, cuts):
-    times = {0.3 if duration > 0.6 else 0.0}
-    for c in cuts:
-        times.add(round(c + 0.15, 2))
-    slots = max(MAX_FRAMES - len(times), 0)
-    for i in range(1, slots + 1):
-        times.add(round(duration * i / (slots + 1), 2))
-    picked = []
-    for t in sorted(times):
-        if t < duration - 0.05 and (not picked or t - picked[-1] >= 1.0):
+    first = 0.3 if duration > 0.6 else 0.0
+    after = [round(c + 0.15, 2) for c in cuts if c + 0.15 < duration - 0.05]
+    if len(after) > MAX_FRAMES - 1:  # too many cuts: take them evenly
+        step = len(after) / (MAX_FRAMES - 1)
+        after = [after[int(i * step)] for i in range(MAX_FRAMES - 1)]
+    picked = [first] + after
+    fill = MAX_FRAMES - len(picked)
+    for i in range(1, fill + 1):
+        t = round(duration * i / (fill + 1), 2)
+        if t < duration - 0.05 and all(abs(t - p) >= 1.0 for p in picked):
             picked.append(t)
-    if len(picked) > MAX_FRAMES:
-        step = len(picked) / MAX_FRAMES
-        picked = [picked[int(i * step)] for i in range(MAX_FRAMES)]
-    return picked
+    return sorted(picked)
 
 
 def contact_sheet(thumbs, out_path):
