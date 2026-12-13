@@ -14,6 +14,7 @@ from pathlib import Path
 
 import numpy as np
 
+import sound_events
 import voice_measures
 
 SR = 48000
@@ -91,8 +92,8 @@ def frozen_spans(path, duration):
     return [{"start": round(s, 2), "end": round(e, 2)} for s, e in zip(starts, ends)]
 
 
-def decode(path):
-    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-vn", "-f", "s16le", "-ac", "1", "-ar", str(SR), "-"],
+def decode(path, rate=SR):
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-vn", "-f", "s16le", "-ac", "1", "-ar", str(rate), "-"],
                          capture_output=True, check=True).stdout
     return np.frombuffer(raw, np.int16)
 
@@ -194,6 +195,10 @@ def text_of(report):
     lines.append(f"silences of {SILENCE_MIN} s or more: {len(report['silence'])}")
     if report.get("voice"):
         lines.append(voice_measures.text_of(report["voice"]))
+    if "sounds" in report:
+        lines.append(sound_events.text_of(report["sounds"]))
+    elif report.get("sounds_error"):
+        lines.append(f"sounds: not checked ({report['sounds_error']})")
     lines.append("FINDINGS:" if report["findings"] else "FINDINGS: none")
     lines += [f"- {f['text']}" for f in report["findings"]]
     lines.append("images: " + ", ".join(report["images"]))
@@ -214,7 +219,12 @@ def analyze(path, outdir, frames=12):
         report["silence"] = silences(path, dur)
         samples = decode(path)
         report["clipping"] = clipping(samples)
-        report["voice"] = voice_measures.measure(samples[::SR // voice_measures.SR].astype(np.float32) / 32768)
+        low = decode(path, voice_measures.SR).astype(np.float32) / 32768
+        report["voice"] = voice_measures.measure(low)
+        try:
+            report["sounds"] = sound_events.detect(low)
+        except Exception as error:  # reported as not run, never as 'nothing found'
+            report["sounds_error"] = f"{type(error).__name__}: {error}"[:200]
     else:
         report["clipping"] = clipping(np.array([], np.int16))
     if info["video"]:
