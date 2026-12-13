@@ -2,14 +2,14 @@
  "slug": "dummy-memory-test",
  "name": "dummy-memory-test",
  "goal": "Dummy test of plan and report fields. Delete after the test.",
- "status": "active",
+ "status": "done",
  "created": "2026-12-13T15:56:30.216Z",
- "updated": "2026-12-13T15:56:37.857Z",
+ "updated": "2026-12-13T15:56:45.463Z",
  "tasks": [
   {
    "id": 1,
    "title": "Check plan and report show in resume",
-   "status": "doing"
+   "status": "done"
   }
  ],
  "decisions": [],
