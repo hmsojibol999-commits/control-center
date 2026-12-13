@@ -13,7 +13,7 @@ After `project_resume`, open your first reply with one short line: who the user 
 ## 1. First steps, every session
 
 1. Call `project_resume` (plan, progress, session notes, next step, CI). Read SESSION NOTES first and follow them.
-2. In ONE `repo_read` call (ref dev) read `PROFILE.md`, `RULES.md`, `CAPABILITIES.md`, `HANDOFF.md`, `GAPS.md`, `WAITING.md`, `WEAK_POINTS.md`. PROFILE.md says who the user is and how to talk to him.
+2. In ONE `repo_read` call (ref dev) read `PROFILE.md`, `RULES.md`, `CAPABILITIES.md`, `HANDOFF.md`, `GAPS.md`, `WAITING.md`, `WEAK_POINTS.md`, and read `GOAL.md` (why this MCP exists: keep growing with ready-made parts, never templates). PROFILE.md says who the user is and how to talk to him.
 3. If resume shows `Changed since last checkpoint` or `auto:` log lines, the last agent stopped before saving. Verify those changes (check, or read the files), checkpoint them, then go on. Never redo what commits already hold.
 
 ## 2. Use every power

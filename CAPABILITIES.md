@@ -45,6 +45,8 @@ Rule for editing: put a line in A only after a real test (say how and when). Unt
 - Sharded render speed and size (2026-12-13, one run each, old -> new): 17 s 1080p 741 -> 538 s, 80.6 -> 51.5 MB; 35.8 s vertical 974 -> 591 s, 138.5 -> 81.3 MB (CRF 18, 2.5 s chunks, all 4 cores). SSIM new vs old mean 0.975, min 0.959, no dip at chunk joins. A 6 s voice video: 115 s when the line is cached, 252-287 s with a new line. A prebuilt voice image gave no gain (252 -> 268 s).
 - Chromium frame probe (`scripts/kaggle_gpu_probe.py`, one run, small test page), s/frame with swiftshader / egl / vulkan flags: GitHub runner 1.13 / 0.55 / 0.56, Kaggle CPU 1.78 / 1.16 / 0.83. No GPU was used in these (all software renderers).
 
+- Toolbox batch 1 real render (2026-12-13, `render_html` preview, `engine_ref` dev, job 9dd2c5d3, `examples/libs-test.html`, 1280x720): lib/*.js were served in the real render path; SplitText chars, DrawSVG curve, Lottie square and the gl-transitions crosswarp A to B all showed in the frames. Not verified: MorphSVG, MotionPath, Flip, CustomEase; full video render (preview only).
+
 ## B. Documented by earlier work, not re-tested on 2026-12-13
 
 - `check_render`, `list_toolbox`, `list_presets`, sharded render workflow with fallback to the single-runner workflow.

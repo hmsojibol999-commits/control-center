@@ -50,7 +50,7 @@ jobs:
               b.close()
           PY
           docker run --rm -v "$RUNNER_TEMP/smoke.py:/smoke.py:ro" "ghcr.io/$OWNER/docuvideo-render:test" \
-            bash -c 'ffmpeg -version | head -1; python --version; ls "$GSAP_JS"; python /smoke.py'
+            bash -c 'ffmpeg -version | head -1; python --version; ls "$GSAP_JS" "$LIBS_DIR/gsap/dist/SplitText.min.js" "$LIBS_DIR/lottie-web/build/player/lottie.min.js" "$LIBS_DIR/gl-transitions/gl-transitions.js"; python /smoke.py'
 
       - name: Push image
         env:

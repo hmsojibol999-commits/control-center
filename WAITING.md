@@ -7,6 +7,8 @@ Rule for agents: when the user says he will do a project, add its name and one l
 
 - Kaggle GPU rendering for frames (earlier plan, tasks 7-8). Paused by the user: a GPU probe stayed queued over 20 min on 2026-12-13, speed not measured. Source: HANDOFF.md, CAPABILITIES.md C.
 - `later-upload-and-web-testing`: let a file from the user's phone reach the MCP, and test web pages that need voice. Planned earlier. Source: GAPS.md, HANDOFF.md.
+- `voice-research`: research Claude's voice (added by the user 2026-12-13; next project, not started).
+- `skills-addition`: add Claude's skills (added by the user 2026-12-13; next project, not started).
 
 ## Note
 
