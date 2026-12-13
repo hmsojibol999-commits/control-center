@@ -4,7 +4,7 @@
  "goal": "Make every new Claude session (any Gmail account, free limit) start with full context: who Sajib is, how he likes replies, the work rules, the project plan, progress report and last-session notes. 3 memory layers kept on the server: PROFILE (user), PROJECT (plan + explanation + progress report), SESSION (checkpoint notes). Two project types: normal (this repo, dev) and new-repo (separate repo). Agents also log shortcomings in GAPS.md. Keep INSTRUCTIONS small (budget test); details go in files.",
  "status": "active",
  "created": "2026-12-13T15:40:32.120Z",
- "updated": "2026-12-13T15:40:52.573Z",
+ "updated": "2026-12-13T15:42:34.895Z",
  "tasks": [
   {
    "id": 1,
@@ -14,7 +14,7 @@
   {
    "id": 2,
    "title": "Define 2 project types (normal, new-repo) and their rules in RULES.md; default is normal",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 3,
@@ -50,12 +50,17 @@
    "id": 9,
    "title": "Test with a dummy project across a session change; check, ship, tell user to refresh the connector",
    "status": "todo"
+  },
+  {
+   "id": 10,
+   "title": "WAITING.md: waiting notebook of projects the user plans but has not started; agent adds a name when user says 'I will do this project' (never starts it); move earlier pending items here",
+   "status": "todo"
   }
  ],
  "decisions": [
   "PROFILE.md committed on dev (68cf698). Not yet linked from project_resume/RULES.md (tasks 2 and 4)."
  ],
- "next": "Task 2: add project types (normal / new-repo) and GAPS rule to RULES.md; read RULES.md section 3 first.",
+ "next": "One commit to dev: RULES.md (read PROFILE+WAITING first, 2 project types, waiting-list rule, stronger GAPS rule) + new WAITING.md. Then checkpoint tasks 2, 5(rule part), 10.",
  "last_sha": "68cf698462f5a07d766e3a81f162b42e3504724a",
  "log": [
   "12-13T15:40 Task 1: writing PROFILE.md",
@@ -68,8 +73,9 @@
   "3 layers: PROFILE (user), PROJECT (plan, explanation, report), SESSION (checkpoint notes).",
   "2 project types: normal (default, this repo, dev) and 'new repo project' (separate repo; never done before; gh_create_repo/gh_commit on other repos not verified).",
   "Agents must log shortcomings/missing powers in GAPS.md; user makes separate projects from them later.",
-  "User will paste more of his old rules later; add them in, do not lose them.",
+  "NEW: WAITING.md = waiting list of planned projects. When user says 'I will do project X', agent only adds the name there; does NOT start it. Old pending items go there too.",
+  "User will paste more of his old rules and waiting projects later; add them in, do not lose them.",
   "Final deliverable: small notebook note for the user. Work only on dev; ship after check; user refreshes connector after ship.",
-  "Task 1 done: PROFILE.md on dev (68cf698). Tool repo_commit not loaded in chat; gh_commit (repo video_generator, branch dev) works."
+  "Task 1 done: PROFILE.md on dev (68cf698). repo_commit not loaded in chat; gh_commit (repo video_generator, branch dev) works."
  ]
 }
