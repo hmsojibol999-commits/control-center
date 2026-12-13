@@ -4,7 +4,7 @@
  "goal": "Two parts. (A) Fix the GAPS.md items that slowed work: command_result wait option, running-job progress, a way to get an image/file from a run back to Claude, Cloudflare neurons-left check (or say clearly it is not possible). (B) Run the live tests still not proven for analyze_media: music/laughter/applause detection, Cloudflare quota fallback, Worker compare mode (param 'before'). Free only. Work on dev, ship only after check passes. Non-render work first, real renders last.",
  "status": "active",
  "created": "2026-12-13T05:05:34.560Z",
- "updated": "2026-12-13T05:25:01.679Z",
+ "updated": "2026-12-13T05:30:33.115Z",
  "tasks": [
   {
    "id": 1,
@@ -39,12 +39,12 @@
   {
    "id": 7,
    "title": "LIVE TEST 1: test audio with known music, laughter, applause (ffmpeg lavfi or CC0 clips via find_asset); run analyze_media; record caught/missed/false alarms",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 8,
    "title": "LIVE TEST 2: Worker compare mode (param 'before') with two files with planted differences; record result",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 9,
@@ -67,9 +67,10 @@
   "G1-G3 code on dev (040d6ee, 3d9d200; check PASS): wait_seconds, actions step progress, claude-exec.yml uploads $CLAUDE_OUT images + command_result returns them. Not live-tested: needs ship first (workflow runs from main).",
   "Task 5: neurons-left not possible now (Worker has only GH_TOKEN, MCP_API_KEY; CF analytics needs token with Account Analytics: Read). Part A shipped main d0203a2. G3 LIVE OK: job 09e09ecc returned gradient.png image + text.",
   "Part A done & live-tested (wait_seconds, actions progress, image return). Docs on dev 01fd972 (docs only; ship together with later work).",
-  "Test1 first run (sound_events direct, freesound CC0 clips, job 007c829e): music CAUGHT, applause CAUGHT, noise CAUGHT, speech control clean, laughter MISSED (1 clip, rms 0.022). Checking top YAMNet classes for laughter clips next."
+  "Test1 first run (sound_events direct, freesound CC0 clips, job 007c829e): music CAUGHT, applause CAUGHT, noise CAUGHT, speech control clean, laughter MISSED (1 clip, rms 0.022). Checking top YAMNet classes for laughter clips next.",
+  "Test1: Worker urls: applause, music, laughter all detected. 48 s mix: music/applause/noise caught, speech clean, gaps clean, laughter missed. 5 laugh clips: sure 1/5. Whisper says 'Thank you.' on applause/music, 'he he' loops on laughter, no UNSURE."
  ],
- "next": "Diagnose laughter: print top classes for 4 CC0 laughter clips; GROUPS may need Giggle/Chuckle/Belly laugh",
+ "next": "Task 8: Worker compare (url + before) and same-vs-same control; then task 9",
  "last_sha": "01fd972cdf8d366caaaea68891013e0000ce1ce5",
  "log": [
   "12-13T05:06 auto: commit bf6c183 to dev: gaps: command_result wait_seconds; actions shows step progress while running (ta",
