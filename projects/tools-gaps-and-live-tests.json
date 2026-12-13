@@ -4,7 +4,7 @@
  "goal": "Two parts. (A) Fix the GAPS.md items that slowed work: command_result wait option, running-job progress, a way to get an image/file from a run back to Claude, Cloudflare neurons-left check (or say clearly it is not possible). (B) Run the live tests still not proven for analyze_media: music/laughter/applause detection, Cloudflare quota fallback, Worker compare mode (param 'before'). Free only. Work on dev, ship only after check passes. Non-render work first, real renders last.",
  "status": "active",
  "created": "2026-12-13T05:05:34.560Z",
- "updated": "2026-12-13T05:10:06.829Z",
+ "updated": "2026-12-13T05:16:47.894Z",
  "tasks": [
   {
    "id": 1,
@@ -29,12 +29,12 @@
   {
    "id": 5,
    "title": "GAP 4: Cloudflare neurons left today: check if API/token allows it; if yes add small output; if not, write 'not possible' in CAPABILITIES C",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 6,
    "title": "check on dev, ship Part A, update GAPS.md (remove fixed, keep open)",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 7,
@@ -64,9 +64,10 @@
  ],
  "decisions": [
   "Plan: G1 wait loop in command_result; G2 actions shows step progress; G3 exec workflow uploads $CLAUDE_OUT images (runs from main: ship before live test); G4 needs CF API token, likely not possible.",
-  "G1-G3 code on dev (040d6ee, 3d9d200; check PASS): wait_seconds, actions step progress, claude-exec.yml uploads $CLAUDE_OUT images + command_result returns them. Not live-tested: needs ship first (workflow runs from main)."
+  "G1-G3 code on dev (040d6ee, 3d9d200; check PASS): wait_seconds, actions step progress, claude-exec.yml uploads $CLAUDE_OUT images + command_result returns them. Not live-tested: needs ship first (workflow runs from main).",
+  "Task 5: neurons-left not possible now (Worker has only GH_TOKEN, MCP_API_KEY; CF analytics needs token with Account Analytics: Read). Part A shipped main d0203a2. G3 LIVE OK: job 09e09ecc returned gradient.png image + text."
  ],
- "next": "Task 5: check Worker env/secrets and CF docs for a neurons-left API; then ship Part A and live-test G1-G3",
+ "next": "Live-test G1 wait_seconds and G2 actions progress with a new sleep job; then update GAPS.md/CAPABILITIES.md",
  "last_sha": "3d9d2001e8f2f4aa3178ff1e82c9aa640747e3c9",
  "log": [
   "12-13T05:06 auto: commit bf6c183 to dev: gaps: command_result wait_seconds; actions shows step progress while running (ta",
