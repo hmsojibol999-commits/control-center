@@ -28,7 +28,7 @@ The lock is in the tools, not in GitHub itself: the repository owner can still e
 - `find_asset`: icons, CC0 photos, Poly Haven assets (`cloudflare/asset-tool.ts`).
 - Websites: put files in `projects/<name>/`, then `ship`; `pages.yml` publishes them (public).
 - Blender and background removal run on demand in `run_command` (see `CAPABILITIES.md`; `scripts/blender_demo.py`, `scripts/remove_bg.py`).
-- Render image: `docker/render/Dockerfile`, built by `build-render-image.yml` (`:dev` and `:latest`); render jobs install the slow way if it is missing.
+- Render image: `docker/render/Dockerfile`, built by `build-render-image.yml` (`:dev` and `:latest`); sharded render, screenshot and analyze-media use `:dev` when the workflow runs on a non-main branch; jobs install the slow way if the image is missing. `:dev` is rebuilt only when `docker/render/**` or the build workflow changes on dev.
 - `command_result` takes `grep`/`tail`/`head`; `render_html` takes `engine_ref`.
 
 ## Audio/video check (project `audio-video-analysis`)

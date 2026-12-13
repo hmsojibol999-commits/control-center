@@ -36,7 +36,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           OWNER="${GITHUB_REPOSITORY_OWNER,,}"
-          IMAGE="ghcr.io/$OWNER/docuvideo-render:latest"
+          TAG=latest; [ "$GITHUB_REF_NAME" = main ] || TAG=dev
+          IMAGE="ghcr.io/$OWNER/docuvideo-render:$TAG"
           echo "image=$IMAGE" >> "$GITHUB_OUTPUT"
           echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin > /dev/null 2>&1 || true
           if docker manifest inspect "$IMAGE" > /dev/null 2>&1; then echo "ok=true" >> "$GITHUB_OUTPUT"; else echo "ok=false" >> "$GITHUB_OUTPUT"; fi
