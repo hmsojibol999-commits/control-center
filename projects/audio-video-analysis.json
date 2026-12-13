@@ -2,9 +2,9 @@
  "slug": "audio-video-analysis",
  "name": "audio-video-analysis",
  "goal": "PLAN SAVED, NOT STARTED (start only when the user says so). Give the agent a reliable way to check English audio and video by itself: transcript with word times, script match, exact sound measurements, frame and picture checks, with a clear 'unsure' flag instead of guesses. Free only, inside this MCP/repo (video_generator). Work on dev, ship only after check passes.",
- "status": "active",
+ "status": "done",
  "created": "2026-12-13T02:29:07.109Z",
- "updated": "2026-12-13T05:00:56.570Z",
+ "updated": "2026-12-13T05:01:02.122Z",
  "tasks": [
   {
    "id": 1,
@@ -49,7 +49,7 @@
   {
    "id": 9,
    "title": "Add rule to server instructions/toolbox: after any audio/video render, run analyze_media before delivering; update CAPABILITIES.md and HANDOFF.md; ship; user refreshes connector",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 10,
@@ -108,7 +108,6 @@
   }
  ],
  "decisions": [
-  "Fixture verify uses silence d=1.5 (same as LONG_SILENCE in analyze_media) because base speech has natural 1.1 s pauses; freeze inside a black span counts as the same fault.",
   "Fixtures verified: all 9 files OK with plain ffmpeg detectors (job 4b199254, commit 0277935).",
   "analyze_media run 1: silence, black, frozen, clipping caught. False alarms (0.93 s end silence, black shown as frozen) fixed in 50dabd4.",
   "Task 3 verified (job 598ad0ea): clean files show only 'quiet'; long silence, black, frozen, clipping all caught, no repeats.",
@@ -137,10 +136,11 @@
   "Task 15 verified on runner (job 6c873669): both planted word changes and picture 3-5 s found; same file gave 0 differences. Worker 'before' param not live-tested.",
   "Task 16 verified on runner (job 8ced855d): blur 3-5, black 7-8.04, sound on black, scene cuts, problems.jpg made; clean file only 'quiet'. problems.jpg content not viewed; Worker not live-tested.",
   "Task 17 verified on runner (job a706c200): unreadable file, 20 min limit and 8 min compare limit give clear errors. Temp releases already deleted after reading and after 1 h.",
-  "Task 18 run 04400f75: caught 16/16, false alarms 1/9 (plain slide flagged 'may be blurry or plain', UNSURE). Kept as known limit, no threshold tuning on one sample. Not covered: music/laughter/applause, Worker."
+  "Task 18 run 04400f75: caught 16/16, false alarms 1/9 (plain slide flagged 'may be blurry or plain', UNSURE). Kept as known limit, no threshold tuning on one sample. Not covered: music/laughter/applause, Worker.",
+  "Task 9 done: rule in INSTRUCTIONS (project-tools.ts), budget 3_700→3_900, CAPABILITIES.md + HANDOFF.md updated; check PASS; shipped main 8fc8ac7."
  ],
- "next": "Edit INSTRUCTIONS (budget!), docs, check, ship",
- "last_sha": "88e6db5c6e62847d6f660e7c96aa443c43653a69",
+ "next": "Project complete. Optional (not proven live): music/laughter detection, Worker quota fallback, Worker 'before' compare.",
+ "last_sha": "71dc5283d73702166f30752849f43c132d864e74",
  "log": [
   "12-13T04:07 auto: run_command a7678ee9: (which ffmpeg || sudo apt-get install -y -qq ffmpeg || (sudo apt-get update -qq && sudo apt-get inst",
   "12-13T04:10 auto: commit a69e211 to dev: docs: analyze_media facts in CAPABILITIES.md and HANDOFF.md\n\nCo-Authored-By: Cla",
@@ -184,17 +184,16 @@
   "12-13T05:00 auto: ship dev -> main 8fc8ac7"
  ],
  "notes": [
-  "User writes/dictates Bangla; reply in simple Bangla, short (latest chat messages were in English: follow the user's current language). Project is active: keep going, no extra questions.",
-  "User wants no guessing: check repo and tools first; say 'not verified' when unsure. Never claim more than measured.",
-  "Read RULES.md, CAPABILITIES.md, HANDOFF.md, GAPS.md at start and use every MCP power.",
-  "Missing tool noticed while working: one short line in GAPS.md; do not build unless asked.",
-  "English audio only. Free only: no card, no paid service, no Gemini API, never Kaggle GPU for audio without user's yes.",
-  "Order: tasks 10-18 (user added) before task 9. Work on dev; check before ship; after ship the user refreshes the connector if tools changed.",
+  "User writes/dictates Bangla; reply in simple Bangla, short (follow the user's current language). No extra questions.",
+  "No guessing: say 'not verified' when unsure. Never claim more than measured.",
+  "Read RULES.md, CAPABILITIES.md, HANDOFF.md, GAPS.md at start.",
+  "Missing tool noticed: one short line in GAPS.md; do not build unless asked.",
+  "English audio only. Free only: no card, no paid service, no Gemini API, no Kaggle GPU for audio without user's yes.",
   "Not in project: phone upload and website/app testing.",
-  "Not proven live: music/laughter detection, Worker quota fallback, compare mode via Worker (param 'before').",
+  "Not proven live: music/laughter detection, Worker quota fallback, compare via Worker (param 'before').",
   "analyze_media needs the full 32-hex job_id.",
-  "Build test files with ffmpeg lavfi in run_command (python setup, apt ffmpeg, pip numpy ai-edge-litert); make_fixtures.py fails on a plain runner.",
-  "Tool text budget is at 19.5k limit: any new tool text needs trimming.",
-  "End git commit messages with: Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>."
+  "Tool text budget: tool text 19.5k, INSTRUCTIONS 3.9k.",
+  "End git commit messages with: Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>.",
+  "Project done and shipped (main 8fc8ac7): user refreshes the connector."
  ]
 }
