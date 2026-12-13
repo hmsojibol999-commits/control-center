@@ -4,7 +4,7 @@
  "goal": "PLAN SAVED, NOT STARTED (start only when the user says so). Give the agent a reliable way to check English audio and video by itself: transcript with word times, script match, exact sound measurements, frame and picture checks, with a clear 'unsure' flag instead of guesses. Free only, inside this MCP/repo (video_generator). Work on dev, ship only after check passes.",
  "status": "active",
  "created": "2026-12-13T02:29:07.109Z",
- "updated": "2026-12-13T04:54:49.819Z",
+ "updated": "2026-12-13T04:54:53.272Z",
  "tasks": [
   {
    "id": 1,
@@ -142,7 +142,6 @@
  "next": "Ship 17; task 18: scripts/accuracy_extra.py with fixtures for tasks 11-16 plus clean controls",
  "last_sha": "6ff0e0569727e8f4563e4dbd07bd6c35b960b9a0",
  "log": [
-  "12-13T03:52 auto: commit 0bed504 to dev: analyze: stricter freeze threshold (slow motion graphics are not frozen); script",
   "12-13T03:53 auto: ship dev -> main 3f35b9d",
   "12-13T04:02 auto: commit 1247935 to dev: analyze: voice measures (task 11): pitch, pauses, energy (numpy) and speech spee",
   "12-13T04:03 auto: run_command 8ea88fc0: (which ffmpeg || sudo apt-get install -y -qq ffmpeg || (sudo apt-get update -qq && sudo apt-get inst",
@@ -181,7 +180,8 @@
   "12-13T04:51 auto: ship dev -> main 748d931",
   "12-13T04:51 auto: commit 6ff0e05 to dev: analyze: clear errors and compare length limit (task 17)\n\nCo-Authored-By: Claude",
   "12-13T04:52 auto: run_command a706c200: (which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)) >/dev/null 2>&1; p",
-  "12-13T04:52 Task 16 shipped (main 748d931). Task 17 on dev 6ff0e05 (check passed), runner test a706c200... pending."
+  "12-13T04:52 Task 16 shipped (main 748d931). Task 17 on dev 6ff0e05 (check passed), runner test a706c200... pending.",
+  "12-13T04:54 auto: ship dev -> main 9eafa7f"
  ],
  "notes": [
   "User writes/dictates Bangla; reply in simple Bangla, short (latest chat messages were in English: follow the user's current language). Project is active: keep going, no extra questions.",
