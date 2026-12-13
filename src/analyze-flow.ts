@@ -17,7 +17,7 @@ export interface AnalyzeIO {
   sleep(ms: number): Promise<void>;
   now(): number;
 }
-export interface AnalyzeArgs { job_id?: string; url?: string; script?: string; id?: string }
+export interface AnalyzeArgs { job_id?: string; url?: string; script?: string; id?: string; start?: number; end?: number }
 export type AnalyzeResult =
   | { status: "running"; id: string; step: string }
   | { status: "done"; text: string; images: { name: string; bytes: Uint8Array }[] };
@@ -115,12 +115,15 @@ export async function runAnalyze(io: AnalyzeIO, args: AnalyzeArgs): Promise<Anal
   if (args.job_id && !ID_RE.test(args.job_id)) throw new Error("Bad job_id.");
   if (args.url && !args.url.startsWith("https://")) throw new Error("url must be https.");
   if (args.id && !ID_RE.test(args.id)) throw new Error("Bad id.");
+  if (args.start !== undefined && !(args.start >= 0)) throw new Error("start must be 0 or more (seconds).");
+  if (args.end !== undefined && !(args.end > (args.start ?? 0))) throw new Error("end must be after start (seconds).");
+  const zoom = args.start === undefined && args.end === undefined ? {} : { start: args.start, end: args.end };
   const source = args.job_id ? { job_id: args.job_id } : { url: args.url };
   const deadline = io.now() + WAIT_MS;
   let id = args.id;
   if (!id) {
     id = io.newId();
-    await io.dispatch(id, { source, mode: "measure" });
+    await io.dispatch(id, { source, mode: "measure", ...zoom });
   }
   const running = (step: string): AnalyzeResult => ({ status: "running", id: id!, step });
   const rel = await waitFor(io, id, deadline);
@@ -139,7 +142,7 @@ export async function runAnalyze(io: AnalyzeIO, args: AnalyzeArgs): Promise<Anal
     if (cf.done === -1) return running("transcribing");
     if (!cf.failed) words = cf.words;
     else {
-      const fb = await followUp(io, rel, id, 1, { source, mode: "fallback" }, deadline);
+      const fb = await followUp(io, rel, id, 1, { source, mode: "fallback", ...zoom }, deadline);
       if (!fb) return running("fallback transcript");
       if (fb.assets.includes("transcript.json")) {
         words = (await json<Heard>(io, sibling(id, 1), "transcript.json")).words;
@@ -156,7 +159,7 @@ export async function runAnalyze(io: AnalyzeIO, args: AnalyzeArgs): Promise<Anal
         let diffs = result.diffs;
         let note = "";
         if (diffs.some((d) => !d.unsure)) {
-          const second = await followUp(io, rel, id, 2, { source, mode: "second" }, deadline);
+          const second = await followUp(io, rel, id, 2, { source, mode: "second", ...zoom }, deadline);
           if (!second) return running("second model check");
           if (second.assets.includes("second.json")) diffs = crossCheck(diffs, (await json<Heard>(io, sibling(id, 2), "second.json")).words);
           else {

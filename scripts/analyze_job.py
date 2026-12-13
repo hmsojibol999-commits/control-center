@@ -81,17 +81,30 @@ def plan_chunks(duration, silences, target=60.0, longest=90.0):
     return plan
 
 
-def measure(media):
+def measure(media, start=None, end=None):
     import analyze_media
-    report, text = analyze_media.analyze(media, OUT, 12)
+    offset, zoom = 0.0, start is not None or end is not None
+    if zoom:                                   # task 14: cut the part, measure only that
+        whole = analyze_media.ffprobe(media)
+        offset = max(0.0, float(start or 0))
+        stop = min(float(end), whole["duration"]) if end is not None else whole["duration"]
+        if stop - offset < 1:
+            fail(f"zoom part must be at least 1 s inside the file ({whole['duration']:.1f} s long)")
+        part = Path("/tmp/part.mkv")
+        cmd = ["ffmpeg", "-y", "-v", "error", "-ss", f"{offset:.3f}", "-t", f"{stop - offset:.3f}", "-i", str(media)]
+        cmd += ["-c:v", "libx264", "-preset", "ultrafast", "-crf", "20"] if whole["video"] else ["-vn"]
+        subprocess.run(cmd + ["-c:a", "aac", str(part)], check=True)
+        media = part
+    report, text = analyze_media.analyze(media, OUT, 12, offset, zoom)
     print(text)
     info = report["probe"]
     if info["audio"]:
         chunks = []
-        for i, (a, b) in enumerate(plan_chunks(info["duration"], report["silence"])):
+        relative = [dict(s, start=s["start"] - offset, end=s["end"] - offset) for s in report["silence"]]
+        for i, (a, b) in enumerate(plan_chunks(info["duration"], relative)):
             name = f"chunk_{i:03d}.mp3"
             subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", f"{a:.3f}", "-t", f"{b - a:.3f}", "-i", str(media), "-vn", "-ac", "1", "-ar", "16000", "-b:a", "32k", str(OUT / name)], check=True)
-            chunks.append({"file": name, "start": round(a, 3), "end": round(b, 3), "bytes": (OUT / name).stat().st_size})
+            chunks.append({"file": name, "start": round(a + offset, 3), "end": round(b + offset, 3), "bytes": (OUT / name).stat().st_size})
         (OUT / "chunks.json").write_text(json.dumps(chunks))
 
 
@@ -103,7 +116,7 @@ def main():
     fetch(payload.get("source", {}), media)
     start, end = payload.get("start"), payload.get("end")
     if mode == "measure":
-        measure(media)
+        measure(media, start, end)
     elif mode == "fallback":
         import transcribe_fallback
         (OUT / "transcript.json").write_text(json.dumps(transcribe_fallback.transcribe(media, "small.en", start, end)))

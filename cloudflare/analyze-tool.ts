@@ -14,12 +14,14 @@ export function registerAnalyzeTool(
   readAsset: (apiUrl: string) => Promise<Uint8Array>, toBase64: (bytes: Uint8Array) => string,
 ): void {
   server.registerTool("analyze_media", {
-    description: "Check audio/video: transcript, script match, loudness, silence, black/frozen. Running: recall with id.",
+    description: "Check audio/video: transcript, script match, loudness, silence, black/frozen. start/end (s) = zoom. Running: recall with id.",
     inputSchema: {
       job_id: z.string().optional(),
       url: z.string().max(2000).optional(),
       script: z.string().max(20000).optional(),
       id: z.string().optional(),
+      start: z.number().optional(),
+      end: z.number().optional(),
     },
   }, async (args) => {
     try {
