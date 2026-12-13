@@ -2,9 +2,9 @@
  "slug": "audio-video-analysis",
  "name": "audio-video-analysis",
  "goal": "PLAN SAVED, NOT STARTED (start only when the user says so). Give the agent a reliable way to check English audio and video by itself: transcript with word times, script match, exact sound measurements, frame and picture checks, with a clear 'unsure' flag instead of guesses. Free only, inside this MCP/repo (video_generator). Work on dev, ship only after check passes.",
- "status": "active",
+ "status": "paused",
  "created": "2026-12-13T02:29:07.109Z",
- "updated": "2026-12-13T02:29:07.109Z",
+ "updated": "2026-12-13T02:29:10.023Z",
  "tasks": [
   {
    "id": 1,
@@ -53,7 +53,7 @@
   }
  ],
  "decisions": [],
- "next": "Read first: CAPABILITIES.md, render report code, faster-whisper use in scripts/voice_chatterbox.py; confirm CF Whisper input size limit and free quota from official docs",
+ "next": "Not started. Wait for the user to say start, then task 1.",
  "last_sha": "b7e0b4455ef0e35d397652d86032743fc7692be3",
  "log": [],
  "notes": [
