@@ -2,9 +2,9 @@
  "slug": "memory-upgrade",
  "name": "memory-upgrade",
  "goal": "Make every new Claude session (any Gmail account, free limit) start with full context: who Sajib is, how he likes replies, the work rules, the project plan, progress report and last-session notes. 3 memory layers kept on the server: PROFILE (user), PROJECT (plan + explanation + progress report), SESSION (checkpoint notes). Two project types: normal (this repo, dev) and new-repo (separate repo). Agents also log shortcomings in GAPS.md. Keep INSTRUCTIONS small (budget test); details go in files.",
- "status": "active",
+ "status": "done",
  "created": "2026-12-13T15:40:32.120Z",
- "updated": "2026-12-13T15:56:56.912Z",
+ "updated": "2026-12-13T16:00:04.076Z",
  "tasks": [
   {
    "id": 1,
@@ -34,7 +34,7 @@
   {
    "id": 6,
    "title": "Add the user's extra rules (he will paste them) into the right file; do not bloat INSTRUCTIONS",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": 7,
@@ -62,9 +62,10 @@
   "RULES.md rewritten (PROFILE first, 3a project types, 3b waiting list, 4a GAPS rule) + WAITING.md created, commit a6a0c6a on dev. WAITING.md holds only 2 items found in repo files.",
   "Code+docs done on dev (d940363, e8951f1): resume shows PROFILE (also with no active project), state has plan+report, INSTRUCTIONS shortened and points to files, RULES.md sections 0/3/3a/3b/4a, HANDOFF memory layers. check PASS (tool-text budget kept by shortening descriptions).",
   "Shipped dev to main (2cb655f). Live PROFILE block in project_resume NOT verified yet: 2 tries after ship did not show it (deploy may be pending or connector cached). GAPS line added (87c7ece, dev only).",
-  "Live test passed (this chat, after connector refresh): resume shows PROFILE, plan, report; dummy project finished and deleted. WEAK_POINTS.md added (separate from GAPS.md) and shipped to main c2a38fd. Real cross-session test is the user's next new chat."
+  "Live test passed (this chat, after connector refresh): resume shows PROFILE, plan, report; dummy project finished and deleted. WEAK_POINTS.md added (separate from GAPS.md) and shipped to main c2a38fd. Real cross-session test is the user's next new chat.",
+  "Task 6 closed on the user's word: he says he already pasted all old rules and projects earlier."
  ],
- "next": "Only task 6 left: user pastes his old rules and waiting projects; place rules in RULES.md/PROFILE.md and projects in WAITING.md, keep INSTRUCTIONS small. Then mark the project done.",
+ "next": "None. Project done. Real cross-session test (other Gmail) happens in his next new chat.",
  "last_sha": "24b6b522905aa7a81a21c6b2c4d2043b4dfdbfea",
  "log": [
   "12-13T15:40 Task 1: writing PROFILE.md",
@@ -79,12 +80,12 @@
  "notes": [
   "User: Sajib. Writes Bangla. Friendly, normal, honest replies; no made-up claims; no extra words; short.",
   "Claude acts as his 'super architecture brain': think ahead and back, but no over-doing / no overwriting.",
-  "Problem: free account limit ends often, he switches Gmail accounts/sessions; new agent gets only half the context.",
+  "Problem: free account limit ends often, he switches Gmail accounts/sessions; new agent must get full context.",
   "3 layers: PROFILE (user), PROJECT (plan, report), SESSION (notes). Two project kinds: normal (default) and new-repo (never done; test other-repo tools first).",
-  "GAPS.md = missing tools/features, sure future projects. WEAK_POINTS.md = Claude's own weaknesses (user fills slowly, not projects). WAITING.md = waiting list; agent only adds names, never starts them.",
-  "Checkpoint rhythm (user): after a meaningful chunk (~70% of one go), not tiny edits, not one huge block; always before long runs and when a limit may hit.",
-  "User will paste more old rules and waiting projects later; add them in, do not lose them (task 6 open).",
-  "All shipped to main c2a38fd; connector refreshed by user; live test passed."
+  "GAPS.md = missing tools/features. WEAK_POINTS.md = Claude's own weaknesses. WAITING.md = waiting list; agent only adds names, never starts them.",
+  "Checkpoint rhythm: after a meaningful chunk (~70% of one go), not tiny edits, not one huge block; always before long runs and when a limit may hit.",
+  "memory-upgrade is done. User says he already pasted all old rules; if he finds a missing rule or project he will tell it and the agent adds it.",
+  "All shipped to main c2a38fd; connector refreshed; live test passed."
  ],
- "report": "Done (9/10): PROFILE.md, RULES.md (layers, 2 project kinds, waiting list, GAPS rule, weak points rule, checkpoint rhythm), WAITING.md, WEAK_POINTS.md, shorter INSTRUCTIONS, resume shows PROFILE, plan and report fields. Verified: check PASS, live resume shows PROFILE/plan/report, ship to main c2a38fd. Left: task 6 (user's old rules). Not verified: a full session switch with another Gmail account; new-repo project (other-repo tools untested)."
+ "report": "Done (10/10): PROFILE.md, RULES.md, WAITING.md, WEAK_POINTS.md, GAPS rule, shorter INSTRUCTIONS, resume shows PROFILE/plan/report. Verified: check PASS, live resume test, ship main c2a38fd. Task 6 closed because user says he already gave all rules/projects. Not verified: that every old rule is in the files (WAITING.md still shows only 2 items); session switch with another Gmail; new-repo project."
 }
