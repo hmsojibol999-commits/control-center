@@ -203,7 +203,7 @@ function buildServer(env: Env, origin: string): McpServer {
 
   server.registerTool("make_video", {
     description:
-      "Queue a documentary-style MP4 render on GitHub Actions. Returns job_id immediately; use check_render(job_id) every 30-60 seconds until done or error. The JSON spec uses title, preset, aspect, optional music, and scenes with narration, footage_query, and overlay. Available presets: documentary-dark, news-clean, minimal-light. Maximum spec size is 32 KB. Do not include private secrets in the spec.",
+      "Queue a documentary MP4 render; poll check_render(job_id). Spec: title, preset (see list_presets), aspect, optional music, scenes with narration, footage_query, overlay. Max 32 KB, no secrets.",
     inputSchema: { spec: z.any().describe("The complete video specification object or JSON string") },
   }, async ({ spec }) => {
     try {

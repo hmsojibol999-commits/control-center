@@ -14,9 +14,9 @@ export function registerAnalyzeTool(
   readAsset: (apiUrl: string) => Promise<Uint8Array>, toBase64: (bytes: Uint8Array) => string,
 ): void {
   server.registerTool("analyze_media", {
-    description: "Check audio/video: transcript with times, script match, loudness, silence, clipping, black/frozen. If running, call again with id.",
+    description: "Check audio/video: transcript, script match, loudness, silence, black/frozen. Running: recall with id.",
     inputSchema: {
-      job_id: z.string().optional().describe("Render job"),
+      job_id: z.string().optional(),
       url: z.string().max(2000).optional(),
       script: z.string().max(20000).optional(),
       id: z.string().optional(),
