@@ -4,7 +4,7 @@
  "goal": "PLAN SAVED, NOT STARTED (start only when the user says so). Give the agent a reliable way to check English audio and video by itself: transcript with word times, script match, exact sound measurements, frame and picture checks, with a clear 'unsure' flag instead of guesses. Free only, inside this MCP/repo (video_generator). Work on dev, ship only after check passes.",
  "status": "active",
  "created": "2026-12-13T02:29:07.109Z",
- "updated": "2026-12-13T03:37:35.357Z",
+ "updated": "2026-12-13T03:39:28.094Z",
  "tasks": [
   {
    "id": 1,
@@ -44,7 +44,7 @@
   {
    "id": 8,
    "title": "Accuracy test on the fixtures: record what was caught, missed and falsely flagged; fix; show the user the numbers",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 9,
@@ -124,9 +124,10 @@
   "Real data (f7ad3022): Whisper vs script caught all 4 word faults, 0 false FAULTs; 'wins'->'winds' is UNSURE on every file. wav2vec2 alone gives many false faults (spells by sound), so it only confirms or doubts a Whisper fault (crossCheck b3c4859, 2750214).",
   "Task 6 verified (job 6627bd7e): all 4 word faults found with times and '2nd model agrees'; 0 false FAULTs; wins/winds only UNSURE. Rule: wav2vec2 only confirms/doubts a Whisper fault.",
   "New workflow file cannot be dispatched from dev (404, not on main). Runner scripts are tested via docker in run_command; workflow and Worker are tested after ship. Task 7 split in 7a (runner) and 7b (Worker).",
-  "7b written (src/analyze-flow.ts + cloudflare/analyze-tool.ts, 5 fake-IO tests), check passed, shipped c905777. Live Worker tool NOT yet tested."
+  "7b written (src/analyze-flow.ts + cloudflare/analyze-tool.ts, 5 fake-IO tests), check passed, shipped c905777. Live Worker tool NOT yet tested.",
+  "analyze-media.yml verified on main with fixture clean.mp4: measure, fallback (46 words), second (48 words) all success. Worker tool deploy/live call still NOT verified."
  ],
- "next": "Check workflow run 'Analyze 0000…a001' on main and the deploy run; user refreshes connector; then call analyze_media live (task 20), and task 4 live CF Whisper.",
+ "next": "Task 8 accuracy run on all fixtures (docker/run_command). Task 20/4: after user refreshes connector, call analyze_media live.",
  "last_sha": "1e74d4a0b6db7d4c71cd1da138911901360f7efb",
  "log": [
   "12-13T02:50 auto: commit 0277935 to dev: fixtures: silence check at 1.5 s (natural 1.1 s pauses are not faults); freeze i",
