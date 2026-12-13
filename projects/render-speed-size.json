@@ -4,7 +4,7 @@
  "goal": "Make video renders much faster and the MP4 much smaller with no visible quality loss. Speed up the CPU path on GitHub runners first; use Kaggle GPU only for very heavy, high-quality jobs where CPU would take far too long. Real video test comes after this project.",
  "status": "active",
  "created": "2026-12-13T07:03:33.307Z",
- "updated": "2026-12-13T10:46:48.514Z",
+ "updated": "2026-12-13T10:51:13.149Z",
  "tasks": [
   {
    "id": 1,
@@ -100,7 +100,8 @@
   "12-13T10:21 auto: render_html job c54df80345b24eecb5a12ad63b4272fe",
   "12-13T10:27 auto: run_command 58ab6a31: for r in 49097730762 49097734978; do echo \"== $r\"; curl -s https://api.github.com/repos/hmsojibol999",
   "12-13T10:30 auto: commit dc9eae3 to dev: probe: headless Chromium GPU vs CPU frame time on Kaggle (render-speed-size task",
-  "12-13T10:46 auto: run_command e0878f11: nproc; free -g | sed -n 2p; lscpu | grep \"Model name\"; cd /tmp && python3 $GITHUB_WORKSPACE/scripts/"
+  "12-13T10:46 auto: run_command e0878f11: nproc; free -g | sed -n 2p; lscpu | grep \"Model name\"; cd /tmp && python3 $GITHUB_WORKSPACE/scripts/",
+  "12-13T10:51 auto: run_command 489f28ce: grep -nE \"use-angle|use-gl|swiftshader|chromium.launch|gpu-raster\" scripts/render_html.py"
  ],
  "notes": [
   "User writes Bangla (also in Latin letters); reply simple, short. No guessing; say 'not verified' when unsure.",
