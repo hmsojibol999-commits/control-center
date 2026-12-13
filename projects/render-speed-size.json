@@ -4,7 +4,7 @@
  "goal": "Make video renders much faster and the MP4 much smaller with no visible quality loss. Speed up the CPU path on GitHub runners first; use Kaggle GPU only for very heavy, high-quality jobs where CPU would take far too long. Real video test comes after this project.",
  "status": "active",
  "created": "2026-12-13T07:03:33.307Z",
- "updated": "2026-12-13T10:53:32.610Z",
+ "updated": "2026-12-13T10:53:44.012Z",
  "tasks": [
   {
    "id": 1,
@@ -104,7 +104,8 @@
   "12-13T10:30 auto: commit dc9eae3 to dev: probe: headless Chromium GPU vs CPU frame time on Kaggle (render-speed-size task",
   "12-13T10:46 auto: run_command e0878f11: nproc; free -g | sed -n 2p; lscpu | grep \"Model name\"; cd /tmp && python3 $GITHUB_WORKSPACE/scripts/",
   "12-13T10:51 auto: run_command 489f28ce: grep -nE \"use-angle|use-gl|swiftshader|chromium.launch|gpu-raster\" scripts/render_html.py",
-  "12-13T10:53 auto: render_html job d1d25b3401bc4b0cb228968be8c50d08"
+  "12-13T10:53 auto: render_html job d1d25b3401bc4b0cb228968be8c50d08",
+  "12-13T10:53 auto: commit 15b186e to dev: docs: render-speed-size results in CAPABILITIES, HANDOFF, GAPS (task 9)\n\nCo-Auth"
  ],
  "notes": [
   "User writes Bangla (also in Latin letters); reply simple, short. No guessing; say 'not verified' when unsure.",
