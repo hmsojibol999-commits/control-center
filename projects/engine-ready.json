@@ -4,7 +4,7 @@
  "goal": "Make the video engine ready before any real or big video test. Parts: (1) loudness auto-fix at render time (too quiet, clipping), (2) live-test screenshot and find_asset (never called yet), (3) re-test render_html, make_image, make_video on small samples, (6) let a run pick the :dev render image. Free only. Real/big video tests come LAST in a later project, not here. Work on dev, ship after check.",
  "status": "active",
  "created": "2026-12-13T06:16:24.341Z",
- "updated": "2026-12-13T06:39:34.651Z",
+ "updated": "2026-12-13T06:39:45.586Z",
  "tasks": [
   {
    "id": 1,
@@ -70,7 +70,8 @@
   "12-13T06:28 auto: ship dev -> main b37c54a",
   "12-13T06:36 auto: commit b508767 to dev: ci: analyze-media and screenshot use the :dev render image when run on a non-mai",
   "12-13T06:37 auto: gh_run_workflow screenshot.yml on video_generator@dev",
-  "12-13T06:37 auto: run_command 0685daf5: for t in latest dev; do I=ghcr.io/hmsojibol999-commits/docuvideo-render:$t; docker pull -q $I && doc"
+  "12-13T06:37 auto: run_command 0685daf5: for t in latest dev; do I=ghcr.io/hmsojibol999-commits/docuvideo-render:$t; docker pull -q $I && doc",
+  "12-13T06:39 auto: commit 5104aa3 to dev: docs: engine-ready results in CAPABILITIES, HANDOFF, GAPS (task 9)\n\nCo-Authored-"
  ],
  "notes": [
   "User writes/dictates Bangla; reply in simple Bangla, short. Project is active: keep going, no extra questions.",
