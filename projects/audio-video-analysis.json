@@ -4,7 +4,7 @@
  "goal": "PLAN SAVED, NOT STARTED (start only when the user says so). Give the agent a reliable way to check English audio and video by itself: transcript with word times, script match, exact sound measurements, frame and picture checks, with a clear 'unsure' flag instead of guesses. Free only, inside this MCP/repo (video_generator). Work on dev, ship only after check passes.",
  "status": "active",
  "created": "2026-12-13T02:29:07.109Z",
- "updated": "2026-12-13T04:03:28.198Z",
+ "updated": "2026-12-13T04:05:05.270Z",
  "tasks": [
   {
    "id": 1,
@@ -59,12 +59,12 @@
   {
    "id": 11,
    "title": "11. Voice measures, free CPU: pitch, speech speed (words/min), pause lengths, energy over time, from ffmpeg/librosa plus the transcript",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 12,
    "title": "12. Sound events, free CPU model (YAMNet or PANNs): tag music, laughter, applause, noise with times; low confidence = 'unsure'; no GPU",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 13,
@@ -127,10 +127,11 @@
   "7b written (src/analyze-flow.ts + cloudflare/analyze-tool.ts, 5 fake-IO tests), check passed, shipped c905777. Live Worker tool NOT yet tested.",
   "analyze-media.yml verified on main with fixture clean.mp4: measure, fallback (46 words), second (48 words) all success. Worker tool deploy/live call still NOT verified.",
   "Accuracy (job 9ba9ed32, fallback transcript): 8/8 faults caught, 0 false alarms, 6 unsure (TTS 'wins' heard as 'winds'). Synthetic fixtures only; CF Whisper not in this test. Scripts e69de85.",
-  "LIVE OK on render a47d2e90: CF Whisper 41/41, injected 'much' caught with 2nd model. Fixed freeze noise 0.0001 and hyphen/number match (0bed504, main 3f35b9d). Worker fallback path not tested live."
+  "LIVE OK on render a47d2e90: CF Whisper 41/41, injected 'much' caught with 2nd model. Fixed freeze noise 0.0001 and hyphen/number match (0bed504, main 3f35b9d). Worker fallback path not tested live.",
+  "Task 11 verified (job 8ea88fc0): sine 110/220/330 Hz exact, female TTS 197, male 158 Hz; speed unit-tested. scripts/voice_measures.py (1247935)."
  ],
- "next": "scripts/voice_measures.py (numpy only: pitch YIN, pauses, energy) called from analyze_media.py; speed (wpm) in src/analyze-flow.ts from transcript. Test on runner.",
- "last_sha": "0bed504cd15fb98e0c698c2583280d75bfadbe5f",
+ "next": "Task 12: try YAMNet tflite (mediapipe model URL) with ai-edge-litert on runner.",
+ "last_sha": "1247935f740f5d1830ec960ddbb40b0133562fc9",
  "log": [
   "12-13T03:07 CF Whisper response shape only from docs: parser accepts word/text keys. Worker needs audio chunks as base64; runner makes 16 kHz mono mp3 chunks from planChunks.",
   "12-13T03:08 auto: commit 1eb8cb0 to dev: transcribe: scripts/transcribe_fallback.py (faster-whisper words with times, sam",
