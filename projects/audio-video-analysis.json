@@ -4,7 +4,7 @@
  "goal": "PLAN SAVED, NOT STARTED (start only when the user says so). Give the agent a reliable way to check English audio and video by itself: transcript with word times, script match, exact sound measurements, frame and picture checks, with a clear 'unsure' flag instead of guesses. Free only, inside this MCP/repo (video_generator). Work on dev, ship only after check passes.",
  "status": "active",
  "created": "2026-12-13T02:29:07.109Z",
- "updated": "2026-12-13T03:20:33.023Z",
+ "updated": "2026-12-13T03:21:29.556Z",
  "tasks": [
   {
    "id": 1,
@@ -150,7 +150,8 @@
   "12-13T03:15 auto: run_command f7ad3022: set -e",
   "12-13T03:15 Task 6 part 2 job f7ad3022 pending; wav2vec2 works unverified (torch CPU install, model download).",
   "12-13T03:19 auto: commit b3c4859 to dev: compare: crossCheck uses wav2vec2 only to confirm or doubt a Whisper fault (unsu",
-  "12-13T03:20 auto: commit 2750214 to dev: compare test: restore the low-confidence test header lost in the last edit"
+  "12-13T03:20 auto: commit 2750214 to dev: compare test: restore the low-confidence test header lost in the last edit",
+  "12-13T03:21 auto: run_command 6627bd7e: set -e"
  ],
  "notes": [
   "User writes/dictates Bangla; reply in simple Bangla. Project is STARTED (active): keep coding, no more questions.",
