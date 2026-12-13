@@ -4,7 +4,7 @@
  "goal": "PLAN SAVED, NOT STARTED (start only when the user says so). Give the agent a reliable way to check English audio and video by itself: transcript with word times, script match, exact sound measurements, frame and picture checks, with a clear 'unsure' flag instead of guesses. Free only, inside this MCP/repo (video_generator). Work on dev, ship only after check passes.",
  "status": "active",
  "created": "2026-12-13T02:29:07.109Z",
- "updated": "2026-12-13T03:52:14.041Z",
+ "updated": "2026-12-13T03:53:01.042Z",
  "tasks": [
   {
    "id": 1,
@@ -131,7 +131,6 @@
  "next": "User refreshes connector, then live analyze_media call on a render (tasks 20 and 4, 7). If tool not listed, check the Cloudflare deploy. Then tasks 11-18, then 9.",
  "last_sha": "e69de850b24cb1e00a6555c34ddfbdd9e82fcb74",
  "log": [
-  "12-13T03:03 auto: run_command 598ad0ea: set -e",
   "12-13T03:03 Clipping spans partial (5.0-5.1, 6.4-6.5 of 5.0-7.0) after AAC; true peak also flagged.",
   "12-13T03:06 auto: commit 0b12963 to dev: transcript: chunk planning, Whisper answer parser, quota-aware chunk runner (src",
   "12-13T03:07 CF Whisper response shape only from docs: parser accepts word/text keys. Worker needs audio chunks as base64; runner makes 16 kHz mono mp3 chunks from planChunks.",
@@ -170,7 +169,8 @@
   "12-13T03:39 auto: run_command 9ba9ed32: set -e",
   "12-13T03:48 auto: run_command e615bada: curl -sS \"https://api.github.com/repos/hmsojibol999-commits/video_generator/releases?per_page=60\" | ",
   "12-13T03:50 auto: run_command 5df9d1f5: (which ffmpeg || sudo apt-get install -y -qq ffmpeg || (sudo apt-get update -qq && sudo apt-get inst",
-  "12-13T03:52 auto: commit 0bed504 to dev: analyze: stricter freeze threshold (slow motion graphics are not frozen); script"
+  "12-13T03:52 auto: commit 0bed504 to dev: analyze: stricter freeze threshold (slow motion graphics are not frozen); script",
+  "12-13T03:53 auto: ship dev -> main 3f35b9d"
  ],
  "notes": [
   "User writes/dictates Bangla; reply in simple Bangla. Project is STARTED (active): keep coding, no more questions.",
