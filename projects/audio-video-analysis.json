@@ -4,7 +4,7 @@
  "goal": "PLAN SAVED, NOT STARTED (start only when the user says so). Give the agent a reliable way to check English audio and video by itself: transcript with word times, script match, exact sound measurements, frame and picture checks, with a clear 'unsure' flag instead of guesses. Free only, inside this MCP/repo (video_generator). Work on dev, ship only after check passes.",
  "status": "active",
  "created": "2026-12-13T02:29:07.109Z",
- "updated": "2026-12-13T03:14:29.248Z",
+ "updated": "2026-12-13T03:15:17.144Z",
  "tasks": [
   {
    "id": 1,
@@ -144,7 +144,8 @@
   "12-13T03:10 Fallback not yet verified to work: first run crashed (PyAV), re-run job b1d6a8dc pending.",
   "12-13T03:12 auto: commit 3a7fef7 to dev: compare: script match with word alignment, missing/extra/changed with times, uns",
   "12-13T03:13 auto: commit 12d04b8 to dev: compare test: easiest/hardest differ by 3 letters, not 4 (test was wrong)",
-  "12-13T03:14 Compare logic src/compare.ts done with unit tests (not yet run on real fixture transcripts). Auto-switch CF to fallback is wired in task 7."
+  "12-13T03:14 Compare logic src/compare.ts done with unit tests (not yet run on real fixture transcripts). Auto-switch CF to fallback is wired in task 7.",
+  "12-13T03:15 auto: commit 15fe030 to dev: compare: scripts/transcribe_check.py (wav2vec2 second opinion) and scripts/compa"
  ],
  "notes": [
   "User writes/dictates Bangla; reply in simple Bangla. Project is STARTED (active): keep coding, no more questions.",
