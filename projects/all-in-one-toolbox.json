@@ -1,0 +1,71 @@
+{
+ "slug": "all-in-one-toolbox",
+ "name": "all-in-one-toolbox",
+ "goal": "Make DocuVideo MCP a forever-growing all-in-one video toolbox: ready-made building blocks (doors/windows, never whole templates) from free open-source libraries, so Claude spends few tokens but stays fully creative. Start with GOAL.md, a verified LIBRARY_MAP.md, a token-cheap on-demand docs design, then add libraries in small tested batches.",
+ "status": "active",
+ "created": "2026-12-13T16:24:14.836Z",
+ "updated": "2026-12-13T16:24:14.836Z",
+ "tasks": [
+  {
+   "id": 1,
+   "title": "Write GOAL.md (vision, principles, rules for new libraries) and add it to RULES.md first-read list",
+   "status": "todo"
+  },
+  {
+   "id": 2,
+   "title": "Research candidate libraries by category with web search; verify license, size, offline use, seek(t) fit",
+   "status": "todo"
+  },
+  {
+   "id": 3,
+   "title": "Write LIBRARY_MAP.md (categories, candidates, license, size, fit, priority batches)",
+   "status": "todo"
+  },
+  {
+   "id": 4,
+   "title": "Read toolbox.js, toolbox-doc.ts, render_html.py, Dockerfile, budget.test.ts: learn how libs load and how doc budget works",
+   "status": "todo"
+  },
+  {
+   "id": 5,
+   "title": "Write TOOLBOX_ARCHITECTURE.md: token-cheap docs (index + on-demand topics) and lazy library loading; list exact files to change",
+   "status": "todo"
+  },
+  {
+   "id": 6,
+   "title": "Implement batch 1: Lottie, GSAP plugins, gl-transitions as FX wrappers with 1-line docs",
+   "status": "todo"
+  },
+  {
+   "id": 7,
+   "title": "Test batch 1 (check + render preview + seek purity); fix failures",
+   "status": "todo"
+  },
+  {
+   "id": 8,
+   "title": "Add growth loop to docs: how GAPS and LIBRARY_MAP feed new batches",
+   "status": "todo"
+  },
+  {
+   "id": 9,
+   "title": "Final checkpoint with report: done, left, verified, not verified",
+   "status": "todo"
+  }
+ ],
+ "decisions": [],
+ "next": "Write GOAL.md (vision, principles, rules for new libraries) and add it to RULES.md first-read list",
+ "last_sha": "24b6b522905aa7a81a21c6b2c4d2043b4dfdbfea",
+ "log": [],
+ "notes": [
+  "User Sajib wants an all-in-one video tool, not limited to a few libraries, unlike HyperFrames (video-first only).",
+  "Goal: ready-made building blocks (doors and windows), never whole templates; Claude's creativity must stay free.",
+  "Goal: save Claude tokens by shipping ready blocks; Claude only mixes them.",
+  "The MCP grows slowly and forever, like Google or Facebook did; do not think it is a one-day job.",
+  "User wants a goal file stating the MCP's purpose: keep updating and adding new things.",
+  "Plan first, then start; user approved the plan and said start now, finish as much as possible.",
+  "User dropped the heavy-WebGL speed risk item from the plan.",
+  "Free tools only; no paid service, no credit card.",
+  "Work on dev only; ship only when the user says."
+ ],
+ "plan": "WHAT: a long-living project. DocuVideo MCP keeps growing (like big companies started small and kept adding). Each library becomes a ready-made FX building block; Claude mixes them creatively. No templates, no JSON video builder (HANDOFF says that was avoided on purpose so videos do not look alike).\nWHY: ready blocks save Claude tokens (less code written per video) without limiting creativity. HyperFrames is video-first and limited; ours should be all-in-one for any kind of video work.\nHOW:\n1. GOAL.md: vision + principles + rules. Rule for new libs: free/open license (MIT, Apache, CC0 etc), works offline in the render page, can be driven by seek(t) as a pure function of t (no CSS animation, setTimeout, rAF), tested, 1-line doc.\n2. Research with web search per category: animation (Lottie, GSAP plugins), 3D (Three.js), charts and maps (D3, ECharts, d3-geo), text (KaTeX, code highlight, rough notation), transitions (gl-transitions), physics (Matter.js), Bangla fonts and Bangla voice, video clip compositing (current gap: no clips), free image/music sources. Verify license and size from official pages; never guess; mark unverified.\n3. LIBRARY_MAP.md with priority batches.\n4. Architecture: toolbox-doc.ts is about 16 KB and Claude reads it per video; budget.test.ts guards tool text. Design: short index plus topic sections read on demand, libs lazy-loaded. Document exact files to change before editing.\n5. Batch 1 (Lottie, GSAP plugins, gl-transitions): wrapper in scripts/toolbox.js, one doc line, example, tests. Work on dev only; check before ship; ship only when user says.\n6. Small chunks, checkpoint about every 70% chunk and before limits. Free tools only, no paid service, no credit card.\nThe heavy-WebGL speed risk was dropped by the user from the plan; do not track it."
+}
