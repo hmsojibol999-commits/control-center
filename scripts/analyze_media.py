@@ -14,6 +14,8 @@ from pathlib import Path
 
 import numpy as np
 
+import voice_measures
+
 SR = 48000
 MAX_MINUTES = 20
 SILENCE_DB, SILENCE_MIN = -40, 0.5       # quieter than this for at least this many seconds
@@ -190,6 +192,8 @@ def text_of(report):
         lines.append(f"loudness: {loud['lufs']} LUFS, range {loud['range_lu']} LU, true peak {loud['true_peak_dbtp']} dBTP")
     lines.append(f"sample peak: {clip['peak_dbfs']} dBFS, {clip['clipped_samples']} samples at full scale")
     lines.append(f"silences of {SILENCE_MIN} s or more: {len(report['silence'])}")
+    if report.get("voice"):
+        lines.append(voice_measures.text_of(report["voice"]))
     lines.append("FINDINGS:" if report["findings"] else "FINDINGS: none")
     lines += [f"- {f['text']}" for f in report["findings"]]
     lines.append("images: " + ", ".join(report["images"]))
@@ -208,7 +212,9 @@ def analyze(path, outdir, frames=12):
     if info["audio"]:
         report["loudness"] = loudness(path)
         report["silence"] = silences(path, dur)
-        report["clipping"] = clipping(decode(path))
+        samples = decode(path)
+        report["clipping"] = clipping(samples)
+        report["voice"] = voice_measures.measure(samples[::SR // voice_measures.SR].astype(np.float32) / 32768)
     else:
         report["clipping"] = clipping(np.array([], np.int16))
     if info["video"]:

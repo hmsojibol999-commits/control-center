@@ -90,6 +90,19 @@ function timedText(words: HeardWord[], max = 5000): string {
   return text.length > max ? `${text.slice(0, max)}\n...(transcript cut)` : text;
 }
 
+/** Speech speed from word times: overall, and while speaking (pauses over 0.5 s left out). */
+export function speed(words: HeardWord[]): string | null {
+  if (words.length < 5) return null;
+  const span = words[words.length - 1].end - words[0].start;
+  let gaps = 0;
+  for (let i = 1; i < words.length; i++) {
+    const gap = words[i].start - words[i - 1].end;
+    if (gap > 0.5) gaps += gap;
+  }
+  if (span - gaps <= 0) return null;
+  return `speed: ${Math.round((words.length / span) * 60)} words/min, ${Math.round((words.length / (span - gaps)) * 60)} without long pauses`;
+}
+
 function diffLine(d: Diff): string {
   const what = d.type === "missing" ? `missing '${d.scriptWord}'` : d.type === "extra" ? `extra '${d.heardWord}'` : `'${d.scriptWord}' heard as '${d.heardWord}'`;
   const second = d.second === "agrees" ? " (2nd model agrees)" : "";
@@ -132,6 +145,8 @@ export async function runAnalyze(io: AnalyzeIO, args: AnalyzeArgs): Promise<Anal
       } else out.push(`TRANSCRIPT: not available. Cloudflare ${cf.failed}; fallback: ${fb.body.slice(0, 200)}`);
     }
     if (words) {
+      const pace = speed(words);
+      if (pace) out.push(pace);
       out.push(`TRANSCRIPT (${used}):\n${words.length ? timedText(words) : "no words heard"}`);
       if (args.script?.trim()) {
         const result = compareToScript(args.script, words);
