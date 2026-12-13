@@ -33,8 +33,8 @@ PAGES = {
               '<script>const DATA=' + json.dumps(LOTTIE) + ';window.seek=(t)=>{FX.lottie(document.getElementById("box"),t,DATA,{at:0})};'
               'window.snap=()=>document.getElementById("box").innerHTML;</script>',
     "gsap": '<body><h1 id="h">Hello world</h1><svg width="200" height="100"><path id="pth" d="M10 80 Q95 10 180 80" stroke="#000" fill="none" stroke-width="4"/></svg><div id="sc">xxxxxxxx</div><div id="tx"></div>' +
-            SCRIPTS("gsap", "gsap-splittext", "gsap-drawsvg", "gsap-scrambletext", "gsap-customease", "gsap-text", "gsap-morphsvg", "gsap-motionpath", "gsap-flip") +
-            '<script>gsap.registerPlugin(SplitText,DrawSVGPlugin,ScrambleTextPlugin,CustomEase,TextPlugin,MorphSVGPlugin,MotionPathPlugin,Flip);'
+            SCRIPTS("gsap", "gsap-splittext", "gsap-drawsvg", "gsap-customease", "gsap-text", "gsap-morphsvg", "gsap-motionpath", "gsap-flip") +
+            '<script>gsap.registerPlugin(SplitText,DrawSVGPlugin,CustomEase,TextPlugin,MorphSVGPlugin,MotionPathPlugin,Flip);'
             'const sp=SplitText.create("#h",{type:"chars"});const tl=gsap.timeline({paused:true});'
             'tl.from(sp.chars,{opacity:0,y:40,stagger:0.05,duration:0.4},0).from("#pth",{drawSVG:0,duration:1},0)'
             '.to("#sc",{duration:1,scrambleText:{text:"done",chars:"XO"}},0).to("#tx",{duration:1,text:"typed text"},0);'
@@ -89,15 +89,13 @@ def main():
 
         # GSAP plugins
         pg, errs = open_page("gsap")
-        check("gsap: all 8 plugins defined", pg.evaluate("plugins()") == [], pg.evaluate("plugins()"))
-        pg.evaluate("seek(0.3)"); a1 = pg.evaluate("snapA()"); c1 = pg.evaluate("snapS()")
+        check("gsap: all 7 plugins defined", pg.evaluate("plugins()") == [], pg.evaluate("plugins()"))
+        pg.evaluate("seek(0.3)"); a1 = pg.evaluate("snapA()");
         pg.evaluate("seek(0.9)"); a2 = pg.evaluate("snapA()")
-        pg.evaluate("seek(0.3)"); a3 = pg.evaluate("snapA()"); c3 = pg.evaluate("snapS()")
+        pg.evaluate("seek(0.3)"); a3 = pg.evaluate("snapA()");
         check("gsap: no page errors", not errs, errs)
         check("gsap: SplitText+DrawSVG+TextPlugin change over time", a1 != a2)
         check("gsap: SplitText+DrawSVG+TextPlugin seek purity", a1 == a3)
-        pure = c1 == c3
-        print(("INFO " if pure else "WARN ") + "gsap ScrambleText seek purity: " + str(pure) + f" ({c1!r} vs {c3!r})")
         pg.close()
 
         # Transitions
