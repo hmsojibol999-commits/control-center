@@ -94,6 +94,28 @@ Limits: photoreal 3D (animals, cars, water) is not realistic here; keep the move
 PICK: the topic and mood come first. Skip styles used in the last 3 videos (project session notes). Among those left that fit, do not default to your first idea. Then set palette, fonts, motion character and transitions that belong to that style; each style moves differently.
 FINISH BAR (every style): clear hierarchy, consistent margins and grid, 2 fonts at most, limited palette, eased motion with overlap, small secondary details (labels, lines, grain, shadows) that never compete with the main thing, sound matched to the style, no clipped or colliding text.`,
   },
+  "reference-breakdown": {
+    when: "User gives a reference video and wants one like it: analyze it first. Then read skill:reference-build.",
+    body: `REFERENCE BREAKDOWN. Analyze before writing anything. An uploaded file is in your chat code sandbox, not on the render runner: use ffmpeg there.
+1. ffprobe: duration, size, ratio, fps.
+2. Look at frames: 1 frame per second contact sheets with timestamps (all of them), then 4-8 fps strips around every change. Scene detection misses soft transitions, so trust your eyes.
+3. Sound: loudness, spectrogram, onset times, tempo (an estimate; mark unsure). You cannot hear it: say what is measured and what is guessed. Speech words only if a tool transcribed them, else ask the user.
+4. Shot table, one row per shot: in and out time; what is on screen; positions as percent of frame; colors as hex sampled from frames; type (class, weight, size as percent of height, case); motion (what moves, direction, distance, easing seen in dense frames); camera; transition in and out; sound event.
+5. Global rules: palette, fonts, margins, cut rate, motion character, recurring details (grain, labels, shadows), story arc (hook, build, pause, payoff).
+6. Why it works: 3 lines. These are what must survive.
+Long reference: analyze all of it, but agree on the length to build with the user. Mark every guess. Then go to skill:reference-build.`,
+  },
+  "reference-build": {
+    when: "After reference-breakdown: agree the script, map shot to shot, build, compare with the reference, fix.",
+    body: `REFERENCE BUILD. Goal: the same structure, pacing, layout, motion feel, transitions and sound roles, with the user's own content.
+1. Ask for the topic if unknown. Write the script on the reference's beats: same order of roles, similar words per shot. Show it and WAIT for the user's OK before any code.
+2. Shot map: reference shot -> new shot. Keep timing, placement, movement, transition type, density. Swap words, pictures, brand. Same ratio and length unless asked.
+3. Copy the craft, not the work: never reuse its footage, music, logos, characters, exact artwork or slogans. The user's own brand or assets are fine.
+4. Before building, list what this engine cannot match (photoreal 3D, live action, a specific song or font) and the substitute. Do not promise a perfect match.
+5. Build with seek-pure rules. Blocks: skill:motion-design. Skip its new-concept step and style rotation here.
+6. Preview at the same times as key reference frames and compare: layout, size, color, motion stage. Fix the biggest difference first. Repeat up to 3 rounds, then check transitions.
+7. Render, run analyze_media, and report what matches, what differs and what you did not verify.`,
+  },
 };
 
 function index(): string {
