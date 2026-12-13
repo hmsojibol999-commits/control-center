@@ -195,7 +195,9 @@ def timeline_of(report):
     spans = []
     for sec in range(int(-(-dur // 1))):
         a, b = float(sec), min(sec + 1.0, dur)
-        if b - a < 0.05:
+        if b - a < 0.25:                  # a short tail joins the span before it
+            if spans:
+                spans[-1]["end"] = round(b, 2)
             continue
         db = energy.get(sec)
         audio = None
