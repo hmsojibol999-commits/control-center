@@ -4,7 +4,7 @@
  "goal": "PLAN SAVED, NOT STARTED (start only when the user says so). Give the agent a reliable way to check English audio and video by itself: transcript with word times, script match, exact sound measurements, frame and picture checks, with a clear 'unsure' flag instead of guesses. Free only, inside this MCP/repo (video_generator). Work on dev, ship only after check passes.",
  "status": "active",
  "created": "2026-12-13T02:29:07.109Z",
- "updated": "2026-12-13T04:22:16.805Z",
+ "updated": "2026-12-13T04:26:02.334Z",
  "tasks": [
   {
    "id": 1,
@@ -137,7 +137,6 @@
  "next": "Update CAPABILITIES.md A with this live test (dev commit). Then task 13 fusion timeline in scripts/analyze_job.py + src/analyze-flow.ts. Budget test is nearly full.",
  "last_sha": "a69e21193670026a472725a63fa4f0583724f685",
  "log": [
-  "12-13T03:15 auto: commit 15fe030 to dev: compare: scripts/transcribe_check.py (wav2vec2 second opinion) and scripts/compa",
   "12-13T03:15 auto: run_command f7ad3022: set -e",
   "12-13T03:15 Task 6 part 2 job f7ad3022 pending; wav2vec2 works unverified (torch CPU install, model download).",
   "12-13T03:19 auto: commit b3c4859 to dev: compare: crossCheck uses wav2vec2 only to confirm or doubt a Whisper fault (unsu",
@@ -176,7 +175,8 @@
   "12-13T04:13 auto: ship dev -> main f286f6e",
   "12-13T04:13 Shipped dev a69e211 to main f286f6e (tasks 11, 12 + docs). Live test of voice+sounds in analyze_media not yet done.",
   "12-13T04:16 auto: render_html job e1ec3a151f2d43d1abb58789bec3a5d9",
-  "12-13T04:22 Live test done: analyze_media shows pitch, pauses, speed, sounds lines. Full render job id e1ec3a151f2d43d1abb58789bec3a5d9. analyze_media needs the full 32-hex job_id (short id gives 'Bad job_id')."
+  "12-13T04:22 Live test done: analyze_media shows pitch, pauses, speed, sounds lines. Full render job id e1ec3a151f2d43d1abb58789bec3a5d9. analyze_media needs the full 32-hex job_id (short id gives 'Bad job_id').",
+  "12-13T04:26 auto: commit 2a69330 to dev: docs: live test of analyze_media voice and sound lines (CAPABILITIES A)\n\nCo-Auth"
  ],
  "notes": [
   "User writes/dictates Bangla; reply in simple Bangla, short. Project is active: user said 'caliye jaw' (keep going), no extra questions.",
