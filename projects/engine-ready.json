@@ -4,17 +4,17 @@
  "goal": "Make the video engine ready before any real or big video test. Parts: (1) loudness auto-fix at render time (too quiet, clipping), (2) live-test screenshot and find_asset (never called yet), (3) re-test render_html, make_image, make_video on small samples, (6) let a run pick the :dev render image. Free only. Real/big video tests come LAST in a later project, not here. Work on dev, ship after check.",
  "status": "active",
  "created": "2026-12-13T06:16:24.341Z",
- "updated": "2026-12-13T06:16:24.341Z",
+ "updated": "2026-12-13T06:16:47.077Z",
  "tasks": [
   {
    "id": 1,
    "title": "Read how the render mixes audio (voice, music, loudness) in repo; outline files; write a short plan for the loudness fix and for the :dev image switch",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": 2,
    "title": "Loudness fix: at render end set a target loudness and a true-peak limit (ffmpeg loudnorm or similar), unit test, no change to picture",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 3,
@@ -52,8 +52,10 @@
    "status": "todo"
   }
  ],
- "decisions": [],
- "next": "Read how the render mixes audio (voice, music, loudness) in repo; outline files; write a short plan for the loudness fix and for the :dev image switch",
+ "decisions": [
+  "Found: render_html.py mux() ALREADY sets voice -16 LUFS, music -26, final loudnorm -16 TP -1.5 + audio_report (no work needed). Gap is only make_video (src/media.ts addMusic/pipeline.ts): no loudness step. Tasks 2-3 = add levelAudio there + test."
+ ],
+ "next": "Task 2: src/media.ts add levelAudio (loudnorm I=-16 TP=-1.5 LRA=11, aresample 48000, video copy); src/pipeline.ts lines ~114-127 use it for both music and no-music; unit test for the filter string; check.",
  "last_sha": "6a8cb05c4a88f63ab847ca161f2e72b032f933de",
  "log": [],
  "notes": [
