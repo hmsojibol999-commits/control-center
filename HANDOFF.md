@@ -1,5 +1,7 @@
 # HANDOFF
 
+Start here: `RULES.md` (how to work), then `CAPABILITIES.md` (what the tools can do) and `GAPS.md` (what is missing).
+
 ## Flow
 
 Phone (Claude) -> Cloudflare Worker `video-generator` -> GitHub Actions -> GitHub Release.
