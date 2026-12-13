@@ -2,9 +2,9 @@
  "slug": "engine-ready",
  "name": "engine-ready",
  "goal": "Make the video engine ready before any real or big video test. Parts: (1) loudness auto-fix at render time (too quiet, clipping), (2) live-test screenshot and find_asset (never called yet), (3) re-test render_html, make_image, make_video on small samples, (6) let a run pick the :dev render image. Free only. Real/big video tests come LAST in a later project, not here. Work on dev, ship after check.",
- "status": "active",
+ "status": "done",
  "created": "2026-12-13T06:16:24.341Z",
- "updated": "2026-12-13T06:40:31.800Z",
+ "updated": "2026-12-13T06:40:34.779Z",
  "tasks": [
   {
    "id": 1,
@@ -49,7 +49,7 @@
   {
    "id": 9,
    "title": "check, ship, update CAPABILITIES (A proven only, C failures), HANDOFF, GAPS; tell user to refresh connector if tools changed",
-   "status": "doing"
+   "status": "done"
   }
  ],
  "decisions": [
@@ -59,10 +59,11 @@
   "Task 5 done: find_asset live OK: icon (iconify, 'rocket' 3 svg urls, Apache-2.0), photo ('mountain lake' 3 Wikimedia CC0 urls with sizes), model ('chair' 3 Poly Haven CC0 ids with file-list urls). Urls not downloaded/opened.",
   "Task 6 done: render_html draft (job 498d3d17, edge voice, 2 lines, 1080x1920, 5.4 s) -> wait_render done after ~5 waits; report -15.7 LUFS, TP -1.6; analyze_media: script match 13/13, 0 faults, words timed OK; plain first second flagged blurry UNSURE (expected, blank start); music tag 4.3-5.4 s.",
   "Task 7 done. make_image OK. make_video 1 scene (job 2fb122b4, 4.4 s, after ship b37c54a): -15.4 LUFS, TP -2.4, script 10/10; build used not proven. Music asked but analyze found none (cause not verified).",
-  "b508767: analyze-media + screenshot use :dev on non-main branch (check PASS). screenshot run 49077598756 on dev success; :dev image pulls+runs (run 0685daf5). analyze-media on dev not run. Sharded render already did this."
+  "b508767: analyze-media + screenshot use :dev on non-main branch (check PASS). screenshot run 49077598756 on dev success; :dev image pulls+runs (run 0685daf5). analyze-media on dev not run. Sharded render already did this.",
+  "Docs updated (5104aa3), check PASS, shipped c8527af. No tool text changed, so no connector refresh needed."
  ],
- "next": "Task 9: edit CAPABILITIES.md, HANDOFF.md, GAPS.md on dev, check, ship.",
- "last_sha": "b508767aab00836ddd4e5de7f042b471d81f7061",
+ "next": "Project finished. Later (separate project, user decides): real video test, then big video test.",
+ "last_sha": "5104aa39b6208c16e6d5eff51e3d23a8059fda56",
  "log": [
   "12-13T06:16 auto: commit c9a7291 to dev: make_video: set final loudness to -16 LUFS / -1.5 dBTP like render_html (task 2)",
   "12-13T06:18 auto: run_command 4e045617: sudo apt-get update -qq >/dev/null 2>&1; sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1",
