@@ -15,10 +15,10 @@ Rule for editing: put a line in A only after a real test (say how and when). Unt
 - Project memory: `project_start`, `project_checkpoint`, `project_resume`.
 - Kaggle (`kaggle.yml`, repo secrets set; test 2026-12-13): `quota` returned GPU 30 h and TPU 20 h weekly; a CPU script run completed and returned its output file (4 CPUs). A GPU run completed on a Tesla T4 (15 GB) after waiting in the queue for more than 6 min. The `kaggle` tool's quota and status were called and work. Output links are public for a day. AI (Benchmarks) quota is not shown.
 - Background removal: in `run_command` (setup python) `pip install "rembg[cpu]"`, then `python scripts/remove_bg.py <file|https url> <out.png>` (about 1 min; `commit_message` saves it). Test 2026-12-13 on a dog photo: clean edges.
-- Asset search (`find_asset` code): Iconify icons (license per icon set), Openverse cc0/pdm photos, Poly Haven CC0 models/textures/hdri (say they come from Poly Haven). Tested live from a runner 2026-12-13; the tool itself not yet called. Openverse anonymous rate limit unknown.
+- Asset search (`find_asset` code): Iconify icons (license per icon set), Openverse cc0/pdm photos, Poly Haven CC0 models/textures/hdri (say they come from Poly Haven). Tested live from a runner and by the `find_asset` tool 2026-12-13 (icon, CC0 photo, Poly Haven model returned urls; urls not downloaded). Openverse anonymous rate limit unknown.
 - Blender 4.0.2, CPU only: in `run_command` (setup none) run `sudo apt-get update && sudo apt-get install -y --no-install-recommends blender python3-numpy` (~30 s), then `blender -b --factory-startup --python-exit-code 1 -P scripts/blender_demo.py -- <outdir>` (glb + Cycles preview, 8 s for a small model). `commit_message` saves the files. Not in the render image on purpose.
 - GitHub Pages is on: commit to `projects/<name>/` on dev, then `ship`; `pages.yml` publishes to https://hmsojibol999-commits.github.io/video_generator/<name>/ (public). Test 2026-12-13: run 49014075242, /hello/ loads.
-- Screenshot workflow (`screenshot.yml`): headless Chromium with software WebGL renders a Three.js scene to jpg in about 1 min (test 2026-12-13, run 49012764122). The `screenshot` MCP tool itself is deployed but not yet called.
+- Screenshot workflow (`screenshot.yml`): headless Chromium with software WebGL renders a Three.js scene to jpg in about 1 min (test 2026-12-13, run 49012764122). The `screenshot` MCP tool works (live 2026-12-13): a Pages url (390 px, 200, no console errors) and a repo HTML file (`examples/three-test.html`).
 - `command_result` shows trimmed output (first 60 + last 200 lines) by default; `grep`, `tail` and `head` search the full log, kept about an hour (test 2026-12-13: grep found a line in the middle of 1202 lines). The image tag :latest builds on main.
 - Render image (ghcr.io/<owner>/docuvideo-render, ffmpeg + fonts + Chromium) builds in Actions and the sharded render runs inside it (test: build run 49008935740, render run 49009379902 from dev).
 - A sharded render runs from a branch when the workflow is started on that branch (same test, `gh_run_workflow` with ref dev).
@@ -37,9 +37,14 @@ Rule for editing: put a line in A only after a real test (say how and when). Unt
 - Cloudflare fallback (live 2026-12-13, job e15f3393, url ending `#nocf`): transcript came from faster-whisper small.en on GitHub and the report names the source and the reason.
 - 'UNSURE words' line (live 2026-12-13, job 82774d9b, applause clip with `#nocf`): the one word heard at 4.7 s, inside an applause span, was marked UNSURE. A word outside the sound spans (Cloudflare run, 'Thank you.' at 0.0 s) got no line, as intended.
 
+- `render_html` draft (live 2026-12-13, job 498d3d17, edge voice, 1080x1920, 5.4 s): -15.7 LUFS, TP -1.6, script 13/13.
+- `make_image` works (live 2026-12-13). `make_video` 1 scene (job 2fb122b4, 4.4 s): -15.4 LUFS, TP -2.4, script 10/10.
+- `make_video` loudness filter (test job 4e045617, pink noise, filter only): -53.0 to -16.3 LUFS; +6.5 dBFS clipping to -16.0 LUFS, peak -3.3.
+- `:dev` render image pulls and runs (run 0685daf5); `screenshot.yml` started on dev succeeded (run 49077598756). Sharded render, screenshot and analyze-media pick `:dev` on a non-main branch, `:latest` on main (analyze-media on dev not run). In `run_command`, pull `:dev` by name.
+
 ## B. Documented by earlier work, not re-tested on 2026-12-13
 
-- `render_html` (HTML animation + edge-tts voice, GSAP), `wait_render`, `check_render`, `make_video` (Pixabay + Remotion), `make_image` (Workers AI flux-1-schnell), `list_toolbox`, `list_presets`, sharded render workflow with fallback to the single-runner workflow.
+- `check_render`, `list_toolbox`, `list_presets`, sharded render workflow with fallback to the single-runner workflow.
 - `ship` (merge dev into main when CI passed; main then deploys to Cloudflare; the user must refresh the connector if tools changed), `repo_git`, `repo_search`, `actions`.
 
 - Cloudflare Workers AI `@cf/openai/whisper-large-v3-turbo` (read in the official docs 2026-12-13, no call made yet): input `audio` as base64 string; output `segments[]` with `start`, `end`, `avg_logprob`, `no_speech_prob` and `words[]` with `start`/`end`. Free pool 10,000 neurons per day (shared with `make_image`), this model 46.63 neurons per audio minute, so about 214 minutes a day. The docs name no maximum request size: audio has to be chunked and the real limit tested.
@@ -47,6 +52,7 @@ Rule for editing: put a line in A only after a real test (say how and when). Unt
 ## C. Cannot, or not verified
 
 Weak or unreliable (measured 2026-12-13):
+- `make_video` job 2fb122b4 asked for music but `analyze_media` found none (cause not verified); that it ran the new loudness build is not proven.
 - Laughter: YAMNet scored 'Laughter' 0.11-0.33 on 4 laughter clips from Wikimedia Commons (below the 0.5 sure level); the sub-classes Giggle, Snicker, Belly laugh and Chuckle were not higher. Do not rely on laughter detection; no threshold was changed (too few clips).
 - Whisper writes words such as 'Thank you.' over applause or music. Words inside applause, music, cheering or laughter now get an 'UNSURE words' line (code e5bbad2; live test 2026-12-13 passed, see A).
 - From a runner: api.openverse.org answers a Cloudflare challenge (403) now; commons.wikimedia.org upload files answer 429 unless you wait between downloads.

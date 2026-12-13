@@ -7,6 +7,6 @@ Rule for agents: when a missing tool or feature slows you down, add one short li
 
 - Cloudflare Workers AI has no tool to show the neurons left today. The 10,000/day free pool is shared by `make_image` and any Whisper use; running out would fail with an error and no warning. Not possible now: the Worker only holds `GH_TOKEN` and `MCP_API_KEY`; reading usage needs a Cloudflare API token with Account Analytics: Read plus the account id as new secrets (user's step; exact GraphQL dataset not verified).
 - Cloudflare docs give no maximum request size for whisper-large-v3-turbo (tutorial only chunks audio). The real limit has to be found by a test.
-- The workflows pull the render image `:latest` (main). A change to `docker/render` on dev only builds `:dev`, and no tool lets a run pick the `:dev` image.
+- 2026-12-13: `screenshot` of a video HTML that needs VOICE (e.g. voice-sample.html) fails, because only the render engine injects VOICE; so such pages cannot be checked by screenshot.
 - Hugging Face downloads run without a token (warning seen on the runner); heavy use may hit rate limits.
 - A file on the user's phone cannot reach the MCP (already planned: project `later-upload-and-web-testing`).
