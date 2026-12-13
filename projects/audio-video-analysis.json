@@ -4,7 +4,7 @@
  "goal": "PLAN SAVED, NOT STARTED (start only when the user says so). Give the agent a reliable way to check English audio and video by itself: transcript with word times, script match, exact sound measurements, frame and picture checks, with a clear 'unsure' flag instead of guesses. Free only, inside this MCP/repo (video_generator). Work on dev, ship only after check passes.",
  "status": "active",
  "created": "2026-12-13T02:29:07.109Z",
- "updated": "2026-12-13T04:10:51.098Z",
+ "updated": "2026-12-13T04:10:55.933Z",
  "tasks": [
   {
    "id": 1,
@@ -134,7 +134,6 @@
  "next": "Read command_result a7678ee9 (rerun if expired; script was /tmp only). Note applause/laughter/cheer result, run check, mark 12 done. Then 13-18, then 9. Ship after 12: dev 1247935+89ced03 not on main.",
  "last_sha": "89ced03b5b1d0fb538cc363aafba84145ea9dc81",
  "log": [
-  "12-13T03:10 auto: run_command b1d6a8dc: set -e",
   "12-13T03:10 Fallback not yet verified to work: first run crashed (PyAV), re-run job b1d6a8dc pending.",
   "12-13T03:12 auto: commit 3a7fef7 to dev: compare: script match with word alignment, missing/extra/changed with times, uns",
   "12-13T03:13 auto: commit 12d04b8 to dev: compare test: easiest/hardest differ by 3 letters, not 4 (test was wrong)",
@@ -173,7 +172,8 @@
   "12-13T04:05 auto: run_command fa35da76: pip install -q numpy ai-edge-litert 2>&1 | tail -2",
   "12-13T04:06 auto: commit 89ced03 to dev: analyze: sound events (task 12): YAMNet on CPU tags music, laughter, applause, c",
   "12-13T04:06 auto: run_command cf1973de: (which ffmpeg || sudo apt-get install -y -qq ffmpeg || (sudo apt-get update -qq && sudo apt-get inst",
-  "12-13T04:07 auto: run_command a7678ee9: (which ffmpeg || sudo apt-get install -y -qq ffmpeg || (sudo apt-get update -qq && sudo apt-get inst"
+  "12-13T04:07 auto: run_command a7678ee9: (which ffmpeg || sudo apt-get install -y -qq ffmpeg || (sudo apt-get update -qq && sudo apt-get inst",
+  "12-13T04:10 auto: commit a69e211 to dev: docs: analyze_media facts in CAPABILITIES.md and HANDOFF.md\n\nCo-Authored-By: Cla"
  ],
  "notes": [
   "User writes/dictates Bangla; reply in simple Bangla, short. Project is active: user said 'caliye jaw' (keep going), no extra questions.",
