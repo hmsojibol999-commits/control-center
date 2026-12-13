@@ -148,9 +148,6 @@ async def build(outdir):
 
     make_mp4(outdir / "clean.mp4", base)
     files["clean.mp4"] = {"faults": []}
-    run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "anullsrc=r=48000:cl=mono:d=0.01", "-i", "-",
-         "-f", "s16le", "-ar", str(SR), "-ac", "1", "-filter_complex", "[1:a]anull[a]", "-map", "[a]",
-         "-c:a", "libmp3lame", "-q:a", "4", str(outdir / "clean.mp3")]) if False else None
     save_wav(work / "clean.wav", base)
     run(["ffmpeg", "-y", "-v", "error", "-i", str(work / "clean.wav"), "-c:a", "libmp3lame", "-q:a", "4",
          str(outdir / "clean.mp3")])
