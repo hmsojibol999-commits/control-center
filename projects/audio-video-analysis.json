@@ -4,7 +4,7 @@
  "goal": "PLAN SAVED, NOT STARTED (start only when the user says so). Give the agent a reliable way to check English audio and video by itself: transcript with word times, script match, exact sound measurements, frame and picture checks, with a clear 'unsure' flag instead of guesses. Free only, inside this MCP/repo (video_generator). Work on dev, ship only after check passes.",
  "status": "active",
  "created": "2026-12-13T02:29:07.109Z",
- "updated": "2026-12-13T03:03:47.244Z",
+ "updated": "2026-12-13T03:05:37.462Z",
  "tasks": [
   {
    "id": 1,
@@ -19,7 +19,7 @@
   {
    "id": 3,
    "title": "scripts/analyze_media.py: ffmpeg measurements without AI (loudness, true peak, silence, clipping, black/frozen frames, duration), plus spectrogram and frame-sheet images",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 4,
@@ -104,9 +104,10 @@
   "Analysis runs in the render image (docker run via run_command); pip installs faster-whisper/librosa/scipy/soundfile at start (16 s), small.en 4 s; not baked into image. CF Whisper max request size unknown: chunk and test in task 4. RULES.md added (906241f, CI green).",
   "Fixture verify uses silence d=1.5 (same as LONG_SILENCE in analyze_media) because base speech has natural 1.1 s pauses; freeze inside a black span counts as the same fault.",
   "Fixtures verified: all 9 files OK with plain ffmpeg detectors (job 4b199254, commit 0277935).",
-  "analyze_media run 1: silence, black, frozen, clipping caught. False alarms (0.93 s end silence, black shown as frozen) fixed in 50dabd4."
+  "analyze_media run 1: silence, black, frozen, clipping caught. False alarms (0.93 s end silence, black shown as frozen) fixed in 50dabd4.",
+  "Task 3 verified (job 598ad0ea): clean files show only 'quiet'; long silence, black, frozen, clipping all caught, no repeats."
  ],
- "next": "Read command_result 598ad0ea8d4647b484f7cd6b31b5d247 (re-run after 50dabd4). Clean should show only 'quiet'. Then mark task 3 done, start task 4 (CF whisper).",
+ "next": "Task 4: CF Workers AI whisper-large-v3-turbo transcript with word times, chunked. First check repo for existing AI binding/wrangler config and make_image code.",
  "last_sha": "50dabd44d9011bff226539312eda0ce1e6ce8c92",
  "log": [
   "12-13T02:36 Plan extended 9 to 18 tasks at the user's request. No code yet.",
