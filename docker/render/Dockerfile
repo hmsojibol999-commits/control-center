@@ -8,6 +8,7 @@ ENV DEBIAN_FRONTEND=noninteractive \
     PIP_BREAK_SYSTEM_PACKAGES=1 \
     PIP_NO_CACHE_DIR=1 \
     PLAYWRIGHT_BROWSERS_PATH=/ms-playwright \
+    LIBS_DIR=/opt/libs/node_modules \
     GSAP_JS=/opt/libs/node_modules/gsap/dist/gsap.min.js
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
@@ -24,4 +25,5 @@ RUN pip install "playwright>=1.48" numpy pillow "edge-tts>=7.2" \
     && rm -rf /var/lib/apt/lists/* \
     && chmod -R a+rX /ms-playwright
 
-RUN npm install --prefix /opt/libs --no-audit --no-fund gsap@3
+COPY libs/package.json /opt/libs/package.json
+RUN npm install --prefix /opt/libs --no-audit --no-fund --ignore-scripts

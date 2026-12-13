@@ -56,7 +56,10 @@ runs:
       shell: bash
       run: |
         playwright install --with-deps chromium
-        npm install --prefix "$RUNNER_TEMP/libs" --no-audit --no-fund gsap@3
+        mkdir -p "$RUNNER_TEMP/libs"
+        if [ -f docker/render/libs/package.json ]; then cp docker/render/libs/package.json "$RUNNER_TEMP/libs/package.json"; else echo '{"private":true,"dependencies":{"gsap":"3.15.1"}}' > "$RUNNER_TEMP/libs/package.json"; fi
+        npm install --prefix "$RUNNER_TEMP/libs" --no-audit --no-fund --ignore-scripts
+        echo "LIBS_DIR=$RUNNER_TEMP/libs/node_modules" >> "$GITHUB_ENV"
         echo "GSAP_JS=$RUNNER_TEMP/libs/node_modules/gsap/dist/gsap.min.js" >> "$GITHUB_ENV"
 
     - name: Chatterbox voice

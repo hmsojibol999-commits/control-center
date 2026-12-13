@@ -424,6 +424,23 @@ def audio_report(path):
         return f"audio: could not measure ({str(error)[:80]})"
 
 
+def extra_libs():
+    """Libraries named in scripts/libs.json (files inside LIBS_DIR) and the scripts/fx-*.js wrappers. They are served
+    as lib/<name>.js and cost nothing unless a page asks for them with <script src="lib/<name>.js">."""
+    found = {}
+    here = pathlib.Path(__file__).parent
+    for wrapper in sorted(here.glob("fx-*.js")):
+        found[f"lib/{wrapper.stem}.js"] = wrapper
+    base = os.environ.get("LIBS_DIR")
+    if base:
+        manifest = json.loads((here / "libs.json").read_text(encoding="utf-8"))
+        for name, rel in manifest.items():
+            path = pathlib.Path(base) / rel
+            if ".." not in rel and path.is_file():
+                found[f"lib/{name}.js"] = path
+    return found
+
+
 def inject(html, timings):
     """Put VOICE, SFX, the toolbox and GSAP in front of the page's own scripts."""
     data = json.dumps(timings, ensure_ascii=False).replace("<", "\\u003c")
@@ -588,6 +605,7 @@ def main():
     libs = {"lib/toolbox.js": pathlib.Path(__file__).with_name("toolbox.js")}
     if os.environ.get("GSAP_JS"):
         libs["lib/gsap.js"] = pathlib.Path(os.environ["GSAP_JS"])
+    libs.update(extra_libs())
 
     # Voice first: the page lays out its animation from these timings.
     # It must also run before Playwright, whose event loop would clash with asyncio.run().

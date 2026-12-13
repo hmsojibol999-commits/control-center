@@ -61,6 +61,7 @@ def page_libs():
     libs = {"lib/toolbox.js": str(pathlib.Path(rh.__file__).with_name("toolbox.js"))}
     if os.environ.get("GSAP_JS"):
         libs["lib/gsap.js"] = os.environ["GSAP_JS"]
+    libs.update({k: str(v) for k, v in rh.extra_libs().items()})
     return libs
 
 
