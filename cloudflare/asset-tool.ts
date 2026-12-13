@@ -3,10 +3,26 @@ import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { ok, fail } from "./repo-tools.js";
 
+const AGENT = "docuvideo-mcp-worker (https://github.com/hmsojibol999-commits/video_generator)";
+
 async function getJson<T>(url: string): Promise<T> {
-  const response = await fetch(url, { headers: { "User-Agent": "docuvideo-mcp-worker", Accept: "application/json" } });
+  const response = await fetch(url, { headers: { "User-Agent": AGENT, Accept: "application/json" } });
   if (!response.ok) throw new Error(`${new URL(url).host} answered ${response.status}${response.status === 429 ? " (rate limit, try later)" : ""}`);
   return (await response.json()) as T;
+}
+
+// CC0 files on Wikimedia Commons, used when Openverse is rate limited (shared Cloudflare addresses).
+async function commonsPhotos(query: string, max: number): Promise<string> {
+  type Page = { title: string; imageinfo?: { url: string; thumburl?: string; width: number; height: number }[] };
+  const search = encodeURIComponent(`${query} filetype:bitmap haswbstatement:P275=Q6938433`);
+  const data = await getJson<{ query?: { pages?: Record<string, Page> } }>(
+    `https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=${max}&gsrsearch=${search}&prop=imageinfo&iiprop=url%7Csize&iiurlwidth=1600`,
+  );
+  const lines = Object.values(data.query?.pages ?? {}).flatMap((page) => {
+    const info = page.imageinfo?.[0];
+    return info ? [`${info.thumburl ?? info.url} original ${info.width}x${info.height} cc0 ${page.title.replace(/^File:/, "").slice(0, 60)}`] : [];
+  });
+  return lines.join("\n") || "No photos found.";
 }
 
 export async function findAssets(source: string, query: string, limit = 8): Promise<string> {
@@ -24,7 +40,12 @@ export async function findAssets(source: string, query: string, limit = 8): Prom
   }
   if (source === "photo") {
     type Photos = { results: { url: string; license: string; width?: number; height?: number; title?: string }[] };
-    const data = await getJson<Photos>(`https://api.openverse.org/v1/images/?q=${q}&license=cc0,pdm&page_size=${max}`);
+    let data: Photos;
+    try {
+      data = await getJson<Photos>(`https://api.openverse.org/v1/images/?q=${q}&license=cc0,pdm&page_size=${max}`);
+    } catch {
+      return commonsPhotos(query, max);
+    }
     const lines = data.results.map((r) => `${r.url} ${r.width ?? "?"}x${r.height ?? "?"} ${r.license} ${(r.title ?? "").slice(0, 60)}`);
     return lines.join("\n") || "No photos found.";
   }
