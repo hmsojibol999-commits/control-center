@@ -21,8 +21,18 @@ const LOW_PROB = 0.6;
 
 export const norm = (w: string): string => w.toLowerCase().replace(/[’‘]/g, "'").replace(/[^a-z0-9']/g, "");
 
+const ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split(" ");
+const TENS = "twenty thirty forty fifty sixty seventy eighty ninety".split(" ");
+
+/** Words as they are compared: hyphens split ("ten-hour"), a bare number 0-99 read as words ("10" = "ten"). */
 export function tokens(text: string): string[] {
-  return text.split(/\s+/).map(norm).filter(Boolean);
+  return text.split(/[\s\-–—]+/).flatMap((raw) => {
+    const bare = raw.replace(/^[^a-z0-9]+|[^a-z0-9]+$/gi, "");
+    if (!/^\d{1,2}$/.test(bare)) return [norm(raw)];
+    const n = Number(bare);
+    if (n < 20) return [ONES[n]];
+    return n % 10 ? [TENS[Math.floor(n / 10) - 2], ONES[n % 10]] : [TENS[n / 10 - 2]];
+  }).filter(Boolean);
 }
 
 export function editDistance(a: string, b: string): number {
@@ -63,7 +73,7 @@ export function crossCheck(diffs: Diff[], second: TWord[], window = 0.8): Diff[]
 
 export function compareToScript(script: string, heard: HeardWord[]): Comparison {
   const S = tokens(script);
-  const H = heard.map((w) => ({ ...w, n: norm(w.text) })).filter((w) => w.n);
+  const H = heard.flatMap((w) => tokens(w.text).map((t) => ({ ...w, n: t })));
   const n = S.length, m = H.length;
   // cost[i][j]: best cost to align the first i script words with the first j heard words
   const cost: number[][] = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
