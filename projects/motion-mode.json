@@ -2,9 +2,9 @@
  "slug": "motion-mode",
  "name": "motion-mode",
  "goal": "Add an opt-in Motion Mode to DocuVideo engine so it can make voiceless, fixed-timing motion graphics (map routes, score bug, stat card, HUD, alert/static banner, lower third) like Claude Motion. STRICTLY ADDITIVE: no existing FX, rule, tool, default or example may be removed or changed in behavior. Explainer mode stays default. Work on dev only; ship to main only after check passes and a draft render works.",
- "status": "active",
+ "status": "done",
  "created": "2026-12-11T18:38:22.756Z",
- "updated": "2026-12-12T09:02:15.323Z",
+ "updated": "2026-12-13T02:15:46.617Z",
  "tasks": [
   {
    "id": 1,
@@ -77,7 +77,7 @@
   "Verified on main (848262a): route map draft renders with real toolbox (same 14375849 bytes as polyfill test), sfx-demo renders 239s OK. Project complete. Not done: custom mp3 sfx (FX.sfx with a file)."
  ],
  "next": "Done. Optional later: custom mp3 sfx files; tune any sounds user dislikes after listening to examples/html/sfx-demo.",
- "last_sha": "8363a011baf92bcab775bd5927d4d2aaed4ddbaf",
+ "last_sha": "b7e0b4455ef0e35d397652d86032743fc7692be3",
  "log": [
   "12-11T18:40 auto: commit cfb98d2 to dev: Motion Mode (additive): new FX helpers noise/scanlines/glitch/flicker/clock/alon",
   "12-12T03:07 auto: commit 35463d8 to dev: Add Motion Mode examples: voiceless route map (day/night via CONFIG) and broadca",
