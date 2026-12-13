@@ -4,7 +4,7 @@
  "goal": "PLAN SAVED, NOT STARTED (start only when the user says so). Give the agent a reliable way to check English audio and video by itself: transcript with word times, script match, exact sound measurements, frame and picture checks, with a clear 'unsure' flag instead of guesses. Free only, inside this MCP/repo (video_generator). Work on dev, ship only after check passes.",
  "status": "active",
  "created": "2026-12-13T02:29:07.109Z",
- "updated": "2026-12-13T03:25:51.015Z",
+ "updated": "2026-12-13T03:26:06.803Z",
  "tasks": [
   {
    "id": 1,
@@ -117,7 +117,6 @@
  "next": "Task 7: design analyze_media tool. Read cloudflare/worker.ts + project how render jobs return results (release/job_id), tool-text budget in budget.test.ts; decide where CF Whisper runs (only Worker has env.AI).",
  "last_sha": "27502147eec9d0016a83bc83fb2d65e031e6b8c6",
  "log": [
-  "12-13T02:36 Plan extended 9 to 18 tasks at the user's request. No code yet.",
   "12-13T02:37 Project started by the user. Working on tasks 1 and 10.",
   "12-13T02:37 auto: run_command 3141380b: set -e",
   "12-13T02:38 Task 1 docs part done; task 10 test running.",
@@ -156,7 +155,8 @@
   "12-13T03:21 auto: run_command 6627bd7e: set -e",
   "12-13T03:21 wav2vec2 install 38 s, run ~8 s per 20 s file (CPU). Both models heard 'winds' for TTS 'wins'.",
   "12-13T03:25 auto: commit 228d4c5 to dev: analyze: runner side (scripts/analyze_job.py + analyze-media.yml): fetch render/",
-  "12-13T03:25 auto: commit 375ec72 to dev: analyze workflow: simpler package step (whisper for fallback or fixtures, torch "
+  "12-13T03:25 auto: commit 375ec72 to dev: analyze workflow: simpler package step (whisper for fallback or fixtures, torch ",
+  "12-13T03:26 auto: run_command ac68d9bf: set -e"
  ],
  "notes": [
   "User writes/dictates Bangla; reply in simple Bangla. Project is STARTED (active): keep coding, no more questions.",
