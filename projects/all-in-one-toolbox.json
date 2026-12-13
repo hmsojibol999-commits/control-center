@@ -4,7 +4,7 @@
  "goal": "Make DocuVideo MCP a forever-growing all-in-one video toolbox: ready-made building blocks (doors/windows, never whole templates) from free open-source libraries, so Claude spends few tokens but stays fully creative. Start with GOAL.md, a verified LIBRARY_MAP.md, a token-cheap on-demand docs design, then add libraries in small tested batches.",
  "status": "active",
  "created": "2026-12-13T16:24:14.836Z",
- "updated": "2026-12-13T17:01:44.447Z",
+ "updated": "2026-12-13T17:04:53.116Z",
  "tasks": [
   {
    "id": 1,
@@ -54,10 +54,11 @@
  ],
  "decisions": [
   "GOAL.md and LIBRARY_MAP.md committed to dev (c81fab7, 31d391a). Unverified items are marked NOT VERIFIED in the map.",
-  "Design: libs manifest served on demand from render_html.py (lib/<name>.js), docs split into core + topics via list_toolbox({topic}). Committed b135bfa."
+  "Design: libs manifest served on demand from render_html.py (lib/<name>.js), docs split into core + topics via list_toolbox({topic}). Committed b135bfa.",
+  "WAITING.md: added voice-research and skills-addition (57aaf28); not started."
  ],
- "next": "Run render_html preview of examples/libs-test.html (engine_ref dev, preview:true, music none, 1280x720, times 0.5 1.2 2.5 3.2 4.5 5.8); needs user approval tap. Then check_render, fix, growth-loop doc, CAPABILITIES/HANDOFF/LIBRARY_MAP lines, check, ship.",
- "last_sha": "e1dda23689f6abfb919d2075ea4d5e69827353fd",
+ "next": "Check preview job 9dd2c5d3dc3d4196a376137de0d56147 (libs-test.html) with check_render; fix failures; then growth-loop doc (8), CAPABILITIES/HANDOFF/LIBRARY_MAP lines, check, ship.",
+ "last_sha": "57aaf283d93de94c2149fb66715d03cd291308dd",
  "log": [
   "12-13T16:24 auto: commit c81fab7 to dev: Add GOAL.md (vision, principles, library rules) and point RULES.md to it",
   "12-13T16:25 auto: commit 31d391a to dev: Add LIBRARY_MAP.md: verified/not-verified candidate libraries and priority batch",
@@ -97,8 +98,10 @@
   "Only ship after check + CI pass + real render test pass; fix failures, never hide them.",
   "render_html needs the user's approval tap in the app; if it times out, ask him to be ready and retry.",
   "Open question for user: will videos be sold? MMS Bangla TTS is non-commercial (CC-BY-NC).",
+  "Waiting list (2026-12-13, user added, do NOT start): voice-research (research Claude's voice), skills-addition (add Claude's skills). Next projects after this one.",
+  "Current project to continue: all-in-one-toolbox (MCP server project).",
   "Reply in simple short Bangla, answer first."
  ],
  "plan": "WHAT: a long-living project. DocuVideo MCP keeps growing (like big companies started small and kept adding). Each library becomes a ready-made FX building block; Claude mixes them creatively. No templates, no JSON video builder (HANDOFF says that was avoided on purpose so videos do not look alike).\nWHY: ready blocks save Claude tokens (less code written per video) without limiting creativity. HyperFrames is video-first and limited; ours should be all-in-one for any kind of video work.\nHOW:\n1. GOAL.md: vision + principles + rules. Rule for new libs: free/open license (MIT, Apache, CC0 etc), works offline in the render page, can be driven by seek(t) as a pure function of t (no CSS animation, setTimeout, rAF), tested, 1-line doc.\n2. Research with web search per category: animation (Lottie, GSAP plugins), 3D (Three.js), charts and maps (D3, ECharts, d3-geo), text (KaTeX, code highlight, rough notation), transitions (gl-transitions), physics (Matter.js), Bangla fonts and Bangla voice, video clip compositing (current gap: no clips), free image/music sources. Verify license and size from official pages; never guess; mark unverified.\n3. LIBRARY_MAP.md with priority batches.\n4. Architecture: toolbox-doc.ts is about 16 KB and Claude reads it per video; budget.test.ts guards tool text. Design: short index plus topic sections read on demand, libs lazy-loaded. Document exact files to change before editing.\n5. Batch 1 (Lottie, GSAP plugins, gl-transitions): wrapper in scripts/toolbox.js, one doc line, example, tests. Work on dev only; check before ship; ship only when user says.\n6. Small chunks, checkpoint about every 70% chunk and before limits. Free tools only, no paid service, no credit card.\nThe heavy-WebGL speed risk was dropped by the user from the plan; do not track it.",
- "report": "DONE: batch 1 code: FX.lottie, FX.transition, manifest serving, LIBS_DOC via list_toolbox({topic:'libs'}) + 1 pointer line in core doc. VERIFIED: check PASS on 34f0ab7 (typecheck, build, budget tests); scripts/test_toolbox_libs.py 15/15 PASS (Chromium, run a224a5e6); render image :dev build success (run 49134460663). LEFT: Task 7 real render_html preview of examples/libs-test.html (the call timed out waiting for the user's approval tap, not run), docs growth loop (8), CAPABILITIES/HANDOFF/LIBRARY_MAP updates, final check, ship (user approved ship). NOT VERIFIED: real render path serving lib/*.js, MorphSVG/MotionPath/Flip/CustomEase purity, list_toolbox topic live after deploy."
+ "report": "DONE: batch 1 code (FX.lottie, FX.transition, libs manifest, LIBS_DOC); WAITING.md now has voice-research and skills-addition (57aaf28). VERIFIED: check PASS 34f0ab7; test_toolbox_libs.py 15/15 PASS; render image :dev build ok. IN PROGRESS: real render_html preview of examples/libs-test.html, job 9dd2c5d3dc3d4196a376137de0d56147 (running, run 49137779911). LEFT: read preview result and fix; growth-loop doc (8); CAPABILITIES/HANDOFF/LIBRARY_MAP lines; final check; ship (user approved). NOT VERIFIED: real render path serving lib/*.js, MorphSVG/MotionPath/Flip/CustomEase purity, list_toolbox topic live after deploy."
 }
