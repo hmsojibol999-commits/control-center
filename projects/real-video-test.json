@@ -1,0 +1,37 @@
+{
+ "slug": "real-video-test",
+ "name": "real-video-test",
+ "goal": "Make the first real video after render-speed-size (finished and shipped to main, cc41d87), check it, and deliver it to the user.",
+ "status": "active",
+ "created": "2026-12-13T11:47:54.451Z",
+ "updated": "2026-12-13T11:47:54.451Z",
+ "tasks": [
+  {
+   "id": 1,
+   "title": "Ask the user topic, length, orientation and language of the video",
+   "status": "todo"
+  },
+  {
+   "id": 2,
+   "title": "Write the HTML and script; test with preview/draft until clean",
+   "status": "todo"
+  },
+  {
+   "id": 3,
+   "title": "Final render once; after user says done run analyze_media and deliver",
+   "status": "todo"
+  }
+ ],
+ "decisions": [],
+ "next": "Ask the user topic, length, orientation and language of the video",
+ "last_sha": "15b186e89066cda9dfe5a5acaa8820ccf2ff72af",
+ "log": [],
+ "notes": [
+  "User writes Bangla (also in Latin letters); reply simple, short. No guessing; say 'not verified' when unsure.",
+  "Free only: no card, no paid service, no Gemini API.",
+  "GPU (Kaggle) work is paused by the user; GPU on audio needs user's yes.",
+  "Quality must not drop. Keep 1080p, 60 fps unless user agrees.",
+  "For long renders: start once, ask user to write 'done', stop.",
+  "render-speed-size done 2026-12-13: results in CAPABILITIES.md and HANDOFF.md; open ideas in GAPS.md."
+ ]
+}
