@@ -4,7 +4,7 @@
  "goal": "Make every new Claude session (any Gmail account, free limit) start with full context: who Sajib is, how he likes replies, the work rules, the project plan, progress report and last-session notes. 3 memory layers kept on the server: PROFILE (user), PROJECT (plan + explanation + progress report), SESSION (checkpoint notes). Two project types: normal (this repo, dev) and new-repo (separate repo). Agents also log shortcomings in GAPS.md. Keep INSTRUCTIONS small (budget test); details go in files.",
  "status": "active",
  "created": "2026-12-13T15:40:32.120Z",
- "updated": "2026-12-13T15:55:40.296Z",
+ "updated": "2026-12-13T15:56:56.912Z",
  "tasks": [
   {
    "id": 1,
@@ -44,12 +44,12 @@
   {
    "id": 8,
    "title": "Write a short notebook note for the user: what the agent knows, where things are, how it works",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": 9,
    "title": "Test with a dummy project across a session change; check, ship, tell user to refresh the connector",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 10,
@@ -61,10 +61,11 @@
   "PROFILE.md committed on dev (68cf698). Not yet linked from project_resume/RULES.md (tasks 2 and 4).",
   "RULES.md rewritten (PROFILE first, 3a project types, 3b waiting list, 4a GAPS rule) + WAITING.md created, commit a6a0c6a on dev. WAITING.md holds only 2 items found in repo files.",
   "Code+docs done on dev (d940363, e8951f1): resume shows PROFILE (also with no active project), state has plan+report, INSTRUCTIONS shortened and points to files, RULES.md sections 0/3/3a/3b/4a, HANDOFF memory layers. check PASS (tool-text budget kept by shortening descriptions).",
-  "Shipped dev to main (2cb655f). Live PROFILE block in project_resume NOT verified yet: 2 tries after ship did not show it (deploy may be pending or connector cached). GAPS line added (87c7ece, dev only)."
+  "Shipped dev to main (2cb655f). Live PROFILE block in project_resume NOT verified yet: 2 tries after ship did not show it (deploy may be pending or connector cached). GAPS line added (87c7ece, dev only).",
+  "Live test passed (this chat, after connector refresh): resume shows PROFILE, plan, report; dummy project finished and deleted. WEAK_POINTS.md added (separate from GAPS.md) and shipped to main c2a38fd. Real cross-session test is the user's next new chat."
  ],
- "next": "User refreshes the connector, then in a NEW chat: project_resume must show PROFILE; then test project_start with plan and project_checkpoint with report on a dummy project, finish it. Task 8 note given in chat. Task 6 waits for the user's old rules.",
- "last_sha": "87c7ececf65cb9c9ed28d663c5b04207977a992c",
+ "next": "Only task 6 left: user pastes his old rules and waiting projects; place rules in RULES.md/PROFILE.md and projects in WAITING.md, keep INSTRUCTIONS small. Then mark the project done.",
+ "last_sha": "24b6b522905aa7a81a21c6b2c4d2043b4dfdbfea",
  "log": [
   "12-13T15:40 Task 1: writing PROFILE.md",
   "12-13T15:40 auto: gh_commit 68cf698 to video_generator@dev: memory-upgrade: add PROFILE.md (user profile, layer 1)",
@@ -80,10 +81,10 @@
   "Claude acts as his 'super architecture brain': think ahead and back, but no over-doing / no overwriting.",
   "Problem: free account limit ends often, he switches Gmail accounts/sessions; new agent gets only half the context.",
   "3 layers: PROFILE (user), PROJECT (plan, report), SESSION (notes). Two project kinds: normal (default) and new-repo (never done; test other-repo tools first).",
-  "Agents log shortcomings in GAPS.md. WAITING.md = waiting list; agent only adds names, never starts them.",
+  "GAPS.md = missing tools/features, sure future projects. WEAK_POINTS.md = Claude's own weaknesses (user fills slowly, not projects). WAITING.md = waiting list; agent only adds names, never starts them.",
   "Checkpoint rhythm (user): after a meaningful chunk (~70% of one go), not tiny edits, not one huge block; always before long runs and when a limit may hit.",
   "User will paste more old rules and waiting projects later; add them in, do not lose them (task 6 open).",
-  "Shipped to main 2cb655f. Live test open: user must refresh connector; then new chat: resume shows PROFILE, plan/report fields work (task 9).",
-  "Notebook note (task 8) was given in chat; user keeps it himself."
- ]
+  "All shipped to main c2a38fd; connector refreshed by user; live test passed."
+ ],
+ "report": "Done (9/10): PROFILE.md, RULES.md (layers, 2 project kinds, waiting list, GAPS rule, weak points rule, checkpoint rhythm), WAITING.md, WEAK_POINTS.md, shorter INSTRUCTIONS, resume shows PROFILE, plan and report fields. Verified: check PASS, live resume shows PROFILE/plan/report, ship to main c2a38fd. Left: task 6 (user's old rules). Not verified: a full session switch with another Gmail account; new-repo project (other-repo tools untested)."
 }
