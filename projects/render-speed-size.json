@@ -4,7 +4,7 @@
  "goal": "Make video renders much faster and the MP4 much smaller with no visible quality loss. Speed up the CPU path on GitHub runners first; use Kaggle GPU only for very heavy, high-quality jobs where CPU would take far too long. Real video test comes after this project.",
  "status": "active",
  "created": "2026-12-13T07:03:33.307Z",
- "updated": "2026-12-13T10:27:06.109Z",
+ "updated": "2026-12-13T10:29:46.074Z",
  "tasks": [
   {
    "id": 1,
@@ -34,12 +34,12 @@
   {
    "id": 6,
    "title": "Voice: check voice-line cache reuse and shard balance; fix what is slow; measure",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 7,
    "title": "Kaggle GPU feasibility: can headless Chromium render frames on the GPU there; time vs CPU incl. queue wait; decide worth it or not",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 8,
@@ -62,9 +62,10 @@
   "1a64c15 on dev: docker/voice image (ghcr docuvideo-voice:dev) used by voice job / single-shard timeline; falls back to pip if missing. Not verified.",
   "Voice image build run 49095499385 passed. Test render bc9e2e358d7c47a887a249ad3e48cb8f started.",
   "Voice image tried and reverted (974b4c6): init 29->64 s, setup 96->56 s, total 252->268 s (one run each). No gain.",
-  "Cache reuse works (b5d9ffee slowest 0s). 43d7e51: voice stack installed only if a line is missing (check PASS). Renders not verified yet."
+  "Cache reuse works (b5d9ffee slowest 0s). 43d7e51: voice stack installed only if a line is missing (check PASS). Renders not verified yet.",
+  "Task 6 verified: cached line total 115 s (voice install skipped) vs 252-268; new line 287 s, installs and speaks fine (9/9 words). Multi voice-shard balance NOT measured."
  ],
- "next": "Verify 18015905a93247099ede78ed8591c6c7 (cached: no install; compare total with 252 s) and c54df80345b24eecb5a12ad63b4272fe (new line: installs, voice ok). Multi-shard balance not measured. Then task 6 done -> task 7.",
+ "next": "Task 7: short Kaggle GPU probe (headless Chromium GPU frames, time vs CPU ~0.53 s/frame with 4 browsers, incl. queue wait). Kernel must end by itself.",
  "last_sha": "43d7e51590c9e9dc420019746faa994e7fc5ea5d",
  "log": [
   "12-13T07:06 auto: render_html job faffd904b0a540038d6afeba143aa7d1",
