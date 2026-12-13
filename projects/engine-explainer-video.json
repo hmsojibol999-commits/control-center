@@ -2,9 +2,9 @@
  "slug": "engine-explainer-video",
  "name": "engine-explainer-video",
  "goal": "A professional long explainer video (English voice) showing how the whole setup works in the backend: phone + Claude AI, Cloudflare Worker, GitHub repo/Actions/Releases/Pages, Kaggle, voice/image/analysis services: who calls what and how they connect. Told with motion graphics, maps/routes, 3D and pictures, using all of the engine's features.",
- "status": "active",
+ "status": "done",
  "created": "2026-12-13T12:16:55.706Z",
- "updated": "2026-12-13T13:17:29.074Z",
+ "updated": "2026-12-13T15:25:32.313Z",
  "tasks": [
   {
    "id": 1,
@@ -29,22 +29,22 @@
   {
    "id": 5,
    "title": "Build the scenes' HTML in parts; screenshot/draft-test each until clean",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 6,
    "title": "Draft of the whole video; fix problems",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 7,
    "title": "Final render once; wait for user's 'done'",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": 8,
    "title": "Run analyze_media, fix if needed, deliver",
-   "status": "todo"
+   "status": "done"
   }
  ],
  "decisions": [
@@ -57,10 +57,11 @@
   "S1-S6 built and preview-checked with edge voice, no page errors on S5/S6; S1/S2 last seen in job 9bd4dbb8. Last small fix not re-previewed.",
   "All 10 scenes written (2c67dd5); 2 AI pictures in ASSETS.json (URLs expire about 7 days after 2026-12-13). S7-S10 preview job 672a19d62300431ab3dc6e571194bbf0 pending.",
   "Full draft (all 44 lines, edge voice, draft:true) started: job c7cc0b8889bb4ce59c15cec63d881a37, commit 6c838e1.",
-  "User: will watch only the FINAL video once. Agent checks the draft itself, fixes, then does the final render."
+  "User: will watch only the FINAL video once. Agent checks the draft itself, fixes, then does the final render.",
+  "User said engine-explainer is complete; closed. Do not resume unless asked."
  ],
- "next": "Check draft job c7cc0b8889bb4ce59c15cec63d881a37 myself (check_render, analyze_media, preview frames), fix, then final render.",
- "last_sha": "6c838e13173f6e11ecabb78d04bc653ec56b0e2f",
+ "next": "No active project. Paused projects are listed in GAPS.md; user will continue them later when asked.",
+ "last_sha": "cdd2e51047547240e89e9d040b29f8f531de3101",
  "log": [
   "12-13T12:17 auto: commit ad88eec to dev: docs: engine-explainer-video verified call map, script draft v1 and storyboard",
   "12-13T12:25 auto: commit d4d63d4 to dev: engine-explainer: script v2 (10 scenes) + resume guide",
@@ -87,16 +88,12 @@
   "12-13T13:09 auto: render_html job 99c031cb872b463e8f36370aede80dfe (preview)",
   "12-13T13:13 auto: commit cdd2e51 to dev: engine-explainer: keep a header on screen through S8 gaps",
   "12-13T13:13 auto: render_html job 5210755e9a9d46569f2ab72cebb6152c (preview)",
-  "12-13T13:17 auto: render_html job 7f8274d355654bfc87665076e7d5ca3e"
+  "12-13T13:17 auto: render_html job 7f8274d355654bfc87665076e7d5ca3e",
+  "12-13T15:25 User confirmed project complete; last job 7f8274d3 done (217s)."
  ],
  "notes": [
   "User writes Bangla (also Latin letters); reply simple, short. No guessing; say 'not verified'.",
-  "USER: one video project; keep checkpoints until finished so a new agent is not confused (limit can end any time).",
-  "USER: visual effects must stay in ALL scenes, rich; not only the final reel.",
-  "videos/engine-explainer/: SCRIPT.md (lines), video.html (all 10 scenes), ASSETS.json (2 AI pictures, expire about 7 days after 2026-12-13).",
-  "English, 1920x1080 60fps, final engine chatterbox. ~5 min.",
-  "Free only; no Gemini API. GPU/Kaggle paused; GPU on audio needs user's yes.",
-  "Long renders: start once, ask user to write 'done', stop.",
-  "Risk: analyze_media 400 MB limit."
+  "engine-explainer-video is finished (user confirmed). No project is running now.",
+  "Paused projects are noted in GAPS.md; user will continue them later, only when they ask."
  ]
 }
