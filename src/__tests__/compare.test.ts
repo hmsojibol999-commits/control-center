@@ -69,7 +69,8 @@ test("cross check: an extra word the second model did not hear is unsure", () =>
   const out = crossCheck(c.diffs, words(["a", "habit"]));
   assert.equal(out[0].unsure, true);
 });
-, () => {
+
+test("low word confidence makes a changed word unsure", () => {
   const heard = [{ text: "a", start: 0, end: 0.2 }, { text: "hack", start: 0.3, end: 0.6, prob: 0.4 }, { text: "now", start: 0.7, end: 1 }];
   const c = compareToScript("a habit now", heard);
   assert.equal(c.diffs[0].unsure, true);
