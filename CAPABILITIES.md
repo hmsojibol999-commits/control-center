@@ -23,10 +23,15 @@ Rule for editing: put a line in A only after a real test (say how and when). Unt
 - Render image (ghcr.io/<owner>/docuvideo-render, ffmpeg + fonts + Chromium) builds in Actions and the sharded render runs inside it (test: build run 49008935740, render run 49009379902 from dev).
 - A sharded render runs from a branch when the workflow is started on that branch (same test, `gh_run_workflow` with ref dev).
 
+- Render image used directly (test 2026-12-13, run_command with setup none): `docker pull ghcr.io/hmsojibol999-commits/docuvideo-render:latest` works anonymously; `docker run --rm <image> bash -c '...'` runs there as root. It has ffmpeg 6.1.1 and numpy 2.5.5 but not faster-whisper or librosa. Inside it `pip install faster-whisper librosa scipy soundfile` took 16 s (faster-whisper 1.2.1, librosa 1.0.1) and the `small.en` model 4 s (whole docker step 25 s). Not baked into the image on purpose (the voice stack shares it; version clash not tested).
+- Plain runner, same packages (test 2026-12-13): apt ffmpeg 16 s, pip 22 s, `small.en` download 3.5 s, 4 CPUs, 15 GB RAM.
+
 ## B. Documented by earlier work, not re-tested on 2026-12-13
 
 - `render_html` (HTML animation + edge-tts voice, GSAP), `wait_render`, `check_render`, `make_video` (Pixabay + Remotion), `make_image` (Workers AI flux-1-schnell), `list_toolbox`, `list_presets`, sharded render workflow with fallback to the single-runner workflow.
 - `ship` (merge dev into main when CI passed; main then deploys to Cloudflare; the user must refresh the connector if tools changed), `repo_git`, `repo_search`, `actions`.
+
+- Cloudflare Workers AI `@cf/openai/whisper-large-v3-turbo` (read in the official docs 2026-12-13, no call made yet): input `audio` as base64 string; output `segments[]` with `start`, `end`, `avg_logprob`, `no_speech_prob` and `words[]` with `start`/`end`. Free pool 10,000 neurons per day (shared with `make_image`), this model 46.63 neurons per audio minute, so about 214 minutes a day. The docs name no maximum request size: audio has to be chunked and the real limit tested.
 
 ## C. Cannot, or not verified
 
@@ -46,3 +51,4 @@ Not verified yet (no test done):
 ## D. Update log
 
 - 2026-12-13: first version (workbench-upgrade tasks 1-2).
+- 2026-12-13: render image and plain runner tested for audio tools; Cloudflare Whisper facts from docs (audio-video-analysis tasks 1 and 10).

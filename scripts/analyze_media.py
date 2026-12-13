@@ -1,0 +1,231 @@
+#!/usr/bin/env python3
+"""Measure a media file with ffmpeg and numpy only (no AI): task 3 of audio-video-analysis.
+
+Usage: python scripts/analyze_media.py <file> <outdir> [--frames 12]
+Writes <outdir>/report.json, report.txt, spectrogram.jpg, wave.jpg and (video only) frames.jpg.
+Every finding is a measurement with a time. Nothing here is guessed: a detector either saw it or did not.
+"""
+import argparse
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+import numpy as np
+
+SR = 48000
+MAX_MINUTES = 20
+SILENCE_DB, SILENCE_MIN = -40, 0.5       # quieter than this for at least this many seconds
+LONG_SILENCE = 1.5                       # a silence this long in the middle is a finding
+EDGE_SILENCE = 1.5                       # same for the start or end (a ~1 s speech tail is normal)
+BLACK_MIN, FREEZE_MIN = 0.3, 1.0
+CLIP_LEVEL, CLIP_WINDOW, CLIP_HITS = 0.99, 0.1, 10   # samples >= 99% of full scale, hits per 0.1 s window
+AV_MISMATCH = 0.15
+
+
+def ffprobe(path):
+    out = subprocess.run(["ffprobe", "-v", "error", "-show_format", "-show_streams", "-of", "json", str(path)],
+                         capture_output=True, text=True, check=True).stdout
+    data = json.loads(out)
+    info = {"duration": float(data["format"].get("duration") or 0), "audio": None, "video": None}
+    for stream in data["streams"]:
+        if stream["codec_type"] == "audio" and not info["audio"]:
+            info["audio"] = {"codec": stream.get("codec_name"), "rate": int(stream.get("sample_rate", 0)),
+                             "channels": stream.get("channels"), "duration": float(stream.get("duration") or 0)}
+        if stream["codec_type"] == "video" and not info["video"] and stream.get("disposition", {}).get("attached_pic", 0) == 0:
+            num, den = (stream.get("avg_frame_rate") or "0/1").split("/")
+            info["video"] = {"codec": stream.get("codec_name"), "width": stream.get("width"), "height": stream.get("height"),
+                             "fps": round(int(num) / int(den), 2) if int(den) else 0, "duration": float(stream.get("duration") or 0)}
+    return info
+
+
+def ff_log(path, audio=None, video=None):
+    """Run one ffmpeg filter over the file and return its log text."""
+    cmd = ["ffmpeg", "-hide_banner", "-nostats", "-i", str(path)]
+    cmd += ["-af", audio, "-vn"] if audio else ["-vf", video, "-an"]
+    return subprocess.run(cmd + ["-f", "null", "-"], capture_output=True, text=True).stderr
+
+
+def loudness(path):
+    text = ff_log(path, audio="ebur128=peak=true")
+    tail = text[text.rfind("Summary:"):]
+    loud = re.search(r"I:\s+(-?[\d.]+) LUFS", tail)
+    lra = re.search(r"LRA:\s+(-?[\d.]+) LU", tail)
+    peak = re.search(r"Peak:\s+(-?[\d.]+) dBFS", tail)
+    if not loud:
+        return None
+    return {"lufs": float(loud.group(1)), "range_lu": float(lra.group(1)) if lra else None,
+            "true_peak_dbtp": float(peak.group(1)) if peak else None}
+
+
+def silences(path, duration):
+    text = ff_log(path, audio=f"silencedetect=noise={SILENCE_DB}dB:d={SILENCE_MIN}")
+    starts = [float(x) for x in re.findall(r"silence_start: (-?[\d.]+)", text)]
+    ends = [float(x) for x in re.findall(r"silence_end: (-?[\d.]+)", text)]
+    if len(starts) == len(ends) + 1:          # silence runs to the end of the file
+        ends.append(duration)
+    return [{"start": round(max(0.0, s), 2), "end": round(e, 2), "length": round(e - max(0.0, s), 2)} for s, e in zip(starts, ends)]
+
+
+def frames_of(path, video):
+    text = ff_log(path, video=video)
+    return text
+
+
+def black_spans(path, duration):
+    text = frames_of(path, f"blackdetect=d={BLACK_MIN}:pix_th=0.05")
+    spans = re.findall(r"black_start:(-?[\d.]+) black_end:(-?[\d.]+)", text)
+    return [{"start": round(float(s), 2), "end": round(float(e), 2)} for s, e in spans]
+
+
+def frozen_spans(path, duration):
+    text = frames_of(path, f"freezedetect=n=0.001:d={FREEZE_MIN}")
+    starts = [float(x) for x in re.findall(r"freeze_start: (-?[\d.]+)", text)]
+    ends = [float(x) for x in re.findall(r"freeze_end: (-?[\d.]+)", text)]
+    if len(starts) == len(ends) + 1:
+        ends.append(duration)
+    return [{"start": round(s, 2), "end": round(e, 2)} for s, e in zip(starts, ends)]
+
+
+def decode(path):
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-vn", "-f", "s16le", "-ac", "1", "-ar", str(SR), "-"],
+                         capture_output=True, check=True).stdout
+    return np.frombuffer(raw, np.int16)
+
+
+def clipping(samples):
+    """Where samples sit at full scale. Windows of 0.1 s with many hits are merged into spans."""
+    if samples.size == 0:
+        return {"peak_dbfs": None, "clipped_samples": 0, "spans": []}
+    absolute = np.abs(samples.astype(np.int32))
+    peak = int(absolute.max())
+    hot = absolute >= CLIP_LEVEL * 32767
+    size = int(CLIP_WINDOW * SR)
+    count = (hot.size // size) * size
+    per_window = hot[:count].reshape(-1, size).sum(axis=1) if count else np.array([])
+    spans, begin = [], None
+    for i, n in enumerate(per_window):
+        if n >= CLIP_HITS and begin is None:
+            begin = i
+        if n < CLIP_HITS and begin is not None:
+            spans.append((begin, i))
+            begin = None
+    if begin is not None:
+        spans.append((begin, len(per_window)))
+    return {"peak_dbfs": round(20 * np.log10(max(peak, 1) / 32768), 2), "clipped_samples": int(hot.sum()),
+            "spans": [{"start": round(a * CLIP_WINDOW, 2), "end": round(b * CLIP_WINDOW, 2)} for a, b in spans]}
+
+
+def images(path, outdir, info, frames):
+    made = []
+    if info["audio"]:
+        spec, wave = outdir / "spectrogram.jpg", outdir / "wave.jpg"
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(path), "-lavfi",
+                        "showspectrumpic=s=1200x420:legend=1:scale=log:color=intensity", "-frames:v", "1", "-q:v", "3", str(spec)])
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(path), "-lavfi",
+                        "showwavespic=s=1200x240:colors=#4aa3ff", "-frames:v", "1", "-q:v", "3", str(wave)])
+        made += [p.name for p in (spec, wave) if p.exists()]
+    if info["video"] and info["duration"] > 0:
+        sheet = outdir / "frames.jpg"
+        cols = 4 if frames > 6 else 3
+        rows = (frames + cols - 1) // cols
+        rate = f"{frames / info['duration']:.5f}"
+        label = "drawtext=text='%{pts\\:hms}':x=6:y=6:fontsize=20:fontcolor=white:box=1:boxcolor=black@0.6,"
+        for use_label in (True, False):
+            vf = f"fps={rate},scale=320:-2,{label if use_label else ''}tile={cols}x{rows}:padding=4:color=white"
+            done = subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(path), "-vf", vf, "-frames:v", "1", "-q:v", "4", str(sheet)])
+            if done.returncode == 0 and sheet.exists():
+                break
+        if sheet.exists():
+            made.append(sheet.name)
+    return made
+
+
+def findings_of(report):
+    found = []
+    info, loud = report["probe"], report["loudness"]
+    dur = info["duration"]
+    for s in report["silence"]:
+        if s["start"] <= 0.05 and s["length"] >= EDGE_SILENCE:
+            found.append({"kind": "silence_at_start", "start": s["start"], "end": s["end"], "text": f"silence at the start, {s['length']} s"})
+        elif s["end"] >= dur - 0.05 and s["length"] >= EDGE_SILENCE:
+            found.append({"kind": "silence_at_end", "start": s["start"], "end": s["end"], "text": f"silence at the end, {s['length']} s"})
+        elif s["start"] > 0.05 and s["end"] < dur - 0.05 and s["length"] >= LONG_SILENCE:
+            found.append({"kind": "long_silence", "start": s["start"], "end": s["end"], "text": f"silence {s['start']}-{s['end']} s ({s['length']} s)"})
+    for c in report["clipping"]["spans"]:
+        found.append({"kind": "clipping", "start": c["start"], "end": c["end"], "text": f"samples at full scale {c['start']}-{c['end']} s"})
+    for b in report["black"]:
+        found.append({"kind": "black", "start": b["start"], "end": b["end"], "text": f"black picture {b['start']}-{b['end']} s"})
+    for f in report["frozen"]:
+        if any(f["start"] >= b["start"] - 0.1 and f["end"] <= b["end"] + 0.1 for b in report["black"]):
+            continue                      # a black picture is also still: report it once, as black
+        found.append({"kind": "frozen", "start": f["start"], "end": f["end"], "text": f"picture does not change {f['start']}-{f['end']} s"})
+    if info["audio"] and info["video"] and abs(info["audio"]["duration"] - info["video"]["duration"]) > AV_MISMATCH:
+        found.append({"kind": "av_length", "start": 0, "end": dur,
+                      "text": f"audio {info['audio']['duration']:.2f} s but video {info['video']['duration']:.2f} s"})
+    if loud:
+        notes = []
+        if loud["lufs"] > -14:
+            notes.append("loud")
+        if loud["lufs"] < -19:
+            notes.append("quiet")
+        if loud["true_peak_dbtp"] is not None and loud["true_peak_dbtp"] > -1:
+            notes.append("true peak above -1 dBTP")
+        if notes:
+            found.append({"kind": "level", "start": 0, "end": dur, "text": ", ".join(notes) + f" ({loud['lufs']} LUFS)"})
+    return sorted(found, key=lambda f: (f["start"], f["kind"]))
+
+
+def text_of(report):
+    info, loud, clip = report["probe"], report["loudness"], report["clipping"]
+    lines = [f"file: {Path(report['file']).name} | {info['duration']:.2f} s"]
+    if info["audio"]:
+        lines.append(f"audio: {info['audio']['codec']} {info['audio']['rate']} Hz, {info['audio']['channels']} ch")
+    if info["video"]:
+        v = info["video"]
+        lines.append(f"video: {v['codec']} {v['width']}x{v['height']} {v['fps']} fps")
+    if loud:
+        lines.append(f"loudness: {loud['lufs']} LUFS, range {loud['range_lu']} LU, true peak {loud['true_peak_dbtp']} dBTP")
+    lines.append(f"sample peak: {clip['peak_dbfs']} dBFS, {clip['clipped_samples']} samples at full scale")
+    lines.append(f"silences of {SILENCE_MIN} s or more: {len(report['silence'])}")
+    lines.append("FINDINGS:" if report["findings"] else "FINDINGS: none")
+    lines += [f"- {f['text']}" for f in report["findings"]]
+    lines.append("images: " + ", ".join(report["images"]))
+    return "\n".join(lines)
+
+
+def analyze(path, outdir, frames=12):
+    outdir.mkdir(parents=True, exist_ok=True)
+    info = ffprobe(path)
+    if not info["audio"] and (not info["video"] or info["duration"] < 0.1):
+        raise ValueError("not an audio or video file (no sound and no moving picture)")
+    if info["duration"] > MAX_MINUTES * 60:
+        raise ValueError(f"file is {info['duration'] / 60:.1f} min; limit is {MAX_MINUTES} min. Cut it or analyze a part.")
+    dur = info["duration"]
+    report = {"file": str(path), "probe": info, "loudness": None, "silence": [], "clipping": None, "black": [], "frozen": []}
+    if info["audio"]:
+        report["loudness"] = loudness(path)
+        report["silence"] = silences(path, dur)
+        report["clipping"] = clipping(decode(path))
+    else:
+        report["clipping"] = clipping(np.array([], np.int16))
+    if info["video"]:
+        report["black"] = black_spans(path, dur)
+        report["frozen"] = frozen_spans(path, dur)
+    report["images"] = images(path, outdir, info, frames)
+    report["findings"] = findings_of(report)
+    (outdir / "report.json").write_text(json.dumps(report, indent=1))
+    text = text_of(report)
+    (outdir / "report.txt").write_text(text)
+    return report, text
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("file")
+    parser.add_argument("outdir")
+    parser.add_argument("--frames", type=int, default=12)
+    args = parser.parse_args()
+    _, summary = analyze(Path(args.file), Path(args.outdir), args.frames)
+    print(summary)

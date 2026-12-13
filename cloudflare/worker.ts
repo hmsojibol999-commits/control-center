@@ -13,6 +13,7 @@ import { registerProjectTools, autoLog, INSTRUCTIONS } from "./project-tools.js"
 import { registerShotTool } from "./shot-tool.js";
 import { registerAssetTool } from "./asset-tool.js";
 import { registerKaggleTool } from "./kaggle-tool.js";
+import { registerAnalyzeTool } from "./analyze-tool.js";
 
 export { ImageStore };
 
@@ -202,7 +203,7 @@ function buildServer(env: Env, origin: string): McpServer {
 
   server.registerTool("make_video", {
     description:
-      "Queue a documentary-style MP4 render on GitHub Actions. Returns job_id immediately; use check_render(job_id) every 30-60 seconds until done or error. The JSON spec uses title, preset, aspect, optional music, and scenes with narration, footage_query, and overlay. Available presets: documentary-dark, news-clean, minimal-light. Maximum spec size is 32 KB. Do not include private secrets in the spec.",
+      "Queue a documentary MP4 render; poll check_render(job_id). Spec: title, preset (see list_presets), aspect, optional music, scenes with narration, footage_query, overlay. Max 32 KB, no secrets.",
     inputSchema: { spec: z.any().describe("The complete video specification object or JSON string") },
   }, async ({ spec }) => {
     try {
@@ -312,7 +313,7 @@ function buildServer(env: Env, origin: string): McpServer {
 
   server.registerTool("check_render", {
     description:
-      "Check a render job: status, then video_url or error_summary. Poll every 30-60 s.",
+      "Render job status, video_url or error.",
     inputSchema: { job_id: z.string().regex(JOB_ID_RE, "job_id must come from make_video or render_html") },
   }, async ({ job_id }) => {
     try {
@@ -385,7 +386,7 @@ function buildServer(env: Env, origin: string): McpServer {
 
   server.registerTool("wait_render", {
     description:
-      "Wait on the server (up to ~55 s) for a render job and return one compact status: running, error, preview_ready, or done with video_url. If still running, call wait_render again instead of polling check_render. For preview_ready call check_render once to see the images.",
+      "Wait up to ~55 s for a render: running, error, preview_ready or done with video_url. Running: call again. preview_ready: check_render once shows images.",
     inputSchema: {
       job_id: z.string().regex(JOB_ID_RE, "job_id must come from make_video or render_html"),
       seconds: z.number().int().min(5).max(55).default(55),
@@ -423,7 +424,7 @@ function buildServer(env: Env, origin: string): McpServer {
   });
 
   server.registerTool("list_presets", {
-    description: "List the three supported video visual presets and supported default aspect ratios.",
+    description: "List video presets, aspects, voices.",
     inputSchema: {},
   }, async () => textResult({
     presets: PRESETS,
@@ -437,6 +438,7 @@ function buildServer(env: Env, origin: string): McpServer {
   registerProjectTools(server, env);
   registerAssetTool(server);
   registerKaggleTool(server, env);
+  registerAnalyzeTool(server, env, (apiUrl) => readAsset(env, apiUrl), toBase64);
   registerShotTool(server, env, async (apiUrl) => toBase64(await readAsset(env, apiUrl)));
   registerAccountTools(server, env, (text) => autoLog(env, text));
 
