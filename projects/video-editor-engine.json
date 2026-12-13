@@ -1,0 +1,110 @@
+{
+ "slug": "video-editor-engine",
+ "name": "video-editor-engine",
+ "goal": "Sajib uploads his own photos/videos and tells Claude what to edit. Claude is the brain: it writes a small edit plan (timeline JSON); the engine (ffmpeg + HTML motion graphics on GitHub runners) runs it like CapCut / After Effects / Alight Motion. Preview first, then final render; small changes only touch the part asked.",
+ "status": "active",
+ "created": "2026-12-13T18:43:56.884Z",
+ "updated": "2026-12-13T18:43:56.884Z",
+ "tasks": [
+  {
+   "id": 1,
+   "title": "Design: read analyze_media, render_html, render image (ffmpeg), later-upload item; write EDITOR_ARCHITECTURE.md (flow, plan format, limits, not-verified list)",
+   "status": "todo"
+  },
+  {
+   "id": 2,
+   "title": "Upload path: test how a phone file reaches the engine (private/free option, small file); record result in CAPABILITIES; keep user media out of the public repo",
+   "status": "todo"
+  },
+  {
+   "id": 3,
+   "title": "Media probe script: duration, size, fps, audio, scene cuts, few low-res key frames, loudness; short token-cheap summary for Claude",
+   "status": "todo"
+  },
+  {
+   "id": 4,
+   "title": "Transcript with word times for an uploaded video (reuse analyze_media / Whisper); Bangla check",
+   "status": "todo"
+  },
+  {
+   "id": 5,
+   "title": "Edit plan format v1 (timeline JSON): clips, trim, speed, crop/zoom, text, transitions, audio, SFX; small schema + list_toolbox topic",
+   "status": "todo"
+  },
+  {
+   "id": 6,
+   "title": "Executor v1 (ffmpeg): trim, join, speed, crop/zoom, 9:16 and 16:9 resize, audio mix; test on a sample",
+   "status": "todo"
+  },
+  {
+   "id": 7,
+   "title": "Subtitles and text overlays from transcript (Noto Sans Bengali for Bangla); test",
+   "status": "todo"
+  },
+  {
+   "id": 8,
+   "title": "Music + SFX mix with loudness control; test with analyze_media",
+   "status": "todo"
+  },
+  {
+   "id": 9,
+   "title": "Preview render (low-res) + analyze_media check + feedback loop: change only the asked part of the plan",
+   "status": "todo"
+  },
+  {
+   "id": 10,
+   "title": "Phase 1 real test: 1 phone clip + 2 photos edited end to end; measure time and tokens; report; user checkpoint",
+   "status": "todo"
+  },
+  {
+   "id": 11,
+   "title": "Phase 2: transparent HTML overlay layer (alpha) composited over user video with ffmpeg; test",
+   "status": "todo"
+  },
+  {
+   "id": 12,
+   "title": "Phase 2: seek-pure edit helpers: animated text, lower third, zoom punch, shake, glitch, kinetic captions",
+   "status": "todo"
+  },
+  {
+   "id": 13,
+   "title": "Phase 2: transitions between user clips (reuse gl-transitions); test",
+   "status": "todo"
+  },
+  {
+   "id": 14,
+   "title": "Phase 2: photo animation (Ken Burns, parallax, background removal with rembg); test",
+   "status": "todo"
+  },
+  {
+   "id": 15,
+   "title": "Phase 2 real test: ~30 s edit with motion graphics; analyze_media; user review",
+   "status": "todo"
+  },
+  {
+   "id": 16,
+   "title": "Phase 3 (later): color grading presets, speed ramp, beat sync, preset library",
+   "status": "todo"
+  },
+  {
+   "id": 17,
+   "title": "Docs: HANDOFF, CAPABILITIES, GAPS lines; maybe a video-editing skill in the skills library; check; ship",
+   "status": "todo"
+  }
+ ],
+ "decisions": [],
+ "next": "Design: read analyze_media, render_html, render image (ffmpeg), later-upload item; write EDITOR_ARCHITECTURE.md (flow, plan format, limits, not-verified list)",
+ "last_sha": "f63ba0f9e84d310134715e46f7c550a4ec0a9deb",
+ "log": [],
+ "notes": [
+  "Sajib: wants upload of photos/videos, Claude edits them like CapCut / After Effects / Alight Motion. Big project, big editing power. Claude = brain, engine = hands.",
+  "Phase 1 = upload + understand + basic edit. Phase 2 = motion graphics. Phase 3 (later) = color grade, speed ramp, preset library.",
+  "Started 2026-12-14. Plan first: Sajib says yes before task 1 begins.",
+  "Upload is the hardest part: phone file cannot reach MCP yet (GAPS). Overlaps WAITING item later-upload-and-web-testing; do not edit his WAITING lines without asking.",
+  "Privacy: repo is public. Never put Sajib's personal media in it.",
+  "Claude cannot watch video: use key frames, transcript, measurements. Keep summaries small to save free-plan tokens.",
+  "skills-addition (tasks 11-12 left) is not closed; resume it with its name when asked.",
+  "Reply in simple short Bangla, answer first. No sub-agents. No guessing: say not verified."
+ ],
+ "plan": "WHAT: an editing engine inside the DocuVideo MCP. Before, videos were made from scratch (HTML animation). Now Sajib uploads his own photos/videos, says what he wants, and Claude edits them. Claude is the brain (plan), the engine is the hands (ffmpeg, Chromium overlays, Whisper, existing render tools).\n\nWHY: Sajib wants CapCut / After Effects / Alight Motion level editing driven by Claude, with big power. Claude cannot click a GUI, but it can write an exact edit plan and the engine can run it. This reuses verified powers: ffmpeg 6.1.1 in the render image, run_command, analyze_media (Whisper + measurements), render_html, gl-transitions, rembg, find_asset.\n\nHOW (flow): upload -> media probe (small summary: duration, cuts, key frames, transcript, loudness) -> Claude reads the summary (never raw video) and writes the timeline JSON -> executor runs it (ffmpeg for cut/speed/crop/color/audio, HTML overlay layer for motion graphics) -> low-res preview -> analyze_media check -> Sajib feedback -> only the asked part of the plan changes -> final render.\n\nPHASES: Phase 1 = upload + understand + basic edit (trim, join, speed, zoom, text, subtitles, music/SFX, preview). Phase 2 = motion graphics (transparent overlays, kinetic text, transitions, photo animation). Phase 3 (later) = color grading, speed ramp, beat sync, preset library.\n\nRISKS / NOT VERIFIED: (1) A phone file cannot reach the MCP today (GAPS); upload path is task 2 and overlaps WAITING item later-upload-and-web-testing. (2) video_generator repo is PUBLIC: never store Sajib's personal media or outputs there; Kaggle outputs are public for a day; run_command output can sit in a public release note. (3) Claude cannot watch video: it sees key frames, transcript and measurements only. (4) File size limits of Worker/Actions not verified. (5) Runner time: ffmpeg edits are fast, Chromium overlay frames are slower (about 0.5-1 s per frame measured). (6) Nothing is built yet; no claim of quality until tested.\n\nRULES: work on dev, check before ship, no sub-agents, no overwriting, small steps, checkpoint per chunk. Free tools only. Tool text stays small (budget.test.ts); long guidance goes to list_toolbox or docs. skills-addition project still has tasks 11-12 open; do not lose it."
+}
