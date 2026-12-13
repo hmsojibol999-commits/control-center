@@ -142,7 +142,7 @@ scene('Claude reads', { style: 'aurora', base: '#0b0a1f', colors: ['#7c2d12', '#
     if (b) { FX.smoke(use(back), t, { at: st(2), end: st(4), x: 960, y: 1000, width: 900, count: 26, size: 120, color: '#64748b' }); FX.ripple(use(f[2]), t, { at: at(2, 'worker'), x: 960, y: 330, maxR: 520 }); FX.shatter(use(f[3]), t, { at: at(3, 'nothing'), x: 1300, y: 520, w: 440, h: 200, cols: 8, rows: 4, colors: ['251,113,133', '190,24,93'] }); }
     if (c) { FX.explosion(use(f[0]), t, { at: at(4, 'passes'), x: 1430, y: 685, size: 260 }); const cube = FX.p(t, at(4, 'packs'), .8, 'inOut');
       FX.d3.draw(d3c, t, { camera: { pos: [0, 0, 12], target: [0, 0, 0], fov: 40 }, lights: [{ dir: [.5, .8, 1], i: 1 }], ambient: .4,
-        objects: [{ geo: 'box', pos: [-5.6 + 11.2 * FX.p(t, at(4, 'passes'), 1.4, 'inOut'), 1.3, 0], rot: [t * 40, t * 60, 0], scale: [1.5 - .8 * cube, 1.5 - .8 * cube, 1.5 - .8 * cube], mat: { color: '#f59e0b', metal: .5, shine: 50, edge: '#fff7ed' } }] }); }
+        objects: [{ geo: 'box', pos: [-5.6 + 11.2 * FX.p(t, at(4, 'passes'), 1.4, 'inOut'), 1.3, 0], rot: [t * 40, t * 60, 0], scale: [.9 - .35 * cube, .9 - .35 * cube, .9 - .35 * cube], mat: { color: '#f59e0b', metal: .5, shine: 50, edge: '#fff7ed' } }] }); }
   };
 });
 
@@ -154,7 +154,7 @@ scene('GitHub Actions receives', { style: 'grid', base: '#0a0718', colors: ['#31
   const lanes = [0, 1, 2, 3, 4, 5].map((m) => { const l = $(`<div class="a" style="left:360px;top:${560 + m * 56}px;width:1200px;height:34px;border-radius:17px;background:#1e1b4b"><div style="height:34px;width:0;border-radius:17px;background:linear-gradient(90deg,#22d3ee,#a78bfa)"></div></div>`, el); return { l, bar: l.firstChild }; });
   FX.sfx(at(0, 'github'), 'slide', .3); FX.sfx(at(0, 'machines'), 'power_up', .3); FX.sfx(at(1, 'disappear'), 'teleport', .3); FX.sfx(at(1, 'free'), 'tada', .25); FX.sfx(at(2, 'split'), 'whoosh_long', .3);
   lanes.forEach((_, m) => FX.sfx(at(2, 'many') + m * .12, 'fill', .12));
-  const blocks = (t) => { const out = []; for (let m = 0; m < 8; m++) { const col = m % 4, row = m >> 2, inn = FX.p(t, at(0, 'machines') + m * .1, .6, 'back'), gone = FX.p(t, at(1, 'disappear') + m * .06, .5, 'in'), back_ = FX.p(t, at(2, 'split') + m * .08, .6, 'out');
+  const blocks = (t) => { const out = []; for (let m = 0; m < 8; m++) { const col = m % 4, row = m >> 2, inn = FX.p(t, at(0, 'machines') + m * .1, .6, 'back'), gone = FX.p(t, at(1, 'disappear') + m * .06, .5, 'inOut'), back_ = FX.p(t, at(2, 'split') + m * .08, .6, 'out');
     const o = Math.min(1, inn) * (1 - gone + gone * back_); if (o <= .02) continue;
     const x = -4.5 + col * 3, y = .9 - row * 1.9 + (1 - inn) * 6, z = -row * 1.2;
     out.push({ geo: 'box', pos: [x, y, z], scale: [1.05, .7, .8], rot: [0, 18 * Math.sin(t * .7 + m), 0], opacity: o, mat: { color: '#3730a3', metal: .6, shine: 40, edge: '#a5b4fc' } });
