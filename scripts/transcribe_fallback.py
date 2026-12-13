@@ -7,29 +7,29 @@ Needs: pip install faster-whisper (the render image has ffmpeg).
 import argparse
 import json
 import subprocess
-import tempfile
 from pathlib import Path
 
 
-def extract_wav(path, start=None, end=None):
-    out = Path(tempfile.mkdtemp()) / "audio.wav"
-    cmd = ["ffmpeg", "-y", "-v", "error"]
+def load_audio(path, start=None, end=None):
+    """16 kHz mono float32 samples made by ffmpeg. faster-whisper then needs no PyAV: the render image's PyAV is too old for it."""
+    import numpy as np
+    cmd = ["ffmpeg", "-v", "error"]
     if start is not None:
         cmd += ["-ss", str(start)]
     if end is not None:
-        cmd += ["-to", str(end)] if start is None else ["-t", str(end - start)]
-    cmd += ["-i", str(path), "-vn", "-ac", "1", "-ar", "16000", str(out)]
-    subprocess.run(cmd, check=True)
-    return out
+        cmd += ["-t", str(end - (start or 0))]
+    cmd += ["-i", str(path), "-vn", "-ac", "1", "-ar", "16000", "-f", "f32le", "-"]
+    raw = subprocess.run(cmd, check=True, capture_output=True).stdout
+    return np.frombuffer(raw, np.float32)
 
 
 def transcribe(path, model_name="small.en", start=None, end=None):
     from faster_whisper import WhisperModel
-    wav = extract_wav(path, start, end)
+    audio = load_audio(path, start, end)
     offset = float(start or 0)
     model = WhisperModel(model_name, device="cpu", compute_type="int8")
     # no VAD filter: it could hide speech, and a hidden word would look like a missing word
-    segs, info = model.transcribe(str(wav), language="en", word_timestamps=True, vad_filter=False, condition_on_previous_text=False)
+    segs, info = model.transcribe(audio, language="en", word_timestamps=True, vad_filter=False, condition_on_previous_text=False)
     words, segments = [], []
     for seg in segs:
         segments.append({"start": round(seg.start + offset, 2), "end": round(seg.end + offset, 2),
