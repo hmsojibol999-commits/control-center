@@ -4,7 +4,7 @@
  "goal": "PLAN SAVED, NOT STARTED (start only when the user says so). Give the agent a reliable way to check English audio and video by itself: transcript with word times, script match, exact sound measurements, frame and picture checks, with a clear 'unsure' flag instead of guesses. Free only, inside this MCP/repo (video_generator). Work on dev, ship only after check passes.",
  "status": "paused",
  "created": "2026-12-13T02:29:07.109Z",
- "updated": "2026-12-13T02:29:10.023Z",
+ "updated": "2026-12-13T02:36:23.165Z",
  "tasks": [
   {
    "id": 1,
@@ -50,21 +50,74 @@
    "id": 9,
    "title": "Add rule to server instructions/toolbox: after any audio/video render, run analyze_media before delivering; update CAPABILITIES.md and HANDOFF.md; ship; user refreshes connector",
    "status": "todo"
+  },
+  {
+   "id": 10,
+   "title": "10. Check the runner and render image for ffmpeg, ffprobe, faster-whisper, librosa; pick where analysis runs; add missing parts (do together with task 1)",
+   "status": "todo"
+  },
+  {
+   "id": 11,
+   "title": "11. Voice measures, free CPU: pitch, speech speed (words/min), pause lengths, energy over time, from ffmpeg/librosa plus the transcript",
+   "status": "todo"
+  },
+  {
+   "id": 12,
+   "title": "12. Sound events, free CPU model (YAMNet or PANNs): tag music, laughter, applause, noise with times; low confidence = 'unsure'; no GPU",
+   "status": "todo"
+  },
+  {
+   "id": 13,
+   "title": "13. Fusion timeline: one JSON joining time, speech, loudness, silence, sound events and frame problems, so one report shows everything",
+   "status": "todo"
+  },
+  {
+   "id": 14,
+   "title": "14. Zoom mode: analyze only start-end of a file in more depth (re-transcribe and re-measure that part)",
+   "status": "todo"
+  },
+  {
+   "id": 15,
+   "title": "15. Compare mode: two files (before/after) compared on loudness, length, transcript diff and frame changes",
+   "status": "todo"
+  },
+  {
+   "id": 16,
+   "title": "16. Video checks: scene changes, black, frozen or blurry frames, audio vs video length, voice start/end vs picture; frame sheet at problem times",
+   "status": "todo"
+  },
+  {
+   "id": 17,
+   "title": "17. Cleanup and limits: delete temp releases after reading, size/length limits, clear errors, nothing paid; short tool text, budget test green",
+   "status": "todo"
+  },
+  {
+   "id": 18,
+   "title": "18. Extend the accuracy test (task 8) to tasks 11-16 fixtures; report caught, missed, false alarms with numbers; fix; show the user",
+   "status": "todo"
   }
  ],
- "decisions": [],
- "next": "Not started. Wait for the user to say start, then task 1.",
+ "decisions": [
+  "User asked to add every missing item to the project. Tasks 10-18 are added; analyze_media tool, silence/clipping/black/frozen checks, transcript, script match and job_id/url input were already in tasks 3-7."
+ ],
+ "next": "Not started. When the user says 'project start', begin coding at task 1 at once, no more questions. Order: 1+10, 2, 3, 4, 5, 6, 11-16, 7, 17, 8+18, and task 9 (rules, docs, ship) last.",
  "last_sha": "b7e0b4455ef0e35d397652d86032743fc7692be3",
- "log": [],
+ "log": [
+  "12-13T02:36 Plan extended 9 to 18 tasks at the user's request. No code yet."
+ ],
  "notes": [
-  "User writes/dictates Bangla; reply in simple Bangla. Plan saved; DO NOT start until the user says so.",
+  "User writes/dictates Bangla; reply in simple Bangla. Plan saved; DO NOT start until the user says 'project start' (or start).",
+  "When the user says start: begin coding at task 1 immediately, no more questions.",
+  "User wants no guessing: check the repo and tools first; say 'not verified' when unsure.",
   "English audio only for now. Bangla audio is out of scope.",
   "Never spend Kaggle GPU on audio. Only if truly unavoidable AND the user agrees first.",
   "No Google Gemini API. No credit card, no paid service. User trusts other AI little.",
   "When audio/video work comes up, run the analysis yourself; do not just say you cannot hear or analyze it.",
-  "Never claim more than measured: state results from the tools; mark doubtful spots 'unsure' with the time so the user can listen.",
+  "Never claim more than measured: state tool results; mark doubtful spots 'unsure' with the time so the user can listen.",
   "Sources order: Cloudflare Whisper, then faster-whisper on GitHub Actions. Exact measurements by ffmpeg.",
+  "Tasks 10-18 were added by the user's request (voice measures, sound events, fusion timeline, zoom, compare, video checks, cleanup, wider test). Do them before task 9.",
   "Not in this project: phone upload and website/app testing (see later-upload-and-web-testing).",
-  "Work on dev, never main directly. Test before writing to CAPABILITIES.md. Checkpoint each task."
+  "Work on dev, never main directly. Test before writing to CAPABILITIES.md. Checkpoint each task.",
+  "Verified in repo 2026-12-13: audio_report (ebur128) in scripts/render_html.py; faster-whisper small.en + wav2vec2 in scripts/voice_chatterbox.py; AI binding in wrangler.jsonc; check_render/screenshot return images."
  ]
 }
