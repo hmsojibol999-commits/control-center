@@ -59,7 +59,7 @@ No templates: mix blocks. If an idea is not in the toolbox, custom HTML is alway
   "motion-design": {
     when: "Motion graphics, promo, showreel or ad: act as creative director, plan shots, transitions, pacing and sound. Read before the HTML.",
     body: `MOTION DESIGN (director method, not a template; the user's wish wins). Do not ask the user to explain craft: decide it yourself.
-1. Think of 3 different concepts for the topic. Pick the one least like the last videos (look in project session notes; after delivery note concept, palette, font, main transition there).
+1. Read topic skill:motion-styles. Think of 3 concepts in 3 different styles. Pick the one that fits the topic and is least like the last videos (look in project session notes; after delivery note concept, palette, font, main transition there).
 2. Write a shot list first: time, picture, one idea per shot, movement, the way into the next shot, sound.
 3. Join shots, avoid plain cuts and plain fades. Options: fly or zoom through an object; scene bursts into particles that form the next; a small thing (cursor, dot, input box) stays on screen and opens the next world; same subject in the same place while its art style changes; wireframe turns solid; a mask wipe shaped like something in the shot.
 4. Movement: camera never fully still (slow push, drift, orbit); ease in and out, overshoot for small UI, stagger groups; layers move at different speeds. Speed up into a transition, settle after it.
@@ -68,6 +68,31 @@ No templates: mix blocks. If an idea is not in the toolbox, custom HTML is alway
 7. Sound: a continuous bed under everything; FX.sfx on transitions and reveals (rise before, hit on arrival, soft ticks for typing); swell at the big moments, drop before them. Keep true peak under -1 dB.
 8. Preview frames inside transitions too, not only shot middles. Fix weak ones before the final render.
 Limits: photoreal 3D (animals, cars, water) is not realistic here; keep the movement idea and use graphic, particle or simple 3D forms. Do not copy a reference shot for shot or use its brand.`,
+  },
+  "motion-styles": {
+    when: "Choosing the look of a motion video: a wide pool of styles, how to pick a fresh one, and the professional finish bar.",
+    body: `MOTION STYLES. A starting pool, not a limit: mix two, or invent one that suits the topic.
+- Swiss grid: strict columns, huge sans, one accent.
+- Kinetic type: words are the picture.
+- Brutalist: raw blocks, hard colors, heavy type.
+- Editorial: serif, paper, calm reveals.
+- Retro print: halftone, off-register color, grain.
+- Flat collage: cut shapes, stickers, patterns.
+- Line art: thin strokes drawing themselves.
+- Blueprint: technical grid, wireframe, labels.
+- Data story: charts that grow and morph.
+- UI story: typed prompt, cards, cursor.
+- Particle field: dots forming shapes.
+- Liquid: soft blobs, gradients, morphing.
+- Glass: frosted panels, depth, soft light.
+- Neon night: dark, glow, light trails.
+- Isometric world: tiny city or machine.
+- Paper cut: layers, shadows, parallax.
+- Chalk or marker: hand-drawn, boiling lines.
+- Pixel game: sprites, HUD, stepped motion.
+- Cinematic minimal: black, one object, slow camera.
+PICK: the topic and mood come first. Skip styles used in the last 3 videos (project session notes). Among those left that fit, do not default to your first idea. Then set palette, fonts, motion character and transitions that belong to that style; each style moves differently.
+FINISH BAR (every style): clear hierarchy, consistent margins and grid, 2 fonts at most, limited palette, eased motion with overlap, small secondary details (labels, lines, grain, shadows) that never compete with the main thing, sound matched to the style, no clipped or colliding text.`,
   },
 };
 
