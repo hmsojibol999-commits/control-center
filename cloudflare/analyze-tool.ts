@@ -29,6 +29,7 @@ export function registerAnalyzeTool(
         return rel;
       };
       const assetOf = async (id: string, name: string) => (known.get(id) ?? await find(id))?.assets.find((a) => a.name === name);
+      const noCf = typeof args.url === "string" && args.url.endsWith("#nocf"); // test switch: forces the Cloudflare-failure fallback (see HANDOFF.md)
       const io: AnalyzeIO = {
         newId: () => crypto.randomUUID().replaceAll("-", ""),
         release: async (id) => {
@@ -63,9 +64,11 @@ export function registerAnalyzeTool(
           await gh(env, `/releases/${rel.id}`, { method: "DELETE" }).catch(() => undefined);
           await gh(env, `/git/refs/tags/analyze-${id}`, { method: "DELETE" }).catch(() => undefined);
         },
-        whisper: env.AI
-          ? (audio) => env.AI!.run(MODEL, { audio: toBase64(audio), language: "en", condition_on_previous_text: false })
-          : undefined,
+        whisper: noCf
+          ? async () => { throw new Error("quota test: Cloudflare turned off by #nocf in the url"); }
+          : env.AI
+            ? (audio) => env.AI!.run(MODEL, { audio: toBase64(audio), language: "en", condition_on_previous_text: false })
+            : undefined,
         sleep: (ms) => new Promise<void>((resolve) => setTimeout(resolve, ms)),
         now: () => Date.now(),
       };

@@ -29,6 +29,10 @@ Rule for editing: put a line in A only after a real test (say how and when). Unt
 - `analyze_media` tool (live test 2026-12-13, render a47d2e90, 22.7 s): measurements, images, Cloudflare Whisper transcript with times, script match; an added script word was reported missing and confirmed by the second model. If it answers running, call again with `id`. Not tested live: the fallback when the Cloudflare quota or call fails; long files.
 - `analyze_media` voice and sound lines (live test 2026-12-13, render e1ec3a15, 7 s, edge voice, draft): report showed pitch (median 189 Hz), pauses, speech speed (179 words/min), a 'sounds' line, CF Whisper 19/19 words, 0 faults. The tool needs the full 32-hex job_id (a short id gives 'Bad job_id'). Static-text video is reported as 'picture does not change' (expected). Not verified: that the draft render had music, so music detection is NOT proven live; laughter and cheering not verified.
 
+- `command_result` `wait_seconds` (live test 2026-12-13, job 4925f0ad, 75 s sleep): a 30 s wait returned in_progress with run_id, a later 50 s wait returned the finished result. Max 50 s per call.
+- `actions` with a running run id shows job steps (done / RUNNING / waiting), live test 2026-12-13, run 49070826521. A finished run still shows error lines + log tail (unchanged).
+- Images from `run_command`: files (jpg/png under 900 KB, max 4) written to `$CLAUDE_OUT` come back as images in `command_result` (live test 2026-12-13, job 09e09ecc, png 18 KB). Only for runs started after the workflow shipped to main; other file types are not returned.
+
 ## B. Documented by earlier work, not re-tested on 2026-12-13
 
 - `render_html` (HTML animation + edge-tts voice, GSAP), `wait_render`, `check_render`, `make_video` (Pixabay + Remotion), `make_image` (Workers AI flux-1-schnell), `list_toolbox`, `list_presets`, sharded render workflow with fallback to the single-runner workflow.
@@ -39,6 +43,7 @@ Rule for editing: put a line in A only after a real test (say how and when). Unt
 ## C. Cannot, or not verified
 
 Cannot (by design or by the tools):
+- Show Cloudflare neurons left today: the Worker has no Cloudflare API token (only `GH_TOKEN`, `MCP_API_KEY`).
 - Write to `main` directly (lock in the tools; only `ship` merges).
 - Turn on GitHub Pages or change repo settings (no tool for it; the user does it once in the repo settings).
 - Use a GPU (GitHub runners have none).
