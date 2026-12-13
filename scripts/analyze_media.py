@@ -148,14 +148,15 @@ def images(path, outdir, info, frames):
 
 def findings_of(report):
     found = []
+    off = report.get("offset", 0.0)       # zoom: times are seconds in the whole file, so the file's edges are not this part's edges
     info, loud = report["probe"], report["loudness"]
     dur = info["duration"]
     for s in report["silence"]:
-        if s["start"] <= 0.05 and s["length"] >= EDGE_SILENCE:
+        if not off and s["start"] <= 0.05 and s["length"] >= EDGE_SILENCE:
             found.append({"kind": "silence_at_start", "start": s["start"], "end": s["end"], "text": f"silence at the start, {s['length']} s"})
-        elif s["end"] >= dur - 0.05 and s["length"] >= EDGE_SILENCE:
+        elif not off and s["end"] >= dur - 0.05 and s["length"] >= EDGE_SILENCE:
             found.append({"kind": "silence_at_end", "start": s["start"], "end": s["end"], "text": f"silence at the end, {s['length']} s"})
-        elif s["start"] > 0.05 and s["end"] < dur - 0.05 and s["length"] >= LONG_SILENCE:
+        elif s["length"] >= LONG_SILENCE and (off or (s["start"] > 0.05 and s["end"] < dur - 0.05)):
             found.append({"kind": "long_silence", "start": s["start"], "end": s["end"], "text": f"silence {s['start']}-{s['end']} s ({s['length']} s)"})
     for c in report["clipping"]["spans"]:
         found.append({"kind": "clipping", "start": c["start"], "end": c["end"], "text": f"samples at full scale {c['start']}-{c['end']} s"})
@@ -166,7 +167,7 @@ def findings_of(report):
             continue                      # a black picture is also still: report it once, as black
         found.append({"kind": "frozen", "start": f["start"], "end": f["end"], "text": f"picture does not change {f['start']}-{f['end']} s"})
     if info["audio"] and info["video"] and abs(info["audio"]["duration"] - info["video"]["duration"]) > AV_MISMATCH:
-        found.append({"kind": "av_length", "start": 0, "end": dur,
+        found.append({"kind": "av_length", "start": off, "end": off + dur,
                       "text": f"audio {info['audio']['duration']:.2f} s but video {info['video']['duration']:.2f} s"})
     if loud:
         notes = []
@@ -177,13 +178,52 @@ def findings_of(report):
         if loud["true_peak_dbtp"] is not None and loud["true_peak_dbtp"] > -1:
             notes.append("true peak above -1 dBTP")
         if notes:
-            found.append({"kind": "level", "start": 0, "end": dur, "text": ", ".join(notes) + f" ({loud['lufs']} LUFS)"})
+            found.append({"kind": "level", "start": off, "end": off + dur, "text": ", ".join(notes) + f" ({loud['lufs']} LUFS)"})
     return sorted(found, key=lambda f: (f["start"], f["kind"]))
+
+
+def timeline_of(report):
+    """Task 13: one list of spans that joins loudness, silence, clipping, sound tags and picture problems.
+    Each second is described, then neighbouring seconds with the same description become one span."""
+    dur = report["probe"]["duration"]
+    has_audio = bool(report["probe"]["audio"])
+    off = report.get("offset", 0.0)
+    energy = {int(round(e["t"] - off)): e["db"] for e in (report.get("voice") or {}).get("energy", [])}
+    clip = (report.get("clipping") or {}).get("spans", [])
+
+    def covered(spans, a, b):
+        return sum(max(0.0, min(s["end"], b) - max(s["start"], a)) for s in spans) >= 0.5 * (b - a)
+
+    spans = []
+    for sec in range(int(-(-dur // 1))):
+        a, b = off + sec, off + min(sec + 1.0, dur)
+        if b - a < 0.25:                  # a short tail joins the span before it
+            if spans:
+                spans[-1]["end"] = round(b, 2)
+            continue
+        db = energy.get(sec)
+        audio = None
+        if has_audio:
+            audio = "silent" if covered(report["silence"], a, b) or (db is not None and db <= -40) else "sound"
+        tags = sorted({e["tag"] + ("?" if e["unsure"] else "") for e in report.get("sounds", []) if e["start"] < b and e["end"] > a})
+        picture = [k for k in ("black", "frozen") if covered(report[k], a, b)]
+        key = (audio, tuple(tags), tuple(picture), bool(clip) and covered(clip, a, b))
+        if spans and spans[-1]["key"] == key:
+            spans[-1]["end"] = round(b, 2)
+            if db is not None:
+                spans[-1]["dbs"].append(db)
+        else:
+            spans.append({"key": key, "start": round(a, 2), "end": round(b, 2), "dbs": [] if db is None else [db]})
+    return [{"start": s["start"], "end": s["end"], "db": round(sum(s["dbs"]) / len(s["dbs"]), 1) if s["dbs"] else None,
+             "audio": s["key"][0], "sounds": list(s["key"][1]), "picture": list(s["key"][2]), "clipping": s["key"][3]} for s in spans]
 
 
 def text_of(report):
     info, loud, clip = report["probe"], report["loudness"], report["clipping"]
     lines = [f"file: {Path(report['file']).name} | {info['duration']:.2f} s"]
+    if report.get("zoom"):
+        off = report.get("offset", 0.0)
+        lines.append(f"ZOOM: only {off:.2f}-{off + info['duration']:.2f} s of the file. Times are seconds in the whole file; only the picture images count from {off:.2f}.")
     if info["audio"]:
         lines.append(f"audio: {info['audio']['codec']} {info['audio']['rate']} Hz, {info['audio']['channels']} ch")
     if info["video"]:
@@ -205,7 +245,7 @@ def text_of(report):
     return "\n".join(lines)
 
 
-def analyze(path, outdir, frames=12):
+def analyze(path, outdir, frames=12, offset=0.0, zoom=False):
     outdir.mkdir(parents=True, exist_ok=True)
     info = ffprobe(path)
     if not info["audio"] and (not info["video"] or info["duration"] < 0.1):
@@ -220,9 +260,9 @@ def analyze(path, outdir, frames=12):
         samples = decode(path)
         report["clipping"] = clipping(samples)
         low = decode(path, voice_measures.SR).astype(np.float32) / 32768
-        report["voice"] = voice_measures.measure(low)
+        report["voice"] = voice_measures.measure(low, offset)
         try:
-            report["sounds"] = sound_events.detect(low)
+            report["sounds"] = sound_events.detect(low, offset)
         except Exception as error:  # reported as not run, never as 'nothing found'
             report["sounds_error"] = f"{type(error).__name__}: {error}"[:200]
     else:
@@ -230,8 +270,14 @@ def analyze(path, outdir, frames=12):
     if info["video"]:
         report["black"] = black_spans(path, dur)
         report["frozen"] = frozen_spans(path, dur)
+    report["offset"], report["zoom"] = offset, zoom
+    if offset:                                # a cut part: show every time as seconds in the whole file
+        for key in ("silence", "black", "frozen"):
+            report[key] = [dict(s, start=round(s["start"] + offset, 2), end=round(s["end"] + offset, 2)) for s in report[key]]
+        report["clipping"]["spans"] = [dict(s, start=round(s["start"] + offset, 2), end=round(s["end"] + offset, 2)) for s in report["clipping"]["spans"]]
     report["images"] = images(path, outdir, info, frames)
     report["findings"] = findings_of(report)
+    report["timeline"] = timeline_of(report)
     (outdir / "report.json").write_text(json.dumps(report, indent=1))
     text = text_of(report)
     (outdir / "report.txt").write_text(text)
