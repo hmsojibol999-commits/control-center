@@ -18,6 +18,7 @@ SR = 48000
 MAX_MINUTES = 20
 SILENCE_DB, SILENCE_MIN = -40, 0.5       # quieter than this for at least this many seconds
 LONG_SILENCE = 1.5                       # a silence this long in the middle is a finding
+EDGE_SILENCE = 1.5                       # same for the start or end (a ~1 s speech tail is normal)
 BLACK_MIN, FREEZE_MIN = 0.3, 1.0
 CLIP_LEVEL, CLIP_WINDOW, CLIP_HITS = 0.99, 0.1, 10   # samples >= 99% of full scale, hits per 0.1 s window
 AV_MISMATCH = 0.15
@@ -145,17 +146,19 @@ def findings_of(report):
     info, loud = report["probe"], report["loudness"]
     dur = info["duration"]
     for s in report["silence"]:
-        if s["start"] <= 0.05:
+        if s["start"] <= 0.05 and s["length"] >= EDGE_SILENCE:
             found.append({"kind": "silence_at_start", "start": s["start"], "end": s["end"], "text": f"silence at the start, {s['length']} s"})
-        elif s["end"] >= dur - 0.05:
+        elif s["end"] >= dur - 0.05 and s["length"] >= EDGE_SILENCE:
             found.append({"kind": "silence_at_end", "start": s["start"], "end": s["end"], "text": f"silence at the end, {s['length']} s"})
-        elif s["length"] >= LONG_SILENCE:
+        elif s["start"] > 0.05 and s["end"] < dur - 0.05 and s["length"] >= LONG_SILENCE:
             found.append({"kind": "long_silence", "start": s["start"], "end": s["end"], "text": f"silence {s['start']}-{s['end']} s ({s['length']} s)"})
     for c in report["clipping"]["spans"]:
         found.append({"kind": "clipping", "start": c["start"], "end": c["end"], "text": f"samples at full scale {c['start']}-{c['end']} s"})
     for b in report["black"]:
         found.append({"kind": "black", "start": b["start"], "end": b["end"], "text": f"black picture {b['start']}-{b['end']} s"})
     for f in report["frozen"]:
+        if any(f["start"] >= b["start"] - 0.1 and f["end"] <= b["end"] + 0.1 for b in report["black"]):
+            continue                      # a black picture is also still: report it once, as black
         found.append({"kind": "frozen", "start": f["start"], "end": f["end"], "text": f"picture does not change {f['start']}-{f['end']} s"})
     if info["audio"] and info["video"] and abs(info["audio"]["duration"] - info["video"]["duration"]) > AV_MISMATCH:
         found.append({"kind": "av_length", "start": 0, "end": dur,
