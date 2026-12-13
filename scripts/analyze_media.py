@@ -119,12 +119,13 @@ def clipping(samples):
 
 def images(path, outdir, info, frames):
     made = []
-    spec, wave = outdir / "spectrogram.jpg", outdir / "wave.jpg"
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(path), "-lavfi",
-                    "showspectrumpic=s=1200x420:legend=1:scale=log:color=intensity", "-frames:v", "1", "-q:v", "3", str(spec)])
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(path), "-lavfi",
-                    "showwavespic=s=1200x240:colors=#4aa3ff", "-frames:v", "1", "-q:v", "3", str(wave)])
-    made += [p.name for p in (spec, wave) if p.exists()]
+    if info["audio"]:
+        spec, wave = outdir / "spectrogram.jpg", outdir / "wave.jpg"
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(path), "-lavfi",
+                        "showspectrumpic=s=1200x420:legend=1:scale=log:color=intensity", "-frames:v", "1", "-q:v", "3", str(spec)])
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(path), "-lavfi",
+                        "showwavespic=s=1200x240:colors=#4aa3ff", "-frames:v", "1", "-q:v", "3", str(wave)])
+        made += [p.name for p in (spec, wave) if p.exists()]
     if info["video"] and info["duration"] > 0:
         sheet = outdir / "frames.jpg"
         cols = 4 if frames > 6 else 3
@@ -197,8 +198,10 @@ def text_of(report):
 def analyze(path, outdir, frames=12):
     outdir.mkdir(parents=True, exist_ok=True)
     info = ffprobe(path)
+    if not info["audio"] and (not info["video"] or info["duration"] < 0.1):
+        raise ValueError("not an audio or video file (no sound and no moving picture)")
     if info["duration"] > MAX_MINUTES * 60:
-        raise SystemExit(f"file is {info['duration'] / 60:.1f} min; limit is {MAX_MINUTES} min. Cut it or analyze a part.")
+        raise ValueError(f"file is {info['duration'] / 60:.1f} min; limit is {MAX_MINUTES} min. Cut it or analyze a part.")
     dur = info["duration"]
     report = {"file": str(path), "probe": info, "loudness": None, "silence": [], "clipping": None, "black": [], "frozen": []}
     if info["audio"]:
@@ -210,7 +213,7 @@ def analyze(path, outdir, frames=12):
     if info["video"]:
         report["black"] = black_spans(path, dur)
         report["frozen"] = frozen_spans(path, dur)
-    report["images"] = images(path, outdir, info, frames) if info["audio"] or info["video"] else []
+    report["images"] = images(path, outdir, info, frames)
     report["findings"] = findings_of(report)
     (outdir / "report.json").write_text(json.dumps(report, indent=1))
     text = text_of(report)
