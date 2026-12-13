@@ -222,7 +222,7 @@ function pickLines(text: string, grep?: string, tail?: number, head?: number): s
   return `${lines.length} lines in the full log\n${out.join("\n")}`;
 }
 
-export function registerRepoTools(server: McpServer, env: RepoEnv, onEvent?: (text: string) => Promise<void>, afterCommit?: (branch: string) => Promise<string>): void {
+export function registerRepoTools(server: McpServer, env: RepoEnv, onEvent?: (text: string) => Promise<void>, afterCommit?: (branch: string) => Promise<string>, readImage?: (apiUrl: string) => Promise<string>): void {
   const where = `${env.GH_OWNER}/${env.GH_REPO}`;
 
   server.registerTool("repo_tree", {
@@ -492,7 +492,7 @@ export function registerRepoTools(server: McpServer, env: RepoEnv, onEvent?: (te
 
   server.registerTool("run_command", {
     description:
-      "Run a bash command on a fresh GitHub Actions Ubuntu runner with the repo checked out (e.g. \"npm ci && npm run typecheck\", \"npm install x\", tests, scripts). setup picks Node 22 and/or Python 3.12. Set commit_message to commit and push any file changes (e.g. package-lock.json). Returns job_id; then call command_result after ~30-90 s.",
+      "Run bash on a fresh GitHub Ubuntu runner with the repo checked out. setup picks Node 22 and/or Python 3.12. commit_message commits and pushes file changes. Returns job_id; then command_result (wait_seconds).",
     inputSchema: {
       command: z.string().min(1).max(8000),
       ref: z.string().max(200).optional().describe("Branch to check out. Default dev. Commits to main are refused."),
@@ -521,20 +521,26 @@ export function registerRepoTools(server: McpServer, env: RepoEnv, onEvent?: (te
   });
 
   server.registerTool("command_result", {
-    description: "Get the result of run_command: status, exit code and trimmed output (first 60 + last 200 lines). Poll every 30-60 s. grep/tail/head read the full log (kept ~1 h).",
+    description: "Result of run_command: status, exit code, trimmed output (first 60 + last 200 lines). grep/tail/head read the full log (~1 h). Images saved in $CLAUDE_OUT come back too.",
     inputSchema: {
       job_id: z.string().regex(JOB_ID_RE),
+      wait_seconds: z.number().int().min(0).max(50).optional().describe("Wait up to N s for the job"),
       grep: z.string().max(200).optional().describe("Regex; matching lines (+2 context) from the full log"),
       tail: z.number().int().min(1).max(2000).optional().describe("Last N lines of the full log"),
       head: z.number().int().min(1).max(2000).optional().describe("First N lines of the full log"),
     },
-  }, async ({ job_id, grep, tail, head }) => {
+  }, async ({ job_id, wait_seconds, grep, tail, head }) => {
     try {
-      const run = await findExecRun(env, job_id);
+      let run = await findExecRun(env, job_id);
+      const until = Date.now() + (wait_seconds ?? 0) * 1000;
+      while ((!run || run.status !== "completed") && Date.now() + 6000 < until) {
+        await new Promise<void>((r) => setTimeout(r, 5000));
+        run = await findExecRun(env, job_id);
+      }
       if (!run) return ok(JSON.stringify({ job_id, status: "queued" }));
       if (run.status !== "completed") return ok(JSON.stringify({ job_id, status: run.status, run_id: run.id }));
       const tag = `exec-${job_id}`;
-      let release: { id: number; body?: string; assets?: Array<{ name: string; browser_download_url: string }> } | null = null;
+      let release: { id: number; body?: string; assets?: Array<{ name: string; url: string; browser_download_url: string }> } | null = null;
       try { release = await ghJson(env, `/releases/tags/${encodeURIComponent(tag)}`); } catch { release = null; }
       if (!release) {
         return ok(`status: ${run.conclusion} (no output published)\n${await jobLogs(env, run.id, 60)}`);
@@ -547,7 +553,15 @@ export function registerRepoTools(server: McpServer, env: RepoEnv, onEvent?: (te
           const text = await (await fetch(full.browser_download_url)).text();
           return ok(`status: ${run.conclusion}\n${pickLines(text, grep, tail, head)}`);
         }
-        return ok(`status: ${run.conclusion}\n${body}\n(full log kept ~1 h: call again with grep, tail or head)`);
+        const text = `status: ${run.conclusion}\n${body}\n(full log kept ~1 h: call again with grep, tail or head)`;
+        const imgs = (release.assets ?? []).filter((a) => /\.(jpe?g|png)$/i.test(a.name)).slice(0, 4);
+        if (imgs.length && readImage) {
+          const content: Array<{ type: "image"; data: string; mimeType: string } | { type: "text"; text: string }> = [];
+          for (const a of imgs) content.push({ type: "image", data: await readImage(a.url), mimeType: /png$/i.test(a.name) ? "image/png" : "image/jpeg" });
+          content.push({ type: "text", text: `${text}\nimages: ${imgs.map((a) => a.name).join(", ")}` });
+          return { content };
+        }
+        return ok(text);
       }
       if (grep || tail || head) return ok(`status: ${run.conclusion}\nNo full log for this job (older exec workflow). Output:\n${body}`);
       // Runs without a full log: the release only carried the output, so remove it.
@@ -559,7 +573,7 @@ export function registerRepoTools(server: McpServer, env: RepoEnv, onEvent?: (te
 
   server.registerTool("actions", {
     description:
-      "GitHub Actions. No run: list recent runs. With run (id or URL): failed job's error lines + last log lines. rerun:true re-runs failed jobs; cancel:true cancels.",
+      "GitHub Actions. No run: list runs. run (id or URL): step progress if running, else error lines + log tail. rerun:true re-runs failed jobs; cancel:true cancels.",
     inputSchema: {
       run: z.string().max(300).optional(),
       lines: z.number().int().min(5).max(400).default(60),
@@ -579,6 +593,11 @@ export function registerRepoTools(server: McpServer, env: RepoEnv, onEvent?: (te
       if (cancel) { await gh(env, `/actions/runs/${id}/cancel`, { method: "POST" }); return ok(`Cancel requested for ${id}`); }
       if (rerun) { await gh(env, `/actions/runs/${id}/rerun-failed-jobs`, { method: "POST" }); return ok(`Re-run requested for ${id}`); }
       const r = await ghJson<Run>(env, `/actions/runs/${id}`);
+      if (r.status !== "completed") {
+        const { jobs } = await ghJson<{ jobs: Array<{ name: string; status: string; steps?: Array<{ name: string; status: string; conclusion: string | null }> }> }>(env, `/actions/runs/${id}/jobs?per_page=30`);
+        const mark = (s: { status: string; conclusion: string | null }) => (s.status === "completed" ? (s.conclusion === "success" ? "done" : s.conclusion ?? "done") : s.status === "in_progress" ? "RUNNING" : "waiting");
+        return ok(`${r.name}: ${r.status} (${r.head_branch ?? ""}) started ${r.created_at.slice(5, 16)}\n${jobs.map((j) => `## ${j.name} ${j.status}\n${(j.steps ?? []).map((s) => `${mark(s)}: ${s.name}`).join("\n")}`).join("\n")}`);
+      }
       return ok(`${r.name}: ${r.status}/${r.conclusion ?? "-"} (${r.head_branch ?? ""})\n${await jobLogs(env, id, lines)}`);
     } catch (e) { return fail(e); }
   });

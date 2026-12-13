@@ -433,7 +433,7 @@ function buildServer(env: Env, origin: string): McpServer {
     html_voices: HTML_VOICES,
   }));
 
-  registerRepoTools(server, env, (text) => autoLog(env, text), (branch) => runCheck(env, branch, ["typecheck", "build", "test"], 90));
+  registerRepoTools(server, env, (text) => autoLog(env, text), (branch) => runCheck(env, branch, ["typecheck", "build", "test"], 90), async (apiUrl) => toBase64(await readAsset(env, apiUrl)));
   registerDevTools(server, env, (text) => autoLog(env, text));
   registerProjectTools(server, env);
   registerAssetTool(server);
