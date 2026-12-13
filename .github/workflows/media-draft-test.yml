@@ -1,0 +1,86 @@
+name: Media draft test
+run-name: Media draft test ${{ inputs.size_mb }} MB
+
+# Test for project video-editor-engine task 2: can a file be stored as a DRAFT release asset,
+# is it hidden from anonymous users, and can a later job with a read-only token download it?
+# Prints measurements only. No secrets. Deletes the draft at the end.
+on:
+  workflow_dispatch:
+    inputs:
+      size_mb:
+        description: Size of the random test file in MB
+        required: false
+        default: "100"
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  upload:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    outputs:
+      tag: ${{ steps.up.outputs.tag }}
+      sha: ${{ steps.up.outputs.sha }}
+    steps:
+      - id: up
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SIZE: ${{ inputs.size_mb }}
+        run: |
+          set -eu
+          [[ "$SIZE" =~ ^[0-9]{1,4}$ ]]
+          TAG="media-test-$GITHUB_RUN_ID"
+          dd if=/dev/urandom of=/tmp/test.bin bs=1M count="$SIZE" status=none
+          SHA=$(sha256sum /tmp/test.bin | cut -d' ' -f1)
+          t0=$(date +%s)
+          gh release create "$TAG" /tmp/test.bin --draft --title "media test" --notes "test, deleted at the end"
+          echo "upload seconds: $(( $(date +%s) - t0 ))"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "sha=$SHA" >> "$GITHUB_OUTPUT"
+          ID=$(gh api "repos/$GITHUB_REPOSITORY/releases" --paginate --jq ".[] | select(.tag_name==\"$TAG\") | .id")
+          echo "draft release id found by token: ${ID:-NONE}"
+          URL=$(gh api "repos/$GITHUB_REPOSITORY/releases/$ID" --jq '.assets[0].browser_download_url')
+          curl -s -o /dev/null -w "anonymous download of asset url: HTTP %{http_code}\n" -L --max-time 60 "$URL"
+          curl -s -o /dev/null -w "anonymous api release list shows tag: HTTP %{http_code}\n" "https://api.github.com/repos/$GITHUB_REPOSITORY/releases/$ID"
+          curl -s "https://api.github.com/repos/$GITHUB_REPOSITORY/releases?per_page=100" | grep -c "$TAG" || echo "anonymous list contains tag: 0 times"
+
+  download:
+    needs: upload
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.upload.outputs.tag }}
+          SHA: ${{ needs.upload.outputs.sha }}
+        run: |
+          set -eu
+          echo "read-only token, listing releases"
+          ID=$(gh api "repos/$GITHUB_REPOSITORY/releases" --paginate --jq ".[] | select(.tag_name==\"$TAG\") | .id" || true)
+          echo "draft visible to read-only token: ${ID:-NO}"
+          [ -n "${ID:-}" ] || exit 1
+          AID=$(gh api "repos/$GITHUB_REPOSITORY/releases/$ID" --jq '.assets[0].id')
+          t0=$(date +%s)
+          gh api -H "Accept: application/octet-stream" "repos/$GITHUB_REPOSITORY/releases/assets/$AID" > /tmp/got.bin
+          echo "download seconds: $(( $(date +%s) - t0 ))"
+          GOT=$(sha256sum /tmp/got.bin | cut -d' ' -f1)
+          if [ "$GOT" = "$SHA" ]; then echo "checksum: MATCH"; else echo "checksum: DIFFERENT"; exit 1; fi
+
+  cleanup:
+    needs: [upload, download]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.upload.outputs.tag }}
+        run: |
+          [ -n "${TAG:-}" ] || exit 0
+          ID=$(gh api "repos/$GITHUB_REPOSITORY/releases" --paginate --jq ".[] | select(.tag_name==\"$TAG\") | .id" || true)
+          [ -z "${ID:-}" ] || gh api -X DELETE "repos/$GITHUB_REPOSITORY/releases/$ID"
+          echo "cleanup: deleted draft ${ID:-none}"
