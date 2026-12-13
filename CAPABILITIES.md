@@ -35,7 +35,7 @@ Cannot (by design or by the tools):
 - Turn on GitHub Pages or change repo settings (no tool for it; the user does it once in the repo settings).
 - Use a GPU (GitHub runners have none).
 - `run_command`, `check` and `repo_*` only work on this repo, `video_generator`.
-- `render_html` uses the engine from `main` unless `engine_ref` is given; `ref` only chooses where `html_path` is read from (`engine_ref` not yet tried through the live tool).
+- `render_html` uses the engine from `main` unless `engine_ref` is given; `ref` only chooses where `html_path` is read from (tested: preview run 49050291318 with `engine_ref: dev`).
 - Do not put secrets in commands: on a public repo the output sits in a release note for a short time.
 
 Not verified yet (no test done):
