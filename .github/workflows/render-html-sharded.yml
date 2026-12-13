@@ -98,8 +98,6 @@ jobs:
         with:
           persist-credentials: false
       - uses: ./.github/actions/setup-render
-        with:
-          voice: ${{ needs.plan.outputs.chatterbox }}
       - uses: actions/download-artifact@v8
         with:
           name: plan
@@ -110,6 +108,17 @@ jobs:
           path: ~/.cache/docuvideo
           key: voice-lines-${{ github.run_id }}-${{ matrix.shard }}
           restore-keys: voice-lines-
+      - name: Are all lines cached already?
+        id: cached
+        env:
+          HTML_PAYLOAD: ${{ env.HTML_PAYLOAD_VALUE }}
+        run: python scripts/render_stages.py cached ${{ matrix.shard }}
+      - name: Voice stack (only when a line has to be spoken)
+        if: steps.cached.outputs.install == 'true'
+        uses: ./.github/actions/setup-render
+        with:
+          ffmpeg: "false"
+          voice: "true"
       - name: Speak this shard's lines
         env:
           HTML_PAYLOAD: ${{ env.HTML_PAYLOAD_VALUE }}
@@ -138,7 +147,6 @@ jobs:
       - uses: ./.github/actions/setup-render
         with:
           browser: "true"
-          voice: ${{ needs.plan.outputs.voice_shards == '[0]' && needs.plan.outputs.chatterbox || 'false' }}
       - name: Finished voice lines (all shards are added, then saved)
         uses: actions/cache@v5
         with:
@@ -155,6 +163,18 @@ jobs:
         with:
           name: plan
           path: out
+      - name: Are all lines cached already?
+        id: cached
+        if: needs.plan.outputs.voice_shards == '[0]'
+        env:
+          HTML_PAYLOAD: ${{ env.HTML_PAYLOAD_VALUE }}
+        run: python scripts/render_stages.py cached 0
+      - name: Voice stack (only when a line has to be spoken)
+        if: steps.cached.outputs.install == 'true'
+        uses: ./.github/actions/setup-render
+        with:
+          ffmpeg: "false"
+          voice: "true"
       - name: Speak the lines here (only one voice shard)
         if: needs.plan.outputs.voice_shards == '[0]'
         env:
