@@ -14,6 +14,9 @@ import sys
 from pathlib import Path
 
 
+BANGLA_PROMPT = "আমি বাংলায় কথা বলছি। এটা একটি ভিডিও।"  # without a Bangla prompt Whisper wrote Bangla speech in Devanagari (test 2026-12-13)
+
+
 def load_audio(path):
     """16 kHz mono float samples decoded by ffmpeg (faster-whisper's own decoder failed in the render image: av version clash)."""
     import numpy as np
@@ -28,6 +31,7 @@ def main():
     ap.add_argument("outdir")
     ap.add_argument("--lang", default="auto")
     ap.add_argument("--model", default="small")
+    ap.add_argument("--prompt", default="", help="text that sets the script/style, e.g. a Bangla sentence")
     args = ap.parse_args()
     try:
         from faster_whisper import WhisperModel
@@ -36,7 +40,9 @@ def main():
     out = Path(args.outdir)
     out.mkdir(parents=True, exist_ok=True)
     model = WhisperModel(args.model, device="cpu", compute_type="int8")
+    prompt = args.prompt or (BANGLA_PROMPT if args.lang == "bn" else "")
     segments, info = model.transcribe(load_audio(args.file), language=None if args.lang == "auto" else args.lang,
+                                      initial_prompt=prompt or None,
                                       word_timestamps=True, vad_filter=True, condition_on_previous_text=False)
     result = {"model": args.model, "language": info.language, "language_probability": round(info.language_probability, 3),
               "duration": round(info.duration, 2), "segments": []}
