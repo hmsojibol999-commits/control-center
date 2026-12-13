@@ -4,7 +4,7 @@
  "goal": "Make video renders much faster and the MP4 much smaller with no visible quality loss. Speed up the CPU path on GitHub runners first; use Kaggle GPU only for very heavy, high-quality jobs where CPU would take far too long. Real video test comes after this project.",
  "status": "active",
  "created": "2026-12-13T07:03:33.307Z",
- "updated": "2026-12-13T09:49:51.730Z",
+ "updated": "2026-12-13T09:49:58.737Z",
  "tasks": [
   {
    "id": 1,
@@ -56,10 +56,11 @@
   "Baseline: faffd904 17 s 1920x1080 = 80.6 MB, 741 s (frame shards 450/522 s), -17.5 LUFS; d254dfe2 35.8 s 1080x1920 = 138.5 MB, 974 s (frames 288-717 s). Frames dominate.",
   "mb probe (4bb717b7): 4 browsers vs 1 = 2.24x (1.18 -> 0.53 s/frame). MB/s and VMAF: crf15 4.99/96.16, 18 3.31/95.33, 20 2.36/94.55, 23 1.37/92.76, 20anim 1.44/94.42 (p1 74 vs 87).",
   "CRF 18 (keep aq-mode=3, no tune): tv2 -41% (VMAF 97.4->96.8, p1 93.3->90.6). tune animation -69% but smooths grain, not chosen (user may opt in). 4 browsers 2.1x on tv2.",
-  "913d118 verified. 17s: 741->538 s, 80.6->51.5 MB. 35.8s: 974->591 s, 138.5->81.3 MB. Frame count same; SSIM vs old mean .975, min .959, no dip at 2.5 s joins. Not shipped yet (task 9)."
+  "913d118 verified. 17s: 741->538 s, 80.6->51.5 MB. 35.8s: 974->591 s, 138.5->81.3 MB. Frame count same; SSIM vs old mean .975, min .959, no dip at 2.5 s joins. Not shipped yet (task 9).",
+  "c001f3d on dev: short path (plan without container; 1 voice shard -> timeline speaks; 1 frame shard (<=10 s) -> timeline renders+joins). Not verified yet."
  ],
- "next": "Task 5: job times in run 49086807784: plan 42, voice 34, timeline 34, frames ~354, join 45, publish 10 s. Read workflow, decide short-video single-job path.",
- "last_sha": "913d118b8828cf892961fa1ac13ea63e658d0ab7",
+ "next": "Verify test renders 1d78d55fed4c49a2ac58cde6f811b79e (6 s voice: plan/timeline/publish only) and 043d11430637427085ed87a9b595a707 (12 s: voice skipped, 2 frame jobs). Check job times with run_command, analyze_media, then task 5 done -> task 6.",
+ "last_sha": "c001f3daba904e37459cff8858e3b64e888c6087",
  "log": [
   "12-13T07:06 auto: render_html job faffd904b0a540038d6afeba143aa7d1",
   "12-13T07:06 auto: render_html job d254dfe25d544cdabea58f0e02b9ca16",
@@ -84,14 +85,14 @@
  ],
  "notes": [
   "User writes Bangla (also in Latin letters); reply simple, short. No guessing; say 'not verified' when unsure.",
-  "User said START; do what you judge best. Moved to a new session 2026-12-13 ~08:30 UTC (limit 90%): save tokens.",
+  "User said START; do what you judge best. Save tokens.",
   "Quality must not drop; size much smaller, done in a smart, planned way.",
   "GPU (Kaggle) ONLY for heavy work and only to save time; never leave it on. Audio GPU needs user's yes.",
   "Free only: no card, no paid service, no Gemini API.",
   "Keep 1080p, 60 fps, 2x supersampling unless user agrees otherwise.",
-  "Chose crf 18 (-41% heavy video, VMAF 97.4->96.8). Told user option -tune animation (~70% smaller, smoother grain); not chosen unless user asks.",
-  "Probe: 4 browsers = 2.1-2.24x. Container start overhead ~25-40 s per job (task 5). Frames are the main time.",
+  "Chose crf 18. Told user option -tune animation (~70% smaller, smoother grain); not chosen unless user asks.",
   "For long renders: start once, ask user to write 'done', stop.",
-  "Work on dev; check before ship. Commits end: Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>."
+  "Work on dev; check before ship. Commits end: Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>.",
+  "GAPS.md (add at task 9): run_command cannot push .github/workflows changes; use repo_commit."
  ]
 }
