@@ -4,7 +4,7 @@
  "goal": "Two parts. (A) Fix the GAPS.md items that slowed work: command_result wait option, running-job progress, a way to get an image/file from a run back to Claude, Cloudflare neurons-left check (or say clearly it is not possible). (B) Run the live tests still not proven for analyze_media: music/laughter/applause detection, Cloudflare quota fallback, Worker compare mode (param 'before'). Free only. Work on dev, ship only after check passes. Non-render work first, real renders last.",
  "status": "active",
  "created": "2026-12-13T05:05:34.560Z",
- "updated": "2026-12-13T05:52:36.307Z",
+ "updated": "2026-12-13T05:54:33.316Z",
  "tasks": [
   {
    "id": 1,
@@ -99,7 +99,8 @@
   "12-13T05:43 auto: run_command 3e56f85b: sudo apt-get update -qq >/dev/null 2>&1; sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1",
   "12-13T05:44 auto: run_command 1426ae3f: sudo apt-get update -qq >/dev/null 2>&1; sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1",
   "12-13T05:45 auto: run_command 1b23e4d8: sudo apt-get update -qq >/dev/null 2>&1; sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1",
-  "12-13T05:52 task10 laughter diag pending: job 1b23e4d8f6574d18b84b553d31e9bf02"
+  "12-13T05:52 task10 laughter diag pending: job 1b23e4d8f6574d18b84b553d31e9bf02",
+  "12-13T05:54 auto: commit e5bbad2 to dev: analyze: flag words heard inside applause/music/cheering/laughter as UNSURE (tas"
  ],
  "notes": [
   "User writes/dictates Bangla; reply in simple Bangla, short. Project is active: keep going, no extra questions.",
