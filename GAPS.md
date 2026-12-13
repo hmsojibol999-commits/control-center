@@ -2,6 +2,7 @@
 
 Things that were missing while working. Not tasks yet: the user reads this list later and turns the good ones into projects.
 Rule for agents: when a missing tool or feature slows you down, add one short line here (date, what, why it hurts). Do not build it unless the user asks.
+These lines are sure future projects. Claude's own weaknesses go to `WEAK_POINTS.md`, not here.
 
 ## Found during audio-video-analysis (2026-12-13)
 
