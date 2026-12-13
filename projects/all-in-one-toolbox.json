@@ -4,7 +4,7 @@
  "goal": "Make DocuVideo MCP a forever-growing all-in-one video toolbox: ready-made building blocks (doors/windows, never whole templates) from free open-source libraries, so Claude spends few tokens but stays fully creative. Start with GOAL.md, a verified LIBRARY_MAP.md, a token-cheap on-demand docs design, then add libraries in small tested batches.",
  "status": "active",
  "created": "2026-12-13T16:24:14.836Z",
- "updated": "2026-12-13T16:27:29.816Z",
+ "updated": "2026-12-13T16:30:23.015Z",
  "tasks": [
   {
    "id": 1,
@@ -64,7 +64,8 @@
   "12-13T16:26 auto: commit b135bfa to dev: Add TOOLBOX_ARCHITECTURE.md: lazy libs manifest, core+topics docs, batch 1 file ",
   "12-13T16:26 TOOLBOX_ARCHITECTURE.md written",
   "12-13T16:26 auto: run_command 94fbc7fe: set -e",
-  "12-13T16:27 auto: run_command 34cd0bfc: set -e"
+  "12-13T16:27 auto: run_command 34cd0bfc: set -e",
+  "12-13T16:30 auto: commit ee1a98b to dev: Libs manifest: pinned gsap/lottie-web/gl-transitions, served on demand as lib/<n"
  ],
  "notes": [
   "User Sajib wants an all-in-one video tool, not limited to a few libraries, unlike HyperFrames (video-first only).",
