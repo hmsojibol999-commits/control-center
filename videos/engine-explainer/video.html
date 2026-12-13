@@ -271,7 +271,7 @@ scene('The factory has helpers', { style: 'bokeh', base: '#0d0a1c', colors: ['#6
   return (t) => {
     const a = t < st(1) - .1, b = t >= st(1) - .1 && t < st(2) - .1, c = t >= st(2) - .1 && t < st(3) - .1, d = t >= st(3) - .1;
     show(paint, a && t >= at(0, 'cloudflare')); pop(paint, t, at(0, 'cloudflare'), 'blur', .8); FX.camera(paint.firstChild, t, { at: st(0), dur: 6, from: 1, to: 1.2 });
-    FX.maskReveal(paint, t, { at: at(0, 'paint'), dur: 1.2, dir: 'right', soft: 80 });
+    FX.maskReveal(paint, t, { at: at(0, 'cloudflare'), dur: 1.2, dir: 'right', soft: 80 });
     lib.forEach((o) => { show(o.c, b); pop(o.c, t, at(1, o.n), 'up'); });
     show(lic[0], b); pop(lic[0], t, at(1, 'source'), 'zoom'); show(lic[1], b); pop(lic[1], t, at(1, 'licence'), 'zoom');
     second.forEach((e, m) => { show(e, c); pop(e, t, at(2, ['pixabay', 'kokoro', 'remotion'][m]), 'left'); });
