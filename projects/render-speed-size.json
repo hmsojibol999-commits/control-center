@@ -4,7 +4,7 @@
  "goal": "Make video renders much faster and the MP4 much smaller with no visible quality loss. Speed up the CPU path on GitHub runners first; use Kaggle GPU only for very heavy, high-quality jobs where CPU would take far too long. Real video test comes after this project.",
  "status": "active",
  "created": "2026-12-13T07:03:33.307Z",
- "updated": "2026-12-13T09:57:29.256Z",
+ "updated": "2026-12-13T09:57:32.978Z",
  "tasks": [
   {
    "id": 1,
@@ -58,10 +58,11 @@
   "CRF 18 (keep aq-mode=3, no tune): tv2 -41% (VMAF 97.4->96.8, p1 93.3->90.6). tune animation -69% but smooths grain, not chosen (user may opt in). 4 browsers 2.1x on tv2.",
   "913d118 verified. 17s: 741->538 s, 80.6->51.5 MB. 35.8s: 974->591 s, 138.5->81.3 MB. Frame count same; SSIM vs old mean .975, min .959, no dip at 2.5 s joins. Not shipped yet (task 9).",
   "c001f3d on dev: short path (plan without container; 1 voice shard -> timeline speaks; 1 frame shard (<=10 s) -> timeline renders+joins). Not verified yet.",
-  "Task 5 verified: 6 s voice video 252 s (plan 12, timeline 222 of which voice install 96, speak 52, render 31); 12 s no-voice 197 s, plan 42->14 s. Voice install 96 s is the main voice overhead."
+  "Task 5 verified: 6 s voice video 252 s (plan 12, timeline 222 of which voice install 96, speak 52, render 31); 12 s no-voice 197 s, plan 42->14 s. Voice install 96 s is the main voice overhead.",
+  "1a64c15 on dev: docker/voice image (ghcr docuvideo-voice:dev) used by voice job / single-shard timeline; falls back to pip if missing. Not verified."
  ],
- "next": "Task 6: cut the 96 s voice install (option: separate :voice image built from docker/render; measure pull vs pip). Check cached lines skip install.",
- "last_sha": "c001f3daba904e37459cff8858e3b64e888c6087",
+ "next": "Check 'Build render image' run on dev passed (image size in log). Then render 6 s voice test again with a NEW line (engine_ref dev), compare with run 49094803492 (total 252 s, setup 96 s). If not faster, revert 1a64c15.",
+ "last_sha": "1a64c1519dcbf8bd2efffe827b948c3c3a28fcd2",
  "log": [
   "12-13T07:06 auto: render_html job faffd904b0a540038d6afeba143aa7d1",
   "12-13T07:06 auto: render_html job d254dfe25d544cdabea58f0e02b9ca16",
