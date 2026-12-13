@@ -9,8 +9,17 @@ and is checked per test (see CAPABILITIES.md). Words with low confidence are mar
 """
 import argparse
 import json
+import subprocess
 import sys
 from pathlib import Path
+
+
+def load_audio(path):
+    """16 kHz mono float samples decoded by ffmpeg (faster-whisper's own decoder failed in the render image: av version clash)."""
+    import numpy as np
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-vn", "-ac", "1", "-ar", "16000", "-f", "f32le", "-"],
+                         capture_output=True, check=True).stdout
+    return np.frombuffer(raw, dtype=np.float32)
 
 
 def main():
@@ -27,7 +36,7 @@ def main():
     out = Path(args.outdir)
     out.mkdir(parents=True, exist_ok=True)
     model = WhisperModel(args.model, device="cpu", compute_type="int8")
-    segments, info = model.transcribe(args.file, language=None if args.lang == "auto" else args.lang,
+    segments, info = model.transcribe(load_audio(args.file), language=None if args.lang == "auto" else args.lang,
                                       word_timestamps=True, vad_filter=True, condition_on_previous_text=False)
     result = {"model": args.model, "language": info.language, "language_probability": round(info.language_probability, 3),
               "duration": round(info.duration, 2), "segments": []}
