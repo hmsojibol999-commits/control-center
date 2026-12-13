@@ -89,6 +89,12 @@ Read `CAPABILITIES.md` first. Section A lists only what a real test proved, so d
 - Flow: a gap or idea becomes one line in `GAPS.md` -> check the Fit rules and verify the library in `LIBRARY_MAP.md` -> the user picks a batch -> add an `FX.<name>` wrapper (lazy-loaded from the libs manifest), one doc line in `LIBS_DOC` (read with `list_toolbox({topic:'libs'})`), one test in `scripts/test_toolbox_libs.py`, a real render preview, then checkpoint.
 - Batch 1 (Lottie, GSAP SplitText/DrawSVG, gl-transitions) is the working example: `examples/libs-test.html`.
 
+## Skills library (project skills-addition)
+
+- Skills live in the MCP, not in the Claude app (the user switches accounts). Design and rules: `SKILLS_ARCHITECTURE.md`; code: `cloudflare/skills.ts`; test: `src/__tests__/skills.test.ts`.
+- Read with `list_toolbox({topic:'skills'})` (index) and `list_toolbox({topic:'skill:<name>'})` (one skill). Only read a skill when it fits the task.
+- A skill must hold something Claude cannot know alone about this engine. Measure with and without; drop what does not help.
+
 ## Secrets
 
 - Cloudflare: `GH_TOKEN`, `MCP_API_KEY`

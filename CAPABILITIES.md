@@ -47,6 +47,8 @@ Rule for editing: put a line in A only after a real test (say how and when). Unt
 
 - Toolbox batch 1 real render (2026-12-13, `render_html` preview, `engine_ref` dev, job 9dd2c5d3, `examples/libs-test.html`, 1280x720): lib/*.js were served in the real render path; SplitText chars, DrawSVG curve, Lottie square and the gl-transitions crosswarp A to B all showed in the frames. Not verified: MorphSVG, MotionPath, Flip, CustomEase; full video render (preview only).
 
+- Skills library live (2026-12-13, after ship 78893a9 and connector refresh): `list_toolbox` with topic `skills` returned the 5-skill index and topic `skill:bangla-video` returned that skill's text. Not verified: that the skills improve videos or save tokens (A/B measurement still open).
+
 ## B. Documented by earlier work, not re-tested on 2026-12-13
 
 - `check_render`, `list_toolbox`, `list_presets`, sharded render workflow with fallback to the single-runner workflow.
