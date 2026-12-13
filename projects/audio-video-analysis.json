@@ -4,7 +4,7 @@
  "goal": "PLAN SAVED, NOT STARTED (start only when the user says so). Give the agent a reliable way to check English audio and video by itself: transcript with word times, script match, exact sound measurements, frame and picture checks, with a clear 'unsure' flag instead of guesses. Free only, inside this MCP/repo (video_generator). Work on dev, ship only after check passes.",
  "status": "active",
  "created": "2026-12-13T02:29:07.109Z",
- "updated": "2026-12-13T04:48:48.702Z",
+ "updated": "2026-12-13T04:48:51.977Z",
  "tasks": [
   {
    "id": 1,
@@ -142,7 +142,6 @@
  "next": "Ship 15, then task 16 in scripts/analyze_media.py: scene changes, blurry frames, voice start/end vs picture, frame sheet at problem times (black/frozen/av length already exist)",
  "last_sha": "7d3808ab75a0c140cec9938a6e733d0d71517aa1",
  "log": [
-  "12-13T03:34 auto: run_command b4725385: U=https://api.github.com/repos/hmsojibol999-commits/video_generator/releases/tags/analyze-0000000000",
   "12-13T03:35 auto: gh_run_workflow analyze-media.yml on video_generator@main",
   "12-13T03:35 auto: gh_run_workflow analyze-media.yml on video_generator@main",
   "12-13T03:37 auto: run_command 16db60d8: sleep 60",
@@ -181,7 +180,8 @@
   "12-13T04:44 auto: commit 6a8cbde to dev: analyze: shorter analyze_media text\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@",
   "12-13T04:45 auto: commit 7d3808a to dev: analyze: tool text within budget\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@ant",
   "12-13T04:46 auto: run_command 6c873669: (which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)) >/dev/null 2>&1; p",
-  "12-13T04:47 Task 15 code on dev 7d3808a (check passed). Runner test job 6c87366942d24ca982628e61427649be still running."
+  "12-13T04:47 Task 15 code on dev 7d3808a (check passed). Runner test job 6c87366942d24ca982628e61427649be still running.",
+  "12-13T04:48 auto: ship dev -> main 0f96fa4"
  ],
  "notes": [
   "User writes/dictates Bangla; reply in simple Bangla, short. Project is active: user said 'caliye jaw' (keep going), no extra questions.",
