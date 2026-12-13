@@ -4,7 +4,7 @@
  "goal": "Make video renders much faster and the MP4 much smaller with no visible quality loss. Speed up the CPU path on GitHub runners first; use Kaggle GPU only for very heavy, high-quality jobs where CPU would take far too long. Real video test comes after this project.",
  "status": "active",
  "created": "2026-12-13T07:03:33.307Z",
- "updated": "2026-12-13T07:24:04.298Z",
+ "updated": "2026-12-13T07:25:44.046Z",
  "tasks": [
   {
    "id": 1,
@@ -55,14 +55,15 @@
  "decisions": [
   "Baseline: faffd904 17 s 1920x1080 = 80.6 MB, 741 s (frame shards 450/522 s), -17.5 LUFS; d254dfe2 35.8 s 1080x1920 = 138.5 MB, 974 s (frames 288-717 s). Frames dominate."
  ],
- "next": "Task 2 (+speed probe for task 4) in run_command: lossless segments of motion-broadcast and test-video-2, CRF variants + VMAF, 1 vs 4 browsers.",
+ "next": "command_result job 4bb717b7541043d7b331062230d82074 (run 49081587311): read SPEED and ENC lines + images; pick encode setting; then task 3.",
  "last_sha": "5104aa39b6208c16e6d5eff51e3d23a8059fda56",
  "log": [
   "12-13T07:06 auto: render_html job faffd904b0a540038d6afeba143aa7d1",
   "12-13T07:06 auto: render_html job d254dfe25d544cdabea58f0e02b9ca16",
   "12-13T07:06 Baseline renders started: short faffd904b0a540038d6afeba143aa7d1, long d254dfe25d544cdabea58f0e02b9ca16",
   "12-13T07:23 auto: run_command 73a1d260: python3 - <<'PY'",
-  "12-13T07:24 auto: run_command 4bb717b7: mkdir -p /tmp/w $CLAUDE_OUT"
+  "12-13T07:24 auto: run_command 4bb717b7: mkdir -p /tmp/w $CLAUDE_OUT",
+  "12-13T07:25 Size+speed probe running: run_command 4bb717b7541043d7b331062230d82074"
  ],
  "notes": [
   "User writes Bangla (also in Latin letters); reply simple, short. No guessing; say 'not verified' when unsure.",
