@@ -4,7 +4,7 @@
  "goal": "Two parts. (A) Fix the GAPS.md items that slowed work: command_result wait option, running-job progress, a way to get an image/file from a run back to Claude, Cloudflare neurons-left check (or say clearly it is not possible). (B) Run the live tests still not proven for analyze_media: music/laughter/applause detection, Cloudflare quota fallback, Worker compare mode (param 'before'). Free only. Work on dev, ship only after check passes. Non-render work first, real renders last.",
  "status": "active",
  "created": "2026-12-13T05:05:34.560Z",
- "updated": "2026-12-13T05:16:54.717Z",
+ "updated": "2026-12-13T05:18:37.282Z",
  "tasks": [
   {
    "id": 1,
@@ -76,7 +76,8 @@
   "12-13T05:08 auto: commit 3d9d200 to dev: gaps: images from run_command ($CLAUDE_OUT) returned by command_result (task 4)\n",
   "12-13T05:09 auto: ship dev -> main d0203a2",
   "12-13T05:10 auto: run_command 09e09ecc: sleep 40",
-  "12-13T05:16 auto: run_command 4925f0ad: echo start; sleep 75; echo end"
+  "12-13T05:16 auto: run_command 4925f0ad: echo start; sleep 75; echo end",
+  "12-13T05:18 auto: commit 01fd972 to dev: docs: gaps fixed and live-tested, neurons-left not possible (task 6)\n\nCo-Authore"
  ],
  "notes": [
   "User writes/dictates Bangla; reply in simple Bangla, short. Project is active: keep going, no extra questions.",
