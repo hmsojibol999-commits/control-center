@@ -4,7 +4,7 @@
  "goal": "PLAN SAVED, NOT STARTED (start only when the user says so). Give the agent a reliable way to check English audio and video by itself: transcript with word times, script match, exact sound measurements, frame and picture checks, with a clear 'unsure' flag instead of guesses. Free only, inside this MCP/repo (video_generator). Work on dev, ship only after check passes.",
  "status": "active",
  "created": "2026-12-13T02:29:07.109Z",
- "updated": "2026-12-13T04:42:54.426Z",
+ "updated": "2026-12-13T04:43:44.229Z",
  "tasks": [
   {
    "id": 1,
@@ -142,7 +142,6 @@
  "next": "Task 15: scripts/analyze_compare.py, mode compare; read analyze-media.yml, analyze_job.py, analyze-tool.ts, analyze-flow.ts",
  "last_sha": "eaa291272cf9e2a2329f76ad191df1fb11c18284",
  "log": [
-  "12-13T03:30 auto: commit 1e74d4a to dev: analyze_media: trim tool text to fit the budget",
   "12-13T03:31 auto: run_command bff076cf: (which ffmpeg || sudo apt-get install -y -qq ffmpeg || (sudo apt-get update -qq && sudo apt-get inst",
   "12-13T03:31 auto: ship dev -> main c905777",
   "12-13T03:31 auto: gh_run_workflow analyze-media.yml on video_generator@main",
@@ -181,7 +180,8 @@
   "12-13T04:35 auto: run_command e785c1b5: (which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)) >/dev/null 2>&1; p",
   "12-13T04:36 auto: ship dev -> main df5d1af",
   "12-13T04:36 Shipped df5d1af (tasks 13-14). Worker zoom/timeline not live-tested.",
-  "12-13T04:42 auto: commit 5763c67 to dev: analyze: compare mode (task 15): before/after loudness, length, words and pictur"
+  "12-13T04:42 auto: commit 5763c67 to dev: analyze: compare mode (task 15): before/after loudness, length, words and pictur",
+  "12-13T04:43 auto: commit 62fc702 to dev: analyze: fit compare param in the tool text budget\n\nCo-Authored-By: Claude Sonne"
  ],
  "notes": [
   "User writes/dictates Bangla; reply in simple Bangla, short. Project is active: user said 'caliye jaw' (keep going), no extra questions.",
