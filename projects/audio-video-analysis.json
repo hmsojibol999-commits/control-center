@@ -4,7 +4,7 @@
  "goal": "PLAN SAVED, NOT STARTED (start only when the user says so). Give the agent a reliable way to check English audio and video by itself: transcript with word times, script match, exact sound measurements, frame and picture checks, with a clear 'unsure' flag instead of guesses. Free only, inside this MCP/repo (video_generator). Work on dev, ship only after check passes.",
  "status": "active",
  "created": "2026-12-13T02:29:07.109Z",
- "updated": "2026-12-13T04:58:28.930Z",
+ "updated": "2026-12-13T04:59:52.512Z",
  "tasks": [
   {
    "id": 1,
@@ -139,10 +139,9 @@
   "Task 17 verified on runner (job a706c200): unreadable file, 20 min limit and 8 min compare limit give clear errors. Temp releases already deleted after reading and after 1 h.",
   "Task 18 run 04400f75: caught 16/16, false alarms 1/9 (plain slide flagged 'may be blurry or plain', UNSURE). Kept as known limit, no threshold tuning on one sample. Not covered: music/laughter/applause, Worker."
  ],
- "next": "Task 9: rule in INSTRUCTIONS (cloudflare/project-tools.ts) + CAPABILITIES.md, HANDOFF.md; check; ship",
+ "next": "Edit INSTRUCTIONS (budget!), docs, check, ship",
  "last_sha": "88e6db5c6e62847d6f660e7c96aa443c43653a69",
  "log": [
-  "12-13T04:05 auto: run_command fa35da76: pip install -q numpy ai-edge-litert 2>&1 | tail -2",
   "12-13T04:06 auto: commit 89ced03 to dev: analyze: sound events (task 12): YAMNet on CPU tags music, laughter, applause, c",
   "12-13T04:06 auto: run_command cf1973de: (which ffmpeg || sudo apt-get install -y -qq ffmpeg || (sudo apt-get update -qq && sudo apt-get inst",
   "12-13T04:07 auto: run_command a7678ee9: (which ffmpeg || sudo apt-get install -y -qq ffmpeg || (sudo apt-get update -qq && sudo apt-get inst",
@@ -181,7 +180,8 @@
   "12-13T04:54 auto: ship dev -> main 9eafa7f",
   "12-13T04:55 auto: commit 88e6db5 to dev: analyze: accuracy test for tasks 11-16 (task 18)\n\nCo-Authored-By: Claude Sonnet ",
   "12-13T04:55 auto: run_command 04400f75: (which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)) >/dev/null 2>&1; p",
-  "12-13T04:55 Task 17 shipped (main 9eafa7f). Task 18: scripts/accuracy_extra.py on dev 88e6db5, run 04400f75... pending."
+  "12-13T04:55 Task 17 shipped (main 9eafa7f). Task 18: scripts/accuracy_extra.py on dev 88e6db5, run 04400f75... pending.",
+  "12-13T04:59 Resumed; task 9 started: INSTRUCTIONS in cloudflare/project-tools.ts, CAPABILITIES.md, HANDOFF.md"
  ],
  "notes": [
   "User writes/dictates Bangla; reply in simple Bangla, short (latest chat messages were in English: follow the user's current language). Project is active: keep going, no extra questions.",
