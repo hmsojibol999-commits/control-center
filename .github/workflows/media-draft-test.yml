@@ -38,7 +38,7 @@ jobs:
           dd if=/dev/urandom of=/tmp/test.bin bs=1M count="$SIZE" status=none
           SHA=$(sha256sum /tmp/test.bin | cut -d' ' -f1)
           t0=$(date +%s)
-          gh release create "$TAG" /tmp/test.bin --draft --title "media test" --notes "test, deleted at the end"
+          gh release create "$TAG" /tmp/test.bin -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --draft --title "media test" --notes "test, deleted at the end"
           echo "upload seconds: $(( $(date +%s) - t0 ))"
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
           echo "sha=$SHA" >> "$GITHUB_OUTPUT"
