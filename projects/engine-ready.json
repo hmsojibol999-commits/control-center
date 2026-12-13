@@ -4,7 +4,7 @@
  "goal": "Make the video engine ready before any real or big video test. Parts: (1) loudness auto-fix at render time (too quiet, clipping), (2) live-test screenshot and find_asset (never called yet), (3) re-test render_html, make_image, make_video on small samples, (6) let a run pick the :dev render image. Free only. Real/big video tests come LAST in a later project, not here. Work on dev, ship after check.",
  "status": "active",
  "created": "2026-12-13T06:16:24.341Z",
- "updated": "2026-12-13T06:16:56.756Z",
+ "updated": "2026-12-13T06:18:05.171Z",
  "tasks": [
   {
    "id": 1,
@@ -58,7 +58,8 @@
  "next": "Task 2: src/media.ts add levelAudio (loudnorm I=-16 TP=-1.5 LRA=11, aresample 48000, video copy); src/pipeline.ts lines ~114-127 use it for both music and no-music; unit test for the filter string; check.",
  "last_sha": "6a8cb05c4a88f63ab847ca161f2e72b032f933de",
  "log": [
-  "12-13T06:16 auto: commit c9a7291 to dev: make_video: set final loudness to -16 LUFS / -1.5 dBTP like render_html (task 2)"
+  "12-13T06:16 auto: commit c9a7291 to dev: make_video: set final loudness to -16 LUFS / -1.5 dBTP like render_html (task 2)",
+  "12-13T06:18 auto: run_command 4e045617: sudo apt-get update -qq >/dev/null 2>&1; sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1"
  ],
  "notes": [
   "User writes/dictates Bangla; reply in simple Bangla, short. Project is active: keep going, no extra questions.",
