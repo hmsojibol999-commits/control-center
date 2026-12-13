@@ -30,7 +30,8 @@ function toolTextSize(): number {
 // 19_500 since 2026-12-13: room for the screenshot and find_asset tools.
 const TOOL_TEXT_BUDGET = 19_500;
 // 3_700 since 2026-12-13: the first-steps rule that points new agents to RULES.md.
-const INSTRUCTIONS_BUDGET = 3_700;
+// 3_900 since 2026-12-13: the analyze_media-before-delivery rule (audio-video-analysis task 9).
+const INSTRUCTIONS_BUDGET = 3_900;
 
 test("tool definitions stay within the token budget", () => {
   const size = toolTextSize();
