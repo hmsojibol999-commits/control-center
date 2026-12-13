@@ -4,7 +4,7 @@
  "goal": "Two parts. (A) Fix the GAPS.md items that slowed work: command_result wait option, running-job progress, a way to get an image/file from a run back to Claude, Cloudflare neurons-left check (or say clearly it is not possible). (B) Run the live tests still not proven for analyze_media: music/laughter/applause detection, Cloudflare quota fallback, Worker compare mode (param 'before'). Free only. Work on dev, ship only after check passes. Non-render work first, real renders last.",
  "status": "active",
  "created": "2026-12-13T05:05:34.560Z",
- "updated": "2026-12-13T05:23:40.273Z",
+ "updated": "2026-12-13T05:24:53.765Z",
  "tasks": [
   {
    "id": 1,
@@ -66,9 +66,10 @@
   "Plan: G1 wait loop in command_result; G2 actions shows step progress; G3 exec workflow uploads $CLAUDE_OUT images (runs from main: ship before live test); G4 needs CF API token, likely not possible.",
   "G1-G3 code on dev (040d6ee, 3d9d200; check PASS): wait_seconds, actions step progress, claude-exec.yml uploads $CLAUDE_OUT images + command_result returns them. Not live-tested: needs ship first (workflow runs from main).",
   "Task 5: neurons-left not possible now (Worker has only GH_TOKEN, MCP_API_KEY; CF analytics needs token with Account Analytics: Read). Part A shipped main d0203a2. G3 LIVE OK: job 09e09ecc returned gradient.png image + text.",
-  "Part A done & live-tested (wait_seconds, actions progress, image return). Docs on dev 01fd972 (docs only; ship together with later work)."
+  "Part A done & live-tested (wait_seconds, actions progress, image return). Docs on dev 01fd972 (docs only; ship together with later work).",
+  "Test1 first run (sound_events direct, freesound CC0 clips, job 007c829e): music CAUGHT, applause CAUGHT, noise CAUGHT, speech control clean, laughter MISSED (1 clip, rms 0.022). Checking top YAMNet classes for laughter clips next."
  ],
- "next": "Task 7: build test audio with music, laughter, applause (find_asset CC0 or lavfi) in run_command; run analyze_media; record numbers",
+ "next": "Diagnose laughter: print top classes for 4 CC0 laughter clips; GROUPS may need Giggle/Chuckle/Belly laugh",
  "last_sha": "01fd972cdf8d366caaaea68891013e0000ce1ce5",
  "log": [
   "12-13T05:06 auto: commit bf6c183 to dev: gaps: command_result wait_seconds; actions shows step progress while running (ta",
