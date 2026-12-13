@@ -2,9 +2,9 @@
  "slug": "workbench-upgrade",
  "name": "workbench-upgrade",
  "goal": "Turn the DocuVideo MCP into a strong free all-in-one workbench for building videos, websites, 3D models and apps from a phone, with no credit card and no second connector. Make it faster (cache, Docker image, render ref), more visible (full logs, screenshot tool), able to publish (GitHub Pages) and richer (Blender, rembg, free asset APIs, docs lookup, optional Kaggle GPU). Also keep a verified CAPABILITIES.md so new agents trust what exists, and a safety net so work survives any session or limit cutoff. Everything lives in this repo (video_generator), on dev, shipped to main only after check passes. PLANNING ONLY until the user says start: do not write code before that.",
- "status": "active",
+ "status": "done",
  "created": "2026-12-12T18:04:01.968Z",
- "updated": "2026-12-13T02:10:43.149Z",
+ "updated": "2026-12-13T02:10:47.177Z",
  "tasks": [
   {
    "id": 1,
@@ -74,7 +74,7 @@
   {
    "id": 14,
    "title": "Optional, last: Kaggle GPU job runner (needs the user's Kaggle token); verify free quota and API before building",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 15,
@@ -94,7 +94,7 @@
   {
    "id": 18,
    "title": "Final report to the user: what shipped, manual steps left (enable Pages once, Kaggle token if used)",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": 19,
@@ -121,10 +121,11 @@
   "screenshot tool live OK. find_asset icon/model OK; photo: Openverse 429 from Worker, adding Wikimedia Commons CC0 fallback.",
   "Final tests OK: engine_ref=dev preview render 49050291318, Commons photo fallback live, npm cache seen earlier. Docs refreshed, shipped e3cbdb0.",
   "Kaggle: use official CLI in an Actions workflow (has `kaggle quota`, --acc); token as GitHub Actions secret. Token pasted in chat by user: must be revoked and replaced.",
-  "Kaggle shipped (a36132d + docs). quota OK (GPU 30h, TPU 20h), CPU run+output OK. GPU job dv-bbbb00000002 still QUEUED at last check."
+  "Kaggle shipped (a36132d + docs). quota OK (GPU 30h, TPU 20h), CPU run+output OK. GPU job dv-bbbb00000002 still QUEUED at last check.",
+  "All 19 tasks finished. Kaggle GPU run completed on Tesla T4; quota and status via MCP tool OK. Shipped 115675d."
  ],
- "next": "New chat (connector refreshed): kaggle action=status slug=dv-bbbb00000002; kaggle action=quota via the tool. If GPU output OK, mark 14 and 18 done and update CAPABILITIES.md.",
- "last_sha": "7f96d856a397729e06abf217923683487d69f5a8",
+ "next": "Nothing pending. Start a new project for new work.",
+ "last_sha": "b7e0b4455ef0e35d397652d86032743fc7692be3",
  "log": [
   "12-12T19:12 auto: commit b6b5293 to dev: 3d demo project: model viewer page\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@a",
   "12-12T19:12 auto: run_command d03dcab2: sudo apt-get update -qq >/dev/null && sudo apt-get install -y -qq --no-install-recommends blender py",
