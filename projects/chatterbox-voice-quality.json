@@ -2,9 +2,9 @@
  "slug": "chatterbox-voice-quality",
  "name": "chatterbox-voice-quality",
  "goal": "English only. User just says \"make a video\": engine uses Chatterbox voice and picks emotion itself (no manual tuning). Words, animation, SFX synced; sharp 60fps; no unspoken text on screen. Render time not a concern. User speaks Bangla; reply in Bangla, save tokens. Don't wait on renders: say it's running, check when user messages.",
- "status": "active",
+ "status": "done",
  "created": "2026-12-11T09:00:15.422Z",
- "updated": "2026-12-11T11:30:05.619Z",
+ "updated": "2026-12-13T02:15:49.797Z",
  "tasks": [
   {
    "id": 1,
@@ -82,7 +82,7 @@
   "Short test render started on dev 5407acd (5 voice lines, ~18-20s)."
  ],
  "next": "User messages -> check_render 7c2e9a41f0b84d6a93e5b1d8a4f60c37; read report (check lines, timings); user judges extra/missing words + sounds. Then voice cache + parallel frames, full re-render.",
- "last_sha": "5407acdbe74f3cb2b124539cc13ca72baf81bdc5",
+ "last_sha": "b7e0b4455ef0e35d397652d86032743fc7692be3",
  "log": [
   "12-11T09:00 Upstream reported retired Aug 2026, so pin. Output is watermarked. CPU speed on our runner not yet measured.",
   "12-11T09:00 auto: commit 03e9594 to claude-state: Remove finished project record pro-video-engine (user request)",
