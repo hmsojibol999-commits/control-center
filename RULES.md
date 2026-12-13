@@ -5,7 +5,7 @@ This MCP is more than a set of tools: it runs on rules. An agent that skips them
 ## 1. First steps, every session
 
 1. Call `project_resume` (plan, progress, session notes, next step, CI). Read SESSION NOTES first and follow them.
-2. In ONE `repo_read` call (ref dev) read `RULES.md`, `CAPABILITIES.md`, `HANDOFF.md`, `GAPS.md`.
+2. In ONE `repo_read` call (ref dev) read `PROFILE.md`, `RULES.md`, `CAPABILITIES.md`, `HANDOFF.md`, `GAPS.md`, `WAITING.md`. PROFILE.md says who the user is and how to talk to him.
 3. If resume shows `Changed since last checkpoint` or `auto:` log lines, the last agent stopped before saving. Verify those changes (check, or read the files), checkpoint them, then go on. Never redo what commits already hold.
 
 ## 2. Use every power
@@ -25,15 +25,36 @@ This MCP is more than a set of tools: it runs on rules. An agent that skips them
 - Order: all non-render work and tests first, the real render last. A render of 2-3 minutes or more: start it once, give the user the job_id and stop.
 - Keep tool text small: `src/__tests__/budget.test.ts` fails CI when it grows. Long guidance goes into `list_toolbox` or a doc.
 
+## 3a. Two kinds of project
+
+- **Normal project** (default): the work happens in this repo `video_generator`, on `dev`. An app, a website, a video, a new feature, an update: all are normal projects. Rules 3 apply as they are.
+- **New-repo project**: only when the user says "new repo project". The work happens in a NEW repository (`gh_create_repo`, then `gh_commit`, `gh_read`, `gh_tree` on that repo). Not done before, and those tools on other repos are not verified (see `CAPABILITIES.md` C). So: first test them in one small step and write the result into `CAPABILITIES.md`. Still use `project_start` / `project_checkpoint` here. Put the new repo's name in the goal and in the session notes. `run_command`, `check` and `repo_*` only work on `video_generator`.
+- If it is not clear which kind, it is a normal project.
+
+## 3b. Waiting list
+
+- `WAITING.md` lists projects the user plans but has NOT started.
+- When the user says he will do a project later ("I will do this project"), add its name and one line to `WAITING.md` in the same turn. Do NOT start it and do NOT call `project_start`.
+- When the user picks one to start: use `project_start`, then mark it as started in `WAITING.md` (remove the line when the project is done).
+- Never rewrite or delete the user's lines in `WAITING.md` without being asked.
+
 ## 4. Docs to keep true
 
 - `CAPABILITIES.md`: a line goes into A only after a real test (say how and when). Failures and guesses go into C.
 - `HANDOFF.md`: update it when the flow changes.
-- `GAPS.md`: a missing tool or feature that slowed you gets one short line (date, what, why it hurts). Do not build it unless the user asks. The user turns these lines into projects.
+- `GAPS.md`: see section 4a.
+
+## 4a. Shortcomings go into GAPS.md
+
+- Whenever something fails, or you could not do a thing well, or a missing power, tool or file slowed you ("if I had X I could do this better"), add ONE short line to `GAPS.md` in the same turn: date, what, why it hurts.
+- Do it even if you worked around it, and even if it is small. The user decides later; he reads the list and turns good ones into projects.
+- Do not build the fix unless the user asks. Never hide a failure to look good: say it in the reply and note it.
 
 ## 5. The user
 
-- Writes or dictates Bangla. Reply in simple Bangla, short, answer first, phone-friendly.
-- Wants no guessing, no filler, no changes nobody asked for.
+- Read `PROFILE.md` first: it is the main file about him (name Sajib, style, your role).
+- Writes or dictates Bangla. Reply in simple Bangla, short, answer first, phone-friendly. Friendly and honest like a friend.
+- Wants no guessing, no filler, no changes nobody asked for. No over-doing.
 - Free tools by default. In the audio project: no credit card, no paid service, no Google Gemini API.
 - English audio or video work: run the analysis yourself, do not say you cannot hear.
+- He switches chats and Gmail accounts often because of the free limit. Work so that any session can stop at any moment: small steps, checkpoint each one.
