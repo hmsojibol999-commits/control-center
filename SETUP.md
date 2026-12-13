@@ -29,7 +29,7 @@ Open Cloudflare Dashboard → **Workers & Pages** → `video-generator` → **Se
 
 Add these as **Secrets** (not plain text variables):
 
-- `GH_TOKEN` — GitHub fine-grained token scoped to `hmsojibol999-commits/video_generator`, with **Actions: Read and write** and **Contents: Read-only**.
+- `GH_TOKEN` — GitHub token. The repo tools commit, merge and edit workflows, so it needs write access to Contents, Actions and Workflows. The token in use (2026-12) is account-wide; never print it or put it in commands.
 - `MCP_API_KEY` — a separate random request key used by Claude's MCP connector.
 
 The Worker also needs these plain variables, already present in `wrangler.jsonc`:
@@ -71,6 +71,10 @@ First ask Claude to call `list_presets`. Then request a very small test, for exa
 > Create a 10–20 second vertical video with 2 scenes about the history of tea in Bangladesh. Use documentary-dark, English narration, relevant Pixabay stock videos, and readable captions. Start the render and check its status every 60 seconds until you return the MP4 and credits links.
 
 The Worker returns a job ID. GitHub Actions then installs dependencies, FFmpeg, voice/caption models and the Remotion browser, renders the MP4, and creates a Release. Check the **DocuVideo GitHub Render** workflow if it fails.
+
+## GitHub Pages (one time)
+
+Repository **Settings → Pages → Source: GitHub Actions** (done 2026-12-13). Sites: `https://hmsojibol999-commits.github.io/video_generator/<name>/`.
 
 ## 6. Android / Termux update workflow
 

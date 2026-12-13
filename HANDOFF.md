@@ -20,6 +20,15 @@ The lock is in the tools, not in GitHub itself: the repository owner can still e
 - `make_video` (stock footage from Pixabay, Kokoro voice, Remotion).
 - Engine v3 (project `engine-fx-upgrade`): `FX.lineChart`, `FX.pie`, `FX.donut`, `FX.parallax`, `FX.snow`, `FX.fire`, `FX.smoke`, `FX.flip`, `FX.chroma`, `FX.motionBlur`, `FX.morph` in `scripts/toolbox.js`, documented in `cloudflare/toolbox-doc.ts`. Proof: Test Video 2 (see project log).
 
+## Workbench (2026-12-13)
+
+- `screenshot`: url or repo HTML to jpg (`screenshot.yml` + `scripts/screenshot.py`).
+- `find_asset`: icons, CC0 photos, Poly Haven assets (`cloudflare/asset-tool.ts`).
+- Websites: put files in `projects/<name>/`, then `ship`; `pages.yml` publishes them (public).
+- Blender and background removal run on demand in `run_command` (see `CAPABILITIES.md`; `scripts/blender_demo.py`, `scripts/remove_bg.py`).
+- Render image: `docker/render/Dockerfile`, built by `build-render-image.yml` (`:dev` and `:latest`); render jobs install the slow way if it is missing.
+- `command_result` takes `grep`/`tail`/`head`; `render_html` takes `engine_ref`.
+
 ## Token budget (keep Claude's limit for thinking, not plumbing)
 
 The tool definitions are sent to Claude in every chat, so they must stay small. `src/__tests__/budget.test.ts` fails CI when:
