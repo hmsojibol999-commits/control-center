@@ -222,7 +222,7 @@ function pickLines(text: string, grep?: string, tail?: number, head?: number): s
   return `${lines.length} lines in the full log\n${out.join("\n")}`;
 }
 
-export function registerRepoTools(server: McpServer, env: RepoEnv, onEvent?: (text: string) => Promise<void>, afterCommit?: (branch: string) => Promise<string>): void {
+export function registerRepoTools(server: McpServer, env: RepoEnv, onEvent?: (text: string) => Promise<void>, afterCommit?: (branch: string) => Promise<string>, readImage?: (apiUrl: string) => Promise<string>): void {
   const where = `${env.GH_OWNER}/${env.GH_REPO}`;
 
   server.registerTool("repo_tree", {
@@ -540,7 +540,7 @@ export function registerRepoTools(server: McpServer, env: RepoEnv, onEvent?: (te
       if (!run) return ok(JSON.stringify({ job_id, status: "queued" }));
       if (run.status !== "completed") return ok(JSON.stringify({ job_id, status: run.status, run_id: run.id }));
       const tag = `exec-${job_id}`;
-      let release: { id: number; body?: string; assets?: Array<{ name: string; browser_download_url: string }> } | null = null;
+      let release: { id: number; body?: string; assets?: Array<{ name: string; url: string; browser_download_url: string }> } | null = null;
       try { release = await ghJson(env, `/releases/tags/${encodeURIComponent(tag)}`); } catch { release = null; }
       if (!release) {
         return ok(`status: ${run.conclusion} (no output published)\n${await jobLogs(env, run.id, 60)}`);
@@ -553,7 +553,15 @@ export function registerRepoTools(server: McpServer, env: RepoEnv, onEvent?: (te
           const text = await (await fetch(full.browser_download_url)).text();
           return ok(`status: ${run.conclusion}\n${pickLines(text, grep, tail, head)}`);
         }
-        return ok(`status: ${run.conclusion}\n${body}\n(full log kept ~1 h: call again with grep, tail or head)`);
+        const text = `status: ${run.conclusion}\n${body}\n(full log kept ~1 h: call again with grep, tail or head)`;
+        const imgs = (release.assets ?? []).filter((a) => /\.(jpe?g|png)$/i.test(a.name)).slice(0, 4);
+        if (imgs.length && readImage) {
+          const content: Array<{ type: "image"; data: string; mimeType: string } | { type: "text"; text: string }> = [];
+          for (const a of imgs) content.push({ type: "image", data: await readImage(a.url), mimeType: /png$/i.test(a.name) ? "image/png" : "image/jpeg" });
+          content.push({ type: "text", text: `${text}\nimages: ${imgs.map((a) => a.name).join(", ")}` });
+          return { content };
+        }
+        return ok(text);
       }
       if (grep || tail || head) return ok(`status: ${run.conclusion}\nNo full log for this job (older exec workflow). Output:\n${body}`);
       // Runs without a full log: the release only carried the output, so remove it.
