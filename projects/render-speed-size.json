@@ -4,7 +4,7 @@
  "goal": "Make video renders much faster and the MP4 much smaller with no visible quality loss. Speed up the CPU path on GitHub runners first; use Kaggle GPU only for very heavy, high-quality jobs where CPU would take far too long. Real video test comes after this project.",
  "status": "active",
  "created": "2026-12-13T07:03:33.307Z",
- "updated": "2026-12-13T07:53:52.419Z",
+ "updated": "2026-12-13T08:22:37.911Z",
  "tasks": [
   {
    "id": 1,
@@ -14,17 +14,17 @@
   {
    "id": 2,
    "title": "Size test: same lossless source at CRF 15/18/20/23 (+tune); measure MB, encode time, VMAF/SSIM, check frames by eye; pick setting",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 3,
    "title": "Apply chosen encode setting; test; compare with baseline",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 4,
    "title": "Frame shards: split each 10 s chunk so all 4 runner cores work; check join is seamless; measure",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 5,
@@ -54,9 +54,10 @@
  ],
  "decisions": [
   "Baseline: faffd904 17 s 1920x1080 = 80.6 MB, 741 s (frame shards 450/522 s), -17.5 LUFS; d254dfe2 35.8 s 1080x1920 = 138.5 MB, 974 s (frames 288-717 s). Frames dominate.",
-  "mb probe (4bb717b7): 4 browsers vs 1 = 2.24x (1.18 -> 0.53 s/frame). MB/s and VMAF: crf15 4.99/96.16, 18 3.31/95.33, 20 2.36/94.55, 23 1.37/92.76, 20anim 1.44/94.42 (p1 74 vs 87)."
+  "mb probe (4bb717b7): 4 browsers vs 1 = 2.24x (1.18 -> 0.53 s/frame). MB/s and VMAF: crf15 4.99/96.16, 18 3.31/95.33, 20 2.36/94.55, 23 1.37/92.76, 20anim 1.44/94.42 (p1 74 vs 87).",
+  "CRF 18 (keep aq-mode=3, no tune): tv2 -41% (VMAF 97.4->96.8, p1 93.3->90.6). tune animation -69% but smooths grain, not chosen (user may opt in). 4 browsers 2.1x on tv2."
  ],
- "next": "command_result 110f04c0b6d74039b47c27edb2983c98 (tv2 + eye-check images); pick setting; task 3 then task 4.",
+ "next": "Commit crf 18 + CHUNK_SECONDS 2.5 (render_html.py, render_stages.py), check, re-render both baselines with engine_ref dev.",
  "last_sha": "5104aa39b6208c16e6d5eff51e3d23a8059fda56",
  "log": [
   "12-13T07:06 auto: render_html job faffd904b0a540038d6afeba143aa7d1",
