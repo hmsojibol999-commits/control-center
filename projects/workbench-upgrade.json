@@ -4,7 +4,7 @@
  "goal": "Turn the DocuVideo MCP into a strong free all-in-one workbench for building videos, websites, 3D models and apps from a phone, with no credit card and no second connector. Make it faster (cache, Docker image, render ref), more visible (full logs, screenshot tool), able to publish (GitHub Pages) and richer (Blender, rembg, free asset APIs, docs lookup, optional Kaggle GPU). Also keep a verified CAPABILITIES.md so new agents trust what exists, and a safety net so work survives any session or limit cutoff. Everything lives in this repo (video_generator), on dev, shipped to main only after check passes. PLANNING ONLY until the user says start: do not write code before that.",
  "status": "active",
  "created": "2026-12-12T18:04:01.968Z",
- "updated": "2026-12-13T01:51:03.732Z",
+ "updated": "2026-12-13T01:51:07.246Z",
  "tasks": [
   {
    "id": 1,
@@ -125,7 +125,6 @@
  "next": "After user adds repo secrets KAGGLE_API_TOKEN (new) + KAGGLE_USERNAME: build kaggle workflow + tool (quota GPU/TPU/AI, run CPU/GPU script, get output), test, ship.",
  "last_sha": "8b20bd0439c37372b66edb15f104a7f9fdb24405",
  "log": [
-  "12-12T18:46 auto: commit c82e4b0 to dev: screenshot: register import and add a Three.js test scene\n\nCo-Authored-By: Claud",
   "12-12T18:47 auto: run_command c481832d: pip install -q \"playwright>=1.48\" 2>&1 | tail -1; playwright install --with-deps chromium >/dev/null",
   "12-12T18:49 auto: commit b25aa12 to dev: screenshot and render tools: shorter descriptions to stay within the token budge",
   "12-12T18:51 auto: ship dev -> main e29e129",
@@ -164,7 +163,8 @@
   "12-13T01:46 auto: gh_run_workflow kaggle.yml on video_generator@main",
   "12-13T01:47 auto: run_command cdd83567: curl -s https://api.github.com/repos/hmsojibol999-commits/video_generator/releases/tags/kaggle-cafec",
   "12-13T01:48 auto: commit 528d81a to dev: kaggle: install six (missing from the CLI's dependencies)\n\nCo-Authored-By: Claud",
-  "12-13T01:51 auto: ship dev -> main a36132d"
+  "12-13T01:51 auto: ship dev -> main a36132d",
+  "12-13T01:51 auto: gh_run_workflow kaggle.yml on video_generator@main"
  ],
  "notes": [
   "User writes Bangla (dictated), phone-only Android Claude app, free account, ONE connector only (this MCP). Reply in simple Bangla. Put all power inside this MCP/worker.",
