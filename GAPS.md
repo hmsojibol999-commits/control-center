@@ -16,3 +16,5 @@ These lines are sure future projects. Claude's own weaknesses go to `WEAK_POINTS
 - 2026-12-13: untested idea: `render_html.py` launches Chromium with default flags; in a small probe the egl/vulkan flags were about 2x faster than swiftshader flags. Compare with the default flags.
 - A file on the user's phone cannot reach the MCP (already planned: project `later-upload-and-web-testing`).
 - 2026-12-13: after `ship` there is no tool to see when the Cloudflare deploy is live. `project_resume` right after ship (2 tries, about 1 min) still lacked the new PROFILE block, so it could not be verified in the same chat. Hurts: an agent cannot prove a shipped change works.
+- 2026-12-13: no seeded (seek-pure) scramble-text block. GSAP ScrambleText uses random letters, so the same t gives different text (test: 'doOX' vs 'doXO'); removed from the manifest. A seeded FX.scramble would fix it.
+- 2026-12-13: `run_command` with `commit_message` pushes the commit even when the command exits 1 (a failing test edit was committed, fixed in the next commit).
