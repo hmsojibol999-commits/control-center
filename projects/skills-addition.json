@@ -4,7 +4,7 @@
  "goal": "Add a small on-demand skills library inside the DocuVideo MCP (same on every account): 5 skills that teach Claude only what it cannot know itself (our engine rules, workflow, Bangla, QA, creative craft), read via list_toolbox topic, token-cheap, tested, shipped.",
  "status": "active",
  "created": "2026-12-13T17:31:31.140Z",
- "updated": "2026-12-13T18:29:13.848Z",
+ "updated": "2026-12-13T18:29:19.231Z",
  "tasks": [
   {
    "id": 1,
@@ -71,10 +71,11 @@
   "Skills served by list_toolbox topics 'skills' and 'skill:<name>' (cloudflare/skills.ts); tool-text budget kept by shortening the topic description; nothing copied from outside sources.",
   "Shipped dev to main 78893a9 (user approved 2026-12-13).",
   "Added 6th skill motion-design from the user's reference video; user asked to merge into main (shipped bd9bd67).",
-  "Added motion-styles skill (style pool + fresh pick + finish bar); shipped 04dbc75."
+  "Added motion-styles skill (style pool + fresh pick + finish bar); shipped 04dbc75.",
+  "Added reference-breakdown and reference-build skills: match craft closely with own script and assets, no copying of footage/logos/music/artwork. Shipped e5d8c09."
  ],
  "next": "Refresh connector, check topic 'skill:motion-design' live, then a short test video (task 11), then docs + WAITING cleanup (task 12).",
- "last_sha": "623fd1ce32d14a279feec9eef43017f5e3c7ce4f",
+ "last_sha": "f63ba0f9e84d310134715e46f7c550a4ec0a9deb",
  "log": [
   "12-13T17:33 auto: commit 2b986e0 to dev: Skills library: 5 on-demand skills via list_toolbox topics skills and skill:<nam",
   "12-13T17:34 auto: commit 0a8db40 to dev: Shorten topic description to stay within the tool text budget",
@@ -87,18 +88,19 @@
   "12-13T18:21 auto: ship dev -> main 04dbc75",
   "12-13T18:21 7 skills; motion-design points to motion-styles; commit 623fd1c, main 04dbc75",
   "12-13T18:27 auto: commit f63ba0f to dev: Add reference-breakdown and reference-build skills (match a reference video's cr",
-  "12-13T18:29 auto: ship dev -> main e5d8c09"
+  "12-13T18:29 auto: ship dev -> main e5d8c09",
+  "12-13T18:29 9 skills in cloudflare/skills.ts; commit f63ba0f, main e5d8c09"
  ],
  "notes": [
   "User Sajib: skills live inside the MCP, not Claude-app skills (switches accounts).",
   "No sub-agents (they used up his limit).",
-  "Wants videos that differ each time, without explaining craft to the agent: agent acts as creative director.",
-  "Reference: GPT-6.3 Astra intro video; learn editing, transitions, movement, sound; ignore 3D models.",
-  "Skills stay short; helpers, never templates; no outside text copied.",
+  "Wants videos that differ each time, agent acts as creative director with many styles.",
+  "Very important to him: give a reference video, fix script first, then a matching video (reference-breakdown + reference-build).",
+  "Reference match = craft and style with own content; no copied footage, logos, music, artwork.",
+  "Skills stay short; helpers; no outside text copied.",
   "Waiting list: voice-research, live-preview. Do not start.",
-  "Open question: will videos be sold? (MMS Bangla TTS is non-commercial).",
   "Reply in simple short Bangla, answer first."
  ],
  "plan": "WHAT: a skills library inside the MCP (not Claude-app skills: Sajib switches accounts, the MCP is the same everywhere). Skills are short markdown docs read on demand through list_toolbox topics, like the batch 1 libs doc.\nWHY: a skill is worth it only if Claude cannot know it alone: our engine rules, our workflow, Bangla specifics, QA checklist, creative guidance. General coding/React/SQL/ffmpeg skills are duplicates and excluded. Skills must not box Claude in: creative-craft is a helper, never a template.\nHOW: 1) design (SKILLS_ARCHITECTURE.md): cloudflare/skills.ts holds {name, when (1 line), body}; list_toolbox({topic:'skills'}) returns the index (1 line per skill); list_toolbox({topic:'skill:<name>'}) returns one body. One pointer line in the core doc. Tool text stays small (budget.test.ts). 2) write 5 skills from our own verified docs (RULES, CAPABILITIES, GAPS, toolbox-doc); outside sources only for ideas after license check. 3) tests + measure with and without skills; drop skills that do not help. 4) dev only, check before ship.\nRISKS: tokens grow if skills are long: cap size per skill. Outside licenses mixed (anthropics/skills partly source-available; Remotion and video-editing skills licenses NOT VERIFIED).\nExcluded after analysis: Superpowers, Vercel, Supabase, Google, Expo, n8n, Trail of Bits (generic or off-topic). Cloudflare skills and mcp-builder: later, only if needed.",
- "report": "DONE: 7 skills (motion-design, motion-styles new); check PASS on 623fd1c; shipped main 04dbc75. LEFT: live check after deploy/refresh; test video (task 11); docs lines, WAITING cleanup (task 12). NOT VERIFIED: deploy live; that the skills improve videos."
+ "report": "DONE: 9 skills (new: motion-design, motion-styles, reference-breakdown, reference-build); check PASS on f63ba0f; shipped main e5d8c09. LEFT: live check after deploy/refresh; test videos (task 11); docs lines, WAITING cleanup (task 12). NOT VERIFIED: deploy live; that any new skill improves videos."
 }
