@@ -1,0 +1,66 @@
+{
+ "slug": "engine-explainer-video",
+ "name": "engine-explainer-video",
+ "goal": "A professional long explainer video (English voice) showing how the whole setup works in the backend: phone + Claude AI, Cloudflare Worker, GitHub repo/Actions/Releases/Pages, Kaggle, voice/image/analysis services: who calls what and how they connect. Told with motion graphics, maps/routes, 3D and pictures, using all of the engine's features.",
+ "status": "active",
+ "created": "2026-12-13T12:16:55.706Z",
+ "updated": "2026-12-13T12:16:55.706Z",
+ "tasks": [
+  {
+   "id": 1,
+   "title": "Read the backend code and list the verified call flows",
+   "status": "todo"
+  },
+  {
+   "id": 2,
+   "title": "List every engine feature (toolbox) and map each to a scene",
+   "status": "todo"
+  },
+  {
+   "id": 3,
+   "title": "Write the English script + storyboard and get the user's OK",
+   "status": "todo"
+  },
+  {
+   "id": 4,
+   "title": "Collect assets (icons, CC0 pictures/3D, generated pictures) with licences",
+   "status": "todo"
+  },
+  {
+   "id": 5,
+   "title": "Build the scenes' HTML in parts; screenshot/draft-test each until clean",
+   "status": "todo"
+  },
+  {
+   "id": 6,
+   "title": "Draft of the whole video; fix problems",
+   "status": "todo"
+  },
+  {
+   "id": 7,
+   "title": "Final render once; wait for user's 'done'",
+   "status": "todo"
+  },
+  {
+   "id": 8,
+   "title": "Run analyze_media, fix if needed, deliver",
+   "status": "todo"
+  }
+ ],
+ "decisions": [],
+ "next": "Read the backend code and list the verified call flows",
+ "last_sha": "15b186e89066cda9dfe5a5acaa8820ccf2ff72af",
+ "log": [],
+ "notes": [
+  "User writes Bangla (also Latin letters); reply simple, short. No guessing; say 'not verified'.",
+  "Topic: whole setup workflow backend: who calls what (GitHub, Kaggle, Cloudflare, Claude etc.), how they connect, all background work, via motion graphics and nice maps/routes.",
+  "Use ALL engine power (every feature, motion, 3D, pictures) so user sees what the engine can do; professional, perfect script.",
+  "No length limit: as long as the script needs. English voice.",
+  "User did not know orientation; agent chose landscape 16:9 (told user).",
+  "May not fit one session: keep project state saved after each step.",
+  "Free only: no card, no paid service, no Gemini API.",
+  "GPU (Kaggle) work paused by user; GPU on audio needs user's yes.",
+  "Keep 1080p 60 fps quality. Long renders: start once, ask user to write 'done', stop.",
+  "Older project real-video-test is replaced by this one."
+ ]
+}
