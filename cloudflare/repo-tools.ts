@@ -565,7 +565,7 @@ export function registerRepoTools(server: McpServer, env: RepoEnv, onEvent?: (te
 
   server.registerTool("actions", {
     description:
-      "GitHub Actions. No run: list recent runs. With run (id or URL): step progress if running, else failed job's error lines + last log lines. rerun:true re-runs failed jobs; cancel:true cancels.",
+      "GitHub Actions. No run: list runs. run (id or URL): step progress if running, else error lines + log tail. rerun:true re-runs failed jobs; cancel:true cancels.",
     inputSchema: {
       run: z.string().max(300).optional(),
       lines: z.number().int().min(5).max(400).default(60),
