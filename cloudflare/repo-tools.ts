@@ -492,7 +492,7 @@ export function registerRepoTools(server: McpServer, env: RepoEnv, onEvent?: (te
 
   server.registerTool("run_command", {
     description:
-      "Run a bash command on a fresh GitHub Actions Ubuntu runner with the repo checked out (e.g. \"npm ci && npm run typecheck\", \"npm install x\", tests, scripts). setup picks Node 22 and/or Python 3.12. Set commit_message to commit and push any file changes (e.g. package-lock.json). Returns job_id; then call command_result after ~30-90 s.",
+      "Run bash on a fresh GitHub Ubuntu runner with the repo checked out. setup picks Node 22 and/or Python 3.12. commit_message commits and pushes file changes. Returns job_id; then command_result (wait_seconds).",
     inputSchema: {
       command: z.string().min(1).max(8000),
       ref: z.string().max(200).optional().describe("Branch to check out. Default dev. Commits to main are refused."),
@@ -521,10 +521,10 @@ export function registerRepoTools(server: McpServer, env: RepoEnv, onEvent?: (te
   });
 
   server.registerTool("command_result", {
-    description: "Result of run_command: status, exit code, trimmed output (first 60 + last 200 lines). wait_seconds waits for the job. grep/tail/head read the full log (~1 h).",
+    description: "Result of run_command: status, exit code, trimmed output (first 60 + last 200 lines). grep/tail/head read the full log (~1 h). Images saved in $CLAUDE_OUT come back too.",
     inputSchema: {
       job_id: z.string().regex(JOB_ID_RE),
-      wait_seconds: z.number().int().min(0).max(50).optional().describe("Wait up to this long for the job to finish"),
+      wait_seconds: z.number().int().min(0).max(50).optional().describe("Wait up to N s for the job"),
       grep: z.string().max(200).optional().describe("Regex; matching lines (+2 context) from the full log"),
       tail: z.number().int().min(1).max(2000).optional().describe("Last N lines of the full log"),
       head: z.number().int().min(1).max(2000).optional().describe("First N lines of the full log"),
