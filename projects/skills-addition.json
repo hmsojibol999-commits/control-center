@@ -1,0 +1,86 @@
+{
+ "slug": "skills-addition",
+ "name": "skills-addition",
+ "goal": "Add a small on-demand skills library inside the DocuVideo MCP (same on every account): 5 skills that teach Claude only what it cannot know itself (our engine rules, workflow, Bangla, QA, creative craft), read via list_toolbox topic, token-cheap, tested, shipped.",
+ "status": "active",
+ "created": "2026-12-13T17:31:31.140Z",
+ "updated": "2026-12-13T17:31:31.140Z",
+ "tasks": [
+  {
+   "id": 1,
+   "title": "Read how list_toolbox, docs and budget.test.ts work (worker.ts, toolbox-doc.ts, toolbox-libs-doc.ts); decide the exact files to change",
+   "status": "todo"
+  },
+  {
+   "id": 2,
+   "title": "Check licenses of outside ideas (anthropics frontend-design, remotion video-layout/captions, video-editing skills); note license per source; copy nothing unverified",
+   "status": "todo"
+  },
+  {
+   "id": 3,
+   "title": "Write SKILLS_ARCHITECTURE.md: index + on-demand skill bodies, naming, size cap per skill, how a skill is tested",
+   "status": "todo"
+  },
+  {
+   "id": 4,
+   "title": "Implement cloudflare/skills.ts and list_toolbox topics 'skills' (index) and 'skill:<name>' (body) + one pointer line in core doc; budget test stays green",
+   "status": "todo"
+  },
+  {
+   "id": 5,
+   "title": "Write skill 1 seek-pure-animation (engine rules: pure seek(t), no CSS anim/setTimeout/rAF, seeded random)",
+   "status": "todo"
+  },
+  {
+   "id": 6,
+   "title": "Write skill 2 video-workflow (plan, preview, render, analyze_media, deliver)",
+   "status": "todo"
+  },
+  {
+   "id": 7,
+   "title": "Write skill 3 bangla-video (Noto Sans Bengali, bn-BD voices, text size, line breaks)",
+   "status": "todo"
+  },
+  {
+   "id": 8,
+   "title": "Write skill 4 video-qa (checklist to judge a finished video)",
+   "status": "todo"
+  },
+  {
+   "id": 9,
+   "title": "Write skill 5 creative-craft (pick a distinct style each time, avoid generic look; helper, not rules)",
+   "status": "todo"
+  },
+  {
+   "id": 10,
+   "title": "Tests: index and each skill load and stay under the size cap; check PASS",
+   "status": "todo"
+  },
+  {
+   "id": 11,
+   "title": "Measure: same small video task with and without skills; compare tokens and result; keep only helpful skills",
+   "status": "todo"
+  },
+  {
+   "id": 12,
+   "title": "Docs: HANDOFF, CAPABILITIES, GAPS lines; remove skills-addition from WAITING.md; final check; ship",
+   "status": "todo"
+  }
+ ],
+ "decisions": [],
+ "next": "Read how list_toolbox, docs and budget.test.ts work (worker.ts, toolbox-doc.ts, toolbox-libs-doc.ts); decide the exact files to change",
+ "last_sha": "dea98df92c718fed1201475170bd951bd9df4225",
+ "log": [],
+ "notes": [
+  "User Sajib: skills go inside the MCP, not Claude-app skills (he switches accounts).",
+  "Only skills Claude cannot know alone; no duplicates of general coding.",
+  "Five chosen skills: seek-pure-animation, video-workflow, bangla-video, video-qa, creative-craft.",
+  "Skills stay short and token-cheap; measure with and without; drop what does not help.",
+  "Creative freedom stays: skills are helpers, never templates.",
+  "Outside skills: check license first; copy nothing unverified.",
+  "Waiting list still: voice-research (build our own voice), live-preview. Do not start them.",
+  "Open question: will videos be sold? (affects MMS Bangla TTS license; user was unsure what it means, explained).",
+  "Reply in simple short Bangla, answer first."
+ ],
+ "plan": "WHAT: a skills library inside the MCP (not Claude-app skills: Sajib switches accounts, the MCP is the same everywhere). Skills are short markdown docs read on demand through list_toolbox topics, like the batch 1 libs doc.\nWHY: a skill is worth it only if Claude cannot know it alone: our engine rules, our workflow, Bangla specifics, QA checklist, creative guidance. General coding/React/SQL/ffmpeg skills are duplicates and excluded. Skills must not box Claude in: creative-craft is a helper, never a template.\nHOW: 1) design (SKILLS_ARCHITECTURE.md): cloudflare/skills.ts holds {name, when (1 line), body}; list_toolbox({topic:'skills'}) returns the index (1 line per skill); list_toolbox({topic:'skill:<name>'}) returns one body. One pointer line in the core doc. Tool text stays small (budget.test.ts). 2) write 5 skills from our own verified docs (RULES, CAPABILITIES, GAPS, toolbox-doc); outside sources only for ideas after license check. 3) tests + measure with and without skills; drop skills that do not help. 4) dev only, check before ship.\nRISKS: tokens grow if skills are long: cap size per skill. Outside licenses mixed (anthropics/skills partly source-available; Remotion and video-editing skills licenses NOT VERIFIED).\nExcluded after analysis: Superpowers, Vercel, Supabase, Google, Expo, n8n, Trail of Bits (generic or off-topic). Cloudflare skills and mcp-builder: later, only if needed."
+}
