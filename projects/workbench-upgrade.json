@@ -4,7 +4,7 @@
  "goal": "Turn the DocuVideo MCP into a strong free all-in-one workbench for building videos, websites, 3D models and apps from a phone, with no credit card and no second connector. Make it faster (cache, Docker image, render ref), more visible (full logs, screenshot tool), able to publish (GitHub Pages) and richer (Blender, rembg, free asset APIs, docs lookup, optional Kaggle GPU). Also keep a verified CAPABILITIES.md so new agents trust what exists, and a safety net so work survives any session or limit cutoff. Everything lives in this repo (video_generator), on dev, shipped to main only after check passes. PLANNING ONLY until the user says start: do not write code before that.",
  "status": "active",
  "created": "2026-12-12T18:04:01.968Z",
- "updated": "2026-12-13T01:20:13.558Z",
+ "updated": "2026-12-13T01:21:25.661Z",
  "tasks": [
   {
    "id": 1,
@@ -79,12 +79,12 @@
   {
    "id": 15,
    "title": "Keep budget.test.ts green; raise a limit only on purpose and note why",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": 16,
    "title": "Refresh SETUP.md and HANDOFF.md (token scope, new tools, Pages, Docker); update CAPABILITIES.md as each tool ships",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 17,
@@ -99,7 +99,7 @@
   {
    "id": 19,
    "title": "Final real tests on dev before shipping: preview render with engine_ref=dev; confirm npm cache hit in ci logs; claude-exec change only takes effect after ship (exec workflow is dispatched from main)",
-   "status": "doing"
+   "status": "done"
   }
  ],
  "decisions": [
@@ -118,10 +118,11 @@
   "Blender on demand (apt ~30 s, render 8 s), not in image. Demo live at /3d-demo/, screenshot run shows model, no console errors. Shipped 4a7345d.",
   "rembg on demand works (run 8f0bfdc1: install 18 s, total ~70 s, dog fur clean; checked by eye). ddb7a65.",
   "find_asset shipped (9f9300f), search code tested live. Task 13 skipped on purpose: Claude already has web search, no docs tool added. Budget raised to 19500.",
-  "screenshot tool live OK. find_asset icon/model OK; photo: Openverse 429 from Worker, adding Wikimedia Commons CC0 fallback."
+  "screenshot tool live OK. find_asset icon/model OK; photo: Openverse 429 from Worker, adding Wikimedia Commons CC0 fallback.",
+  "Final tests OK: engine_ref=dev preview render 49050291318, Commons photo fallback live, npm cache seen earlier. Docs refreshed, shipped e3cbdb0."
  ],
- "next": "Fallback in cloudflare/asset-tool.ts, refresh HANDOFF.md/SETUP.md, final tests, ship, then Kaggle (user has account, phone verified; wants token stored in Cloudflare secrets).",
- "last_sha": "c92a43903a9fc86878332a78331a086dc376974c",
+ "next": "Task 14 Kaggle: user adds Cloudflare secrets KAGGLE_API_TOKEN (KGAT_) and KAGGLE_USERNAME, never in chat. Then build worker kaggle tool, verify quota/API with real run. Then 18.",
+ "last_sha": "8b20bd0439c37372b66edb15f104a7f9fdb24405",
  "log": [
   "12-12T18:16 auto: commit e906bc1 to dev: render image: add libatomic1 (Playwright's bundled node needs it)",
   "12-12T18:16 auto: run_command e58a5843: curl -sSfL https://raw.githubusercontent.com/rhysd/actionlint/main/scripts/download-actionlint.bash ",
@@ -166,16 +167,12 @@
  ],
  "notes": [
   "User writes Bangla (dictated), phone-only Android Claude app, free account, ONE connector only (this MCP). Reply in simple Bangla. Put all power inside this MCP/worker.",
-  "User said start 2026-12-13. Work on dev; never touch main directly; ship only at milestones after check passes. Tasks 1-7 shipped (60d79de).",
-  "No credit card, no paid or complex signups. Rejected: Oracle VM, HF Spaces, Colab, R2. Kaggle GPU only optional and last.",
-  "Everything stays in repo video_generator (public). Projects in projects/<name>/; one Pages site, subfolders.",
-  "Read CAPABILITIES.md first; add to it only after a real test.",
-  "Token is account-wide: never put secrets in commands.",
-  "New tools: short descriptions (budget.test.ts: tool text 19000, INSTRUCTIONS 3300), long guidance in list_toolbox. After ship, user refreshes connector.",
-  "Checkpoint 'doing' before each task and 'done' after; keep tasks small.",
-  "Blender only if free and not slow (CPU, in Docker image); web 3D uses Three.js.",
-  "Free APIs inside worker: Iconify, Poly Haven, Openverse, Pixabay, rembg, Workers AI.",
-  "Render last; renders over 2-3 min: start once, give job_id, don't poll. Manual user steps last (enable Pages once, Kaggle token).",
-  "Don't read whole CI logs; use command_result grep."
+  "Work on dev; never touch main directly; ship only at milestones after check passes.",
+  "No credit card, no paid or complex signups.",
+  "User has a Kaggle account, face/phone verified (2026-12-13). Wants the token saved as a Cloudflare secret, not in chat.",
+  "Everything stays in repo video_generator (public). Projects in projects/<name>/.",
+  "Read CAPABILITIES.md first. Never put secrets in commands.",
+  "New tools: short descriptions (budget 19500), long guidance in list_toolbox.",
+  "User liked the 3D demo."
  ]
 }
