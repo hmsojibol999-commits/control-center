@@ -35,7 +35,7 @@ Known gap stated in `list_toolbox`: realistic video clips are not available.
 
 ## C. Priority batches (proposal; the user picks)
 
-1. **Batch 1 (small, safe):** GSAP plugins, lottie-web, gl-transitions (MIT-only). Reason: GSAP is already loaded, Lottie and transitions are the most visible upgrade, all are small.
+1. **Batch 1 (small, safe) [built on dev 2026-12-13; real render preview OK for SplitText, DrawSVG, Lottie, gl-transitions; MorphSVG/MotionPath/Flip/CustomEase purity NOT VERIFIED]:** GSAP plugins, lottie-web, gl-transitions (MIT-only). Reason: GSAP is already loaded, Lottie and transitions are the most visible upgrade, all are small.
 2. **Batch 2 (Bangla quality):** Bangla fonts (verify OFL), then check Bangla voice options; the user decides about non-commercial licenses first.
 3. **Batch 3 (biggest gap):** video clip compositing with ffmpeg.
 4. **Batch 4 (text):** KaTeX, code highlighting, rough-notation.

@@ -83,6 +83,12 @@ Read `CAPABILITIES.md` first. Section A lists only what a real test proved, so d
 - Two project kinds (normal, new-repo) and the checkpoint rhythm are in `RULES.md` 0, 3 and 3a.
 - Tool text and INSTRUCTIONS stay small; INSTRUCTIONS only points to these files.
 
+## Toolbox growth loop (project all-in-one-toolbox)
+
+- Vision and rules for new libraries: `GOAL.md`. Candidates and priority batches: `LIBRARY_MAP.md`. Missing powers: `GAPS.md`.
+- Flow: a gap or idea becomes one line in `GAPS.md` -> check the Fit rules and verify the library in `LIBRARY_MAP.md` -> the user picks a batch -> add an `FX.<name>` wrapper (lazy-loaded from the libs manifest), one doc line in `LIBS_DOC` (read with `list_toolbox({topic:'libs'})`), one test in `scripts/test_toolbox_libs.py`, a real render preview, then checkpoint.
+- Batch 1 (Lottie, GSAP SplitText/DrawSVG, gl-transitions) is the working example: `examples/libs-test.html`.
+
 ## Secrets
 
 - Cloudflare: `GH_TOKEN`, `MCP_API_KEY`
