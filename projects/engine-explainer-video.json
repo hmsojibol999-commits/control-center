@@ -4,7 +4,7 @@
  "goal": "A professional long explainer video (English voice) showing how the whole setup works in the backend: phone + Claude AI, Cloudflare Worker, GitHub repo/Actions/Releases/Pages, Kaggle, voice/image/analysis services: who calls what and how they connect. Told with motion graphics, maps/routes, 3D and pictures, using all of the engine's features.",
  "status": "active",
  "created": "2026-12-13T12:16:55.706Z",
- "updated": "2026-12-13T12:52:12.184Z",
+ "updated": "2026-12-13T12:52:17.045Z",
  "tasks": [
   {
    "id": 1,
@@ -24,7 +24,7 @@
   {
    "id": 4,
    "title": "Collect assets (icons, CC0 pictures/3D, generated pictures) with licences",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": 5,
@@ -34,7 +34,7 @@
   {
    "id": 6,
    "title": "Draft of the whole video; fix problems",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 7,
@@ -55,10 +55,11 @@
   "Effects + S3,S4 committed (4809094). Preview job 9bd4dbb8aafd4d808e2237fc92ef97f6 not reviewed yet.",
   "S1-S6 written in video.html (948da35). S1-S4 previewed. S5,S6 preview job c214cc3e5b8b48f4a3555df2293a41f8 pending.",
   "S1-S6 built and preview-checked with edge voice, no page errors on S5/S6; S1/S2 last seen in job 9bd4dbb8. Last small fix not re-previewed.",
-  "All 10 scenes written (2c67dd5); 2 AI pictures in ASSETS.json (URLs expire about 7 days after 2026-12-13). S7-S10 preview job 672a19d62300431ab3dc6e571194bbf0 pending."
+  "All 10 scenes written (2c67dd5); 2 AI pictures in ASSETS.json (URLs expire about 7 days after 2026-12-13). S7-S10 preview job 672a19d62300431ab3dc6e571194bbf0 pending.",
+  "Full draft (all 44 lines, edge voice, draft:true) started: job c7cc0b8889bb4ce59c15cec63d881a37, commit 6c838e1."
  ],
- "next": "check_render 672a19d62300431ab3dc6e571194bbf0, fix; then full draft of all lines in SCRIPT.md with assets from ASSETS.json.",
- "last_sha": "adcf70a3b3c0de4a605e3c36abd554593c6ad5e3",
+ "next": "User writes 'done' -> check_render c7cc0b8889bb4ce59c15cec63d881a37, run analyze_media (full id), give link, collect feedback. S8 picture and S10 charts/fire frames not yet seen.",
+ "last_sha": "6c838e13173f6e11ecabb78d04bc653ec56b0e2f",
  "log": [
   "12-13T12:17 auto: commit ad88eec to dev: docs: engine-explainer-video verified call map, script draft v1 and storyboard",
   "12-13T12:25 auto: commit d4d63d4 to dev: engine-explainer: script v2 (10 scenes) + resume guide",
@@ -85,9 +86,8 @@
   "User writes Bangla (also Latin letters); reply simple, short. No guessing; say 'not verified'.",
   "USER: one video project; keep checkpoints until finished so a new agent is not confused (limit can end any time).",
   "USER: visual effects must stay in ALL scenes, rich; not only the final reel.",
-  "videos/engine-explainer/SCRIPT.md (dev): resume guide + script v2. Page: video.html; scenes keyed by first line, test only new scenes' lines with engine edge, preview true.",
+  "videos/engine-explainer/: SCRIPT.md (lines), video.html (all 10 scenes), ASSETS.json (2 AI pictures, expire about 7 days after 2026-12-13).",
   "English, 1920x1080 60fps, final engine chatterbox. ~5 min.",
-  "No AI pictures used yet (planned with make_image); user asked for pictures.",
   "Free only; no Gemini API. GPU/Kaggle paused; GPU on audio needs user's yes.",
   "Long renders: start once, ask user to write 'done', stop.",
   "Risk: analyze_media 400 MB limit."
