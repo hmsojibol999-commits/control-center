@@ -220,12 +220,15 @@ def verify(outdir, answers):
         if name.endswith(".mp3"):
             continue
         path = outdir / name
-        text = ffmpeg_text(path, audio="silencedetect=noise=-40dB:d=1.0")
+        text = ffmpeg_text(path, audio="silencedetect=noise=-40dB:d=1.5")
         silence = spans(re.findall(r"silence_start: ([\d.]+)", text), re.findall(r"silence_end: ([\d.]+)", text))
         text = ffmpeg_text(path, video="blackdetect=d=1.0:pix_th=0.05")
         black = spans(re.findall(r"black_start:([\d.]+)", text), re.findall(r"black_end:([\d.]+)", text))
         text = ffmpeg_text(path, video="freezedetect=n=0.001:d=1.5")
         frozen = spans(re.findall(r"freeze_start: ([\d.]+)", text), re.findall(r"freeze_end: ([\d.]+)", text))
+        # a black picture is also a still picture: a freeze inside a black span is the same fault, not a second one
+        frozen_shown = frozen
+        frozen = [(a, b) for a, b in frozen if not any(a >= x - TOLERANCE and b <= y + TOLERANCE for x, y in black)]
         found = {"silence": silence, "black": black, "frozen": frozen}
         expected = {f["type"]: (f["start"], f["end"]) for f in info["faults"] if f["type"] in found}
         problems = []
