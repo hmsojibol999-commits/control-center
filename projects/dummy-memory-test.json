@@ -4,12 +4,12 @@
  "goal": "Dummy test of plan and report fields. Delete after the test.",
  "status": "active",
  "created": "2026-12-13T15:56:30.216Z",
- "updated": "2026-12-13T15:56:30.216Z",
+ "updated": "2026-12-13T15:56:37.857Z",
  "tasks": [
   {
    "id": 1,
    "title": "Check plan and report show in resume",
-   "status": "todo"
+   "status": "doing"
   }
  ],
  "decisions": [],
@@ -19,5 +19,6 @@
  "notes": [
   "Dummy test only; finish and delete."
  ],
- "plan": "WHAT: a throw-away project. WHY: prove project_start stores a plan and project_checkpoint stores a report, and project_resume shows both. HOW: start, checkpoint with report, resume, mark done."
+ "plan": "WHAT: a throw-away project. WHY: prove project_start stores a plan and project_checkpoint stores a report, and project_resume shows both. HOW: start, checkpoint with report, resume, mark done.",
+ "report": "Done: project started with plan. Left: verify report shows in resume. Verified: start accepted plan. Not verified: report display."
 }
