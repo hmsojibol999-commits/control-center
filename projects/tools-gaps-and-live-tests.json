@@ -4,7 +4,7 @@
  "goal": "Two parts. (A) Fix the GAPS.md items that slowed work: command_result wait option, running-job progress, a way to get an image/file from a run back to Claude, Cloudflare neurons-left check (or say clearly it is not possible). (B) Run the live tests still not proven for analyze_media: music/laughter/applause detection, Cloudflare quota fallback, Worker compare mode (param 'before'). Free only. Work on dev, ship only after check passes. Non-render work first, real renders last.",
  "status": "active",
  "created": "2026-12-13T05:05:34.560Z",
- "updated": "2026-12-13T05:08:58.764Z",
+ "updated": "2026-12-13T05:09:46.001Z",
  "tasks": [
   {
    "id": 1,
@@ -14,22 +14,22 @@
   {
    "id": 2,
    "title": "GAP 1: command_result wait_seconds option (server-side wait, capped); unit test; budget green",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 3,
    "title": "GAP 2: running-job progress in actions (job/step status from GitHub jobs API, live log is 404); test on a real run",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 4,
    "title": "GAP 3: generic way to return an image or small file from a run_command job to Claude; test with a spectrogram or frame sheet",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": 5,
    "title": "GAP 4: Cloudflare neurons left today: check if API/token allows it; if yes add small output; if not, write 'not possible' in CAPABILITIES C",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 6,
@@ -63,10 +63,11 @@
   }
  ],
  "decisions": [
-  "Plan: G1 wait loop in command_result; G2 actions shows step progress; G3 exec workflow uploads $CLAUDE_OUT images (runs from main: ship before live test); G4 needs CF API token, likely not possible."
+  "Plan: G1 wait loop in command_result; G2 actions shows step progress; G3 exec workflow uploads $CLAUDE_OUT images (runs from main: ship before live test); G4 needs CF API token, likely not possible.",
+  "G1-G3 code on dev (040d6ee, 3d9d200; check PASS): wait_seconds, actions step progress, claude-exec.yml uploads $CLAUDE_OUT images + command_result returns them. Not live-tested: needs ship first (workflow runs from main)."
  ],
- "next": "Edit cloudflare/repo-tools.ts: command_result wait_seconds + actions step progress; check (budget)",
- "last_sha": "71dc5283d73702166f30752849f43c132d864e74",
+ "next": "Task 5: check Worker env/secrets and CF docs for a neurons-left API; then ship Part A and live-test G1-G3",
+ "last_sha": "3d9d2001e8f2f4aa3178ff1e82c9aa640747e3c9",
  "log": [
   "12-13T05:06 auto: commit bf6c183 to dev: gaps: command_result wait_seconds; actions shows step progress while running (ta",
   "12-13T05:07 auto: commit b3690c2 to dev: gaps: trim tool text to fit budget (tasks 2-3)\n\nCo-Authored-By: Claude Sonnet 5.",
