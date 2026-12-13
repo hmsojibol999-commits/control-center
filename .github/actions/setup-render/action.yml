@@ -40,7 +40,7 @@ runs:
         key: voice-models-chatterbox-0.1.7-v1
 
     - name: Cache pip downloads
-      if: inputs.voice == 'true'
+      if: inputs.voice == 'true' && env.VOICE_PREBUILT != 'true'
       uses: actions/cache@v5
       with:
         path: ~/.cache/pip
@@ -60,7 +60,7 @@ runs:
         echo "GSAP_JS=$RUNNER_TEMP/libs/node_modules/gsap/dist/gsap.min.js" >> "$GITHUB_ENV"
 
     - name: Chatterbox voice
-      if: inputs.voice == 'true'
+      if: inputs.voice == 'true' && env.VOICE_PREBUILT != 'true'
       shell: bash
       run: |
         pip install torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
