@@ -4,7 +4,7 @@
  "goal": "Make DocuVideo MCP a forever-growing all-in-one video toolbox: ready-made building blocks (doors/windows, never whole templates) from free open-source libraries, so Claude spends few tokens but stays fully creative. Start with GOAL.md, a verified LIBRARY_MAP.md, a token-cheap on-demand docs design, then add libraries in small tested batches.",
  "status": "active",
  "created": "2026-12-13T16:24:14.836Z",
- "updated": "2026-12-13T16:49:01.500Z",
+ "updated": "2026-12-13T16:49:59.450Z",
  "tasks": [
   {
    "id": 1,
@@ -78,7 +78,8 @@
   "12-13T16:42 auto: run_command 783680a3: set -e",
   "12-13T16:43 auto: commit 34f0ab7 to dev: list_toolbox topic libs: optional libraries doc + one pointer line in core doc",
   "12-13T16:44 auto: commit e1dda23 to dev: Add examples/libs-test.html: real render test page for batch 1 libraries",
-  "12-13T16:49 d3c571b LIBS_DOC, 34f0ab7 list_toolbox topic (check PASS), e1dda23 examples/libs-test.html"
+  "12-13T16:49 d3c571b LIBS_DOC, 34f0ab7 list_toolbox topic (check PASS), e1dda23 examples/libs-test.html",
+  "12-13T16:49 auto: render_html job 00de73b4eb43402e88639b7e2e965655 (preview)"
  ],
  "notes": [
   "User Sajib wants an all-in-one video tool, not limited to a few libraries, unlike HyperFrames.",
