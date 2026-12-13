@@ -190,8 +190,9 @@ def stage_timeline():
         sys.exit("Voice-over makes the video longer than the limit")
     frames = round(total * fps)
     total = frames / fps
-    chunks = math.ceil(frames / (fps * 10))
-    shards = max(1, min(MAX_FRAME_SHARDS, chunks))
+    chunks = math.ceil(frames / int(fps * rh.CHUNK_SECONDS))
+    # one runner per 10 s of video; each gets several chunks and renders them side by side
+    shards = max(1, min(MAX_FRAME_SHARDS, math.ceil(frames / (fps * 10))))
 
     report = [f"duration={total:.2f}s"]
     report += [f"voice[{i}] {v['start']:.2f}-{v['end']:.2f}s words={len(v['words'])}" for i, v in enumerate(timings)]
