@@ -4,7 +4,7 @@
  "goal": "Two parts. (A) Fix the GAPS.md items that slowed work: command_result wait option, running-job progress, a way to get an image/file from a run back to Claude, Cloudflare neurons-left check (or say clearly it is not possible). (B) Run the live tests still not proven for analyze_media: music/laughter/applause detection, Cloudflare quota fallback, Worker compare mode (param 'before'). Free only. Work on dev, ship only after check passes. Non-render work first, real renders last.",
  "status": "active",
  "created": "2026-12-13T05:05:34.560Z",
- "updated": "2026-12-13T06:00:20.415Z",
+ "updated": "2026-12-13T06:00:28.330Z",
  "tasks": [
   {
    "id": 1,
@@ -104,7 +104,8 @@
   "12-13T05:54 auto: commit e5bbad2 to dev: analyze: flag words heard inside applause/music/cheering/laughter as UNSURE (tas",
   "12-13T05:55 auto: ship dev -> main 752052f",
   "12-13T05:55 auto: commit 5d7b6e6 to dev: docs: live-test results for sound tags, compare and fallback (task 11)\\n\\nCo-Aut",
-  "12-13T06:00 auto: commit 551bd3a to dev: docs: UNSURE words live-tested, update log (task 11)\\n\\nCo-Authored-By: Claude S"
+  "12-13T06:00 auto: commit 551bd3a to dev: docs: UNSURE words live-tested, update log (task 11)\\n\\nCo-Authored-By: Claude S",
+  "12-13T06:00 auto: commit 6a8cb05 to dev: docs: fix update log line (task 11)\\n\\nCo-Authored-By: Claude Sonnet 5.5 <norepl"
  ],
  "notes": [
   "User writes/dictates Bangla; reply in simple Bangla, short. Project is active: keep going, no extra questions.",
