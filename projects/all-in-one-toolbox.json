@@ -4,7 +4,7 @@
  "goal": "Make DocuVideo MCP a forever-growing all-in-one video toolbox: ready-made building blocks (doors/windows, never whole templates) from free open-source libraries, so Claude spends few tokens but stays fully creative. Start with GOAL.md, a verified LIBRARY_MAP.md, a token-cheap on-demand docs design, then add libraries in small tested batches.",
  "status": "active",
  "created": "2026-12-13T16:24:14.836Z",
- "updated": "2026-12-13T16:33:42.828Z",
+ "updated": "2026-12-13T16:34:30.567Z",
  "tasks": [
   {
    "id": 1,
@@ -56,8 +56,8 @@
   "GOAL.md and LIBRARY_MAP.md committed to dev (c81fab7, 31d391a). Unverified items are marked NOT VERIFIED in the map.",
   "Design: libs manifest served on demand from render_html.py (lib/<name>.js), docs split into core + topics via list_toolbox({topic}). Committed b135bfa."
  ],
- "next": "Task 6: in run_command install gsap, lottie-web, gl-transitions; verify dist file names, sizes, licenses, versions older than 14 days. Then implement manifest + wrappers + docs.",
- "last_sha": "b135bfaac3eacca6f2df5265f88e7b12b0c419f3",
+ "next": "Write scripts/fx-lottie.js + scripts/fx-transitions.js (seek(t) wrappers), then topic docs; read GSAP standard-license first.",
+ "last_sha": "ee1a98bbba067191220dd1770492a409e76545ed",
  "log": [
   "12-13T16:24 auto: commit c81fab7 to dev: Add GOAL.md (vision, principles, library rules) and point RULES.md to it",
   "12-13T16:25 auto: commit 31d391a to dev: Add LIBRARY_MAP.md: verified/not-verified candidate libraries and priority batch",
@@ -67,19 +67,21 @@
   "12-13T16:27 auto: run_command 34cd0bfc: set -e",
   "12-13T16:30 auto: commit ee1a98b to dev: Libs manifest: pinned gsap/lottie-web/gl-transitions, served on demand as lib/<n",
   "12-13T16:33 auto: run_command 37c233af: set -e",
-  "12-13T16:33 auto: run_command 32e638af: cd /tmp && mkdir -p l && cp \"$GITHUB_WORKSPACE/docker/render/libs/package.json\" l/ 2>/dev/null || cp"
+  "12-13T16:33 auto: run_command 32e638af: cd /tmp && mkdir -p l && cp \"$GITHUB_WORKSPACE/docker/render/libs/package.json\" l/ 2>/dev/null || cp",
+  "12-13T16:34 ee1a98b verified: check PASS; dist files exist (run 32e638af)"
  ],
  "notes": [
   "User Sajib wants an all-in-one video tool, not limited to a few libraries, unlike HyperFrames (video-first only).",
-  "Goal: ready-made building blocks (doors and windows), never whole templates; Claude's creativity must stay free.",
+  "Goal: ready-made building blocks (doors and windows), never whole templates; Claude's creativity stays free.",
   "Goal: save Claude tokens by shipping ready blocks; Claude only mixes them.",
-  "The MCP grows slowly and forever, like Google or Facebook did; do not think it is a one-day job.",
-  "User approved the plan and said start now, finish as much as possible; heavy-WebGL speed risk dropped.",
+  "The MCP grows slowly and forever; not a one-day job.",
+  "User approved the plan; said 'just continue'. Heavy-WebGL speed risk dropped.",
   "Free tools only; no paid service, no credit card.",
   "Work on dev only; ship only when the user says.",
   "Open question for user: will videos be sold? MMS Bangla TTS is non-commercial (CC-BY-NC).",
-  "Open question: read GSAP Prohibited Use clause fully before shipping plugins."
+  "Open: read GSAP Prohibited Use clause fully before shipping plugins.",
+  "Reply in simple short Bangla, answer first."
  ],
  "plan": "WHAT: a long-living project. DocuVideo MCP keeps growing (like big companies started small and kept adding). Each library becomes a ready-made FX building block; Claude mixes them creatively. No templates, no JSON video builder (HANDOFF says that was avoided on purpose so videos do not look alike).\nWHY: ready blocks save Claude tokens (less code written per video) without limiting creativity. HyperFrames is video-first and limited; ours should be all-in-one for any kind of video work.\nHOW:\n1. GOAL.md: vision + principles + rules. Rule for new libs: free/open license (MIT, Apache, CC0 etc), works offline in the render page, can be driven by seek(t) as a pure function of t (no CSS animation, setTimeout, rAF), tested, 1-line doc.\n2. Research with web search per category: animation (Lottie, GSAP plugins), 3D (Three.js), charts and maps (D3, ECharts, d3-geo), text (KaTeX, code highlight, rough notation), transitions (gl-transitions), physics (Matter.js), Bangla fonts and Bangla voice, video clip compositing (current gap: no clips), free image/music sources. Verify license and size from official pages; never guess; mark unverified.\n3. LIBRARY_MAP.md with priority batches.\n4. Architecture: toolbox-doc.ts is about 16 KB and Claude reads it per video; budget.test.ts guards tool text. Design: short index plus topic sections read on demand, libs lazy-loaded. Document exact files to change before editing.\n5. Batch 1 (Lottie, GSAP plugins, gl-transitions): wrapper in scripts/toolbox.js, one doc line, example, tests. Work on dev only; check before ship; ship only when user says.\n6. Small chunks, checkpoint about every 70% chunk and before limits. Free tools only, no paid service, no credit card.\nThe heavy-WebGL speed risk was dropped by the user from the plan; do not track it.",
- "report": "DONE: GOAL.md (vision, principles, library rules) + RULES.md points to it; web research for GSAP, lottie-web, gl-transitions, three.js, ECharts, MMS-TTS Bengali; LIBRARY_MAP.md with batches. VERIFIED: licenses of GSAP (Standard No Charge, plugins free), lottie-web MIT + goToAndStop, three.js MIT, ECharts Apache-2.0, MMS-TTS Bengali CC-BY-NC 4.0 (non-commercial). LEFT: architecture doc, batch 1 code, tests, growth loop. NOT VERIFIED: GSAP Prohibited Use text, gl-transitions collection license, D3/KaTeX/Matter/rough-notation/Mermaid/Bangla font licenses, library bundle sizes, BnTTS license. Server INSTRUCTIONS text still lists the old read-first files (not changed: tool text budget)."
+ "report": "DONE: GOAL.md, LIBRARY_MAP.md, TOOLBOX_ARCHITECTURE.md; manifest commit ee1a98b (libs.json, package.json, Dockerfile, setup-render, render_html.py extra_libs serves lib/<n>.js + scripts/fx-*.js). VERIFIED (run 37c233af, 32e638af): check PASS on dev; all 10 dist files exist; gsap 3.15.1 (published 2026-11-04), lottie-web 5.13.0 MIT (2025-05), gl-transitions 3.4.0 MIT (2026-11-25, 18 days old); sizes: lottie 298 KB, gl-transitions 1386 KB (window.GLTransitions array, 339 items, per-item license field), gsap plugins 4-25 KB. LEFT: wrappers fx-lottie.js, fx-transitions.js, docs topics, tests, growth loop. NOT VERIFIED: GSAP standard-license Prohibited Use text, per-transition licenses of gl-transitions (all MIT?), image build run result (was in_progress), seek purity."
 }
