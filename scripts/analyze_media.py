@@ -31,9 +31,11 @@ BLUR_RATIO = 0.25                        # detail under a quarter of the video's
 
 
 def ffprobe(path):
-    out = subprocess.run(["ffprobe", "-v", "error", "-show_format", "-show_streams", "-of", "json", str(path)],
-                         capture_output=True, text=True, check=True).stdout
-    data = json.loads(out)
+    done = subprocess.run(["ffprobe", "-v", "error", "-show_format", "-show_streams", "-of", "json", str(path)],
+                          capture_output=True, text=True)
+    if done.returncode:
+        raise ValueError("not a readable audio or video file (damaged, or a web page instead of a media file?)")
+    data = json.loads(done.stdout)
     info = {"duration": float(data["format"].get("duration") or 0), "audio": None, "video": None}
     for stream in data["streams"]:
         if stream["codec_type"] == "audio" and not info["audio"]:
