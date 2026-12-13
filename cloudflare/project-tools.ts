@@ -179,13 +179,13 @@ async function profileText(env: RepoEnv): Promise<string> {
 
 export function registerProjectTools(server: McpServer, env: RepoEnv): void {
   server.registerTool("project_start", {
-    description: "Start tracking a big task so any Claude account can resume it later. Give a name, the goal in a few sentences, the task list in order, and session_notes (important points from the chat).",
+    description: "Start a resumable project: name, goal, ordered tasks, plan (full what/why/how), session_notes.",
     inputSchema: {
       name: z.string().min(1).max(100),
       goal: z.string().min(1).max(2000),
       tasks: z.array(z.string().min(1).max(200)).min(1).max(40),
-      session_notes: z.array(z.string().min(1).max(300)).max(25).optional().describe("Important points from the chat with the user that the tasks do not hold"),
-      plan: z.string().max(6000).optional().describe("Full what/why/how of the project in plain words"),
+      session_notes: z.array(z.string().min(1).max(300)).max(25).optional().describe("Chat points the tasks do not hold"),
+      plan: z.string().max(6000).optional(),
     },
   }, async ({ name, goal, tasks, session_notes, plan }) => {
     try {
@@ -204,7 +204,7 @@ export function registerProjectTools(server: McpServer, env: RepoEnv): void {
   });
 
   server.registerTool("project_checkpoint", {
-    description: "Save progress after each finished step: mark task ids done/doing/blocked, add tasks, record a decision (and why), set the next step, and send session_notes (replaces the old notes). Call it after each meaningful chunk of work, not after tiny edits.",
+    description: "Save progress: task ids done/doing/blocked, add_tasks, decision, next, report and session_notes (both replace the old ones). Call after each meaningful chunk, not tiny edits.",
     inputSchema: {
       name: z.string().max(100).optional().describe("Default: the active project"),
       done: z.array(z.number().int()).optional(),
@@ -215,7 +215,7 @@ export function registerProjectTools(server: McpServer, env: RepoEnv): void {
       next: z.string().max(300).optional(),
       note: z.string().max(200).optional(),
       session_notes: z.array(z.string().min(1).max(300)).max(25).optional().describe("Full current list of important chat points; REPLACES the old notes (drop outdated, keep valid, add new)"),
-      report: z.string().max(1500).optional().describe("Progress report; REPLACES the old one: done, left, verified, not verified"),
+      report: z.string().max(1500).optional().describe("Progress report; replaces the old one"),
       status: z.enum(["active", "paused", "done"]).optional(),
     },
   }, async (a) => {
@@ -251,7 +251,7 @@ export function registerProjectTools(server: McpServer, env: RepoEnv): void {
   });
 
   server.registerTool("project_resume", {
-    description: "Continue a project: shows the user's PROFILE, the plan, report, progress, session notes, decisions, next step, recent log, latest commits, files changed since the last checkpoint and CI status. Call it first when asked to continue work.",
+    description: "Resume a project: shows PROFILE, plan, report, session notes, decisions, next step, log, commits, changes since the last checkpoint, CI. Call it first in every session.",
     inputSchema: {
       name: z.string().max(100).optional().describe("Default: the active project"),
       commits: z.number().int().min(1).max(15).default(5),
