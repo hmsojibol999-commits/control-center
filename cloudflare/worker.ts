@@ -313,7 +313,7 @@ function buildServer(env: Env, origin: string): McpServer {
 
   server.registerTool("check_render", {
     description:
-      "Check a render job: status, then video_url or error_summary. Poll every 30-60 s.",
+      "Render job status, video_url or error.",
     inputSchema: { job_id: z.string().regex(JOB_ID_RE, "job_id must come from make_video or render_html") },
   }, async ({ job_id }) => {
     try {
@@ -386,7 +386,7 @@ function buildServer(env: Env, origin: string): McpServer {
 
   server.registerTool("wait_render", {
     description:
-      "Wait on the server (up to ~55 s) for a render job and return one compact status: running, error, preview_ready, or done with video_url. If still running, call wait_render again instead of polling check_render. For preview_ready call check_render once to see the images.",
+      "Wait up to ~55 s for a render: running, error, preview_ready or done with video_url. Running: call again. preview_ready: check_render once shows images.",
     inputSchema: {
       job_id: z.string().regex(JOB_ID_RE, "job_id must come from make_video or render_html"),
       seconds: z.number().int().min(5).max(55).default(55),
@@ -424,7 +424,7 @@ function buildServer(env: Env, origin: string): McpServer {
   });
 
   server.registerTool("list_presets", {
-    description: "List the three supported video visual presets and supported default aspect ratios.",
+    description: "List video presets, aspects, voices.",
     inputSchema: {},
   }, async () => textResult({
     presets: PRESETS,
