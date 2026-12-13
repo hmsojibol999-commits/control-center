@@ -1,0 +1,75 @@
+// Returned by list_toolbox with topic "skills" (index) or "skill:<name>" (one skill). Short notes on what Claude cannot know alone about this engine.
+// Helpers, never templates. Written from our own verified docs (toolbox-doc.ts, CAPABILITIES.md, GAPS.md); nothing copied from outside sources.
+// Rules checked by src/__tests__/skills.test.ts: body 2000 chars max, when 140 max, no backticks inside a body.
+// Keep the exact layout of each entry (the test reads it).
+export const SKILLS: Record<string, { when: string; body: string }> = {
+  "seek-pure-animation": {
+    when: "Writing or debugging seek(t): why the same time must give the same frame, banned APIs, wrapper conflicts.",
+    body: `SEEK-PURE ANIMATION. The render may call seek(t) in any order and renders the video in separate chunks (2.5 s each). So the same t must always give the same picture, whatever ran before. Nothing may carry over between frames.
+Never use: CSS animation or transition, setTimeout, setInterval, requestAnimationFrame, Date.now, performance.now, Math.random (use FX.rand(n)), gsap play(), delayedCall, onComplete timers, ScrollTrigger, GSAP ScrambleText (random letters; not seek-pure).
+Do: build ONE paused gsap timeline at load and use seek = (t) => tl.time(t, false). Compute everything else from t with FX helpers or your own pure math, for example FX.p(t, at, dur, ease).
+State on the page: set it from t on every call (el.style.opacity = f(t)). Never toggle with a flag or counter.
+Conflicts: several helpers write the same CSS property. transform: FX.push, FX.quake, FX.show, FX.parallax. filter: FX.focus, FX.grade, FX.chroma, FX.motionBlur. Give each helper its own wrapper div; never two on one element. Canvas effects (particles, charts, background, grain, vignette) each need their own FX.canvas.
+Call FX.sfx once at load, never inside seek.
+Libraries: tested seek-pure: SplitText, DrawSVG, TextPlugin, Lottie, GL transition fade. Only load-tested, NOT verified pure: MorphSVG, MotionPath, Flip, CustomEase. Look at a preview before relying on them.
+If a frame differs between two previews at the same time, something random or time-based is hidden in the page.`,
+  },
+  "video-workflow": {
+    when: "Steps from brief to delivery: preview, final render, render times, analyze_media before delivering.",
+    body: `VIDEO WORKFLOW (render_html).
+1. Read list_toolbox once. Write a 4-line brief: mood, colors, fonts, layout and motion.
+2. Voice drives timing: use VOICE word times for every animation and sound, never guessed seconds.
+3. Preview: render_html with preview:true and preview_times (6 or fewer). check_render shows a contact sheet and a motion strip. Fix clipped text, overlap, frames that look alike. draft:true is a quick 30 fps check, never the final.
+4. Final render: preview:false. Times seen in tests (one run each, so only a guide): about 115 s for a 6 s voice video when its lines are cached, 250-290 s with a new line, about 540 s for a 17 s 1080p video. For a render of 2-3 minutes or more: start render_html once, do not poll in a loop, give the user the job_id.
+5. Before delivering any audio or video: run analyze_media with the full 32-character job_id. Report only what it measured. An UNSURE stays unsure. Fix real faults and render again.
+Limits: page max 500 KB; no internet in the page (use assets, make_image, find_asset); html_path is read from branch ref; engine_ref picks the render engine (default main); edits patches the file in memory without saving it.
+Voices: English can use edge or chatterbox (natural, slower); other languages always use edge. music is on by default; music:'none' turns it off.`,
+  },
+  "bangla-video": {
+    when: "Any video with Bangla text or a bn-BD voice: font, voices, word reveal, layout checks.",
+    body: `BANGLA VIDEO.
+Font: "Noto Sans Bengali" (the only installed Bangla font). Set it on every Bangla element. Suggestion: make Bangla about 10% larger than Latin text of the same role and use line-height about 1.5 (check in the preview).
+Voices: bn-BD-NabanitaNeural and bn-BD-PradeepNeural (Edge). Non-English lines always use the edge engine; set voice to one of these in render_html.
+Text reveal: FX.reveal with by:'word', not 'char'. Splitting by character may break joined letters (not verified in a render). With SplitText use type 'words'.
+Only spoken text is shown: write the Bangla in the page exactly as in the voiceover line (same words, same spelling) so captions and word timing match.
+Mixed Bangla and English: put English words in their own span with an English font (Inter or Montserrat) so letters stay consistent.
+Check in the preview: no clipped joined letters, no overlapping lines (Bangla lines are taller), headline 2 lines at most.
+Not verified: how the Bangla voice reads English words or digits inside a line; check the analyze_media transcript and mark it unsure if it is unsure.
+License of Edge voices for videos that are sold: not verified.`,
+  },
+  "video-qa": {
+    when: "Judging a preview or finished video: frame checklist and how far to trust analyze_media.",
+    body: `VIDEO QA (after the preview and after the final render).
+Look: contact-sheet frames must not look alike (colors, layout); the motion strip shows no overlap, clipped text or jumps; headline 64 px or more on a 1080 px wide video and 2 lines at most; 80 px safe margin; captions in the lower third, not over key content.
+Rules: every visible word is spoken at that moment; every motion has its own FX.sfx at its start; all timing comes from VOICE words.
+Sound (analyze_media with the full 32-character job_id): script match (every script word heard); loudness and peak (seen in two tests: about -15 to -16 LUFS, true peak about -1.6 to -2.4 dB); speech speed and pauses; the faults list. A static-text video is reported as 'picture does not change': expected.
+Trust: words heard over music, applause or noise are marked UNSURE (Whisper can invent words there). Music detection was not proven live. Laughter detection is weak: do not rely on it. When the tool says unsure, say unsure.
+Fix loop: change one cause at a time, re-preview, then render. Do not call a video good without looking at the frames and reading the report.`,
+  },
+  "creative-craft": {
+    when: "When a video looks generic: ideas for its own look using existing blocks. Helper, not rules.",
+    body: `CREATIVE CRAFT (ideas, never rules; the user's request and your better idea always win).
+Goal: every video looks like its own thing. Before writing, pick ONE signature idea you did not use in the last video and build around it. Examples: a 3D object with FX.d3 and HTML text pinned to it; a colour look with FX.grade (warm cool noir vintage cinema neon dream); FX.splitScreen; a paper or grid background with marker strokes; a Lottie accent; a GL transition (topic libs) between two scenes; a lower third; a slow FX.push on a still.
+Contrast: one dominant colour, one accent, one warning colour; big type next to small; empty space next to dense areas.
+Rhythm: something changes every 1.5-3 s on a VOICE word; alternate loud and quiet scenes; leave a short pause before an important word.
+Sound: layer two sounds for a big moment; keep ambience quiet.
+Avoid sameness: centered text on a gradient in every scene, one font for every video, the palette of the last video.
+No templates: mix blocks. If an idea is not in the toolbox, custom HTML is always allowed.`,
+  },
+};
+
+function index(): string {
+  const lines = Object.entries(SKILLS).map(([name, s]) => `- ${name}: ${s.when}`);
+  return `SKILLS (short notes; read one with list_toolbox topic "skill:<name>", only when it fits the task):\n${lines.join("\n")}`;
+}
+
+// undefined = not a skills topic (list_toolbox falls back to its other topics).
+export function skillsText(topic?: string): string | undefined {
+  if (topic === "skills") return index();
+  if (typeof topic === "string" && topic.startsWith("skill:")) {
+    const name = topic.slice(6).trim();
+    const s = Object.prototype.hasOwnProperty.call(SKILLS, name) ? SKILLS[name] : undefined;
+    return s ? s.body : `Unknown skill. ${index()}`;
+  }
+  return undefined;
+}
