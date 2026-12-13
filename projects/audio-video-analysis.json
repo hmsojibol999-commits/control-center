@@ -4,7 +4,7 @@
  "goal": "PLAN SAVED, NOT STARTED (start only when the user says so). Give the agent a reliable way to check English audio and video by itself: transcript with word times, script match, exact sound measurements, frame and picture checks, with a clear 'unsure' flag instead of guesses. Free only, inside this MCP/repo (video_generator). Work on dev, ship only after check passes.",
  "status": "active",
  "created": "2026-12-13T02:29:07.109Z",
- "updated": "2026-12-13T03:03:40.244Z",
+ "updated": "2026-12-13T03:03:47.244Z",
  "tasks": [
   {
    "id": 1,
@@ -103,10 +103,11 @@
   "Plain-runner test passed: apt ffmpeg 16s, pip faster-whisper+librosa 22s, small.en 3.5s. Plan: run analysis inside the render image (has ffmpeg) and pip install audio packages at start; do NOT bake them in the shared image (could clash with voice stack). Testing inside image.",
   "Analysis runs in the render image (docker run via run_command); pip installs faster-whisper/librosa/scipy/soundfile at start (16 s), small.en 4 s; not baked into image. CF Whisper max request size unknown: chunk and test in task 4. RULES.md added (906241f, CI green).",
   "Fixture verify uses silence d=1.5 (same as LONG_SILENCE in analyze_media) because base speech has natural 1.1 s pauses; freeze inside a black span counts as the same fault.",
-  "Fixtures verified: all 9 files OK with plain ffmpeg detectors (job 4b199254, commit 0277935)."
+  "Fixtures verified: all 9 files OK with plain ffmpeg detectors (job 4b199254, commit 0277935).",
+  "analyze_media run 1: silence, black, frozen, clipping caught. False alarms (0.93 s end silence, black shown as frozen) fixed in 50dabd4."
  ],
- "next": "Task 3: run scripts/analyze_media.py on each fixture in the render image (generate fixtures to /tmp/fx first), compare findings with answers.json, fix mismatches, then mark done.",
- "last_sha": "0277935d69649c05826096ebc4263056fa33f53c",
+ "next": "Read command_result 598ad0ea8d4647b484f7cd6b31b5d247 (re-run after 50dabd4). Clean should show only 'quiet'. Then mark task 3 done, start task 4 (CF whisper).",
+ "last_sha": "50dabd44d9011bff226539312eda0ce1e6ce8c92",
  "log": [
   "12-13T02:36 Plan extended 9 to 18 tasks at the user's request. No code yet.",
   "12-13T02:37 Project started by the user. Working on tasks 1 and 10.",
@@ -127,7 +128,8 @@
   "12-13T02:50 Fixtures run 436fee41: 7 BAD only from natural 1.1 s pauses and black=frozen; fixed in 0277935. analyze_media.py (50fced0) committed, untested.",
   "12-13T02:55 auto: run_command 475776b4: set -e",
   "12-13T03:02 auto: commit 50dabd4 to dev: analyze: edge silence needs 1.5 s, black span no longer repeated as frozen",
-  "12-13T03:03 auto: run_command 598ad0ea: set -e"
+  "12-13T03:03 auto: run_command 598ad0ea: set -e",
+  "12-13T03:03 Clipping spans partial (5.0-5.1, 6.4-6.5 of 5.0-7.0) after AAC; true peak also flagged."
  ],
  "notes": [
   "User writes/dictates Bangla; reply in simple Bangla. Project is STARTED (active): keep coding, no more questions.",
