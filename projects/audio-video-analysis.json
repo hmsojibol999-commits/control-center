@@ -4,7 +4,7 @@
  "goal": "PLAN SAVED, NOT STARTED (start only when the user says so). Give the agent a reliable way to check English audio and video by itself: transcript with word times, script match, exact sound measurements, frame and picture checks, with a clear 'unsure' flag instead of guesses. Free only, inside this MCP/repo (video_generator). Work on dev, ship only after check passes.",
  "status": "active",
  "created": "2026-12-13T02:29:07.109Z",
- "updated": "2026-12-13T03:08:24.954Z",
+ "updated": "2026-12-13T03:08:28.958Z",
  "tasks": [
   {
    "id": 1,
@@ -29,7 +29,7 @@
   {
    "id": 5,
    "title": "Fallback transcript: faster-whisper on GitHub Actions; switch automatically when the Cloudflare quota or call fails, and say which source was used",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 6,
@@ -106,10 +106,11 @@
   "Fixtures verified: all 9 files OK with plain ffmpeg detectors (job 4b199254, commit 0277935).",
   "analyze_media run 1: silence, black, frozen, clipping caught. False alarms (0.93 s end silence, black shown as frozen) fixed in 50dabd4.",
   "Task 3 verified (job 598ad0ea): clean files show only 'quiet'; long silence, black, frozen, clipping all caught, no repeats.",
-  "Task 4 split: pure logic in src/transcript.ts (chunk plan cut in silences, parser, quota-aware runner), 7 unit tests pass (0b12963). Live CF Whisper call NOT yet made: only the Worker has env.AI, so it is tested with the tool in task 7."
+  "Task 4 split: pure logic in src/transcript.ts (chunk plan cut in silences, parser, quota-aware runner), 7 unit tests pass (0b12963). Live CF Whisper call NOT yet made: only the Worker has env.AI, so it is tested with the tool in task 7.",
+  "Task 5 script written: scripts/transcribe_fallback.py (faster-whisper small.en, int8 CPU, no VAD filter, same JSON shape as src/transcript.ts). Commit 1eb8cb0. Auto-switch logic comes in task 7."
  ],
- "next": "Task 5: faster-whisper fallback script (scripts/transcribe_fallback.py, run in render image, words+times JSON same shape). Then wire both in task 7 and test live CF call after ship; keep task 4 'doing' until then.",
- "last_sha": "0b129631e84c76932ea5c11c5ab9c75f0e13c61c",
+ "next": "Read command_result ab496259bd90477e903f8abd9ac4d403 (fallback run on clean + 4 word-fault fixtures). Compare heard words vs script and faults in answers.json; fix if needed, then mark task 5 done and start task 6 (script match).",
+ "last_sha": "1eb8cb0e052756c5b729bcd7be4535ded0938926",
  "log": [
   "12-13T02:36 Plan extended 9 to 18 tasks at the user's request. No code yet.",
   "12-13T02:37 Project started by the user. Working on tasks 1 and 10.",
