@@ -4,7 +4,7 @@
  "goal": "Make video renders much faster and the MP4 much smaller with no visible quality loss. Speed up the CPU path on GitHub runners first; use Kaggle GPU only for very heavy, high-quality jobs where CPU would take far too long. Real video test comes after this project.",
  "status": "active",
  "created": "2026-12-13T07:03:33.307Z",
- "updated": "2026-12-13T07:53:48.681Z",
+ "updated": "2026-12-13T07:53:52.419Z",
  "tasks": [
   {
    "id": 1,
@@ -53,9 +53,10 @@
   }
  ],
  "decisions": [
-  "Baseline: faffd904 17 s 1920x1080 = 80.6 MB, 741 s (frame shards 450/522 s), -17.5 LUFS; d254dfe2 35.8 s 1080x1920 = 138.5 MB, 974 s (frames 288-717 s). Frames dominate."
+  "Baseline: faffd904 17 s 1920x1080 = 80.6 MB, 741 s (frame shards 450/522 s), -17.5 LUFS; d254dfe2 35.8 s 1080x1920 = 138.5 MB, 974 s (frames 288-717 s). Frames dominate.",
+  "mb probe (4bb717b7): 4 browsers vs 1 = 2.24x (1.18 -> 0.53 s/frame). MB/s and VMAF: crf15 4.99/96.16, 18 3.31/95.33, 20 2.36/94.55, 23 1.37/92.76, 20anim 1.44/94.42 (p1 74 vs 87)."
  ],
- "next": "command_result job 4bb717b7541043d7b331062230d82074 (run 49081587311): read SPEED and ENC lines + images; pick encode setting; then task 3.",
+ "next": "command_result 110f04c0b6d74039b47c27edb2983c98 (tv2 + eye-check images); pick setting; task 3 then task 4.",
  "last_sha": "5104aa39b6208c16e6d5eff51e3d23a8059fda56",
  "log": [
   "12-13T07:06 auto: render_html job faffd904b0a540038d6afeba143aa7d1",
