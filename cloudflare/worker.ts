@@ -12,6 +12,7 @@ import { registerAccountTools } from "./account-tools.js";
 import { registerProjectTools, autoLog, INSTRUCTIONS } from "./project-tools.js";
 import { registerShotTool } from "./shot-tool.js";
 import { registerAssetTool } from "./asset-tool.js";
+import { registerKaggleTool } from "./kaggle-tool.js";
 
 export { ImageStore };
 
@@ -435,6 +436,7 @@ function buildServer(env: Env, origin: string): McpServer {
   registerDevTools(server, env, (text) => autoLog(env, text));
   registerProjectTools(server, env);
   registerAssetTool(server);
+  registerKaggleTool(server, env);
   registerShotTool(server, env, async (apiUrl) => toBase64(await readAsset(env, apiUrl)));
   registerAccountTools(server, env, (text) => autoLog(env, text));
 
