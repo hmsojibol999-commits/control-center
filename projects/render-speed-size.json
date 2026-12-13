@@ -4,7 +4,7 @@
  "goal": "Make video renders much faster and the MP4 much smaller with no visible quality loss. Speed up the CPU path on GitHub runners first; use Kaggle GPU only for very heavy, high-quality jobs where CPU would take far too long. Real video test comes after this project.",
  "status": "active",
  "created": "2026-12-13T07:03:33.307Z",
- "updated": "2026-12-13T09:45:29.759Z",
+ "updated": "2026-12-13T09:47:35.550Z",
  "tasks": [
   {
    "id": 1,
@@ -19,17 +19,17 @@
   {
    "id": 3,
    "title": "Apply chosen encode setting; test; compare with baseline",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 4,
    "title": "Frame shards: split each 10 s chunk so all 4 runner cores work; check join is seamless; measure",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 5,
    "title": "Short-video fast path: run short renders in one job to avoid repeated container start; set the threshold by measurement",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 6,
@@ -55,9 +55,10 @@
  "decisions": [
   "Baseline: faffd904 17 s 1920x1080 = 80.6 MB, 741 s (frame shards 450/522 s), -17.5 LUFS; d254dfe2 35.8 s 1080x1920 = 138.5 MB, 974 s (frames 288-717 s). Frames dominate.",
   "mb probe (4bb717b7): 4 browsers vs 1 = 2.24x (1.18 -> 0.53 s/frame). MB/s and VMAF: crf15 4.99/96.16, 18 3.31/95.33, 20 2.36/94.55, 23 1.37/92.76, 20anim 1.44/94.42 (p1 74 vs 87).",
-  "CRF 18 (keep aq-mode=3, no tune): tv2 -41% (VMAF 97.4->96.8, p1 93.3->90.6). tune animation -69% but smooths grain, not chosen (user may opt in). 4 browsers 2.1x on tv2."
+  "CRF 18 (keep aq-mode=3, no tune): tv2 -41% (VMAF 97.4->96.8, p1 93.3->90.6). tune animation -69% but smooths grain, not chosen (user may opt in). 4 browsers 2.1x on tv2.",
+  "913d118 verified. 17s: 741->538 s, 80.6->51.5 MB. 35.8s: 974->591 s, 138.5->81.3 MB. Frame count same; SSIM vs old mean .975, min .959, no dip at 2.5 s joins. Not shipped yet (task 9)."
  ],
- "next": "913d118 on dev only (check PASS, not shipped). Renders 8e125019 (run 49086807784) vs faffd904 (741 s, 80.6 MB); 254db208 (run 49086816622) vs d254dfe2 (974 s, 138.5 MB). Check time/MB, seams (analyze_media), then tasks 3,4 done, then 5.",
+ "next": "Task 5: job times in run 49086807784: plan 42, voice 34, timeline 34, frames ~354, join 45, publish 10 s. Read workflow, decide short-video single-job path.",
  "last_sha": "913d118b8828cf892961fa1ac13ea63e658d0ab7",
  "log": [
   "12-13T07:06 auto: render_html job faffd904b0a540038d6afeba143aa7d1",
