@@ -2,9 +2,9 @@
  "slug": "render-speed-size",
  "name": "render-speed-size",
  "goal": "Make video renders much faster and the MP4 much smaller with no visible quality loss. Speed up the CPU path on GitHub runners first; use Kaggle GPU only for very heavy, high-quality jobs where CPU would take far too long. Real video test comes after this project.",
- "status": "active",
+ "status": "done",
  "created": "2026-12-13T07:03:33.307Z",
- "updated": "2026-12-13T11:06:27.603Z",
+ "updated": "2026-12-13T11:08:33.737Z",
  "tasks": [
   {
    "id": 1,
@@ -49,7 +49,7 @@
   {
    "id": 9,
    "title": "Before/after table (time, MB, quality), check, ship, update CAPABILITIES, HANDOFF, GAPS",
-   "status": "doing"
+   "status": "done"
   }
  ],
  "decisions": [
@@ -66,10 +66,11 @@
   "Task 6 verified: cached line total 115 s (voice install skipped) vs 252-268; new line 287 s, installs and speaks fine (9/9 words). Multi voice-shard balance NOT measured.",
   "dc9eae3: scripts/kaggle_gpu_probe.py pushed to Kaggle, slug dv-7888fef9ad74 (GPU T4, ends by itself).",
   "CPU probe (one run each): GitHub EPYC 9V45 s/frame 1.13 swiftshader, 0.55 egl/vulkan flags; Kaggle CPU 1.78/1.16/0.83. GitHub 1.5-2x faster. GPU run dv-7888fef9ad74 queued 20+ min.",
-  "User paused GPU work (7, 8). Before ship: test multi voice-shard path."
+  "User paused GPU work (7, 8). Before ship: test multi voice-shard path.",
+  "Shipped cc41d87 to main. 2-voice-shard test d1d25b34 ok (64/64 words). Main smoke render af8c53cf ok. Tasks 7-8 paused by user (Kaggle GPU)."
  ],
- "next": "Task 9: docs (CAPABILITIES, HANDOFF, GAPS), verify the 8-line render (2 voice shards), check, ship.",
- "last_sha": "dc9eae3f5c87c930e0cadedc17ba16fcb8d5dc61",
+ "next": "Project closed. Next for user: the real video test. Optional later: GPU tasks 7-8; try egl/vulkan Chromium flags (see GAPS).",
+ "last_sha": "15b186e89066cda9dfe5a5acaa8820ccf2ff72af",
  "log": [
   "12-13T07:06 auto: render_html job faffd904b0a540038d6afeba143aa7d1",
   "12-13T07:06 auto: render_html job d254dfe25d544cdabea58f0e02b9ca16",
