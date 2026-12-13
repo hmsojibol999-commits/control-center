@@ -35,6 +35,7 @@ Rule for editing: put a line in A only after a real test (say how and when). Unt
 - Sound tags (live tests 2026-12-13, freesound CC0 clips, job 007c829e and Worker urls): music, applause and noise caught; speech and silent gaps clean in a 48 s mix. Laughter: sure in only 1 of 5 clips. Only what these clips showed; not a general accuracy figure.
 - Compare mode `before` (live 2026-12-13 via Worker): same file against itself gave 0 differences; two different files gave length -1.26 s, loudness +1.1 LUFS and 1 word difference marked UNSURE.
 - Cloudflare fallback (live 2026-12-13, job e15f3393, url ending `#nocf`): transcript came from faster-whisper small.en on GitHub and the report names the source and the reason.
+- 'UNSURE words' line (live 2026-12-13, job 82774d9b, applause clip with `#nocf`): the one word heard at 4.7 s, inside an applause span, was marked UNSURE. A word outside the sound spans (Cloudflare run, 'Thank you.' at 0.0 s) got no line, as intended.
 
 ## B. Documented by earlier work, not re-tested on 2026-12-13
 
@@ -47,7 +48,7 @@ Rule for editing: put a line in A only after a real test (say how and when). Unt
 
 Weak or unreliable (measured 2026-12-13):
 - Laughter: YAMNet scored 'Laughter' 0.11-0.33 on 4 laughter clips from Wikimedia Commons (below the 0.5 sure level); the sub-classes Giggle, Snicker, Belly laugh and Chuckle were not higher. Do not rely on laughter detection; no threshold was changed (too few clips).
-- Whisper writes words such as 'Thank you.' over applause or music. Words inside applause, music, cheering or laughter now get an 'UNSURE words' line (code e5bbad2; live test: see D).
+- Whisper writes words such as 'Thank you.' over applause or music. Words inside applause, music, cheering or laughter now get an 'UNSURE words' line (code e5bbad2; live test 2026-12-13 passed, see A).
 - From a runner: api.openverse.org answers a Cloudflare challenge (403) now; commons.wikimedia.org upload files answer 429 unless you wait between downloads.
 
 Cannot (by design or by the tools):
@@ -68,4 +69,4 @@ Not verified yet (no test done):
 
 - 2026-12-13: first version (workbench-upgrade tasks 1-2).
 - 2026-12-13: render image and plain runner tested for audio tools; Cloudflare Whisper facts from docs (audio-video-analysis tasks 1 and 10).
-- 2026-12-13: rule added to server INSTRUCTIONS: after any audio/video render run `analyze_media` before delivering (task 9). Not live-tested: music/laughter/applause detection, Worker quota fallback, Worker `before` (compare) param.
+- 2026-12-13: tools-gaps-and-live-tests: wait_seconds, actions progress, image return, sound/compare/fallback live tests, UNSURE words over applause/music (tasks 2-11). Neurons-left not possible; laughter detection weak.: after any audio/video render run `analyze_media` before delivering (task 9). Not live-tested: music/laughter/applause detection, Worker quota fallback, Worker `before` (compare) param.
