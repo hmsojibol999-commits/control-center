@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { compareToScript, editDistance, tokens } from "../compare.js";
+import { compareToScript, crossCheck, editDistance, tokens } from "../compare.js";
 
 const SCRIPT = "Good morning everyone. Today we will look at a simple habit. Small wins add up.";
 const words = (list: string[]) => list.map((t, i) => ({ text: t, start: i * 0.5, end: i * 0.5 + 0.4 }));
@@ -49,7 +49,27 @@ test("one letter off is changed but unsure", () => {
   assert.equal(c.diffs[0].unsure, true);
 });
 
-test("low word confidence makes a changed word unsure", () => {
+test("cross check: second model agrees with a real fault", () => {
+  const c = compareToScript("a simple habit", words(["a", "habit"]));
+  const out = crossCheck(c.diffs, words(["a", "howall", "habit"]));
+  assert.equal(out[0].unsure, false);
+  assert.equal(out[0].second, "agrees");
+});
+
+test("cross check: second model heard the script word, so Whisper may be wrong", () => {
+  const c = compareToScript("a simple habit", words(["a", "habit"]));
+  const out = crossCheck(c.diffs, words(["a", "simple", "habit"]));
+  assert.equal(out[0].unsure, true);
+  assert.equal(out[0].second, "disagrees");
+});
+
+test("cross check: an extra word the second model did not hear is unsure", () => {
+  const heard = ["a", "really", "habit"];
+  const c = compareToScript("a habit", words(heard));
+  const out = crossCheck(c.diffs, words(["a", "habit"]));
+  assert.equal(out[0].unsure, true);
+});
+, () => {
   const heard = [{ text: "a", start: 0, end: 0.2 }, { text: "hack", start: 0.3, end: 0.6, prob: 0.4 }, { text: "now", start: 0.7, end: 1 }];
   const c = compareToScript("a habit now", heard);
   assert.equal(c.diffs[0].unsure, true);

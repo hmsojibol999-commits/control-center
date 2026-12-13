@@ -12,6 +12,7 @@ export interface Diff {
   end?: number;
   unsure: boolean;
   why?: string;
+  second?: "agrees" | "disagrees";   // what the second model (wav2vec2) says about this spot
 }
 export interface Comparison { diffs: Diff[]; scriptWords: number; heardWords: number; matched: number }
 
@@ -36,6 +37,28 @@ export function editDistance(a: string, b: string): number {
     }
   }
   return d[b.length];
+}
+
+/**
+ * Second opinion (task 6). For a fault found by Whisper, look at what the other model family heard within 0.8 s.
+ * Missing/changed: if the second model heard the script word there, the two disagree -> unsure.
+ * Extra: if the second model did not hear that word there, the two disagree -> unsure.
+ * wav2vec2 spells by sound ("every one" for "everyone"), so it is never used to find faults, only to check one.
+ */
+export function crossCheck(diffs: Diff[], second: TWord[], window = 0.8): Diff[] {
+  const near = (at: number, end?: number) =>
+    second.filter((w) => w.end >= at - window && w.start <= (end ?? at) + window).map((w) => norm(w.text)).filter(Boolean);
+  const close = (a: string, b: string) => a === b || editDistance(a, b) / Math.max(a.length, b.length) <= SMALL_SLIP;
+  return diffs.map((d) => {
+    if (d.unsure) return d;
+    const heardNear = near(d.at, d.end);
+    const target = d.type === "extra" ? d.heardWord! : d.scriptWord!;
+    const secondHasIt = heardNear.some((w) => close(w, target));
+    const disagrees = d.type === "extra" ? !secondHasIt : secondHasIt;
+    return disagrees
+      ? { ...d, unsure: true, second: "disagrees", why: "second model heard it differently" }
+      : { ...d, second: "agrees" };
+  });
 }
 
 export function compareToScript(script: string, heard: HeardWord[]): Comparison {
