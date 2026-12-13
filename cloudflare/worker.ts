@@ -5,6 +5,7 @@ import { validateSpec } from "../src/spec.js";
 import { HTML_VOICES, HtmlSpecShape, packHtmlSpec } from "./htmlspec.js";
 import { ImageStore, IMAGE_ID_RE } from "./images.js";
 import { TOOLBOX_DOC } from "./toolbox-doc.js";
+import { LIBS_DOC } from "./toolbox-libs-doc.js";
 import { agentPrompt } from "./agent-prompt.js";
 import { registerRepoTools, rawFile, applyEdits } from "./repo-tools.js";
 import { registerDevTools, runCheck } from "./dev-tools.js";
@@ -266,8 +267,8 @@ function buildServer(env: Env, origin: string): McpServer {
 
   server.registerTool("list_toolbox", {
     description: "How to write HTML for render_html: voice timings, motion helpers, sound effects, images. Read once before writing a video.",
-    inputSchema: {},
-  }, async () => ({ content: [{ type: "text" as const, text: TOOLBOX_DOC }] }));
+    inputSchema: { topic: z.string().optional().describe("libs = optional libraries") },
+  }, async ({ topic }) => ({ content: [{ type: "text" as const, text: topic === "libs" ? LIBS_DOC : TOOLBOX_DOC }] }));
 
   server.registerTool("get_html_prompt", {
     description: "Returns a ready prompt. Give it to any AI agent (ChatGPT, Gemini, another Claude); it will write the HTML page for render_html and show it in one code block with a Copy button (no download).",
