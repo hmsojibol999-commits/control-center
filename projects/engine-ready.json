@@ -4,7 +4,7 @@
  "goal": "Make the video engine ready before any real or big video test. Parts: (1) loudness auto-fix at render time (too quiet, clipping), (2) live-test screenshot and find_asset (never called yet), (3) re-test render_html, make_image, make_video on small samples, (6) let a run pick the :dev render image. Free only. Real/big video tests come LAST in a later project, not here. Work on dev, ship after check.",
  "status": "active",
  "created": "2026-12-13T06:16:24.341Z",
- "updated": "2026-12-13T06:32:46.330Z",
+ "updated": "2026-12-13T06:36:25.510Z",
  "tasks": [
   {
    "id": 1,
@@ -60,7 +60,7 @@
   "Task 6 done: render_html draft (job 498d3d17, edge voice, 2 lines, 1080x1920, 5.4 s) -> wait_render done after ~5 waits; report -15.7 LUFS, TP -1.6; analyze_media: script match 13/13, 0 faults, words timed OK; plain first second flagged blurry UNSURE (expected, blank start); music tag 4.3-5.4 s.",
   "Task 7 done. make_image OK. make_video 1 scene (job 2fb122b4, 4.4 s, after ship b37c54a): -15.4 LUFS, TP -2.4, script 10/10; build used not proven. Music asked but analyze found none (cause not verified)."
  ],
- "next": "Task 8: repo_search docuvideo-render in .github/workflows; let a run pick the :dev image; test with run_command.",
+ "next": "Task 8: inspect .github/workflows + docker/render; add a way to pick the :dev render image (default stays :latest), then test.",
  "last_sha": "c9a729101565e87ecb5c84961e03e23f887050f3",
  "log": [
   "12-13T06:16 auto: commit c9a7291 to dev: make_video: set final loudness to -16 LUFS / -1.5 dBTP like render_html (task 2)",
