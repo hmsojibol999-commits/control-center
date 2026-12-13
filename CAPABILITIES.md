@@ -55,3 +55,4 @@ Not verified yet (no test done):
 
 - 2026-12-13: first version (workbench-upgrade tasks 1-2).
 - 2026-12-13: render image and plain runner tested for audio tools; Cloudflare Whisper facts from docs (audio-video-analysis tasks 1 and 10).
+- 2026-12-13: rule added to server INSTRUCTIONS: after any audio/video render run `analyze_media` before delivering (task 9). Not live-tested: music/laughter/applause detection, Worker quota fallback, Worker `before` (compare) param.

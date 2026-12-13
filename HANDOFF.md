@@ -33,7 +33,7 @@ The lock is in the tools, not in GitHub itself: the repository owner can still e
 
 ## Audio/video check (project `audio-video-analysis`)
 
-`analyze_media` (`cloudflare/analyze-tool.ts`, flow in `src/analyze-flow.ts`) starts `analyze-media.yml` (`scripts/analyze_job.py`: measurements in `scripts/analyze_media.py`, voice in `voice_measures.py`, sound tags in `sound_events.py`). Accuracy test: `scripts/accuracy_run.py <dir>` then `node scripts/accuracy_score.mjs <dir>`. Progress and what is not shipped yet: `project_resume`.
+`analyze_media` (`cloudflare/analyze-tool.ts`, flow in `src/analyze-flow.ts`) starts `analyze-media.yml` (`scripts/analyze_job.py`: measurements in `scripts/analyze_media.py`, voice in `voice_measures.py`, sound tags in `sound_events.py`). Accuracy test: `scripts/accuracy_run.py <dir>` then `node scripts/accuracy_score.mjs <dir>`. Rule (in server INSTRUCTIONS): after any audio/video render, run `analyze_media` with the full 32-hex job_id before delivering; report only what it measured. Modes: zoom (`start`/`end`), compare (`before`). Limits: 20 min file, 8 min compare. Progress and what is not shipped yet: `project_resume`.
 
 ## Token budget (keep Claude's limit for thinking, not plumbing)
 
