@@ -4,7 +4,7 @@
  "goal": "Make video renders much faster and the MP4 much smaller with no visible quality loss. Speed up the CPU path on GitHub runners first; use Kaggle GPU only for very heavy, high-quality jobs where CPU would take far too long. Real video test comes after this project.",
  "status": "active",
  "created": "2026-12-13T07:03:33.307Z",
- "updated": "2026-12-13T08:23:48.723Z",
+ "updated": "2026-12-13T08:29:47.133Z",
  "tasks": [
   {
    "id": 1,
@@ -57,7 +57,7 @@
   "mb probe (4bb717b7): 4 browsers vs 1 = 2.24x (1.18 -> 0.53 s/frame). MB/s and VMAF: crf15 4.99/96.16, 18 3.31/95.33, 20 2.36/94.55, 23 1.37/92.76, 20anim 1.44/94.42 (p1 74 vs 87).",
   "CRF 18 (keep aq-mode=3, no tune): tv2 -41% (VMAF 97.4->96.8, p1 93.3->90.6). tune animation -69% but smooths grain, not chosen (user may opt in). 4 browsers 2.1x on tv2."
  ],
- "next": "913d118 on dev (check PASS). When renders done: compare 8e125019 vs faffd904 and 254db208 vs d254dfe2 (time, MB), analyze_media with before= for seams; then task 5.",
+ "next": "913d118 on dev only (check PASS, not shipped). Renders 8e125019 (run 49086807784) vs faffd904 (741 s, 80.6 MB); 254db208 (run 49086816622) vs d254dfe2 (974 s, 138.5 MB). Check time/MB, seams (analyze_media), then tasks 3,4 done, then 5.",
  "last_sha": "913d118b8828cf892961fa1ac13ea63e658d0ab7",
  "log": [
   "12-13T07:06 auto: render_html job faffd904b0a540038d6afeba143aa7d1",
@@ -74,16 +74,14 @@
  ],
  "notes": [
   "User writes Bangla (also in Latin letters); reply simple, short. No guessing; say 'not verified' when unsure.",
-  "User said START on 2026-12-13; do what you judge best.",
-  "User rule: quality must not drop; size should be much smaller, done in a smart, planned way.",
-  "User rule: GPU (Kaggle) ONLY for heavy work and only to save time. Never keep GPU on; it must stop when the job ends.",
-  "Kaggle GPU for audio still needs the user's yes. Free only: no card, no paid service, no Gemini API.",
-  "Keep 1080p, 60 fps and 2x supersampling unless the user agrees otherwise.",
-  "Measured: 253 s render had 163 s in 'Initialize containers'; 40 s video = 164 MB; final encode is x264 crf 15 slow (scripts/render_html.py ~line 528).",
-  "From code (not measured): up to 8 chunks each runner renders one 10 s chunk with 1 browser on 4 cores (render_stages.py, render_frames).",
-  "Big run 48999082553: frame shards 630-740 s, Chatterbox voice 350-447 s. Separate render jobs already run in parallel.",
-  "Kaggle tested earlier: 30 h GPU weekly, T4 run waited 6+ min in queue; output links public for a day.",
-  "Real video test comes after this project. Work on dev, check before ship.",
-  "End git commit messages with: Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>."
+  "User said START; do what you judge best. Moved to a new session 2026-12-13 ~08:30 UTC (limit 90%): save tokens.",
+  "Quality must not drop; size much smaller, done in a smart, planned way.",
+  "GPU (Kaggle) ONLY for heavy work and only to save time; never leave it on. Audio GPU needs user's yes.",
+  "Free only: no card, no paid service, no Gemini API.",
+  "Keep 1080p, 60 fps, 2x supersampling unless user agrees otherwise.",
+  "Chose crf 18 (-41% heavy video, VMAF 97.4->96.8). Told user option -tune animation (~70% smaller, smoother grain); not chosen unless user asks.",
+  "Probe: 4 browsers = 2.1-2.24x. Container start overhead ~25-40 s per job (task 5). Frames are the main time.",
+  "For long renders: start once, ask user to write 'done', stop.",
+  "Work on dev; check before ship. Commits end: Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>."
  ]
 }
