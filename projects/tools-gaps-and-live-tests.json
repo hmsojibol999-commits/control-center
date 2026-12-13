@@ -4,22 +4,22 @@
  "goal": "Two parts. (A) Fix the GAPS.md items that slowed work: command_result wait option, running-job progress, a way to get an image/file from a run back to Claude, Cloudflare neurons-left check (or say clearly it is not possible). (B) Run the live tests still not proven for analyze_media: music/laughter/applause detection, Cloudflare quota fallback, Worker compare mode (param 'before'). Free only. Work on dev, ship only after check passes. Non-render work first, real renders last.",
  "status": "active",
  "created": "2026-12-13T05:05:34.560Z",
- "updated": "2026-12-13T05:05:39.342Z",
+ "updated": "2026-12-13T05:06:07.165Z",
  "tasks": [
   {
    "id": 1,
    "title": "Read RULES/CAPABILITIES/GAPS; outline command_result, actions, check_render, analyze-flow.ts; short plan per gap, what is feasible for free",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 2,
    "title": "GAP 1: command_result wait_seconds option (server-side wait, capped); unit test; budget green",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 3,
    "title": "GAP 2: running-job progress in actions (job/step status from GitHub jobs API, live log is 404); test on a real run",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 4,
@@ -62,8 +62,10 @@
    "status": "todo"
   }
  ],
- "decisions": [],
- "next": "Find command_result/actions/check_render code with repo_search, outline, write plan",
+ "decisions": [
+  "Plan: G1 wait loop in command_result; G2 actions shows step progress; G3 exec workflow uploads $CLAUDE_OUT images (runs from main: ship before live test); G4 needs CF API token, likely not possible."
+ ],
+ "next": "Edit cloudflare/repo-tools.ts: command_result wait_seconds + actions step progress; check (budget)",
  "last_sha": "71dc5283d73702166f30752849f43c132d864e74",
  "log": [],
  "notes": [
