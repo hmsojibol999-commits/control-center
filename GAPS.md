@@ -14,3 +14,4 @@ Rule for agents: when a missing tool or feature slows you down, add one short li
 - 2026-12-13: render job times need a hand-written curl to the GitHub API; `actions` on a finished run does not show step times.
 - 2026-12-13: untested idea: `render_html.py` launches Chromium with default flags; in a small probe the egl/vulkan flags were about 2x faster than swiftshader flags. Compare with the default flags.
 - A file on the user's phone cannot reach the MCP (already planned: project `later-upload-and-web-testing`).
+- 2026-12-13: after `ship` there is no tool to see when the Cloudflare deploy is live. `project_resume` right after ship (2 tries, about 1 min) still lacked the new PROFILE block, so it could not be verified in the same chat. Hurts: an agent cannot prove a shipped change works.
