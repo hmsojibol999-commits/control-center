@@ -26,6 +26,8 @@ Rule for editing: put a line in A only after a real test (say how and when). Unt
 - Render image used directly (test 2026-12-13, run_command with setup none): `docker pull ghcr.io/hmsojibol999-commits/docuvideo-render:latest` works anonymously; `docker run --rm <image> bash -c '...'` runs there as root. It has ffmpeg 6.1.1 and numpy 2.5.5 but not faster-whisper or librosa. Inside it `pip install faster-whisper librosa scipy soundfile` took 16 s (faster-whisper 1.2.1, librosa 1.0.1) and the `small.en` model 4 s (whole docker step 25 s). Not baked into the image on purpose (the voice stack shares it; version clash not tested).
 - Plain runner, same packages (test 2026-12-13): apt ffmpeg 16 s, pip 22 s, `small.en` download 3.5 s, 4 CPUs, 15 GB RAM.
 
+- `analyze_media` tool (live test 2026-12-13, render a47d2e90, 22.7 s): measurements, images, Cloudflare Whisper transcript with times, script match; an added script word was reported missing and confirmed by the second model. If it answers running, call again with `id`. Not tested live: the fallback when the Cloudflare quota or call fails; long files.
+
 ## B. Documented by earlier work, not re-tested on 2026-12-13
 
 - `render_html` (HTML animation + edge-tts voice, GSAP), `wait_render`, `check_render`, `make_video` (Pixabay + Remotion), `make_image` (Workers AI flux-1-schnell), `list_toolbox`, `list_presets`, sharded render workflow with fallback to the single-runner workflow.
