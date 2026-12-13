@@ -1,0 +1,102 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#070b18;color:#f2f5ff;font-family:'Sora',sans-serif}
+canvas{position:absolute;left:0;top:0}
+.scene{position:absolute;inset:0;z-index:3;display:none}
+.a{position:absolute;box-sizing:border-box}
+.card{background:rgba(20,30,58,.92);border:2px solid #2e4a8f;border-radius:28px;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center}
+#cap{position:absolute;left:160px;right:160px;bottom:54px;z-index:10;text-align:center;font:600 46px 'Manrope',sans-serif;text-shadow:0 3px 14px #000}
+#chip{position:absolute;right:80px;top:64px;z-index:9;padding:14px 30px;border-radius:40px;background:#ffb703;color:#111;font:700 34px 'JetBrains Mono',monospace}
+</style></head><body>
+<div id="root"></div><div id="chip">JOB 7</div><div id="cap"></div>
+<script>
+// Shared system. A scene starts at the VOICE line that begins with its key; missing scenes are skipped (partial tests).
+const $ = (h, p) => { const d = document.createElement('div'); d.innerHTML = h.trim(); const e = d.firstChild; (p || document.getElementById('root')).appendChild(e); return e; };
+const L = (key) => VOICE.findIndex((v) => v.text.startsWith(key));
+const W = (i, word) => { const v = VOICE[i]; if (!v) return 0; const x = v.words.find((w) => w.text.toLowerCase().includes(word)); return x ? x.start : v.start; };
+const DURATION = VOICE.at(-1).end + 1.2;
+const bg = FX.canvas(0), d3c = FX.canvas(1), top_ = FX.canvas(11);
+top_.style.pointerEvents = 'none';
+const SCENES = [];
+function scene(key, style, init) {
+  const i = L(key); if (i < 0) return;
+  const el = $('<div class="scene"></div>');
+  SCENES.push({ i, el, style, at: Math.max(0, VOICE[i].start - 0.25), draw: init(el, i) });
+}
+const pop = (el, t, at, from = 'pop', dur = 0.45) => FX.show(el, t, { at, dur, from });
+
+// S1 hook
+scene('You type one sentence', { style: 'bokeh', base: '#070b18', colors: ['#1d3a8a', '#0e7490', '#7c3aed'] }, (el, i) => {
+  const b = $('<div class="a card" style="left:920px;top:220px;width:860px;height:170px;font-size:44px;padding:20px"></div>', el);
+  const v = $(`<div class="a card" style="left:1130px;top:470px;width:440px;height:280px;border-color:#22d3ee">${FX.icon('play', { size: 150, color: '#22d3ee' })}</div>`, el);
+  const no = [['studio', 'studio', 920], ['editing app', 'editing', 1220], ['powerful computer', 'powerful', 1520]].map(([txt, word, x]) => {
+    const c = $(`<div class="a card" style="left:${x}px;top:420px;width:270px;height:210px;font-size:38px;font-weight:700;padding:14px"><span>${txt}</span></div>`, el);
+    return { c, s: c.querySelector('span'), at: W(i + 2, word) };
+  });
+  const q = $('<div class="a" style="left:880px;top:380px;width:940px;font:800 92px Sora;line-height:1.15">Who is doing<br>the work?</div>', el);
+  FX.sfx(VOICE[i].start, 'typing', .2); FX.sfx(W(i + 1, 'video'), 'reveal', .3);
+  no.forEach((n) => { FX.sfx(n.at, 'pop', .25); FX.sfx(n.at + .35, 'strike', .2); });
+  FX.sfx(W(i + 3, 'who'), 'impact', .3); FX.sfx(W(i + 3, 'job'), 'ding', .3);
+  const phone = [
+    { geo: 'box', scale: [1.25, 2.4, .14], mat: { color: '#27324f', metal: .6, shine: 40 } },
+    { geo: 'box', pos: [0, 0, .16], scale: [1.12, 2.22, .02], mat: { color: '#0b3b8c', emissive: .5 } },
+    { geo: 'box', pos: [0, 2.0, .2], scale: [.35, .07, .02], mat: '#05070f' }];
+  return (t) => {
+    const n = i + 1;
+    b.style.display = t < VOICE[i + 2]?.start ? 'flex' : 'none';
+    FX.typewriter(b, t, VOICE[i].text, { at: VOICE[i].start, cps: 24 });
+    pop(v, t, W(n, 'video'));
+    v.style.display = t < VOICE[i + 2]?.start ? 'flex' : 'none';
+    const s3 = VOICE[i + 2], s4 = VOICE[i + 3];
+    no.forEach((o) => { pop(o.c, t, o.at); FX.strike(o.s, t, { at: o.at + .35, dur: .35, color: '#fb7185' }); o.c.style.display = s3 && t >= s3.start - .1 && (!s4 || t < s4.start - .1) ? 'flex' : 'none'; });
+    pop(q, t, W(i + 3, 'who'), 'up');
+    const k = FX.p(t, 0, VOICE[i + 3]?.end || 8, 'inOut');
+    FX.d3.draw(d3c, t, { camera: { pos: [2.6, .4, 11 - 2.2 * k], target: [2.2, 0, 0], fov: 38 }, lights: [{ dir: [.4, .7, 1], i: 1 }, { dir: [-1, 0, .3], color: '#22d3ee', i: .6 }], ambient: .35,
+      objects: [{ geo: 'box', scale: [.001, .001, .001] }, { geo: ['torus', 48, .03], scale: [3, 3, 3], rot: [90, 0, t * 20], pos: [0, 0, -1.5], mat: { color: '#7c3aed', emissive: .8 } }, ...phone.map((o) => o)].map((o, j) => j < 2 ? o : { ...o, rot: [0, -22 + 30 * k, 0] }) });
+  };
+});
+
+// S2 map
+scene('This is the whole journey', { style: 'grid', base: '#06121f', colors: ['#12406a', '#0ea5a4'] }, (el, i) => {
+  const j = i + 1, k = i + 2;
+  const svg = $('<svg class="a" width="1920" height="1080" viewBox="0 0 1920 1080" style="left:0;top:0"><path d="M270 400 C 450 400 520 270 720 270 S 1000 430 1200 430 S 1470 270 1660 270" fill="none" stroke="#22d3ee" stroke-width="7" stroke-linecap="round"/><circle r="17" fill="#ffb703"/></svg>', el);
+  const path = svg.querySelector('path'), dot = svg.querySelector('circle');
+  const nodes = [['Phone', '', 'chat', 270, 400, 'phone', '', '#38bdf8'], ['Claude', 'the brain', 'sparkles', 720, 270, 'claude', 'brain', '#fb923c'], ['Cloudflare', 'the doorway', 'globe', 1200, 430, 'cloudflare', 'doorway', '#facc15'], ['GitHub', 'the factory', 'bolt', 1660, 270, 'github', 'factory', '#a78bfa']].map(([name, sub, icon, x, y, word, sword, col]) => {
+    const c = $(`<div class="a card" style="left:${x - 160}px;top:${y - 120}px;width:320px;height:240px;border-color:${col}">${FX.icon(icon, { size: 80, color: col })}<div style="font:700 44px Sora;margin-top:10px">${name}</div><div style="font:500 30px Manrope;color:${col};height:40px"></div></div>`, el);
+    const s = c.lastElementChild, at = W(j, word), sat = sword ? W(j, sword) : 0;
+    FX.sfx(at, 'pop', .3); if (sword) FX.sfx(sat, 'click', .2);
+    return { c, s, at, sub, sat };
+  });
+  const page = $('<div class="a" style="left:720px;top:600px;width:480px;height:290px;border-radius:24px;background:#eef2ff;overflow:hidden"><div style="height:54px;background:#64748b"></div><div style="margin:28px;height:34px;width:260px;background:#1e3a8a;border-radius:8px"></div><div style="margin:0 28px;height:100px;background:#38bdf8;border-radius:14px"></div></div>', el);
+  const film = [0, 1, 2, 3].map((n) => $(`<div class="a" style="left:${n < 2 ? 180 + n * 250 : 1260 + (n - 2) * 250}px;top:660px;width:220px;height:140px;border:10px solid #f8fafc;border-radius:12px;background:linear-gradient(${120 + n * 40}deg,#38bdf8,#7c3aed)"></div>`, el));
+  FX.sfx(VOICE[i].start, 'swoosh_up', .25); FX.sfx(W(k, 'web'), 'reveal', .35);
+  film.forEach((_, n) => FX.sfx(W(k, 'video') + n * .12, 'slide', .15));
+  return (t) => {
+    FX.draw(path, t, { at: VOICE[i].start, dur: 1.6 });
+    dot.style.display = t > VOICE[i].start + 1.6 ? '' : 'none';
+    FX.along(dot, path, t, { at: VOICE[i].start + 1.6, dur: Math.max(2, DURATION && (VOICE[k]?.end ?? VOICE[i].end + 6) - VOICE[i].start - 1.6) });
+    nodes.forEach((n) => { pop(n.c, t, n.at); n.s.textContent = t >= n.sat ? n.sub : ''; });
+    pop(page, t, W(k, 'web'), 'zoom', .6);
+    film.forEach((f, n) => pop(f, t, W(k, 'video') + n * .12, n < 2 ? 'left' : 'right'));
+  };
+});
+
+SCENES.sort((a, b) => a.at - b.at);
+SCENES.slice(1).forEach((s) => FX.sfx(s.at, 'whoosh', .3));
+const chip = document.getElementById('chip'), cap = document.getElementById('cap');
+const hook = L('You type one sentence');
+const chipAt = hook >= 0 ? W(hook + 3, 'job') : 0;
+
+function seek(t) {
+  let cur = SCENES[0];
+  SCENES.forEach((s) => { if (t >= s.at) cur = s; });
+  SCENES.forEach((s) => { s.el.style.display = s === cur ? 'block' : 'none'; });
+  d3c.getContext('2d').clearRect(0, 0, d3c.width, d3c.height);
+  FX.background(bg, t, cur.style);
+  cur.draw(t);
+  FX.show(chip, t, { at: chipAt, dur: .4, from: 'right' });
+  let line = 0; VOICE.forEach((v, n) => { if (t >= v.start - .05) line = n; });
+  FX.captions(cap, t, line, { color: '#ffd166' });
+  FX.finish(top_, t, { grain: .03, vignette: .35 });
+}
+</script></body></html>
