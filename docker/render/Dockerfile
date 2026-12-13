@@ -1,6 +1,7 @@
 # Prebuilt render tools so render jobs do not install them every time.
 # Built and pushed by .github/workflows/build-render-image.yml (ghcr.io/<owner>/docuvideo-render).
 # The voice stack (torch, chatterbox) is NOT here: it is large and only the voice shards need it.
+# A separate voice image was tried (2026-12-13): container start 29 -> 64 s, setup 96 -> 56 s, no net gain.
 FROM ubuntu:24.04
 
 ENV DEBIAN_FRONTEND=noninteractive \
