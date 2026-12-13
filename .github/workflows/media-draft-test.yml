@@ -3,7 +3,7 @@ run-name: Media draft test
 
 # Test for project video-editor-engine task 2: can a file be stored as a DRAFT release asset,
 # is it hidden from anonymous users, and which token level can read it back?
-# Prints measurements only. No secrets. Deletes the draft at the end.
+# Prints measurements only. No secrets. Deletes the draft at the end. (rerun 2: media_fetch get fixed)
 on:
   push:
     branches: [dev]

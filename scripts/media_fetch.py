@@ -22,10 +22,10 @@ TOKEN = os.environ.get("GH_TOKEN", "")
 API = "https://api.github.com"
 
 
-def curl(args):
+def curl(args, accept="application/vnd.github+json"):
     if not TOKEN:
         sys.exit("GH_TOKEN is not set")
-    cmd = ["curl", "-fsSL", "-H", f"Authorization: Bearer {TOKEN}", "-H", "Accept: application/vnd.github+json"] + args
+    cmd = ["curl", "-fsSL", "-H", f"Authorization: Bearer {TOKEN}", "-H", f"Accept: {accept}"] + args
     r = subprocess.run(cmd, capture_output=True)
     if r.returncode:
         sys.exit("GitHub request failed: " + r.stderr.decode(errors="replace")[:200])
@@ -70,7 +70,7 @@ def main():
         out.mkdir(parents=True, exist_ok=True)
         for asset in release["assets"]:
             name = Path(asset["name"]).name
-            curl(["-H", "Accept: application/octet-stream", "-o", str(out / name), f"{API}/repos/{REPO}/releases/assets/{asset['id']}"])
+            curl(["-o", str(out / name), f"{API}/repos/{REPO}/releases/assets/{asset['id']}"], accept="application/octet-stream")
             print(f"got {name} ({(out / name).stat().st_size} bytes)")
         if not release["assets"]:
             sys.exit("the draft has no files")
