@@ -4,7 +4,7 @@
  "goal": "Make the video engine ready before any real or big video test. Parts: (1) loudness auto-fix at render time (too quiet, clipping), (2) live-test screenshot and find_asset (never called yet), (3) re-test render_html, make_image, make_video on small samples, (6) let a run pick the :dev render image. Free only. Real/big video tests come LAST in a later project, not here. Work on dev, ship after check.",
  "status": "active",
  "created": "2026-12-13T06:16:24.341Z",
- "updated": "2026-12-13T06:22:30.761Z",
+ "updated": "2026-12-13T06:22:34.849Z",
  "tasks": [
   {
    "id": 1,
@@ -62,7 +62,8 @@
  "last_sha": "c9a729101565e87ecb5c84961e03e23f887050f3",
  "log": [
   "12-13T06:16 auto: commit c9a7291 to dev: make_video: set final loudness to -16 LUFS / -1.5 dBTP like render_html (task 2)",
-  "12-13T06:18 auto: run_command 4e045617: sudo apt-get update -qq >/dev/null 2>&1; sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1"
+  "12-13T06:18 auto: run_command 4e045617: sudo apt-get update -qq >/dev/null 2>&1; sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1",
+  "12-13T06:22 auto: render_html job 498d3d1706374e12b01a5a9a1fbf33a0"
  ],
  "notes": [
   "User writes/dictates Bangla; reply in simple Bangla, short. Project is active: keep going, no extra questions.",
