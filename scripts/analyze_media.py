@@ -20,6 +20,7 @@ SILENCE_DB, SILENCE_MIN = -40, 0.5       # quieter than this for at least this m
 LONG_SILENCE = 1.5                       # a silence this long in the middle is a finding
 EDGE_SILENCE = 1.5                       # same for the start or end (a ~1 s speech tail is normal)
 BLACK_MIN, FREEZE_MIN = 0.3, 1.0
+FREEZE_NOISE = 0.0001                   # 0.001 flagged slow motion graphics on a real render as frozen
 CLIP_LEVEL, CLIP_WINDOW, CLIP_HITS = 0.99, 0.1, 10   # samples >= 99% of full scale, hits per 0.1 s window
 AV_MISMATCH = 0.15
 
@@ -80,7 +81,7 @@ def black_spans(path, duration):
 
 
 def frozen_spans(path, duration):
-    text = frames_of(path, f"freezedetect=n=0.001:d={FREEZE_MIN}")
+    text = frames_of(path, f"freezedetect=n={FREEZE_NOISE}:d={FREEZE_MIN}")
     starts = [float(x) for x in re.findall(r"freeze_start: (-?[\d.]+)", text)]
     ends = [float(x) for x in re.findall(r"freeze_end: (-?[\d.]+)", text)]
     if len(starts) == len(ends) + 1:
