@@ -15,7 +15,9 @@ const $ = (h, p) => { const d = document.createElement('div'); d.innerHTML = h.t
 const L = (key) => VOICE.findIndex((v) => v.text.startsWith(key));
 const W = (i, word) => { const v = VOICE[i]; if (!v) return 0; const x = v.words.find((w) => w.text.toLowerCase().includes(word)); return x ? x.start : v.start; };
 const DURATION = VOICE.at(-1).end + 1.2;
-const bg = FX.canvas(0), d3c = FX.canvas(1), top_ = FX.canvas(11);
+const bg = FX.canvas(0), back = FX.canvas(1), d3c = FX.canvas(1), f = [FX.canvas(6), FX.canvas(6), FX.canvas(6), FX.canvas(6)], top_ = FX.canvas(11);
+// one effect per canvas; a canvas is shown only in frames that use it
+const use = (c) => { c.style.display = ''; return c; };
 top_.style.pointerEvents = 'none';
 const SCENES = [];
 function scene(key, style, init) {
@@ -54,6 +56,12 @@ scene('You type one sentence', { style: 'bokeh', base: '#070b18', colors: ['#1d3
     const s3 = VOICE[i + 2], s4 = VOICE[i + 3];
     no.forEach((o) => { pop(o.c, t, o.at); FX.strike(o.s, t, { at: o.at + .35, dur: .35, color: '#fb7185' }); o.c.style.display = s3 && t >= s3.start - .1 && (!s4 || t < s4.start - .1) ? 'flex' : 'none'; });
     pop(q, t, W(i + 3, 'who'), 'up');
+    FX.glow(q, t, { at: W(i + 3, 'who'), color: '#22d3ee', size: 34, pulse: 1.4 });
+    FX.rays(use(back), t, { at: 0, end: DURATION, x: 1350, y: 260 });
+    FX.flare(use(f[0]), t, { at: W(n, 'video'), dur: 1.1, x: 1350, y: 610, size: 340 });
+    if (s3 && t >= s3.start && (!s4 || t < s4.start)) no.forEach((o, m) => FX.ripple(use(f[m + 1]), t, { at: o.at + .35, x: 1055 + m * 300, y: 525, maxR: 230 }));
+    if (s4 && t >= s4.start) FX.explosion(use(f[1]), t, { at: W(i + 3, 'who'), x: 1340, y: 480, size: 320 });
+    FX.quake(el, t, { at: W(i + 3, 'who'), dur: .5, power: 18 });
     const k = FX.p(t, 0, VOICE[i + 3]?.end || 8, 'inOut');
     FX.d3.draw(d3c, t, { camera: { pos: [2.6, .4, 11 - 2.2 * k], target: [2.2, -.55, 0], fov: 40 }, lights: [{ dir: [.4, .7, 1], i: 1 }, { dir: [-1, 0, .3], color: '#22d3ee', i: .6 }], ambient: .35,
       objects: [{ geo: 'box', scale: [.001, .001, .001] }, { geo: ['torus', 48, .03], scale: [2.6, 2.6, 2.6], rot: [0, t * 20, 0], pos: [0, -2.75, 0], mat: { color: '#7c3aed', emissive: .8 } },
@@ -76,6 +84,7 @@ scene('This is the whole journey', { style: 'grid', base: '#06121f', colors: ['#
   const film = [0, 1, 2, 3].map((n) => $(`<div class="a" style="left:${n < 2 ? 180 + n * 250 : 1260 + (n - 2) * 250}px;top:660px;width:220px;height:140px;border:10px solid #f8fafc;border-radius:12px;background:linear-gradient(${120 + n * 40}deg,#38bdf8,#7c3aed)"></div>`, el));
   const head = $('<div class="a" style="left:0;top:640px;width:1920px;text-align:center;font:800 110px Sora">The whole journey</div>', el);
   FX.sfx(W(i, 'whole'), 'slide', .25);
+  const s0 = VOICE[i].start - .25;
   FX.sfx(VOICE[i].start, 'swoosh_up', .25); FX.sfx(W(k, 'web'), 'reveal', .35);
   film.forEach((_, n) => FX.sfx(W(k, 'video') + n * .12, 'slide', .15));
   return (t) => {
@@ -84,14 +93,87 @@ scene('This is the whole journey', { style: 'grid', base: '#06121f', colors: ['#
     FX.along(dot, path, t, { at: VOICE[i].start + 1.6, dur: Math.max(2, DURATION && (VOICE[k]?.end ?? VOICE[i].end + 6) - VOICE[i].start - 1.6) });
     nodes.forEach((n) => { pop(n.c, t, n.at); n.s.textContent = t >= n.sat ? n.sub : ''; });
     pop(head, t, W(i, 'whole'), 'up');
+    FX.chroma(head, t, { at: W(i, 'whole'), dur: .6, power: 16 });
+    FX.rays(use(back), t, { at: s0, end: DURATION, x: 960, y: -60 });
+    const last = nodes.filter((n) => t >= n.at).pop();
+    if (last) { const x = [270, 720, 1200, 1660][nodes.indexOf(last)], y = [400, 270, 430, 270][nodes.indexOf(last)]; FX.ripple(use(f[0]), t, { at: last.at, x, y, maxR: 300 }); FX.flare(use(f[1]), t, { at: last.at, dur: .8, x, y: y - 60, size: 220 }); }
+    if (VOICE[k]) FX.explosion(use(f[2]), t, { at: W(k, 'web'), x: 960, y: 745, size: 240 });
     head.style.display = VOICE[k] && t >= VOICE[k].start - .1 ? 'none' : '';
     pop(page, t, W(k, 'web'), 'zoom', .6);
     film.forEach((f, n) => pop(f, t, W(k, 'video') + n * .12, n < 2 ? 'left' : 'right'));
   };
 });
 
+// S3 claude + worker
+scene('Claude reads', { style: 'aurora', base: '#0b0a1f', colors: ['#7c2d12', '#4c1d95', '#0f766e'] }, (el, i) => {
+  const n = (d) => i + d, at = (d, w) => W(i + d, w), st = (d) => VOICE[i + d]?.start ?? 1e9;
+  const box = (x, y, w, h, html, col, css = '') => $(`<div class="a card" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;border-color:${col};${css}">${html}</div>`, el);
+  const claude = box(130, 250, 440, 440, `${FX.icon('sparkles', { size: 190, color: '#fb923c' })}<div style="font:800 66px Sora">Claude</div>`, '#fb923c');
+  const idea = box(720, 260, 420, 440, `${FX.icon('bulb', { size: 170, color: '#facc15' })}<div style="font:700 48px Sora">your idea</div>`, '#facc15');
+  const page = box(720, 260, 420, 440, '', '#38bdf8', 'background:#eef2ff');
+  const rows = [0, 1, 2, 3].map((m) => $(`<div style="width:330px;height:76px;margin:10px;border-radius:14px;background:linear-gradient(90deg,#38bdf8,#7c3aed)"></div>`, page));
+  const script = box(1270, 340, 500, 280, `${FX.icon('pencil', { size: 110, color: '#34d399' })}<div style="font:700 50px Sora">the script</div>`, '#34d399');
+  const tool = box(1270, 340, 500, 280, `${FX.icon('bolt', { size: 110, color: '#facc15' })}<div style="font:700 56px Sora">tool · MCP</div>`, '#facc15');
+  const wire = $('<svg class="a" width="1920" height="1080" style="left:0;top:0"><path d="M570 470 C 850 200 1000 760 1270 480" fill="none" stroke="#facc15" stroke-width="9" stroke-linecap="round"/><circle r="20" fill="#fff"/></svg>', el);
+  const worker = box(730, 180, 460, 300, `${FX.icon('globe', { size: 130, color: '#fb923c' })}<div style="font:800 46px Sora">Cloudflare Worker</div>`, '#fb923c');
+  const key = box(180, 520, 440, 200, `<div style="font:700 52px Sora;color:#34d399">secret key</div>`, '#34d399');
+  const bad = box(1300, 520, 440, 200, `<div style="font:700 52px Sora;color:#fb7185">wrong key</div>`, '#fb7185');
+  const steps = ['checks', 'packs', 'passes'].map((w, m) => ({ c: box(330 + m * 450, 600, 360, 170, `<div style="font:800 56px Sora">${w}</div>`, '#38bdf8'), at: at(4, w) }));
+  FX.sfx(at(0, 'reads'), 'pop', .3); FX.sfx(at(0, 'script'), 'write', .3); FX.sfx(at(0, 'page'), 'whoosh_fast', .3); FX.sfx(at(0, 'scene'), 'slide', .2);
+  FX.sfx(at(1, 'tool'), 'zap', .25); FX.sfx(at(2, 'worker'), 'impact', .25); FX.sfx(at(3, 'secret'), 'unlock', .3); FX.sfx(at(3, 'wrong'), 'wrong', .3); FX.sfx(at(3, 'nothing'), 'glass', .3);
+  steps.forEach((s) => FX.sfx(s.at, 'lock', .25));
+  const vis = (e, on) => { e.style.display = on ? 'flex' : 'none'; };
+  return (t) => {
+    const a = t < st(2) - .1, b = t >= st(2) - .1 && t < st(4) - .1, c = t >= st(4) - .1;
+    vis(claude, a); pop(claude, t, at(0, 'claude'), 'left');
+    const flipAt = at(0, 'page');
+    vis(idea, a && t < flipAt + .3); vis(page, a && t >= flipAt); pop(idea, t, at(0, 'idea'), 'zoom'); FX.flip(idea, page, t, { at: flipAt, dur: .7, axis: 'y' });
+    rows.forEach((r, m) => pop(r, t, at(0, 'scene') + m * .14, 'right'));
+    vis(script, a && t < st(1) - .1); pop(script, t, at(0, 'script'), 'right');
+    vis(tool, a && t >= st(1) - .1); pop(tool, t, at(1, 'tool'), 'zoom');
+    wire.style.display = a && t >= st(1) - .1 ? '' : 'none'; wire.style.zIndex = -1;
+    FX.draw(wire.querySelector('path'), t, { at: at(1, 'tool'), dur: .9 });
+    FX.along(wire.querySelector('circle'), wire.querySelector('path'), t, { at: at(1, 'tool') + .9, dur: 1.4 });
+    vis(worker, b || c); pop(worker, t, at(2, 'worker'), 'zoom', .6); FX.glow(worker, t, { at: at(2, 'worker'), color: '#fb923c', size: 40, pulse: 1.2 });
+    vis(key, b); pop(key, t, at(3, 'secret'), 'left'); vis(bad, b && t < at(3, 'nothing')); pop(bad, t, at(3, 'wrong'), 'right'); FX.shake(bad, t, { at: at(3, 'wrong') + .45, dur: .4, power: 16 });
+    steps.forEach((s) => { vis(s.c, c); pop(s.c, t, s.at, 'up'); });
+    if (a) FX.flare(use(f[0]), t, { at: flipAt, dur: 1, x: 930, y: 480, size: 420 });
+    if (a && t >= st(1)) FX.lightning(use(f[1]), t, { at: at(1, 'tool'), dur: .5, x: 1520, seed: 4 });
+    if (b) { FX.smoke(use(back), t, { at: st(2), end: st(4), x: 960, y: 1000, width: 900, count: 26, size: 120, color: '#64748b' }); FX.ripple(use(f[2]), t, { at: at(2, 'worker'), x: 960, y: 330, maxR: 520 }); FX.shatter(use(f[3]), t, { at: at(3, 'nothing'), x: 1300, y: 520, w: 440, h: 200, cols: 8, rows: 4, colors: ['251,113,133', '190,24,93'] }); }
+    if (c) { FX.explosion(use(f[0]), t, { at: at(4, 'passes'), x: 1430, y: 685, size: 260 }); const cube = FX.p(t, at(4, 'packs'), .8, 'inOut');
+      FX.d3.draw(d3c, t, { camera: { pos: [0, 0, 12], target: [0, 0, 0], fov: 40 }, lights: [{ dir: [.5, .8, 1], i: 1 }], ambient: .4,
+        objects: [{ geo: 'box', pos: [-5.6 + 11.2 * FX.p(t, at(4, 'passes'), 1.4, 'inOut'), 1.3, 0], rot: [t * 40, t * 60, 0], scale: [1.5 - .8 * cube, 1.5 - .8 * cube, 1.5 - .8 * cube], mat: { color: '#f59e0b', metal: .5, shine: 50, edge: '#fff7ed' } }] }); }
+  };
+});
+
+// S4 factory
+scene('GitHub Actions receives', { style: 'grid', base: '#0a0718', colors: ['#312e81', '#a78bfa'] }, (el, i) => {
+  const at = (d, w) => W(i + d, w), st = (d) => VOICE[i + d]?.start ?? 1e9;
+  const title = $('<div class="a" style="left:0;top:80px;width:1920px;text-align:center;font:800 90px Sora">GitHub Actions</div>', el);
+  const free = $('<div class="a" style="left:0;top:700px;width:1920px;text-align:center;font:800 150px Sora;color:#34d399">free</div>', el);
+  const lanes = [0, 1, 2, 3, 4, 5].map((m) => { const l = $(`<div class="a" style="left:360px;top:${560 + m * 56}px;width:1200px;height:34px;border-radius:17px;background:#1e1b4b"><div style="height:34px;width:0;border-radius:17px;background:linear-gradient(90deg,#22d3ee,#a78bfa)"></div></div>`, el); return { l, bar: l.firstChild }; });
+  FX.sfx(at(0, 'github'), 'slide', .3); FX.sfx(at(0, 'machines'), 'power_up', .3); FX.sfx(at(1, 'disappear'), 'teleport', .3); FX.sfx(at(1, 'free'), 'tada', .25); FX.sfx(at(2, 'split'), 'whoosh_long', .3);
+  lanes.forEach((_, m) => FX.sfx(at(2, 'many') + m * .12, 'fill', .12));
+  const blocks = (t) => { const out = []; for (let m = 0; m < 8; m++) { const col = m % 4, row = m >> 2, inn = FX.p(t, at(0, 'machines') + m * .1, .6, 'back'), gone = FX.p(t, at(1, 'disappear') + m * .06, .5, 'in'), back_ = FX.p(t, at(2, 'split') + m * .08, .6, 'out');
+    const o = Math.min(1, inn) * (1 - gone + gone * back_); if (o <= .02) continue;
+    const x = -4.5 + col * 3, y = .9 - row * 1.9 + (1 - inn) * 6, z = -row * 1.2;
+    out.push({ geo: 'box', pos: [x, y, z], scale: [1.05, .7, .8], rot: [0, 18 * Math.sin(t * .7 + m), 0], opacity: o, mat: { color: '#3730a3', metal: .6, shine: 40, edge: '#a5b4fc' } });
+    for (let q = 0; q < 3; q++) out.push({ geo: 'sphere', pos: [x - .55 + q * .35, y - .3, z + 1.1], scale: [.09, .09, .09], opacity: o, mat: { color: Math.sin(t * 9 + m * 3 + q * 2) > 0 ? '#4ade80' : '#14532d', emissive: 1 } }); } return out; };
+  return (t) => {
+    pop(title, t, at(0, 'github'), 'down'); FX.glow(title, t, { at: at(0, 'github'), color: '#a78bfa', size: 36 });
+    const split = t >= st(2) - .1;
+    pop(free, t, at(1, 'free'), 'pop'); free.style.display = t >= at(1, 'free') && !split ? '' : 'none';
+    lanes.forEach((o, m) => { o.l.style.display = split ? '' : 'none'; pop(o.l, t, at(2, 'split') + m * .12, 'left'); o.bar.style.width = (1200 * FX.p(t, at(2, 'many') + m * .12, 2.2 + FX.rand(m) * 1.2, 'inOut')) + 'px'; });
+    FX.d3.draw(d3c, t, { camera: { pos: [3 * Math.sin((t - st(0)) * .25), 1.2, split ? 17 : 13], target: [0, split ? -2 : 0, 0], fov: 42 }, lights: [{ dir: [.4, .8, 1], i: 1 }, { dir: [-1, .2, .4], color: '#22d3ee', i: .7 }], ambient: .35, objects: blocks(t) });
+    FX.rain(use(back), t, { at: st(0), end: DURATION, angle: 0 });
+    FX.confetti(use(f[0]), t, { at: at(1, 'free'), x: 960, y: 760, count: 140 });
+    FX.flare(use(f[1]), t, { at: at(0, 'machines'), dur: 1.1, x: 960, y: 430, size: 500 });
+    FX.ripple(use(f[2]), t, { at: at(1, 'disappear'), x: 960, y: 450, maxR: 800 });
+  };
+});
+
 SCENES.sort((a, b) => a.at - b.at);
-SCENES.slice(1).forEach((s) => FX.sfx(s.at, 'whoosh', .3));
+const curtains = SCENES.slice(1).map((s) => { FX.sfx(s.at - .25, 'whoosh', .3); const c = $('<div class="a" style="left:0;top:0;width:1920px;height:1080px;z-index:8;display:none"></div>'); return { c, at: s.at - .3 }; });
 const chip = document.getElementById('chip'), cap = document.getElementById('cap');
 const hook = L('You type one sentence');
 const chipAt = hook >= 0 ? W(hook + 3, 'job') : 0;
@@ -100,7 +182,9 @@ function seek(t) {
   let cur = SCENES[0];
   SCENES.forEach((s) => { if (t >= s.at) cur = s; });
   SCENES.forEach((s) => { s.el.style.display = s === cur ? 'block' : 'none'; });
+  [back, ...f].forEach((c) => { c.getContext('2d').clearRect(0, 0, c.width, c.height); c.style.display = 'none'; });
   d3c.getContext('2d').clearRect(0, 0, d3c.width, d3c.height);
+  curtains.forEach((k, m) => { const on = t >= k.at && t < k.at + .6; k.c.style.display = on ? '' : 'none'; if (on) FX.curtain(k.c, t, { at: k.at, dur: .6, dir: m % 2 ? 'up' : 'left', color: '#22d3ee' }); });
   FX.background(bg, t, cur.style);
   cur.draw(t);
   FX.show(chip, t, { at: chipAt, dur: .4, from: 'right' });
