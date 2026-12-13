@@ -4,7 +4,7 @@
  "goal": "A professional long explainer video (English voice) showing how the whole setup works in the backend: phone + Claude AI, Cloudflare Worker, GitHub repo/Actions/Releases/Pages, Kaggle, voice/image/analysis services: who calls what and how they connect. Told with motion graphics, maps/routes, 3D and pictures, using all of the engine's features.",
  "status": "active",
  "created": "2026-12-13T12:16:55.706Z",
- "updated": "2026-12-13T12:52:17.045Z",
+ "updated": "2026-12-13T12:54:55.408Z",
  "tasks": [
   {
    "id": 1,
@@ -56,9 +56,10 @@
   "S1-S6 written in video.html (948da35). S1-S4 previewed. S5,S6 preview job c214cc3e5b8b48f4a3555df2293a41f8 pending.",
   "S1-S6 built and preview-checked with edge voice, no page errors on S5/S6; S1/S2 last seen in job 9bd4dbb8. Last small fix not re-previewed.",
   "All 10 scenes written (2c67dd5); 2 AI pictures in ASSETS.json (URLs expire about 7 days after 2026-12-13). S7-S10 preview job 672a19d62300431ab3dc6e571194bbf0 pending.",
-  "Full draft (all 44 lines, edge voice, draft:true) started: job c7cc0b8889bb4ce59c15cec63d881a37, commit 6c838e1."
+  "Full draft (all 44 lines, edge voice, draft:true) started: job c7cc0b8889bb4ce59c15cec63d881a37, commit 6c838e1.",
+  "User: will watch only the FINAL video once. Agent checks the draft itself, fixes, then does the final render."
  ],
- "next": "User writes 'done' -> check_render c7cc0b8889bb4ce59c15cec63d881a37, run analyze_media (full id), give link, collect feedback. S8 picture and S10 charts/fire frames not yet seen.",
+ "next": "Check draft job c7cc0b8889bb4ce59c15cec63d881a37 myself (check_render, analyze_media, preview frames), fix, then final render.",
  "last_sha": "6c838e13173f6e11ecabb78d04bc653ec56b0e2f",
  "log": [
   "12-13T12:17 auto: commit ad88eec to dev: docs: engine-explainer-video verified call map, script draft v1 and storyboard",
