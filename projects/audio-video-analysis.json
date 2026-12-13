@@ -2,14 +2,14 @@
  "slug": "audio-video-analysis",
  "name": "audio-video-analysis",
  "goal": "PLAN SAVED, NOT STARTED (start only when the user says so). Give the agent a reliable way to check English audio and video by itself: transcript with word times, script match, exact sound measurements, frame and picture checks, with a clear 'unsure' flag instead of guesses. Free only, inside this MCP/repo (video_generator). Work on dev, ship only after check passes.",
- "status": "paused",
+ "status": "active",
  "created": "2026-12-13T02:29:07.109Z",
- "updated": "2026-12-13T02:36:23.165Z",
+ "updated": "2026-12-13T02:37:06.393Z",
  "tasks": [
   {
    "id": 1,
    "title": "Read first: CAPABILITIES.md, render report code, faster-whisper use in scripts/voice_chatterbox.py; confirm CF Whisper input size limit and free quota from official docs",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 2,
@@ -54,7 +54,7 @@
   {
    "id": 10,
    "title": "10. Check the runner and render image for ffmpeg, ffprobe, faster-whisper, librosa; pick where analysis runs; add missing parts (do together with task 1)",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 11,
@@ -100,10 +100,11 @@
  "decisions": [
   "User asked to add every missing item to the project. Tasks 10-18 are added; analyze_media tool, silence/clipping/black/frozen checks, transcript, script match and job_id/url input were already in tasks 3-7."
  ],
- "next": "Not started. When the user says 'project start', begin coding at task 1 at once, no more questions. Order: 1+10, 2, 3, 4, 5, 6, 11-16, 7, 17, 8+18, and task 9 (rules, docs, ship) last.",
+ "next": "Task 1+10: read files (done: CAPABILITIES.md, audio_report, faster-whisper in voice_chatterbox.py), confirm Cloudflare Whisper limits from official docs, check runner/render image tools with run_command.",
  "last_sha": "b7e0b4455ef0e35d397652d86032743fc7692be3",
  "log": [
-  "12-13T02:36 Plan extended 9 to 18 tasks at the user's request. No code yet."
+  "12-13T02:36 Plan extended 9 to 18 tasks at the user's request. No code yet.",
+  "12-13T02:37 Project started by the user. Working on tasks 1 and 10."
  ],
  "notes": [
   "User writes/dictates Bangla; reply in simple Bangla. Plan saved; DO NOT start until the user says 'project start' (or start).",
