@@ -1,4 +1,4 @@
-"""Stages of the sharded render: python scripts/render_stages.py plan | voice K | timeline | frames K N | final
+"""Stages of the sharded render: python scripts/render_stages.py plan | cached K | voice K | timeline | frames K N | final
 
 The sharded workflow (.github/workflows/render-html-sharded.yml) spreads the slow work over many runners:
 Chatterbox voice lines and 10 s video chunks. Every stage reads the same HTML_PAYLOAD as render_html.py and
@@ -82,6 +82,28 @@ def stage_plan():
     set_output("chatterbox", "true" if any(is_chatterbox(spec, l) for l in lines) else "false")
 
 
+def chatterbox_job(cb, spec, i):
+    """(text, role, rate) of line i, exactly as it is spoken and cached."""
+    lines = spec["voiceover"]
+    line = lines[i]
+    role = line.get("style") or cb.pick_role(line["text"], i, len(lines))
+    line_rate = line.get("rate")
+    return line["text"], role, int(spec.get("rate", 0) if line_rate is None else line_rate)
+
+
+def stage_cached(k):
+    """Is the voice stack needed for this shard? Not when every Chatterbox line is already in the cache."""
+    spec = load()
+    mine = json.loads((OUT / "plan.json").read_text(encoding="utf-8"))["shards"][k]
+    missing = 0
+    for i in mine:
+        if is_chatterbox(spec, spec["voiceover"][i]):
+            import voice_chatterbox as cb
+            key = cb._cache_key(*chatterbox_job(cb, spec, i))
+            missing += not all((cb._cache_dir() / f"{key}{ext}").exists() for ext in (".wav", ".json"))
+    set_output("install", "true" if missing else "false")
+
+
 def stage_voice(k):
     spec = load()
     lines = spec["voiceover"]
@@ -97,11 +119,7 @@ def stage_voice(k):
         before = {p.name for p in cache.iterdir()}
         jobs = []
         for i in cb_lines:
-            line = lines[i]
-            role = line.get("style") or cb.pick_role(line["text"], i, len(lines))
-            line_rate = line.get("rate")
-            jobs.append((line["text"], role, int(rate if line_rate is None else line_rate),
-                         folder / "voice" / f"voice{i:03d}.wav"))
+            jobs.append((*chatterbox_job(cb, spec, i), folder / "voice" / f"voice{i:03d}.wav"))
         words, notes = cb.synthesize(jobs, log=lambda m: print(m, flush=True))
         for i, job, w in zip(cb_lines, jobs, words):
             meta[str(i)] = {"kind": "cb", "path": f"voice/voice{i:03d}.wav", "words": w}
@@ -190,8 +208,9 @@ def stage_timeline():
         sys.exit("Voice-over makes the video longer than the limit")
     frames = round(total * fps)
     total = frames / fps
-    chunks = math.ceil(frames / (fps * 10))
-    shards = max(1, min(MAX_FRAME_SHARDS, chunks))
+    chunks = math.ceil(frames / int(fps * rh.CHUNK_SECONDS))
+    # one runner per 10 s of video; each gets several chunks and renders them side by side
+    shards = max(1, min(MAX_FRAME_SHARDS, math.ceil(frames / (fps * 10))))
 
     report = [f"duration={total:.2f}s"]
     report += [f"voice[{i}] {v['start']:.2f}-{v['end']:.2f}s words={len(v['words'])}" for i, v in enumerate(timings)]
@@ -284,6 +303,8 @@ if __name__ == "__main__":
     stage = sys.argv[1] if len(sys.argv) > 1 else ""
     if stage == "plan":
         stage_plan()
+    elif stage == "cached":
+        stage_cached(int(sys.argv[2]))
     elif stage == "voice":
         stage_voice(int(sys.argv[2]))
     elif stage == "timeline":
@@ -293,4 +314,4 @@ if __name__ == "__main__":
     elif stage == "final":
         stage_final()
     else:
-        sys.exit("usage: render_stages.py plan | voice K | timeline | frames K N | final")
+        sys.exit("usage: render_stages.py plan | cached K | voice K | timeline | frames K N | final")

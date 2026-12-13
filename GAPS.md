@@ -9,4 +9,8 @@ Rule for agents: when a missing tool or feature slows you down, add one short li
 - Cloudflare docs give no maximum request size for whisper-large-v3-turbo (tutorial only chunks audio). The real limit has to be found by a test.
 - 2026-12-13: `screenshot` of a video HTML that needs VOICE (e.g. voice-sample.html) fails, because only the render engine injects VOICE; so such pages cannot be checked by screenshot.
 - Hugging Face downloads run without a token (warning seen on the runner); heavy use may hit rate limits.
+- 2026-12-13: `run_command` cannot push `.github/workflows/` changes (commit fails without the reason shown).
+- 2026-12-13: no tool to cancel a queued Kaggle kernel.
+- 2026-12-13: render job times need a hand-written curl to the GitHub API; `actions` on a finished run does not show step times.
+- 2026-12-13: untested idea: `render_html.py` launches Chromium with default flags; in a small probe the egl/vulkan flags were about 2x faster than swiftshader flags. Compare with the default flags.
 - A file on the user's phone cannot reach the MCP (already planned: project `later-upload-and-web-testing`).

@@ -22,6 +22,14 @@ The lock is in the tools, not in GitHub itself: the repository owner can still e
 - `make_video` (stock footage from Pixabay, Kokoro voice, Remotion).
 - Engine v3 (project `engine-fx-upgrade`): `FX.lineChart`, `FX.pie`, `FX.donut`, `FX.parallax`, `FX.snow`, `FX.fire`, `FX.smoke`, `FX.flip`, `FX.chroma`, `FX.motionBlur`, `FX.morph` in `scripts/toolbox.js`, documented in `cloudflare/toolbox-doc.ts`. Proof: Test Video 2 (see project log).
 
+## Sharded render: what keeps it fast (`render-html-sharded.yml`)
+
+- CRF 18, 2.5 s frame chunks so every runner core works.
+- The plan job runs without the render container.
+- One voice shard: the timeline job speaks the lines. One frame shard (up to 10 s): it also renders and joins.
+- `render_stages.py cached K` installs the voice stack only when a line is not in the cache.
+- Kaggle GPU rendering (tasks 7-8) is paused; nothing uses the GPU.
+
 ## Workbench (2026-12-13)
 
 - `screenshot`: url or repo HTML to jpg (`screenshot.yml` + `scripts/screenshot.py`).
