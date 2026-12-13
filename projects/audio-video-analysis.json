@@ -4,7 +4,7 @@
  "goal": "PLAN SAVED, NOT STARTED (start only when the user says so). Give the agent a reliable way to check English audio and video by itself: transcript with word times, script match, exact sound measurements, frame and picture checks, with a clear 'unsure' flag instead of guesses. Free only, inside this MCP/repo (video_generator). Work on dev, ship only after check passes.",
  "status": "active",
  "created": "2026-12-13T02:29:07.109Z",
- "updated": "2026-12-13T02:50:52.048Z",
+ "updated": "2026-12-13T02:55:01.587Z",
  "tasks": [
   {
    "id": 1,
@@ -14,7 +14,7 @@
   {
    "id": 2,
    "title": "Test fixtures: from one of our renders make copies with known faults (word cut, extra word, long silence, clipping, black part, frozen frame) with an answer list",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 3,
@@ -102,9 +102,10 @@
   "CF docs verified: whisper-large-v3-turbo returns segments[].words start/end, avg_logprob, no_speech_prob. Free 10,000 neurons/day (shared with flux), 46.63 neurons/min = ~214 min/day. No hard size in docs: chunk and test. Render image lacks faster-whisper/librosa.",
   "Plain-runner test passed: apt ffmpeg 16s, pip faster-whisper+librosa 22s, small.en 3.5s. Plan: run analysis inside the render image (has ffmpeg) and pip install audio packages at start; do NOT bake them in the shared image (could clash with voice stack). Testing inside image.",
   "Analysis runs in the render image (docker run via run_command); pip installs faster-whisper/librosa/scipy/soundfile at start (16 s), small.en 4 s; not baked into image. CF Whisper max request size unknown: chunk and test in task 4. RULES.md added (906241f, CI green).",
-  "Fixture verify uses silence d=1.5 (same as LONG_SILENCE in analyze_media) because base speech has natural 1.1 s pauses; freeze inside a black span counts as the same fault."
+  "Fixture verify uses silence d=1.5 (same as LONG_SILENCE in analyze_media) because base speech has natural 1.1 s pauses; freeze inside a black span counts as the same fault.",
+  "Fixtures verified: all 9 files OK with plain ffmpeg detectors (job 4b199254, commit 0277935)."
  ],
- "next": "Read command_result 4b199254815a47918f8db074ae624c05 (make_fixtures re-run, 0277935). All OK -> task 2 done; then test scripts/analyze_media.py on the fixtures (task 3).",
+ "next": "Task 3: run scripts/analyze_media.py on each fixture in the render image (generate fixtures to /tmp/fx first), compare findings with answers.json, fix mismatches, then mark done.",
  "last_sha": "0277935d69649c05826096ebc4263056fa33f53c",
  "log": [
   "12-13T02:36 Plan extended 9 to 18 tasks at the user's request. No code yet.",
