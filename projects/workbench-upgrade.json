@@ -4,7 +4,7 @@
  "goal": "Turn the DocuVideo MCP into a strong free all-in-one workbench for building videos, websites, 3D models and apps from a phone, with no credit card and no second connector. Make it faster (cache, Docker image, render ref), more visible (full logs, screenshot tool), able to publish (GitHub Pages) and richer (Blender, rembg, free asset APIs, docs lookup, optional Kaggle GPU). Also keep a verified CAPABILITIES.md so new agents trust what exists, and a safety net so work survives any session or limit cutoff. Everything lives in this repo (video_generator), on dev, shipped to main only after check passes. PLANNING ONLY until the user says start: do not write code before that.",
  "status": "active",
  "created": "2026-12-12T18:04:01.968Z",
- "updated": "2026-12-13T01:21:25.661Z",
+ "updated": "2026-12-13T01:36:09.959Z",
  "tasks": [
   {
    "id": 1,
@@ -74,7 +74,7 @@
   {
    "id": 14,
    "title": "Optional, last: Kaggle GPU job runner (needs the user's Kaggle token); verify free quota and API before building",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 15,
@@ -119,9 +119,10 @@
   "rembg on demand works (run 8f0bfdc1: install 18 s, total ~70 s, dog fur clean; checked by eye). ddb7a65.",
   "find_asset shipped (9f9300f), search code tested live. Task 13 skipped on purpose: Claude already has web search, no docs tool added. Budget raised to 19500.",
   "screenshot tool live OK. find_asset icon/model OK; photo: Openverse 429 from Worker, adding Wikimedia Commons CC0 fallback.",
-  "Final tests OK: engine_ref=dev preview render 49050291318, Commons photo fallback live, npm cache seen earlier. Docs refreshed, shipped e3cbdb0."
+  "Final tests OK: engine_ref=dev preview render 49050291318, Commons photo fallback live, npm cache seen earlier. Docs refreshed, shipped e3cbdb0.",
+  "Kaggle: use official CLI in an Actions workflow (has `kaggle quota`, --acc); token as GitHub Actions secret. Token pasted in chat by user: must be revoked and replaced."
  ],
- "next": "Task 14 Kaggle: user adds Cloudflare secrets KAGGLE_API_TOKEN (KGAT_) and KAGGLE_USERNAME, never in chat. Then build worker kaggle tool, verify quota/API with real run. Then 18.",
+ "next": "After user adds repo secrets KAGGLE_API_TOKEN (new) + KAGGLE_USERNAME: build kaggle workflow + tool (quota GPU/TPU/AI, run CPU/GPU script, get output), test, ship.",
  "last_sha": "8b20bd0439c37372b66edb15f104a7f9fdb24405",
  "log": [
   "12-12T18:16 auto: commit e906bc1 to dev: render image: add libatomic1 (Playwright's bundled node needs it)",
