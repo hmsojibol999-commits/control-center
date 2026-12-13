@@ -4,7 +4,7 @@
  "goal": "Make video renders much faster and the MP4 much smaller with no visible quality loss. Speed up the CPU path on GitHub runners first; use Kaggle GPU only for very heavy, high-quality jobs where CPU would take far too long. Real video test comes after this project.",
  "status": "active",
  "created": "2026-12-13T07:03:33.307Z",
- "updated": "2026-12-13T09:47:35.550Z",
+ "updated": "2026-12-13T09:47:38.069Z",
  "tasks": [
   {
    "id": 1,
@@ -74,7 +74,8 @@
   "12-13T08:23 Verify renders: 8e125019c7134397a68cbdbd8a438f47, 254db208cbf24964a8fb8155cc590d26",
   "12-13T09:43 auto: run_command eca56792: for r in 49086807784 49086816622; do echo \"== $r\"; curl -sf -H \"Authorization: Bearer ${GITHUB_TOKEN",
   "12-13T09:44 auto: run_command 2f11a574: set -e",
-  "12-13T09:45 auto: run_command 1b708560: tags=$(git ls-remote --tags origin | sed 's#.*refs/tags/##')"
+  "12-13T09:45 auto: run_command 1b708560: tags=$(git ls-remote --tags origin | sed 's#.*refs/tags/##')",
+  "12-13T09:47 auto: run_command 1d421f05: ls .github/workflows; wc -l .github/workflows/*render*; cat .github/workflows/*render*.yml | head -c"
  ],
  "notes": [
   "User writes Bangla (also in Latin letters); reply simple, short. No guessing; say 'not verified' when unsure.",
