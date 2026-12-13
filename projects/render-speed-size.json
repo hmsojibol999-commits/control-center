@@ -4,7 +4,7 @@
  "goal": "Make video renders much faster and the MP4 much smaller with no visible quality loss. Speed up the CPU path on GitHub runners first; use Kaggle GPU only for very heavy, high-quality jobs where CPU would take far too long. Real video test comes after this project.",
  "status": "active",
  "created": "2026-12-13T07:03:33.307Z",
- "updated": "2026-12-13T10:51:13.149Z",
+ "updated": "2026-12-13T10:51:50.628Z",
  "tasks": [
   {
    "id": 1,
@@ -64,9 +64,10 @@
   "Voice image tried and reverted (974b4c6): init 29->64 s, setup 96->56 s, total 252->268 s (one run each). No gain.",
   "Cache reuse works (b5d9ffee slowest 0s). 43d7e51: voice stack installed only if a line is missing (check PASS). Renders not verified yet.",
   "Task 6 verified: cached line total 115 s (voice install skipped) vs 252-268; new line 287 s, installs and speaks fine (9/9 words). Multi voice-shard balance NOT measured.",
-  "dc9eae3: scripts/kaggle_gpu_probe.py pushed to Kaggle, slug dv-7888fef9ad74 (GPU T4, ends by itself)."
+  "dc9eae3: scripts/kaggle_gpu_probe.py pushed to Kaggle, slug dv-7888fef9ad74 (GPU T4, ends by itself).",
+  "CPU probe (one run each): GitHub EPYC 9V45 s/frame 1.13 swiftshader, 0.55 egl/vulkan flags; Kaggle CPU 1.78/1.16/0.83. GitHub 1.5-2x faster. GPU run dv-7888fef9ad74 queued 20+ min."
  ],
- "next": "kaggle action=status slug=dv-7888fef9ad74: read renderer + s_per_frame for cpu/egl/vulkan, queue wait; decide tasks 7-8. Then task 9 (table, check, ship, docs incl. GAPS: run_command cannot push workflow files).",
+ "next": "Check dv-7888fef9ad74 once; if still queued or no GPU renderer, close 7 as not worth it, skip 8, do task 9. Idea to test (not verified): render_html launches Chromium with default flags; egl/vulkan flags were 2x faster than swiftshader flags.",
  "last_sha": "dc9eae3f5c87c930e0cadedc17ba16fcb8d5dc61",
  "log": [
   "12-13T07:06 auto: render_html job faffd904b0a540038d6afeba143aa7d1",
