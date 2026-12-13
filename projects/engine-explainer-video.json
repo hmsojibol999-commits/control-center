@@ -4,22 +4,22 @@
  "goal": "A professional long explainer video (English voice) showing how the whole setup works in the backend: phone + Claude AI, Cloudflare Worker, GitHub repo/Actions/Releases/Pages, Kaggle, voice/image/analysis services: who calls what and how they connect. Told with motion graphics, maps/routes, 3D and pictures, using all of the engine's features.",
  "status": "active",
  "created": "2026-12-13T12:16:55.706Z",
- "updated": "2026-12-13T12:17:52.175Z",
+ "updated": "2026-12-13T12:17:54.021Z",
  "tasks": [
   {
    "id": 1,
    "title": "Read the backend code and list the verified call flows",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": 2,
    "title": "List every engine feature (toolbox) and map each to a scene",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 3,
    "title": "Write the English script + storyboard and get the user's OK",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 4,
@@ -47,22 +47,22 @@
    "status": "todo"
   }
  ],
- "decisions": [],
- "next": "Read the backend code and list the verified call flows",
- "last_sha": "15b186e89066cda9dfe5a5acaa8820ccf2ff72af",
+ "decisions": [
+  "Script v1 + storyboard with all features mapped: videos/engine-explainer/SCRIPT.md (dev). Landscape, about 5 min."
+ ],
+ "next": "Wait for user's OK on the script; then assets (task 4) and HTML scenes (task 5).",
+ "last_sha": "ad88eecbd1eb57bcc51e6b27cdeeb8afedc59c27",
  "log": [
   "12-13T12:17 auto: commit ad88eec to dev: docs: engine-explainer-video verified call map, script draft v1 and storyboard"
  ],
  "notes": [
   "User writes Bangla (also Latin letters); reply simple, short. No guessing; say 'not verified'.",
-  "Topic: whole setup workflow backend: who calls what (GitHub, Kaggle, Cloudflare, Claude etc.), how they connect, all background work, via motion graphics and nice maps/routes.",
-  "Use ALL engine power (every feature, motion, 3D, pictures) so user sees what the engine can do; professional, perfect script.",
-  "No length limit: as long as the script needs. English voice.",
-  "User did not know orientation; agent chose landscape 16:9 (told user).",
-  "May not fit one session: keep project state saved after each step.",
-  "Free only: no card, no paid service, no Gemini API.",
-  "GPU (Kaggle) work paused by user; GPU on audio needs user's yes.",
-  "Keep 1080p 60 fps quality. Long renders: start once, ask user to write 'done', stop.",
-  "Older project real-video-test is replaced by this one."
+  "Topic: whole setup backend (who calls what, how connected) with motion graphics, maps/routes, 3D, pictures.",
+  "Use ALL engine power so user sees it; professional. No length limit. English voice. Landscape 16:9 (agent chose, told user).",
+  "Script v1 sent for approval: videos/engine-explainer/SCRIPT.md. Do not build visuals before OK.",
+  "Free only; no Gemini API. GPU/Kaggle work paused; GPU on audio needs user's yes.",
+  "Keep 1080p 60 fps. Long renders: start once, ask user to write 'done', stop.",
+  "Risk: analyze_media 400 MB limit; 5 min 1080p60 may exceed it (see SCRIPT.md).",
+  "Replaces old project real-video-test."
  ]
 }
