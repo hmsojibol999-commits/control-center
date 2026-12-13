@@ -2,9 +2,9 @@
  "slug": "tools-gaps-and-live-tests",
  "name": "tools-gaps-and-live-tests",
  "goal": "Two parts. (A) Fix the GAPS.md items that slowed work: command_result wait option, running-job progress, a way to get an image/file from a run back to Claude, Cloudflare neurons-left check (or say clearly it is not possible). (B) Run the live tests still not proven for analyze_media: music/laughter/applause detection, Cloudflare quota fallback, Worker compare mode (param 'before'). Free only. Work on dev, ship only after check passes. Non-render work first, real renders last.",
- "status": "active",
+ "status": "done",
  "created": "2026-12-13T05:05:34.560Z",
- "updated": "2026-12-13T06:01:20.743Z",
+ "updated": "2026-12-13T06:01:25.566Z",
  "tasks": [
   {
    "id": 1,
@@ -59,7 +59,7 @@
   {
    "id": 11,
    "title": "Update CAPABILITIES.md A (only proven lines, how/when) and C (failures); HANDOFF.md if flow changed; final ship; tell user to refresh connector",
-   "status": "doing"
+   "status": "done"
   }
  ],
  "decisions": [
@@ -73,10 +73,11 @@
   "Task 9: added #nocf url switch (analyze-tool.ts): fake quota error replaces Cloudflare call so fallback runs. Shipped main 7ba44d3 (with docs 01fd972). Live test pending after deploy.",
   "Task 9 LIVE OK (job e15f3393): #nocf url gave fallback transcript labelled 'faster-whisper small.en on GitHub (Cloudflare quota used up: ... turned off by #nocf)'; sounds line found applause, music tail.",
   "Task 10 step 1: Openverse blocked from runner (403); use Wikimedia Commons with sleep/backoff (429). 3 clips: YAMNet Laughter only 0.11-0.33. Idea: no threshold tuning; flag words inside applause/music/laughter spans UNSURE.",
-  "Task 10 done (e5bbad2, check PASS): words inside applause/music/cheering/laughter get an UNSURE line (src/analyze-flow.ts wordsOverSounds + test). Laughter detector NOT changed: 4 real clips all <0.5 (0.11-0.33), laugh sub-classes no better."
+  "Task 10 done (e5bbad2, check PASS): words inside applause/music/cheering/laughter get an UNSURE line (src/analyze-flow.ts wordsOverSounds + test). Laughter detector NOT changed: 4 real clips all <0.5 (0.11-0.33), laugh sub-classes no better.",
+  "Task 11 done; project complete. UNSURE words live OK (job 82774d9b). Docs updated (CAPABILITIES A/C/D). Shipped main 600958f. No tool text changed, so no connector refresh needed."
  ],
- "next": "Task 11: CAPABILITIES.md A (task 7/8/9 proven lines) and C (laughter weak 1/5 + 0/4; Openverse 403 from runner, Wikimedia 429), HANDOFF if needed, ship, live-test UNSURE line on freesound applause url, tell user to refresh.",
- "last_sha": "e5bbad29e0bd4bb535b30fe27342a506baa2992a",
+ "next": "Nothing left. Open: laughter detection weak (needs more clips or another model; not started).",
+ "last_sha": "6a8cb05c4a88f63ab847ca161f2e72b032f933de",
  "log": [
   "12-13T05:06 auto: commit bf6c183 to dev: gaps: command_result wait_seconds; actions shows step progress while running (ta",
   "12-13T05:07 auto: commit b3690c2 to dev: gaps: trim tool text to fit budget (tasks 2-3)\n\nCo-Authored-By: Claude Sonnet 5.",
@@ -109,17 +110,11 @@
   "12-13T06:01 auto: ship dev -> main 600958f"
  ],
  "notes": [
-  "User writes/dictates Bangla; reply in simple Bangla, short. Project is active: keep going, no extra questions.",
-  "No guessing: check repo and tools first; say 'not verified' when unsure. Never claim more than measured.",
-  "Read RULES.md, CAPABILITIES.md, HANDOFF.md, GAPS.md at start and use every MCP power.",
-  "User chose: GAPS fixes (option 2) and live tests (option 3). NOT chosen: later-upload-and-web-testing.",
-  "Missing tool noticed while working: one short line in GAPS.md; do not build unless asked (except the 4 gaps in this project).",
+  "User writes/dictates Bangla; reply in simple Bangla, short.",
+  "No guessing: say 'not verified' when unsure. Never claim more than measured.",
   "English audio only. Free only: no card, no paid service, no Gemini API, never Kaggle GPU for audio without user's yes.",
   "analyze_media needs the full 32-hex job_id.",
-  "Build test files with ffmpeg lavfi in run_command (python setup, apt-get update then ffmpeg, pip numpy ai-edge-litert).",
-  "Tool text budget: tool text 19.5k, INSTRUCTIONS 3.9k; new tool text needs trimming elsewhere.",
-  "Work on dev; check before ship; after ship user refreshes the connector if tools changed.",
-  "End git commit messages with: Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>.",
-  "Task 10 done (e5bbad2). Task 11: update docs, ship, live-test the UNSURE-over-sounds line, tell user to refresh connector."
+  "Work on dev; check before ship. End git commit messages with: Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>.",
+  "Project tools-gaps-and-live-tests finished 11/11. Open item: laughter detection weak (1/5 and 0/4 clips)."
  ]
 }
