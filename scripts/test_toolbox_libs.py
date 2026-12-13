@@ -82,6 +82,8 @@ def main():
         pg.evaluate("seek(99)"); s4 = pg.evaluate("snap()")
         check("lottie: no page errors", not errs, errs)
         check("lottie: svg drawn", "<svg" in s1 and "<path" in s1, len(s1))
+        inside = pg.evaluate("(()=>{const b=document.getElementById('box').getBoundingClientRect(),p=document.querySelector('#box path').getBoundingClientRect();return p.width>0&&p.left>=b.left-1&&p.right<=b.right+1&&p.top>=b.top-1&&p.bottom<=b.bottom+1})()")
+        check("lottie: shape is visible inside its box", inside)
         check("lottie: frames differ over time", s1 != s2)
         check("lottie: seek purity (t=0.5 twice)", s1 == s3)
         check("lottie: hold after end (t=99 is last frame, no error)", "<svg" in s4)
