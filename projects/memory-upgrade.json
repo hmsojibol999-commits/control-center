@@ -4,7 +4,7 @@
  "goal": "Make every new Claude session (any Gmail account, free limit) start with full context: who Sajib is, how he likes replies, the work rules, the project plan, progress report and last-session notes. 3 memory layers kept on the server: PROFILE (user), PROJECT (plan + explanation + progress report), SESSION (checkpoint notes). Two project types: normal (this repo, dev) and new-repo (separate repo). Agents also log shortcomings in GAPS.md. Keep INSTRUCTIONS small (budget test); details go in files.",
  "status": "active",
  "created": "2026-12-13T15:40:32.120Z",
- "updated": "2026-12-13T15:48:32.198Z",
+ "updated": "2026-12-13T15:48:35.585Z",
  "tasks": [
   {
    "id": 1,
@@ -69,7 +69,8 @@
   "12-13T15:40 auto: gh_commit 68cf698 to video_generator@dev: memory-upgrade: add PROFILE.md (user profile, layer 1)",
   "12-13T15:42 auto: gh_commit a6a0c6a to video_generator@dev: memory-upgrade: RULES.md (PROFILE first, project types, waiting list, GAPS rule)",
   "12-13T15:46 auto: commit d940363 to dev: memory-upgrade: PROFILE shown by project_resume, plan+report in project state, s",
-  "12-13T15:47 auto: commit e8951f1 to dev: memory-upgrade: shorten tool descriptions to stay within the tool-text budget"
+  "12-13T15:47 auto: commit e8951f1 to dev: memory-upgrade: shorten tool descriptions to stay within the tool-text budget",
+  "12-13T15:48 auto: ship dev -> main 2cb655f"
  ],
  "notes": [
   "User: Sajib. Writes Bangla. Friendly, normal, honest replies; no made-up claims; no extra words; short.",
