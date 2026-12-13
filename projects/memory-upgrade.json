@@ -4,7 +4,7 @@
  "goal": "Make every new Claude session (any Gmail account, free limit) start with full context: who Sajib is, how he likes replies, the work rules, the project plan, progress report and last-session notes. 3 memory layers kept on the server: PROFILE (user), PROJECT (plan + explanation + progress report), SESSION (checkpoint notes). Two project types: normal (this repo, dev) and new-repo (separate repo). Agents also log shortcomings in GAPS.md. Keep INSTRUCTIONS small (budget test); details go in files.",
  "status": "active",
  "created": "2026-12-13T15:40:32.120Z",
- "updated": "2026-12-13T15:42:54.358Z",
+ "updated": "2026-12-13T15:43:00.982Z",
  "tasks": [
   {
    "id": 1,
@@ -14,7 +14,7 @@
   {
    "id": 2,
    "title": "Define 2 project types (normal, new-repo) and their rules in RULES.md; default is normal",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 3,
@@ -29,7 +29,7 @@
   {
    "id": 5,
    "title": "GAPS rule: agent logs failures/missing powers in GAPS.md; make the rule stronger and visible in RULES.md",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": 6,
@@ -54,14 +54,15 @@
   {
    "id": 10,
    "title": "WAITING.md: waiting notebook of projects the user plans but has not started; agent adds a name when user says 'I will do this project' (never starts it); move earlier pending items here",
-   "status": "todo"
+   "status": "done"
   }
  ],
  "decisions": [
-  "PROFILE.md committed on dev (68cf698). Not yet linked from project_resume/RULES.md (tasks 2 and 4)."
+  "PROFILE.md committed on dev (68cf698). Not yet linked from project_resume/RULES.md (tasks 2 and 4).",
+  "RULES.md rewritten (PROFILE first, 3a project types, 3b waiting list, 4a GAPS rule) + WAITING.md created, commit a6a0c6a on dev. WAITING.md holds only 2 items found in repo files."
  ],
- "next": "One commit to dev: RULES.md (read PROFILE+WAITING first, 2 project types, waiting-list rule, stronger GAPS rule) + new WAITING.md. Then checkpoint tasks 2, 5(rule part), 10.",
- "last_sha": "68cf698462f5a07d766e3a81f162b42e3504724a",
+ "next": "Task 3: project_start explanation + progress REPORT. Check how project state is stored (branch claude-state) before deciding where the files live.",
+ "last_sha": "a6a0c6a688846e306a20624bce5625dea9121ac5",
  "log": [
   "12-13T15:40 Task 1: writing PROFILE.md",
   "12-13T15:40 auto: gh_commit 68cf698 to video_generator@dev: memory-upgrade: add PROFILE.md (user profile, layer 1)",
@@ -72,11 +73,11 @@
   "Claude acts as his 'super architecture brain': think ahead and back, but no over-doing / no overwriting.",
   "Problem: free account limit ends often, he switches Gmail accounts/sessions; new agent gets only half the context.",
   "3 layers: PROFILE (user), PROJECT (plan, explanation, report), SESSION (checkpoint notes).",
-  "2 project types: normal (default, this repo, dev) and 'new repo project' (separate repo; never done before; gh_create_repo/gh_commit on other repos not verified).",
-  "Agents must log shortcomings/missing powers in GAPS.md; user makes separate projects from them later.",
-  "NEW: WAITING.md = waiting list of planned projects. When user says 'I will do project X', agent only adds the name there; does NOT start it. Old pending items go there too.",
-  "User will paste more of his old rules and waiting projects later; add them in, do not lose them.",
+  "2 project types: normal (default) and 'new repo project' (never done; gh_create_repo/gh_commit on other repos not verified; test first).",
+  "Agents log shortcomings in GAPS.md. WAITING.md = waiting list of planned projects; agent only adds names, never starts them.",
+  "User will paste more old rules and waiting projects later; add them in, do not lose them.",
   "Final deliverable: small notebook note for the user. Work only on dev; ship after check; user refreshes connector after ship.",
-  "Task 1 done: PROFILE.md on dev (68cf698). repo_commit not loaded in chat; gh_commit (repo video_generator, branch dev) works."
+  "Done so far: PROFILE.md (68cf698), RULES.md + WAITING.md (a6a0c6a) on dev. Not shipped. INSTRUCTIONS not yet changed, so new agents still read only 4 files until task 7.",
+  "repo_commit not loaded in chat; gh_commit (repo video_generator, branch dev) works."
  ]
 }
