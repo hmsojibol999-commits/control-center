@@ -62,10 +62,10 @@ jobs:
         env:
           ANALYZE_PAYLOAD: ${{ inputs.payload }}
         run: |
-          MODE=$(python -c 'import json,os;print(json.loads(os.environ["ANALYZE_PAYLOAD"]).get("mode","measure"))')
+          NEEDS=$(python -c 'import json,os;p=json.loads(os.environ["ANALYZE_PAYLOAD"]);m=p.get("mode","measure");print("torch" if m=="second" else "whisper" if m=="fallback" or p.get("source",{}).get("fixture") else "none")')
           pip install -q numpy
-          if [ "$MODE" = "fallback" ] || [ "$MODE" = "measure" ] && python -c 'import json,os;print(json.loads(os.environ["ANALYZE_PAYLOAD"])["source"].get("fixture",""))' | grep -q .; then pip install -q faster-whisper edge-tts; fi
-          if [ "$MODE" = "second" ]; then pip install -q torch transformers --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple; fi
+          if [ "$NEEDS" = "whisper" ]; then pip install -q faster-whisper edge-tts; fi
+          if [ "$NEEDS" = "torch" ]; then pip install -q torch transformers --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple; fi
       - name: Analyze
         env:
           ANALYZE_PAYLOAD: ${{ inputs.payload }}
