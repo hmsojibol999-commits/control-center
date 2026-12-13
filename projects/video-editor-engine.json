@@ -4,17 +4,17 @@
  "goal": "Sajib uploads his own photos/videos and tells Claude what to edit. Claude is the brain: it writes a small edit plan (timeline JSON); the engine (ffmpeg + HTML motion graphics on GitHub runners) runs it like CapCut / After Effects / Alight Motion. Preview first, then final render; small changes only touch the part asked.",
  "status": "active",
  "created": "2026-12-13T18:43:56.884Z",
- "updated": "2026-12-13T18:47:56.000Z",
+ "updated": "2026-12-13T18:48:10.423Z",
  "tasks": [
   {
    "id": 1,
    "title": "Design: read analyze_media, render_html, render image (ffmpeg), later-upload item; write EDITOR_ARCHITECTURE.md (flow, plan format, limits, not-verified list)",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 2,
    "title": "Upload path: test how a phone file reaches the engine (private/free option, small file); record result in CAPABILITIES; keep user media out of the public repo",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 3,
@@ -92,9 +92,11 @@
    "status": "todo"
   }
  ],
- "decisions": [],
- "next": "Task 1: read analyze flow + render_html + render image, write EDITOR_ARCHITECTURE.md on dev; then task 2 upload test",
- "last_sha": "f63ba0f9e84d310134715e46f7c550a4ec0a9deb",
+ "decisions": [
+  "New workflow files cannot be dispatched before they exist on main: use a push-to-dev trigger for tests. run_command gets no GitHub token."
+ ],
+ "next": "Read run 49149090728 (media-draft-test): draft release private? read-only token download? Then write result in CAPABILITIES + EDITOR_ARCHITECTURE, then task 3 media probe",
+ "last_sha": "03415fbdb8f791ff0994cf8df48542377779af15",
  "log": [
   "12-13T18:45 Sajib: do not ask, keep going, checkpoint as needed",
   "12-13T18:47 auto: commit 934c089 to dev: video-editor-engine: EDITOR_ARCHITECTURE.md design v1 + draft-release upload tes",
@@ -110,5 +112,6 @@
   "skills-addition (tasks 11-12 left) is not closed; resume it with its name when asked.",
   "Reply in simple short Bangla, answer first. No sub-agents. No guessing: say not verified."
  ],
- "plan": "WHAT: an editing engine inside the DocuVideo MCP. Before, videos were made from scratch (HTML animation). Now Sajib uploads his own photos/videos, says what he wants, and Claude edits them. Claude is the brain (plan), the engine is the hands (ffmpeg, Chromium overlays, Whisper, existing render tools).\n\nWHY: Sajib wants CapCut / After Effects / Alight Motion level editing driven by Claude, with big power. Claude cannot click a GUI, but it can write an exact edit plan and the engine can run it. This reuses verified powers: ffmpeg 6.1.1 in the render image, run_command, analyze_media (Whisper + measurements), render_html, gl-transitions, rembg, find_asset.\n\nHOW (flow): upload -> media probe (small summary: duration, cuts, key frames, transcript, loudness) -> Claude reads the summary (never raw video) and writes the timeline JSON -> executor runs it (ffmpeg for cut/speed/crop/color/audio, HTML overlay layer for motion graphics) -> low-res preview -> analyze_media check -> Sajib feedback -> only the asked part of the plan changes -> final render.\n\nPHASES: Phase 1 = upload + understand + basic edit (trim, join, speed, zoom, text, subtitles, music/SFX, preview). Phase 2 = motion graphics (transparent overlays, kinetic text, transitions, photo animation). Phase 3 (later) = color grading, speed ramp, beat sync, preset library.\n\nRISKS / NOT VERIFIED: (1) A phone file cannot reach the MCP today (GAPS); upload path is task 2 and overlaps WAITING item later-upload-and-web-testing. (2) video_generator repo is PUBLIC: never store Sajib's personal media or outputs there; Kaggle outputs are public for a day; run_command output can sit in a public release note. (3) Claude cannot watch video: it sees key frames, transcript and measurements only. (4) File size limits of Worker/Actions not verified. (5) Runner time: ffmpeg edits are fast, Chromium overlay frames are slower (about 0.5-1 s per frame measured). (6) Nothing is built yet; no claim of quality until tested.\n\nRULES: work on dev, check before ship, no sub-agents, no overwriting, small steps, checkpoint per chunk. Free tools only. Tool text stays small (budget.test.ts); long guidance goes to list_toolbox or docs. skills-addition project still has tasks 11-12 open; do not lose it."
+ "plan": "WHAT: an editing engine inside the DocuVideo MCP. Before, videos were made from scratch (HTML animation). Now Sajib uploads his own photos/videos, says what he wants, and Claude edits them. Claude is the brain (plan), the engine is the hands (ffmpeg, Chromium overlays, Whisper, existing render tools).\n\nWHY: Sajib wants CapCut / After Effects / Alight Motion level editing driven by Claude, with big power. Claude cannot click a GUI, but it can write an exact edit plan and the engine can run it. This reuses verified powers: ffmpeg 6.1.1 in the render image, run_command, analyze_media (Whisper + measurements), render_html, gl-transitions, rembg, find_asset.\n\nHOW (flow): upload -> media probe (small summary: duration, cuts, key frames, transcript, loudness) -> Claude reads the summary (never raw video) and writes the timeline JSON -> executor runs it (ffmpeg for cut/speed/crop/color/audio, HTML overlay layer for motion graphics) -> low-res preview -> analyze_media check -> Sajib feedback -> only the asked part of the plan changes -> final render.\n\nPHASES: Phase 1 = upload + understand + basic edit (trim, join, speed, zoom, text, subtitles, music/SFX, preview). Phase 2 = motion graphics (transparent overlays, kinetic text, transitions, photo animation). Phase 3 (later) = color grading, speed ramp, beat sync, preset library.\n\nRISKS / NOT VERIFIED: (1) A phone file cannot reach the MCP today (GAPS); upload path is task 2 and overlaps WAITING item later-upload-and-web-testing. (2) video_generator repo is PUBLIC: never store Sajib's personal media or outputs there; Kaggle outputs are public for a day; run_command output can sit in a public release note. (3) Claude cannot watch video: it sees key frames, transcript and measurements only. (4) File size limits of Worker/Actions not verified. (5) Runner time: ffmpeg edits are fast, Chromium overlay frames are slower (about 0.5-1 s per frame measured). (6) Nothing is built yet; no claim of quality until tested.\n\nRULES: work on dev, check before ship, no sub-agents, no overwriting, small steps, checkpoint per chunk. Free tools only. Tool text stays small (budget.test.ts); long guidance goes to list_toolbox or docs. skills-addition project still has tasks 11-12 open; do not lose it.",
+ "report": "DONE: task 1 (EDITOR_ARCHITECTURE.md, commit 934c089). IN PROGRESS: task 2 upload test: workflow media-draft-test.yml (commit 03415fb) running as run 49149090728. LEFT: tasks 3-17. NOT VERIFIED: draft release is private; read-only token can download it; phone side (Termux) upload; anything about size limits."
 }
