@@ -1,0 +1,69 @@
+{
+ "slug": "memory-upgrade",
+ "name": "memory-upgrade",
+ "goal": "Make every new Claude session (any Gmail account, free limit) start with full context: who Sajib is, how he likes replies, the work rules, the project plan, progress report and last-session notes. 3 memory layers kept on the server: PROFILE (user), PROJECT (plan + explanation + progress report), SESSION (checkpoint notes). Two project types: normal (this repo, dev) and new-repo (separate repo). Agents also log shortcomings in GAPS.md. Keep INSTRUCTIONS small (budget test); details go in files.",
+ "status": "active",
+ "created": "2026-12-13T15:40:32.120Z",
+ "updated": "2026-12-13T15:40:32.120Z",
+ "tasks": [
+  {
+   "id": 1,
+   "title": "Write PROFILE.md draft on dev: name Sajib, friendly honest short replies, architecture-brain role, think ahead/back, no over-doing",
+   "status": "todo"
+  },
+  {
+   "id": 2,
+   "title": "Define 2 project types (normal, new-repo) and their rules in RULES.md; default is normal",
+   "status": "todo"
+  },
+  {
+   "id": 3,
+   "title": "Project start rule: full 'what/why/how' explanation saved before any work; add a progress REPORT (done, left, verified, not verified)",
+   "status": "todo"
+  },
+  {
+   "id": 4,
+   "title": "Strengthen session memory: checkpoint after each good step incl. important chat points; new agent reads PROFILE + resume first and says what it knows",
+   "status": "todo"
+  },
+  {
+   "id": 5,
+   "title": "GAPS rule: agent logs failures/missing powers in GAPS.md; make the rule stronger and visible in RULES.md",
+   "status": "todo"
+  },
+  {
+   "id": 6,
+   "title": "Add the user's extra rules (he will paste them) into the right file; do not bloat INSTRUCTIONS",
+   "status": "todo"
+  },
+  {
+   "id": 7,
+   "title": "Keep INSTRUCTIONS short: only pointers to files; run check so budget.test passes",
+   "status": "todo"
+  },
+  {
+   "id": 8,
+   "title": "Write a short notebook note for the user: what the agent knows, where things are, how it works",
+   "status": "todo"
+  },
+  {
+   "id": 9,
+   "title": "Test with a dummy project across a session change; check, ship, tell user to refresh the connector",
+   "status": "todo"
+  }
+ ],
+ "decisions": [],
+ "next": "Write PROFILE.md draft on dev: name Sajib, friendly honest short replies, architecture-brain role, think ahead/back, no over-doing",
+ "last_sha": "cdd2e51047547240e89e9d040b29f8f531de3101",
+ "log": [],
+ "notes": [
+  "User: Sajib. Writes Bangla. Friendly, normal, honest replies; no made-up claims; no extra words; short.",
+  "Claude acts as his 'super architecture brain': think ahead and back, but no over-doing / no overwriting.",
+  "Problem: free account limit ends often, he switches Gmail accounts/sessions; new agent gets only half the context.",
+  "3 layers: PROFILE (user), PROJECT (plan, explanation, report), SESSION (checkpoint notes).",
+  "2 project types: normal (default, this repo, dev) and 'new repo project' (separate repo; never done before; gh_create_repo/gh_commit on other repos not verified).",
+  "Agents must log shortcomings/missing powers in GAPS.md; user makes separate projects from them later.",
+  "User will paste more of his old rules later; add them in, do not lose them.",
+  "Final deliverable includes a small notebook note for the user. Start work only on dev; ship after check."
+ ]
+}
