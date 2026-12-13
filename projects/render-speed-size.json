@@ -4,7 +4,7 @@
  "goal": "Make video renders much faster and the MP4 much smaller with no visible quality loss. Speed up the CPU path on GitHub runners first; use Kaggle GPU only for very heavy, high-quality jobs where CPU would take far too long. Real video test comes after this project.",
  "status": "active",
  "created": "2026-12-13T07:03:33.307Z",
- "updated": "2026-12-13T09:49:00.060Z",
+ "updated": "2026-12-13T09:49:39.981Z",
  "tasks": [
   {
    "id": 1,
@@ -77,7 +77,8 @@
   "12-13T09:45 auto: run_command 1b708560: tags=$(git ls-remote --tags origin | sed 's#.*refs/tags/##')",
   "12-13T09:47 auto: run_command 1d421f05: ls .github/workflows; wc -l .github/workflows/*render*; cat .github/workflows/*render*.yml | head -c",
   "12-13T09:48 auto: run_command 9ada9b91: grep -nE \"^(import|from)|^    import\" scripts/render_html.py scripts/voice_chatterbox.py | head -50;",
-  "12-13T09:49 auto: run_command fe1d1728: cat > /tmp/e.py <<'PY'"
+  "12-13T09:49 auto: run_command fe1d1728: cat > /tmp/e.py <<'PY'",
+  "12-13T09:49 auto: commit c001f3d to dev: render: short videos skip extra container starts (render-speed-size task 5)\n\nCo-"
  ],
  "notes": [
   "User writes Bangla (also in Latin letters); reply simple, short. No guessing; say 'not verified' when unsure.",
