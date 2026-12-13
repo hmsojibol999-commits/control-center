@@ -1,0 +1,28 @@
+{
+ "slug": "later-upload-and-web-testing",
+ "name": "later-upload-and-web-testing",
+ "goal": "LATER, not now (user 2026-12-13). Two items saved for a separate future project: a phone file upload path so the user's own audio/video/files can be analyzed and edited, and interactive testing of websites/apps (click, type). Do not start until the user asks.",
+ "status": "active",
+ "created": "2026-12-13T02:25:42.194Z",
+ "updated": "2026-12-13T02:25:42.194Z",
+ "tasks": [
+  {
+   "id": 1,
+   "title": "Upload page: user sends own audio/video/files from the phone to the tools; keep private (repo is public; no card-based storage); then edit what was uploaded",
+   "status": "todo"
+  },
+  {
+   "id": 2,
+   "title": "Website/app testing: extend the screenshot tool to click buttons, fill forms and check results",
+   "status": "todo"
+  }
+ ],
+ "decisions": [],
+ "next": "Upload page: user sends own audio/video/files from the phone to the tools; keep private (repo is public; no card-based storage); then edit what was uploaded",
+ "last_sha": "b7e0b4455ef0e35d397652d86032743fc7692be3",
+ "log": [],
+ "notes": [
+  "User writes/dictates Bangla; reply in simple Bangla.",
+  "Backlog only: plan with the user first, start only when they say so."
+ ]
+}
