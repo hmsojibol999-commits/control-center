@@ -4,7 +4,7 @@
  "goal": "PLAN SAVED, NOT STARTED (start only when the user says so). Give the agent a reliable way to check English audio and video by itself: transcript with word times, script match, exact sound measurements, frame and picture checks, with a clear 'unsure' flag instead of guesses. Free only, inside this MCP/repo (video_generator). Work on dev, ship only after check passes.",
  "status": "active",
  "created": "2026-12-13T02:29:07.109Z",
- "updated": "2026-12-13T04:13:45.456Z",
+ "updated": "2026-12-13T04:16:45.329Z",
  "tasks": [
   {
    "id": 1,
@@ -136,7 +136,6 @@
  "next": "Wait for Cloudflare deploy, then live-test analyze_media on a render: check voice measures and sound events lines. Then tasks 13-18, then 9.",
  "last_sha": "a69e21193670026a472725a63fa4f0583724f685",
  "log": [
-  "12-13T03:13 auto: commit 12d04b8 to dev: compare test: easiest/hardest differ by 3 letters, not 4 (test was wrong)",
   "12-13T03:14 Compare logic src/compare.ts done with unit tests (not yet run on real fixture transcripts). Auto-switch CF to fallback is wired in task 7.",
   "12-13T03:15 auto: commit 15fe030 to dev: compare: scripts/transcribe_check.py (wav2vec2 second opinion) and scripts/compa",
   "12-13T03:15 auto: run_command f7ad3022: set -e",
@@ -175,7 +174,8 @@
   "12-13T04:07 auto: run_command a7678ee9: (which ffmpeg || sudo apt-get install -y -qq ffmpeg || (sudo apt-get update -qq && sudo apt-get inst",
   "12-13T04:10 auto: commit a69e211 to dev: docs: analyze_media facts in CAPABILITIES.md and HANDOFF.md\n\nCo-Authored-By: Cla",
   "12-13T04:13 auto: ship dev -> main f286f6e",
-  "12-13T04:13 Shipped dev a69e211 to main f286f6e (tasks 11, 12 + docs). Live test of voice+sounds in analyze_media not yet done."
+  "12-13T04:13 Shipped dev a69e211 to main f286f6e (tasks 11, 12 + docs). Live test of voice+sounds in analyze_media not yet done.",
+  "12-13T04:16 auto: render_html job e1ec3a151f2d43d1abb58789bec3a5d9"
  ],
  "notes": [
   "User writes/dictates Bangla; reply in simple Bangla, short. Project is active: user said 'caliye jaw' (keep going), no extra questions.",
