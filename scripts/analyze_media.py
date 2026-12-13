@@ -26,6 +26,8 @@ BLACK_MIN, FREEZE_MIN = 0.3, 1.0
 FREEZE_NOISE = 0.0001                   # 0.001 flagged slow motion graphics on a real render as frozen
 CLIP_LEVEL, CLIP_WINDOW, CLIP_HITS = 0.99, 0.1, 10   # samples >= 99% of full scale, hits per 0.1 s window
 AV_MISMATCH = 0.15
+SCENE_SCORE = 0.3
+BLUR_RATIO = 0.25                        # detail under a quarter of the video's median
 
 
 def ffprobe(path):
@@ -90,6 +92,66 @@ def frozen_spans(path, duration):
     if len(starts) == len(ends) + 1:
         ends.append(duration)
     return [{"start": round(s, 2), "end": round(e, 2)} for s, e in zip(starts, ends)]
+
+
+def scene_changes(path):
+    text = frames_of(path, f"select='gt(scene,{SCENE_SCORE})',showinfo")
+    return [round(float(t), 2) for t in re.findall(r"pts_time:([\d.]+)", text)]
+
+
+def blurry_spans(path):
+    """Frames (2 per second) with far less fine detail than is usual for this video. A plain picture looks the same, so it is only 'may be'."""
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-an", "-vf", "fps=2,scale=320:180,format=gray", "-f", "rawvideo", "-"],
+                         capture_output=True, check=True).stdout
+    count = len(raw) // (320 * 180)
+    if count < 4:
+        return []
+    f = np.frombuffer(raw[:count * 320 * 180], np.uint8).reshape(count, 180, 320).astype(np.float32)
+    lap = 4 * f[:, 1:-1, 1:-1] - f[:, :-2, 1:-1] - f[:, 2:, 1:-1] - f[:, 1:-1, :-2] - f[:, 1:-1, 2:]
+    sharp = lap.var(axis=(1, 2))
+    low = (sharp < BLUR_RATIO * float(np.median(sharp))) & (f.mean(axis=(1, 2)) > 20)   # black is reported as black
+    spans, begin = [], None
+    for i, is_low in enumerate(list(low) + [False]):
+        if is_low and begin is None:
+            begin = i
+        if not is_low and begin is not None:
+            if i - begin >= 2:
+                spans.append({"start": begin / 2, "end": i / 2})
+            begin = None
+    return spans
+
+
+def sound_bounds(silence, start, end):
+    """First and last moment that is not silent."""
+    a, b = start, end
+    for s in silence:
+        if s["start"] <= start + 0.05:
+            a = s["end"]
+        if s["end"] >= end - 0.05:
+            b = s["start"]
+    return (round(a, 2), round(b, 2)) if b > a else None
+
+
+def problem_sheet(path, outdir, report):
+    """One picture from the middle of each picture problem (up to 6)."""
+    off = report.get("offset", 0.0)
+    times = [round((f["start"] + f["end"]) / 2, 2) for f in report["findings"] if f["kind"] in ("black", "frozen", "blurry")][:6]
+    made = []
+    for t in times:
+        shot = outdir / f"p_{len(made)}.jpg"
+        label = f",drawtext=text='{t} s':x=6:y=6:fontsize=20:fontcolor=white:box=1:boxcolor=black@0.6"
+        for extra in (label, ""):
+            subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", f"{t - off:.2f}", "-i", str(path), "-frames:v", "1", "-vf", f"scale=320:180{extra}", str(shot)])
+            if shot.exists():
+                made.append(shot)
+                break
+    if not made:
+        return None
+    sheet = outdir / "problems.jpg"
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(outdir / "p_%d.jpg"), "-vf", f"tile=3x{(len(made) + 2) // 3}:padding=4:color=white", "-frames:v", "1", str(sheet)])
+    for shot in made:
+        shot.unlink()
+    return sheet.name if sheet.exists() else None
 
 
 def decode(path, rate=SR):
@@ -166,6 +228,12 @@ def findings_of(report):
         if any(f["start"] >= b["start"] - 0.1 and f["end"] <= b["end"] + 0.1 for b in report["black"]):
             continue                      # a black picture is also still: report it once, as black
         found.append({"kind": "frozen", "start": f["start"], "end": f["end"], "text": f"picture does not change {f['start']}-{f['end']} s"})
+    for b in report.get("blurry", []):
+        found.append({"kind": "blurry", "start": b["start"], "end": b["end"], "text": f"picture may be blurry or plain {b['start']}-{b['end']} s (UNSURE: far less detail than the rest)"})
+    for b in report["black"]:
+        heard = sound_bounds(report["silence"], off, off + dur) if info["audio"] else None
+        if heard and min(b["end"], heard[1]) - max(b["start"], heard[0]) >= BLACK_MIN:
+            found.append({"kind": "sound_on_black", "start": b["start"], "end": b["end"], "text": f"sound plays over black picture {b['start']}-{b['end']} s"})
     if info["audio"] and info["video"] and abs(info["audio"]["duration"] - info["video"]["duration"]) > AV_MISMATCH:
         found.append({"kind": "av_length", "start": off, "end": off + dur,
                       "text": f"audio {info['audio']['duration']:.2f} s but video {info['video']['duration']:.2f} s"})
@@ -206,7 +274,7 @@ def timeline_of(report):
         if has_audio:
             audio = "silent" if covered(report["silence"], a, b) or (db is not None and db <= -40) else "sound"
         tags = sorted({e["tag"] + ("?" if e["unsure"] else "") for e in report.get("sounds", []) if e["start"] < b and e["end"] > a})
-        picture = [k for k in ("black", "frozen") if covered(report[k], a, b)]
+        picture = [k for k in ("black", "frozen", "blurry") if covered(report.get(k, []), a, b)]
         key = (audio, tuple(tags), tuple(picture), bool(clip) and covered(clip, a, b))
         if spans and spans[-1]["key"] == key:
             spans[-1]["end"] = round(b, 2)
@@ -233,6 +301,13 @@ def text_of(report):
         lines.append(f"loudness: {loud['lufs']} LUFS, range {loud['range_lu']} LU, true peak {loud['true_peak_dbtp']} dBTP")
     lines.append(f"sample peak: {clip['peak_dbfs']} dBFS, {clip['clipped_samples']} samples at full scale")
     lines.append(f"silences of {SILENCE_MIN} s or more: {len(report['silence'])}")
+    if info["video"]:
+        cuts = report.get("scenes", [])
+        lines.append(f"scene changes: {len(cuts)}" + (" at " + ", ".join(f"{t}" for t in cuts[:20]) + " s" if cuts else ""))
+        if info["audio"]:
+            off = report.get("offset", 0.0)
+            heard = sound_bounds(report["silence"], off, off + info["duration"])
+            lines.append(f"sound {heard[0]}-{heard[1]} s, picture {off:.2f}-{off + info['video']['duration']:.2f} s" if heard else "sound: silent all through")
     if report.get("voice"):
         lines.append(voice_measures.text_of(report["voice"]))
     if "sounds" in report:
@@ -253,7 +328,7 @@ def analyze(path, outdir, frames=12, offset=0.0, zoom=False):
     if info["duration"] > MAX_MINUTES * 60:
         raise ValueError(f"file is {info['duration'] / 60:.1f} min; limit is {MAX_MINUTES} min. Cut it or analyze a part.")
     dur = info["duration"]
-    report = {"file": str(path), "probe": info, "loudness": None, "silence": [], "clipping": None, "black": [], "frozen": []}
+    report = {"file": str(path), "probe": info, "loudness": None, "silence": [], "clipping": None, "black": [], "frozen": [], "blurry": [], "scenes": []}
     if info["audio"]:
         report["loudness"] = loudness(path)
         report["silence"] = silences(path, dur)
@@ -270,13 +345,19 @@ def analyze(path, outdir, frames=12, offset=0.0, zoom=False):
     if info["video"]:
         report["black"] = black_spans(path, dur)
         report["frozen"] = frozen_spans(path, dur)
+        report["blurry"] = blurry_spans(path)
+        report["scenes"] = scene_changes(path)
     report["offset"], report["zoom"] = offset, zoom
     if offset:                                # a cut part: show every time as seconds in the whole file
-        for key in ("silence", "black", "frozen"):
+        report["scenes"] = [round(t + offset, 2) for t in report["scenes"]]
+        for key in ("silence", "black", "frozen", "blurry"):
             report[key] = [dict(s, start=round(s["start"] + offset, 2), end=round(s["end"] + offset, 2)) for s in report[key]]
         report["clipping"]["spans"] = [dict(s, start=round(s["start"] + offset, 2), end=round(s["end"] + offset, 2)) for s in report["clipping"]["spans"]]
     report["images"] = images(path, outdir, info, frames)
     report["findings"] = findings_of(report)
+    sheet = problem_sheet(path, outdir, report) if info["video"] else None
+    if sheet:
+        report["images"].append(sheet)
     report["timeline"] = timeline_of(report)
     (outdir / "report.json").write_text(json.dumps(report, indent=1))
     text = text_of(report)
