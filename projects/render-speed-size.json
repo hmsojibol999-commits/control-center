@@ -4,7 +4,7 @@
  "goal": "Make video renders much faster and the MP4 much smaller with no visible quality loss. Speed up the CPU path on GitHub runners first; use Kaggle GPU only for very heavy, high-quality jobs where CPU would take far too long. Real video test comes after this project.",
  "status": "active",
  "created": "2026-12-13T07:03:33.307Z",
- "updated": "2026-12-13T08:22:37.911Z",
+ "updated": "2026-12-13T08:22:46.715Z",
  "tasks": [
   {
    "id": 1,
@@ -66,7 +66,8 @@
   "12-13T07:23 auto: run_command 73a1d260: python3 - <<'PY'",
   "12-13T07:24 auto: run_command 4bb717b7: mkdir -p /tmp/w $CLAUDE_OUT",
   "12-13T07:25 Size+speed probe running: run_command 4bb717b7541043d7b331062230d82074",
-  "12-13T07:53 auto: run_command 110f04c0: mkdir -p /tmp/w $CLAUDE_OUT"
+  "12-13T07:53 auto: run_command 110f04c0: mkdir -p /tmp/w $CLAUDE_OUT",
+  "12-13T08:22 auto: commit 913d118 to dev: render: crf 18 and 2.5 s frame chunks so all runner cores work (render-speed-siz"
  ],
  "notes": [
   "User writes Bangla (also in Latin letters); reply simple, short. No guessing; say 'not verified' when unsure.",
