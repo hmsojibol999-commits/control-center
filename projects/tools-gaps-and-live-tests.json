@@ -4,7 +4,7 @@
  "goal": "Two parts. (A) Fix the GAPS.md items that slowed work: command_result wait option, running-job progress, a way to get an image/file from a run back to Claude, Cloudflare neurons-left check (or say clearly it is not possible). (B) Run the live tests still not proven for analyze_media: music/laughter/applause detection, Cloudflare quota fallback, Worker compare mode (param 'before'). Free only. Work on dev, ship only after check passes. Non-render work first, real renders last.",
  "status": "active",
  "created": "2026-12-13T05:05:34.560Z",
- "updated": "2026-12-13T05:45:08.812Z",
+ "updated": "2026-12-13T05:52:36.307Z",
  "tasks": [
   {
    "id": 1,
@@ -71,9 +71,10 @@
   "Test1: Worker urls: applause, music, laughter all detected. 48 s mix: music/applause/noise caught, speech clean, gaps clean, laughter missed. 5 laugh clips: sure 1/5. Whisper says 'Thank you.' on applause/music, 'he he' loops on laughter, no UNSURE.",
   "Task 8 LIVE OK via Worker: same-vs-same: 0 differences; different files: length -1.26 s, loudness +1.1 LUFS, 1 word diff reported ('Thank you.'->'Laughter' UNSURE). Compare words come from faster-whisper small.en.",
   "Task 9: added #nocf url switch (analyze-tool.ts): fake quota error replaces Cloudflare call so fallback runs. Shipped main 7ba44d3 (with docs 01fd972). Live test pending after deploy.",
-  "Task 9 LIVE OK (job e15f3393): #nocf url gave fallback transcript labelled 'faster-whisper small.en on GitHub (Cloudflare quota used up: ... turned off by #nocf)'; sounds line found applause, music tail."
+  "Task 9 LIVE OK (job e15f3393): #nocf url gave fallback transcript labelled 'faster-whisper small.en on GitHub (Cloudflare quota used up: ... turned off by #nocf)'; sounds line found applause, music tail.",
+  "Task 10 step 1: Openverse blocked from runner (403); use Wikimedia Commons with sleep/backoff (429). 3 clips: YAMNet Laughter only 0.11-0.33. Idea: no threshold tuning; flag words inside applause/music/laughter spans UNSURE."
  ],
- "next": "Task 10: decide fixes from live tests. Known: laughter caught only 1/5 clips; Whisper says 'Thank you.' on applause/music and 'he he' loops on laughter without UNSURE. No threshold tuning on one sample; if fixing, use several clips. Then check, ship.",
+ "next": "Fetch command_result job 1b23e4d8f6574d18b84b553d31e9bf02 (laughter diag, ~14 clips). Then pick fix: words in applause/music/laughter spans UNSURE (read analyze_job.py, src/analyze-flow.ts first). Then check, ship.",
  "last_sha": "38393074d45e73b568319d75bd360d1264ff9191",
  "log": [
   "12-13T05:06 auto: commit bf6c183 to dev: gaps: command_result wait_seconds; actions shows step progress while running (ta",
@@ -97,7 +98,8 @@
   "12-13T05:42 auto: run_command 2e5f3b4e: echo start",
   "12-13T05:43 auto: run_command 3e56f85b: sudo apt-get update -qq >/dev/null 2>&1; sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1",
   "12-13T05:44 auto: run_command 1426ae3f: sudo apt-get update -qq >/dev/null 2>&1; sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1",
-  "12-13T05:45 auto: run_command 1b23e4d8: sudo apt-get update -qq >/dev/null 2>&1; sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1"
+  "12-13T05:45 auto: run_command 1b23e4d8: sudo apt-get update -qq >/dev/null 2>&1; sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1",
+  "12-13T05:52 task10 laughter diag pending: job 1b23e4d8f6574d18b84b553d31e9bf02"
  ],
  "notes": [
   "User writes/dictates Bangla; reply in simple Bangla, short. Project is active: keep going, no extra questions.",
@@ -107,10 +109,10 @@
   "Missing tool noticed while working: one short line in GAPS.md; do not build unless asked (except the 4 gaps in this project).",
   "English audio only. Free only: no card, no paid service, no Gemini API, never Kaggle GPU for audio without user's yes.",
   "analyze_media needs the full 32-hex job_id.",
-  "Build test files with ffmpeg lavfi in run_command (python setup, apt ffmpeg, pip numpy ai-edge-litert); make_fixtures.py fails on a plain runner.",
+  "Build test files with ffmpeg lavfi in run_command (python setup, apt-get update then ffmpeg, pip numpy ai-edge-litert); make_fixtures.py fails on a plain runner.",
   "Tool text budget: tool text 19.5k, INSTRUCTIONS 3.9k; new tool text needs trimming elsewhere.",
   "Work on dev; check before ship; after ship user refreshes the connector if tools changed.",
   "End git commit messages with: Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>.",
-  "Task 9 done: fallback works live (job e15f3393). Test1 laughter weak (1/5); decide task 10 fixes without tuning on one sample."
+  "Task 9 done. Task 10 started: laughter diag job 1b23e4d8 pending; Openverse blocked on runner, use Wikimedia Commons with sleeps."
  ]
 }
