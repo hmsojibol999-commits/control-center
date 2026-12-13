@@ -4,7 +4,7 @@
  "goal": "PLAN SAVED, NOT STARTED (start only when the user says so). Give the agent a reliable way to check English audio and video by itself: transcript with word times, script match, exact sound measurements, frame and picture checks, with a clear 'unsure' flag instead of guesses. Free only, inside this MCP/repo (video_generator). Work on dev, ship only after check passes.",
  "status": "active",
  "created": "2026-12-13T02:29:07.109Z",
- "updated": "2026-12-13T03:10:06.728Z",
+ "updated": "2026-12-13T03:10:11.198Z",
  "tasks": [
   {
    "id": 1,
@@ -107,10 +107,11 @@
   "analyze_media run 1: silence, black, frozen, clipping caught. False alarms (0.93 s end silence, black shown as frozen) fixed in 50dabd4.",
   "Task 3 verified (job 598ad0ea): clean files show only 'quiet'; long silence, black, frozen, clipping all caught, no repeats.",
   "Task 4 split: pure logic in src/transcript.ts (chunk plan cut in silences, parser, quota-aware runner), 7 unit tests pass (0b12963). Live CF Whisper call NOT yet made: only the Worker has env.AI, so it is tested with the tool in task 7.",
-  "Task 5 script written: scripts/transcribe_fallback.py (faster-whisper small.en, int8 CPU, no VAD filter, same JSON shape as src/transcript.ts). Commit 1eb8cb0. Auto-switch logic comes in task 7."
+  "Task 5 script written: scripts/transcribe_fallback.py (faster-whisper small.en, int8 CPU, no VAD filter, same JSON shape as src/transcript.ts). Commit 1eb8cb0. Auto-switch logic comes in task 7.",
+  "Run ab496259 failed: image PyAV too old for faster-whisper decode_audio. Fixed in cd53ec6: ffmpeg decodes to float32 samples, passed as array."
  ],
- "next": "Read command_result ab496259bd90477e903f8abd9ac4d403 (fallback run on clean + 4 word-fault fixtures). Compare heard words vs script and faults in answers.json; fix if needed, then mark task 5 done and start task 6 (script match).",
- "last_sha": "1eb8cb0e052756c5b729bcd7be4535ded0938926",
+ "next": "Read command_result b1d6a8dc6273409da8a35ead690e350d (fallback re-run on clean + 4 word-fault fixtures). Compare heard words vs script/faults; then task 5 done, task 6.",
+ "last_sha": "cd53ec69641b51df84eaea013621a67055964e05",
  "log": [
   "12-13T02:36 Plan extended 9 to 18 tasks at the user's request. No code yet.",
   "12-13T02:37 Project started by the user. Working on tasks 1 and 10.",
@@ -138,7 +139,8 @@
   "12-13T03:08 auto: commit 1eb8cb0 to dev: transcribe: scripts/transcribe_fallback.py (faster-whisper words with times, sam",
   "12-13T03:08 auto: run_command ab496259: set -e",
   "12-13T03:10 auto: commit cd53ec6 to dev: transcribe: pass ffmpeg-decoded samples to faster-whisper (image PyAV is too old",
-  "12-13T03:10 auto: run_command b1d6a8dc: set -e"
+  "12-13T03:10 auto: run_command b1d6a8dc: set -e",
+  "12-13T03:10 Fallback not yet verified to work: first run crashed (PyAV), re-run job b1d6a8dc pending."
  ],
  "notes": [
   "User writes/dictates Bangla; reply in simple Bangla. Project is STARTED (active): keep coding, no more questions.",
