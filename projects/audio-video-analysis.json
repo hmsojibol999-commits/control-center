@@ -4,7 +4,7 @@
  "goal": "PLAN SAVED, NOT STARTED (start only when the user says so). Give the agent a reliable way to check English audio and video by itself: transcript with word times, script match, exact sound measurements, frame and picture checks, with a clear 'unsure' flag instead of guesses. Free only, inside this MCP/repo (video_generator). Work on dev, ship only after check passes.",
  "status": "active",
  "created": "2026-12-13T02:29:07.109Z",
- "updated": "2026-12-13T04:27:10.118Z",
+ "updated": "2026-12-13T04:27:46.760Z",
  "tasks": [
   {
    "id": 1,
@@ -138,7 +138,6 @@
  "next": "Commit: timeline_of in scripts/analyze_media.py (report.json 'timeline' per-second spans), src/analyze-timeline.ts (joins words), hook in src/analyze-flow.ts, test src/__tests__/analyze-timeline.test.ts. Then check, then python sanity run.",
  "last_sha": "2a69330caf60b6cc7b2f8c49bd3d324df5b40ca8",
  "log": [
-  "12-13T03:19 auto: commit b3c4859 to dev: compare: crossCheck uses wav2vec2 only to confirm or doubt a Whisper fault (unsu",
   "12-13T03:20 auto: commit 2750214 to dev: compare test: restore the low-confidence test header lost in the last edit",
   "12-13T03:21 auto: run_command 6627bd7e: set -e",
   "12-13T03:21 wav2vec2 install 38 s, run ~8 s per 20 s file (CPU). Both models heard 'winds' for TTS 'wins'.",
@@ -177,7 +176,8 @@
   "12-13T04:22 Live test done: analyze_media shows pitch, pauses, speed, sounds lines. Full render job id e1ec3a151f2d43d1abb58789bec3a5d9. analyze_media needs the full 32-hex job_id (short id gives 'Bad job_id').",
   "12-13T04:26 auto: commit 2a69330 to dev: docs: live test of analyze_media voice and sound lines (CAPABILITIES A)\n\nCo-Auth",
   "12-13T04:26 Task 13 design: python writes report['timeline'] (spans of audio/sound tags/picture/clipping, no text lines); Worker reads report.json and joins words into TIMELINE text. No new tool params.",
-  "12-13T04:27 auto: commit 5eb0f4e to dev: analyze: fusion timeline (task 13): per-second spans of sound, silence, tags, pi"
+  "12-13T04:27 auto: commit 5eb0f4e to dev: analyze: fusion timeline (task 13): per-second spans of sound, silence, tags, pi",
+  "12-13T04:27 auto: run_command bdd8e675: pip install -q numpy 2>&1 | tail -1; cd scripts && python - <<'EOF'"
  ],
  "notes": [
   "User writes/dictates Bangla; reply in simple Bangla, short. Project is active: user said 'caliye jaw' (keep going), no extra questions.",
