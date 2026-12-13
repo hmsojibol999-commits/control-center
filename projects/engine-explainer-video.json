@@ -4,7 +4,7 @@
  "goal": "A professional long explainer video (English voice) showing how the whole setup works in the backend: phone + Claude AI, Cloudflare Worker, GitHub repo/Actions/Releases/Pages, Kaggle, voice/image/analysis services: who calls what and how they connect. Told with motion graphics, maps/routes, 3D and pictures, using all of the engine's features.",
  "status": "active",
  "created": "2026-12-13T12:16:55.706Z",
- "updated": "2026-12-13T12:48:16.307Z",
+ "updated": "2026-12-13T12:48:21.571Z",
  "tasks": [
   {
    "id": 1,
@@ -54,10 +54,11 @@
   "User: keep rich visual effects in EVERY scene (overrides the 'few effects per scene' line in SCRIPT.md).",
   "Effects + S3,S4 committed (4809094). Preview job 9bd4dbb8aafd4d808e2237fc92ef97f6 not reviewed yet.",
   "S1-S6 written in video.html (948da35). S1-S4 previewed. S5,S6 preview job c214cc3e5b8b48f4a3555df2293a41f8 pending.",
-  "S1-S6 built and preview-checked with edge voice, no page errors on S5/S6; S1/S2 last seen in job 9bd4dbb8. Last small fix not re-previewed."
+  "S1-S6 built and preview-checked with edge voice, no page errors on S5/S6; S1/S2 last seen in job 9bd4dbb8. Last small fix not re-previewed.",
+  "All 10 scenes written (2c67dd5); 2 AI pictures in ASSETS.json (URLs expire about 7 days after 2026-12-13). S7-S10 preview job 672a19d62300431ab3dc6e571194bbf0 pending."
  ],
- "next": "Add S7-S10 (SCRIPT.md) to videos/engine-explainer/video.html, preview; then make_image pictures and a full draft.",
- "last_sha": "85fd17d63c02d031bbe9cf961d06b6010e710ee3",
+ "next": "check_render 672a19d62300431ab3dc6e571194bbf0, fix; then full draft of all lines in SCRIPT.md with assets from ASSETS.json.",
+ "last_sha": "adcf70a3b3c0de4a605e3c36abd554593c6ad5e3",
  "log": [
   "12-13T12:17 auto: commit ad88eec to dev: docs: engine-explainer-video verified call map, script draft v1 and storyboard",
   "12-13T12:25 auto: commit d4d63d4 to dev: engine-explainer: script v2 (10 scenes) + resume guide",
