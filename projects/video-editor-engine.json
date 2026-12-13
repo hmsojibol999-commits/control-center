@@ -4,7 +4,7 @@
  "goal": "Sajib uploads his own photos/videos and tells Claude what to edit. Claude is the brain: it writes a small edit plan (timeline JSON); the engine (ffmpeg + HTML motion graphics on GitHub runners) runs it like CapCut / After Effects / Alight Motion. Preview first, then final render; small changes only touch the part asked.",
  "status": "active",
  "created": "2026-12-13T18:43:56.884Z",
- "updated": "2026-12-13T18:57:49.976Z",
+ "updated": "2026-12-13T18:57:59.355Z",
  "tasks": [
   {
    "id": 1,
@@ -112,7 +112,8 @@
   "12-13T18:53 auto: commit 74cd56b to dev: media_fetch: one Accept header (octet-stream) so get downloads the file, not its",
   "12-13T18:54 auto: commit 474717a to dev: media_transcribe: decode audio with ffmpeg (faster-whisper av decoder fails in r",
   "12-13T18:54 auto: run_command c1a13350: set -e",
-  "12-13T18:57 auto: commit 8f3a62e to dev: media_transcribe: --prompt (Bangla default for --lang bn) because Whisper wrote "
+  "12-13T18:57 auto: commit 8f3a62e to dev: media_transcribe: --prompt (Bangla default for --lang bn) because Whisper wrote ",
+  "12-13T18:57 auto: run_command 0178caad: set -e"
  ],
  "notes": [
   "Sajib: wants upload of photos/videos, Claude edits them like CapCut / After Effects / Alight Motion. Big project, big editing power. Claude = brain, engine = hands.",
