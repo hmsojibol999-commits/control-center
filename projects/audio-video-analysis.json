@@ -4,7 +4,7 @@
  "goal": "PLAN SAVED, NOT STARTED (start only when the user says so). Give the agent a reliable way to check English audio and video by itself: transcript with word times, script match, exact sound measurements, frame and picture checks, with a clear 'unsure' flag instead of guesses. Free only, inside this MCP/repo (video_generator). Work on dev, ship only after check passes.",
  "status": "active",
  "created": "2026-12-13T02:29:07.109Z",
- "updated": "2026-12-13T03:13:47.358Z",
+ "updated": "2026-12-13T03:14:29.248Z",
  "tasks": [
   {
    "id": 1,
@@ -29,12 +29,12 @@
   {
    "id": 5,
    "title": "Fallback transcript: faster-whisper on GitHub Actions; switch automatically when the Cloudflare quota or call fails, and say which source was used",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 6,
    "title": "Compare transcript with the script: missing, extra, changed words with times; on doubt re-check with a different model family (e.g. wav2vec2); disagreement = 'unsure'",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 7,
@@ -108,10 +108,11 @@
   "Task 3 verified (job 598ad0ea): clean files show only 'quiet'; long silence, black, frozen, clipping all caught, no repeats.",
   "Task 4 split: pure logic in src/transcript.ts (chunk plan cut in silences, parser, quota-aware runner), 7 unit tests pass (0b12963). Live CF Whisper call NOT yet made: only the Worker has env.AI, so it is tested with the tool in task 7.",
   "Task 5 script written: scripts/transcribe_fallback.py (faster-whisper small.en, int8 CPU, no VAD filter, same JSON shape as src/transcript.ts). Commit 1eb8cb0. Auto-switch logic comes in task 7.",
-  "Run ab496259 failed: image PyAV too old for faster-whisper decode_audio. Fixed in cd53ec6: ffmpeg decodes to float32 samples, passed as array."
+  "Run ab496259 failed: image PyAV too old for faster-whisper decode_audio. Fixed in cd53ec6: ffmpeg decodes to float32 samples, passed as array.",
+  "Fallback verified (job b1d6a8dc): small.en caught missing 'simple', extra 'really', changed 'hardest', cut 'habit' heard as 'hack'; times within ~0.1 s. Mishear 'wins'->'winds' on 3 files, so match marks 1-2 letter slips unsure (12d04b8)."
  ],
- "next": "Read command_result b1d6a8dc6273409da8a35ead690e350d (fallback re-run on clean + 4 word-fault fixtures). Compare heard words vs script/faults; then task 5 done, task 6.",
- "last_sha": "cd53ec69641b51df84eaea013621a67055964e05",
+ "next": "Task 6 part 2: run compareToScript on the fallback transcripts of the 5 fixtures (real data), then second-model re-check (check if wav2vec2/torch is available in image, else pick another CPU model family). Task 4 live CF call waits for task 7.",
+ "last_sha": "12d04b87d957d735f8241d228c3cfd15e9067572",
  "log": [
   "12-13T02:36 Plan extended 9 to 18 tasks at the user's request. No code yet.",
   "12-13T02:37 Project started by the user. Working on tasks 1 and 10.",
@@ -142,7 +143,8 @@
   "12-13T03:10 auto: run_command b1d6a8dc: set -e",
   "12-13T03:10 Fallback not yet verified to work: first run crashed (PyAV), re-run job b1d6a8dc pending.",
   "12-13T03:12 auto: commit 3a7fef7 to dev: compare: script match with word alignment, missing/extra/changed with times, uns",
-  "12-13T03:13 auto: commit 12d04b8 to dev: compare test: easiest/hardest differ by 3 letters, not 4 (test was wrong)"
+  "12-13T03:13 auto: commit 12d04b8 to dev: compare test: easiest/hardest differ by 3 letters, not 4 (test was wrong)",
+  "12-13T03:14 Compare logic src/compare.ts done with unit tests (not yet run on real fixture transcripts). Auto-switch CF to fallback is wired in task 7."
  ],
  "notes": [
   "User writes/dictates Bangla; reply in simple Bangla. Project is STARTED (active): keep coding, no more questions.",
