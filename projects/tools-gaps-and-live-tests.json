@@ -1,0 +1,82 @@
+{
+ "slug": "tools-gaps-and-live-tests",
+ "name": "tools-gaps-and-live-tests",
+ "goal": "Two parts. (A) Fix the GAPS.md items that slowed work: command_result wait option, running-job progress, a way to get an image/file from a run back to Claude, Cloudflare neurons-left check (or say clearly it is not possible). (B) Run the live tests still not proven for analyze_media: music/laughter/applause detection, Cloudflare quota fallback, Worker compare mode (param 'before'). Free only. Work on dev, ship only after check passes. Non-render work first, real renders last.",
+ "status": "active",
+ "created": "2026-12-13T05:05:34.560Z",
+ "updated": "2026-12-13T05:05:34.560Z",
+ "tasks": [
+  {
+   "id": 1,
+   "title": "Read RULES/CAPABILITIES/GAPS; outline command_result, actions, check_render, analyze-flow.ts; short plan per gap, what is feasible for free",
+   "status": "todo"
+  },
+  {
+   "id": 2,
+   "title": "GAP 1: command_result wait_seconds option (server-side wait, capped); unit test; budget green",
+   "status": "todo"
+  },
+  {
+   "id": 3,
+   "title": "GAP 2: running-job progress in actions (job/step status from GitHub jobs API, live log is 404); test on a real run",
+   "status": "todo"
+  },
+  {
+   "id": 4,
+   "title": "GAP 3: generic way to return an image or small file from a run_command job to Claude; test with a spectrogram or frame sheet",
+   "status": "todo"
+  },
+  {
+   "id": 5,
+   "title": "GAP 4: Cloudflare neurons left today: check if API/token allows it; if yes add small output; if not, write 'not possible' in CAPABILITIES C",
+   "status": "todo"
+  },
+  {
+   "id": 6,
+   "title": "check on dev, ship Part A, update GAPS.md (remove fixed, keep open)",
+   "status": "todo"
+  },
+  {
+   "id": 7,
+   "title": "LIVE TEST 1: test audio with known music, laughter, applause (ffmpeg lavfi or CC0 clips via find_asset); run analyze_media; record caught/missed/false alarms",
+   "status": "todo"
+  },
+  {
+   "id": 8,
+   "title": "LIVE TEST 2: Worker compare mode (param 'before') with two files with planted differences; record result",
+   "status": "todo"
+  },
+  {
+   "id": 9,
+   "title": "LIVE TEST 3: Cloudflare failure fallback to faster-whisper; find a safe way to force failure; verify the source is reported",
+   "status": "todo"
+  },
+  {
+   "id": 10,
+   "title": "Fix what the live tests show (small, no threshold tuning on one sample); check; ship",
+   "status": "todo"
+  },
+  {
+   "id": 11,
+   "title": "Update CAPABILITIES.md A (only proven lines, how/when) and C (failures); HANDOFF.md if flow changed; final ship; tell user to refresh connector",
+   "status": "todo"
+  }
+ ],
+ "decisions": [],
+ "next": "Read RULES/CAPABILITIES/GAPS; outline command_result, actions, check_render, analyze-flow.ts; short plan per gap, what is feasible for free",
+ "last_sha": "71dc5283d73702166f30752849f43c132d864e74",
+ "log": [],
+ "notes": [
+  "User writes/dictates Bangla; reply in simple Bangla, short. Project is active: keep going, no extra questions.",
+  "No guessing: check repo and tools first; say 'not verified' when unsure. Never claim more than measured.",
+  "Read RULES.md, CAPABILITIES.md, HANDOFF.md, GAPS.md at start and use every MCP power.",
+  "User chose: GAPS fixes (option 2) and live tests (option 3). NOT chosen: later-upload-and-web-testing.",
+  "Missing tool noticed while working: one short line in GAPS.md; do not build unless asked (except the 4 gaps in this project).",
+  "English audio only. Free only: no card, no paid service, no Gemini API, never Kaggle GPU for audio without user's yes.",
+  "analyze_media needs the full 32-hex job_id.",
+  "Build test files with ffmpeg lavfi in run_command (python setup, apt ffmpeg, pip numpy ai-edge-litert); make_fixtures.py fails on a plain runner.",
+  "Tool text budget: tool text 19.5k, INSTRUCTIONS 3.9k; new tool text needs trimming elsewhere.",
+  "Work on dev; check before ship; after ship user refreshes the connector if tools changed.",
+  "End git commit messages with: Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>."
+ ]
+}
