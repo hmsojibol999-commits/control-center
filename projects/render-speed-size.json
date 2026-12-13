@@ -4,7 +4,7 @@
  "goal": "Make video renders much faster and the MP4 much smaller with no visible quality loss. Speed up the CPU path on GitHub runners first; use Kaggle GPU only for very heavy, high-quality jobs where CPU would take far too long. Real video test comes after this project.",
  "status": "active",
  "created": "2026-12-13T07:03:33.307Z",
- "updated": "2026-12-13T09:57:02.417Z",
+ "updated": "2026-12-13T09:57:29.256Z",
  "tasks": [
   {
    "id": 1,
@@ -83,7 +83,8 @@
   "12-13T09:49 auto: commit c001f3d to dev: render: short videos skip extra container starts (render-speed-size task 5)\n\nCo-",
   "12-13T09:49 auto: render_html job 1d78d55fed4c49a2ac58cde6f811b79e",
   "12-13T09:49 auto: render_html job 043d11430637427085ed87a9b595a707",
-  "12-13T09:54 auto: run_command f6252fca: for r in 49094803492 49094807164; do echo \"== $r\"; curl -s https://api.github.com/repos/hmsojibol999"
+  "12-13T09:54 auto: run_command f6252fca: for r in 49094803492 49094807164; do echo \"== $r\"; curl -s https://api.github.com/repos/hmsojibol999",
+  "12-13T09:57 auto: commit 1a64c15 to dev: render: prebuilt voice image so voice jobs skip the pip install (render-speed-si"
  ],
  "notes": [
   "User writes Bangla (also in Latin letters); reply simple, short. No guessing; say 'not verified' when unsure.",
