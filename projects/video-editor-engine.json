@@ -4,7 +4,7 @@
  "goal": "Sajib uploads his own photos/videos and tells Claude what to edit. Claude is the brain: it writes a small edit plan (timeline JSON); the engine (ffmpeg + HTML motion graphics on GitHub runners) runs it like CapCut / After Effects / Alight Motion. Preview first, then final render; small changes only touch the part asked.",
  "status": "active",
  "created": "2026-12-13T18:43:56.884Z",
- "updated": "2026-12-13T18:48:10.423Z",
+ "updated": "2026-12-13T18:48:21.358Z",
  "tasks": [
   {
    "id": 1,
@@ -100,7 +100,8 @@
  "log": [
   "12-13T18:45 Sajib: do not ask, keep going, checkpoint as needed",
   "12-13T18:47 auto: commit 934c089 to dev: video-editor-engine: EDITOR_ARCHITECTURE.md design v1 + draft-release upload tes",
-  "12-13T18:47 auto: commit 03415fb to dev: media-draft-test: also run on push to dev (new workflow files cannot be dispatch"
+  "12-13T18:47 auto: commit 03415fb to dev: media-draft-test: also run on push to dev (new workflow files cannot be dispatch",
+  "12-13T18:48 auto: commit fa228b9 to dev: media-draft-test: gh release create needs -R (no checkout in this job)"
  ],
  "notes": [
   "Sajib: wants upload of photos/videos, Claude edits them like CapCut / After Effects / Alight Motion. Big project, big editing power. Claude = brain, engine = hands.",
