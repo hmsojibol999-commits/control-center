@@ -4,7 +4,7 @@
  "goal": "Add a small on-demand skills library inside the DocuVideo MCP (same on every account): 5 skills that teach Claude only what it cannot know itself (our engine rules, workflow, Bangla, QA, creative craft), read via list_toolbox topic, token-cheap, tested, shipped.",
  "status": "active",
  "created": "2026-12-13T17:31:31.140Z",
- "updated": "2026-12-13T17:31:31.140Z",
+ "updated": "2026-12-13T17:33:16.944Z",
  "tasks": [
   {
    "id": 1,
@@ -70,7 +70,9 @@
  "decisions": [],
  "next": "Read how list_toolbox, docs and budget.test.ts work (worker.ts, toolbox-doc.ts, toolbox-libs-doc.ts); decide the exact files to change",
  "last_sha": "dea98df92c718fed1201475170bd951bd9df4225",
- "log": [],
+ "log": [
+  "12-13T17:33 auto: commit 2b986e0 to dev: Skills library: 5 on-demand skills via list_toolbox topics skills and skill:<nam"
+ ],
  "notes": [
   "User Sajib: skills go inside the MCP, not Claude-app skills (he switches accounts).",
   "Only skills Claude cannot know alone; no duplicates of general coding.",
