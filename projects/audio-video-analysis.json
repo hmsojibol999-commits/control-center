@@ -4,7 +4,7 @@
  "goal": "PLAN SAVED, NOT STARTED (start only when the user says so). Give the agent a reliable way to check English audio and video by itself: transcript with word times, script match, exact sound measurements, frame and picture checks, with a clear 'unsure' flag instead of guesses. Free only, inside this MCP/repo (video_generator). Work on dev, ship only after check passes.",
  "status": "active",
  "created": "2026-12-13T02:29:07.109Z",
- "updated": "2026-12-13T04:34:21.069Z",
+ "updated": "2026-12-13T04:34:59.570Z",
  "tasks": [
   {
    "id": 1,
@@ -134,12 +134,12 @@
   "Shipped dev to main (CI passed on a69e211) before starting task 13.",
   "Live test OK on main (render e1ec3a15, 7 s, edge voice, music default): voice measures, speed 179 w/min, sounds line, CF Whisper 19/19, 0 faults. Static-text picture flagged 'does not change' (expected, not a defect). Music not found in report: not verified whether the draft render had music at all.",
   "CAPABILITIES.md A updated with live test (2a69330 on dev, docs only).",
-  "Task 13 done on dev (5eb0f4e, 3d2c984): timeline_of in scripts/analyze_media.py writes report.timeline; src/analyze-timeline.ts joins words; hooked in analyze-flow.ts; 3 unit tests + python sanity run (job bdd8e675) correct on a synthetic report. Not shipped, not live-tested."
+  "Task 13 done on dev (5eb0f4e, 3d2c984): timeline_of in scripts/analyze_media.py writes report.timeline; src/analyze-timeline.ts joins words; hooked in analyze-flow.ts; 3 unit tests + python sanity run (job bdd8e675) correct on a synthetic report. Not shipped, not live-tested.",
+  "Task 14 code on dev (3ddfe38, eaa2912; check passed): start/end on analyze_media; runner cuts part with ffmpeg, all times stay whole-file seconds (offset); fallback and second model get start/end; findings edge rules off in zoom. Tool description shortened to fit budget."
  ],
- "next": "Read cloudflare/analyze-tool.ts, budget.test.ts, analyze_job.py top (fetch/start,end), transcribe_fallback.py start/end use. Design: params start,end on analyze_media; measure+transcribe only that part.",
- "last_sha": "3d2c984056b6a094d26c185bea3e39942daaef29",
+ "next": "Read run_command 1248381d5e6c49f0bcc5398dae66b4b9 (zoom start 2 end 6 on fixture clean.mp4: report.json offset 2.0, zoom true, chunks start 2.0, timeline). If OK mark 14 done. Then task 15 compare mode (tool text budget is full: trim elsewhere).",
+ "last_sha": "eaa291272cf9e2a2329f76ad191df1fb11c18284",
  "log": [
-  "12-13T03:26 auto: run_command ac68d9bf: set -e",
   "12-13T03:28 auto: commit 83c3f42 to dev: analyze: clear error for a file with no audio or video; images only for streams ",
   "12-13T03:28 auto: run_command 0033d507: set -e",
   "12-13T03:29 auto: commit 38bda9f to dev: analyze_media (task 7b): flow in src/analyze-flow.ts with tests, Worker tool clo",
@@ -178,7 +178,8 @@
   "12-13T04:30 Task 13 done on dev, not shipped (no live test yet). Live test of timeline after ship with a render that has music/silence.",
   "12-13T04:32 auto: commit 3ddfe38 to dev: analyze: zoom mode (task 14): start/end cuts a part, measures and transcribes on",
   "12-13T04:33 auto: commit eaa2912 to dev: analyze: shorter tool description to stay in the budget\n\nCo-Authored-By: Claude ",
-  "12-13T04:34 auto: run_command 1248381d: (which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)) >/dev/null 2>&1; p"
+  "12-13T04:34 auto: run_command 1248381d: (which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)) >/dev/null 2>&1; p",
+  "12-13T04:34 Task 14 not yet verified on a real run: job 1248381d... was still in_progress after many polls (fixture build is slow). Not shipped."
  ],
  "notes": [
   "User writes/dictates Bangla; reply in simple Bangla, short. Project is active: user said 'caliye jaw' (keep going), no extra questions.",
