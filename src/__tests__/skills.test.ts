@@ -13,7 +13,7 @@ const coreDoc = readFileSync(join(root, "cloudflare", "toolbox-doc.ts"), "utf8")
 // Each entry: name, when, body (template literal).
 const entries = [...skillsSrc.matchAll(/^ {2}"([a-z-]+)": \{\n {4}when: "([^"\n]+)",\n {4}body: `([\s\S]*?)`,\n {2}\},/gm)].map((m) => ({ name: m[1], when: m[2], body: m[3] }));
 
-const SKILL_COUNT = 5;
+const SKILL_COUNT = 6;
 const BODY_MAX = 2000;
 const WHEN_MAX = 140;
 
