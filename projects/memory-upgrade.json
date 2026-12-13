@@ -4,7 +4,7 @@
  "goal": "Make every new Claude session (any Gmail account, free limit) start with full context: who Sajib is, how he likes replies, the work rules, the project plan, progress report and last-session notes. 3 memory layers kept on the server: PROFILE (user), PROJECT (plan + explanation + progress report), SESSION (checkpoint notes). Two project types: normal (this repo, dev) and new-repo (separate repo). Agents also log shortcomings in GAPS.md. Keep INSTRUCTIONS small (budget test); details go in files.",
  "status": "active",
  "created": "2026-12-13T15:40:32.120Z",
- "updated": "2026-12-13T15:47:40.821Z",
+ "updated": "2026-12-13T15:48:32.198Z",
  "tasks": [
   {
    "id": 1,
@@ -19,12 +19,12 @@
   {
    "id": 3,
    "title": "Project start rule: full 'what/why/how' explanation saved before any work; add a progress REPORT (done, left, verified, not verified)",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": 4,
    "title": "Strengthen session memory: checkpoint after each good step incl. important chat points; new agent reads PROFILE + resume first and says what it knows",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": 5,
@@ -39,7 +39,7 @@
   {
    "id": 7,
    "title": "Keep INSTRUCTIONS short: only pointers to files; run check so budget.test passes",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": 8,
@@ -59,10 +59,11 @@
  ],
  "decisions": [
   "PROFILE.md committed on dev (68cf698). Not yet linked from project_resume/RULES.md (tasks 2 and 4).",
-  "RULES.md rewritten (PROFILE first, 3a project types, 3b waiting list, 4a GAPS rule) + WAITING.md created, commit a6a0c6a on dev. WAITING.md holds only 2 items found in repo files."
+  "RULES.md rewritten (PROFILE first, 3a project types, 3b waiting list, 4a GAPS rule) + WAITING.md created, commit a6a0c6a on dev. WAITING.md holds only 2 items found in repo files.",
+  "Code+docs done on dev (d940363, e8951f1): resume shows PROFILE (also with no active project), state has plan+report, INSTRUCTIONS shortened and points to files, RULES.md sections 0/3/3a/3b/4a, HANDOFF memory layers. check PASS (tool-text budget kept by shortening descriptions)."
  ],
- "next": "Task 3: project_start explanation + progress REPORT. Check how project state is stored (branch claude-state) before deciding where the files live.",
- "last_sha": "a6a0c6a688846e306a20624bce5625dea9121ac5",
+ "next": "ship dev to main once CI passes; verify project_resume shows PROFILE live; write the notebook note (task 8); test plan/report fields after the user refreshes the connector (task 9). Task 6 waits for the user's old rules.",
+ "last_sha": "e8951f1f33a5338d9ca3bb30edf184be770eed17",
  "log": [
   "12-13T15:40 Task 1: writing PROFILE.md",
   "12-13T15:40 auto: gh_commit 68cf698 to video_generator@dev: memory-upgrade: add PROFILE.md (user profile, layer 1)",
@@ -74,12 +75,12 @@
   "User: Sajib. Writes Bangla. Friendly, normal, honest replies; no made-up claims; no extra words; short.",
   "Claude acts as his 'super architecture brain': think ahead and back, but no over-doing / no overwriting.",
   "Problem: free account limit ends often, he switches Gmail accounts/sessions; new agent gets only half the context.",
-  "3 layers: PROFILE (user), PROJECT (plan, explanation, report), SESSION (checkpoint notes).",
-  "2 project types: normal (default) and 'new repo project' (never done; gh_create_repo/gh_commit on other repos not verified; test first).",
-  "Agents log shortcomings in GAPS.md. WAITING.md = waiting list of planned projects; agent only adds names, never starts them.",
-  "User will paste more old rules and waiting projects later; add them in, do not lose them.",
-  "Final deliverable: small notebook note for the user. Work only on dev; ship after check; user refreshes connector after ship.",
-  "Done so far: PROFILE.md (68cf698), RULES.md + WAITING.md (a6a0c6a) on dev. Not shipped. INSTRUCTIONS not yet changed, so new agents still read only 4 files until task 7.",
-  "repo_commit not loaded in chat; gh_commit (repo video_generator, branch dev) works."
+  "3 layers: PROFILE (user), PROJECT (plan, report), SESSION (notes). Two project kinds: normal (default) and new-repo (never done; test other-repo tools first).",
+  "Agents log shortcomings in GAPS.md. WAITING.md = waiting list; agent only adds names, never starts them.",
+  "Checkpoint rhythm (user): after a meaningful chunk (~70% of one go), not tiny edits, not one huge block; always before long runs and when a limit may hit.",
+  "User will paste more old rules and waiting projects later; add them in, do not lose them (task 6 open).",
+  "Work only on dev; ship after check; user must refresh the connector after ship (tool schemas changed: plan, report).",
+  "Done on dev: PROFILE.md 68cf698, RULES+WAITING a6a0c6a, code+docs d940363, budget fix e8951f1. Left: ship, live test, notebook note, task 6.",
+  "repo_commit works with edits+check:true; gh_commit also works."
  ]
 }
