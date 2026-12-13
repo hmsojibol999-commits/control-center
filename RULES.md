@@ -13,7 +13,7 @@ After `project_resume`, open your first reply with one short line: who the user 
 ## 1. First steps, every session
 
 1. Call `project_resume` (plan, progress, session notes, next step, CI). Read SESSION NOTES first and follow them.
-2. In ONE `repo_read` call (ref dev) read `PROFILE.md`, `RULES.md`, `CAPABILITIES.md`, `HANDOFF.md`, `GAPS.md`, `WAITING.md`. PROFILE.md says who the user is and how to talk to him.
+2. In ONE `repo_read` call (ref dev) read `PROFILE.md`, `RULES.md`, `CAPABILITIES.md`, `HANDOFF.md`, `GAPS.md`, `WAITING.md`, `WEAK_POINTS.md`. PROFILE.md says who the user is and how to talk to him.
 3. If resume shows `Changed since last checkpoint` or `auto:` log lines, the last agent stopped before saving. Verify those changes (check, or read the files), checkpoint them, then go on. Never redo what commits already hold.
 
 ## 2. Use every power
@@ -54,9 +54,15 @@ After `project_resume`, open your first reply with one short line: who the user 
 
 ## 4a. Shortcomings go into GAPS.md
 
-- Whenever something fails, or you could not do a thing well, or a missing power, tool or file slowed you ("if I had X I could do this better"), add ONE short line to `GAPS.md` in the same turn: date, what, why it hurts.
+- Whenever a missing power, tool or file slowed you or made a job fail ("if I had X I could do this better"), add ONE short line to `GAPS.md` in the same turn: date, what, why it hurts. GAPS lines are sure future projects.
 - Do it even if you worked around it, and even if it is small. The user decides later; he reads the list and turns good ones into projects.
 - Do not build the fix unless the user asks. Never hide a failure to look good: say it in the reply and note it.
+
+## 4b. Your own weak points go into WEAK_POINTS.md
+
+- `GAPS.md` is for missing tools and features (the user will build them). `WEAK_POINTS.md` is for Claude's own weaknesses: you guessed, forgot something, misread the user, over-did a change, claimed more than you tested, repeated an old mistake.
+- When you notice one while working, add ONE short line to `WEAK_POINTS.md` in the same turn: date, what happened, what to do next time. Say it in the reply too. Never hide it.
+- Read the file at the start of a session so you do not repeat the same weakness. Do not delete or rewrite old lines. These are not projects: the user fills them slowly.
 
 ## 5. The user
 

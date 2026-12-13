@@ -79,7 +79,7 @@ Read `CAPABILITIES.md` first. Section A lists only what a real test proved, so d
 - Layer 1 PROFILE: `PROFILE.md` on dev (falls back to main). `project_resume` prints it first (first 2500 chars), also when no project is active; then it points to `WAITING.md`.
 - Layer 2 PROJECT: state JSON on branch `claude-state` now has `plan` (set by `project_start`) and `report` (set by `project_checkpoint`, replaced each time). `project_resume` shows both.
 - Layer 3 SESSION: `session_notes`, unchanged (replaced at every checkpoint).
-- `WAITING.md`: planned projects, not started. `GAPS.md`: shortcomings found while working.
+- `WAITING.md`: planned projects, not started. `GAPS.md`: missing tools/features (sure future projects). `WEAK_POINTS.md`: Claude's own weaknesses noticed while working; not projects, the user fills them slowly.
 - Two project kinds (normal, new-repo) and the checkpoint rhythm are in `RULES.md` 0, 3 and 3a.
 - Tool text and INSTRUCTIONS stay small; INSTRUCTIONS only points to these files.
 

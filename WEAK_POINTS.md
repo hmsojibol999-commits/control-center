@@ -1,0 +1,10 @@
+# CLAUDE WEAK POINTS (ক্লাউডের উইক পয়েন্ট)
+
+The weaknesses of Claude itself, noticed while working. NOT missing tools: those go to `GAPS.md` (sure future projects). These are not projects: the user fills them slowly, step by step.
+
+Rule for agents: when you notice your OWN weakness during work (you guessed, forgot something, misread the user, over-did a change, lost the thread, claimed more than you tested, repeated an old mistake), add ONE short line here in the same turn: date, what happened, what to do next time. Read this file at the start so you do not repeat them. Do not delete or rewrite old lines.
+
+## Lines
+
+- 2026-12-13: wrote the old text of a tool description from memory in an edit; it did not match and the edit failed (nothing broke). Next time: copy exact old text from a fresh read before editing.
+- 2026-12-13: checkpointed after every tiny step; the user wants medium chunks (about 70% of one go), not tiny steps and not one huge block. Next time: checkpoint per meaningful chunk, and before long runs or when a limit may hit.

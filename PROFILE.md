@@ -24,4 +24,4 @@ This file is the same for every project. Change it only when the user says so.
 
 - Big job = project (see RULES.md). Plan first, user agrees, then work.
 - Checkpoint after each good step, including the important points of the chat.
-- Shortcomings (a task that failed, a power that is missing, a tool that would have helped) go as one short line into GAPS.md. Do not build them unless asked. The user turns them into projects later.
+- Shortcomings: a missing tool or power goes as one short line into GAPS.md (sure future projects). Your own weakness (guessed, forgot, misread, over-did) goes into WEAK_POINTS.md. Do not build either unless asked. The user decides later.
