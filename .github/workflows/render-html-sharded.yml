@@ -35,8 +35,6 @@ jobs:
     outputs:
       ok: ${{ steps.check.outputs.ok }}
       image: ${{ steps.check.outputs.image }}
-      voice_ok: ${{ steps.check.outputs.voice_ok }}
-      voice_image: ${{ steps.check.outputs.voice_image }}
     steps:
       - id: check
         env:
@@ -47,9 +45,6 @@ jobs:
           IMAGE="ghcr.io/$OWNER/docuvideo-render:$TAG"
           echo "image=$IMAGE" >> "$GITHUB_OUTPUT"
           echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin > /dev/null 2>&1 || true
-          VOICE="ghcr.io/$OWNER/docuvideo-voice:$TAG"
-          echo "voice_image=$VOICE" >> "$GITHUB_OUTPUT"
-          if docker manifest inspect "$VOICE" > /dev/null 2>&1; then echo "voice_ok=true" >> "$GITHUB_OUTPUT"; else echo "voice_ok=false" >> "$GITHUB_OUTPUT"; fi
           if docker manifest inspect "$IMAGE" > /dev/null 2>&1; then
             echo "ok=true" >> "$GITHUB_OUTPUT"
           else
@@ -89,10 +84,9 @@ jobs:
     name: Voice ${{ matrix.shard }}
     needs: [plan, image]
     if: needs.plan.outputs.voice_shards != '[0]'
-    container: ${{ needs.image.outputs.ok == 'true' && fromJSON(format('{{"image":"{0}","credentials":{{"username":"{1}","password":"{2}"}}}}', needs.plan.outputs.chatterbox == 'true' && needs.image.outputs.voice_ok == 'true' && needs.image.outputs.voice_image || needs.image.outputs.image, github.actor, github.token)) || null }}
+    container: ${{ needs.image.outputs.ok == 'true' && fromJSON(format('{{"image":"{0}","credentials":{{"username":"{1}","password":"{2}"}}}}', needs.image.outputs.image, github.actor, github.token)) || null }}
     env:
       PREBUILT: ${{ needs.image.outputs.ok }}
-      VOICE_PREBUILT: ${{ needs.image.outputs.ok == 'true' && needs.image.outputs.voice_ok == 'true' && needs.plan.outputs.chatterbox == 'true' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     strategy:
@@ -130,10 +124,9 @@ jobs:
     name: Timeline
     needs: [plan, voice, image]
     if: ${{ !cancelled() && needs.plan.result == 'success' && (needs.voice.result == 'success' || needs.voice.result == 'skipped') }}
-    container: ${{ needs.image.outputs.ok == 'true' && fromJSON(format('{{"image":"{0}","credentials":{{"username":"{1}","password":"{2}"}}}}', needs.plan.outputs.voice_shards == '[0]' && needs.plan.outputs.chatterbox == 'true' && needs.image.outputs.voice_ok == 'true' && needs.image.outputs.voice_image || needs.image.outputs.image, github.actor, github.token)) || null }}
+    container: ${{ needs.image.outputs.ok == 'true' && fromJSON(format('{{"image":"{0}","credentials":{{"username":"{1}","password":"{2}"}}}}', needs.image.outputs.image, github.actor, github.token)) || null }}
     env:
       PREBUILT: ${{ needs.image.outputs.ok }}
-      VOICE_PREBUILT: ${{ needs.image.outputs.ok == 'true' && needs.image.outputs.voice_ok == 'true' && needs.plan.outputs.voice_shards == '[0]' && needs.plan.outputs.chatterbox == 'true' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     outputs:

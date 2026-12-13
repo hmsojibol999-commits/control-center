@@ -9,7 +9,6 @@ on:
     branches: [dev, main]
     paths:
       - docker/render/**
-      - docker/voice/**
       - .github/workflows/build-render-image.yml
   workflow_dispatch:
 
@@ -62,14 +61,3 @@ jobs:
           echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
           docker tag "ghcr.io/$OWNER/docuvideo-render:test" "ghcr.io/$OWNER/docuvideo-render:$TAG"
           docker push "ghcr.io/$OWNER/docuvideo-render:$TAG"
-
-      - name: Build, test and push the voice image
-        run: |
-          OWNER="${GITHUB_REPOSITORY_OWNER,,}"
-          TAG=latest; [ "$GITHUB_REF_NAME" = main ] || TAG=dev
-          IMAGE="ghcr.io/$OWNER/docuvideo-voice:$TAG"
-          docker build -t "$IMAGE" --build-arg BASE="ghcr.io/$OWNER/docuvideo-render:test" \
-            --label "org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY" docker/voice
-          docker image ls "ghcr.io/$OWNER/docuvideo-voice" --format 'image size: {{.Size}}'
-          docker run --rm "$IMAGE" python -c "import torch, torchaudio, faster_whisper; from chatterbox.mtl_tts import ChatterboxMultilingualTTS; from playwright.sync_api import sync_playwright; print('voice ok', torch.__version__)"
-          docker push "$IMAGE"
