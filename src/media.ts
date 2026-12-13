@@ -47,6 +47,14 @@ export async function addMusic(video: string, music: string, volume: number, out
   ]);
 }
 
+/** Same final loudness as render_html (voice -16 LUFS, true peak -1.5 dBTP). */
+export const LEVEL_FILTER = "loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000";
+
+/** Set the loudness of the whole audio track; picture is copied. */
+export async function levelAudio(video: string, out: string): Promise<void> {
+  await ffmpeg(["-i", video, "-map", "0:v", "-map", "0:a", "-c:v", "copy", "-af", LEVEL_FILTER, "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out]);
+}
+
 /** 12 evenly spaced low-res frames tiled into one JPEG. */
 export async function contactSheet(video: string, out: string, portrait: boolean): Promise<void> {
   const d = await probeDuration(video);
