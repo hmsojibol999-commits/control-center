@@ -1,0 +1,167 @@
+// The analyze_media steps (task 7b). No Cloudflare or GitHub code here: the Worker passes in an `AnalyzeIO`,
+// so the whole flow can be tested with a fake. One call never blocks too long: it returns "running" and the
+// caller calls again with the same arguments plus the id. Work already done is stored in the temp release.
+import { compareToScript, crossCheck, type Diff, type HeardWord } from "./compare.js";
+import { parseWhisper, isQuotaError, type ChunkPlan, type TSegment } from "./transcript.js";
+
+export interface Rel { assets: string[]; body: string }
+export interface AnalyzeIO {
+  newId(): string;
+  release(id: string): Promise<Rel | null>;
+  dispatch(id: string, payload: unknown): Promise<void>;
+  read(id: string, name: string): Promise<Uint8Array>;
+  write(id: string, name: string, text: string): Promise<void>; // add or replace a release file
+  remove(id: string): Promise<void>;
+  whisper?: (audio: Uint8Array) => Promise<unknown>;
+  sleep(ms: number): Promise<void>;
+  now(): number;
+}
+export interface AnalyzeArgs { job_id?: string; url?: string; script?: string; id?: string }
+export type AnalyzeResult =
+  | { status: "running"; id: string; step: string }
+  | { status: "done"; text: string; images: { name: string; bytes: Uint8Array }[] };
+
+interface State { words: HeardWord[]; segments: TSegment[]; done: number; failed: string | null }
+type Heard = { words: HeardWord[] };
+
+const WAIT_MS = 80_000, POLL_MS = 6000;
+const CHUNKS_PER_CALL = 10; // keeps one call under the Worker's subrequest limit
+const ID_RE = /^[a-f0-9]{32}$/;
+
+/** Ids of the follow-up runs (fallback, second model), made from the main id. */
+export const sibling = (id: string, n: number): string => id.slice(0, 31) + ((parseInt(id[31], 16) + n) % 16).toString(16);
+
+const json = async <T>(io: AnalyzeIO, id: string, name: string): Promise<T> => JSON.parse(new TextDecoder().decode(await io.read(id, name))) as T;
+
+async function waitFor(io: AnalyzeIO, id: string, deadline: number): Promise<Rel | null> {
+  for (;;) {
+    const rel = await io.release(id);
+    if (rel || io.now() + POLL_MS > deadline) return rel;
+    await io.sleep(POLL_MS);
+  }
+}
+
+/** Start a follow-up run once (a marker file on the main release remembers it) and wait for it. */
+async function followUp(io: AnalyzeIO, main: Rel, id: string, n: number, payload: unknown, deadline: number): Promise<Rel | null> {
+  const other = sibling(id, n), marker = `started_${n}.txt`;
+  if (!main.assets.includes(marker)) {
+    const existing = await io.release(other);
+    if (existing) return existing;
+    await io.dispatch(other, payload);
+    await io.write(id, marker, other);
+    main.assets.push(marker);
+  }
+  return waitFor(io, other, deadline);
+}
+
+async function cloudflareWords(io: AnalyzeIO, id: string, rel: Rel): Promise<State> {
+  const state: State = rel.assets.includes("cf.json") ? await json<State>(io, id, "cf.json") : { words: [], segments: [], done: 0, failed: null };
+  if (!io.whisper) return { ...state, failed: "no AI binding" };
+  const chunks = await json<(ChunkPlan & { file: string })[]>(io, id, "chunks.json");
+  if (state.failed || state.done >= chunks.length) return state;
+  for (const chunk of chunks.slice(state.done, state.done + CHUNKS_PER_CALL)) {
+    try {
+      const parsed = parseWhisper(await io.whisper(await io.read(id, chunk.file)), chunk.start);
+      for (const w of parsed.words) {
+        // a word inside a doubtful segment gets low confidence, so a mismatch there is 'unsure'
+        const seg = parsed.segments.find((s) => w.start >= s.start - 0.05 && w.start <= s.end);
+        const weak = seg && ((seg.avgLogprob ?? 0) < -0.8 || (seg.noSpeechProb ?? 0) > 0.6);
+        state.words.push(weak ? { ...w, prob: 0.5 } : w);
+      }
+      state.segments.push(...parsed.segments);
+      state.done++;
+    } catch (error) {
+      state.failed = `${isQuotaError(error) ? "quota used up" : "call failed"}: ${String((error as Error)?.message ?? error).slice(0, 150)}`;
+      break;
+    }
+  }
+  state.done = state.done || 0;
+  await io.write(id, "cf.json", JSON.stringify(state));
+  if (!rel.assets.includes("cf.json")) rel.assets.push("cf.json");
+  return state.failed || state.done >= chunks.length ? state : { ...state, done: -1 };
+}
+
+function timedText(words: HeardWord[], max = 5000): string {
+  const lines: string[] = [];
+  for (let i = 0; i < words.length; i += 12) {
+    lines.push(`[${words[i].start.toFixed(1)}] ${words.slice(i, i + 12).map((w) => w.text).join(" ")}`);
+  }
+  const text = lines.join("\n");
+  return text.length > max ? `${text.slice(0, max)}\n...(transcript cut)` : text;
+}
+
+function diffLine(d: Diff): string {
+  const what = d.type === "missing" ? `missing '${d.scriptWord}'` : d.type === "extra" ? `extra '${d.heardWord}'` : `'${d.scriptWord}' heard as '${d.heardWord}'`;
+  const second = d.second === "agrees" ? " (2nd model agrees)" : "";
+  return `- ${d.at.toFixed(1)} s: ${what}${d.unsure ? ` UNSURE${d.why ? `, ${d.why}` : ""}` : second}`;
+}
+
+export async function runAnalyze(io: AnalyzeIO, args: AnalyzeArgs): Promise<AnalyzeResult> {
+  if (!args.job_id === !args.url) throw new Error("Give job_id or url (one of them).");
+  if (args.job_id && !ID_RE.test(args.job_id)) throw new Error("Bad job_id.");
+  if (args.url && !args.url.startsWith("https://")) throw new Error("url must be https.");
+  if (args.id && !ID_RE.test(args.id)) throw new Error("Bad id.");
+  const source = args.job_id ? { job_id: args.job_id } : { url: args.url };
+  const deadline = io.now() + WAIT_MS;
+  let id = args.id;
+  if (!id) {
+    id = io.newId();
+    await io.dispatch(id, { source, mode: "measure" });
+  }
+  const running = (step: string): AnalyzeResult => ({ status: "running", id: id!, step });
+  const rel = await waitFor(io, id, deadline);
+  if (!rel) return running("measuring");
+  if (!rel.assets.includes("report.json")) {
+    await io.remove(id);
+    throw new Error(`Analysis failed: ${rel.body.slice(0, 500)}`);
+  }
+
+  const out: string[] = [rel.body.replace(/\nimages:.*$/m, "").trim()];
+  if (rel.assets.includes("chunks.json")) {
+    let words: HeardWord[] | null = null;
+    let used = "Cloudflare whisper-large-v3-turbo";
+    const cf = await cloudflareWords(io, id, rel);
+    if (cf.done === -1) return running("transcribing");
+    if (!cf.failed) words = cf.words;
+    else {
+      const fb = await followUp(io, rel, id, 1, { source, mode: "fallback" }, deadline);
+      if (!fb) return running("fallback transcript");
+      if (fb.assets.includes("transcript.json")) {
+        words = (await json<Heard>(io, sibling(id, 1), "transcript.json")).words;
+        used = `faster-whisper small.en on GitHub (Cloudflare ${cf.failed})`;
+      } else out.push(`TRANSCRIPT: not available. Cloudflare ${cf.failed}; fallback: ${fb.body.slice(0, 200)}`);
+    }
+    if (words) {
+      out.push(`TRANSCRIPT (${used}):\n${words.length ? timedText(words) : "no words heard"}`);
+      if (args.script?.trim()) {
+        const result = compareToScript(args.script, words);
+        let diffs = result.diffs;
+        let note = "";
+        if (diffs.some((d) => !d.unsure)) {
+          const second = await followUp(io, rel, id, 2, { source, mode: "second" }, deadline);
+          if (!second) return running("second model check");
+          if (second.assets.includes("second.json")) diffs = crossCheck(diffs, (await json<Heard>(io, sibling(id, 2), "second.json")).words);
+          else {
+            diffs = diffs.map((d) => ({ ...d, unsure: true, why: d.why ?? "second model did not run" }));
+            note = `\nsecond model failed: ${second.body.slice(0, 150)}`;
+          }
+        }
+        const faults = diffs.filter((d) => !d.unsure), unsure = diffs.filter((d) => d.unsure);
+        out.push([
+          `SCRIPT MATCH: ${result.matched}/${result.scriptWords} words; ${faults.length} fault(s), ${unsure.length} unsure`,
+          ...faults.slice(0, 40).map(diffLine),
+          ...unsure.slice(0, 20).map(diffLine),
+        ].join("\n") + note);
+      }
+    }
+  } else out.push("TRANSCRIPT: the file has no sound.");
+
+  const images: { name: string; bytes: Uint8Array }[] = [];
+  for (const name of ["spectrogram.jpg", "frames.jpg"]) {
+    if (rel.assets.includes(name)) images.push({ name, bytes: await io.read(id, name) });
+  }
+  for (const each of [id, sibling(id, 1), sibling(id, 2)]) {
+    if (each === id || rel.assets.includes(`started_${each === sibling(id, 1) ? 1 : 2}.txt`)) await io.remove(each);
+  }
+  return { status: "done", text: out.join("\n\n"), images };
+}

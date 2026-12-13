@@ -1,0 +1,85 @@
+// analyze_media: runs .github/workflows/analyze-media.yml and Cloudflare Whisper (flow: src/analyze-flow.ts).
+import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { z } from "zod";
+import { runAnalyze, type AnalyzeIO } from "../src/analyze-flow.js";
+import { ok, fail, gh, ghJson, defRef, type RepoEnv } from "./repo-tools.js";
+
+type Release = { id: number; body?: string; upload_url: string; assets: { id: number; name: string; url: string }[] };
+type Ai = { run(model: string, input: Record<string, unknown>): Promise<any> };
+
+const MODEL = "@cf/openai/whisper-large-v3-turbo";
+
+export function registerAnalyzeTool(
+  server: McpServer, env: RepoEnv & { AI?: Ai },
+  readAsset: (apiUrl: string) => Promise<Uint8Array>, toBase64: (bytes: Uint8Array) => string,
+): void {
+  server.registerTool("analyze_media", {
+    description: "Check audio/video: transcript with times, script match, loudness, silence, clipping, black/frozen. If running, call again with id.",
+    inputSchema: {
+      job_id: z.string().optional().describe("Render job"),
+      url: z.string().max(2000).optional(),
+      script: z.string().max(20000).optional(),
+      id: z.string().optional(),
+    },
+  }, async (args) => {
+    try {
+      const known = new Map<string, Release>();
+      const find = async (id: string) => {
+        const rel = await ghJson<Release>(env, `/releases/tags/analyze-${id}`).catch(() => null);
+        if (rel) known.set(id, rel);
+        return rel;
+      };
+      const assetOf = async (id: string, name: string) => (known.get(id) ?? await find(id))?.assets.find((a) => a.name === name);
+      const io: AnalyzeIO = {
+        newId: () => crypto.randomUUID().replaceAll("-", ""),
+        release: async (id) => {
+          const rel = await find(id);
+          return rel ? { assets: rel.assets.map((a) => a.name), body: rel.body ?? "" } : null;
+        },
+        dispatch: async (id, payload) => {
+          const inputs = { job_id: id, payload: JSON.stringify(payload), ref: defRef(env) };
+          await gh(env, "/actions/workflows/analyze-media.yml/dispatches", { method: "POST", body: JSON.stringify({ ref: defRef(env), inputs }) });
+        },
+        read: async (id, name) => {
+          const asset = await assetOf(id, name);
+          if (!asset) throw new Error(`Missing analysis file ${name}.`);
+          return readAsset(asset.url);
+        },
+        write: async (id, name, text) => {
+          const old = await assetOf(id, name);
+          if (old) await gh(env, `/releases/assets/${old.id}`, { method: "DELETE" });
+          const rel = known.get(id)!;
+          const response = await fetch(`${rel.upload_url.split("{")[0]}?name=${encodeURIComponent(name)}`, {
+            method: "POST",
+            headers: { Authorization: `Bearer ${env.GH_TOKEN}`, "Content-Type": "application/octet-stream", "User-Agent": "docuvideo-mcp-worker" },
+            body: text,
+          });
+          if (!response.ok) throw new Error(`Could not save ${name} (${response.status}).`);
+          const saved = (await response.json()) as Release["assets"][number];
+          rel.assets = [...rel.assets.filter((a) => a.name !== name), saved];
+        },
+        remove: async (id) => {
+          const rel = known.get(id) ?? await find(id);
+          if (!rel) return;
+          await gh(env, `/releases/${rel.id}`, { method: "DELETE" }).catch(() => undefined);
+          await gh(env, `/git/refs/tags/analyze-${id}`, { method: "DELETE" }).catch(() => undefined);
+        },
+        whisper: env.AI
+          ? (audio) => env.AI!.run(MODEL, { audio: toBase64(audio), language: "en", condition_on_previous_text: false })
+          : undefined,
+        sleep: (ms) => new Promise<void>((resolve) => setTimeout(resolve, ms)),
+        now: () => Date.now(),
+      };
+      const result = await runAnalyze(io, args);
+      if (result.status === "running") return ok(JSON.stringify({ ...result, hint: "call analyze_media again with the same arguments plus this id" }));
+      return {
+        content: [
+          ...result.images.map((image) => ({ type: "image" as const, data: toBase64(image.bytes), mimeType: "image/jpeg" })),
+          { type: "text" as const, text: result.text },
+        ],
+      };
+    } catch (error) {
+      return fail(error);
+    }
+  });
+}
