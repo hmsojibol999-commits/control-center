@@ -4,7 +4,7 @@
  "goal": "A professional long explainer video (English voice) showing how the whole setup works in the backend: phone + Claude AI, Cloudflare Worker, GitHub repo/Actions/Releases/Pages, Kaggle, voice/image/analysis services: who calls what and how they connect. Told with motion graphics, maps/routes, 3D and pictures, using all of the engine's features.",
  "status": "active",
  "created": "2026-12-13T12:16:55.706Z",
- "updated": "2026-12-13T12:45:48.257Z",
+ "updated": "2026-12-13T12:45:50.025Z",
  "tasks": [
   {
    "id": 1,
@@ -53,10 +53,11 @@
   "video.html has scene system + S1,S2 (commit d7bc266). Edge preview job 3f037160699d49babd2bb9f353f7b292 not yet reviewed.",
   "User: keep rich visual effects in EVERY scene (overrides the 'few effects per scene' line in SCRIPT.md).",
   "Effects + S3,S4 committed (4809094). Preview job 9bd4dbb8aafd4d808e2237fc92ef97f6 not reviewed yet.",
-  "S1-S6 written in video.html (948da35). S1-S4 previewed. S5,S6 preview job c214cc3e5b8b48f4a3555df2293a41f8 pending."
+  "S1-S6 written in video.html (948da35). S1-S4 previewed. S5,S6 preview job c214cc3e5b8b48f4a3555df2293a41f8 pending.",
+  "S1-S6 built and preview-checked with edge voice, no page errors on S5/S6; S1/S2 last seen in job 9bd4dbb8. Last small fix not re-previewed."
  ],
- "next": "check_render c214cc3e5b8b48f4a3555df2293a41f8, fix; then S7-S10 from SCRIPT.md; then make_image pictures, full draft.",
- "last_sha": "948da35e2ff5858da9d182d0fecdb0dc45be0ec3",
+ "next": "Add S7-S10 (SCRIPT.md) to videos/engine-explainer/video.html, preview; then make_image pictures and a full draft.",
+ "last_sha": "85fd17d63c02d031bbe9cf961d06b6010e710ee3",
  "log": [
   "12-13T12:17 auto: commit ad88eec to dev: docs: engine-explainer-video verified call map, script draft v1 and storyboard",
   "12-13T12:25 auto: commit d4d63d4 to dev: engine-explainer: script v2 (10 scenes) + resume guide",
@@ -77,10 +78,11 @@
  "notes": [
   "User writes Bangla (also Latin letters); reply simple, short. No guessing; say 'not verified'.",
   "USER: one video project; keep checkpoints until finished so a new agent is not confused (limit can end any time).",
-  "USER (18:34): visual effects must stay in ALL scenes, rich; not only the final reel. Overrides 'few effects per scene'.",
-  "Read videos/engine-explainer/SCRIPT.md (dev) first: resume guide, script v2.",
-  "Video: whole backend of the setup, maps/3D/pictures/motion, all engine power, professional. English. 1920x1080 60fps. ~5 min.",
-  "Free only; no Gemini API. GPU/Kaggle work paused; GPU on audio needs user's yes.",
+  "USER: visual effects must stay in ALL scenes, rich; not only the final reel.",
+  "videos/engine-explainer/SCRIPT.md (dev): resume guide + script v2. Page: video.html; scenes keyed by first line, test only new scenes' lines with engine edge, preview true.",
+  "English, 1920x1080 60fps, final engine chatterbox. ~5 min.",
+  "No AI pictures used yet (planned with make_image); user asked for pictures.",
+  "Free only; no Gemini API. GPU/Kaggle paused; GPU on audio needs user's yes.",
   "Long renders: start once, ask user to write 'done', stop.",
   "Risk: analyze_media 400 MB limit."
  ]
