@@ -69,4 +69,5 @@ Not verified yet (no test done):
 
 - 2026-12-13: first version (workbench-upgrade tasks 1-2).
 - 2026-12-13: render image and plain runner tested for audio tools; Cloudflare Whisper facts from docs (audio-video-analysis tasks 1 and 10).
-- 2026-12-13: tools-gaps-and-live-tests: wait_seconds, actions progress, image return, sound/compare/fallback live tests, UNSURE words over applause/music (tasks 2-11). Neurons-left not possible; laughter detection weak.: after any audio/video render run `analyze_media` before delivering (task 9). Not live-tested: music/laughter/applause detection, Worker quota fallback, Worker `before` (compare) param.
+- 2026-12-13: tools-gaps-and-live-tests: wait_seconds, actions progress, image return, sound/compare/fallback live tests, UNSURE words over applause/music (tasks 2-11). Neurons-left not possible; laughter detection weak.
+- 2026-12-13: rule added to server INSTRUCTIONS: after any audio/video render run `analyze_media` before delivering (task 9). Detection, Worker quota fallback and `before` param were live-tested later the same day (see A).
