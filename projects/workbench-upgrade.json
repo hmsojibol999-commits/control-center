@@ -4,7 +4,7 @@
  "goal": "Turn the DocuVideo MCP into a strong free all-in-one workbench for building videos, websites, 3D models and apps from a phone, with no credit card and no second connector. Make it faster (cache, Docker image, render ref), more visible (full logs, screenshot tool), able to publish (GitHub Pages) and richer (Blender, rembg, free asset APIs, docs lookup, optional Kaggle GPU). Also keep a verified CAPABILITIES.md so new agents trust what exists, and a safety net so work survives any session or limit cutoff. Everything lives in this repo (video_generator), on dev, shipped to main only after check passes. PLANNING ONLY until the user says start: do not write code before that.",
  "status": "active",
  "created": "2026-12-12T18:04:01.968Z",
- "updated": "2026-12-13T01:36:09.959Z",
+ "updated": "2026-12-13T01:43:31.653Z",
  "tasks": [
   {
    "id": 1,
@@ -125,7 +125,6 @@
  "next": "After user adds repo secrets KAGGLE_API_TOKEN (new) + KAGGLE_USERNAME: build kaggle workflow + tool (quota GPU/TPU/AI, run CPU/GPU script, get output), test, ship.",
  "last_sha": "8b20bd0439c37372b66edb15f104a7f9fdb24405",
  "log": [
-  "12-12T18:16 auto: commit e906bc1 to dev: render image: add libatomic1 (Playwright's bundled node needs it)",
   "12-12T18:16 auto: run_command e58a5843: curl -sSfL https://raw.githubusercontent.com/rhysd/actionlint/main/scripts/download-actionlint.bash ",
   "12-12T18:29 auto: run_command 3eb6697d: curl -s https://api.github.com/repos/hmsojibol999-commits/video_generator/actions/runs/49009379902/j",
   "12-12T18:36 auto: commit 613602a to dev: capabilities: render image and engine branch verified; image workflow also build",
@@ -164,7 +163,8 @@
   "12-13T01:13 auto: commit 8b20bd0 to dev: docs: refresh HANDOFF and SETUP for the new tools, Pages, render image and token",
   "12-13T01:15 auto: ship dev -> main e3cbdb0",
   "12-13T01:17 auto: render_html job 1b536b25749b446cbe4eb8b0f2444616 (preview)",
-  "12-13T01:20 auto: run_command 5f3dfcc6: echo hi"
+  "12-13T01:20 auto: run_command 5f3dfcc6: echo hi",
+  "12-13T01:43 auto: commit eeacd5b to dev: kaggle tool: quota, run a repo script on Kaggle CPU/GPU, fetch results (official"
  ],
  "notes": [
   "User writes Bangla (dictated), phone-only Android Claude app, free account, ONE connector only (this MCP). Reply in simple Bangla. Put all power inside this MCP/worker.",
