@@ -4,7 +4,7 @@
  "goal": "PLAN SAVED, NOT STARTED (start only when the user says so). Give the agent a reliable way to check English audio and video by itself: transcript with word times, script match, exact sound measurements, frame and picture checks, with a clear 'unsure' flag instead of guesses. Free only, inside this MCP/repo (video_generator). Work on dev, ship only after check passes.",
  "status": "active",
  "created": "2026-12-13T02:29:07.109Z",
- "updated": "2026-12-13T04:36:39.699Z",
+ "updated": "2026-12-13T04:41:00.048Z",
  "tasks": [
   {
    "id": 1,
@@ -79,7 +79,7 @@
   {
    "id": 15,
    "title": "15. Compare mode: two files (before/after) compared on loudness, length, transcript diff and frame changes",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 16,
@@ -136,9 +136,10 @@
   "CAPABILITIES.md A updated with live test (2a69330 on dev, docs only).",
   "Task 13 done on dev (5eb0f4e, 3d2c984): timeline_of in scripts/analyze_media.py writes report.timeline; src/analyze-timeline.ts joins words; hooked in analyze-flow.ts; 3 unit tests + python sanity run (job bdd8e675) correct on a synthetic report. Not shipped, not live-tested.",
   "Task 14 code on dev (3ddfe38, eaa2912; check passed): start/end on analyze_media; runner cuts part with ffmpeg, all times stay whole-file seconds (offset); fallback and second model get start/end; findings edge rules off in zoom. Tool description shortened to fit budget.",
-  "Task 14 verified on runner (job e785c1b5, silence 4-6.5 s, zoom 2-9): offset 2.0, silence 4.04-6.52 in whole-file seconds. Timeline bins are 1 s (coarse). Shipped 13+14: main df5d1af."
+  "Task 14 verified on runner (job e785c1b5, silence 4-6.5 s, zoom 2-9): offset 2.0, silence 4.04-6.52 in whole-file seconds. Timeline bins are 1 s (coarse). Shipped 13+14: main df5d1af.",
+  "LIVE OK (Worker, render e1ec3a15, zoom 1-6): ZOOM line, words with whole-file times (1.0, 4.9), TIMELINE line present, CF Whisper works on the cut part. Pauses showed none though the clip has a 0.35 s gap with low hum: not verified why."
  ],
- "next": "Task 15 compare mode (before/after). Tool text budget full: add one param and trim other tool text. Live test timeline+zoom after connector refresh.",
+ "next": "Task 15: mode compare in runner (scripts/analyze_compare.py): both files measured, transcripts via faster-whisper small.en, word diff with times, per-second picture diff; Worker param 'before'. First read .github/workflows/analyze-media.yml to see how the release body is made.",
  "last_sha": "eaa291272cf9e2a2329f76ad191df1fb11c18284",
  "log": [
   "12-13T03:30 auto: commit 073b5fb to dev: analyze_media: keep tool text inside the budget (shorter make_video and analyze_",
