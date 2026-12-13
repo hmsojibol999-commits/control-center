@@ -4,7 +4,7 @@
  "goal": "PLAN SAVED, NOT STARTED (start only when the user says so). Give the agent a reliable way to check English audio and video by itself: transcript with word times, script match, exact sound measurements, frame and picture checks, with a clear 'unsure' flag instead of guesses. Free only, inside this MCP/repo (video_generator). Work on dev, ship only after check passes.",
  "status": "active",
  "created": "2026-12-13T02:29:07.109Z",
- "updated": "2026-12-13T03:32:05.816Z",
+ "updated": "2026-12-13T03:34:08.165Z",
  "tasks": [
   {
    "id": 1,
@@ -129,7 +129,6 @@
  "next": "Check workflow run 'Analyze 0000…a001' on main and the deploy run; user refreshes connector; then call analyze_media live (task 20), and task 4 live CF Whisper.",
  "last_sha": "1e74d4a0b6db7d4c71cd1da138911901360f7efb",
  "log": [
-  "12-13T02:47 auto: commit 3ff6ba3 to dev: fixtures: remove a leftover dead line",
   "12-13T02:47 auto: run_command 436fee41: set -e",
   "12-13T02:47 scripts/make_fixtures.py committed (31aa5bd, 3ff6ba3); first run pending.",
   "12-13T02:48 auto: commit 50fced0 to dev: analyze: scripts/analyze_media.py measures loudness, silence, clipping, black an",
@@ -168,7 +167,8 @@
   "12-13T03:31 auto: run_command bff076cf: (which ffmpeg || sudo apt-get install -y -qq ffmpeg || (sudo apt-get update -qq && sudo apt-get inst",
   "12-13T03:31 auto: ship dev -> main c905777",
   "12-13T03:31 auto: gh_run_workflow analyze-media.yml on video_generator@main",
-  "12-13T03:32 auto: run_command 85a5563e: sleep 150; gh --version >/dev/null; echo"
+  "12-13T03:32 auto: run_command 85a5563e: sleep 150; gh --version >/dev/null; echo",
+  "12-13T03:34 auto: run_command b4725385: U=https://api.github.com/repos/hmsojibol999-commits/video_generator/releases/tags/analyze-0000000000"
  ],
  "notes": [
   "User writes/dictates Bangla; reply in simple Bangla. Project is STARTED (active): keep coding, no more questions.",
