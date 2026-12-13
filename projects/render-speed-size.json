@@ -4,17 +4,17 @@
  "goal": "Make video renders much faster and the MP4 much smaller with no visible quality loss. Speed up the CPU path on GitHub runners first; use Kaggle GPU only for very heavy, high-quality jobs where CPU would take far too long. Real video test comes after this project.",
  "status": "active",
  "created": "2026-12-13T07:03:33.307Z",
- "updated": "2026-12-13T07:23:08.150Z",
+ "updated": "2026-12-13T07:23:48.520Z",
  "tasks": [
   {
    "id": 1,
    "title": "Baseline: pick fixed test videos (short ~6 s, ~40 s with heavy animation); record time per stage, MB, quality reference",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 2,
    "title": "Size test: same lossless source at CRF 15/18/20/23 (+tune); measure MB, encode time, VMAF/SSIM, check frames by eye; pick setting",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 3,
@@ -52,8 +52,10 @@
    "status": "todo"
   }
  ],
- "decisions": [],
- "next": "When user says renders done: wait_render both job_ids; get run per-stage times (public API in run_command, render-html-sharded.yml) + release MB; analyze_media; checkpoint task 1 done.",
+ "decisions": [
+  "Baseline: faffd904 17 s 1920x1080 = 80.6 MB, 741 s (frame shards 450/522 s), -17.5 LUFS; d254dfe2 35.8 s 1080x1920 = 138.5 MB, 974 s (frames 288-717 s). Frames dominate."
+ ],
+ "next": "Task 2 (+speed probe for task 4) in run_command: lossless segments of motion-broadcast and test-video-2, CRF variants + VMAF, 1 vs 4 browsers.",
  "last_sha": "5104aa39b6208c16e6d5eff51e3d23a8059fda56",
  "log": [
   "12-13T07:06 auto: render_html job faffd904b0a540038d6afeba143aa7d1",
