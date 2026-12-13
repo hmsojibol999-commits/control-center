@@ -104,6 +104,19 @@ export function speed(words: HeardWord[]): string | null {
   return `speed: ${Math.round((words.length / span) * 60)} words/min, ${Math.round((words.length / (span - gaps)) * 60)} without long pauses`;
 }
 
+interface SoundEv { tag: string; start: number; end: number }
+const NOT_SPEECH = new Set(["applause", "music", "cheering", "laughter"]);
+
+/** Words whose middle falls inside applause, music, cheering or laughter: Whisper often invents words there. */
+export function wordsOverSounds(words: HeardWord[], sounds: SoundEv[]): string | null {
+  const spans = sounds.filter((s) => NOT_SPEECH.has(s.tag));
+  const inside = (w: HeardWord) => spans.filter((s) => (w.start + w.end) / 2 >= s.start && (w.start + w.end) / 2 <= s.end);
+  const hit = words.filter((w) => inside(w).length > 0);
+  if (!hit.length) return null;
+  const tags = [...new Set(hit.flatMap((w) => inside(w).map((s) => s.tag)))].join("/");
+  return `UNSURE words: ${hit.length} of ${words.length} heard at ${hit[0].start.toFixed(1)}-${hit[hit.length - 1].end.toFixed(1)} s while the sound check found ${tags}; Whisper may invent words there`;
+}
+
 function diffLine(d: Diff): string {
   const what = d.type === "missing" ? `missing '${d.scriptWord}'` : d.type === "extra" ? `extra '${d.heardWord}'` : `'${d.scriptWord}' heard as '${d.heardWord}'`;
   const second = d.second === "agrees" ? " (2nd model agrees)" : "";
@@ -167,6 +180,10 @@ export async function runAnalyze(io: AnalyzeIO, args: AnalyzeArgs): Promise<Anal
       const pace = speed(words);
       if (pace) out.push(pace);
       out.push(`TRANSCRIPT (${used}):\n${words.length ? timedText(words) : "no words heard"}`);
+      try {
+        const note = wordsOverSounds(words, (await json<{ sounds?: SoundEv[] }>(io, id, "report.json")).sounds ?? []);
+        if (note) out.push(note);
+      } catch { /* no sound events: the transcript stands as it is */ }
       if (args.script?.trim()) {
         const result = compareToScript(args.script, words);
         let diffs = result.diffs;
