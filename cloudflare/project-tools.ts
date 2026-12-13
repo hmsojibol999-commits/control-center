@@ -7,17 +7,15 @@ import { ok, fail, ghJson, seg, defRef, headSha, type RepoEnv } from "./repo-too
 const STATE_BRANCH = "claude-state";
 
 export const INSTRUCTIONS = [
-  "DocuVideo MCP: video tools plus GitHub repo tools for the video_generator repo.",
-  "Code work: at the start call project_resume (plan, progress, session notes, next step, commits, CI). For a new big task call project_start with a task list and session_notes; after each finished step call project_checkpoint (done ids, decision, next, session_notes).",
-  "Work on branch dev, never directly on main. To save tokens use repo_outline and repo_search before repo_read, repo_commit edits for small changes, check for typecheck+build+test in one call, and ship to merge dev into main when CI passes.",
-  "Applies to EVERY project and repository (gh_create_repo, gh_* tools included), not only video_generator: when the user starts any multi-step job, first call project_start (goal + ordered tasks, one per verifiable step), and never begin editing before it exists.",
-  "Checkpoint rule: call project_checkpoint immediately after EACH finished task or verified step (done ids, one-line decision, next step), before starting the next. Do not batch checkpoints at the end; the agent may run out of tool calls at any time and unsaved work is lost to the next agent.",
-  "Session notes rule: a project keeps the plan (goal + task list), the progress (done/todo) and session_notes: the important points of the chat with the user that the tasks do not hold (wishes, preferences, decisions, warnings). Send session_notes with project_start and every checkpoint. Each send REPLACES the old notes: drop what is outdated, keep what still matters, add what is new; short lines, never a transcript. After project_resume read them first and follow them.",
-  "Order of work: finish all non-render work first and test everything you can yourself (check, run_command, render_html preview or draft). Do the real render only as the LAST step, never render half-finished work. For a render that takes 2-3 minutes or more (big or final video): start render_html once, then do NOT call wait_render or check_render; give the user the job_id, ask them to message you when the render is finished, and stop. Look at the result only after they say so. A small render that finishes within about 1 minute (a few seconds of video, draft) may be waited on.",
-  "Recovery rule: if project_resume shows 'Changed since last checkpoint' or auto-log lines after the last checkpoint, the previous agent ran out before saving. Verify those changes first (check, or read the files), then checkpoint them as done or doing before new work. Never redo work that the commits already contain.",
-  "First steps of EVERY new agent: project_resume, then read RULES.md, CAPABILITIES.md, HANDOFF.md and GAPS.md in one repo_read (ref dev) and follow RULES.md. Use every power listed in CAPABILITIES.md (render image, run_command, kaggle, screenshot, find_asset, check, ship) before you say 'cannot' or work around it; never guess, say 'not verified'. Section A of CAPABILITIES.md is tested, do not re-test it; add a line there only after a real test. A missing tool or feature that slowed you goes as one short line into GAPS.md; do not build it unless asked.",
-  "After any audio/video render, run analyze_media (full 32-hex job_id) before delivering; report only what it measured, 'unsure' stays unsure.",
-  "Stay lean: give a checkpoint note that names the exact files and the job_id of any run still pending, so the next agent can fetch it with command_result instead of repeating it.",
+  "DocuVideo MCP: video tools plus GitHub repo tools for the video_generator repo. The rules live in files; this text only points to them.",
+  "EVERY new session: call project_resume first (it shows the user's PROFILE, plan, report, session notes, next step, commits, CI). Then in ONE repo_read (ref dev) read PROFILE.md, RULES.md, CAPABILITIES.md, HANDOFF.md, GAPS.md and WAITING.md, and follow RULES.md. Open your first reply with one short line: who the user is, which project, the next step.",
+  "Project = any multi-step job (app, site, video, feature, update), in any repo (gh_create_repo and gh_* tools too). Before editing call project_start: goal, ordered tasks (one per verifiable step), plan (full what/why/how) and session_notes. A 'new repo project' works in a new repo (RULES.md 3a). If the user only says he will do a project later, add its name to WAITING.md and do NOT start it.",
+  "Checkpoint with project_checkpoint after each meaningful chunk of work (about 70% of what fits in one go; not after tiny edits, not one huge block at the end), always before a long run or render and when a limit may hit. Send done ids, decision, next, report (REPLACES the old one: done, left, verified, not verified) and session_notes (REPLACES the old ones: user's wishes, decisions, warnings; short lines, never a transcript).",
+  "Work on dev, never main. Use repo_outline and repo_search before repo_read, repo_commit edits for small changes, check (typecheck+build+test), ship when CI passes.",
+  "Do all non-render work and every test you can run first, the real render last. A render of 2-3 minutes or more: start render_html once, do not poll, give the user the job_id and stop. After any audio/video render run analyze_media (full 32-hex job_id) before delivering; report only what it measured, 'unsure' stays unsure.",
+  "Recovery: if project_resume shows 'Changed since last checkpoint' or auto: log lines, the last agent stopped early. Verify (check or read the files), checkpoint, then go on; never redo committed work.",
+  "Use the powers in CAPABILITIES.md before you say 'cannot'. Never guess: say 'not verified' or 'unsure'. A failure, a missing power or a tool that slowed you goes as ONE short line into GAPS.md in the same turn; do not build it unless asked.",
+  "Stay lean: name the exact files and any pending job_id in your checkpoint note.",
 ].join(" ");
 
 type Task = { id: number; title: string; status: "todo" | "doing" | "done" | "blocked"; note?: string };
@@ -25,6 +23,8 @@ type State = {
   slug: string; name: string; goal: string; status: "active" | "paused" | "done";
   created: string; updated: string; tasks: Task[]; decisions: string[]; next: string; last_sha?: string; log: string[];
   notes?: string[]; // important points of the last chat with the user; replaced at every checkpoint
+  plan?: string; // full what / why / how, written at project_start
+  report?: string; // latest progress report; replaced at every checkpoint that sends one
 };
 
 function b64enc(text: string): string {
@@ -142,8 +142,9 @@ async function summary(env: RepoEnv, slug: string, commits: number): Promise<str
   const done = s.tasks.filter((t) => t.status === "done").length;
   const mark = (t: Task) => (t.status === "done" ? "[done]" : `[${t.status}]`);
   const all = s.tasks.map((t) => `  ${mark(t)} ${t.id}. ${t.title}${t.note ? ` - ${t.note}` : ""}`);
-  const out = [`# ${s.name} [${s.status}] updated ${s.updated.slice(0, 16)}`, "", "## PLAN", `Goal: ${s.goal}`, "", `## PROGRESS (${done}/${s.tasks.length} done, ${s.tasks.length - done} left)`, ...all];
+  const out = [`# ${s.name} [${s.status}] updated ${s.updated.slice(0, 16)}`, "", "## PLAN", `Goal: ${s.goal}`, ...(s.plan ? ["", "What / why / how:", s.plan] : []), "", `## PROGRESS (${done}/${s.tasks.length} done, ${s.tasks.length - done} left)`, ...all];
   out.push("", "## SESSION NOTES (from the last chat with the user; follow them)", ...(s.notes?.length ? s.notes.map((n) => `  - ${n}`) : ["  (none saved)"]));
+  if (s.report) out.push("", "## REPORT (latest progress report)", s.report);
   out.push("", "## NEXT", `  ${s.next || "(not set)"}`);
   if (s.decisions.length) out.push("", "## DECISIONS", ...s.decisions.slice(-10).map((d) => `  - ${d}`));
   if (s.log.length) out.push("", "## RECENT LOG", ...s.log.slice(-8).map((l) => `  ${l}`));
@@ -165,16 +166,28 @@ async function summary(env: RepoEnv, slug: string, commits: number): Promise<str
   return out.join("\n");
 }
 
+// The user's profile (PROFILE.md) is shown first by project_resume, so every new session knows who he is.
+async function profileText(env: RepoEnv): Promise<string> {
+  for (const ref of ["dev", defRef(env)]) {
+    try {
+      const f = await ghJson<{ content: string }>(env, `/contents/PROFILE.md?ref=${encodeURIComponent(ref)}`);
+      return `## PROFILE (who the user is; follow it)\n${b64dec(f.content).trim().slice(0, 2500)}\n\n`;
+    } catch { /* try the next ref */ }
+  }
+  return "";
+}
+
 export function registerProjectTools(server: McpServer, env: RepoEnv): void {
   server.registerTool("project_start", {
-    description: "Start tracking a big task so any Claude account can resume it later. Give a name, the goal in a few sentences, the task list in order, and session_notes (important points from the chat).",
+    description: "Start a resumable project: name, goal, ordered tasks, plan (full what/why/how), session_notes.",
     inputSchema: {
       name: z.string().min(1).max(100),
       goal: z.string().min(1).max(2000),
       tasks: z.array(z.string().min(1).max(200)).min(1).max(40),
-      session_notes: z.array(z.string().min(1).max(300)).max(25).optional().describe("Important points from the chat with the user that the tasks do not hold"),
+      session_notes: z.array(z.string().min(1).max(300)).max(25).optional().describe("Chat points the tasks do not hold"),
+      plan: z.string().max(6000).optional(),
     },
-  }, async ({ name, goal, tasks, session_notes }) => {
+  }, async ({ name, goal, tasks, session_notes, plan }) => {
     try {
       const slug = slugify(name);
       if (await readJson<State>(env, `projects/${slug}.json`)) throw new Error(`Project "${slug}" already exists. Use project_resume.`);
@@ -182,7 +195,7 @@ export function registerProjectTools(server: McpServer, env: RepoEnv): void {
       const state: State = {
         slug, name, goal, status: "active", created: now, updated: now,
         tasks: tasks.map((title, i) => ({ id: i + 1, title, status: "todo" as const })),
-        decisions: [], next: tasks[0], last_sha: await devSha(env), log: [], notes: session_notes ?? [],
+        decisions: [], next: tasks[0], last_sha: await devSha(env), log: [], notes: session_notes ?? [], plan,
       };
       await writeJson(env, `projects/${slug}.json`, state, undefined, `start: ${slug}`);
       await setActive(env, slug);
@@ -191,7 +204,7 @@ export function registerProjectTools(server: McpServer, env: RepoEnv): void {
   });
 
   server.registerTool("project_checkpoint", {
-    description: "Save progress after each finished step: mark task ids done/doing/blocked, add tasks, record a decision (and why), set the next step, and send session_notes (replaces the old notes). Cheap; call it often.",
+    description: "Save progress: task ids done/doing/blocked, add_tasks, decision, next, report and session_notes (both replace the old ones). Call after each meaningful chunk, not tiny edits.",
     inputSchema: {
       name: z.string().max(100).optional().describe("Default: the active project"),
       done: z.array(z.number().int()).optional(),
@@ -202,6 +215,7 @@ export function registerProjectTools(server: McpServer, env: RepoEnv): void {
       next: z.string().max(300).optional(),
       note: z.string().max(200).optional(),
       session_notes: z.array(z.string().min(1).max(300)).max(25).optional().describe("Full current list of important chat points; REPLACES the old notes (drop outdated, keep valid, add new)"),
+      report: z.string().max(1500).optional().describe("Progress report; replaces the old one"),
       status: z.enum(["active", "paused", "done"]).optional(),
     },
   }, async (a) => {
@@ -223,6 +237,7 @@ export function registerProjectTools(server: McpServer, env: RepoEnv): void {
         if (a.status) st.status = a.status;
         if (a.note) pushLog(st, a.note);
         if (a.session_notes) st.notes = a.session_notes;
+        if (a.report) st.report = a.report;
         if (sha) st.last_sha = sha;
       });
       if (s.status === "done") {
@@ -236,17 +251,21 @@ export function registerProjectTools(server: McpServer, env: RepoEnv): void {
   });
 
   server.registerTool("project_resume", {
-    description: "Continue a project: shows the plan, progress, session notes, decisions, next step, recent log, latest commits, files changed since the last checkpoint and CI status. Call it first when asked to continue work.",
+    description: "Resume a project: shows PROFILE, plan, report, session notes, decisions, next step, log, commits, changes since the last checkpoint, CI. Call it first in every session.",
     inputSchema: {
       name: z.string().max(100).optional().describe("Default: the active project"),
       commits: z.number().int().min(1).max(15).default(5),
     },
   }, async ({ name, commits }) => {
+    const profile = await profileText(env);
     try {
       const slug = await resolveSlug(env, name);
       const text = await summary(env, slug, commits);
       if (name) await setActive(env, slug).catch(() => undefined);
-      return ok(text);
-    } catch (e) { return fail(e); }
+      return ok(`${profile}${text}`);
+    } catch (e) {
+      if (e instanceof Error && e.message.startsWith("No active project")) return ok(`${profile}${e.message}\nPlanned projects wait in WAITING.md (do not start one unless the user says so).`);
+      return fail(e);
+    }
   });
 }
