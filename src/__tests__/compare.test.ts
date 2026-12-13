@@ -11,7 +11,7 @@ test("tokens drop punctuation and case", () => {
 
 test("editDistance", () => {
   assert.equal(editDistance("wins", "winds"), 1);
-  assert.equal(editDistance("easiest", "hardest"), 4);
+  assert.equal(editDistance("easiest", "hardest"), 3);
 });
 
 test("identical text has no differences", () => {
