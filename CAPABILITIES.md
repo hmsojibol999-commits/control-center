@@ -13,7 +13,7 @@ Rule for editing: put a line in A only after a real test (say how and when). Unt
 - Runner network is open: api.github.com, api.iconify.design, api.polyhaven.com, api.openverse.org and context7.com answered HTTP 200. kaggle.com and ghcr.io are reachable (404/401 on unauthenticated probes, which is expected).
 - Repo `video_generator` is public: Actions and Pages are free for it. The Worker token is account-wide (it also sees private repos).
 - Project memory: `project_start`, `project_checkpoint`, `project_resume`.
-- Kaggle (`kaggle.yml`, repo secrets set; test 2026-12-13): `quota` returned GPU 30 h and TPU 20 h weekly; a CPU script run completed and returned its output file (4 CPUs). GPU push was accepted (job dv-bbbb00000002) but was still QUEUED after about 6 min, so GPU output is not verified. Output links are public for a day. AI (Benchmarks) quota is not shown. The `kaggle` MCP tool itself is not yet called.
+- Kaggle (`kaggle.yml`, repo secrets set; test 2026-12-13): `quota` returned GPU 30 h and TPU 20 h weekly; a CPU script run completed and returned its output file (4 CPUs). A GPU run completed on a Tesla T4 (15 GB) after waiting in the queue for more than 6 min. The `kaggle` tool's quota and status were called and work. Output links are public for a day. AI (Benchmarks) quota is not shown.
 - Background removal: in `run_command` (setup python) `pip install "rembg[cpu]"`, then `python scripts/remove_bg.py <file|https url> <out.png>` (about 1 min; `commit_message` saves it). Test 2026-12-13 on a dog photo: clean edges.
 - Asset search (`find_asset` code): Iconify icons (license per icon set), Openverse cc0/pdm photos, Poly Haven CC0 models/textures/hdri (say they come from Poly Haven). Tested live from a runner 2026-12-13; the tool itself not yet called. Openverse anonymous rate limit unknown.
 - Blender 4.0.2, CPU only: in `run_command` (setup none) run `sudo apt-get update && sudo apt-get install -y --no-install-recommends blender python3-numpy` (~30 s), then `blender -b --factory-startup --python-exit-code 1 -P scripts/blender_demo.py -- <outdir>` (glb + Cycles preview, 8 s for a small model). `commit_message` saves the files. Not in the render image on purpose.
@@ -40,7 +40,7 @@ Cannot (by design or by the tools):
 
 Not verified yet (no test done):
 - `gh_create_repo`, `gh_commit` and `gh_run_workflow` on other repos.
-- A finished Kaggle GPU run; Context7 free terms; Workers AI free quota.
+- Context7 free terms; Workers AI free quota.
 
 
 ## D. Update log
