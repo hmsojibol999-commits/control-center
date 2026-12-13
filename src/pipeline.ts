@@ -6,7 +6,7 @@ import { wordTimings } from "./captions.js";
 import { startFileServer } from "./fileserver.js";
 import { downloadFootage, searchFootage, type FootageHit } from "./footage.js";
 import type { Credit, Job, JobStore, SceneState } from "./jobs.js";
-import { LEAD_S, TAIL_S, addMusic, concatScenes, muxScene, normalizeClip } from "./media.js";
+import { LEAD_S, TAIL_S, addMusic, concatScenes, levelAudio, muxScene, normalizeClip } from "./media.js";
 import { findMusic } from "./music.js";
 import { loadPresets } from "./presets.js";
 import { renderScene } from "./render.js";
@@ -115,16 +115,18 @@ export async function runPipeline(job: Job, store: JobStore, log: Log): Promise<
     await concatScenes(spec.scenes.map((s) => scenes[s.id].file), joined, workDir);
 
     let musicCredit: string | null = null;
+    const mixed = path.join(workDir, "mixed.mp4");
     if (spec.music) {
       const m = findMusic(spec.music.query);
       if (m) {
-        await addMusic(joined, m.file, spec.music.volume, out);
+        await addMusic(joined, m.file, spec.music.volume, mixed);
         musicCredit = m.credit;
       } else {
         log(`music requested but ${config.musicDir} has no audio files; continuing without music`);
       }
     }
-    if (!musicCredit) fs.copyFileSync(joined, out);
+    await levelAudio(musicCredit ? mixed : joined, out);
+    fs.rmSync(mixed, { force: true });
     fs.rmSync(joined, { force: true });
 
     const lines = [`Credits for "${spec.title}"`, "", "Footage:"];
