@@ -4,12 +4,12 @@
  "goal": "Make every new Claude session (any Gmail account, free limit) start with full context: who Sajib is, how he likes replies, the work rules, the project plan, progress report and last-session notes. 3 memory layers kept on the server: PROFILE (user), PROJECT (plan + explanation + progress report), SESSION (checkpoint notes). Two project types: normal (this repo, dev) and new-repo (separate repo). Agents also log shortcomings in GAPS.md. Keep INSTRUCTIONS small (budget test); details go in files.",
  "status": "active",
  "created": "2026-12-13T15:40:32.120Z",
- "updated": "2026-12-13T15:40:47.247Z",
+ "updated": "2026-12-13T15:40:52.573Z",
  "tasks": [
   {
    "id": 1,
    "title": "Write PROFILE.md draft on dev: name Sajib, friendly honest short replies, architecture-brain role, think ahead/back, no over-doing",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 2,
@@ -52,9 +52,11 @@
    "status": "todo"
   }
  ],
- "decisions": [],
- "next": "Commit PROFILE.md to dev (video_generator), then checkpoint task 1 done.",
- "last_sha": "cdd2e51047547240e89e9d040b29f8f531de3101",
+ "decisions": [
+  "PROFILE.md committed on dev (68cf698). Not yet linked from project_resume/RULES.md (tasks 2 and 4)."
+ ],
+ "next": "Task 2: add project types (normal / new-repo) and GAPS rule to RULES.md; read RULES.md section 3 first.",
+ "last_sha": "68cf698462f5a07d766e3a81f162b42e3504724a",
  "log": [
   "12-13T15:40 Task 1: writing PROFILE.md",
   "12-13T15:40 auto: gh_commit 68cf698 to video_generator@dev: memory-upgrade: add PROFILE.md (user profile, layer 1)"
@@ -67,6 +69,7 @@
   "2 project types: normal (default, this repo, dev) and 'new repo project' (separate repo; never done before; gh_create_repo/gh_commit on other repos not verified).",
   "Agents must log shortcomings/missing powers in GAPS.md; user makes separate projects from them later.",
   "User will paste more of his old rules later; add them in, do not lose them.",
-  "Final deliverable includes a small notebook note for the user. Start work only on dev; ship after check."
+  "Final deliverable: small notebook note for the user. Work only on dev; ship after check; user refreshes connector after ship.",
+  "Task 1 done: PROFILE.md on dev (68cf698). Tool repo_commit not loaded in chat; gh_commit (repo video_generator, branch dev) works."
  ]
 }
