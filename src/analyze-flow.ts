@@ -196,7 +196,7 @@ export async function runAnalyze(io: AnalyzeIO, args: AnalyzeArgs): Promise<Anal
   } catch { /* no timeline: the rest of the report still stands */ }
 
   const images: { name: string; bytes: Uint8Array }[] = [];
-  for (const name of ["spectrogram.jpg", "frames.jpg"]) {
+  for (const name of ["spectrogram.jpg", "frames.jpg", "problems.jpg"]) {
     if (rel.assets.includes(name)) images.push({ name, bytes: await io.read(id, name) });
   }
   for (const each of [id, sibling(id, 1), sibling(id, 2)]) {
