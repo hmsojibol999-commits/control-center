@@ -4,7 +4,7 @@
  "goal": "PLAN SAVED, NOT STARTED (start only when the user says so). Give the agent a reliable way to check English audio and video by itself: transcript with word times, script match, exact sound measurements, frame and picture checks, with a clear 'unsure' flag instead of guesses. Free only, inside this MCP/repo (video_generator). Work on dev, ship only after check passes.",
  "status": "active",
  "created": "2026-12-13T02:29:07.109Z",
- "updated": "2026-12-13T04:26:02.334Z",
+ "updated": "2026-12-13T04:26:06.050Z",
  "tasks": [
   {
    "id": 1,
@@ -69,7 +69,7 @@
   {
    "id": 13,
    "title": "13. Fusion timeline: one JSON joining time, speech, loudness, silence, sound events and frame problems, so one report shows everything",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 14,
@@ -132,10 +132,11 @@
   "Task 12 code on dev (89ced03, scripts/sound_events.py, YAMNet): music/noise/speech+music correct (job cf1973de); synthetic applause/cheer not detected; real Wikimedia samples test = job a7678ee9 (result not read).",
   "Task 12 done, limits: real Wikimedia applause detected (0.99, 0.98); 'Clapping hurray' got only weak 'music' (file content not checked); laughter and cheering NOT verified (no good sample). check passed on a69e211.",
   "Shipped dev to main (CI passed on a69e211) before starting task 13.",
-  "Live test OK on main (render e1ec3a15, 7 s, edge voice, music default): voice measures, speed 179 w/min, sounds line, CF Whisper 19/19, 0 faults. Static-text picture flagged 'does not change' (expected, not a defect). Music not found in report: not verified whether the draft render had music at all."
+  "Live test OK on main (render e1ec3a15, 7 s, edge voice, music default): voice measures, speed 179 w/min, sounds line, CF Whisper 19/19, 0 faults. Static-text picture flagged 'does not change' (expected, not a defect). Music not found in report: not verified whether the draft render had music at all.",
+  "CAPABILITIES.md A updated with live test (2a69330 on dev, docs only)."
  ],
- "next": "Update CAPABILITIES.md A with this live test (dev commit). Then task 13 fusion timeline in scripts/analyze_job.py + src/analyze-flow.ts. Budget test is nearly full.",
- "last_sha": "a69e21193670026a472725a63fa4f0583724f685",
+ "next": "Task 13: read scripts/analyze_job.py and src/analyze-flow.ts (repo_outline first), design one fusion timeline JSON/text in runner python.",
+ "last_sha": "2a69330caf60b6cc7b2f8c49bd3d324df5b40ca8",
  "log": [
   "12-13T03:15 auto: run_command f7ad3022: set -e",
   "12-13T03:15 Task 6 part 2 job f7ad3022 pending; wav2vec2 works unverified (torch CPU install, model download).",
