@@ -1,0 +1,72 @@
+{
+ "slug": "engine-ready",
+ "name": "engine-ready",
+ "goal": "Make the video engine ready before any real or big video test. Parts: (1) loudness auto-fix at render time (too quiet, clipping), (2) live-test screenshot and find_asset (never called yet), (3) re-test render_html, make_image, make_video on small samples, (6) let a run pick the :dev render image. Free only. Real/big video tests come LAST in a later project, not here. Work on dev, ship after check.",
+ "status": "active",
+ "created": "2026-12-13T06:16:24.341Z",
+ "updated": "2026-12-13T06:16:24.341Z",
+ "tasks": [
+  {
+   "id": 1,
+   "title": "Read how the render mixes audio (voice, music, loudness) in repo; outline files; write a short plan for the loudness fix and for the :dev image switch",
+   "status": "todo"
+  },
+  {
+   "id": 2,
+   "title": "Loudness fix: at render end set a target loudness and a true-peak limit (ffmpeg loudnorm or similar), unit test, no change to picture",
+   "status": "todo"
+  },
+  {
+   "id": 3,
+   "title": "Test the loudness fix with run_command on a quiet and a clipping sample; measure before/after with analyze_media; record numbers",
+   "status": "todo"
+  },
+  {
+   "id": 4,
+   "title": "Live test screenshot tool (a url and a repo HTML file); record result in CAPABILITIES A",
+   "status": "todo"
+  },
+  {
+   "id": 5,
+   "title": "Live test find_asset (icon, CC0 photo, Poly Haven model); record result in CAPABILITIES A",
+   "status": "todo"
+  },
+  {
+   "id": 6,
+   "title": "Re-test render_html with a small draft (few seconds), then analyze_media on it; record",
+   "status": "todo"
+  },
+  {
+   "id": 7,
+   "title": "Re-test make_image (Workers AI) once, and make_video with a very short clip; record, failures go to C",
+   "status": "todo"
+  },
+  {
+   "id": 8,
+   "title": "Docker :dev image: let run_command or a workflow pick the :dev render image; test it",
+   "status": "todo"
+  },
+  {
+   "id": 9,
+   "title": "check, ship, update CAPABILITIES (A proven only, C failures), HANDOFF, GAPS; tell user to refresh connector if tools changed",
+   "status": "todo"
+  }
+ ],
+ "decisions": [],
+ "next": "Read how the render mixes audio (voice, music, loudness) in repo; outline files; write a short plan for the loudness fix and for the :dev image switch",
+ "last_sha": "6a8cb05c4a88f63ab847ca161f2e72b032f933de",
+ "log": [],
+ "notes": [
+  "User writes/dictates Bangla; reply in simple Bangla, short. Project is active: keep going, no extra questions.",
+  "No guessing: check repo and tools first; say 'not verified' when unsure. Never claim more than measured.",
+  "Order set by user: engine ready first; real video test and big video test come LAST (separate later project).",
+  "Out of this project (user keeps for later): Bangla work, phone upload, Cloudflare quota token. Not chosen now: 20-min file test, other-repo git tools, laughter detection.",
+  "English audio analysis only. Free only: no card, no paid service, no Gemini API, never Kaggle GPU for audio without user's yes.",
+  "analyze_media needs the full 32-hex job_id. Compare mode: before=job_id.",
+  "Build test files with ffmpeg lavfi in run_command (python setup, apt-get update then apt ffmpeg, pip numpy ai-edge-litert).",
+  "Tool text budget: tool text 19.5k, INSTRUCTIONS 3.9k; new tool text needs trimming elsewhere.",
+  "Work on dev; check before ship; user refreshes the connector only if tools changed.",
+  "End git commit messages with: Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>.",
+  "Runner: Openverse gives 403, Wikimedia needs sleeps (429). freesound cdn previews work."
+ ]
+}
