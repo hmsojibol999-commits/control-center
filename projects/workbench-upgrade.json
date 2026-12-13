@@ -4,7 +4,7 @@
  "goal": "Turn the DocuVideo MCP into a strong free all-in-one workbench for building videos, websites, 3D models and apps from a phone, with no credit card and no second connector. Make it faster (cache, Docker image, render ref), more visible (full logs, screenshot tool), able to publish (GitHub Pages) and richer (Blender, rembg, free asset APIs, docs lookup, optional Kaggle GPU). Also keep a verified CAPABILITIES.md so new agents trust what exists, and a safety net so work survives any session or limit cutoff. Everything lives in this repo (video_generator), on dev, shipped to main only after check passes. PLANNING ONLY until the user says start: do not write code before that.",
  "status": "active",
  "created": "2026-12-12T18:04:01.968Z",
- "updated": "2026-12-12T19:31:24.607Z",
+ "updated": "2026-12-13T01:12:34.096Z",
  "tasks": [
   {
    "id": 1,
@@ -44,7 +44,7 @@
   {
    "id": 8,
    "title": "screenshot tool: render a URL or repo HTML in headless Chromium (software WebGL) and return a jpg; test with a Three.js scene",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 9,
@@ -84,7 +84,7 @@
   {
    "id": 16,
    "title": "Refresh SETUP.md and HANDOFF.md (token scope, new tools, Pages, Docker); update CAPABILITIES.md as each tool ships",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 17,
@@ -99,7 +99,7 @@
   {
    "id": 19,
    "title": "Final real tests on dev before shipping: preview render with engine_ref=dev; confirm npm cache hit in ci logs; claude-exec change only takes effect after ship (exec workflow is dispatched from main)",
-   "status": "todo"
+   "status": "doing"
   }
  ],
  "decisions": [
@@ -117,9 +117,10 @@
   "Pages enabled by user; run 49014075242 deployed, https://hmsojibol999-commits.github.io/video_generator/hello/ verified. CAPABILITIES updated on dev.",
   "Blender on demand (apt ~30 s, render 8 s), not in image. Demo live at /3d-demo/, screenshot run shows model, no console errors. Shipped 4a7345d.",
   "rembg on demand works (run 8f0bfdc1: install 18 s, total ~70 s, dog fur clean; checked by eye). ddb7a65.",
-  "find_asset shipped (9f9300f), search code tested live. Task 13 skipped on purpose: Claude already has web search, no docs tool added. Budget raised to 19500."
+  "find_asset shipped (9f9300f), search code tested live. Task 13 skipped on purpose: Claude already has web search, no docs tool added. Budget raised to 19500.",
+  "screenshot tool live OK. find_asset icon/model OK; photo: Openverse 429 from Worker, adding Wikimedia Commons CC0 fallback."
  ],
- "next": "In a new chat: call screenshot and find_asset tools, then mark 8 done. Task 14 (Kaggle) optional: ask user first. Then 16 (docs refresh), 18, 19.",
+ "next": "Fallback in cloudflare/asset-tool.ts, refresh HANDOFF.md/SETUP.md, final tests, ship, then Kaggle (user has account, phone verified; wants token stored in Cloudflare secrets).",
  "last_sha": "c92a43903a9fc86878332a78331a086dc376974c",
  "log": [
   "12-12T18:11 auto: commit 7ebceda to dev: command_result: grep/tail/head over a full log kept as a release asset; exec wor",
