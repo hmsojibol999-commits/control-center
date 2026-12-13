@@ -26,12 +26,16 @@ Rule for editing: put a line in A only after a real test (say how and when). Unt
 - Render image used directly (test 2026-12-13, run_command with setup none): `docker pull ghcr.io/hmsojibol999-commits/docuvideo-render:latest` works anonymously; `docker run --rm <image> bash -c '...'` runs there as root. It has ffmpeg 6.1.1 and numpy 2.5.5 but not faster-whisper or librosa. Inside it `pip install faster-whisper librosa scipy soundfile` took 16 s (faster-whisper 1.2.1, librosa 1.0.1) and the `small.en` model 4 s (whole docker step 25 s). Not baked into the image on purpose (the voice stack shares it; version clash not tested).
 - Plain runner, same packages (test 2026-12-13): apt ffmpeg 16 s, pip 22 s, `small.en` download 3.5 s, 4 CPUs, 15 GB RAM.
 
-- `analyze_media` tool (live test 2026-12-13, render a47d2e90, 22.7 s): measurements, images, Cloudflare Whisper transcript with times, script match; an added script word was reported missing and confirmed by the second model. If it answers running, call again with `id`. Not tested live: the fallback when the Cloudflare quota or call fails; long files.
+- `analyze_media` tool (live test 2026-12-13, render a47d2e90, 22.7 s): measurements, images, Cloudflare Whisper transcript with times, script match; an added script word was reported missing and confirmed by the second model. If it answers running, call again with `id`. Not tested live: long files.
 - `analyze_media` voice and sound lines (live test 2026-12-13, render e1ec3a15, 7 s, edge voice, draft): report showed pitch (median 189 Hz), pauses, speech speed (179 words/min), a 'sounds' line, CF Whisper 19/19 words, 0 faults. The tool needs the full 32-hex job_id (a short id gives 'Bad job_id'). Static-text video is reported as 'picture does not change' (expected). Not verified: that the draft render had music, so music detection is NOT proven live; laughter and cheering not verified.
 
 - `command_result` `wait_seconds` (live test 2026-12-13, job 4925f0ad, 75 s sleep): a 30 s wait returned in_progress with run_id, a later 50 s wait returned the finished result. Max 50 s per call.
 - `actions` with a running run id shows job steps (done / RUNNING / waiting), live test 2026-12-13, run 49070826521. A finished run still shows error lines + log tail (unchanged).
 - Images from `run_command`: files (jpg/png under 900 KB, max 4) written to `$CLAUDE_OUT` come back as images in `command_result` (live test 2026-12-13, job 09e09ecc, png 18 KB). Only for runs started after the workflow shipped to main; other file types are not returned.
+- Sound tags (live tests 2026-12-13, freesound CC0 clips, job 007c829e and Worker urls): music, applause and noise caught; speech and silent gaps clean in a 48 s mix. Laughter: sure in only 1 of 5 clips. Only what these clips showed; not a general accuracy figure.
+- Compare mode `before` (live 2026-12-13 via Worker): same file against itself gave 0 differences; two different files gave length -1.26 s, loudness +1.1 LUFS and 1 word difference marked UNSURE.
+- Cloudflare fallback (live 2026-12-13, job e15f3393, url ending `#nocf`): transcript came from faster-whisper small.en on GitHub and the report names the source and the reason.
+- 'UNSURE words' line (live 2026-12-13, job 82774d9b, applause clip with `#nocf`): the one word heard at 4.7 s, inside an applause span, was marked UNSURE. A word outside the sound spans (Cloudflare run, 'Thank you.' at 0.0 s) got no line, as intended.
 
 ## B. Documented by earlier work, not re-tested on 2026-12-13
 
@@ -41,6 +45,11 @@ Rule for editing: put a line in A only after a real test (say how and when). Unt
 - Cloudflare Workers AI `@cf/openai/whisper-large-v3-turbo` (read in the official docs 2026-12-13, no call made yet): input `audio` as base64 string; output `segments[]` with `start`, `end`, `avg_logprob`, `no_speech_prob` and `words[]` with `start`/`end`. Free pool 10,000 neurons per day (shared with `make_image`), this model 46.63 neurons per audio minute, so about 214 minutes a day. The docs name no maximum request size: audio has to be chunked and the real limit tested.
 
 ## C. Cannot, or not verified
+
+Weak or unreliable (measured 2026-12-13):
+- Laughter: YAMNet scored 'Laughter' 0.11-0.33 on 4 laughter clips from Wikimedia Commons (below the 0.5 sure level); the sub-classes Giggle, Snicker, Belly laugh and Chuckle were not higher. Do not rely on laughter detection; no threshold was changed (too few clips).
+- Whisper writes words such as 'Thank you.' over applause or music. Words inside applause, music, cheering or laughter now get an 'UNSURE words' line (code e5bbad2; live test 2026-12-13 passed, see A).
+- From a runner: api.openverse.org answers a Cloudflare challenge (403) now; commons.wikimedia.org upload files answer 429 unless you wait between downloads.
 
 Cannot (by design or by the tools):
 - Show Cloudflare neurons left today: the Worker has no Cloudflare API token (only `GH_TOKEN`, `MCP_API_KEY`).
@@ -60,4 +69,5 @@ Not verified yet (no test done):
 
 - 2026-12-13: first version (workbench-upgrade tasks 1-2).
 - 2026-12-13: render image and plain runner tested for audio tools; Cloudflare Whisper facts from docs (audio-video-analysis tasks 1 and 10).
-- 2026-12-13: rule added to server INSTRUCTIONS: after any audio/video render run `analyze_media` before delivering (task 9). Not live-tested: music/laughter/applause detection, Worker quota fallback, Worker `before` (compare) param.
+- 2026-12-13: tools-gaps-and-live-tests: wait_seconds, actions progress, image return, sound/compare/fallback live tests, UNSURE words over applause/music (tasks 2-11). Neurons-left not possible; laughter detection weak.
+- 2026-12-13: rule added to server INSTRUCTIONS: after any audio/video render run `analyze_media` before delivering (task 9). Detection, Worker quota fallback and `before` param were live-tested later the same day (see A).
