@@ -521,16 +521,22 @@ export function registerRepoTools(server: McpServer, env: RepoEnv, onEvent?: (te
   });
 
   server.registerTool("command_result", {
-    description: "Get the result of run_command: status, exit code and trimmed output (first 60 + last 200 lines). Poll every 30-60 s. grep/tail/head read the full log (kept ~1 h).",
+    description: "Result of run_command: status, exit code, trimmed output (first 60 + last 200 lines). wait_seconds waits for the job. grep/tail/head read the full log (~1 h).",
     inputSchema: {
       job_id: z.string().regex(JOB_ID_RE),
+      wait_seconds: z.number().int().min(0).max(50).optional().describe("Wait up to this long for the job to finish"),
       grep: z.string().max(200).optional().describe("Regex; matching lines (+2 context) from the full log"),
       tail: z.number().int().min(1).max(2000).optional().describe("Last N lines of the full log"),
       head: z.number().int().min(1).max(2000).optional().describe("First N lines of the full log"),
     },
-  }, async ({ job_id, grep, tail, head }) => {
+  }, async ({ job_id, wait_seconds, grep, tail, head }) => {
     try {
-      const run = await findExecRun(env, job_id);
+      let run = await findExecRun(env, job_id);
+      const until = Date.now() + (wait_seconds ?? 0) * 1000;
+      while ((!run || run.status !== "completed") && Date.now() + 6000 < until) {
+        await new Promise<void>((r) => setTimeout(r, 5000));
+        run = await findExecRun(env, job_id);
+      }
       if (!run) return ok(JSON.stringify({ job_id, status: "queued" }));
       if (run.status !== "completed") return ok(JSON.stringify({ job_id, status: run.status, run_id: run.id }));
       const tag = `exec-${job_id}`;
@@ -559,7 +565,7 @@ export function registerRepoTools(server: McpServer, env: RepoEnv, onEvent?: (te
 
   server.registerTool("actions", {
     description:
-      "GitHub Actions. No run: list recent runs. With run (id or URL): failed job's error lines + last log lines. rerun:true re-runs failed jobs; cancel:true cancels.",
+      "GitHub Actions. No run: list recent runs. With run (id or URL): step progress if running, else failed job's error lines + last log lines. rerun:true re-runs failed jobs; cancel:true cancels.",
     inputSchema: {
       run: z.string().max(300).optional(),
       lines: z.number().int().min(5).max(400).default(60),
@@ -579,6 +585,11 @@ export function registerRepoTools(server: McpServer, env: RepoEnv, onEvent?: (te
       if (cancel) { await gh(env, `/actions/runs/${id}/cancel`, { method: "POST" }); return ok(`Cancel requested for ${id}`); }
       if (rerun) { await gh(env, `/actions/runs/${id}/rerun-failed-jobs`, { method: "POST" }); return ok(`Re-run requested for ${id}`); }
       const r = await ghJson<Run>(env, `/actions/runs/${id}`);
+      if (r.status !== "completed") {
+        const { jobs } = await ghJson<{ jobs: Array<{ name: string; status: string; steps?: Array<{ name: string; status: string; conclusion: string | null }> }> }>(env, `/actions/runs/${id}/jobs?per_page=30`);
+        const mark = (s: { status: string; conclusion: string | null }) => (s.status === "completed" ? (s.conclusion === "success" ? "done" : s.conclusion ?? "done") : s.status === "in_progress" ? "RUNNING" : "waiting");
+        return ok(`${r.name}: ${r.status} (${r.head_branch ?? ""}) started ${r.created_at.slice(5, 16)}\n${jobs.map((j) => `## ${j.name} ${j.status}\n${(j.steps ?? []).map((s) => `${mark(s)}: ${s.name}`).join("\n")}`).join("\n")}`);
+      }
       return ok(`${r.name}: ${r.status}/${r.conclusion ?? "-"} (${r.head_branch ?? ""})\n${await jobLogs(env, id, lines)}`);
     } catch (e) { return fail(e); }
   });
