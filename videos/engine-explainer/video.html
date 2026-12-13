@@ -41,6 +41,10 @@ scene('You type one sentence', { style: 'bokeh', base: '#070b18', colors: ['#1d3
     { geo: 'box', scale: [1.25, 2.4, .14], mat: { color: '#27324f', metal: .6, shine: 40 } },
     { geo: 'box', pos: [0, 0, .16], scale: [1.12, 2.22, .02], mat: { color: '#0b3b8c', emissive: .5 } },
     { geo: 'box', pos: [0, 2.0, .2], scale: [.35, .07, .02], mat: '#05070f' }];
+  // Screen content: bars grow while the sentence is typed, a play mark lands on "video". Positions turn with the phone.
+  const turn = (o, ry) => { const [x, y, z] = o.pos || [0, 0, 0], a = ry * Math.PI / 180; return { ...o, pos: [x * Math.cos(a) + z * Math.sin(a), y, -x * Math.sin(a) + z * Math.cos(a)], rot: [0, ry, 0] }; };
+  const screenBars = (t) => [1.1, .55, 0, -.55].map((y, n) => { const g = FX.p(t, VOICE[i].start + n * .35, .5, 'out'), w = [.85, .7, .8, .5][n]; return { geo: 'box', pos: [-.9 + w * g, y, .2], scale: [Math.max(.001, w * g), .12, .02], mat: { color: n ? '#38bdf8' : '#ffb703', emissive: .9 } }; })
+    .concat([{ geo: ['torus', 32, .16], pos: [0, -1.4, .22], rot0: 90, scale: [1, 1, 1].map(() => .001 + .45 * FX.p(t, W(i + 1, 'video'), .5, 'back')), mat: { color: '#22d3ee', emissive: 1 } }]).map((o) => o.rot0 ? { ...o, geo: 'sphere' , scale: o.scale.map((s, a) => a === 2 ? .05 : s) } : o);
   return (t) => {
     const n = i + 1;
     b.style.display = t < VOICE[i + 2]?.start ? 'flex' : 'none';
@@ -52,7 +56,8 @@ scene('You type one sentence', { style: 'bokeh', base: '#070b18', colors: ['#1d3
     pop(q, t, W(i + 3, 'who'), 'up');
     const k = FX.p(t, 0, VOICE[i + 3]?.end || 8, 'inOut');
     FX.d3.draw(d3c, t, { camera: { pos: [2.6, .4, 11 - 2.2 * k], target: [2.2, 0, 0], fov: 38 }, lights: [{ dir: [.4, .7, 1], i: 1 }, { dir: [-1, 0, .3], color: '#22d3ee', i: .6 }], ambient: .35,
-      objects: [{ geo: 'box', scale: [.001, .001, .001] }, { geo: ['torus', 48, .03], scale: [3, 3, 3], rot: [90, 0, t * 20], pos: [0, 0, -1.5], mat: { color: '#7c3aed', emissive: .8 } }, ...phone.map((o) => o)].map((o, j) => j < 2 ? o : { ...o, rot: [0, -22 + 30 * k, 0] }) });
+      objects: [{ geo: 'box', scale: [.001, .001, .001] }, { geo: ['torus', 48, .03], scale: [2.6, 2.6, 2.6], rot: [0, t * 20, 0], pos: [0, -2.75, 0], mat: { color: '#7c3aed', emissive: .8 } },
+        ...phone.concat(screenBars(t)).map((o) => turn(o, -22 + 30 * k))] });
   };
 });
 
@@ -69,6 +74,8 @@ scene('This is the whole journey', { style: 'grid', base: '#06121f', colors: ['#
   });
   const page = $('<div class="a" style="left:720px;top:600px;width:480px;height:290px;border-radius:24px;background:#eef2ff;overflow:hidden"><div style="height:54px;background:#64748b"></div><div style="margin:28px;height:34px;width:260px;background:#1e3a8a;border-radius:8px"></div><div style="margin:0 28px;height:100px;background:#38bdf8;border-radius:14px"></div></div>', el);
   const film = [0, 1, 2, 3].map((n) => $(`<div class="a" style="left:${n < 2 ? 180 + n * 250 : 1260 + (n - 2) * 250}px;top:660px;width:220px;height:140px;border:10px solid #f8fafc;border-radius:12px;background:linear-gradient(${120 + n * 40}deg,#38bdf8,#7c3aed)"></div>`, el));
+  const head = $('<div class="a" style="left:0;top:640px;width:1920px;text-align:center;font:800 110px Sora">The whole journey</div>', el);
+  FX.sfx(W(i, 'whole'), 'slide', .25);
   FX.sfx(VOICE[i].start, 'swoosh_up', .25); FX.sfx(W(k, 'web'), 'reveal', .35);
   film.forEach((_, n) => FX.sfx(W(k, 'video') + n * .12, 'slide', .15));
   return (t) => {
@@ -76,6 +83,8 @@ scene('This is the whole journey', { style: 'grid', base: '#06121f', colors: ['#
     dot.style.display = t > VOICE[i].start + 1.6 ? '' : 'none';
     FX.along(dot, path, t, { at: VOICE[i].start + 1.6, dur: Math.max(2, DURATION && (VOICE[k]?.end ?? VOICE[i].end + 6) - VOICE[i].start - 1.6) });
     nodes.forEach((n) => { pop(n.c, t, n.at); n.s.textContent = t >= n.sat ? n.sub : ''; });
+    pop(head, t, W(i, 'whole'), 'up');
+    head.style.display = VOICE[k] && t >= VOICE[k].start - .1 ? 'none' : '';
     pop(page, t, W(k, 'web'), 'zoom', .6);
     film.forEach((f, n) => pop(f, t, W(k, 'video') + n * .12, n < 2 ? 'left' : 'right'));
   };
