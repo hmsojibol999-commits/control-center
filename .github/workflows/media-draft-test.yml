@@ -1,10 +1,13 @@
 name: Media draft test
-run-name: Media draft test ${{ inputs.size_mb }} MB
+run-name: Media draft test
 
 # Test for project video-editor-engine task 2: can a file be stored as a DRAFT release asset,
 # is it hidden from anonymous users, and can a later job with a read-only token download it?
 # Prints measurements only. No secrets. Deletes the draft at the end.
 on:
+  push:
+    branches: [dev]
+    paths: [".github/workflows/media-draft-test.yml"]
   workflow_dispatch:
     inputs:
       size_mb:
@@ -27,7 +30,7 @@ jobs:
       - id: up
         env:
           GH_TOKEN: ${{ github.token }}
-          SIZE: ${{ inputs.size_mb }}
+          SIZE: ${{ inputs.size_mb || '100' }}
         run: |
           set -eu
           [[ "$SIZE" =~ ^[0-9]{1,4}$ ]]
