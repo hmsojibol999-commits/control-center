@@ -4,7 +4,7 @@
  "goal": "PLAN SAVED, NOT STARTED (start only when the user says so). Give the agent a reliable way to check English audio and video by itself: transcript with word times, script match, exact sound measurements, frame and picture checks, with a clear 'unsure' flag instead of guesses. Free only, inside this MCP/repo (video_generator). Work on dev, ship only after check passes.",
  "status": "active",
  "created": "2026-12-13T02:29:07.109Z",
- "updated": "2026-12-13T04:52:50.227Z",
+ "updated": "2026-12-13T04:54:49.819Z",
  "tasks": [
   {
    "id": 1,
@@ -89,12 +89,12 @@
   {
    "id": 17,
    "title": "17. Cleanup and limits: delete temp releases after reading, size/length limits, clear errors, nothing paid; short tool text, budget test green",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 18,
    "title": "18. Extend the accuracy test (task 8) to tasks 11-16 fixtures; report caught, missed, false alarms with numbers; fix; show the user",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 19,
@@ -108,7 +108,6 @@
   }
  ],
  "decisions": [
-  "Plain-runner test passed: apt ffmpeg 16s, pip faster-whisper+librosa 22s, small.en 3.5s. Plan: run analysis inside the render image (has ffmpeg) and pip install audio packages at start; do NOT bake them in the shared image (could clash with voice stack). Testing inside image.",
   "Analysis runs in the render image (docker run via run_command); pip installs faster-whisper/librosa/scipy/soundfile at start (16 s), small.en 4 s; not baked into image. CF Whisper max request size unknown: chunk and test in task 4. RULES.md added (906241f, CI green).",
   "Fixture verify uses silence d=1.5 (same as LONG_SILENCE in analyze_media) because base speech has natural 1.1 s pauses; freeze inside a black span counts as the same fault.",
   "Fixtures verified: all 9 files OK with plain ffmpeg detectors (job 4b199254, commit 0277935).",
@@ -137,9 +136,10 @@
   "Task 14 verified on runner (job e785c1b5, silence 4-6.5 s, zoom 2-9): offset 2.0, silence 4.04-6.52 in whole-file seconds. Timeline bins are 1 s (coarse). Shipped 13+14: main df5d1af.",
   "LIVE OK (Worker, render e1ec3a15, zoom 1-6): ZOOM line, words with whole-file times (1.0, 4.9), TIMELINE line present, CF Whisper works on the cut part. Pauses showed none though the clip has a 0.35 s gap with low hum: not verified why.",
   "Task 15 verified on runner (job 6c873669): both planted word changes and picture 3-5 s found; same file gave 0 differences. Worker 'before' param not live-tested.",
-  "Task 16 verified on runner (job 8ced855d): blur 3-5, black 7-8.04, sound on black, scene cuts, problems.jpg made; clean file only 'quiet'. problems.jpg content not viewed; Worker not live-tested."
+  "Task 16 verified on runner (job 8ced855d): blur 3-5, black 7-8.04, sound on black, scene cuts, problems.jpg made; clean file only 'quiet'. problems.jpg content not viewed; Worker not live-tested.",
+  "Task 17 verified on runner (job a706c200): unreadable file, 20 min limit and 8 min compare limit give clear errors. Temp releases already deleted after reading and after 1 h."
  ],
- "next": "command_result a706c20054334c09825d21744d2be56c: expect 'not a readable...', 'limit is 20 min', compare 'limit is 8 min'. Then mark 17 done, ship, start 18.",
+ "next": "Ship 17; task 18: scripts/accuracy_extra.py with fixtures for tasks 11-16 plus clean controls",
  "last_sha": "6ff0e0569727e8f4563e4dbd07bd6c35b960b9a0",
  "log": [
   "12-13T03:52 auto: commit 0bed504 to dev: analyze: stricter freeze threshold (slow motion graphics are not frozen); script",
