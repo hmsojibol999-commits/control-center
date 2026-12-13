@@ -4,7 +4,7 @@
  "goal": "A professional long explainer video (English voice) showing how the whole setup works in the backend: phone + Claude AI, Cloudflare Worker, GitHub repo/Actions/Releases/Pages, Kaggle, voice/image/analysis services: who calls what and how they connect. Told with motion graphics, maps/routes, 3D and pictures, using all of the engine's features.",
  "status": "active",
  "created": "2026-12-13T12:16:55.706Z",
- "updated": "2026-12-13T12:16:55.706Z",
+ "updated": "2026-12-13T12:17:52.175Z",
  "tasks": [
   {
    "id": 1,
@@ -50,7 +50,9 @@
  "decisions": [],
  "next": "Read the backend code and list the verified call flows",
  "last_sha": "15b186e89066cda9dfe5a5acaa8820ccf2ff72af",
- "log": [],
+ "log": [
+  "12-13T12:17 auto: commit ad88eec to dev: docs: engine-explainer-video verified call map, script draft v1 and storyboard"
+ ],
  "notes": [
   "User writes Bangla (also Latin letters); reply simple, short. No guessing; say 'not verified'.",
   "Topic: whole setup workflow backend: who calls what (GitHub, Kaggle, Cloudflare, Claude etc.), how they connect, all background work, via motion graphics and nice maps/routes.",
