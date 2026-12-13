@@ -4,7 +4,7 @@
  "goal": "PLAN SAVED, NOT STARTED (start only when the user says so). Give the agent a reliable way to check English audio and video by itself: transcript with word times, script match, exact sound measurements, frame and picture checks, with a clear 'unsure' flag instead of guesses. Free only, inside this MCP/repo (video_generator). Work on dev, ship only after check passes.",
  "status": "active",
  "created": "2026-12-13T02:29:07.109Z",
- "updated": "2026-12-13T04:51:40.054Z",
+ "updated": "2026-12-13T04:51:47.493Z",
  "tasks": [
   {
    "id": 1,
@@ -142,7 +142,6 @@
  "next": "Ship 16; task 17: clear error for unreadable file, shorter limit for compare; test on runner",
  "last_sha": "b13c2f9b6765916077f0bc0b4ade5c5f0a35938d",
  "log": [
-  "12-13T03:39 auto: run_command 9ba9ed32: set -e",
   "12-13T03:48 auto: run_command e615bada: curl -sS \"https://api.github.com/repos/hmsojibol999-commits/video_generator/releases?per_page=60\" | ",
   "12-13T03:50 auto: run_command 5df9d1f5: (which ffmpeg || sudo apt-get install -y -qq ffmpeg || (sudo apt-get update -qq && sudo apt-get inst",
   "12-13T03:52 auto: commit 0bed504 to dev: analyze: stricter freeze threshold (slow motion graphics are not frozen); script",
@@ -181,7 +180,8 @@
   "12-13T04:49 auto: commit b13c2f9 to dev: analyze: video checks (task 16): scene changes, blur, sound over black, problem ",
   "12-13T04:49 auto: run_command 8ced855d: (which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)) >/dev/null 2>&1; p",
   "12-13T04:50 Task 16 code on dev b13c2f9 (check passed), not shipped. Fixture test job 8ced855d21c74e72bd8a75be4b8639dd pending.",
-  "12-13T04:51 auto: ship dev -> main 748d931"
+  "12-13T04:51 auto: ship dev -> main 748d931",
+  "12-13T04:51 auto: commit 6ff0e05 to dev: analyze: clear errors and compare length limit (task 17)\n\nCo-Authored-By: Claude"
  ],
  "notes": [
   "User writes/dictates Bangla; reply in simple Bangla, short (latest chat messages were in English: follow the user's current language). Project is active: keep going, no extra questions.",
