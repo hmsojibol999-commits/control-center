@@ -4,27 +4,27 @@
  "goal": "Make DocuVideo MCP a forever-growing all-in-one video toolbox: ready-made building blocks (doors/windows, never whole templates) from free open-source libraries, so Claude spends few tokens but stays fully creative. Start with GOAL.md, a verified LIBRARY_MAP.md, a token-cheap on-demand docs design, then add libraries in small tested batches.",
  "status": "active",
  "created": "2026-12-13T16:24:14.836Z",
- "updated": "2026-12-13T16:25:30.174Z",
+ "updated": "2026-12-13T16:25:45.107Z",
  "tasks": [
   {
    "id": 1,
    "title": "Write GOAL.md (vision, principles, rules for new libraries) and add it to RULES.md first-read list",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": 2,
    "title": "Research candidate libraries by category with web search; verify license, size, offline use, seek(t) fit",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": 3,
    "title": "Write LIBRARY_MAP.md (categories, candidates, license, size, fit, priority batches)",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": 4,
    "title": "Read toolbox.js, toolbox-doc.ts, render_html.py, Dockerfile, budget.test.ts: learn how libs load and how doc budget works",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 5,
@@ -52,9 +52,11 @@
    "status": "todo"
   }
  ],
- "decisions": [],
- "next": "Write GOAL.md (vision, principles, rules for new libraries) and add it to RULES.md first-read list",
- "last_sha": "24b6b522905aa7a81a21c6b2c4d2043b4dfdbfea",
+ "decisions": [
+  "GOAL.md and LIBRARY_MAP.md committed to dev (c81fab7, 31d391a). Unverified items are marked NOT VERIFIED in the map."
+ ],
+ "next": "Task 4: read toolbox.js (outline), toolbox-doc.ts, render_html.py, docker/render/Dockerfile, budget.test.ts to learn how libs load and the doc budget; then write TOOLBOX_ARCHITECTURE.md.",
+ "last_sha": "31d391aa3dd354adc0b8a8ed05f2a24685cc87c2",
  "log": [
   "12-13T16:24 auto: commit c81fab7 to dev: Add GOAL.md (vision, principles, library rules) and point RULES.md to it",
   "12-13T16:25 auto: commit 31d391a to dev: Add LIBRARY_MAP.md: verified/not-verified candidate libraries and priority batch"
@@ -64,11 +66,12 @@
   "Goal: ready-made building blocks (doors and windows), never whole templates; Claude's creativity must stay free.",
   "Goal: save Claude tokens by shipping ready blocks; Claude only mixes them.",
   "The MCP grows slowly and forever, like Google or Facebook did; do not think it is a one-day job.",
-  "User wants a goal file stating the MCP's purpose: keep updating and adding new things.",
-  "Plan first, then start; user approved the plan and said start now, finish as much as possible.",
-  "User dropped the heavy-WebGL speed risk item from the plan.",
+  "User approved the plan and said start now, finish as much as possible; heavy-WebGL speed risk dropped.",
   "Free tools only; no paid service, no credit card.",
-  "Work on dev only; ship only when the user says."
+  "Work on dev only; ship only when the user says.",
+  "Open question for user: will videos be sold? MMS Bangla TTS is non-commercial (CC-BY-NC).",
+  "Open question: read GSAP Prohibited Use clause fully before shipping plugins."
  ],
- "plan": "WHAT: a long-living project. DocuVideo MCP keeps growing (like big companies started small and kept adding). Each library becomes a ready-made FX building block; Claude mixes them creatively. No templates, no JSON video builder (HANDOFF says that was avoided on purpose so videos do not look alike).\nWHY: ready blocks save Claude tokens (less code written per video) without limiting creativity. HyperFrames is video-first and limited; ours should be all-in-one for any kind of video work.\nHOW:\n1. GOAL.md: vision + principles + rules. Rule for new libs: free/open license (MIT, Apache, CC0 etc), works offline in the render page, can be driven by seek(t) as a pure function of t (no CSS animation, setTimeout, rAF), tested, 1-line doc.\n2. Research with web search per category: animation (Lottie, GSAP plugins), 3D (Three.js), charts and maps (D3, ECharts, d3-geo), text (KaTeX, code highlight, rough notation), transitions (gl-transitions), physics (Matter.js), Bangla fonts and Bangla voice, video clip compositing (current gap: no clips), free image/music sources. Verify license and size from official pages; never guess; mark unverified.\n3. LIBRARY_MAP.md with priority batches.\n4. Architecture: toolbox-doc.ts is about 16 KB and Claude reads it per video; budget.test.ts guards tool text. Design: short index plus topic sections read on demand, libs lazy-loaded. Document exact files to change before editing.\n5. Batch 1 (Lottie, GSAP plugins, gl-transitions): wrapper in scripts/toolbox.js, one doc line, example, tests. Work on dev only; check before ship; ship only when user says.\n6. Small chunks, checkpoint about every 70% chunk and before limits. Free tools only, no paid service, no credit card.\nThe heavy-WebGL speed risk was dropped by the user from the plan; do not track it."
+ "plan": "WHAT: a long-living project. DocuVideo MCP keeps growing (like big companies started small and kept adding). Each library becomes a ready-made FX building block; Claude mixes them creatively. No templates, no JSON video builder (HANDOFF says that was avoided on purpose so videos do not look alike).\nWHY: ready blocks save Claude tokens (less code written per video) without limiting creativity. HyperFrames is video-first and limited; ours should be all-in-one for any kind of video work.\nHOW:\n1. GOAL.md: vision + principles + rules. Rule for new libs: free/open license (MIT, Apache, CC0 etc), works offline in the render page, can be driven by seek(t) as a pure function of t (no CSS animation, setTimeout, rAF), tested, 1-line doc.\n2. Research with web search per category: animation (Lottie, GSAP plugins), 3D (Three.js), charts and maps (D3, ECharts, d3-geo), text (KaTeX, code highlight, rough notation), transitions (gl-transitions), physics (Matter.js), Bangla fonts and Bangla voice, video clip compositing (current gap: no clips), free image/music sources. Verify license and size from official pages; never guess; mark unverified.\n3. LIBRARY_MAP.md with priority batches.\n4. Architecture: toolbox-doc.ts is about 16 KB and Claude reads it per video; budget.test.ts guards tool text. Design: short index plus topic sections read on demand, libs lazy-loaded. Document exact files to change before editing.\n5. Batch 1 (Lottie, GSAP plugins, gl-transitions): wrapper in scripts/toolbox.js, one doc line, example, tests. Work on dev only; check before ship; ship only when user says.\n6. Small chunks, checkpoint about every 70% chunk and before limits. Free tools only, no paid service, no credit card.\nThe heavy-WebGL speed risk was dropped by the user from the plan; do not track it.",
+ "report": "DONE: GOAL.md (vision, principles, library rules) + RULES.md points to it; web research for GSAP, lottie-web, gl-transitions, three.js, ECharts, MMS-TTS Bengali; LIBRARY_MAP.md with batches. VERIFIED: licenses of GSAP (Standard No Charge, plugins free), lottie-web MIT + goToAndStop, three.js MIT, ECharts Apache-2.0, MMS-TTS Bengali CC-BY-NC 4.0 (non-commercial). LEFT: architecture doc, batch 1 code, tests, growth loop. NOT VERIFIED: GSAP Prohibited Use text, gl-transitions collection license, D3/KaTeX/Matter/rough-notation/Mermaid/Bangla font licenses, library bundle sizes, BnTTS license. Server INSTRUCTIONS text still lists the old read-first files (not changed: tool text budget)."
 }
