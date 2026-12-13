@@ -17,7 +17,7 @@ export interface AnalyzeIO {
   sleep(ms: number): Promise<void>;
   now(): number;
 }
-export interface AnalyzeArgs { job_id?: string; url?: string; script?: string; id?: string; start?: number; end?: number }
+export interface AnalyzeArgs { job_id?: string; url?: string; script?: string; id?: string; start?: number; end?: number; before?: string }
 export type AnalyzeResult =
   | { status: "running"; id: string; step: string }
   | { status: "done"; text: string; images: { name: string; bytes: Uint8Array }[] };
@@ -119,15 +119,28 @@ export async function runAnalyze(io: AnalyzeIO, args: AnalyzeArgs): Promise<Anal
   if (args.end !== undefined && !(args.end > (args.start ?? 0))) throw new Error("end must be after start (seconds).");
   const zoom = args.start === undefined && args.end === undefined ? {} : { start: args.start, end: args.end };
   const source = args.job_id ? { job_id: args.job_id } : { url: args.url };
+  const before = args.before === undefined ? undefined
+    : ID_RE.test(args.before) ? { job_id: args.before }
+    : args.before.startsWith("https://") ? { url: args.before } : null;
+  if (before === null) throw new Error("before must be a job_id or https url.");
+  if (before && (args.script || args.start !== undefined || args.end !== undefined)) throw new Error("Compare takes no script, start or end.");
   const deadline = io.now() + WAIT_MS;
   let id = args.id;
   if (!id) {
     id = io.newId();
-    await io.dispatch(id, { source, mode: "measure", ...zoom });
+    await io.dispatch(id, before ? { source, before, mode: "compare" } : { source, mode: "measure", ...zoom });
   }
   const running = (step: string): AnalyzeResult => ({ status: "running", id: id!, step });
   const rel = await waitFor(io, id, deadline);
   if (!rel) return running("measuring");
+  if (before && rel.assets.includes("compare.json")) {
+    const images: { name: string; bytes: Uint8Array }[] = [];
+    for (const name of ["before_frames.jpg", "after_frames.jpg"]) {
+      if (rel.assets.includes(name)) images.push({ name, bytes: await io.read(id, name) });
+    }
+    await io.remove(id);
+    return { status: "done", text: rel.body.trim(), images };
+  }
   if (!rel.assets.includes("report.json")) {
     await io.remove(id);
     throw new Error(`Analysis failed: ${rel.body.slice(0, 500)}`);

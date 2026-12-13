@@ -1,6 +1,6 @@
 """Runner side of the analyze_media tool (task 7a). Runs inside the render image.
 
-Reads ANALYZE_PAYLOAD (JSON): {source: {job_id | url | fixture}, mode: measure | fallback | second, start?, end?}
+Reads ANALYZE_PAYLOAD (JSON): {source: {job_id | url | fixture}, mode: measure | fallback | second | compare, before?, start?, end?}
 Writes to out/:
   measure : report.json, report.txt, spectrogram.jpg, wave.jpg, frames.jpg, chunks.json + chunk_NNN.mp3 (16 kHz mono, for Cloudflare Whisper)
   fallback: transcript.json (faster-whisper)
@@ -114,6 +114,12 @@ def main():
     OUT.mkdir(exist_ok=True)
     media = Path("/tmp/media.bin")
     fetch(payload.get("source", {}), media)
+    if mode == "compare":
+        import analyze_compare
+        old = Path("/tmp/before.bin")
+        fetch(payload.get("before", {}), old)
+        print(analyze_compare.compare(old, media, OUT))
+        return
     start, end = payload.get("start"), payload.get("end")
     if mode == "measure":
         measure(media, start, end)
