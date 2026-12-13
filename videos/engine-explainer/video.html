@@ -139,7 +139,7 @@ scene('Claude reads', { style: 'aurora', base: '#0b0a1f', colors: ['#7c2d12', '#
     steps.forEach((s) => { vis(s.c, c); pop(s.c, t, s.at, 'up'); });
     if (a) FX.flare(use(f[0]), t, { at: flipAt, dur: 1, x: 930, y: 480, size: 420 });
     if (a && t >= st(1)) FX.lightning(use(f[1]), t, { at: at(1, 'tool'), dur: .5, x: 1520, seed: 4 });
-    if (b) { FX.smoke(use(back), t, { at: st(2), end: st(4), x: 960, y: 1000, width: 900, count: 26, size: 120, color: '#64748b' }); FX.ripple(use(f[2]), t, { at: at(2, 'worker'), x: 960, y: 330, maxR: 520 }); FX.shatter(use(f[3]), t, { at: at(3, 'nothing'), x: 1300, y: 520, w: 440, h: 200, cols: 8, rows: 4, colors: ['251,113,133', '190,24,93'] }); }
+    if (b) { FX.smoke(use(back), t, { at: st(2), end: st(4), x: 960, y: 1000, width: 900, count: 26, size: 120, color: '100,116,139' }); FX.ripple(use(f[2]), t, { at: at(2, 'worker'), x: 960, y: 330, maxR: 520 }); FX.shatter(use(f[3]), t, { at: at(3, 'nothing'), x: 1300, y: 520, w: 440, h: 200, cols: 8, rows: 4, colors: ['251,113,133', '190,24,93'] }); }
     if (c) { FX.explosion(use(f[0]), t, { at: at(4, 'passes'), x: 1430, y: 685, size: 260 }); const cube = FX.p(t, at(4, 'packs'), .8, 'inOut');
       FX.d3.draw(d3c, t, { camera: { pos: [0, 0, 12], target: [0, 0, 0], fov: 40 }, lights: [{ dir: [.5, .8, 1], i: 1 }], ambient: .4,
         objects: [{ geo: 'box', pos: [-5.6 + 11.2 * FX.p(t, at(4, 'passes'), 1.4, 'inOut'), 1.3, 0], rot: [t * 40, t * 60, 0], scale: [.9 - .35 * cube, .9 - .35 * cube, .9 - .35 * cube], mat: { color: '#f59e0b', metal: .5, shine: 50, edge: '#fff7ed' } }] }); }
@@ -169,6 +169,66 @@ scene('GitHub Actions receives', { style: 'grid', base: '#0a0718', colors: ['#31
     FX.confetti(use(f[0]), t, { at: at(1, 'free'), x: 960, y: 760, count: 140 });
     FX.flare(use(f[1]), t, { at: at(0, 'machines'), dur: 1.1, x: 960, y: 430, size: 500 });
     FX.ripple(use(f[2]), t, { at: at(1, 'disappear'), x: 960, y: 450, maxR: 800 });
+  };
+});
+
+// S5 voice
+scene('First, the voice', { style: 'aurora', base: '#08131f', colors: ['#0f766e', '#1d4ed8', '#be185d'] }, (el, i) => {
+  const at = (d, w) => W(i + d, w), st = (d) => VOICE[i + d]?.start ?? 1e9;
+  const card = (x, y, w, h, icon, name, col) => $(`<div class="a card" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;border-color:${col}">${FX.icon(icon, { size: 110, color: col })}<div style="font:800 50px Sora">${name}</div></div>`, el);
+  const cb = card(180, 150, 460, 300, 'mic', 'Chatterbox', '#22d3ee'), wh = card(1280, 150, 460, 300, 'speaker', 'Whisper', '#a78bfa');
+  const bk = card(730, 150, 460, 300, 'mic', 'backup voice', '#34d399'), saved = card(730, 160, 460, 300, 'circle-check', 'saved', '#facc15');
+  const bars = Array.from({ length: 56 }, (_, m) => $(`<div class="a" style="left:${190 + m * 28}px;width:16px;border-radius:8px;background:#22d3ee"></div>`, el));
+  const lines = [0, 1, 2, 3].map((m) => $(`<div class="a" style="left:${300 + m * 340}px;top:560px;width:300px;height:80px;border-radius:18px;background:linear-gradient(90deg,#22d3ee,#a78bfa)"></div>`, el));
+  FX.sfx(at(0, 'chatterbox'), 'pop', .3); FX.sfx(at(1, 'whisper'), 'sonar', .25); FX.sfx(at(1, 'again'), 'rewind', .25); FX.sfx(at(2, 'fails'), 'glitch', .3); FX.sfx(at(2, 'backup'), 'power_up', .3); FX.sfx(at(3, 'saved'), 'success', .3);
+  lines.forEach((_, m) => FX.sfx(at(3, 'saved') + m * .12, 'swipe', .15));
+  return (t) => {
+    const fail = t >= at(2, 'fails') && t < at(2, 'backup'), cache = t >= st(3) - .1;
+    cb.style.display = cache ? 'none' : ''; pop(cb, t, at(0, 'chatterbox'), 'left'); cb.style.borderColor = fail ? '#fb7185' : '#22d3ee';
+    FX.glitch(cb, t, { at: at(2, 'fails'), dur: .8, power: 24 });
+    wh.style.display = cache || t >= st(2) - .1 ? 'none' : ''; pop(wh, t, at(1, 'whisper'), 'right');
+    bk.style.display = t >= at(2, 'backup') && !cache ? '' : 'none'; pop(bk, t, at(2, 'backup'), 'zoom'); FX.glow(bk, t, { at: at(2, 'backup'), color: '#34d399', size: 40 });
+    saved.style.display = cache ? '' : 'none'; pop(saved, t, at(3, 'saved'), 'pop');
+    bars.forEach((b, m) => { const h = cache ? 0 : 16 + (fail ? 6 : 190) * Math.abs(Math.sin(t * 7 + m * .55) * Math.sin(t * 2.3 + m * .17)) * FX.p(t, at(0, 'speaks') + m * .015, .3); b.style.height = h + 'px'; b.style.top = (650 - h / 2) + 'px'; b.style.background = fail ? '#fb7185' : t >= at(2, 'backup') ? '#34d399' : '#22d3ee'; });
+    lines.forEach((l, m) => { l.style.display = cache ? '' : 'none'; pop(l, t, at(3, 'saved') + m * .12, 'down'); });
+    FX.quake(el, t, { at: at(2, 'fails'), dur: .5, power: 14 });
+    FX.flare(use(f[0]), t, { at: at(0, 'chatterbox'), dur: 1, x: 410, y: 300, size: 340 });
+    if (t >= st(1) && t < st(2)) FX.ripple(use(f[1]), t, { at: at(1, 'listens'), x: 1510, y: 300, maxR: 380 });
+    if (fail) FX.lightning(use(f[2]), t, { at: at(2, 'fails'), dur: .6, x: 410, seed: 9 });
+    if (cache) { FX.snow(use(back), t, { at: st(3), end: DURATION, count: 90, speed: .5, color: '250,204,21' }); FX.progressRing(use(f[3]), t, { at: at(3, 'saved'), dur: 1.4, x: 960, y: 310, r: 210, value: 1, color: '#facc15' }); }
+  };
+});
+
+// S6 timeline + frames
+scene('Next comes the clock', { style: 'grid', base: '#050d18', colors: ['#164e63', '#f59e0b'] }, (el, i) => {
+  const at = (d, w) => W(i + d, w), st = (d) => VOICE[i + d]?.start ?? 1e9;
+  const box = (x, y, w, h, html, css = '') => $(`<div class="a card" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;${css}">${html}</div>`, el);
+  const words = ['Every', 'word', 'gets', 'a', 'timestamp.'];
+  const rail = $('<div class="a" style="left:160px;top:520px;width:1600px;height:10px;background:#1e3a5f"></div>', el), head = $('<div class="a" style="top:420px;width:8px;height:210px;background:#ffb703;box-shadow:0 0 30px #ffb703"></div>', el);
+  const chips = words.map((w, m) => box(190 + m * 320, 320, 280, 130, `<div style="font:800 46px Sora">${w}</div>`));
+  const tied = ['Animations', 'sounds', 'captions'].map((w, m) => ({ c: box(280 + m * 480, 620, 400, 150, `<div style="font:800 52px Sora">${w}</div>`, 'border-color:#ffb703'), at: at(1, w.toLowerCase()) }));
+  const browser = box(460, 130, 1000, 600, '<div style="font:800 74px Sora;line-height:1.25">What do you<br>look like?</div>', 'background:#0f1e3a;border-width:5px;border-top-width:60px');
+  const sixty = $('<div class="a" style="left:0;top:250px;width:1920px;text-align:center;font:800 330px JetBrains Mono;color:#ffb703">0</div>', el);
+  const art = '<div style="width:220px;height:220px;border-radius:50%;background:#ffb703"></div><div style="width:420px;height:60px;margin-top:40px;border-radius:14px;background:#38bdf8"></div>';
+  const src = box(200, 170, 680, 560, '<div style="font:700 48px Sora;margin-bottom:30px">web page</div>' + [520, 420, 480, 360, 440].map((w) => `<div style="width:${w}px;height:30px;margin:12px;border-radius:8px;background:#475569"></div>`).join(''));
+  const out = box(1040, 170, 680, 560, '<div style="font:700 48px Sora;margin-bottom:30px">picture</div>' + art, 'border-color:#34d399');
+  FX.sfx(at(0, 'clock'), 'ticktock', .3); words.forEach((w) => FX.sfx(at(0, w.toLowerCase().replace('.', '')), 'tick', .3)); tied.forEach((o) => FX.sfx(o.at, 'lock', .25));
+  FX.sfx(at(2, 'browser'), 'whoosh_fast', .3); FX.sfx(at(3, 'moment'), 'camera', .35); FX.sfx(at(4, 'sixty'), 'counter', .3); FX.sfx(at(4, 'double'), 'zap', .2); FX.sfx(at(5, 'page'), 'slide', .25); FX.sfx(at(5, 'picture'), 'shatter', .2); FX.sfx(at(5, 'picture'), 'reveal', .3);
+  const show = (e, on) => { e.style.display = on ? '' : 'none'; };
+  return (t) => {
+    const tl = t < st(2) - .1, br = t >= st(2) - .1 && t < st(4) - .1, fps = t >= st(4) - .1 && t < st(5) - .1, cmp = t >= st(5) - .1;
+    show(rail, tl); show(head, tl); head.style.left = (160 + 1600 * FX.p(t, st(0), Math.max(1, st(2) - st(0)), 'linear')) + 'px';
+    chips.forEach((c, m) => { show(c, tl); pop(c, t, at(0, words[m].toLowerCase().replace('.', '')), 'down'); });
+    tied.forEach((o) => { show(o.c, tl); pop(o.c, t, o.at, 'up'); });
+    show(browser, br); pop(browser, t, at(2, 'browser'), 'zoom', .6); browser.firstChild.style.opacity = t >= st(3) ? 1 : 0; FX.chroma(browser, t, { at: at(3, 'moment'), dur: .5, power: 18 });
+    show(sixty, fps); sixty.textContent = Math.round(60 * FX.p(t, at(4, 'sixty'), 1.3, 'out')); FX.glow(sixty, t, { at: at(4, 'sixty'), color: '#ffb703', size: 50 });
+    show(src, cmp); pop(src, t, at(5, 'page'), 'left'); show(out, cmp); pop(out, t, at(5, 'picture'), 'right'); FX.motionBlur(out, t, { at: at(5, 'picture'), dur: .5, dir: 'right', power: 24, mode: 'in' });
+    if (tl) FX.lineChart(use(back), t, [[20, 55, 30, 80, 45, 90, 60, 75, 40, 95]], { at: st(0), dur: 4, x: 160, y: 80, w: 1600, h: 190, colors: ['#22d3ee'], width: 4, fill: true });
+    if (br && t >= st(3)) FX.flare(use(f[0]), t, { at: at(3, 'moment'), dur: .7, x: 960, y: 430, size: 900 });
+    if (fps) { FX.countdown(use(f[1]), t, { at: at(4, 'sixty'), dur: 1.3, x: 960, y: 440, r: 340, color: '#22d3ee', text: false });
+      FX.d3.draw(d3c, t, { camera: { pos: [0, 2.5, 13], target: [0, -1, 0], fov: 45 }, lights: [{ dir: [.3, .7, 1], i: 1 }], ambient: .45,
+        objects: Array.from({ length: 14 }, (_, m) => { const x = ((m * 1.7 + t * 3) % 23.8) - 11.9; return { geo: 'box', pos: [x, -2.6, -Math.abs(x) * .25], rot: [0, -x * 4, 0], scale: [.7, .45, .05], mat: { color: m % 2 ? '#38bdf8' : '#a78bfa', emissive: .5, edge: '#fff' } }; }) }); }
+    if (cmp) FX.explosion(use(f[2]), t, { at: at(5, 'picture'), x: 1380, y: 450, size: 300 });
   };
 });
 
