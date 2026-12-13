@@ -1,81 +1,98 @@
-# Engine explainer: script v1 (waiting for user's OK)
+# Engine explainer: script v2 (user said start, 2026-12-13)
 
-Landscape 1920x1080, 60 fps, English (Chatterbox, default voice engine). About 5 minutes (estimate from word count, not measured). No keys, tokens or worker URL on screen.
+## NEW AGENT: START HERE
+1. `project_resume` name `engine-explainer-video`. Never restart or delete the project before the video is delivered.
+2. This file is the only source of the script. Each `-` line under VO is one voiceover line, in order.
+3. Page: `videos/engine-explainer/video.html` (one file, scenes added step by step). A scene starts at the VOICE line whose text begins with its `key`, so a part can be tested with only that scene's lines.
+4. Tests: `render_html` with `html_path`, `engine:"edge"`, `preview:true`. Final only: engine chatterbox, 1920x1080, 60 fps.
 
-## Verified call map (read from the code on dev, 2026-12-13)
+Visual language (recurring): cinematic (hook), node map (architecture), industrial (processing), data view (timeline, sound, checks), spectacle (final reel). A `JOB 7` chip follows the request through all scenes. Few effects per scene; all powers together only in scene 10. Show only spoken words. No keys, tokens or worker URL on screen.
 
-- Claude -> Worker `/mcp`, secret key checked in `cloudflare/worker.ts`; wrong key gets 404.
-- Worker -> GitHub REST API: starts workflows (workflow_dispatch), reads releases, reads/writes the repo.
-- render_html: spec gzip+base64 -> `render-html-sharded.yml`: check image, plan, voice (<=8), timeline, frames (<=8), join and mix, publish Release. Preview/draft uses `render-html.yml` (preview always).
-- Voice: Chatterbox, checked by faster-whisper, cached; edge-tts for non-English and as fallback.
-- Frames: Chromium (Playwright) calls seek(t), 2x supersampling, x264 CRF 18, 2.5 s chunks. Mix: voice, ducked music and effects, loudnorm.
-- check_render / wait_render -> Worker finds run and Release -> video link.
-- make_video -> `render-video.yml`: Pixabay footage, Kokoro voice, Remotion.
-- make_image -> Workers AI (flux-1-schnell) -> Durable Object ImageStore, 7 days -> runner downloads it.
-- analyze_media -> `analyze-media.yml`; Worker calls Cloudflare Whisper, faster-whisper on the runner if that fails; YAMNet sound tags.
-- run_command/check -> `claude-exec.yml`; screenshot -> `screenshot.yml`; kaggle -> `kaggle.yml` -> Kaggle CLI (GPU not used for rendering).
-- find_asset -> Iconify, Openverse, Wikimedia Commons, Poly Haven.
-- Project memory -> `claude-state` branch. Work on `dev` -> CI -> ship -> `main` -> Cloudflare deploy. Pages -> `pages.yml`.
+## Script
 
-## Script and storyboard
+### S1 hook (cinematic: 3D phone, camera push, one impact)
+VO:
+- You type one sentence on your phone.
+- A few minutes later, a finished video comes back.
+- No studio, no editing app, no powerful computer.
+- So who is doing the work? Let's follow one request. Call it job seven.
 
-### 1. Hook
-VO: You type one sentence on your phone. A few minutes of invisible work later, a finished video comes back. No studio, no editing app, no powerful computer. So who is actually doing the work? Let's open the engine and follow one request, step by step.
-Visual: 3D phone orbit (FX.d3), particles, rays, camera push, karaoke captions, riser and impact.
+### S2 map (node map, routes draw, traveller)
+VO:
+- This is the whole journey.
+- Your phone. Claude, the brain. Cloudflare, the doorway. GitHub, the factory.
+- And one big idea holds it together. The video begins life as a web page.
 
-### 2. The map
-VO: This is the whole map. Your phone. Claude, the brain. Cloudflare, the doorway. GitHub, the factory. And around them, helpers for voices, pictures, checking and heavy computing.
-Visual: 3D node map, pins drop on each name, routes draw, FX.along travellers, parallax.
+### S3 claude + worker (3D flip to page, gate, lock)
+VO:
+- Claude reads your idea, writes the script, and builds that page, with every scene inside it.
+- Then it calls a tool, using a standard called M C P.
+- The tool lives on a Cloudflare Worker, a tiny program on Cloudflare's network.
+- Every request needs a secret key. A wrong key gets nothing back.
+- The Worker never renders video. It checks job seven, packs it, and passes it on.
 
-### 3. Claude
-VO: It starts with Claude. You describe what you want, in your own words. Claude plans the scenes, writes the script, and builds the whole video as a web page. But Claude cannot render a video inside a chat. So it reaches for tools.
-Visual: chat card, typewriter, 3D flip from sentence to web page, icons.
+### S4 factory (server blocks, job id, lanes)
+VO:
+- GitHub Actions receives job seven, and lends it fresh Linux machines.
+- They do the work, then disappear. For this public project, they are free.
+- Longer videos are split across many machines, working side by side.
 
-### 4. Cloudflare Worker
-VO: Those tools live on a Cloudflare Worker, a tiny program that runs on Cloudflare's network. Claude talks to it using a standard called M C P. Every request must carry a secret key. A wrong key gets nothing back. The Worker never renders video. It checks the request, packs it, and passes it on.
-Visual: gate, lock and unlock, wrong key shatters, package compresses (morph), shield glow.
+### S5 voice (waveform, ear, cache, fallback)
+VO:
+- First, the voice. A model called Chatterbox speaks the script.
+- A second model, Whisper, listens back. Bad takes are recorded again.
+- If the main voice fails, a backup voice takes over, and the job keeps moving.
+- Finished lines are saved, so the same sentence is not spoken twice.
 
-### 5. GitHub factory
-VO: It passes the job to GitHub. The Worker asks GitHub Actions to start a workflow, and gives it a job I D. GitHub lends fresh Linux machines, which do the job and then disappear. For this public project, those machines are free.
-Visual: 3D factory of server blocks, conveyor, job ID clock, machines fade out.
+### S6 timeline + frames (data view; web page beside picture)
+VO:
+- Next comes the clock. Every word gets a timestamp.
+- Animations, sounds and captions are tied to those timestamps.
+- Then a real browser opens the page, and asks one question again and again.
+- What do you look like at this exact moment?
+- It takes sixty pictures for every second, drawn at double size for sharp edges.
+- Here is the web page, and here is the picture it became.
 
-### 6. Plan and voice
-VO: First, a planner splits the narration among several machines. Each one speaks its lines with a voice model called Chatterbox. A second model, Whisper, listens back, and bad takes are recorded again. Finished lines are saved, so the same sentence is never spoken twice.
-Visual: splitting routes, waveform bars, listening ear, cache drawer, progress ring.
+### S7 mix + return (chunks snap, audio ducking, route back)
+VO:
+- The pieces are joined without encoding them again.
+- Voice, effects and music are mixed. The music steps back when someone speaks.
+- The finished file is published as a GitHub Release.
+- The Worker checks, finds it, and sends the link back through Claude, to your phone.
 
-### 7. Timeline
-VO: Then comes the clock. All the voice lines are joined, and every word gets an exact time. Every animation, every sound and every caption is tied to those times. That is why things move exactly when they are spoken.
-Visual: timeline with word ticks, line chart, marker highlight, countdown ring, ticks.
+### S8 helpers + second route (stations, licence card)
+VO:
+- The factory has helpers. Cloudflare's A I can paint a picture.
+- Open libraries offer icons, photos and three D models, each with a source and a licence.
+- There is also a second route. Stock footage from Pixabay, a voice called Kokoro, and a tool called Remotion.
+- And Kaggle stands by for heavy experiments.
 
-### 8. Frames
-VO: Now the heavy part. A real browser opens the page and asks it one question, again and again. What do you look like at this exact moment? It takes sixty pictures for every second, drawn at double size for sharp edges. The video is cut into small chunks, and many machines draw them at the same time.
-Visual: frame strip in 3D, counter 0 to 60, split screen of 1x and 2x, parallel lanes, bar race, motion blur.
+### S9 check + self-improvement (HUD, charts, git route)
+VO:
+- A finished video can be inspected. Loudness and pauses are measured.
+- A model writes down the words, and they are compared with the script.
+- Sounds like music or applause get a possible label. Doubtful results are marked unsure.
+- The engine also grows. New code is written on a development branch.
+- Only after the tests pass does it move to the main branch and go live.
+- And saved progress lets a new chat continue where the last one stopped.
 
-### 9. Join and mix
-VO: One last machine joins the chunks without encoding them again. It adds the voice, the sound effects and the music. The music quietly steps back whenever someone is speaking. Then the loudness is balanced, and the file is published as a GitHub Release.
-Visual: puzzle chunks snap, three audio lanes with ducking line chart, package launches, confetti.
+### S10 power reel (all effects, then map zoom out)
+VO:
+- Everything you just watched was made by this engine.
+- Three D worlds. Moving cameras. Charts. Explosions.
+- Rain, snow, fire, smoke and lightning.
+- From a single idea to a finished video. One connected production system.
+- You bring the vision. The engine builds the experience. And this is only the beginning.
 
-### 10. The way back
-VO: Meanwhile, the Worker keeps asking GitHub one thing. Is it done? When the release appears, the link travels back through the Worker, to Claude, to your phone.
-Visual: return route on the 3D map, pulse rings, ripple, notification.
+## Verified call map (read from dev, 2026-12-13)
+- Claude -> Worker `/mcp` (`cloudflare/worker.ts`, key checked, wrong key 404) -> GitHub REST (workflow_dispatch, releases, repo).
+- render_html -> `render-html-sharded.yml`: image, plan, voice <=8, timeline, frames <=8, join+mix, Release. Preview uses `render-html.yml`.
+- Voice: Chatterbox checked by faster-whisper, cached; edge-tts for non-English and as fallback.
+- Frames: Playwright Chromium seek(t), 2x, x264 CRF 18. Audio: ducking, loudnorm.
+- make_video -> `render-video.yml`: Pixabay, Kokoro, Remotion. make_image -> Workers AI -> Durable Object (7 days).
+- analyze_media -> `analyze-media.yml`, Cloudflare Whisper (faster-whisper fallback), YAMNet.
+- kaggle -> `kaggle.yml`. run_command/check -> `claude-exec.yml`. Progress on `claude-state` branch. dev -> CI -> ship -> main -> Cloudflare deploy.
 
-### 11. Helpers
-VO: The factory has helpers. Need a picture? Cloudflare's A I paints it and keeps it for seven days. Need icons, photos or three D models? Open libraries provide them. Stock footage comes from Pixabay, for a second kind of video with a voice called Kokoro. And Kaggle offers extra computing power for experiments, though our renders do not use its graphics cards.
-Visual: five stations on the map, generated pictures and CC0 assets, Poly Haven 3D look, pie/donut.
-
-### 12. Quality check
-VO: Before you get the video, it can be inspected. The engine measures loudness, pauses and pitch, writes down what it hears, compares it with the script, and tags sounds like music or applause. It reports only what it measured. When it is unsure, it says so.
-Visual: scan line, HUD frame, measured values as charts, glitch then clean, strike and mark.
-
-### 13. Building the engine itself
-VO: The engine can also improve itself. Claude writes code on a development branch. Automatic tests run. Only when they pass can it move to the main branch, and Cloudflare deploys it. Progress is saved in a separate branch, so a new chat can continue where the last one stopped.
-Visual: git branch 3D route, test lights, locked main gate, save point, curtain.
-
-### 14. Power reel and close
-VO: And everything you just watched was made by this engine. Three D worlds, moving cameras, charts, particles, weather, fire and light. All from one web page, driven by time. You bring the idea. The engine does the rest.
-Visual: fast reel, one effect per named word: d3, camera, charts, explosion, rain, snow, fire, smoke, lightning, flare, grade, CRT, shatter; final map zoom out.
-
-## Risks found
-
-- analyze_media has a 400 MB input limit. 35.8 s of 1080p60 was 81 MB, so a 5 min video may be 600 MB or more. Plan: check a smaller copy, or render in two parts.
-- Render time for 5 min is not measured. MAX video length is 600 s.
+## Risks
+- analyze_media takes at most 400 MB; a 5 min 1080p60 file may be bigger. Check a smaller copy or render in two parts.
+- Render time for this length is not measured. Engine limit 600 s.
