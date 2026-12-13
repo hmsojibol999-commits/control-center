@@ -181,6 +181,39 @@ def findings_of(report):
     return sorted(found, key=lambda f: (f["start"], f["kind"]))
 
 
+def timeline_of(report):
+    """Task 13: one list of spans that joins loudness, silence, clipping, sound tags and picture problems.
+    Each second is described, then neighbouring seconds with the same description become one span."""
+    dur = report["probe"]["duration"]
+    has_audio = bool(report["probe"]["audio"])
+    energy = {int(e["t"]): e["db"] for e in (report.get("voice") or {}).get("energy", [])}
+    clip = (report.get("clipping") or {}).get("spans", [])
+
+    def covered(spans, a, b):
+        return sum(max(0.0, min(s["end"], b) - max(s["start"], a)) for s in spans) >= 0.5 * (b - a)
+
+    spans = []
+    for sec in range(int(-(-dur // 1))):
+        a, b = float(sec), min(sec + 1.0, dur)
+        if b - a < 0.05:
+            continue
+        db = energy.get(sec)
+        audio = None
+        if has_audio:
+            audio = "silent" if covered(report["silence"], a, b) or (db is not None and db <= -40) else "sound"
+        tags = sorted({e["tag"] + ("?" if e["unsure"] else "") for e in report.get("sounds", []) if e["start"] < b and e["end"] > a})
+        picture = [k for k in ("black", "frozen") if covered(report[k], a, b)]
+        key = (audio, tuple(tags), tuple(picture), bool(clip) and covered(clip, a, b))
+        if spans and spans[-1]["key"] == key:
+            spans[-1]["end"] = round(b, 2)
+            if db is not None:
+                spans[-1]["dbs"].append(db)
+        else:
+            spans.append({"key": key, "start": round(a, 2), "end": round(b, 2), "dbs": [] if db is None else [db]})
+    return [{"start": s["start"], "end": s["end"], "db": round(sum(s["dbs"]) / len(s["dbs"]), 1) if s["dbs"] else None,
+             "audio": s["key"][0], "sounds": list(s["key"][1]), "picture": list(s["key"][2]), "clipping": s["key"][3]} for s in spans]
+
+
 def text_of(report):
     info, loud, clip = report["probe"], report["loudness"], report["clipping"]
     lines = [f"file: {Path(report['file']).name} | {info['duration']:.2f} s"]
@@ -232,6 +265,7 @@ def analyze(path, outdir, frames=12):
         report["frozen"] = frozen_spans(path, dur)
     report["images"] = images(path, outdir, info, frames)
     report["findings"] = findings_of(report)
+    report["timeline"] = timeline_of(report)
     (outdir / "report.json").write_text(json.dumps(report, indent=1))
     text = text_of(report)
     (outdir / "report.txt").write_text(text)

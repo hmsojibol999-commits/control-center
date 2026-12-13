@@ -2,6 +2,7 @@
 // so the whole flow can be tested with a fake. One call never blocks too long: it returns "running" and the
 // caller calls again with the same arguments plus the id. Work already done is stored in the temp release.
 import { compareToScript, crossCheck, type Diff, type HeardWord } from "./compare.js";
+import { timelineText, type Span } from "./analyze-timeline.js";
 import { parseWhisper, isQuotaError, type ChunkPlan, type TSegment } from "./transcript.js";
 
 export interface Rel { assets: string[]; body: string }
@@ -130,6 +131,7 @@ export async function runAnalyze(io: AnalyzeIO, args: AnalyzeArgs): Promise<Anal
   }
 
   const out: string[] = [rel.body.replace(/\nimages:.*$/m, "").trim()];
+  let heard: HeardWord[] | null = null;
   if (rel.assets.includes("chunks.json")) {
     let words: HeardWord[] | null = null;
     let used = "Cloudflare whisper-large-v3-turbo";
@@ -145,6 +147,7 @@ export async function runAnalyze(io: AnalyzeIO, args: AnalyzeArgs): Promise<Anal
       } else out.push(`TRANSCRIPT: not available. Cloudflare ${cf.failed}; fallback: ${fb.body.slice(0, 200)}`);
     }
     if (words) {
+      heard = words;
       const pace = speed(words);
       if (pace) out.push(pace);
       out.push(`TRANSCRIPT (${used}):\n${words.length ? timedText(words) : "no words heard"}`);
@@ -170,6 +173,11 @@ export async function runAnalyze(io: AnalyzeIO, args: AnalyzeArgs): Promise<Anal
       }
     }
   } else out.push("TRANSCRIPT: the file has no sound.");
+
+  try {
+    const spans = (await json<{ timeline?: Span[] }>(io, id, "report.json")).timeline;
+    if (spans?.length) out.push(timelineText(spans, heard));
+  } catch { /* no timeline: the rest of the report still stands */ }
 
   const images: { name: string; bytes: Uint8Array }[] = [];
   for (const name of ["spectrogram.jpg", "frames.jpg"]) {
