@@ -4,7 +4,7 @@
  "goal": "PLAN SAVED, NOT STARTED (start only when the user says so). Give the agent a reliable way to check English audio and video by itself: transcript with word times, script match, exact sound measurements, frame and picture checks, with a clear 'unsure' flag instead of guesses. Free only, inside this MCP/repo (video_generator). Work on dev, ship only after check passes.",
  "status": "active",
  "created": "2026-12-13T02:29:07.109Z",
- "updated": "2026-12-13T02:47:06.627Z",
+ "updated": "2026-12-13T02:47:14.134Z",
  "tasks": [
   {
    "id": 1,
@@ -115,7 +115,8 @@
   "12-13T02:40 GAPS.md committed (a7ea44c). Task 10 in-image test running.",
   "12-13T02:44 auto: commit 906241f to dev: rules: add RULES.md, first-steps rule in server instructions, render image and W",
   "12-13T02:45 Tasks 1 and 10 done. RULES.md is on dev, ships with task 9.",
-  "12-13T02:47 auto: commit 31aa5bd to dev: fixtures: scripts/make_fixtures.py makes media with known faults and checks them"
+  "12-13T02:47 auto: commit 31aa5bd to dev: fixtures: scripts/make_fixtures.py makes media with known faults and checks them",
+  "12-13T02:47 auto: commit 3ff6ba3 to dev: fixtures: remove a leftover dead line"
  ],
  "notes": [
   "User writes/dictates Bangla; reply in simple Bangla. Project is STARTED (active): keep coding, no more questions.",
