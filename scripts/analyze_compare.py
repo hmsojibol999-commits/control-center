@@ -14,6 +14,7 @@ import numpy as np
 
 PICTURE_CHANGED = 6.0   # mean gray difference (0-255); smaller is treated as encoding noise
 LOW_PROB = 0.6
+MAX_MINUTES = 8          # two files and two transcripts must fit in the job's time limit
 
 
 def norm(word):
@@ -59,6 +60,10 @@ def compare(before, after, outdir):
     import analyze_media
     import transcribe_fallback
     outdir.mkdir(parents=True, exist_ok=True)
+    for name, path in (("before", before), ("after", after)):
+        length = analyze_media.ffprobe(path)["duration"]
+        if length > MAX_MINUTES * 60:
+            raise ValueError(f"compare: the {name} file is {length / 60:.1f} min; limit is {MAX_MINUTES} min each")
     reports, words = [], []
     for name, path in (("before", before), ("after", after)):
         work = Path("/tmp/compare") / name
