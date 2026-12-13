@@ -4,7 +4,7 @@
  "goal": "A professional long explainer video (English voice) showing how the whole setup works in the backend: phone + Claude AI, Cloudflare Worker, GitHub repo/Actions/Releases/Pages, Kaggle, voice/image/analysis services: who calls what and how they connect. Told with motion graphics, maps/routes, 3D and pictures, using all of the engine's features.",
  "status": "active",
  "created": "2026-12-13T12:16:55.706Z",
- "updated": "2026-12-13T12:33:56.047Z",
+ "updated": "2026-12-13T12:35:14.672Z",
  "tasks": [
   {
    "id": 1,
@@ -50,10 +50,11 @@
  "decisions": [
   "Script v1 + storyboard with all features mapped: videos/engine-explainer/SCRIPT.md (dev). Landscape, about 5 min.",
   "Script v2 (10 scenes) saved in videos/engine-explainer/SCRIPT.md; user said start. Assets are made per scene.",
-  "video.html has scene system + S1,S2 (commit d7bc266). Edge preview job 3f037160699d49babd2bb9f353f7b292 not yet reviewed."
+  "video.html has scene system + S1,S2 (commit d7bc266). Edge preview job 3f037160699d49babd2bb9f353f7b292 not yet reviewed.",
+  "User: keep rich visual effects in EVERY scene (overrides the 'few effects per scene' line in SCRIPT.md)."
  ],
- "next": "check_render 3f037160699d49babd2bb9f353f7b292; fix S1/S2; then add S3, S4 to video.html.",
- "last_sha": "d7bc266a2a5e0a4395ef9330feacb0392f333d88",
+ "next": "Add effects to S1,S2 and build S3,S4 in videos/engine-explainer/video.html; preview with edge.",
+ "last_sha": "f4b237e3fcbb438dd5ddab964db168ab6caeb40c",
  "log": [
   "12-13T12:17 auto: commit ad88eec to dev: docs: engine-explainer-video verified call map, script draft v1 and storyboard",
   "12-13T12:25 auto: commit d4d63d4 to dev: engine-explainer: script v2 (10 scenes) + resume guide",
@@ -66,10 +67,10 @@
  ],
  "notes": [
   "User writes Bangla (also Latin letters); reply simple, short. No guessing; say 'not verified'.",
-  "USER: this is one video project; keep checkpoints until it is finished, a new session agent must not get confused (limit can end any time).",
-  "Read videos/engine-explainer/SCRIPT.md (dev) first: resume guide, script v2, visual language.",
-  "Video: whole backend of the setup, maps/3D/pictures/motion, show all engine power, professional. English. 1920x1080 60fps. No length limit (~5 min).",
-  "User showed GPT feedback; agreed changes are already in v2.",
+  "USER: one video project; keep checkpoints until finished so a new agent is not confused (limit can end any time).",
+  "USER (18:34): visual effects must stay in ALL scenes, rich; not only the final reel. Overrides 'few effects per scene'.",
+  "Read videos/engine-explainer/SCRIPT.md (dev) first: resume guide, script v2.",
+  "Video: whole backend of the setup, maps/3D/pictures/motion, all engine power, professional. English. 1920x1080 60fps. ~5 min.",
   "Free only; no Gemini API. GPU/Kaggle work paused; GPU on audio needs user's yes.",
   "Long renders: start once, ask user to write 'done', stop.",
   "Risk: analyze_media 400 MB limit."
