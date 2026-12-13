@@ -27,6 +27,7 @@ Rule for editing: put a line in A only after a real test (say how and when). Unt
 - Plain runner, same packages (test 2026-12-13): apt ffmpeg 16 s, pip 22 s, `small.en` download 3.5 s, 4 CPUs, 15 GB RAM.
 
 - `analyze_media` tool (live test 2026-12-13, render a47d2e90, 22.7 s): measurements, images, Cloudflare Whisper transcript with times, script match; an added script word was reported missing and confirmed by the second model. If it answers running, call again with `id`. Not tested live: the fallback when the Cloudflare quota or call fails; long files.
+- `analyze_media` voice and sound lines (live test 2026-12-13, render e1ec3a15, 7 s, edge voice, draft): report showed pitch (median 189 Hz), pauses, speech speed (179 words/min), a 'sounds' line, CF Whisper 19/19 words, 0 faults. The tool needs the full 32-hex job_id (a short id gives 'Bad job_id'). Static-text video is reported as 'picture does not change' (expected). Not verified: that the draft render had music, so music detection is NOT proven live; laughter and cheering not verified.
 
 ## B. Documented by earlier work, not re-tested on 2026-12-13
 
