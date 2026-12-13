@@ -4,7 +4,7 @@
  "goal": "Add a small on-demand skills library inside the DocuVideo MCP (same on every account): 5 skills that teach Claude only what it cannot know itself (our engine rules, workflow, Bangla, QA, creative craft), read via list_toolbox topic, token-cheap, tested, shipped.",
  "status": "active",
  "created": "2026-12-13T17:31:31.140Z",
- "updated": "2026-12-13T17:37:19.931Z",
+ "updated": "2026-12-13T17:37:27.020Z",
  "tasks": [
   {
    "id": 1,
@@ -68,9 +68,10 @@
   }
  ],
  "decisions": [
-  "Skills served by list_toolbox topics 'skills' and 'skill:<name>' (cloudflare/skills.ts); tool-text budget kept by shortening the topic description; nothing copied from outside sources."
+  "Skills served by list_toolbox topics 'skills' and 'skill:<name>' (cloudflare/skills.ts); tool-text budget kept by shortening the topic description; nothing copied from outside sources.",
+  "Shipped dev to main 78893a9 (user approved 2026-12-13)."
  ],
- "next": "User decides: ship dev to main (then refresh connector) so skills go live; then measure with/without skills in a fresh chat (task 11); then docs lines + remove skills-addition from WAITING.md (task 12).",
+ "next": "User refreshes the connector. Then check list_toolbox topic 'skills' live, measure with/without skills (task 11), then docs lines + remove skills-addition from WAITING.md (task 12).",
  "last_sha": "0a8db40be827ccc9ed214fb59637fac01ceb75bf",
  "log": [
   "12-13T17:33 auto: commit 2b986e0 to dev: Skills library: 5 on-demand skills via list_toolbox topics skills and skill:<nam",
@@ -80,15 +81,15 @@
  "notes": [
   "User Sajib: skills go inside the MCP, not Claude-app skills (he switches accounts).",
   "Only skills Claude cannot know alone; no duplicates of general coding.",
-  "Five skills written: seek-pure-animation, video-workflow, bangla-video, video-qa, creative-craft (on dev 0a8db40, check PASS).",
+  "Five skills shipped to main 78893a9: seek-pure-animation, video-workflow, bangla-video, video-qa, creative-craft.",
   "Skills stay short and token-cheap; measure with and without; drop what does not help.",
   "Creative freedom stays: skills are helpers, never templates.",
   "Outside skills: ideas only after license check; none copied.",
-  "Ship for this project NOT yet approved by the user: ask before ship.",
+  "Next: user refreshes connector, then live check and measurement.",
   "Waiting list still: voice-research (build our own voice), live-preview. Do not start them.",
   "Open question: will videos be sold? (MMS Bangla TTS is non-commercial).",
   "Reply in simple short Bangla, answer first."
  ],
  "plan": "WHAT: a skills library inside the MCP (not Claude-app skills: Sajib switches accounts, the MCP is the same everywhere). Skills are short markdown docs read on demand through list_toolbox topics, like the batch 1 libs doc.\nWHY: a skill is worth it only if Claude cannot know it alone: our engine rules, our workflow, Bangla specifics, QA checklist, creative guidance. General coding/React/SQL/ffmpeg skills are duplicates and excluded. Skills must not box Claude in: creative-craft is a helper, never a template.\nHOW: 1) design (SKILLS_ARCHITECTURE.md): cloudflare/skills.ts holds {name, when (1 line), body}; list_toolbox({topic:'skills'}) returns the index (1 line per skill); list_toolbox({topic:'skill:<name>'}) returns one body. One pointer line in the core doc. Tool text stays small (budget.test.ts). 2) write 5 skills from our own verified docs (RULES, CAPABILITIES, GAPS, toolbox-doc); outside sources only for ideas after license check. 3) tests + measure with and without skills; drop skills that do not help. 4) dev only, check before ship.\nRISKS: tokens grow if skills are long: cap size per skill. Outside licenses mixed (anthropics/skills partly source-available; Remotion and video-editing skills licenses NOT VERIFIED).\nExcluded after analysis: Superpowers, Vercel, Supabase, Google, Expo, n8n, Trail of Bits (generic or off-topic). Cloudflare skills and mcp-builder: later, only if needed.",
- "report": "DONE: 5 skills (seek-pure-animation, video-workflow, bangla-video, video-qa, creative-craft) in cloudflare/skills.ts; list_toolbox topics skills / skill:<name>; one pointer line in core doc; SKILLS_ARCHITECTURE.md; src/__tests__/skills.test.ts (5 skills, body max 2000 chars). Commits 2b986e0, 0a8db40 on dev. VERIFIED: check PASS (typecheck, build, test) on 0a8db40 including budget test. LEFT: ship (user has not said yes for this project), measure with and without skills (needs live Worker after ship + connector refresh), docs lines (HANDOFF, CAPABILITIES, GAPS), remove skills-addition from WAITING.md. NOT VERIFIED: that the skills help (no measurement yet); list_toolbox skills topic live on the deployed Worker; outside-source licenses (nothing copied, so none needed); overlap with toolbox-doc.ts may be large, the measurement decides what stays."
+ "report": "DONE: 5 skills via list_toolbox topics skills and skill:<name> (cloudflare/skills.ts), SKILLS_ARCHITECTURE.md, skills.test.ts; check PASS on 0a8db40; shipped to main 78893a9. LEFT: live check of the topic after Cloudflare deploy and connector refresh; measure with/without skills (task 11); docs lines (HANDOFF, CAPABILITIES, GAPS) and remove skills-addition from WAITING.md (task 12). NOT VERIFIED: skills topic live on the deployed Worker; that the skills help; CI on 78893a9 (ship passed its CI gate)."
 }
