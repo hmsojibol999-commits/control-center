@@ -15,12 +15,42 @@ on:
         required: false
         default: "100"
         type: string
+      big_id:
+        description: media-... id; if set, ONLY make a big generated test video in that new draft
+        required: false
+        default: ""
+        type: string
 
 permissions:
   contents: write
 
 jobs:
+  big_seed:
+    if: ${{ inputs.big_id != '' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          MID: ${{ inputs.big_id }}
+        run: |
+          set -eu
+          mkdir -p /tmp/fx
+          t0=$(date +%s)
+          docker run --rm -v /tmp/fx:/fx ghcr.io/hmsojibol999-commits/docuvideo-render:latest bash -c '
+            ffmpeg -hide_banner -loglevel error -y -f lavfi -i testsrc2=s=1080x1920:r=30 -f lavfi -i sine=f=440 -t 150 -vf noise=alls=40:allf=t -c:v libx265 -preset ultrafast -b:v 19M -tag:v hvc1 -pix_fmt yuv420p -c:a aac /fx/big.mp4
+            chmod a+r /fx/big.mp4'
+          echo "encode seconds: $(( $(date +%s) - t0 ))"; ls -l /tmp/fx
+          t0=$(date +%s)
+          python3 scripts/media_fetch.py create "$MID"
+          python3 scripts/media_fetch.py put "$MID" /tmp/fx/big.mp4
+          echo "upload seconds: $(( $(date +%s) - t0 ))"
+
   upload:
+    if: ${{ inputs.big_id == '' || inputs.big_id == null }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     outputs:
@@ -81,6 +111,7 @@ jobs:
           { echo "report<<EOF_REPORT"; cat "$R"; echo "EOF_REPORT"; } >> "$GITHUB_OUTPUT"
 
   script_test:
+    if: ${{ inputs.big_id == '' || inputs.big_id == null }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     outputs:
