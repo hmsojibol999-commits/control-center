@@ -4,7 +4,7 @@
  "goal": "Sajib sends photos (Drive link); Claude makes a cinematic video from them with existing edit powers (kenburns, grade, overlay vignette/grain/letterbox), tap link. Add skill:cinematic holding only tested recipes.",
  "status": "active",
  "created": "2026-12-14T10:59:45.255Z",
- "updated": "2026-12-14T11:32:39.272Z",
+ "updated": "2026-12-14T13:35:29.472Z",
  "tasks": [
   {
    "id": 1,
@@ -58,7 +58,8 @@
   "12-14T11:20 Drafts: p1 media-261214-71f981044ad1, p2 media-261214-59d7c58dec9c, p3 media-261214-dd5be6172efe.",
   "12-14T11:23 auto: commit 901db92 to dev: cinematic-photo-edit task 2: edit_job pre step crop (cut a picture area out of a",
   "12-14T11:24 auto: gh_run_workflow edit-media.yml on video_generator@dev",
-  "12-14T11:32 dev 901db92 not shipped; e2e run 49274880865 failed (cause not read, approval timed out)."
+  "12-14T11:32 dev 901db92 not shipped; e2e run 49274880865 failed (cause not read, approval timed out).",
+  "12-14T13:35 auto: run_command 9ae68e42: set +e"
  ],
  "notes": [
   "Sajib: wants Claude to edit whatever he sends in its own style; photos too, cinematic. Reply simple Bangla, short, honest.",
