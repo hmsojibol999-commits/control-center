@@ -4,7 +4,7 @@
  "goal": "Sajib uploads a big video the easy way from his phone, Claude takes it, edits it and gives back a tap-to-download link; and Claude never again needs to be told what MCP tools and powers exist.",
  "status": "active",
  "created": "2026-12-14T07:02:31.296Z",
- "updated": "2026-12-14T07:38:56.338Z",
+ "updated": "2026-12-14T07:41:28.109Z",
  "tasks": [
   {
    "id": 1,
@@ -64,7 +64,8 @@
   "12-14T07:28 gdown verified on runner: 499 MB public Drive file in 9 s, md5 ok (CAPABILITIES 7d0269b).",
   "12-14T07:34 auto: run_command 1080e940: set -x; pip install -q gdown 2>&1 | tail -1; cd /tmp; start=$(date +%s); timeout 900 gdown --fuzzy '",
   "12-14T07:34 auto: run_command 24ce399f: set -x; pip install -q gdown 2>&1 | tail -1; cd /tmp; start=$(date +%s); timeout 900 gdown 17-4Naz2k",
-  "12-14T07:35 auto: commit 64bae55 to dev: CAPABILITIES: Sajib's own Drive link downloads; gdown has no --fuzzy"
+  "12-14T07:35 auto: commit 64bae55 to dev: CAPABILITIES: Sajib's own Drive link downloads; gdown has no --fuzzy",
+  "12-14T07:41 auto: commit 51d5eeb to dev: media-io-and-briefing task 1: MEDIA_IO_PROBLEMS.md + GAPS lines"
  ],
  "notes": [
   "Sajib: GitHub page upload is too much hassle; wants: upload big video once (Drive link), Claude takes it, edits like CapCut, gives results as a tap link. Public is fine, no personal videos.",
