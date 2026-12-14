@@ -95,7 +95,7 @@ def wrap_text(text, fsize, width):
     return "\n".join(lines)
 
 
-def build(plan, mediadir, preview, tmp, info=None):
+def build(plan, mediadir, preview, tmp, maps=None):
     if plan.get("v") != 1:
         die("v must be 1")
     size = plan.get("size", [1080, 1920])
@@ -297,8 +297,8 @@ def build(plan, mediadir, preview, tmp, info=None):
     chains.append(f"[{alabel}]loudnorm=I=-16:TP=-1.5:LRA=11[aout]")
     tail = "scale=trunc(iw/4)*2:trunc(ih/4)*2," if preview else ""
     chains.append(f"[{vlabel}]{tail}format=yuv420p[vout]")
-    if info is not None:
-        info.update(clip_map=clip_map, starts=starts, total=total)
+    if maps is not None:
+        maps.update(clip_map=clip_map, starts=starts, total=total)
     return inputs, ";\n".join(chains), total, fps
 
 
@@ -341,12 +341,12 @@ def main():
     except (OSError, ValueError) as error:
         die(f"cannot read plan: {error}")
     with tempfile.TemporaryDirectory() as tmp:
-        info = {}
-        inputs, graph, total, fps = build(plan, args.mediadir, args.preview, tmp, info)
+        maps = {}
+        inputs, graph, total, fps = build(plan, args.mediadir, args.preview, tmp, maps)
         if args.words:
             if not args.words_out:
                 die("--words needs --words-out")
-            mapped = map_words(args.words, args.words_src, info["clip_map"], info["starts"], total)
+            mapped = map_words(args.words, args.words_src, maps["clip_map"], maps["starts"], total)
             Path(args.words_out).write_text(json.dumps(mapped, ensure_ascii=False), encoding="utf-8")
             print(f"mapped {len(mapped)} words into {Path(args.words_out).name} (output seconds, edit is {total:.2f}s)")
             if args.words_only:
