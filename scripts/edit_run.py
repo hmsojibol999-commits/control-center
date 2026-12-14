@@ -228,7 +228,7 @@ def build(plan, mediadir, preview, tmp):
         txt_file.write_text(text, encoding="utf-8")
         color, bg = t.get("color", "#ffffff"), t.get("bg", "#00000099")
         chains.append(f"[{vlabel}]drawtext=fontfile='{font_for(text)}':textfile='{txt_file}':fontsize={fsize}:fontcolor={color}:"
-                      f"x=(w-text_w)/2:y={y}:text_align=TC:box=1:boxcolor={bg}:boxborderw={fsize // 3}:"
+                      f"x=(w-text_w)/2:y={y}:text_align=center:box=1:boxcolor={bg}:boxborderw={fsize // 3}:"
                       f"enable='between(t,{at:.3f},{at + dur:.3f})'[vt{k}]")
         vlabel = f"vt{k}"
 
