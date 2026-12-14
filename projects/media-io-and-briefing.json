@@ -4,7 +4,7 @@
  "goal": "Sajib uploads a big video the easy way from his phone, Claude takes it, edits it and gives back a tap-to-download link; and Claude never again needs to be told what MCP tools and powers exist.",
  "status": "active",
  "created": "2026-12-14T07:02:31.296Z",
- "updated": "2026-12-14T08:18:03.443Z",
+ "updated": "2026-12-14T08:38:45.455Z",
  "tasks": [
   {
    "id": 1,
@@ -95,7 +95,8 @@
   "12-14T08:13 auto: gh_run_workflow edit-media.yml on video_generator@dev",
   "12-14T08:16 auto: gh_run_workflow edit-media.yml on video_generator@dev",
   "12-14T08:18 auto: commit fa4a435 to dev: media-io task 5 docs: share mode verified on a runner\n\nCo-Authored-By: Claude So",
-  "12-14T08:18 Task 5 code ee8b8d0 on dev. PUBLIC test release share-c4d92a6e1f8b4350 still exists: delete after ship."
+  "12-14T08:18 Task 5 code ee8b8d0 on dev. PUBLIC test release share-c4d92a6e1f8b4350 still exists: delete after ship.",
+  "12-14T08:38 auto: ship dev -> main 4c60969"
  ],
  "notes": [
   "Sajib: GitHub page upload is too much hassle; wants: upload big video once (Drive link), Claude takes it, edits like CapCut, gives results as a tap link. Public is fine, no personal videos.",
