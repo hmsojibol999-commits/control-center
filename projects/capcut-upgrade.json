@@ -4,7 +4,7 @@
  "goal": "All three phases of EDIT_UPGRADE_PLAN.md in the edit engine, each tested with self-made media; ship when tests pass; tests that need Sajib's real photo/video are listed and left for the end.",
  "status": "active",
  "created": "2026-12-14T15:18:24.348Z",
- "updated": "2026-12-14T15:36:21.398Z",
+ "updated": "2026-12-14T15:37:42.047Z",
  "tasks": [
   {
    "id": 1,
@@ -50,7 +50,8 @@
   "12-14T15:30 auto: run_command f328d456: mkdir -p \"$CLAUDE_OUT\"; docker run --rm -v \"$PWD\":/w -v \"$CLAUDE_OUT\":/out ghcr.io/hmsojibol999-comm",
   "12-14T15:30 auto: commit ddb4583 to dev: capcut: fix short silent edits (loudnorm NaN), realistic noise in denoise test, ",
   "12-14T15:32 auto: run_command deb203a9: docker run --rm -v \"$PWD\":/w -v \"$CLAUDE_OUT\":/out ghcr.io/hmsojibol999-commits/docuvideo-render:dev",
-  "12-14T15:36 auto: run_command 000f9034: cat > /tmp/d.sh <<'EOF'"
+  "12-14T15:36 auto: run_command 000f9034: cat > /tmp/d.sh <<'EOF'",
+  "12-14T15:37 auto: commit b9ff77a to dev: capcut: stronger sharp and denoise; stabilize test no longer overwrites its own "
  ],
  "notes": [
   "Sajib 12-14 21:17: YES, do the whole CapCut project (all phases). Tests needing his real photo/video: keep for the end, list them. Do all self-made tests without waiting. If tests pass, merge (ship approved for this project).",
