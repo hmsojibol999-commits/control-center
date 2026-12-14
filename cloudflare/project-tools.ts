@@ -9,7 +9,7 @@ const STATE_BRANCH = "claude-state";
 export const INSTRUCTIONS = [
   "DocuVideo MCP: video tools plus GitHub repo tools for the video_generator repo. The rules live in files; this text only points to them.",
   "EVERY new session: call project_resume first (it shows the user's PROFILE, plan, report, session notes, next step, commits, CI). Then in ONE repo_read (ref dev) read PROFILE.md, RULES.md, CAPABILITIES.md, HANDOFF.md, GAPS.md and WAITING.md, WEAK_POINTS.md, and follow RULES.md. Open your first reply with one short line: who the user is, which project, the next step.",
-  "Project = any multi-step job (app, site, video, feature, update), in any repo (gh_create_repo and gh_* tools too). Before editing call project_start: goal, ordered tasks (one per verifiable step), plan (full what/why/how) and session_notes. A 'new repo project' works in a new repo (RULES.md 3a). If the user only says he will do a project later, add its name to WAITING.md and do NOT start it.",
+  "Project = any multi-step job (app, site, video, feature, update), in any repo (gh_create_repo and gh_* tools too). PLAN FIRST: call project_start as soon as planning begins (goal, plan = full what/why/how, tasks, session_notes); it saves stage 'planning'. Update plan by checkpoint. No editing until the user says yes: then checkpoint status active. A 'new repo project' works in a new repo (RULES.md 3a). If the user only says he will do a project later, add its name to WAITING.md and do NOT start it.",
   "Checkpoint with project_checkpoint after each meaningful chunk of work (about 70% of what fits in one go; not after tiny edits, not one huge block at the end), always before a long run or render and when a limit may hit. Send done ids, decision, next, report (REPLACES the old one: done, left, verified, not verified) and session_notes (REPLACES the old ones: user's wishes, decisions, warnings; short lines, never a transcript).",
   "Work on dev, never main. Use repo_outline and repo_search before repo_read, repo_commit edits for small changes, check (typecheck+build+test), ship when CI passes.",
   "Do all non-render work and every test you can run first, the real render last. A render of 2-3 minutes or more: start render_html once, do not poll, give the user the job_id and stop. After any audio/video render run analyze_media (full 32-hex job_id) before delivering; report only what it measured, 'unsure' stays unsure.",
@@ -20,10 +20,10 @@ export const INSTRUCTIONS = [
 
 type Task = { id: number; title: string; status: "todo" | "doing" | "done" | "blocked"; note?: string };
 type State = {
-  slug: string; name: string; goal: string; status: "active" | "paused" | "done";
+  slug: string; name: string; goal: string; status: "planning" | "active" | "paused" | "done";
   created: string; updated: string; tasks: Task[]; decisions: string[]; next: string; last_sha?: string; log: string[];
   notes?: string[]; // important points of the last chat with the user; replaced at every checkpoint
-  plan?: string; // full what / why / how, written at project_start
+  plan?: string; // full what / why / how, written at project_start, replaceable at checkpoint
   report?: string; // latest progress report; replaced at every checkpoint that sends one
 };
 
@@ -142,7 +142,8 @@ async function summary(env: RepoEnv, slug: string, commits: number): Promise<str
   const done = s.tasks.filter((t) => t.status === "done").length;
   const mark = (t: Task) => (t.status === "done" ? "[done]" : `[${t.status}]`);
   const all = s.tasks.map((t) => `  ${mark(t)} ${t.id}. ${t.title}${t.note ? ` - ${t.note}` : ""}`);
-  const out = [`# ${s.name} [${s.status}] updated ${s.updated.slice(0, 16)}`, "", "## PLAN", `Goal: ${s.goal}`, ...(s.plan ? ["", "What / why / how:", s.plan] : []), "", `## PROGRESS (${done}/${s.tasks.length} done, ${s.tasks.length - done} left)`, ...all];
+  const stage = s.status === "planning" ? ["", "PLANNING STAGE: work has NOT started. Finish the plan with the user; after his yes: project_checkpoint status active."] : [];
+  const out = [`# ${s.name} [${s.status}] updated ${s.updated.slice(0, 16)}`, ...stage, "", "## PLAN", `Goal: ${s.goal}`, ...(s.plan ? ["", "What / why / how:", s.plan] : []), "", `## PROGRESS (${done}/${s.tasks.length} done, ${s.tasks.length - done} left)`, ...all];
   out.push("", "## SESSION NOTES (from the last chat with the user; follow them)", ...(s.notes?.length ? s.notes.map((n) => `  - ${n}`) : ["  (none saved)"]));
   if (s.report) out.push("", "## REPORT (latest progress report)", s.report);
   out.push("", "## NEXT", `  ${s.next || "(not set)"}`);
@@ -190,13 +191,13 @@ async function powersText(env: RepoEnv): Promise<string> {
 
 export function registerProjectTools(server: McpServer, env: RepoEnv): void {
   server.registerTool("project_start", {
-    description: "Start a resumable project: name, goal, ordered tasks, plan (full what/why/how), session_notes.",
+    description: "New project in stage 'planning': name, goal, plan (what/why/how), tasks.",
     inputSchema: {
       name: z.string().min(1).max(100),
       goal: z.string().min(1).max(2000),
-      tasks: z.array(z.string().min(1).max(200)).min(1).max(40),
+      tasks: z.array(z.string().min(1).max(200)).max(40).default([]),
       session_notes: z.array(z.string().min(1).max(300)).max(25).optional().describe("Chat points the tasks do not hold"),
-      plan: z.string().max(6000).optional(),
+      plan: z.string().min(1).max(6000),
     },
   }, async ({ name, goal, tasks, session_notes, plan }) => {
     try {
@@ -204,13 +205,13 @@ export function registerProjectTools(server: McpServer, env: RepoEnv): void {
       if (await readJson<State>(env, `projects/${slug}.json`)) throw new Error(`Project "${slug}" already exists. Use project_resume.`);
       const now = new Date().toISOString();
       const state: State = {
-        slug, name, goal, status: "active", created: now, updated: now,
+        slug, name, goal, status: "planning", created: now, updated: now,
         tasks: tasks.map((title, i) => ({ id: i + 1, title, status: "todo" as const })),
-        decisions: [], next: tasks[0], last_sha: await devSha(env), log: [], notes: session_notes ?? [], plan,
+        decisions: [], next: "Agree the plan with the user, then checkpoint status active", last_sha: await devSha(env), log: [], notes: session_notes ?? [], plan,
       };
       await writeJson(env, `projects/${slug}.json`, state, undefined, `start: ${slug}`);
       await setActive(env, slug);
-      return ok(`Started "${slug}" with ${tasks.length} tasks. It is now the active project.`);
+      return ok(`Saved plan of "${slug}" (${tasks.length} tasks), stage planning. Do not edit yet: after the user's yes, project_checkpoint status active.`);
     } catch (e) { return fail(e); }
   });
 
@@ -227,7 +228,8 @@ export function registerProjectTools(server: McpServer, env: RepoEnv): void {
       note: z.string().max(200).optional(),
       session_notes: z.array(z.string().min(1).max(300)).max(25).optional().describe("Full current list of important chat points; REPLACES the old notes (drop outdated, keep valid, add new)"),
       report: z.string().max(1500).optional().describe("Progress report; replaces the old one"),
-      status: z.enum(["active", "paused", "done"]).optional(),
+      status: z.enum(["planning", "active", "paused", "done"]).optional(),
+      plan: z.string().min(1).max(6000).optional().describe("Replaces the plan"),
     },
   }, async (a) => {
     try {
@@ -235,6 +237,8 @@ export function registerProjectTools(server: McpServer, env: RepoEnv): void {
       const sha = await devSha(env);
       const missing: number[] = [];
       const s = await mutate(env, slug, (st) => {
+        if ((a.status ?? st.status) === "planning" && (a.done?.length || a.doing?.length)) throw new Error("Still planning: get the user's yes and pass status active first.");
+        if (a.plan) st.plan = a.plan;
         const set = (ids: number[] | undefined, status: Task["status"]) => {
           for (const id of ids ?? []) {
             const t = st.tasks.find((x) => x.id === id);
@@ -245,6 +249,7 @@ export function registerProjectTools(server: McpServer, env: RepoEnv): void {
         for (const title of a.add_tasks ?? []) st.tasks.push({ id: Math.max(0, ...st.tasks.map((x) => x.id)) + 1, title, status: "todo" });
         if (a.decision) { st.decisions.push(a.decision); if (st.decisions.length > 30) st.decisions.shift(); }
         if (a.next !== undefined) st.next = a.next;
+        if (st.status === "planning" && a.status === "active" && a.next === undefined) st.next = st.tasks.find((t) => t.status !== "done")?.title ?? "";
         if (a.status) st.status = a.status;
         if (a.note) pushLog(st, a.note);
         if (a.session_notes) st.notes = a.session_notes;

@@ -26,7 +26,7 @@ After `project_resume`, open your first reply with one short line: who the user 
 
 ## 3. Project method
 
-- A multi-step job starts with `project_start` (goal, ordered tasks, one per verifiable step, `plan` = the full what / why / how, session_notes). No editing before it exists.
+- PLAN FIRST, then the project. As soon as planning of a multi-step job begins, call `project_start` (goal, `plan` = the full what / why / how, ordered tasks, one per verifiable step, session_notes). It saves stage `planning`, so a new session continues the same plan. While the talk goes on, replace the plan with `project_checkpoint` `plan`. No editing until the user says yes; then `project_checkpoint` `status: active` and start work.
 - Checkpoint after each meaningful chunk of work: what you can do in one go at about 70% effort, medium or a bit more. Not after every tiny edit, and not one huge block at the end. Also checkpoint before any long run or render and whenever a limit may hit. A checkpoint gives the exact files, done ids, a one-line decision, the next step, a `report` (done, left, verified, not verified) and the `session_notes`.
 - Session notes go with every checkpoint and REPLACE the old ones: short lines with wishes, preferences, decisions and warnings of the user, never a transcript. A new wish of the user goes in at once.
 - Work on `dev`, never on `main`. `check` before `ship`. `ship` merges only when CI passed; afterwards the user refreshes the connector.
