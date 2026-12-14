@@ -4,7 +4,7 @@
  "goal": "Sajib uploads his own photos/videos and tells Claude what to edit. Claude is the brain: it writes a small edit plan (timeline JSON); the engine (ffmpeg + HTML motion graphics on GitHub runners) runs it like CapCut / After Effects / Alight Motion. Preview first, then final render; small changes only touch the part asked.",
  "status": "active",
  "created": "2026-12-13T18:43:56.884Z",
- "updated": "2026-12-14T04:37:17.204Z",
+ "updated": "2026-12-14T04:38:05.873Z",
  "tasks": [
   {
    "id": 1,
@@ -117,7 +117,6 @@
  "next": "Task 14: photo animation (Ken Burns exists in edit_run; add parallax and rembg background removal), test. Task 10 still blocked on a real phone clip.",
  "last_sha": "2104871dd4b9c3a0e48a1dfb6c3edaca0f353987",
  "log": [
-  "12-14T03:10 auto: run_command 8aebe5ad: set -e",
   "12-14T03:12 auto: commit 547d81f to dev: video-editor-engine task 7: subtitles (source-time lines mapped through cuts), t",
   "12-14T03:12 auto: run_command 087aad0a: set -e",
   "12-14T03:14 auto: commit c679440 to dev: subs: even line split, allow short subtitle durations",
@@ -156,7 +155,8 @@
   "12-14T04:20 auto: commit 5345ed8 to dev: video-editor-engine task 13: gl_join.py (GL transition between two edited clips)",
   "12-14T04:21 auto: run_command 9ee877d0: set -e",
   "12-14T04:22 auto: commit 2104871 to dev: CAPABILITIES: gl_join tested (task 13)",
-  "12-14T04:37 auto: commit a2e6a7d to dev: video-editor-engine task 14: photo_parallax.py (rembg cutout + differential zoom"
+  "12-14T04:37 auto: commit a2e6a7d to dev: video-editor-engine task 14: photo_parallax.py (rembg cutout + differential zoom",
+  "12-14T04:38 auto: run_command 5826c453: set -e"
  ],
  "notes": [
   "Sajib: wants upload of photos/videos, Claude edits them like CapCut / After Effects / Alight Motion. Claude = brain, engine = hands.",
