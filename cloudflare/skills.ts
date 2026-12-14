@@ -118,14 +118,15 @@ Long reference: analyze all of it, but agree on the length to build with the use
   },
   "video-editing": {
     when: "Editing the user's own photos or videos: upload, probe, transcript, edit plan, preview, delivery. Tool edit_media.",
-    body: `VIDEO EDITING (user's own photos and videos, tool edit_media). You cannot watch video: use measurements, frame sheets and the transcript.
-1. UPLOAD: the user runs bash termux_upload.sh file1 file2 in Termux; it prints MEDIA_ID=media-... (a private draft). The repo and its Actions logs are public: never commit or log his media or words. Offer edit_media delete when done.
-2. LOOK: start mode probe, then result (about 2 min): size, duration, loudness, silent spans, scene cuts, a frame sheet per file.
-3. WORDS: start mode transcribe, payload {file, lang auto, model small, src a}: words with times and subtitle lines. English is good. Bangla comes as Devanagari letters: keep the times, rewrite the text into Bangla script, mark it unsure.
-4. EDIT: start mode render, payload {plan, preview true, name edit1}. Preview is half size and fast: read the frame sheet and summary, fix, repeat; change only what the user asked. Final: preview false.
-PLAN v1: v 1, size [1080,1920], fps 30, media {key: file}, clips [{src, in, out, speed .25-4, zoom [1,1.2], focus [x,y], fit cover|contain, vol, mute, trans {type,dur}}] (photo: dur, motion kenburns), trans (default for all joins), grade {brightness, contrast, saturation, gamma}, texts [{at, dur, text, pos bottom|center|top, size, color, bg}], subs {lines [{src,s,e,text}]}, music {src, vol, duck}. in/out/s/e = seconds of the SOURCE; at/dur = seconds of the OUTPUT. trans types: fade dissolve wipeleft wiperight slideleft slideright circleopen circleclose fadeblack pixelize radial smoothleft smoothright.
-5. DELIVER: the final mp4 stays in the private draft; the user runs bash termux_get.sh MEDIA_ID name (no name lists the files).
-Not verified: real phone video (rotation, variable fps), files over 100 MB, Termux itself. Motion overlays are not built yet.`,
+    body: `VIDEO EDITING (the user's own media, tool edit_media). You cannot watch video: use measurements, frame sheets, transcript.
+1. UPLOAD: the user runs bash termux_upload.sh file1 file2 in Termux; it prints MEDIA_ID=media-... (private draft). Repo and Actions logs are public: never commit or log his media or words. Offer delete when done.
+2. LOOK: mode probe, then result (about 2 min): size, length, loudness, silence, cuts, frame sheets.
+3. WORDS: mode transcribe, payload {file, lang auto, model small, src a}. Bangla comes as Devanagari: keep times, rewrite in Bangla script, mark unsure.
+4. EDIT: mode render, payload {pre, plan, preview true, name edit1}. Preview is half size: check frames and summary, change only what was asked. Final: preview false.
+PLAN: v 1, size [1080,1920], fps 30, media {key: file}, clips [{src,in,out,speed .25-4,zoom [1,1.2],focus [x,y],fit cover|contain,vol,mute,trans {type,dur}}] (photo: dur, motion kenburns), trans, grade {brightness,contrast,saturation,gamma}, texts [{at,dur,text,pos bottom|center|top,size,color,bg}], subs {lines [{src,s,e,text}]}, music {src,vol,duck}, fx [{type punch|shake|glitch,at,dur,power}], overlays [{src,at}]. in/out/s/e are SOURCE seconds; at/dur OUTPUT seconds. trans: fade dissolve wipeleft wiperight slideleft slideright circleopen circleclose fadeblack pixelize radial smoothleft smoothright.
+PRE (optional, in order, each makes a new file): {type parallax,photo,out .mp4,dur,size,focus '0.5,0.4'}; {type edit,out,plan}; {type join,a,b,out,name crosswarp,dur} (same size and fps); {type words,out .json,plan without overlays,transcript result-<job>-transcript.json,src}; {type overlay,out .webm,size,html,words}: transparent seek(t) page with lib/toolbox.js and window.DURATION; captions: const W=__WORDS__; FX.kinetic(el,t,W,{per:3}).
+5. DELIVER: final mp4 stays in the draft; the user runs bash termux_get.sh MEDIA_ID name.
+Not verified: real phone video, files over 100 MB, Termux itself.`,
   },
 };
 
