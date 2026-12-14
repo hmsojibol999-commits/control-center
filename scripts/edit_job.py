@@ -9,6 +9,7 @@ Env: MODE (probe | transcribe | render | import | share), MEDIA_ID, JOB_ID (32 h
   render      edit plan -> mp4 (preview = half size and fast)                        payload: {"plan":{...},"preview":true,"name":"edit1","pre":[steps]}
     pre = optional steps run BEFORE the plan, in order (max 12); each makes one file in the draft's media folder that later steps and the plan can use by name:
       {"type":"parallax","photo":"p.jpg","out":"par.mp4","dur":4,"size":"1080x1920","focus":"0.5,0.4"}   photo -> clip (rembg; silent sound added)
+      {"type":"crop","photo":"p.jpg","out":"pc.jpg","box":[0,0.36,0.84,0.8]}                    cut a picture area out of a photo or screenshot (fractions x0,y0,x1,y1)
       {"type":"edit","out":"ea.mp4","plan":{...}}                                                    an edit_run plan -> clip (plan fx punch/shake/glitch live here)
       {"type":"join","a":"ea.mp4","b":"eb.mp4","out":"ab.mp4","name":"crosswarp","dur":0.8,"ease":"inOut"}   GL transition between two clips of the same size and fps
       {"type":"overlay","out":"k.webm","size":"1080x1920","html":"<seek(t) page>"}                   alpha overlay (FX.kinetic etc.)
@@ -153,10 +154,10 @@ def run_pre(steps, preview, moments):
         raise RuntimeError("payload.pre must be a list of at most 12 steps")
     log = []
     for i, s in enumerate(steps):
-        if not isinstance(s, dict) or s.get("type") not in {"parallax", "edit", "join", "overlay", "words"}:
-            raise RuntimeError(f"pre step {i + 1}: type must be parallax, edit, join, overlay or words")
+        if not isinstance(s, dict) or s.get("type") not in {"parallax", "edit", "join", "overlay", "words", "crop"}:
+            raise RuntimeError(f"pre step {i + 1}: type must be parallax, edit, join, overlay, words or crop")
         kind = s["type"]
-        out = media_name(s.get("out"), f"pre step {i + 1} out", {"overlay": ".webm", "words": ".json"}.get(kind, ".mp4"))
+        out = media_name(s.get("out"), f"pre step {i + 1} out", {"overlay": ".webm", "words": ".json", "crop": ".jpg"}.get(kind, ".mp4"))
         if (MEDIA / out).exists():
             raise RuntimeError(f"pre step {i + 1}: out name {out!r} is already used")
         target = (MEDIA / out).resolve()
@@ -185,6 +186,16 @@ def run_pre(steps, preview, moments):
             Path(f"{tmp}.json").write_text(json.dumps(s["plan"], ensure_ascii=False), encoding="utf-8")
             r = run([PY, "scripts/edit_run.py", f"{tmp}.json", MEDIA.resolve(), f"{tmp}.mp4", "--words", tr, "--words-src", src,
                      "--words-out", target, "--words-only"])
+        elif kind == "crop":
+            photo = need(media_name(s.get("photo"), "photo"))
+            box = s.get("box")
+            if not (isinstance(box, list) and len(box) == 4 and all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in box)):
+                raise RuntimeError("crop box must be [x0, y0, x1, y1] as fractions of the picture")
+            x0, y0, x1, y1 = (float(v) for v in box)
+            if not (0 <= x0 < x1 <= 1 and 0 <= y0 < y1 <= 1):
+                raise RuntimeError("crop box needs 0 <= x0 < x1 <= 1 and 0 <= y0 < y1 <= 1")
+            r = run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", photo, "-vf",
+                     f"crop=trunc(iw*{x1 - x0:.5f}/2)*2:trunc(ih*{y1 - y0:.5f}/2)*2:iw*{x0:.5f}:ih*{y0:.5f}", "-frames:v", "1", "-q:v", "2", target])
         elif kind == "join":
             a, b = need(media_name(s.get("a"), "a", ".mp4")), need(media_name(s.get("b"), "b", ".mp4"))
             name, ease = str(s.get("name", "crosswarp")), str(s.get("ease", "linear"))
