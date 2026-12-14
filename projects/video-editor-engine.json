@@ -4,7 +4,7 @@
  "goal": "Sajib uploads his own photos/videos and tells Claude what to edit. Claude is the brain: it writes a small edit plan (timeline JSON); the engine (ffmpeg + HTML motion graphics on GitHub runners) runs it like CapCut / After Effects / Alight Motion. Preview first, then final render; small changes only touch the part asked.",
  "status": "active",
  "created": "2026-12-13T18:43:56.884Z",
- "updated": "2026-12-14T06:23:40.423Z",
+ "updated": "2026-12-14T06:34:39.917Z",
  "tasks": [
   {
    "id": 1,
@@ -136,10 +136,9 @@
   "Shipped dev to main (342d8b8) on user's order 2026-12-14. Parallax fill uses numpy+PIL (no OpenCV).",
   "Phone Chrome draft upload (tag media-test1) works without Termux: probe run 49225424047 ok, 3 result files (real user media)."
  ],
- "next": "Read results: render t1 id b8ce992d19a54da5849ae0ae3ae9a4d5, transcribe id 5a18a0a6fa7a4a5f8812d62e618fd871 (media-test1). Then run more tests: subs from transcript, kinetic overlay, join, music-less audio, final (preview false). Then report to Sajib.",
+ "next": "Read t5 result (id 5418705e50e14350ac9dc5e44cd53492). Add GAPS lines (subs font lacks Latin; skill doc lacks fx power ranges) and WEAK_POINTS line (wrong fx power). Parallax needs a photo upload.",
  "last_sha": "54c08fb1accb7d29089cb9b79e73e4e3bbc38830",
  "log": [
-  "12-14T04:04 auto: commit 9e74d42 to dev: CAPABILITIES/GAPS/WEAK_POINTS: task 12 fx and FX.kinetic tested",
   "12-14T04:20 auto: commit 5345ed8 to dev: video-editor-engine task 13: gl_join.py (GL transition between two edited clips)",
   "12-14T04:21 auto: run_command 9ee877d0: set -e",
   "12-14T04:22 auto: commit 2104871 to dev: CAPABILITIES: gl_join tested (task 13)",
@@ -178,7 +177,8 @@
   "12-14T05:32 auto: ship dev -> main 342d8b8",
   "12-14T06:14 auto: gh_run_workflow edit-media.yml on video_generator@main",
   "12-14T06:14 auto: run_command 95704274: sleep 120; echo waited",
-  "12-14T06:23 2026-12-14: real test on media-test1 (HEVC 1080x1920 19.2s) started: render t1 + transcribe."
+  "12-14T06:23 2026-12-14: real test on media-test1 (HEVC 1080x1920 19.2s) started: render t1 + transcribe.",
+  "12-14T06:34 t3 Bangla text/subs ok, Latin glyphs in subs = boxes. t4 trim/zoom/speed/fade/grade ok. t5 join chain started."
  ],
  "notes": [
   "Sajib: upload photos/videos; Claude edits like CapCut / After Effects / Alight Motion. Claude = brain, engine = hands.",
