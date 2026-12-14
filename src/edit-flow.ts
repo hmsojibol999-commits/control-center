@@ -32,6 +32,19 @@ export function checkImport(payload: string | undefined): { drive_id: string; na
   return { drive_id: id, name: fileName };
 }
 
+// Picks the one release a media id names. Drafts and published releases both count; two with one tag is an error (seen 2026-12-14: edit_media took the first).
+export type MediaRelease = { tag_name: string; draft: boolean; assets: { name: string }[] };
+export function pickMedia<T extends MediaRelease>(all: T[], mediaId: string): T {
+  if (!MEDIA_ID_RE.test(mediaId)) throw new Error("media_id must look like media-261213-ab12cd34ef56.");
+  const same = all.filter((r) => r.tag_name === mediaId);
+  if (!same.length) throw new Error(`No media release ${mediaId} (deleted or wrong id; the tag must be lowercase and start with media-). Call edit_media list.`);
+  if (same.length > 1) {
+    const what = same.map((r, i) => `#${i + 1} ${r.draft ? "draft" : "published"}: ${r.assets.map((a) => a.name).join(", ") || "no files"}`).join("; ");
+    throw new Error(`${same.length} releases share the tag ${mediaId} (${what}). Delete the extra one on the GitHub releases page, or import the file again to get a new id.`);
+  }
+  return same[0];
+}
+
 // media-yymmdd-<12 hex>: same shape termux_upload.sh makes.
 export function newMediaId(now: Date, hex: string): string {
   return `media-${now.toISOString().slice(2, 10).replaceAll("-", "")}-${hex.slice(0, 12)}`;

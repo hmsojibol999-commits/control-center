@@ -36,14 +36,18 @@ def curl(args, accept="application/vnd.github+json"):
     return r.stdout
 
 
-def media_drafts():
+def media_releases(drafts_only=False):
     found, page = [], 1
     while True:
         batch = json.loads(curl([f"{API}/repos/{REPO}/releases?per_page=100&page={page}"]))
-        found += [r for r in batch if r.get("draft") and str(r.get("tag_name", "")).startswith("media-")]
+        found += [r for r in batch if (r.get("draft") or not drafts_only) and str(r.get("tag_name", "")).startswith("media-")]
         if len(batch) < 100:
             return found
         page += 1
+
+
+def media_drafts():  # prune uses only these: a published release is never deleted by script
+    return media_releases(True)
 
 
 def age_days(release):
@@ -54,10 +58,12 @@ def age_days(release):
 def find(media_id):
     if not re.fullmatch(r"media-[0-9a-z-]{4,40}", media_id):
         sys.exit("bad media id")
-    for release in media_drafts():
-        if release["tag_name"] == media_id:
-            return release
-    sys.exit(f"no draft {media_id} (deleted? wrong id?)")
+    matches = [r for r in media_releases() if r["tag_name"] == media_id]
+    if len(matches) > 1:
+        sys.exit(f"{len(matches)} releases share the tag {media_id}: delete the extra one on the GitHub releases page")
+    if not matches:
+        sys.exit(f"no media release {media_id} (deleted? wrong id?)")
+    return matches[0]
 
 
 def download(asset, target):
@@ -78,10 +84,10 @@ def upload(release, path):
 def main():
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
     if cmd == "list":
-        drafts = media_drafts()
+        drafts = media_releases()
         for r in drafts:
             files = ", ".join(f"{a['name']} ({a['size'] / 1e6:.1f} MB)" for a in r["assets"])
-            print(f"{r['tag_name']}: {files or 'no files'}; {age_days(r):.1f} days old")
+            print(f"{r['tag_name']}: {files or 'no files'}; {age_days(r):.1f} days old{'' if r.get('draft') else ' [PUBLISHED: public]'}")
         if not drafts:
             print("no media drafts")
     elif cmd == "get" and len(sys.argv) == 4:
@@ -106,7 +112,7 @@ def main():
         mid = sys.argv[2]
         if not re.fullmatch(r"media-[0-9a-z-]{4,40}", mid):
             sys.exit("bad media id")
-        if any(r["tag_name"] == mid for r in media_drafts()):
+        if any(r["tag_name"] == mid for r in media_releases()):
             sys.exit(f"draft {mid} already exists")
         body = json.dumps({"tag_name": mid, "name": mid, "draft": True, "body": "user media, private draft, deleted after the edit"})
         curl(["-X", "POST", "-d", body, f"{API}/repos/{REPO}/releases"])
@@ -128,6 +134,8 @@ def main():
         sys.exit(f"no file {sys.argv[3]} in {sys.argv[2]}")
     elif cmd == "delete" and len(sys.argv) == 3:
         release = find(sys.argv[2])
+        if not release.get("draft"):
+            sys.exit(f"{release['tag_name']} is a published release: delete it on the GitHub releases page")
         curl(["-X", "DELETE", f"{API}/repos/{REPO}/releases/{release['id']}"])
         print(f"deleted {release['tag_name']}")
     elif cmd == "prune" and len(sys.argv) == 3:

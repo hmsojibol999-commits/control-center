@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { MEDIA_ID_RE, checkImport, checkStart, driveId, newMediaId, resultFiles } from "../edit-flow.js";
+import { MEDIA_ID_RE, checkImport, checkStart, driveId, newMediaId, pickMedia, resultFiles } from "../edit-flow.js";
 
 const MID = "media-261213-d2b5ffa6e264";
 
@@ -46,6 +46,17 @@ test("newMediaId makes an id that passes MEDIA_ID_RE", () => {
   const mid = newMediaId(new Date("2026-12-14T10:00:00Z"), "0123456789abcdef0123");
   assert.equal(mid, "media-261214-0123456789ab");
   assert.ok(MEDIA_ID_RE.test(mid));
+});
+
+test("pickMedia finds drafts and published releases and refuses two with one tag", () => {
+  const a = { tag_name: MID, draft: true, assets: [{ name: "clip.mp4" }] };
+  const b = { tag_name: "media-261214-aaaaaaaaaaaa", draft: false, assets: [] };
+  assert.equal(pickMedia([a, b], MID), a);
+  assert.equal(pickMedia([a, b], b.tag_name), b);
+  assert.throws(() => pickMedia([a, b], "media-261214-bbbbbbbbbbbb"), /No media release/);
+  assert.throws(() => pickMedia([a, b], "Media-X"), /media_id must look like/);
+  const twin = { tag_name: MID, draft: true, assets: [{ name: "shot.png" }] };
+  assert.throws(() => pickMedia([a, twin], MID), /2 releases share the tag.*clip\.mp4.*shot\.png/);
 });
 
 test("resultFiles sorts the files of one job and ignores other jobs", () => {
