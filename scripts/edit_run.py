@@ -26,7 +26,9 @@ PLAN (v1):
 Times: in/out are seconds of the SOURCE, at/dur are seconds of the OUTPUT. A bad plan stops with 'plan error: ...'.
 """
 import argparse
+import html as htmllib
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -100,6 +102,51 @@ def wrap_text(text, fsize, width):
     for para in text.split("\n"):
         lines += textwrap.wrap(para, width=limit) or [""]
     return "\n".join(lines)
+
+
+def is_mixed(text):
+    """Bangla letters AND English letters in one text: drawtext cannot switch fonts inside a line."""
+    return any("\u0980" <= ch <= "\u09ff" for ch in text) and any(ch.isascii() and ch.isalpha() for ch in text)
+
+
+def css_color(value, name):
+    v = str(value).strip()
+    if re.fullmatch(r"#[0-9a-fA-F]{8}", v):
+        r, g, b, a = (int(v[i:i + 2], 16) for i in (1, 3, 5, 7))
+        return f"rgba({r},{g},{b},{a / 255:.3f})"
+    if re.fullmatch(r"#[0-9a-fA-F]{3,6}|[A-Za-z]{3,20}", v):
+        return v
+    die(f"{name}: color must look like #ffffff, #00000099 or a plain color name")
+
+
+def caption_pngs(jobs, W, H, tmp):
+    """Mixed Bangla+English lines: Chromium draws them (real shaping, a font per script) into transparent PNGs.
+    Returns {k: path}; {} when Chromium is missing or fails (then drawtext + FreeSans is used)."""
+    if not jobs:
+        return {}
+    try:
+        from playwright.sync_api import sync_playwright
+    except ImportError:
+        return {}
+    out = {}
+    try:
+        with sync_playwright() as p:
+            browser = p.chromium.launch(args=["--proxy-server=http://127.0.0.1:9"])
+            page = browser.new_page(viewport={"width": W, "height": H})
+            for j in jobs:
+                body = (f"<body style='margin:0;background:transparent'><div id=c style=\"display:inline-block;box-sizing:border-box;"
+                        f"max-width:{int(W * 0.92)}px;padding:{j['pad']}px;background:{j['bg']};color:{j['color']};"
+                        f"font:700 {j['size']}px/1.3 'Noto Sans Bengali','Noto Sans',sans-serif;text-align:center;"
+                        f"white-space:pre-wrap;overflow-wrap:anywhere\">{htmllib.escape(j['text'])}</div></body>")
+                page.set_content(body)
+                path = Path(tmp) / f"cap{j['k']}.png"
+                page.locator("#c").screenshot(path=str(path), omit_background=True)
+                out[j["k"]] = path
+            browser.close()
+    except Exception as error:  # fall back to drawtext + FreeSans
+        print(f"note: Chromium captions failed ({str(error)[:120]}); using drawtext + FreeSans")
+        return {}
+    return out
 
 
 def build(plan, mediadir, preview, tmp, maps=None):
@@ -249,6 +296,15 @@ def build(plan, mediadir, preview, tmp, maps=None):
             items.append({"at": min(st + (a - cm[1]) / cm[3], total), "dur": (b - a) / cm[3], "text": line["text"],
                           "pos": subs.get("pos", "bottom"), "size": subs.get("size"), "color": subs.get("color", "#ffffff"),
                           "bg": subs.get("bg", "#00000099")})
+    jobs = []
+    for k, t in enumerate(items):  # mixed Bangla+English lines become Chromium PNGs, all in one browser start
+        text = str(t.get("text", ""))
+        if text and is_mixed(text):
+            fsize = int(num(t.get("size"), f"text {k + 1} size", 12, 400, round(H * 0.04)))
+            jobs.append({"k": k, "text": text, "size": fsize, "pad": fsize // 3,
+                         "color": css_color(t.get("color", "#ffffff"), f"text {k + 1} color"),
+                         "bg": css_color(t.get("bg", "#00000099"), f"text {k + 1} bg")})
+    cap_png = caption_pngs(jobs, W, H, tmp)
     for k, t in enumerate(items):
         text = str(t.get("text", ""))
         if not text:
@@ -260,6 +316,16 @@ def build(plan, mediadir, preview, tmp, maps=None):
         y = {"bottom": f"h*0.78", "center": "(h-text_h)/2", "top": "h*0.12"}.get(pos)
         if y is None:
             die(f"text {k + 1}: pos must be bottom, center or top")
+        if k in cap_png:  # PNG from Chromium, shown from `at` for `dur`
+            ci = inputs.count("-i")
+            inputs += ["-loop", "1", "-framerate", str(fps), "-t", f"{dur:.3f}", "-i", str(cap_png[k])]
+            pad = fsize // 3
+            yy = {"bottom": f"H*0.78-{pad}", "center": "(H-h)/2", "top": f"H*0.12-{pad}"}[pos]
+            chains.append(f"[{ci}:v]format=rgba,setpts=PTS-STARTPTS+{at:.3f}/TB[cap{k}]")
+            chains.append(f"[{vlabel}][cap{k}]overlay=x=(W-w)/2:y={yy}:eof_action=pass:format=auto:"
+                          f"enable='between(t,{at:.3f},{at + dur:.3f})'[vt{k}]")
+            vlabel = f"vt{k}"
+            continue
         text = wrap_text(text, fsize, W)
         txt_file = Path(tmp) / f"text{k}.txt"
         txt_file.write_text(text, encoding="utf-8")
@@ -276,7 +342,7 @@ def build(plan, mediadir, preview, tmp, maps=None):
             die("music.src must be a media key of an audio file")
         mvol = num(music.get("vol"), "music vol", 0, 2, 0.25)
         inputs += ["-stream_loop", "-1", "-i", str(files[music["src"]]["path"])]
-        mi = len(clips)
+        mi = inputs.count("-i") - 1  # index of the music input just added (caption PNGs may come before it)
         fade_out = min(2.0, total)
         chains.append(f"[{mi}:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,atrim=end={total:.3f},"
                       f"asetpts=PTS-STARTPTS,volume={mvol},afade=t=in:d=1,afade=t=out:st={max(total - fade_out, 0):.3f}:d={fade_out:.3f}[mus]")
