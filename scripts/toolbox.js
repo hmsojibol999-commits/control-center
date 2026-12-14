@@ -1169,6 +1169,30 @@
     if (k > 0.001) { g.save(); g.shadowColor = color; g.shadowBlur = 24; g.strokeStyle = color; g.beginPath(); g.arc(x, y, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * k); g.stroke(); g.restore(); }
     if (label) { g.fillStyle = "#fff"; g.font = `800 ${Math.round(r * 0.55)}px ${font}`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(Math.round(k * 100) + "%", x, y); }
   }
+  // Kinetic captions: words=[{text,start,end}] in OUTPUT seconds. Shows `per` words at a time, each pops in at its start; the spoken word gets `color`.
+  function kinetic(el, t, words, o = {}) {
+    const { per = 3, color = "#ffd166", idle = "#ffffff", pop = 0.18, hold = 0.4, scale = 1.12 } = o;
+    let last = -1;
+    for (let i = 0; i < words.length; i++) if (t >= words[i].start) last = i;
+    const g = last < 0 ? -1 : Math.floor(last / per);
+    const lastOfGroup = g < 0 ? null : words[Math.min(words.length - 1, (g + 1) * per - 1)];
+    if (g < 0 || t > lastOfGroup.end + hold) { el.style.visibility = "hidden"; return; }
+    el.style.visibility = "visible";
+    if (el.dataset.grp !== String(g)) {
+      el.dataset.grp = String(g);
+      el.replaceChildren(...words.slice(g * per, g * per + per).map((w) => {
+        const s = document.createElement("span");
+        s.textContent = w.text; s.style.cssText = "display:inline-block;margin:0 .16em";
+        return s;
+      }));
+    }
+    [...el.children].forEach((s, n) => {
+      const w = words[g * per + n], k = clamp((t - w.start) / pop), on = t >= w.start && t < (words[g * per + n + 1]?.start ?? w.end + hold);
+      s.style.opacity = k;
+      s.style.color = on ? color : idle;
+      s.style.transform = `scale(${lerp(0.5, on ? scale : 1, ease.back(k))})`;
+    });
+  }
   // Lower-third name bar: el slides in with a clip reveal, leaves at `out`.
   function lowerThird(el, t, o = {}) {
     const { at = 0, out = null, dur = 0.7, bottom = 260, left = 60, color = null } = o;
@@ -1187,5 +1211,5 @@
     else { a.style.clipPath = `inset(0 ${50 * k}% 0 0)`; b.style.clipPath = `inset(0 0 0 ${100 - 50 * k}%)`; }
   }
 
-  Object.assign(window.FX, { lineChart, pie: pieChart, donut: donutChart, parallax, snow, fire, smoke, flip, chroma, motionBlur, morph, quake, push, focus, vignette, grain, crt, grade, rays, flare, shatter, explosion, rain, lightning, ripple, maskReveal, barRace, progressRing, lowerThird, splitScreen, d3: { draw: draw3, orbit: orbit3, ring: ring3, shapes: Object.keys(GEO) } });
+  Object.assign(window.FX, { lineChart, pie: pieChart, donut: donutChart, parallax, snow, fire, smoke, flip, chroma, motionBlur, morph, quake, push, focus, vignette, grain, crt, grade, rays, flare, shatter, explosion, rain, lightning, ripple, maskReveal, barRace, progressRing, lowerThird, kinetic, splitScreen, d3: { draw: draw3, orbit: orbit3, ring: ring3, shapes: Object.keys(GEO) } });
 })();

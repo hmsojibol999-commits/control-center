@@ -1,0 +1,213 @@
+#!/usr/bin/env python3
+"""Runner side of the editing engine (project video-editor-engine). Runs in the render image.
+
+Env: MODE (probe | transcribe | render), MEDIA_ID, JOB_ID (32 hex), PAYLOAD (json), GH_TOKEN, GITHUB_REPOSITORY.
+  probe       measure every file of the draft, key frame sheets                       payload: {}
+  transcribe  words with times + subtitle lines of one file                          payload: {"file":"clip.mp4","lang":"auto","model":"small","src":"a"}
+  render      edit plan -> mp4 (preview = half size and fast)                        payload: {"plan":{...},"preview":true,"name":"edit1","pre":[steps]}
+    pre = optional steps run BEFORE the plan, in order (max 12); each makes one file in the draft's media folder that later steps and the plan can use by name:
+      {"type":"parallax","photo":"p.jpg","out":"par.mp4","dur":4,"size":"1080x1920","focus":"0.5,0.4"}   photo -> clip (rembg; silent sound added)
+      {"type":"edit","out":"ea.mp4","plan":{...}}                                                    an edit_run plan -> clip (plan fx punch/shake/glitch live here)
+      {"type":"join","a":"ea.mp4","b":"eb.mp4","out":"ab.mp4","name":"crosswarp","dur":0.8,"ease":"inOut"}   GL transition between two clips of the same size and fps
+      {"type":"overlay","out":"k.webm","size":"1080x1920","html":"<seek(t) page>"}                   alpha overlay (FX.kinetic etc.)
+      {"type":"words","out":"w1.json","plan":{...},"transcript":"result-<job>-transcript.json","src":"a"}      transcript words -> OUTPUT seconds of that plan (plan WITHOUT overlays)
+    An overlay html may hold the text __WORDS__ (e.g. const W=__WORDS__;) and then needs "words":"w1.json": the mapped words are put in its place.
+    An out name must be new (nothing is overwritten). In preview, sizes are halved so all parts match.
+All results are put into the PRIVATE draft release MEDIA_ID as result-<JOB_ID>-<name> files; the last one is
+result-<JOB_ID>-status.json (its presence means the job finished). Nothing about the media is printed:
+the repo and its Actions logs are public.
+"""
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+MODE = os.environ.get("MODE", "")
+MEDIA_ID = os.environ.get("MEDIA_ID", "")
+JOB_ID = os.environ.get("JOB_ID", "")
+OUT, UP, MEDIA = Path("out"), Path("out/up"), Path("media")
+PY = sys.executable
+
+
+def run(cmd, cwd=None):
+    r = subprocess.run([str(c) for c in cmd], capture_output=True, text=True, cwd=cwd)
+    if r.returncode:
+        raise RuntimeError((r.stderr or r.stdout).strip()[-400:] or f"{Path(str(cmd[1])).name} failed")
+    return r
+
+
+def stash(src, name):
+    target = UP / f"result-{JOB_ID}-{name}"
+    shutil.copyfile(src, target)
+    return target
+
+
+def do_probe():
+    names = sorted(p for p in MEDIA.iterdir() if p.is_file())
+    run([PY, "scripts/media_probe.py", OUT / "probe", *names])
+    return [stash(OUT / "probe" / "summary.txt", "summary.txt"), stash(OUT / "probe" / "probe.json", "probe.json")] + \
+        [stash(f, f.name) for f in sorted((OUT / "probe").glob("*_frames.jpg"))]
+
+
+def do_transcribe(payload):
+    name = Path(str(payload.get("file", ""))).name
+    lang, model, key = str(payload.get("lang", "auto")), str(payload.get("model", "small")), str(payload.get("src", "a"))
+    if not (MEDIA / name).is_file():
+        raise RuntimeError(f"file {name!r} is not in the draft")
+    if not re.fullmatch(r"auto|[a-z]{2,3}", lang) or model not in {"tiny", "base", "small", "medium"} or not re.fullmatch(r"[A-Za-z0-9_]{1,20}", key):
+        raise RuntimeError("bad lang, model or src")
+    run([PY, "scripts/media_transcribe.py", MEDIA / name, OUT / "tr", "--lang", lang, "--model", model])
+    lines = run([PY, "scripts/subs_from_transcript.py", OUT / "tr" / "transcript.json", key]).stdout
+    (OUT / "tr" / "lines.json").write_text(lines, encoding="utf-8")
+    return [stash(OUT / "tr" / n, n) for n in ("transcript.txt", "lines.json", "transcript.json")]
+
+
+def number(value, what, lo, hi, default):
+    v = default if value is None else value
+    if isinstance(v, bool) or not isinstance(v, (int, float)) or not lo <= v <= hi:
+        raise RuntimeError(f"{what} must be a number from {lo} to {hi}")
+    return v
+
+
+def media_name(value, what, ext=None):
+    n = str(value)
+    if n != Path(n).name or not re.fullmatch(r"[A-Za-z0-9_.-]{1,60}", n) or (ext and not n.lower().endswith(ext)):
+        raise RuntimeError(f"bad {what} file name")
+    return n
+
+
+def need(name):
+    if not (MEDIA / name).is_file():
+        raise RuntimeError(f"file {name!r} is not in the draft and no earlier step made it")
+    return (MEDIA / name).resolve()
+
+
+def size_arg(value, preview):
+    m = re.fullmatch(r"(\d{2,4})x(\d{2,4})", str(value or "1080x1920"))
+    if not m:
+        raise RuntimeError("size must look like 1080x1920")
+    w, h = int(m[1]), int(m[2])
+    if preview:
+        w, h = max(2, w // 2 // 2 * 2), max(2, h // 2 // 2 * 2)
+    return f"{w}x{h}"
+
+
+def last_line(r):
+    lines = [x for x in r.stdout.strip().splitlines() if x.startswith(("wrote", "mapped"))]
+    return lines[-1] if lines else ""
+
+
+def run_pre(steps, preview):
+    """Steps that make clips before the plan (parallax, edit, join, overlay). Returns short log lines."""
+    if steps is None:
+        return []
+    if not isinstance(steps, list) or len(steps) > 12:
+        raise RuntimeError("payload.pre must be a list of at most 12 steps")
+    log = []
+    for i, s in enumerate(steps):
+        if not isinstance(s, dict) or s.get("type") not in {"parallax", "edit", "join", "overlay", "words"}:
+            raise RuntimeError(f"pre step {i + 1}: type must be parallax, edit, join, overlay or words")
+        kind = s["type"]
+        out = media_name(s.get("out"), f"pre step {i + 1} out", {"overlay": ".webm", "words": ".json"}.get(kind, ".mp4"))
+        if (MEDIA / out).exists():
+            raise RuntimeError(f"pre step {i + 1}: out name {out!r} is already used")
+        target = (MEDIA / out).resolve()
+        tmp = (OUT / f"pre{i}").resolve()
+        if kind == "parallax":
+            photo = need(media_name(s.get("photo"), "photo"))
+            dur = number(s.get("dur"), "dur", 1, 15, 4)
+            focus = str(s.get("focus", "0.5,0.4"))
+            if not re.fullmatch(r"[0-9.]{1,5},[0-9.]{1,5}", focus):
+                raise RuntimeError("focus must look like 0.5,0.4")
+            r = run([PY, "scripts/photo_parallax.py", photo, f"{tmp}.mp4", "--dur", dur, "--size", size_arg(s.get("size"), preview), "--focus", focus])
+            run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", f"{tmp}.mp4", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo",
+                 "-shortest", "-c:v", "copy", "-c:a", "aac", target])
+        elif kind == "edit":
+            if not isinstance(s.get("plan"), dict):
+                raise RuntimeError(f"pre step {i + 1}: plan must be an object")
+            Path(f"{tmp}.json").write_text(json.dumps(s["plan"], ensure_ascii=False), encoding="utf-8")
+            r = run([PY, "scripts/edit_run.py", f"{tmp}.json", MEDIA.resolve(), target] + (["--preview"] if preview else []))
+        elif kind == "words":
+            if not isinstance(s.get("plan"), dict):
+                raise RuntimeError(f"pre step {i + 1}: plan must be an object")
+            tr, src = need(media_name(s.get("transcript"), "transcript", ".json")), str(s.get("src", "a"))
+            if not re.fullmatch(r"[A-Za-z0-9_]{1,20}", src):
+                raise RuntimeError(f"pre step {i + 1}: bad src key")
+            Path(f"{tmp}.json").write_text(json.dumps(s["plan"], ensure_ascii=False), encoding="utf-8")
+            r = run([PY, "scripts/edit_run.py", f"{tmp}.json", MEDIA.resolve(), f"{tmp}.mp4", "--words", tr, "--words-src", src,
+                     "--words-out", target, "--words-only"])
+        elif kind == "join":
+            a, b = need(media_name(s.get("a"), "a", ".mp4")), need(media_name(s.get("b"), "b", ".mp4"))
+            name, ease = str(s.get("name", "crosswarp")), str(s.get("ease", "linear"))
+            if not re.fullmatch(r"[A-Za-z0-9_]{1,30}", name) or not re.fullmatch(r"[A-Za-z]{2,12}", ease):
+                raise RuntimeError(f"pre step {i + 1}: bad transition name or ease")
+            r = run([PY, "gl_join.py", a, b, target, "--name", name, "--dur", number(s.get("dur"), "dur", 0.2, 3, 0.8), "--ease", ease], cwd="scripts")
+        else:
+            html = s.get("html")
+            if not isinstance(html, str) or not 20 <= len(html) <= 20000:
+                raise RuntimeError(f"pre step {i + 1}: html must be a text of 20 to 20000 characters")
+            if "__WORDS__" in html:
+                wf = need(media_name(s.get("words"), "words", ".json"))
+                html = html.replace("__WORDS__", wf.read_text(encoding="utf-8").replace("</", "<\\/"))
+            Path(f"{tmp}.html").write_text(html, encoding="utf-8")
+            r = run([PY, "scripts/overlay_render.py", f"{tmp}.html", target, "--size", size_arg(s.get("size"), preview), "--fps", "30"])
+        log.append(f"pre {i + 1} {kind}: {last_line(r) or out}")
+    return log
+
+
+def do_render(payload):
+    plan = payload.get("plan")
+    if not isinstance(plan, dict):
+        raise RuntimeError("payload.plan must be an object")
+    preview = bool(payload.get("preview", True))
+    name = re.sub(r"[^A-Za-z0-9_-]", "", str(payload.get("name", "edit")))[:40] or "edit"
+    kind = "preview" if preview else "final"
+    (OUT / "render").mkdir(parents=True, exist_ok=True)
+    pre_log = run_pre(payload.get("pre"), preview)
+    plan_file, mp4 = OUT / "plan.json", OUT / "render" / f"{name}-{kind}.mp4"
+    plan_file.write_text(json.dumps(plan, ensure_ascii=False), encoding="utf-8")
+    log = run([PY, "scripts/edit_run.py", plan_file, MEDIA, mp4] + (["--preview"] if preview else [])).stdout
+    log = "\n".join(pre_log + [log])
+    run([PY, "scripts/media_probe.py", OUT / "probe", mp4])
+    (OUT / "render" / "log.txt").write_text(log, encoding="utf-8")
+    return [stash(mp4, mp4.name), stash(OUT / "render" / "log.txt", f"{name}-{kind}-log.txt"),
+            stash(OUT / "probe" / "summary.txt", f"{name}-{kind}-summary.txt")] + \
+        [stash(f, f"{name}-{kind}-frames.jpg") for f in (OUT / "probe").glob("*_frames.jpg")]
+
+
+def main():
+    status, files = {"job_id": JOB_ID, "mode": MODE, "media_id": MEDIA_ID, "ok": False}, []
+    UP.mkdir(parents=True, exist_ok=True)
+    try:
+        if not re.fullmatch(r"[a-f0-9]{32}", JOB_ID) or not re.fullmatch(r"media-[0-9a-z-]{4,40}", MEDIA_ID):
+            raise RuntimeError("bad job id or media id")
+        payload = json.loads(os.environ.get("PAYLOAD") or "{}")
+        run([PY, "scripts/media_fetch.py", "get", MEDIA_ID, MEDIA])
+        if MODE == "probe":
+            files = do_probe()
+        elif MODE == "transcribe":
+            files = do_transcribe(payload)
+        elif MODE == "render":
+            files = do_render(payload)
+        else:
+            raise RuntimeError(f"unknown mode {MODE!r}")
+        status["ok"] = True
+    except (Exception, SystemExit) as error:
+        status["error"] = str(error)[:400]
+    status["files"] = [f.name.split(f"result-{JOB_ID}-", 1)[-1] for f in files]
+    status_file = UP / f"result-{JOB_ID}-status.json"
+    status_file.write_text(json.dumps(status, ensure_ascii=False), encoding="utf-8")
+    try:
+        run([PY, "scripts/media_fetch.py", "put", MEDIA_ID, *files, status_file])
+    except RuntimeError as error:
+        sys.exit(f"could not store the results: {error}")
+    print(f"edit job {MODE}: {'ok' if status['ok'] else 'failed'}, {len(files)} result files stored in the private draft")
+    if not status["ok"]:
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()
