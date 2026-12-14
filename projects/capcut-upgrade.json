@@ -2,19 +2,19 @@
  "slug": "capcut-upgrade",
  "name": "capcut-upgrade",
  "goal": "All three phases of EDIT_UPGRADE_PLAN.md in the edit engine, each tested with self-made media; ship when tests pass; tests that need Sajib's real photo/video are listed and left for the end.",
- "status": "planning",
+ "status": "active",
  "created": "2026-12-14T15:18:24.348Z",
- "updated": "2026-12-14T15:18:24.348Z",
+ "updated": "2026-12-14T15:18:29.519Z",
  "tasks": [
   {
    "id": 1,
    "title": "edit_fx.py clip powers (phase 1 + speed ramp) wired into edit_run.py",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 2,
    "title": "layers, sfx, text styles (phase 2)",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 3,
@@ -38,7 +38,7 @@
   }
  ],
  "decisions": [],
- "next": "Agree the plan with the user, then checkpoint status active",
+ "next": "edit_fx.py clip powers (phase 1 + speed ramp) wired into edit_run.py",
  "last_sha": "5aed7e9bd1ef5aa90466a53c60df13dd0322eccc",
  "log": [],
  "notes": [
