@@ -191,7 +191,7 @@ async function powersText(env: RepoEnv): Promise<string> {
 
 export function registerProjectTools(server: McpServer, env: RepoEnv): void {
   server.registerTool("project_start", {
-    description: "Save a new project in stage 'planning': name, goal, plan (full what/why/how), tasks, session_notes.",
+    description: "New project in stage 'planning': name, goal, plan (what/why/how), tasks.",
     inputSchema: {
       name: z.string().min(1).max(100),
       goal: z.string().min(1).max(2000),
