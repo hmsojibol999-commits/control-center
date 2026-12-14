@@ -4,7 +4,7 @@
  "goal": "Planning is saved BEFORE work starts: every new project begins in a 'planning' stage, survives a new session, and moves to 'active' only after Sajib says yes. Also write the CapCut gap plan for the edit engine.",
  "status": "active",
  "created": "2026-12-14T15:03:09.876Z",
- "updated": "2026-12-14T15:03:09.876Z",
+ "updated": "2026-12-14T15:03:29.852Z",
  "tasks": [
   {
    "id": 1,
@@ -30,7 +30,9 @@
  "decisions": [],
  "next": "Add planning stage to project-tools.ts + rules text; check PASS",
  "last_sha": "5a6e02aa8f27d062146cb720b70b2b4c31fecf02",
- "log": [],
+ "log": [
+  "12-14T15:03 auto: commit 75546f3 to dev: planning stage: project_start saves 'planning', work starts only after the user'"
+ ],
  "notes": [
   "Sajib 12-14: from now planning is written down first, project starts after; new session must see it.",
   "Sajib 12-14: asks if CapCut-like features are all in the MCP; wants the edit engine upgraded so Claude edits very fast.",
