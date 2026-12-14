@@ -70,6 +70,8 @@ Rule for editing: put a line in A only after a real test (say how and when). Unt
 
 - Public tap link (test 2026-12-14, `edit-media.yml` on dev, commit ee8b8d0): a 5 s preview render of the imported clip, then mode `share` payload `{file:'result-<job>-sharetest-preview.mp4'}` made release `share-c4d92a6e1f8b4350`; an anonymous curl of the link gave HTTP 200, 595801 bytes, ffprobe 5.0 s. Not verified: tap download on the phone, share/list/delete through the Worker (needs ship), files over 100 MB.
 
+- Big file (test 2026-12-14, generated 1080x1920 HEVC 30 fps 150 s noise clip, 359.5 MB, made by `media-draft-test.yml` input `big_id`): through the live connector, probe ok; preview render 150.00 s (24 MB). Final at CRF 18 without a cap failed to upload (HTTP 422; 5 s of it measured 62.4 MB, so size over 2 GiB is the likely cause, not proven). With `-maxrate 20M` (commit 689bd9f, run from dev) the final was 380.3 MB, under 14 min; mode `share` via the live Worker gave a public link (HTTP 200, 380335296 bytes, 150 s), then deleted. Not verified: Drive import of a video over 100 MB, real phone footage this long, the 2 GiB error message live.
+
 ## B. Documented by earlier work, not re-tested on 2026-12-13
 
 - `check_render`, `list_toolbox`, `list_presets`, sharded render workflow with fallback to the single-runner workflow.
