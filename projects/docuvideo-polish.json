@@ -1,0 +1,52 @@
+{
+ "slug": "docuvideo-polish",
+ "name": "docuvideo-polish",
+ "goal": "Polish DocuVideo MCP repo (video_generator, dev): better look and detail in docs/README, remove only PROVEN unused garbage, break nothing. Also test parallel-lane speed (no sub-agent tool exists in this chat).",
+ "status": "active",
+ "created": "2026-12-14T13:38:24.124Z",
+ "updated": "2026-12-14T13:38:24.124Z",
+ "tasks": [
+  {
+   "id": 1,
+   "title": "Find why CI check fails on dev head (run check, read first error) and fix only that",
+   "status": "todo"
+  },
+  {
+   "id": 2,
+   "title": "Verify garbage candidates: dynamic refs via repo_search (presets, examples, scripts, workflows); list only proven unused",
+   "status": "todo"
+  },
+  {
+   "id": 3,
+   "title": "Remove proven-unused files in one dev commit with check:true; keep anything loaded by name or pattern",
+   "status": "todo"
+  },
+  {
+   "id": 4,
+   "title": "Polish README.md (still says Pixabay-only edition) to match real engine: tools, flow, main files",
+   "status": "todo"
+  },
+  {
+   "id": 5,
+   "title": "Tidy CAPABILITIES.md (28KB): fix layout, merge duplicates, drop no lines of verified facts",
+   "status": "todo"
+  },
+  {
+   "id": 6,
+   "title": "Final check PASS, checkpoint, show Sajib the diff summary, ask before ship",
+   "status": "todo"
+  }
+ ],
+ "decisions": [],
+ "next": "Find why CI check fails on dev head (run check, read first error) and fix only that",
+ "last_sha": "901db92f0b05316649e25be91494f703af4ea51a",
+ "log": [],
+ "notes": [
+  "Sajib 12-14: wants DocuVideo MCP polished: prettier, more detail, garbage removed, NOTHING broken or lost.",
+  "He wants a speed test with a sub agent; this chat has no sub-agent tool, so use parallel tool calls and say so honestly.",
+  "Delete only proven-unused files; name-only audit is not proof (presets likely loaded dynamically).",
+  "Ask before every ship. Reply simple Bangla, short, honest.",
+  "cinematic-photo-edit paused at task 3 (his eye check of cin1 pending); drafts and share links still live."
+ ],
+ "plan": "WHAT: polish pass on video_generator (dev only). WHY: Sajib wants it prettier, more detailed, free of garbage, and nothing broken. HOW: (1) read-only first: check on dev to see the CI failure, repo_search for dynamic loaders before calling anything garbage (earlier name-only audit flagged presets/*.json, which src/presets.ts probably loads, so name-only is NOT proof). (2) delete only what is proven unused, one commit, check:true. (3) docs polish without changing logic: README outdated, CAPABILITIES long. Keep tool text small (budget.test.ts). Never touch main; ask before ship. Parallel lanes: independent reads/searches run in one batch (no sub-agent tool available here). Previous project cinematic-photo-edit is paused at task 3, unchanged."
+}
