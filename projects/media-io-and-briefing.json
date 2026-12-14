@@ -4,7 +4,7 @@
  "goal": "Sajib uploads a big video the easy way from his phone, Claude takes it, edits it and gives back a tap-to-download link; and Claude never again needs to be told what MCP tools and powers exist.",
  "status": "active",
  "created": "2026-12-14T07:02:31.296Z",
- "updated": "2026-12-14T09:39:34.247Z",
+ "updated": "2026-12-14T09:39:37.627Z",
  "tasks": [
   {
    "id": 1,
@@ -55,10 +55,9 @@
  "decisions": [
   "Upload way = Drive link import (A). Runner downloads once into a media draft the engine names itself; C (own upload page) only if A annoys him."
  ],
- "next": "Ask Sajib to ship (bitrate cap). Then task 7: result wait_seconds + frame sheet inside effect windows.",
+ "next": "Task 7: edit_media result wait_seconds + frame sheet inside effect windows. Task 2: fresh-chat load test, fix POWERS.md.",
  "last_sha": "64c53fca4d5849659417b4b907f59ca91450bfdb",
  "log": [
-  "12-14T07:47 auto: commit e9567b3 to dev: media-io-and-briefing task 2: POWERS.md + project_resume shows it",
   "12-14T07:48 Task 2 built: POWERS.md + powersText in project-tools.ts, commit e9567b3, check PASS; live test after ship",
   "12-14T07:50 auto: commit ab35412 to dev: media-io-and-briefing task 3: edit_media import from a Drive link (tool, runner,",
   "12-14T07:51 Task 3 code committed ab35412 (edit_media import, edit_job do_import, media_fetch create, workflow gdown step, tests); check PASS; runner test next",
@@ -97,7 +96,8 @@
   "12-14T09:17 Final 3dc6adbd failed (upload 422, ~100 Mbps). 20M cap committed on dev; rerun 8e3f0b6a2d9c4175b0a1c7e59d4f2a36 running.",
   "12-14T09:28 auto: commit 64c53fc to dev: media-io task 6 docs: big-file test results\n\nCo-Authored-By: Claude Sonnet 5.5 <",
   "12-14T09:28 Task 6 done; 20M cap (689bd9f) on dev, not shipped. Test share and big draft deleted.",
-  "12-14T09:39 auto: ship dev -> main 4d2fb36"
+  "12-14T09:39 auto: ship dev -> main 4d2fb36",
+  "12-14T09:39 Shipped 4d2fb36 (bitrate cap, big_seed, docs). main now matches dev apart from state."
  ],
  "notes": [
   "Sajib: GitHub page upload is too much hassle; wants: upload big video once (Drive link), Claude takes it, edits like CapCut, gives results as a tap link. Public is fine, no personal videos.",
