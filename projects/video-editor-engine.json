@@ -4,7 +4,7 @@
  "goal": "Sajib uploads his own photos/videos and tells Claude what to edit. Claude is the brain: it writes a small edit plan (timeline JSON); the engine (ffmpeg + HTML motion graphics on GitHub runners) runs it like CapCut / After Effects / Alight Motion. Preview first, then final render; small changes only touch the part asked.",
  "status": "active",
  "created": "2026-12-13T18:43:56.884Z",
- "updated": "2026-12-14T05:24:45.252Z",
+ "updated": "2026-12-14T05:26:28.570Z",
  "tasks": [
   {
    "id": 1,
@@ -119,7 +119,7 @@
   {
    "id": 23,
    "title": "Parallax: inpaint the hole behind the cutout (OpenCV) to remove the ghost; maybe bake rembg into the render image",
-   "status": "todo"
+   "status": "doing"
   }
  ],
  "decisions": [
@@ -134,8 +134,8 @@
   "Task 21: edit jobs take payload.pre steps (parallax, edit, join, overlay); plan fx already ran through edit_run. Tested e2e on dev (run 49216909526).",
   "Words mapping = payload pre step 'words' (edit_run.py --words-only); overlay html takes __WORDS__."
  ],
- "next": "Task 23: inpaint the hole behind the parallax cutout (OpenCV; check it is in the render image first). Then 16, 17 (docs + 'video-editing' skill in skills.ts with pre/words steps), 19 ship.",
- "last_sha": "3f7c2ed03debc2ebd008f9888866e9f4552431c5",
+ "next": "Task 23: scripts/photo_parallax.py fill hole (numpy+PIL), scripts/test_fill.py; then 17 (skills.ts video-editing), 19 ship. Read all rule files first (done 2026-12-14).",
+ "last_sha": "996259c41130e15c42983509f85540e6ccaaa2a3",
  "log": [
   "12-14T03:56 auto: run_command 060b893a: set -e",
   "12-14T03:58 auto: commit 16fd22c to dev: video-editor-engine task 12: plan fx (punch, shake, glitch) as ffmpeg filters in",
