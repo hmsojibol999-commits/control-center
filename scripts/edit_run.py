@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
 """Edit executor v1 (project video-editor-engine, tasks 5-6). Runs in the render image (ffmpeg, fontconfig).
 
-Usage: edit_run.py PLAN.json MEDIADIR OUT.mp4 [--preview] [--dry]
+Usage: edit_run.py PLAN.json MEDIADIR OUT.mp4 [--preview] [--dry] [--words TRANSCRIPT.json --words-src KEY --words-out WORDS.json [--words-only]]
   --preview  half size, fast encode (for checking), --dry  only write and print the ffmpeg filter script.
+  --words    map the words of a transcript.json (media_transcribe.py) from SOURCE seconds of media key KEY to OUTPUT seconds of this plan
+             (trims, speed, joins) and write [{"text","start","end"}] to --words-out: ready as the word list of FX.kinetic.
+             A word is kept when its middle lies inside a clip's in..out. --words-only stops after that (no render; OUT is not written).
+             Map with the plan WITHOUT overlays (the overlay is made from the mapped words, then added to the plan).
 
 PLAN (v1):
 {"v":1, "size":[1080,1920], "fps":30,
@@ -91,7 +95,7 @@ def wrap_text(text, fsize, width):
     return "\n".join(lines)
 
 
-def build(plan, mediadir, preview, tmp):
+def build(plan, mediadir, preview, tmp, info=None):
     if plan.get("v") != 1:
         die("v must be 1")
     size = plan.get("size", [1080, 1920])
@@ -293,7 +297,31 @@ def build(plan, mediadir, preview, tmp):
     chains.append(f"[{alabel}]loudnorm=I=-16:TP=-1.5:LRA=11[aout]")
     tail = "scale=trunc(iw/4)*2:trunc(ih/4)*2," if preview else ""
     chains.append(f"[{vlabel}]{tail}format=yuv420p[vout]")
+    if info is not None:
+        info.update(clip_map=clip_map, starts=starts, total=total)
     return inputs, ";\n".join(chains), total, fps
+
+
+def map_words(transcript, src, clip_map, starts, total):
+    """Transcript words (SOURCE seconds) -> [{text,start,end}] in OUTPUT seconds, through trims, speed and joins."""
+    try:
+        data = json.loads(Path(transcript).read_text(encoding="utf-8"))
+        words = [w for seg in data["segments"] for w in seg["words"] if w.get("w")]
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        die(f"cannot read transcript words: {error}")
+    out = []
+    for w in words:
+        s, e = float(w["s"]), float(w["e"])
+        mid = (s + e) / 2
+        for cm, st in zip(clip_map, starts):
+            if cm is None or cm[0] != src or not cm[1] <= mid <= cm[2]:
+                continue
+            a, b = max(s, cm[1]), min(e, cm[2])
+            start, end = st + (a - cm[1]) / cm[3], st + (b - cm[1]) / cm[3]
+            if start < total:
+                out.append({"text": w["w"], "start": round(start, 3), "end": round(min(end, total), 3)})
+    out.sort(key=lambda x: x["start"])
+    return out
 
 
 def main():
@@ -303,13 +331,26 @@ def main():
     ap.add_argument("out")
     ap.add_argument("--preview", action="store_true")
     ap.add_argument("--dry", action="store_true")
+    ap.add_argument("--words")
+    ap.add_argument("--words-src", default="a")
+    ap.add_argument("--words-out")
+    ap.add_argument("--words-only", action="store_true")
     args = ap.parse_args()
     try:
         plan = json.loads(Path(args.plan).read_text(encoding="utf-8"))
     except (OSError, ValueError) as error:
         die(f"cannot read plan: {error}")
     with tempfile.TemporaryDirectory() as tmp:
-        inputs, graph, total, fps = build(plan, args.mediadir, args.preview, tmp)
+        info = {}
+        inputs, graph, total, fps = build(plan, args.mediadir, args.preview, tmp, info)
+        if args.words:
+            if not args.words_out:
+                die("--words needs --words-out")
+            mapped = map_words(args.words, args.words_src, info["clip_map"], info["starts"], total)
+            Path(args.words_out).write_text(json.dumps(mapped, ensure_ascii=False), encoding="utf-8")
+            print(f"mapped {len(mapped)} words into {Path(args.words_out).name} (output seconds, edit is {total:.2f}s)")
+            if args.words_only:
+                return
         script = Path(tmp) / "graph.txt"
         script.write_text(graph, encoding="utf-8")
         quality = ["-preset", "veryfast", "-crf", "28"] if args.preview else ["-preset", "medium", "-crf", "18"]

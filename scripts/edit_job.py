@@ -10,6 +10,8 @@ Env: MODE (probe | transcribe | render), MEDIA_ID, JOB_ID (32 hex), PAYLOAD (jso
       {"type":"edit","out":"ea.mp4","plan":{...}}                                                    an edit_run plan -> clip (plan fx punch/shake/glitch live here)
       {"type":"join","a":"ea.mp4","b":"eb.mp4","out":"ab.mp4","name":"crosswarp","dur":0.8,"ease":"inOut"}   GL transition between two clips of the same size and fps
       {"type":"overlay","out":"k.webm","size":"1080x1920","html":"<seek(t) page>"}                   alpha overlay (FX.kinetic etc.)
+      {"type":"words","out":"w1.json","plan":{...},"transcript":"result-<job>-transcript.json","src":"a"}      transcript words -> OUTPUT seconds of that plan (plan WITHOUT overlays)
+    An overlay html may hold the text __WORDS__ (e.g. const W=__WORDS__;) and then needs "words":"w1.json": the mapped words are put in its place.
     An out name must be new (nothing is overwritten). In preview, sizes are halved so all parts match.
 All results are put into the PRIVATE draft release MEDIA_ID as result-<JOB_ID>-<name> files; the last one is
 result-<JOB_ID>-status.json (its presence means the job finished). Nothing about the media is printed:
@@ -94,7 +96,7 @@ def size_arg(value, preview):
 
 
 def last_line(r):
-    lines = [x for x in r.stdout.strip().splitlines() if x.startswith("wrote")]
+    lines = [x for x in r.stdout.strip().splitlines() if x.startswith(("wrote", "mapped"))]
     return lines[-1] if lines else ""
 
 
@@ -106,10 +108,10 @@ def run_pre(steps, preview):
         raise RuntimeError("payload.pre must be a list of at most 12 steps")
     log = []
     for i, s in enumerate(steps):
-        if not isinstance(s, dict) or s.get("type") not in {"parallax", "edit", "join", "overlay"}:
-            raise RuntimeError(f"pre step {i + 1}: type must be parallax, edit, join or overlay")
+        if not isinstance(s, dict) or s.get("type") not in {"parallax", "edit", "join", "overlay", "words"}:
+            raise RuntimeError(f"pre step {i + 1}: type must be parallax, edit, join, overlay or words")
         kind = s["type"]
-        out = media_name(s.get("out"), f"pre step {i + 1} out", ".webm" if kind == "overlay" else ".mp4")
+        out = media_name(s.get("out"), f"pre step {i + 1} out", {"overlay": ".webm", "words": ".json"}.get(kind, ".mp4"))
         if (MEDIA / out).exists():
             raise RuntimeError(f"pre step {i + 1}: out name {out!r} is already used")
         target = (MEDIA / out).resolve()
@@ -128,6 +130,15 @@ def run_pre(steps, preview):
                 raise RuntimeError(f"pre step {i + 1}: plan must be an object")
             Path(f"{tmp}.json").write_text(json.dumps(s["plan"], ensure_ascii=False), encoding="utf-8")
             r = run([PY, "scripts/edit_run.py", f"{tmp}.json", MEDIA.resolve(), target] + (["--preview"] if preview else []))
+        elif kind == "words":
+            if not isinstance(s.get("plan"), dict):
+                raise RuntimeError(f"pre step {i + 1}: plan must be an object")
+            tr, src = need(media_name(s.get("transcript"), "transcript", ".json")), str(s.get("src", "a"))
+            if not re.fullmatch(r"[A-Za-z0-9_]{1,20}", src):
+                raise RuntimeError(f"pre step {i + 1}: bad src key")
+            Path(f"{tmp}.json").write_text(json.dumps(s["plan"], ensure_ascii=False), encoding="utf-8")
+            r = run([PY, "scripts/edit_run.py", f"{tmp}.json", MEDIA.resolve(), f"{tmp}.mp4", "--words", tr, "--words-src", src,
+                     "--words-out", target, "--words-only"])
         elif kind == "join":
             a, b = need(media_name(s.get("a"), "a", ".mp4")), need(media_name(s.get("b"), "b", ".mp4"))
             name, ease = str(s.get("name", "crosswarp")), str(s.get("ease", "linear"))
@@ -138,6 +149,9 @@ def run_pre(steps, preview):
             html = s.get("html")
             if not isinstance(html, str) or not 20 <= len(html) <= 20000:
                 raise RuntimeError(f"pre step {i + 1}: html must be a text of 20 to 20000 characters")
+            if "__WORDS__" in html:
+                wf = need(media_name(s.get("words"), "words", ".json"))
+                html = html.replace("__WORDS__", wf.read_text(encoding="utf-8").replace("</", "<\\/"))
             Path(f"{tmp}.html").write_text(html, encoding="utf-8")
             r = run([PY, "scripts/overlay_render.py", f"{tmp}.html", target, "--size", size_arg(s.get("size"), preview), "--fps", "30"])
         log.append(f"pre {i + 1} {kind}: {last_line(r) or out}")
