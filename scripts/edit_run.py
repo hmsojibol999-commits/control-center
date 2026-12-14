@@ -15,7 +15,8 @@ PLAN (v1):
  "grade":{"brightness":0.0, "contrast":1.0, "saturation":1.0, "gamma":1.0},
  "texts":[{"at":1.0, "dur":2.0, "text":"Hello", "pos":"bottom|center|top", "size":64, "color":"#ffffff", "bg":"#00000099"}],
  "subs":{"pos":"bottom", "lines":[{"src":"a", "s":1.2, "e":3.0, "text":"..."}]},     lines in SOURCE seconds (made by subs_from_transcript.py)
- "music":{"src":"m", "vol":0.2, "duck":true}}
+ "music":{"src":"m", "vol":0.2, "duck":true},
+ "overlays":[{"src":"o", "at":0.5}]}                                  o = alpha .webm from overlay_render.py, drawn over the whole edit from second `at`
 Times: in/out are seconds of the SOURCE, at/dur are seconds of the OUTPUT. A bad plan stops with 'plan error: ...'.
 """
 import argparse
@@ -250,6 +251,19 @@ def build(plan, mediadir, preview, tmp):
         else:
             chains.append(f"[{alabel}][mus]amix=inputs=2:duration=first:normalize=0[amix]")
         alabel = "amix"
+
+    for k, o in enumerate(plan.get("overlays") or []):  # alpha videos made by overlay_render.py
+        if o.get("src") not in files or not files[o["src"]]["video"]:
+            die(f"overlay {k + 1}: src must be a media key of an alpha video (.webm or .mov)")
+        at = num(o.get("at"), f"overlay {k + 1} at", 0, total, 0)
+        oi = inputs.count("-i")
+        opath = files[o["src"]]["path"]
+        if opath.suffix.lower() == ".webm":  # the native VP9 decoder drops alpha
+            inputs += ["-c:v", "libvpx-vp9"]
+        inputs += ["-i", str(opath)]
+        chains.append(f"[{oi}:v]format=yuva420p,fps={fps},scale={W}:{H},setpts=PTS-STARTPTS+{at:.3f}/TB[ov{k}]")
+        chains.append(f"[{vlabel}][ov{k}]overlay=eof_action=pass:format=auto[vov{k}]")
+        vlabel = f"vov{k}"
 
     chains.append(f"[{alabel}]loudnorm=I=-16:TP=-1.5:LRA=11[aout]")
     tail = "scale=trunc(iw/4)*2:trunc(ih/4)*2," if preview else ""
