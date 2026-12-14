@@ -3,7 +3,7 @@
 // Pure checks live in src/edit-flow.ts. Claude's guide: list_toolbox topic "skill:video-editing".
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
-import { JOB_ID_RE, MEDIA_ID_RE, checkStart, resultFiles } from "../src/edit-flow.js";
+import { JOB_ID_RE, checkImport, checkStart, newMediaId, pickMedia, resultFiles } from "../src/edit-flow.js";
 import { ok, fail, gh, ghJson, defRef, type RepoEnv } from "./repo-tools.js";
 
 type Asset = { id: number; name: string; url: string; size: number };
@@ -18,36 +18,44 @@ export function registerEditTool(
   server: McpServer, env: RepoEnv,
   readAsset: (apiUrl: string) => Promise<Uint8Array>, toBase64: (bytes: Uint8Array) => string,
 ): void {
-  async function drafts(): Promise<Release[]> {
+  async function mediaReleases(): Promise<Release[]> {
     const found: Release[] = [];
     for (let page = 1; page <= 5; page++) {
       const batch = await ghJson<Release[]>(env, `/releases?per_page=100&page=${page}`);
-      found.push(...batch.filter((r) => r.draft && r.tag_name.startsWith("media-")));
+      found.push(...batch.filter((r) => r.tag_name.startsWith("media-")));
       if (batch.length < 100) break;
     }
     return found;
   }
   async function draft(mediaId: string): Promise<Release> {
-    if (!MEDIA_ID_RE.test(mediaId)) throw new Error("media_id must look like media-261213-ab12cd34ef56.");
-    const rel = (await drafts()).find((r) => r.tag_name === mediaId);
-    if (!rel) throw new Error(`No draft ${mediaId} (deleted or wrong id).`);
-    return rel;
+    return pickMedia(await mediaReleases(), mediaId);
   }
   const readText = async (asset: Asset) => new TextDecoder().decode(await readAsset(asset.url));
 
   server.registerTool("edit_media", {
-    description: "Edit the user's own photos/videos (private draft from termux_upload.sh). Read skill:video-editing first. action: list|start|result|delete.",
+    description: "Edit the user's own photos/videos (private draft). Read skill:video-editing first. action: list|import|start|result|delete. import: payload {url: Drive link, name}.",
     inputSchema: { action: z.string(), mode: z.string().optional(), media_id: z.string().optional(), id: z.string().optional(), payload: z.string().max(60_000).optional() },
   }, async (args) => {
     try {
       if (args.action === "list") {
-        const all = await drafts();
-        if (!all.length) return ok("No media drafts. The user uploads with termux_upload.sh in Termux.");
+        const all = await mediaReleases();
+        if (!all.length) return ok("No media drafts. Import a Drive link: edit_media import (or Termux: termux_upload.sh).");
         return ok(all.map((r) => {
           const media = r.assets.filter((a) => !a.name.startsWith("result-"));
           const days = (Date.now() - Date.parse(r.created_at)) / 86_400_000;
-          return `${r.tag_name}: ${media.map((a) => `${a.name} (${(a.size / 1e6).toFixed(1)} MB)`).join(", ") || "no files"}; ${r.assets.length - media.length} result files; ${days.toFixed(1)} days old`;
+          return `${r.tag_name}: ${media.map((a) => `${a.name} (${(a.size / 1e6).toFixed(1)} MB)`).join(", ") || "no files"}; ${r.assets.length - media.length} result files; ${days.toFixed(1)} days old${r.draft ? "" : " [PUBLISHED: public]"}`;
         }).join("\n"));
+      }
+      if (args.action === "import") {
+        const req = checkImport(args.payload);
+        const mediaId = newMediaId(new Date(), crypto.randomUUID().replaceAll("-", ""));
+        const id = crypto.randomUUID().replaceAll("-", "");
+        const ref = defRef(env);
+        await gh(env, "/actions/workflows/edit-media.yml/dispatches", {
+          method: "POST",
+          body: JSON.stringify({ ref, inputs: { job_id: id, mode: "import", media_id: mediaId, payload: JSON.stringify(req), ref } }),
+        });
+        return ok(JSON.stringify({ status: "started", id, media_id: mediaId, hint: "The runner downloads the link into a new private draft. Then call edit_media result with this media_id and id (the draft shows up when the job ends). Then probe." }));
       }
       if (args.action === "start") {
         const req = checkStart(args);
@@ -88,10 +96,11 @@ export function registerEditTool(
       }
       if (args.action === "delete") {
         const rel = await draft(args.media_id ?? "");
+        if (!rel.draft) throw new Error(`${rel.tag_name} is a published (public) release; delete it on the GitHub releases page.`);
         await gh(env, `/releases/${rel.id}`, { method: "DELETE" });
         return ok(`Deleted ${rel.tag_name} with its media and results.`);
       }
-      throw new Error("action must be list, start, result or delete.");
+      throw new Error("action must be list, import, start, result or delete.");
     } catch (error) {
       return fail(error);
     }

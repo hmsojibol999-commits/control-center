@@ -23,3 +23,14 @@ These lines are sure future projects. Claude's own weaknesses go to `WEAK_POINTS
 - 2026-12-14: `gl_join.py` prints `blocked: http://render.local/lib/gsap.js` on every join (transition still rendered, 24 frames); cause not checked. Hurts: noise, and unclear whether a lib is missing.
 - 2026-12-14: `analyze_media` tool cannot check an edit result that stays in the private draft (needs a render job_id or public url); local `analyze_media.py` in the render image lacks `ai_edge_litert`, so no sound tags. Hurts: edit results get only measurements, no sound-event check.
 - 2026-12-14: run_command fails at 'Publish output' (HTTP 400 Bad Content-Length) when the command prints nothing, although the commit is pushed. Looks like a failed run but is not.
+- 2026-12-14: subtitle (subs) font has no Latin glyphs: a line with English words showed boxes, only the Bangla part drew (real clip test t3). Hurts: mixed Bangla+English captions. Texts (drawtext) Bangla drew fine.
+- 2026-12-14: skill:video-editing lists fx power without per-type ranges (punch 0.01-0.5, shake 1-80, glitch 1-40); two plan errors came from it. Hurts: wasted jobs.
+
+## Found during media-io-and-briefing (2026-12-14; full list in `MEDIA_IO_PROBLEMS.md`)
+
+- 2026-12-14: no import by link: a big video from the phone has no easy way into the engine (chat attach cannot reach the MCP; GitHub release upload is too many steps). Planned: `edit_media` mode import from a Drive link (task 3).
+- 2026-12-14: `edit_media` picks the first draft when two share a tag and cannot see Published media releases; no release-list tool. Hurts: wrong or missing file (task 4).
+- 2026-12-14: edit results stay in a private draft: no phone tap link, only Termux or a GitHub login. Hurts: Sajib cannot get the final video easily (task 5).
+- 2026-12-14: `edit_media` result has no wait: Sajib must type 'dekho' after each job (task 7).
+- 2026-12-14: no powers briefing: every new chat the agent has to find deferred tools by `tool_search` tries. Hurts: tokens and Sajib's patience (task 2, POWERS.md).
+- 2026-12-14: edit frame sheet samples fixed times, so shake/glitch windows and crosswarp mid-blend can be missed (task 7).
