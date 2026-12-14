@@ -4,7 +4,7 @@
  "goal": "All three phases of EDIT_UPGRADE_PLAN.md in the edit engine, each tested with self-made media; ship when tests pass; tests that need Sajib's real photo/video are listed and left for the end.",
  "status": "active",
  "created": "2026-12-14T15:18:24.348Z",
- "updated": "2026-12-14T15:20:49.722Z",
+ "updated": "2026-12-14T15:23:34.430Z",
  "tasks": [
   {
    "id": 1,
@@ -19,12 +19,12 @@
   {
    "id": 3,
    "title": "edit_auto.py autocut/beatsync/rmbg + edit_job pre steps (phase 3)",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 4,
    "title": "test_capcut.py in render image: all pass, frame sheet looked at",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 5,
@@ -37,9 +37,11 @@
    "status": "todo"
   }
  ],
- "decisions": [],
- "next": "edit_fx.py clip powers (phase 1 + speed ramp) wired into edit_run.py",
- "last_sha": "5aed7e9bd1ef5aa90466a53c60df13dd0322eccc",
+ "decisions": [
+  "ff76ce1 verified: typecheck+build+test PASS; media tests not run yet"
+ ],
+ "next": "Write scripts/test_capcut.py, run in render image :dev via run_command",
+ "last_sha": "ff76ce1ba43ddd47843fb7b35d1ca3e6c83a3120",
  "log": [
   "12-14T15:20 auto: commit ff76ce1 to dev: capcut: edit_fx (clip powers, layers, sfx, text styles), edit_auto (autocut, bea"
  ],
@@ -47,5 +49,6 @@
   "Sajib 12-14 21:17: YES, do the whole CapCut project (all phases). Tests needing his real photo/video: keep for the end, list them. Do all self-made tests without waiting. If tests pass, merge (ship approved for this project).",
   "Reply simple Bangla (he writes Latin letters), short, honest."
  ],
- "plan": "WHAT/HOW:\nA) new scripts/edit_fx.py used by edit_run.py. Clip fields: reverse, freeze{at,dur}, rotate 90/180/270, flip h/v/hv, crop [x0,y0,x1,y1], fit 'blur', filter preset, lut (.cube), denoise, stabilize (deshake), ramp [speeds]. Top: layers[] (PiP, split screen via box, chroma key, mask circle/rounded, blend mode, keyframes x/y/scale/opacity, layer audio), sfx[], text style presets.\nB) new scripts/edit_auto.py + edit_job pre steps: autocut (silence), beatsync (cut on music beats), rmbg (video background removal to alpha webm).\nC) scripts/test_capcut.py: ffmpeg-made media, each power measured + frame sheet looked at, inside render image.\nD) short skill text for agents, CAPABILITIES (only proven), ship.\nWHY: Sajib wants CapCut-like powers and fast editing. Real-media checks go to the end (PENDING_REAL_TESTS in CAPABILITIES C)."
+ "plan": "WHAT/HOW:\nA) new scripts/edit_fx.py used by edit_run.py. Clip fields: reverse, freeze{at,dur}, rotate 90/180/270, flip h/v/hv, crop [x0,y0,x1,y1], fit 'blur', filter preset, lut (.cube), denoise, stabilize (deshake), ramp [speeds]. Top: layers[] (PiP, split screen via box, chroma key, mask circle/rounded, blend mode, keyframes x/y/scale/opacity, layer audio), sfx[], text style presets.\nB) new scripts/edit_auto.py + edit_job pre steps: autocut (silence), beatsync (cut on music beats), rmbg (video background removal to alpha webm).\nC) scripts/test_capcut.py: ffmpeg-made media, each power measured + frame sheet looked at, inside render image.\nD) short skill text for agents, CAPABILITIES (only proven), ship.\nWHY: Sajib wants CapCut-like powers and fast editing. Real-media checks go to the end (PENDING_REAL_TESTS in CAPABILITIES C).",
+ "report": "done: code for edit_fx.py, edit_auto.py, wiring (commit ff76ce1). verified: typecheck/build/test PASS. left: media tests, skill text + CAPABILITIES, ship. not verified: every new power on real or test media."
 }
