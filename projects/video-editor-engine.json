@@ -4,7 +4,7 @@
  "goal": "Sajib uploads his own photos/videos and tells Claude what to edit. Claude is the brain: it writes a small edit plan (timeline JSON); the engine (ffmpeg + HTML motion graphics on GitHub runners) runs it like CapCut / After Effects / Alight Motion. Preview first, then final render; small changes only touch the part asked.",
  "status": "active",
  "created": "2026-12-13T18:43:56.884Z",
- "updated": "2026-12-14T06:56:07.871Z",
+ "updated": "2026-12-14T06:56:40.955Z",
  "tasks": [
   {
    "id": 1,
@@ -139,7 +139,6 @@
  "next": "Ask Sajib: upload a photo for parallax test; or fix subs Latin font; then overlay/kinetic test and music mix. Delete draft media-test1 when he says.",
  "last_sha": "d64abdf4de314719c22d4da26a6374faba517325",
  "log": [
-  "12-14T04:37 auto: commit a2e6a7d to dev: video-editor-engine task 14: photo_parallax.py (rembg cutout + differential zoom",
   "12-14T04:38 auto: run_command 5826c453: set -e",
   "12-14T04:39 auto: commit fdfc54b to dev: test_parallax.sh: use a photo that exists (opencv messi5.jpg), curl -f",
   "12-14T04:39 auto: run_command ac452862: set -e",
@@ -178,7 +177,8 @@
   "12-14T06:34 t3 Bangla text/subs ok, Latin glyphs in subs = boxes. t4 trim/zoom/speed/fade/grade ok. t5 join chain started.",
   "12-14T06:37 auto: commit d64abdf to dev: video-editor-engine task 10: real phone clip tests (GAPS, WEAK_POINTS, CAPABILIT",
   "12-14T06:37 Task 10 partly proven on real clip; docs committed d64abdf (dev, not shipped).",
-  "12-14T06:56 auto: run_command 5e43629d: curl -s \"https://api.github.com/repos/hmsojibol999-commits/video_generator/releases?per_page=30\" | p"
+  "12-14T06:56 auto: run_command 5e43629d: curl -s \"https://api.github.com/repos/hmsojibol999-commits/video_generator/releases?per_page=30\" | p",
+  "12-14T06:56 auto: run_command 31639bcb: sleep 5; curl -s -H \"Accept: application/vnd.github+json\" \"https://api.github.com/repos/hmsojibol999"
  ],
  "notes": [
   "Sajib: upload photos/videos; Claude edits like CapCut / After Effects / Alight Motion. Claude = brain, engine = hands.",
