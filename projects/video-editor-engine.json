@@ -4,7 +4,7 @@
  "goal": "Sajib uploads his own photos/videos and tells Claude what to edit. Claude is the brain: it writes a small edit plan (timeline JSON); the engine (ffmpeg + HTML motion graphics on GitHub runners) runs it like CapCut / After Effects / Alight Motion. Preview first, then final render; small changes only touch the part asked.",
  "status": "active",
  "created": "2026-12-13T18:43:56.884Z",
- "updated": "2026-12-14T04:57:55.304Z",
+ "updated": "2026-12-14T04:58:02.147Z",
  "tasks": [
   {
    "id": 1,
@@ -134,7 +134,6 @@
  "next": "Run scripts/test_motion30.sh in render image :dev (run_command, setup none), read result + motion30_sheet.jpg, then record in CAPABILITIES A and mark 15 done.",
  "last_sha": "b6f28e8f9ff124a110c214563a6feac880d528a8",
  "log": [
-  "12-14T03:15 auto: commit 7bea937 to dev: test_edit_pipeline.sh: repeatable end-to-end test of probe/transcribe/subs/edit",
   "12-14T03:15 auto: run_command 99dd7351: set -e",
   "12-14T03:17 auto: commit 5b5172a to dev: video-editor-engine: edit-media.yml workflow + edit_job.py (probe/transcribe/ren",
   "12-14T03:17 auto: commit d32bbeb to dev: edit-media-test.yml: end-to-end test (seed draft, probe, render, transcribe, rea",
@@ -173,7 +172,8 @@
   "12-14T04:39 auto: run_command ac452862: set -e",
   "12-14T04:41 auto: commit 6ffbc8d to dev: CAPABILITIES/GAPS: photo parallax tested (task 14)",
   "12-14T04:57 auto: commit b6f28e8 to dev: video-editor-engine task 15: test_motion30.sh (30 s test edit with motion graphi",
-  "12-14T04:57 task 15: scripts/test_motion30.sh committed b6f28e8, run pending"
+  "12-14T04:57 task 15: scripts/test_motion30.sh committed b6f28e8, run pending",
+  "12-14T04:58 auto: run_command f9f4fcc0: set -e"
  ],
  "notes": [
   "Sajib: wants to upload photos/videos; Claude edits like CapCut / After Effects / Alight Motion. Claude = brain, engine = hands.",
