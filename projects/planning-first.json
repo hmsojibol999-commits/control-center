@@ -4,7 +4,7 @@
  "goal": "Planning is saved BEFORE work starts: every new project begins in a 'planning' stage, survives a new session, and moves to 'active' only after Sajib says yes. Also write the CapCut gap plan for the edit engine.",
  "status": "active",
  "created": "2026-12-14T15:03:09.876Z",
- "updated": "2026-12-14T15:06:35.462Z",
+ "updated": "2026-12-14T15:07:59.855Z",
  "tasks": [
   {
    "id": 1,
@@ -34,7 +34,8 @@
   "12-14T15:03 auto: commit 75546f3 to dev: planning stage: project_start saves 'planning', work starts only after the user'",
   "12-14T15:04 auto: commit 2300261 to dev: planning stage: shorten tool text to fit the budget",
   "12-14T15:05 auto: run_command 44ca3ea4: npm ci --no-audit --no-fund >/dev/null 2>&1",
-  "12-14T15:06 auto: run_command c77ca09c: npm ci --no-audit --no-fund >/dev/null 2>&1"
+  "12-14T15:06 auto: run_command c77ca09c: npm ci --no-audit --no-fund >/dev/null 2>&1",
+  "12-14T15:07 auto: commit 5aed7e9 to dev: planning: activate sets NEXT to the first open task; EDIT_UPGRADE_PLAN.md (CapCu"
  ],
  "notes": [
   "Sajib 12-14: from now planning is written down first, project starts after; new session must see it.",
