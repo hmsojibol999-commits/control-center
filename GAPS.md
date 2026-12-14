@@ -23,3 +23,5 @@ These lines are sure future projects. Claude's own weaknesses go to `WEAK_POINTS
 - 2026-12-14: `gl_join.py` prints `blocked: http://render.local/lib/gsap.js` on every join (transition still rendered, 24 frames); cause not checked. Hurts: noise, and unclear whether a lib is missing.
 - 2026-12-14: `analyze_media` tool cannot check an edit result that stays in the private draft (needs a render job_id or public url); local `analyze_media.py` in the render image lacks `ai_edge_litert`, so no sound tags. Hurts: edit results get only measurements, no sound-event check.
 - 2026-12-14: run_command fails at 'Publish output' (HTTP 400 Bad Content-Length) when the command prints nothing, although the commit is pushed. Looks like a failed run but is not.
+- 2026-12-14: subtitle (subs) font has no Latin glyphs: a line with English words showed boxes, only the Bangla part drew (real clip test t3). Hurts: mixed Bangla+English captions. Texts (drawtext) Bangla drew fine.
+- 2026-12-14: skill:video-editing lists fx power without per-type ranges (punch 0.01-0.5, shake 1-80, glitch 1-40); two plan errors came from it. Hurts: wasted jobs.
