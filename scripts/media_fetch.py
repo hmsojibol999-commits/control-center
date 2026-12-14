@@ -18,6 +18,7 @@ import os
 import re
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 REPO = os.environ.get("GITHUB_REPOSITORY", "hmsojibol999-commits/video_generator")
@@ -109,6 +110,12 @@ def main():
             sys.exit(f"draft {mid} already exists")
         body = json.dumps({"tag_name": mid, "name": mid, "draft": True, "body": "user media, private draft, deleted after the edit"})
         curl(["-X", "POST", "-d", body, f"{API}/repos/{REPO}/releases"])
+        for _ in range(10):  # the release list can lag behind a new draft (seen 2026-12-14: 'no draft' right after create)
+            if any(r["tag_name"] == mid for r in media_drafts()):
+                break
+            time.sleep(3)
+        else:
+            sys.exit(f"draft {mid} was created but is not listed after 30 s")
         print(f"created {mid}")
     elif cmd == "cat" and len(sys.argv) == 4:
         release = find(sys.argv[2])
