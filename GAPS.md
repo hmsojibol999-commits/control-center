@@ -18,3 +18,4 @@ These lines are sure future projects. Claude's own weaknesses go to `WEAK_POINTS
 - 2026-12-13: after `ship` there is no tool to see when the Cloudflare deploy is live. `project_resume` right after ship (2 tries, about 1 min) still lacked the new PROFILE block, so it could not be verified in the same chat. Hurts: an agent cannot prove a shipped change works.
 - 2026-12-13: no seeded (seek-pure) scramble-text block. GSAP ScrambleText uses random letters, so the same t gives different text (test: 'doOX' vs 'doXO'); removed from the manifest. A seeded FX.scramble would fix it.
 - 2026-12-13: `run_command` with `commit_message` pushes the commit even when the command exits 1 (a failing test edit was committed, fixed in the next commit).
+- 2026-12-14: no helper maps transcript word times (SOURCE seconds) to OUTPUT seconds through the edit cuts for `FX.kinetic`; today the agent must compute it by hand (`edit_run.py` only does it for `subs`).

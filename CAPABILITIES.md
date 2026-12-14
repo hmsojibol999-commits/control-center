@@ -53,6 +53,9 @@ Rule for editing: put a line in A only after a real test (say how and when). Unt
 
 - Alpha overlay (test 2026-12-14, job 9ca339c9, render image): `python scripts/overlay_render.py page.html out.webm --size 540x960` renders a seek(t) page with transparent background to VP9 yuva420p (90 frames, 540x960, small page: 6.5 s). Alpha plane measured YMIN 0 / YMAX 255. `edit_run.py` plan `overlays:[{src,at}]` composites it over the edit (decoder libvpx-vp9 is forced for .webm; native one drops alpha). Frame sheet showed bar and dot over the video from 0.5 s. Not verified: 1080x1920 speed, long overlays, .mov, overlay over a real phone video.
 
+- Video effects in the edit plan (test 2026-12-14, `scripts/test_fx.sh`, render image :dev, testsrc2 540x960, 4 s): plan `fx:[{type:punch|shake|glitch,at,dur,power}]` runs as ffmpeg filters in `edit_run.py` (punch/shake = `scale eval=frame` + `crop`, glitch = `rgbashift` + `noise`). Same plan with and without fx: mean PSNR inside the three 0.5 s windows 16.3 / 15.4 / 19.8 dB, outside about 40.3 dB (re-encode alone). Frame sheet showed RGB split and noise in the glitch window; punch and shake were measured only, not judged by eye. Overlay FX (shake, push) cannot move the user's video: only these `fx` can. Not verified: real phone clip, 1080x1920 speed, several fx overlapping.
+- `FX.kinetic(el,t,words,{per,color,idle,pop,hold})` (test 2026-12-14, `scripts/test_kinetic.sh`): words pop in 3 at a time, the spoken word turns yellow; alpha YAVG 0 at 0.2 s (nothing) and 2.4-6.0 later; composited over testsrc2 with `edit_run.py` overlays. Word times must be OUTPUT seconds: no helper yet maps transcript SOURCE seconds through the cuts for it. Not verified: Bangla text, long captions that wrap.
+
 ## B. Documented by earlier work, not re-tested on 2026-12-13
 
 - `check_render`, `list_toolbox`, `list_presets`, sharded render workflow with fallback to the single-runner workflow.
