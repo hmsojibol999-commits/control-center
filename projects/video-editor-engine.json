@@ -4,7 +4,7 @@
  "goal": "Sajib uploads his own photos/videos and tells Claude what to edit. Claude is the brain: it writes a small edit plan (timeline JSON); the engine (ffmpeg + HTML motion graphics on GitHub runners) runs it like CapCut / After Effects / Alight Motion. Preview first, then final render; small changes only touch the part asked.",
  "status": "active",
  "created": "2026-12-13T18:43:56.884Z",
- "updated": "2026-12-14T05:26:54.011Z",
+ "updated": "2026-12-14T05:30:19.078Z",
  "tasks": [
   {
    "id": 1,
@@ -137,7 +137,6 @@
  "next": "Task 23: scripts/photo_parallax.py fill hole (numpy+PIL), scripts/test_fill.py; then 17 (skills.ts video-editing), 19 ship. Read all rule files first (done 2026-12-14).",
  "last_sha": "996259c41130e15c42983509f85540e6ccaaa2a3",
  "log": [
-  "12-14T03:58 auto: run_command 03135dd4: set -e",
   "12-14T03:59 auto: run_command b682e1bb: set -e",
   "12-14T04:00 auto: commit 8ea5572 to dev: test_fx.sh: compare mean PSNR inside vs outside fx windows (outside frames are n",
   "12-14T04:00 auto: run_command 8a4d52fa: set -e",
@@ -176,7 +175,8 @@
   "12-14T05:24 22 verified; WEAK_POINTS line job 3c31495ba34242cf8ce65c37c10df2ce; no render pending",
   "12-14T05:24 auto: run_command 34f17e9e: echo \"- 2026-12-14: run_command fails at 'Publish output' (HTTP 400 Bad Content-Length) when the com",
   "12-14T05:26 auto: commit c44794e to dev: video-editor-engine task 23: paint the subject out of the parallax background (n",
-  "12-14T05:26 auto: run_command a004a44e: set -e"
+  "12-14T05:26 auto: run_command a004a44e: set -e",
+  "12-14T05:30 auto: commit 54c08fb to dev: video-editor-engine task 17: video-editing skill with pre steps, docs for task 2"
  ],
  "notes": [
   "Sajib: wants to upload photos/videos; Claude edits like CapCut / After Effects / Alight Motion. Claude = brain, engine = hands.",
