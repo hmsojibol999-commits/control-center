@@ -4,7 +4,7 @@
  "goal": "Sajib uploads his own photos/videos and tells Claude what to edit. Claude is the brain: it writes a small edit plan (timeline JSON); the engine (ffmpeg + HTML motion graphics on GitHub runners) runs it like CapCut / After Effects / Alight Motion. Preview first, then final render; small changes only touch the part asked.",
  "status": "active",
  "created": "2026-12-13T18:43:56.884Z",
- "updated": "2026-12-14T03:37:52.438Z",
+ "updated": "2026-12-14T03:37:59.616Z",
  "tasks": [
   {
    "id": 1,
@@ -115,7 +115,6 @@
  "next": "Task 11: transparent HTML overlay (alpha) over user video with ffmpeg. First search repo for existing alpha/omit_background support in render_html.py; reuse, do not rewrite. Task 10 waits for a real phone clip from Sajib.",
  "last_sha": "0cf38e526b5115cdc9468cbf44feb187479f15fa",
  "log": [
-  "12-13T18:45 Sajib: do not ask, keep going, checkpoint as needed",
   "12-13T18:47 auto: commit 934c089 to dev: video-editor-engine: EDITOR_ARCHITECTURE.md design v1 + draft-release upload tes",
   "12-13T18:47 auto: commit 03415fb to dev: media-draft-test: also run on push to dev (new workflow files cannot be dispatch",
   "12-13T18:48 auto: commit fa228b9 to dev: media-draft-test: gh release create needs -R (no checkout in this job)",
@@ -154,7 +153,8 @@
   "12-14T03:32 auto: run_command d4ef15bc: set -e",
   "12-14T03:33 auto: commit 0cf38e5 to dev: CAPABILITIES: music ducking measured (filter level, not final mix)",
   "12-14T03:35 auto: run_command bf394756: set -e",
-  "12-14T03:37 auto: commit c3c06cb to dev: video-editor-engine task 11: overlay_render.py (alpha webm), overlays in edit_ru"
+  "12-14T03:37 auto: commit c3c06cb to dev: video-editor-engine task 11: overlay_render.py (alpha webm), overlays in edit_ru",
+  "12-14T03:37 auto: run_command 9ca339c9: set -e"
  ],
  "notes": [
   "Sajib: wants upload of photos/videos, Claude edits them like CapCut / After Effects / Alight Motion. Claude = brain, engine = hands.",
