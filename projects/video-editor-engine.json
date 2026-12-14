@@ -4,7 +4,7 @@
  "goal": "Sajib uploads his own photos/videos and tells Claude what to edit. Claude is the brain: it writes a small edit plan (timeline JSON); the engine (ffmpeg + HTML motion graphics on GitHub runners) runs it like CapCut / After Effects / Alight Motion. Preview first, then final render; small changes only touch the part asked.",
  "status": "active",
  "created": "2026-12-13T18:43:56.884Z",
- "updated": "2026-12-14T03:35:04.649Z",
+ "updated": "2026-12-14T03:36:40.275Z",
  "tasks": [
   {
    "id": 1,
@@ -49,17 +49,17 @@
   {
    "id": 9,
    "title": "Preview render (low-res) + analyze_media check + feedback loop: change only the asked part of the plan",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 10,
    "title": "Phase 1 real test: 1 phone clip + 2 photos edited end to end; measure time and tokens; report; user checkpoint",
-   "status": "todo"
+   "status": "blocked"
   },
   {
    "id": 11,
    "title": "Phase 2: transparent HTML overlay layer (alpha) composited over user video with ffmpeg; test",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 12,
@@ -112,7 +112,7 @@
   "Bangla: Whisper writes Devanagari (phonetic, good times); Claude rewrites into Bangla script. Upload via draft release works; media jobs need contents: write.",
   "Results of edit jobs stay in the PRIVATE draft (repo logs are public: never print media content). Subtitle times are SOURCE seconds, mapped through the cuts by edit_run.py. drawtext needs text_align=center (flag names)."
  ],
- "next": "Task 9: preview render + analyze_media check + feedback loop (change only the asked part of the plan). Check first what edit_media tool, edit_run.py --preview and the video-editing skill already cover; do not rewrite them.",
+ "next": "Task 11: transparent HTML overlay (alpha) over user video with ffmpeg. First search repo for existing alpha/omit_background support in render_html.py; reuse, do not rewrite. Task 10 waits for a real phone clip from Sajib.",
  "last_sha": "0cf38e526b5115cdc9468cbf44feb187479f15fa",
  "log": [
   "12-13T18:45 Sajib: do not ask, keep going, checkpoint as needed",
@@ -167,5 +167,5 @@
   "Own weakness: commands written without a dry check (gh -R, docker mount, text_align letters). Check before running."
  ],
  "plan": "WHAT: an editing engine inside the DocuVideo MCP. Before, videos were made from scratch (HTML animation). Now Sajib uploads his own photos/videos, says what he wants, and Claude edits them. Claude is the brain (plan), the engine is the hands (ffmpeg, Chromium overlays, Whisper, existing render tools).\n\nWHY: Sajib wants CapCut / After Effects / Alight Motion level editing driven by Claude, with big power. Claude cannot click a GUI, but it can write an exact edit plan and the engine can run it. This reuses verified powers: ffmpeg 6.1.1 in the render image, run_command, analyze_media (Whisper + measurements), render_html, gl-transitions, rembg, find_asset.\n\nHOW (flow): upload -> media probe (small summary: duration, cuts, key frames, transcript, loudness) -> Claude reads the summary (never raw video) and writes the timeline JSON -> executor runs it (ffmpeg for cut/speed/crop/color/audio, HTML overlay layer for motion graphics) -> low-res preview -> analyze_media check -> Sajib feedback -> only the asked part of the plan changes -> final render.\n\nPHASES: Phase 1 = upload + understand + basic edit (trim, join, speed, zoom, text, subtitles, music/SFX, preview). Phase 2 = motion graphics (transparent overlays, kinetic text, transitions, photo animation). Phase 3 (later) = color grading, speed ramp, beat sync, preset library.\n\nRISKS / NOT VERIFIED: (1) A phone file cannot reach the MCP today (GAPS); upload path is task 2 and overlaps WAITING item later-upload-and-web-testing. (2) video_generator repo is PUBLIC: never store Sajib's personal media or outputs there; Kaggle outputs are public for a day; run_command output can sit in a public release note. (3) Claude cannot watch video: it sees key frames, transcript and measurements only. (4) File size limits of Worker/Actions not verified. (5) Runner time: ffmpeg edits are fast, Chromium overlay frames are slower (about 0.5-1 s per frame measured). (6) Nothing is built yet; no claim of quality until tested.\n\nRULES: work on dev, check before ship, no sub-agents, no overwriting, small steps, checkpoint per chunk. Free tools only. Tool text stays small (budget.test.ts); long guidance goes to list_toolbox or docs. skills-addition project still has tasks 11-12 open; do not lose it.",
- "report": "DONE+TESTED: 1-8, 18, 20. Task 8: ducking works at filter level (job d4ef15bc: music -24.3 LUFS in speech vs -19.8 after, ~4.5 dB; raw not measured). Earlier test misled because loudnorm is last and normalizes the mix. CAPABILITIES updated (0cf38e5). e2e edit-media-test passed 2026-12-14. On dev, CI green: edit_media tool, video-editing skill. NOT VERIFIED: ducking with real music/video, edit_media live (not shipped), Termux on phone, files over 100 MB, real phone video (rotation, VFR), SFX use, ship to main (task 19), GAPS lines."
+ "report": "DONE+TESTED: 1-9, 18, 20. Task 9 (2026-12-14, job bf394756): --preview gives 270x480, 0.3 MB in 2 s vs final 540x960, 2.0 MB in 3 s (7.1 s test edit); probe summary + frame sheet returned; edit_media render mode already stores summary and frames in the private draft; skill says change only the asked part. analyze_media NOT used for draft files (private draft has no public url): media_probe measures loudness/silence instead. BLOCKED 10: needs a real phone clip from Sajib. NOT VERIFIED: edit_media tool live (not shipped), Termux on phone, files over 100 MB, real phone video, SFX use, ship (19), GAPS lines."
 }
