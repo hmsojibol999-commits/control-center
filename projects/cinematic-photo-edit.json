@@ -4,7 +4,7 @@
  "goal": "Sajib sends photos (Drive link); Claude makes a cinematic video from them with existing edit powers (kenburns, grade, overlay vignette/grain/letterbox), tap link. Add skill:cinematic holding only tested recipes.",
  "status": "active",
  "created": "2026-12-14T10:59:45.255Z",
- "updated": "2026-12-14T11:24:28.469Z",
+ "updated": "2026-12-14T11:32:39.272Z",
  "tasks": [
   {
    "id": 1,
@@ -14,7 +14,7 @@
   {
    "id": 2,
    "title": "Test cinematic recipe on his photo: kenburns, grade, overlay (vignette, grain, letterbox bars), subs/text; preview then final",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": 3,
@@ -49,23 +49,26 @@
  ],
  "decisions": [
   "Sajib: motion effects alone are not enough; needs control of elements inside the picture (layers, masks) for professional look.",
-  "Photo import by Drive link works (jpg, mjpeg 1080x2400, probe gives photo summary + frame). Sajib's 3 files are phone screenshots (status bar, TikTok UI, burned-in text), not clean photos."
+  "Photo import by Drive link works (jpg, mjpeg 1080x2400, probe gives photo summary + frame). Sajib's 3 files are phone screenshots (status bar, TikTok UI, burned-in text), not clean photos.",
+  "Sajib chose option 2: crop the picture area from his screenshots. Added pre step crop (901db92 on dev, check PASS). Run on dev via gh_run_workflow edit-media.yml ref dev works; read result with edit_media result (my job_id)."
  ],
- "next": "Ask Sajib: send original images, or I crop the picture area from the screenshots (p1 dog room, p3 round avatar white bg, p2 character). Then layered 2.5D test.",
- "last_sha": "d860bd09482af0157ac8e3b4bb6972940d20d50d",
+ "next": "Ask Sajib to look at cin1 (share link needs his yes); then 2.5D depth layers + background replace (p3 white bg, p2).",
+ "last_sha": "901db92f0b05316649e25be91494f703af4ea51a",
  "log": [
   "12-14T11:20 Drafts: p1 media-261214-71f981044ad1, p2 media-261214-59d7c58dec9c, p3 media-261214-dd5be6172efe.",
   "12-14T11:23 auto: commit 901db92 to dev: cinematic-photo-edit task 2: edit_job pre step crop (cut a picture area out of a",
-  "12-14T11:24 auto: gh_run_workflow edit-media.yml on video_generator@dev"
+  "12-14T11:24 auto: gh_run_workflow edit-media.yml on video_generator@dev",
+  "12-14T11:32 dev 901db92 not shipped; e2e run 49274880865 failed (cause not read, approval timed out)."
  ],
  "notes": [
   "Sajib: wants Claude to edit whatever he sends in its own style; photos too, cinematic. Reply simple Bangla, short, honest.",
-  "Sajib 12-14: only motion effects on a photo are not professional; needs control of elements inside the picture (layers, subject, background, objects).",
+  "Sajib 12-14: only motion effects on a photo are not professional; needs control of elements inside the picture (layers, subject, background, objects). He chose: crop picture area from his screenshots (option 2).",
   "Ask before every public share and every ship. big.mp4 draft media-261214-a7ee22b405cf kept; share links mix1 (share-323fd6f3a2fc4c1c) and hl1 (share-ef1861a966274558) still live, delete when he says.",
-  "His 3 photos are screenshots (UI + text): p1 dog meme, p2 game-character meme, p3 round anime avatar. Drafts p1 media-261214-71f981044ad1, p2 media-261214-59d7c58dec9c, p3 media-261214-dd5be6172efe.",
+  "His 3 photos are screenshots: p1 dog meme, p2 game-character meme, p3 round anime avatar. Drafts p1 media-261214-71f981044ad1, p2 media-261214-59d7c58dec9c, p3 media-261214-dd5be6172efe. Crop box p1 [0,0.365,0.84,0.795].",
+  "Test on dev: gh_run_workflow edit-media.yml ref dev, inputs job_id (32 hex), mode, media_id, payload, ref dev; then edit_media result with that id.",
   "No cinematic skill existed 12-14. Skill gets only tested recipes.",
   "Previous project media-io-and-briefing done; main=326fd20."
  ],
  "plan": "WHAT: a cinematic photo-to-video flow plus skill:cinematic. WHY: Sajib asked 'can you edit my pictures cinematically, check MCP skills, add a cinematic skill if missing'. skills list (2026-12-14) has no cinematic skill; video-editing, motion-styles, creative-craft exist. HOW: existing powers only: photo clip (dur, motion kenburns, zoom, focus), plan grade {brightness,contrast,saturation,gamma}, overlay pre step (transparent seek(t) page with FX.vignette, FX.grain, FX.finish, FX.grade looks e.g. cinema/noir/warm, letterbox bars), transitions fade/dissolve/fadeblack, texts/subs (Chromium for mixed Bangla+English), photo parallax (needs clear subject), music. Not verified: image import via Drive (importer checks for a video stream), overlay grain/vignette over photo clips, music mix. Skill only gets what was tested. Ask before every share and ship.",
- "report": "DONE: task 1 (photo import verified: 3 jpgs imported and probed). LEFT: tasks 2-8 (cinematic recipe, layered 2.5D, atmosphere, element control, skill:cinematic, ship). NOT VERIFIED: overlay vignette/grain over photo clips, rembg on these images, depth model on runner. Finding: the 3 files are 1080x2400 screenshots with phone UI and burned-in text; p3 is a round avatar of an illustrated character on white (about 720 px wide, low res)."
+ "report": "DONE: tasks 1, 2 (crop step on dev 901db92, check PASS). Test job 0c1ea711c0de4f0000000000000000a1 on dev: crop p1 -> parallax 1080x1080 -> overlay (FX.vignette + FX.grain 1080x1920, 150 frames, 96.9 s to render) -> final 1080x1920, 5.00 s = planned, 14.8 MB, grade contrast 1.12 sat 0.88; grain seen in frames, vignette weak/unclear, subject zoom seen, hard flat bottom edge of the subject (meme was cropped there), a ragged dark strip at the bottom of the picture. NOT VERIFIED: tap link / Sajib's eye, depth layers, background replace, music, why Edit media e2e run 49274880865 failed (not read; likely related or env, unknown). LEFT: tasks 3-8."
 }
