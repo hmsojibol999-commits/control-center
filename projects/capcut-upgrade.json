@@ -4,7 +4,7 @@
  "goal": "All three phases of EDIT_UPGRADE_PLAN.md in the edit engine, each tested with self-made media; ship when tests pass; tests that need Sajib's real photo/video are listed and left for the end.",
  "status": "active",
  "created": "2026-12-14T15:18:24.348Z",
- "updated": "2026-12-14T15:18:29.519Z",
+ "updated": "2026-12-14T15:20:49.722Z",
  "tasks": [
   {
    "id": 1,
@@ -40,7 +40,9 @@
  "decisions": [],
  "next": "edit_fx.py clip powers (phase 1 + speed ramp) wired into edit_run.py",
  "last_sha": "5aed7e9bd1ef5aa90466a53c60df13dd0322eccc",
- "log": [],
+ "log": [
+  "12-14T15:20 auto: commit ff76ce1 to dev: capcut: edit_fx (clip powers, layers, sfx, text styles), edit_auto (autocut, bea"
+ ],
  "notes": [
   "Sajib 12-14 21:17: YES, do the whole CapCut project (all phases). Tests needing his real photo/video: keep for the end, list them. Do all self-made tests without waiting. If tests pass, merge (ship approved for this project).",
   "Reply simple Bangla (he writes Latin letters), short, honest."
