@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Runner side of the editing engine (project video-editor-engine). Runs in the render image.
 
-Env: MODE (probe | transcribe | render), MEDIA_ID, JOB_ID (32 hex), PAYLOAD (json), GH_TOKEN, GITHUB_REPOSITORY.
+Env: MODE (probe | transcribe | render | import), MEDIA_ID, JOB_ID (32 hex), PAYLOAD (json), GH_TOKEN, GITHUB_REPOSITORY.
+  import      download a Google Drive file (Anyone with the link) into a NEW draft MEDIA_ID  payload: {"drive_id":"<id>","name":"clip.mp4"}
   probe       measure every file of the draft, key frame sheets                       payload: {}
   transcribe  words with times + subtitle lines of one file                          payload: {"file":"clip.mp4","lang":"auto","model":"small","src":"a"}
   render      edit plan -> mp4 (preview = half size and fast)                        payload: {"plan":{...},"preview":true,"name":"edit1","pre":[steps]}
@@ -43,6 +44,28 @@ def stash(src, name):
     target = UP / f"result-{JOB_ID}-{name}"
     shutil.copyfile(src, target)
     return target
+
+
+def do_import(payload):
+    drive_id = str(payload.get("drive_id", ""))
+    name = media_name(payload.get("name", "clip.mp4"), "import")
+    if not re.fullmatch(r"[A-Za-z0-9_-]{20,80}", drive_id):
+        raise RuntimeError("bad Drive id")
+    MEDIA.mkdir(parents=True, exist_ok=True)
+    target = MEDIA / name
+    run(["gdown", drive_id, "-O", target])
+    if not target.is_file() or target.stat().st_size == 0:
+        raise RuntimeError("the download is empty")
+    info = json.loads(run(["ffprobe", "-v", "error", "-show_entries", "format=duration:stream=codec_type,codec_name,width,height", "-of", "json", target]).stdout)
+    video = [s for s in info.get("streams", []) if s.get("codec_type") == "video"]
+    if not video:
+        raise RuntimeError("the downloaded file has no picture: is the Drive link set to 'Anyone with the link'?")
+    run([PY, "scripts/media_fetch.py", "create", MEDIA_ID])
+    run([PY, "scripts/media_fetch.py", "put", MEDIA_ID, target])
+    v = video[0]
+    text = f"imported {name}: {target.stat().st_size / 1e6:.1f} MB, {float(info.get('format', {}).get('duration') or 0):.1f} s, {v.get('codec_name')} {v.get('width')}x{v.get('height')}\nmedia_id {MEDIA_ID}\n"
+    (OUT / "import.txt").write_text(text, encoding="utf-8")
+    return [stash(OUT / "import.txt", "import.txt")]
 
 
 def do_probe():
@@ -185,8 +208,11 @@ def main():
         if not re.fullmatch(r"[a-f0-9]{32}", JOB_ID) or not re.fullmatch(r"media-[0-9a-z-]{4,40}", MEDIA_ID):
             raise RuntimeError("bad job id or media id")
         payload = json.loads(os.environ.get("PAYLOAD") or "{}")
-        run([PY, "scripts/media_fetch.py", "get", MEDIA_ID, MEDIA])
-        if MODE == "probe":
+        if MODE != "import":
+            run([PY, "scripts/media_fetch.py", "get", MEDIA_ID, MEDIA])
+        if MODE == "import":
+            files = do_import(payload)
+        elif MODE == "probe":
             files = do_probe()
         elif MODE == "transcribe":
             files = do_transcribe(payload)

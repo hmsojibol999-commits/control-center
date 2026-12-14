@@ -5,6 +5,7 @@ Usage:
   media_fetch.py list                       media drafts: id, files, age in days
   media_fetch.py get MEDIA_ID DIR           download the media files of that draft (files named result-* are skipped)
   media_fetch.py put MEDIA_ID FILE [FILE..] add or replace files in that draft (results of the editing jobs)
+  media_fetch.py create MEDIA_ID            make a new empty draft with that id (used by the import job)
   media_fetch.py cat MEDIA_ID NAME          print one small text file of the draft (max 300 KB)
   media_fetch.py delete MEDIA_ID            delete that draft (do this when the edit is finished)
   media_fetch.py prune DAYS                 delete media drafts older than DAYS days
@@ -100,6 +101,15 @@ def main():
         for path in sys.argv[3:]:
             print(f"put {upload(release, path)}")
             release = find(sys.argv[2])  # asset list changed
+    elif cmd == "create" and len(sys.argv) == 3:
+        mid = sys.argv[2]
+        if not re.fullmatch(r"media-[0-9a-z-]{4,40}", mid):
+            sys.exit("bad media id")
+        if any(r["tag_name"] == mid for r in media_drafts()):
+            sys.exit(f"draft {mid} already exists")
+        body = json.dumps({"tag_name": mid, "name": mid, "draft": True, "body": "user media, private draft, deleted after the edit"})
+        curl(["-X", "POST", "-d", body, f"{API}/repos/{REPO}/releases"])
+        print(f"created {mid}")
     elif cmd == "cat" and len(sys.argv) == 4:
         release = find(sys.argv[2])
         for asset in release["assets"]:
