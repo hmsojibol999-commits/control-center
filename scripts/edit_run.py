@@ -14,6 +14,7 @@ PLAN (v1):
  "trans":{"type":"fade","dur":0.4},                                    default transition for every join (optional)
  "grade":{"brightness":0.0, "contrast":1.0, "saturation":1.0, "gamma":1.0},
  "texts":[{"at":1.0, "dur":2.0, "text":"Hello", "pos":"bottom|center|top", "size":64, "color":"#ffffff", "bg":"#00000099"}],
+ "subs":{"pos":"bottom", "lines":[{"src":"a", "s":1.2, "e":3.0, "text":"..."}]},     lines in SOURCE seconds (made by subs_from_transcript.py)
  "music":{"src":"m", "vol":0.2, "duck":true}}
 Times: in/out are seconds of the SOURCE, at/dur are seconds of the OUTPUT. A bad plan stops with 'plan error: ...'.
 """
@@ -22,6 +23,7 @@ import json
 import subprocess
 import sys
 import tempfile
+import textwrap
 from pathlib import Path
 
 IMAGE_EXT = {".jpg", ".jpeg", ".png", ".webp", ".bmp"}
@@ -78,6 +80,15 @@ def font_for(text):
     return r.stdout.strip()
 
 
+def wrap_text(text, fsize, width):
+    """drawtext cannot wrap: break lines by an estimate (about 0.6 x font size per character)."""
+    limit = max(int(width * 0.88 / (fsize * 0.6)), 8)
+    lines = []
+    for para in text.split("\n"):
+        lines += textwrap.wrap(para, width=limit) or [""]
+    return "\n".join(lines)
+
+
 def build(plan, mediadir, preview, tmp):
     if plan.get("v") != 1:
         die("v must be 1")
@@ -94,7 +105,7 @@ def build(plan, mediadir, preview, tmp):
     if not isinstance(clips, list) or not clips:
         die("clips must be a non-empty list")
 
-    inputs, chains, ds = [], [], []
+    inputs, chains, ds, clip_map = [], [], [], []
     for i, c in enumerate(clips):
         label = f"clip {i + 1}"
         if c.get("src") not in files:
@@ -117,7 +128,7 @@ def build(plan, mediadir, preview, tmp):
         else:
             die(f"{label}: {c['src']} has no picture")
         ds.append(d)
-
+        clip_map.append((c["src"], t_in, t_out, speed) if (info["video"] and not info["image"]) else None)
         z0, z1 = (1.0, 1.15) if (c.get("motion") == "kenburns" and "zoom" not in c) else (1.0, 1.0)
         if "zoom" in c:
             zoom = c["zoom"]
@@ -159,8 +170,10 @@ def build(plan, mediadir, preview, tmp):
         joined = "".join(f"[v{i}][a{i}]" for i in range(n))
         chains.append(f"{joined}concat=n={n}:v=1:a=1[vcat][acat]")
         total = sum(ds)
+        starts = [sum(ds[:i]) for i in range(n)]
     else:
         cur_v, cur_a, length = "v0", "a0", ds[0]
+        starts = [0.0]
         for i in range(1, n):
             t = clips[i].get("trans") or default_trans or {"type": "fade", "dur": 0.08}
             kind = t.get("type", "fade")
@@ -169,6 +182,7 @@ def build(plan, mediadir, preview, tmp):
             x = num(t.get("dur"), f"clip {i + 1} transition dur", 0.05, 3, 0.4)
             if x >= min(length, ds[i]):
                 die(f"clip {i + 1}: transition ({x}s) is not shorter than the clips around it")
+            starts.append(length - x)
             chains.append(f"[{cur_v}][v{i}]xfade=transition={kind}:duration={x:.3f}:offset={length - x:.3f}[xv{i}]")
             chains.append(f"[{cur_a}][a{i}]acrossfade=d={x:.3f}:c1=tri:c2=tri[xa{i}]")
             cur_v, cur_a, length = f"xv{i}", f"xa{i}", length + ds[i] - x
@@ -186,7 +200,19 @@ def build(plan, mediadir, preview, tmp):
         chains.append(f"[{vlabel}]eq=brightness={b}:contrast={c_}:saturation={s_}:gamma={g_}[vg]")
         vlabel = "vg"
 
-    for k, t in enumerate(plan.get("texts") or []):
+    items = list(plan.get("texts") or [])
+    subs = plan.get("subs") or {}
+    for line in subs.get("lines") or []:  # subtitle times are SOURCE seconds; map them through the cuts
+        for cm, st in zip(clip_map, starts):
+            if cm is None or cm[0] != line.get("src"):
+                continue
+            a, b = max(float(line["s"]), cm[1]), min(float(line["e"]), cm[2])
+            if b - a < 0.05:
+                continue
+            items.append({"at": min(st + (a - cm[1]) / cm[3], total), "dur": (b - a) / cm[3], "text": line["text"],
+                          "pos": subs.get("pos", "bottom"), "size": subs.get("size"), "color": subs.get("color", "#ffffff"),
+                          "bg": subs.get("bg", "#00000099")})
+    for k, t in enumerate(items):
         text = str(t.get("text", ""))
         if not text:
             die(f"text {k + 1}: text is empty")
@@ -197,11 +223,12 @@ def build(plan, mediadir, preview, tmp):
         y = {"bottom": f"h*0.78", "center": "(h-text_h)/2", "top": "h*0.12"}.get(pos)
         if y is None:
             die(f"text {k + 1}: pos must be bottom, center or top")
+        text = wrap_text(text, fsize, W)
         txt_file = Path(tmp) / f"text{k}.txt"
         txt_file.write_text(text, encoding="utf-8")
         color, bg = t.get("color", "#ffffff"), t.get("bg", "#00000099")
         chains.append(f"[{vlabel}]drawtext=fontfile='{font_for(text)}':textfile='{txt_file}':fontsize={fsize}:fontcolor={color}:"
-                      f"x=(w-text_w)/2:y={y}:box=1:boxcolor={bg}:boxborderw={fsize // 3}:"
+                      f"x=(w-text_w)/2:y={y}:text_align=TC:box=1:boxcolor={bg}:boxborderw={fsize // 3}:"
                       f"enable='between(t,{at:.3f},{at + dur:.3f})'[vt{k}]")
         vlabel = f"vt{k}"
 
@@ -247,7 +274,7 @@ def main():
         script = Path(tmp) / "graph.txt"
         script.write_text(graph, encoding="utf-8")
         quality = ["-preset", "veryfast", "-crf", "28"] if args.preview else ["-preset", "medium", "-crf", "18"]
-        cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "warning"] + inputs + [
+        cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error"] + inputs + [
             "-filter_complex_script", str(script), "-map", "[vout]", "-map", "[aout]",
             "-c:v", "libx264"] + quality + ["-pix_fmt", "yuv420p", "-r", str(fps), "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
             "-movflags", "+faststart", args.out]
