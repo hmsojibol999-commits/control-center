@@ -22,8 +22,8 @@ All DocuVideo tools are DEFERRED: call `tool_search` first, then use them. Param
 
 ## 3. Pitfalls (all seen)
 
-- Chat attachments cannot reach the MCP. Big video: Drive link (task 3 builds the import).
-- edit_media sees only DRAFT releases with tag `media-...` (lowercase); two drafts with one tag: it takes the first.
+- Big video from the phone: `edit_media` action `import`, payload `{"url":"<Drive link, Anyone with the link>","name":"clip.mp4"}` -> returns media_id + id; then `edit_media result` (draft shows when the job ends, 1-2 min), then probe. Chat attachments cannot reach the MCP. (import: after ship + connector refresh)
+- edit_media ids: drafts AND published `media-...` releases work (after ship). Two releases with one tag give a clear error naming both; delete the extra on GitHub. Delete works only on drafts.
 - fx power ranges: punch 0.01-0.5, shake 1-80, glitch 1-40. Read edit_run.py limits before a plan.
 - Subs font has no Latin glyphs (English words show boxes); `texts` are fine.
 - Short job ids fail: use the full 32-hex id from the actions list. Never pad with zeros.
