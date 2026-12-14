@@ -36,11 +36,8 @@ export function registerEditTool(
   const readText = async (asset: Asset) => new TextDecoder().decode(await readAsset(asset.url));
 
   server.registerTool("edit_media", {
-    description: "Edit the user's own photos/videos (private draft made by termux_upload.sh). Read skill:video-editing first. action: list | start (mode probe|transcribe|render, media_id, payload = JSON text) | result (media_id, id) | delete (media_id).",
-    inputSchema: {
-      action: z.string(), mode: z.string().optional(), media_id: z.string().optional(),
-      id: z.string().optional(), payload: z.string().max(60_000).optional(),
-    },
+    description: "Edit the user's own photos/videos (private draft from termux_upload.sh). Read skill:video-editing first. action: list|start|result|delete.",
+    inputSchema: { action: z.string(), mode: z.string().optional(), media_id: z.string().optional(), id: z.string().optional(), payload: z.string().max(60_000).optional() },
   }, async (args) => {
     try {
       if (args.action === "list") {
