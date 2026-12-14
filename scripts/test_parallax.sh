@@ -5,10 +5,10 @@ set -e
 cd /w
 W=/work/par; mkdir -p $W
 pip install -q "rembg[cpu]" 2>&1 | tail -n 1 || true
-curl -sSL -o $W/photo.png https://raw.githubusercontent.com/scikit-image/scikit-image/main/skimage/data/astronaut.png
-ffprobe -v error -show_entries stream=width,height -of csv=p=0 $W/photo.png
+curl -fsSL -o $W/photo.jpg https://raw.githubusercontent.com/opencv/opencv/4.x/samples/data/messi5.jpg
+ffprobe -v error -show_entries stream=width,height -of csv=p=0 $W/photo.jpg
 T0=$(date +%s)
-python scripts/photo_parallax.py $W/photo.png $W/par.mp4 --dur 4 --size 540x960 --focus 0.5,0.4
+python scripts/photo_parallax.py $W/photo.jpg $W/par.mp4 --dur 4 --size 540x960 --focus 0.5,0.4
 echo "seconds: $(( $(date +%s) - T0 ))"
 ffprobe -v error -show_entries stream=width,height,nb_frames -of csv=p=0 $W/par.mp4
 ffmpeg -hide_banner -loglevel error -y -i $W/par.mp4 -vf "select='eq(n,0)+eq(n,60)+eq(n,119)',scale=270:480,tile=3x1" -frames:v 1 /out/parallax_sheet.jpg
