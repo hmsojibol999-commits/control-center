@@ -4,7 +4,7 @@
  "goal": "Sajib uploads his own photos/videos and tells Claude what to edit. Claude is the brain: it writes a small edit plan (timeline JSON); the engine (ffmpeg + HTML motion graphics on GitHub runners) runs it like CapCut / After Effects / Alight Motion. Preview first, then final render; small changes only touch the part asked.",
  "status": "active",
  "created": "2026-12-13T18:43:56.884Z",
- "updated": "2026-12-14T03:58:56.613Z",
+ "updated": "2026-12-14T03:59:51.162Z",
  "tasks": [
   {
    "id": 1,
@@ -115,7 +115,6 @@
  "next": "Task 12 build: (a) edit_run.py plan 'fx' list (punch, shake, glitch) as ffmpeg filters on the VIDEO; (b) FX.kinetic in scripts/toolbox.js + line in cloudflare/toolbox-doc.ts; (c) test scale eval=frame with t in render image, then check",
  "last_sha": "72b46c4a5fd569d5ee2ae8b251307c73ea4e362b",
  "log": [
-  "12-13T18:52 auto: commit 9b80f41 to dev: video-editor-engine task 2-3: termux_upload.sh, media_fetch.py (draft release me",
   "12-13T18:53 auto: commit d0a5cc6 to dev: video-editor-engine task 4: media_transcribe.py (faster-whisper, word times, lan",
   "12-13T18:53 auto: run_command b86e2ad0: set -e",
   "12-13T18:53 auto: commit 74cd56b to dev: media_fetch: one Accept header (octet-stream) so get downloads the file, not its",
@@ -154,7 +153,8 @@
   "12-14T03:56 auto: run_command c460e8c5: cd /tmp/w && head -2 psnr.txt 2>/dev/null || echo nofile",
   "12-14T03:56 auto: run_command 060b893a: set -e",
   "12-14T03:58 auto: commit 16fd22c to dev: video-editor-engine task 12: plan fx (punch, shake, glitch) as ffmpeg filters in",
-  "12-14T03:58 auto: run_command 03135dd4: set -e"
+  "12-14T03:58 auto: run_command 03135dd4: set -e",
+  "12-14T03:59 auto: run_command b682e1bb: set -e"
  ],
  "notes": [
   "Sajib: wants upload of photos/videos, Claude edits them like CapCut / After Effects / Alight Motion. Claude = brain, engine = hands.",
