@@ -4,7 +4,7 @@
  "goal": "Sajib uploads a big video the easy way from his phone, Claude takes it, edits it and gives back a tap-to-download link; and Claude never again needs to be told what MCP tools and powers exist.",
  "status": "active",
  "created": "2026-12-14T07:02:31.296Z",
- "updated": "2026-12-14T07:48:01.759Z",
+ "updated": "2026-12-14T07:50:59.130Z",
  "tasks": [
   {
    "id": 1,
@@ -68,7 +68,8 @@
   "12-14T07:41 auto: commit 51d5eeb to dev: media-io-and-briefing task 1: MEDIA_IO_PROBLEMS.md + GAPS lines",
   "12-14T07:41 Task 1 done: MEDIA_IO_PROBLEMS.md + GAPS.md lines, commit 51d5eeb on dev",
   "12-14T07:47 auto: commit e9567b3 to dev: media-io-and-briefing task 2: POWERS.md + project_resume shows it",
-  "12-14T07:48 Task 2 built: POWERS.md + powersText in project-tools.ts, commit e9567b3, check PASS; live test after ship"
+  "12-14T07:48 Task 2 built: POWERS.md + powersText in project-tools.ts, commit e9567b3, check PASS; live test after ship",
+  "12-14T07:50 auto: commit ab35412 to dev: media-io-and-briefing task 3: edit_media import from a Drive link (tool, runner,"
  ],
  "notes": [
   "Sajib: GitHub page upload is too much hassle; wants: upload big video once (Drive link), Claude takes it, edits like CapCut, gives results as a tap link. Public is fine, no personal videos.",
