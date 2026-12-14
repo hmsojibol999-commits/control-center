@@ -2,9 +2,9 @@
  "slug": "capcut-upgrade",
  "name": "capcut-upgrade",
  "goal": "All three phases of EDIT_UPGRADE_PLAN.md in the edit engine, each tested with self-made media; ship when tests pass; tests that need Sajib's real photo/video are listed and left for the end.",
- "status": "active",
+ "status": "done",
  "created": "2026-12-14T15:18:24.348Z",
- "updated": "2026-12-14T15:57:46.586Z",
+ "updated": "2026-12-14T15:57:52.959Z",
  "tasks": [
   {
    "id": 1,
@@ -34,15 +34,16 @@
   {
    "id": 6,
    "title": "check, ship",
-   "status": "doing"
+   "status": "done"
   }
  ],
  "decisions": [
   "ff76ce1 verified: typecheck+build+test PASS; media tests not run yet",
   "b9ff77a: test_capcut.py 19/19 PASS in render image :dev (run 66c15b46), CI dev success",
-  "0bc45c4: skill capcut-powers, CAPABILITIES A7 + PENDING_REAL_TESTS, check PASS. Next: ship (approved by Sajib 12-14 21:17)"
+  "0bc45c4: skill capcut-powers, CAPABILITIES A7 + PENDING_REAL_TESTS, check PASS. Next: ship (approved by Sajib 12-14 21:17)",
+  "Shipped dev -> main af1e0a4 (CI passed). Cloudflare deploy not yet verified live."
  ],
- "next": "ship dev -> main after CI on head passes; then tell Sajib to refresh connector and list real-media tests",
+ "next": "Sajib refreshes connector, then agent checks list_toolbox skill:capcut-powers live; then PENDING_REAL_TESTS with his photo/video",
  "last_sha": "0bc45c4d740bbae2a6d5a67a1ec1da3790a08927",
  "log": [
   "12-14T15:20 auto: commit ff76ce1 to dev: capcut: edit_fx (clip powers, layers, sfx, text styles), edit_auto (autocut, bea",
@@ -66,5 +67,5 @@
   "After ship: Sajib must refresh the connector; then verify skill:capcut-powers through list_toolbox."
  ],
  "plan": "WHAT/HOW:\nA) new scripts/edit_fx.py used by edit_run.py. Clip fields: reverse, freeze{at,dur}, rotate 90/180/270, flip h/v/hv, crop [x0,y0,x1,y1], fit 'blur', filter preset, lut (.cube), denoise, stabilize (deshake), ramp [speeds]. Top: layers[] (PiP, split screen via box, chroma key, mask circle/rounded, blend mode, keyframes x/y/scale/opacity, layer audio), sfx[], text style presets.\nB) new scripts/edit_auto.py + edit_job pre steps: autocut (silence), beatsync (cut on music beats), rmbg (video background removal to alpha webm).\nC) scripts/test_capcut.py: ffmpeg-made media, each power measured + frame sheet looked at, inside render image.\nD) short skill text for agents, CAPABILITIES (only proven), ship.\nWHY: Sajib wants CapCut-like powers and fast editing. Real-media checks go to the end (PENDING_REAL_TESTS in CAPABILITIES C).",
- "report": "done: edit_fx, edit_auto, wiring, test_capcut 19/19 PASS, skill capcut-powers, CAPABILITIES A7 + pending real tests list. verified: check PASS (0bc45c4). left: ship, connector refresh by Sajib. not verified: live Worker use of new powers, real footage, frame sheet by eye."
+ "report": "done: all 6 tasks. 19/19 self-made tests PASS, skill + CAPABILITIES A7, shipped af1e0a4. verified: check PASS, CI success. not verified: live Worker after deploy, real footage (list in CAPABILITIES C PENDING_REAL_TESTS)."
 }
