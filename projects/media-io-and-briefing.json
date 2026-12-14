@@ -4,7 +4,7 @@
  "goal": "Sajib uploads a big video the easy way from his phone, Claude takes it, edits it and gives back a tap-to-download link; and Claude never again needs to be told what MCP tools and powers exist.",
  "status": "active",
  "created": "2026-12-14T07:02:31.296Z",
- "updated": "2026-12-14T08:49:37.800Z",
+ "updated": "2026-12-14T08:49:40.811Z",
  "tasks": [
   {
    "id": 1,
@@ -58,7 +58,6 @@
  "next": "Task 6: 300+ MB test video made on the runner: import, probe, preview, final, share via live Worker (start mode share), then delete.",
  "last_sha": "fa4a435f5d15d2c34284acac2bcc8a24a0894e4e",
  "log": [
-  "12-14T07:28 auto: run_command 825196ee: set -x; pip install -q gdown 2>&1 | tail -1; python -c \"import gdown;print('gdown',gdown.__version__",
   "12-14T07:28 auto: commit 7d0269b to dev: CAPABILITIES: Drive big-file download via gdown verified on a runner",
   "12-14T07:28 gdown verified on runner: 499 MB public Drive file in 9 s, md5 ok (CAPABILITIES 7d0269b).",
   "12-14T07:34 auto: run_command 1080e940: set -x; pip install -q gdown 2>&1 | tail -1; cd /tmp; start=$(date +%s); timeout 900 gdown --fuzzy '",
@@ -97,7 +96,8 @@
   "12-14T08:18 Task 5 code ee8b8d0 on dev. PUBLIC test release share-c4d92a6e1f8b4350 still exists: delete after ship.",
   "12-14T08:38 auto: ship dev -> main 4c60969",
   "12-14T08:40 Shipped 4c60969. Public test share deleted via Worker, link now 404.",
-  "12-14T08:49 auto: commit 2f78060 to dev: media-io task 6: big-media seed job (generated 1080x1920 HEVC test video into a "
+  "12-14T08:49 auto: commit 2f78060 to dev: media-io task 6: big-media seed job (generated 1080x1920 HEVC test video into a ",
+  "12-14T08:49 auto: gh_run_workflow media-draft-test.yml on video_generator@dev"
  ],
  "notes": [
   "Sajib: GitHub page upload is too much hassle; wants: upload big video once (Drive link), Claude takes it, edits like CapCut, gives results as a tap link. Public is fine, no personal videos.",
