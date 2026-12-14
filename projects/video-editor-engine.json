@@ -4,7 +4,7 @@
  "goal": "Sajib uploads his own photos/videos and tells Claude what to edit. Claude is the brain: it writes a small edit plan (timeline JSON); the engine (ffmpeg + HTML motion graphics on GitHub runners) runs it like CapCut / After Effects / Alight Motion. Preview first, then final render; small changes only touch the part asked.",
  "status": "active",
  "created": "2026-12-13T18:43:56.884Z",
- "updated": "2026-12-14T06:14:25.736Z",
+ "updated": "2026-12-14T06:16:53.904Z",
  "tasks": [
   {
    "id": 1,
@@ -54,7 +54,7 @@
   {
    "id": 10,
    "title": "Phase 1 real test: 1 phone clip + 2 photos edited end to end; measure time and tokens; report; user checkpoint",
-   "status": "blocked"
+   "status": "doing"
   },
   {
    "id": 11,
@@ -99,7 +99,7 @@
   {
    "id": 19,
    "title": "Ship to main so gh_run_workflow can start edit-media.yml; one real run through the MCP tools",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 20,
@@ -133,9 +133,10 @@
   "Task 15 done with TEST media; test_motion30.sh runs the whole chain in 187 s on a runner.",
   "Task 21: edit jobs take payload.pre steps (parallax, edit, join, overlay); plan fx already ran through edit_run. Tested e2e on dev (run 49216909526).",
   "Words mapping = payload pre step 'words' (edit_run.py --words-only); overlay html takes __WORDS__.",
-  "Shipped dev to main (342d8b8) on user's order 2026-12-14. Parallax fill uses numpy+PIL (no OpenCV)."
+  "Shipped dev to main (342d8b8) on user's order 2026-12-14. Parallax fill uses numpy+PIL (no OpenCV).",
+  "Phone Chrome draft upload (tag media-test1) works without Termux: probe run 49225424047 ok, 3 result files (real user media)."
  ],
- "next": "Finish 19: user refreshes connector, uploads a short real clip with termux_upload.sh, then edit_media probe (also covers task 10). Later: task 16.",
+ "next": "User opens new chat after connector refresh; edit_media result media_id=media-test1 id=5a1b0c2d3e4f5a6b7c8d9e0f1a2b3c4d; ask what edit he wants; then transcribe/render preview.",
  "last_sha": "54c08fb1accb7d29089cb9b79e73e4e3bbc38830",
  "log": [
   "12-14T04:03 auto: run_command 0e38bfe6: set -e",
