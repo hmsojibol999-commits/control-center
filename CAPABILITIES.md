@@ -51,6 +51,8 @@ Rule for editing: put a line in A only after a real test (say how and when). Unt
 
 - Music ducking in the edit engine (test 2026-12-14, job d4ef15bc, render image, sine music + edge voice, filter only): `sidechaincompress` (threshold 0.02, ratio 10, makeup 1) put the music at -24.3 LUFS during speech and -19.8 LUFS after it (about 4.5 dB lower; raw music level not measured). Whole-file loudness (`loudnorm` last) hides this: do not judge ducking from the final mix. Real edit video with real music not verified.
 
+- Alpha overlay (test 2026-12-14, job 9ca339c9, render image): `python scripts/overlay_render.py page.html out.webm --size 540x960` renders a seek(t) page with transparent background to VP9 yuva420p (90 frames, 540x960, small page: 6.5 s). Alpha plane measured YMIN 0 / YMAX 255. `edit_run.py` plan `overlays:[{src,at}]` composites it over the edit (decoder libvpx-vp9 is forced for .webm; native one drops alpha). Frame sheet showed bar and dot over the video from 0.5 s. Not verified: 1080x1920 speed, long overlays, .mov, overlay over a real phone video.
+
 ## B. Documented by earlier work, not re-tested on 2026-12-13
 
 - `check_render`, `list_toolbox`, `list_presets`, sharded render workflow with fallback to the single-runner workflow.
