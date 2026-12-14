@@ -89,10 +89,13 @@ jobs:
       - uses: ./.github/actions/setup-render
         with:
           ffmpeg: "true"
-          browser: "false"
+          browser: ${{ inputs.mode == 'render' && 'true' || 'false' }}
       - name: Install transcription package
         if: ${{ inputs.mode == 'transcribe' }}
         run: pip install -q faster-whisper
+      - name: Install background removal
+        if: ${{ inputs.mode == 'render' && contains(inputs.payload, '"parallax"') }}
+        run: pip install -q "rembg[cpu]"
       - name: Run
         env:
           GH_TOKEN: ${{ github.token }}

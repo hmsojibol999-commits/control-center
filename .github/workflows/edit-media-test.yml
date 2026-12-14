@@ -11,6 +11,9 @@ on:
       - .github/workflows/edit-media-test.yml
       - .github/workflows/edit-media.yml
       - scripts/edit_job.py
+      - scripts/gl_join.py
+      - scripts/photo_parallax.py
+      - scripts/overlay_render.py
   workflow_dispatch:
 
 permissions:
@@ -63,6 +66,16 @@ jobs:
       ref: ${{ github.sha }}
       payload: '{"plan":{"v":1,"size":[540,960],"fps":30,"media":{"a":"clip1.mp4","p":"photo.jpg"},"clips":[{"src":"a","in":1.0,"out":6.0,"zoom":[1.0,1.2]},{"src":"p","dur":2.0,"motion":"kenburns","trans":{"type":"fade","dur":0.4}}],"texts":[{"at":0.5,"dur":2.0,"text":"Edit test"}]},"preview":false,"name":"e2e"}'
 
+  render2:
+    needs: [seed, probe]
+    uses: ./.github/workflows/edit-media.yml
+    with:
+      job_id: "abcdef0123456789abcdef0123456789"
+      mode: render
+      media_id: ${{ needs.seed.outputs.media_id }}
+      ref: ${{ github.sha }}
+      payload: '{"pre":[{"type":"parallax","photo":"photo.jpg","out":"par.mp4","dur":3,"size":"540x960"},{"type":"edit","out":"eb.mp4","plan":{"v":1,"size":[540,960],"fps":30,"media":{"a":"clip1.mp4"},"clips":[{"src":"a","in":0,"out":5}],"fx":[{"type":"punch","at":1,"dur":0.5,"power":0.12}]}},{"type":"join","a":"par.mp4","b":"eb.mp4","out":"ab.mp4","name":"crosswarp","dur":0.8,"ease":"inOut"},{"type":"overlay","out":"k.webm","size":"540x960","html":"<!doctype html><html><head><meta charset=\"utf-8\"><style>html,body{margin:0;background:transparent}#c{position:absolute;left:0;right:0;top:640px;text-align:center;font:800 52px sans-serif;color:#fff}</style><script src=\"lib/toolbox.js\"></script></head><body><div id=\"c\"></div><script>window.DURATION=4;const W=[{text:\"Chain\",start:0.5,end:1.0},{text:\"test\",start:1.0,end:1.6}];function seek(t){FX.kinetic(document.getElementById(\"c\"),t,W,{per:3});}seek(0);</script></body></html>"}],"plan":{"v":1,"size":[540,960],"fps":30,"media":{"a":"ab.mp4","o":"k.webm"},"clips":[{"src":"a","in":0,"out":7.0}],"overlays":[{"src":"o","at":0}]},"preview":false,"name":"chain"}'
+
   transcribe:
     needs: [seed, probe]
     uses: ./.github/workflows/edit-media.yml
@@ -74,7 +87,7 @@ jobs:
       payload: '{"file":"clip1.mp4","lang":"en","model":"tiny","src":"a"}'
 
   check:
-    needs: [seed, probe, render, transcribe]
+    needs: [seed, probe, render, render2, transcribe]
     if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -86,17 +99,19 @@ jobs:
       - env:
           GH_TOKEN: ${{ github.token }}
           MID: ${{ needs.seed.outputs.media_id }}
-          RES: "probe=${{ needs.probe.result }} render=${{ needs.render.result }} transcribe=${{ needs.transcribe.result }}"
+          RES: "probe=${{ needs.probe.result }} render=${{ needs.render.result }} render2=${{ needs.render2.result }} transcribe=${{ needs.transcribe.result }}"
         run: |
           set +e
           echo "jobs: $RES"
           python3 scripts/media_fetch.py list
-          for J in 0123456789abcdef0123456789abcdef fedcba9876543210fedcba9876543210 00112233445566778899aabbccddeeff; do
+          for J in 0123456789abcdef0123456789abcdef fedcba9876543210fedcba9876543210 abcdef0123456789abcdef0123456789 00112233445566778899aabbccddeeff; do
             echo "=== status $J"; python3 scripts/media_fetch.py cat "$MID" "result-$J-status.json"; echo
           done
           echo "=== probe summary"; python3 scripts/media_fetch.py cat "$MID" result-0123456789abcdef0123456789abcdef-summary.txt
           echo "=== render summary"; python3 scripts/media_fetch.py cat "$MID" result-fedcba9876543210fedcba9876543210-e2e-final-summary.txt
           echo "=== render log"; python3 scripts/media_fetch.py cat "$MID" result-fedcba9876543210fedcba9876543210-e2e-final-log.txt
+          echo "=== chain summary"; python3 scripts/media_fetch.py cat "$MID" result-abcdef0123456789abcdef0123456789-chain-final-summary.txt
+          echo "=== chain log"; python3 scripts/media_fetch.py cat "$MID" result-abcdef0123456789abcdef0123456789-chain-final-log.txt
           echo "=== transcript"; python3 scripts/media_fetch.py cat "$MID" result-00112233445566778899aabbccddeeff-transcript.txt
           python3 scripts/media_fetch.py delete "$MID"
           # fail on purpose so the actions tool prints this log
