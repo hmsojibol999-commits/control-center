@@ -4,7 +4,7 @@
  "goal": "All three phases of EDIT_UPGRADE_PLAN.md in the edit engine, each tested with self-made media; ship when tests pass; tests that need Sajib's real photo/video are listed and left for the end.",
  "status": "active",
  "created": "2026-12-14T15:18:24.348Z",
- "updated": "2026-12-14T15:56:50.339Z",
+ "updated": "2026-12-14T15:57:35.316Z",
  "tasks": [
   {
    "id": 1,
@@ -29,20 +29,21 @@
   {
    "id": 5,
    "title": "Agent guide (skill) + CAPABILITIES + list of real-media tests",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 6,
    "title": "check, ship",
-   "status": "todo"
+   "status": "doing"
   }
  ],
  "decisions": [
   "ff76ce1 verified: typecheck+build+test PASS; media tests not run yet",
-  "b9ff77a: test_capcut.py 19/19 PASS in render image :dev (run 66c15b46), CI dev success"
+  "b9ff77a: test_capcut.py 19/19 PASS in render image :dev (run 66c15b46), CI dev success",
+  "0bc45c4: skill capcut-powers, CAPABILITIES A7 + PENDING_REAL_TESTS, check PASS. Next: ship (approved by Sajib 12-14 21:17)"
  ],
- "next": "Task 5: skill text (list_toolbox skill:capcut) + CAPABILITIES A lines (only proven) + PENDING_REAL_TESTS list; then check + ship",
- "last_sha": "b9ff77a7137a63fbb657f09b7e293dfb8defcf22",
+ "next": "ship dev -> main after CI on head passes; then tell Sajib to refresh connector and list real-media tests",
+ "last_sha": "0bc45c4d740bbae2a6d5a67a1ec1da3790a08927",
  "log": [
   "12-14T15:20 auto: commit ff76ce1 to dev: capcut: edit_fx (clip powers, layers, sfx, text styles), edit_auto (autocut, bea",
   "12-14T15:25 auto: commit e4c88da to dev: capcut: test_capcut.py measures every new power on self-made media",
@@ -59,9 +60,10 @@
   "12-14T15:56 auto: commit 0bc45c4 to dev: capcut: WAITING marks capcut-upgrade as started"
  ],
  "notes": [
-  "Sajib 12-14 21:17: YES, do the whole CapCut project (all phases). Tests needing his real photo/video: keep for the end, list them. Do all self-made tests without waiting. If tests pass, merge (ship approved for this project).",
-  "Reply simple Bangla (he writes Latin letters), short, honest."
+  "Sajib 12-14 21:17: YES, whole CapCut project (all phases). Real-media tests wait for the end; list is in CAPABILITIES C PENDING_REAL_TESTS. If tests pass, merge (ship approved).",
+  "Reply simple Bangla (he writes Latin letters), short, honest.",
+  "After ship: Sajib must refresh the connector; then verify skill:capcut-powers through list_toolbox."
  ],
  "plan": "WHAT/HOW:\nA) new scripts/edit_fx.py used by edit_run.py. Clip fields: reverse, freeze{at,dur}, rotate 90/180/270, flip h/v/hv, crop [x0,y0,x1,y1], fit 'blur', filter preset, lut (.cube), denoise, stabilize (deshake), ramp [speeds]. Top: layers[] (PiP, split screen via box, chroma key, mask circle/rounded, blend mode, keyframes x/y/scale/opacity, layer audio), sfx[], text style presets.\nB) new scripts/edit_auto.py + edit_job pre steps: autocut (silence), beatsync (cut on music beats), rmbg (video background removal to alpha webm).\nC) scripts/test_capcut.py: ffmpeg-made media, each power measured + frame sheet looked at, inside render image.\nD) short skill text for agents, CAPABILITIES (only proven), ship.\nWHY: Sajib wants CapCut-like powers and fast editing. Real-media checks go to the end (PENDING_REAL_TESTS in CAPABILITIES C).",
- "report": "done: edit_fx.py, edit_auto.py, wiring, test_capcut.py; 19/19 self-made media tests PASS (b9ff77a, render image :dev). CI dev success. left: skill text, CAPABILITIES lines, real-media test list, check, ship. verified: 19 tests by numbers; frame sheet NOT looked at yet. not verified: real phone photo/video, 1080x1920 speed, sharp effect small (0.7), real music beatsync."
+ "report": "done: edit_fx, edit_auto, wiring, test_capcut 19/19 PASS, skill capcut-powers, CAPABILITIES A7 + pending real tests list. verified: check PASS (0bc45c4). left: ship, connector refresh by Sajib. not verified: live Worker use of new powers, real footage, frame sheet by eye."
 }
