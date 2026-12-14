@@ -14,7 +14,9 @@ import sys
 from pathlib import Path
 
 
-BANGLA_PROMPT = "আমি বাংলায় কথা বলছি। এটা একটি ভিডিও।"  # without a Bangla prompt Whisper wrote Bangla speech in Devanagari (test 2026-12-13)
+# Bangla finding (test 2026-12-13, synthetic Bangla speech, CPU int8): without a prompt small and medium write Bangla
+# in Devanagari letters, phonetically close, with good word times. A Bangla prompt made 'small' hallucinate and
+# 'medium' only partly right. So: use the times, let Claude rewrite the text into Bangla script, do not trust it blindly.
 
 
 def load_audio(path):
@@ -40,7 +42,7 @@ def main():
     out = Path(args.outdir)
     out.mkdir(parents=True, exist_ok=True)
     model = WhisperModel(args.model, device="cpu", compute_type="int8")
-    prompt = args.prompt or (BANGLA_PROMPT if args.lang == "bn" else "")
+    prompt = args.prompt
     segments, info = model.transcribe(load_audio(args.file), language=None if args.lang == "auto" else args.lang,
                                       initial_prompt=prompt or None,
                                       word_timestamps=True, vad_filter=True, condition_on_previous_text=False)
