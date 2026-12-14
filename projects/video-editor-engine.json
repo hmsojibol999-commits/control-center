@@ -4,7 +4,7 @@
  "goal": "Sajib uploads his own photos/videos and tells Claude what to edit. Claude is the brain: it writes a small edit plan (timeline JSON); the engine (ffmpeg + HTML motion graphics on GitHub runners) runs it like CapCut / After Effects / Alight Motion. Preview first, then final render; small changes only touch the part asked.",
  "status": "active",
  "created": "2026-12-13T18:43:56.884Z",
- "updated": "2026-12-14T03:32:43.029Z",
+ "updated": "2026-12-14T03:33:52.737Z",
  "tasks": [
   {
    "id": 1,
@@ -151,7 +151,8 @@
   "12-14T03:22 auto: commit 17d391c to dev: video-editing skill (steps, plan format, Bangla rule, privacy); skill count 10",
   "12-14T03:28 auto: run_command 80c3007e: set -e",
   "12-14T03:31 auto: run_command 1f7951be: set -e",
-  "12-14T03:32 auto: run_command d4ef15bc: set -e"
+  "12-14T03:32 auto: run_command d4ef15bc: set -e",
+  "12-14T03:33 auto: commit 0cf38e5 to dev: CAPABILITIES: music ducking measured (filter level, not final mix)"
  ],
  "notes": [
   "Sajib: wants upload of photos/videos, Claude edits them like CapCut / After Effects / Alight Motion. Claude = brain, engine = hands.",
