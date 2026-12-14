@@ -4,7 +4,7 @@
  "goal": "Sajib uploads his own photos/videos and tells Claude what to edit. Claude is the brain: it writes a small edit plan (timeline JSON); the engine (ffmpeg + HTML motion graphics on GitHub runners) runs it like CapCut / After Effects / Alight Motion. Preview first, then final render; small changes only touch the part asked.",
  "status": "active",
  "created": "2026-12-13T18:43:56.884Z",
- "updated": "2026-12-14T04:04:16.211Z",
+ "updated": "2026-12-14T04:20:32.701Z",
  "tasks": [
   {
    "id": 1,
@@ -116,7 +116,6 @@
  "next": "Task 13: transitions between user clips with gl-transitions (edit_run.py has only ffmpeg xfade now); or task 10 if Sajib uploads a clip via Termux. Check CAPABILITIES first.",
  "last_sha": "9e74d42b2088a1f89ca77ec2501376236dcae336",
  "log": [
-  "12-13T18:57 auto: commit 8f3a62e to dev: media_transcribe: --prompt (Bangla default for --lang bn) because Whisper wrote ",
   "12-13T18:57 auto: run_command 0178caad: set -e",
   "12-14T03:09 auto: commit b649675 to dev: media_transcribe: drop default Bangla prompt (made small model worse); record fi",
   "12-14T03:10 auto: commit e43840e to dev: video-editor-engine tasks 5-6: edit_run.py executor v1 (cut, join, speed, zoom, ",
@@ -155,7 +154,8 @@
   "12-14T04:00 auto: run_command 8a4d52fa: set -e",
   "12-14T04:02 auto: commit 1895fef to dev: video-editor-engine task 12: FX.kinetic (word pop-in captions), doc line, test_k",
   "12-14T04:03 auto: run_command 0e38bfe6: set -e",
-  "12-14T04:04 auto: commit 9e74d42 to dev: CAPABILITIES/GAPS/WEAK_POINTS: task 12 fx and FX.kinetic tested"
+  "12-14T04:04 auto: commit 9e74d42 to dev: CAPABILITIES/GAPS/WEAK_POINTS: task 12 fx and FX.kinetic tested",
+  "12-14T04:20 auto: commit 5345ed8 to dev: video-editor-engine task 13: gl_join.py (GL transition between two edited clips)"
  ],
  "notes": [
   "Sajib: wants upload of photos/videos, Claude edits them like CapCut / After Effects / Alight Motion. Claude = brain, engine = hands.",
