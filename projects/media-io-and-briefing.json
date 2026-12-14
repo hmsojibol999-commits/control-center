@@ -4,7 +4,7 @@
  "goal": "Sajib uploads a big video the easy way from his phone, Claude takes it, edits it and gives back a tap-to-download link; and Claude never again needs to be told what MCP tools and powers exist.",
  "status": "active",
  "created": "2026-12-14T07:02:31.296Z",
- "updated": "2026-12-14T09:17:48.678Z",
+ "updated": "2026-12-14T09:28:33.445Z",
  "tasks": [
   {
    "id": 1,
@@ -58,7 +58,6 @@
  "next": "result of 8e3f0b6a; then start mode share on big-final.mp4 (live Worker), curl link, delete share + drafts media-261214-b16f11e00001; CAPABILITIES; ask ship.",
  "last_sha": "689bd9f19499e663dda1d83cd90dfd1a117e18df",
  "log": [
-  "12-14T07:35 auto: commit 64bae55 to dev: CAPABILITIES: Sajib's own Drive link downloads; gdown has no --fuzzy",
   "12-14T07:41 auto: commit 51d5eeb to dev: media-io-and-briefing task 1: MEDIA_IO_PROBLEMS.md + GAPS lines",
   "12-14T07:41 Task 1 done: MEDIA_IO_PROBLEMS.md + GAPS.md lines, commit 51d5eeb on dev",
   "12-14T07:47 auto: commit e9567b3 to dev: media-io-and-briefing task 2: POWERS.md + project_resume shows it",
@@ -97,7 +96,8 @@
   "12-14T08:59 Big draft media-261214-b16f11e00001 (359.5 MB HEVC, seed 2f78060). Probe fb75295e ok. Preview+final renders running.",
   "12-14T09:16 auto: commit 689bd9f to dev: media-io task 6: cap final render at 20 Mbps, clear error above GitHub's 2 GiB a",
   "12-14T09:17 auto: gh_run_workflow edit-media.yml on video_generator@dev",
-  "12-14T09:17 Final 3dc6adbd failed (upload 422, ~100 Mbps). 20M cap committed on dev; rerun 8e3f0b6a2d9c4175b0a1c7e59d4f2a36 running."
+  "12-14T09:17 Final 3dc6adbd failed (upload 422, ~100 Mbps). 20M cap committed on dev; rerun 8e3f0b6a2d9c4175b0a1c7e59d4f2a36 running.",
+  "12-14T09:28 auto: commit 64c53fc to dev: media-io task 6 docs: big-file test results\n\nCo-Authored-By: Claude Sonnet 5.5 <"
  ],
  "notes": [
   "Sajib: GitHub page upload is too much hassle; wants: upload big video once (Drive link), Claude takes it, edits like CapCut, gives results as a tap link. Public is fine, no personal videos.",
