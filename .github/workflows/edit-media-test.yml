@@ -1,0 +1,103 @@
+name: Edit media test
+run-name: Edit media end-to-end test
+
+# End-to-end test of the editing engine on a private draft (project video-editor-engine): fixtures are uploaded with
+# termux_upload.sh, then edit-media.yml runs probe / transcribe / render on them, results are read back, the draft is deleted.
+# Only generated test media is used, so printing the results here is fine.
+on:
+  push:
+    branches: [dev]
+    paths:
+      - .github/workflows/edit-media-test.yml
+      - .github/workflows/edit-media.yml
+      - scripts/edit_job.py
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  packages: read
+
+jobs:
+  seed:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      media_id: ${{ steps.up.outputs.media_id }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - id: up
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          mkdir -p /tmp/fx
+          docker run --rm -v /tmp/fx:/fx ghcr.io/hmsojibol999-commits/docuvideo-render:latest bash -c '
+            ffmpeg -hide_banner -loglevel error -y -t 4 -f lavfi -i testsrc2=s=540x960:r=30 -t 4 -f lavfi -i smptebars=s=540x960:r=30 -f lavfi -i sine=f=440:d=8 -filter_complex "[0:v][1:v]concat=n=2:v=1:a=0[v]" -map "[v]" -map 2:a -c:v libx264 -preset ultrafast -pix_fmt yuv420p -c:a aac /fx/clip1.mp4
+            ffmpeg -hide_banner -loglevel error -y -f lavfi -i testsrc2=s=1600x1200 -frames:v 1 /fx/photo.jpg
+            chmod a+r /fx/*'
+          OUT=$(bash scripts/termux_upload.sh /tmp/fx/clip1.mp4 /tmp/fx/photo.jpg 2>&1 | tail -n 3)
+          echo "$OUT"
+          MID=$(echo "$OUT" | sed -n 's/^MEDIA_ID=//p')
+          [ -n "$MID" ]
+          echo "media_id=$MID" >> "$GITHUB_OUTPUT"
+
+  probe:
+    needs: seed
+    uses: ./.github/workflows/edit-media.yml
+    with:
+      job_id: "0123456789abcdef0123456789abcdef"
+      mode: probe
+      media_id: ${{ needs.seed.outputs.media_id }}
+      ref: ${{ github.sha }}
+
+  render:
+    needs: [seed, probe]
+    uses: ./.github/workflows/edit-media.yml
+    with:
+      job_id: "fedcba9876543210fedcba9876543210"
+      mode: render
+      media_id: ${{ needs.seed.outputs.media_id }}
+      ref: ${{ github.sha }}
+      payload: '{"plan":{"v":1,"size":[540,960],"fps":30,"media":{"a":"clip1.mp4","p":"photo.jpg"},"clips":[{"src":"a","in":1.0,"out":6.0,"zoom":[1.0,1.2]},{"src":"p","dur":2.0,"motion":"kenburns","trans":{"type":"fade","dur":0.4}}],"texts":[{"at":0.5,"dur":2.0,"text":"Edit test"}]},"preview":false,"name":"e2e"}'
+
+  transcribe:
+    needs: [seed, probe]
+    uses: ./.github/workflows/edit-media.yml
+    with:
+      job_id: "00112233445566778899aabbccddeeff"
+      mode: transcribe
+      media_id: ${{ needs.seed.outputs.media_id }}
+      ref: ${{ github.sha }}
+      payload: '{"file":"clip1.mp4","lang":"en","model":"tiny","src":"a"}'
+
+  check:
+    needs: [seed, probe, render, transcribe]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          MID: ${{ needs.seed.outputs.media_id }}
+          RES: "probe=${{ needs.probe.result }} render=${{ needs.render.result }} transcribe=${{ needs.transcribe.result }}"
+        run: |
+          set +e
+          echo "jobs: $RES"
+          python3 scripts/media_fetch.py list
+          for J in 0123456789abcdef0123456789abcdef fedcba9876543210fedcba9876543210 00112233445566778899aabbccddeeff; do
+            echo "=== status $J"; python3 scripts/media_fetch.py cat "$MID" "result-$J-status.json"; echo
+          done
+          echo "=== probe summary"; python3 scripts/media_fetch.py cat "$MID" result-0123456789abcdef0123456789abcdef-summary.txt
+          echo "=== render summary"; python3 scripts/media_fetch.py cat "$MID" result-fedcba9876543210fedcba9876543210-e2e-final-summary.txt
+          echo "=== render log"; python3 scripts/media_fetch.py cat "$MID" result-fedcba9876543210fedcba9876543210-e2e-final-log.txt
+          echo "=== transcript"; python3 scripts/media_fetch.py cat "$MID" result-00112233445566778899aabbccddeeff-transcript.txt
+          python3 scripts/media_fetch.py delete "$MID"
+          # fail on purpose so the actions tool prints this log
+          exit 1

@@ -245,7 +245,7 @@ def build(plan, mediadir, preview, tmp):
                       f"asetpts=PTS-STARTPTS,volume={mvol},afade=t=in:d=1,afade=t=out:st={max(total - fade_out, 0):.3f}:d={fade_out:.3f}[mus]")
         if music.get("duck"):
             chains.append(f"[{alabel}]asplit=2[acm][acs]")
-            chains.append("[mus][acs]sidechaincompress=threshold=0.04:ratio=8:attack=20:release=400[musd]")
+            chains.append("[mus][acs]sidechaincompress=threshold=0.02:ratio=10:attack=20:release=500:makeup=1[musd]")
             chains.append("[acm][musd]amix=inputs=2:duration=first:normalize=0[amix]")
         else:
             chains.append(f"[{alabel}][mus]amix=inputs=2:duration=first:normalize=0[amix]")
