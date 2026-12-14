@@ -4,7 +4,7 @@
  "goal": "Polish DocuVideo MCP repo (video_generator, dev): better look and detail in docs/README, remove only PROVEN unused garbage, break nothing. Also test parallel-lane speed (no sub-agent tool exists in this chat).",
  "status": "paused",
  "created": "2026-12-14T13:38:24.124Z",
- "updated": "2026-12-14T14:33:26.407Z",
+ "updated": "2026-12-14T14:34:49.944Z",
  "tasks": [
   {
    "id": 1,
@@ -65,7 +65,8 @@
   "12-14T14:27 auto: run_command 199a5526: git rev-parse --short HEAD; (npm ci >/dev/null 2>&1; npm run build >/dev/null 2>&1; npm test 2>&1 | ",
   "12-14T14:30 auto: run_command 6627169a: set -e",
   "12-14T14:32 auto: commit 5a6e02a to dev: docs: record the crop pre-step test",
-  "12-14T14:33 auto: run_command 910636c2: sleep 60; echo waited"
+  "12-14T14:33 auto: run_command 910636c2: sleep 60; echo waited",
+  "12-14T14:34 auto: ship dev -> main 2dec385"
  ],
  "notes": [
   "Sajib 12-14: wants DocuVideo MCP polished: prettier, more detailed, garbage removed, NOTHING broken or lost.",
