@@ -4,7 +4,7 @@
  "goal": "Sajib uploads his own photos/videos and tells Claude what to edit. Claude is the brain: it writes a small edit plan (timeline JSON); the engine (ffmpeg + HTML motion graphics on GitHub runners) runs it like CapCut / After Effects / Alight Motion. Preview first, then final render; small changes only touch the part asked.",
  "status": "active",
  "created": "2026-12-13T18:43:56.884Z",
- "updated": "2026-12-14T06:14:21.962Z",
+ "updated": "2026-12-14T06:14:25.736Z",
  "tasks": [
   {
    "id": 1,
@@ -138,7 +138,6 @@
  "next": "Finish 19: user refreshes connector, uploads a short real clip with termux_upload.sh, then edit_media probe (also covers task 10). Later: task 16.",
  "last_sha": "54c08fb1accb7d29089cb9b79e73e4e3bbc38830",
  "log": [
-  "12-14T04:02 auto: commit 1895fef to dev: video-editor-engine task 12: FX.kinetic (word pop-in captions), doc line, test_k",
   "12-14T04:03 auto: run_command 0e38bfe6: set -e",
   "12-14T04:04 auto: commit 9e74d42 to dev: CAPABILITIES/GAPS/WEAK_POINTS: task 12 fx and FX.kinetic tested",
   "12-14T04:20 auto: commit 5345ed8 to dev: video-editor-engine task 13: gl_join.py (GL transition between two edited clips)",
@@ -177,7 +176,8 @@
   "12-14T05:30 auto: commit 54c08fb to dev: video-editor-engine task 17: video-editing skill with pre steps, docs for task 2",
   "12-14T05:31 auto: run_command 3d2b1cdb: sleep 45; echo waited",
   "12-14T05:32 auto: ship dev -> main 342d8b8",
-  "12-14T06:14 auto: gh_run_workflow edit-media.yml on video_generator@main"
+  "12-14T06:14 auto: gh_run_workflow edit-media.yml on video_generator@main",
+  "12-14T06:14 auto: run_command 95704274: sleep 120; echo waited"
  ],
  "notes": [
   "Sajib: upload photos/videos; Claude edits like CapCut / After Effects / Alight Motion. Claude = brain, engine = hands.",
