@@ -72,14 +72,28 @@ export function registerEditTool(
       if (args.action === "result") {
         const id = args.id ?? "";
         if (!JOB_ID_RE.test(id)) throw new Error("id must be the 32-character id that start returned.");
-        const rel = await draft(args.media_id ?? "");
-        const files = resultFiles(rel.assets.map((a) => a.name), id);
-        const asset = (name: string) => rel.assets.find((a) => a.name === `result-${id}-${name}`);
-        if (!files.status) {
+        // Waits here (up to 50 s) so Claude does not need the user to ask again. An import's draft appears only when its job ends.
+        const until = Date.now() + 50_000;
+        let rel: Release | undefined;
+        let files = resultFiles([], id);
+        let run: Runs["workflow_runs"][number] | undefined;
+        for (;;) {
+          const ended = run?.status === "completed"; // one more look after the run ended: results are stored just before that
+          try {
+            rel = await draft(args.media_id ?? "");
+            files = resultFiles(rel.assets.map((a) => a.name), id);
+          } catch (error) {
+            if (!/No media release/.test(String(error))) throw error;
+          }
+          if (files.status || ended || Date.now() >= until) break;
           const runs = await ghJson<Runs>(env, "/actions/workflows/edit-media.yml/runs?per_page=10").catch(() => null);
-          const run = runs?.workflow_runs.find((r) => r.display_title?.includes(id));
+          run = runs?.workflow_runs.find((r) => r.display_title?.includes(id));
+          if (run?.status !== "completed") await new Promise<void>((r) => setTimeout(r, 8000));
+        }
+        const asset = (name: string) => rel?.assets.find((a) => a.name === `result-${id}-${name}`);
+        if (!rel || !files.status) {
           if (run?.status === "completed") return ok(`The job ended (${run.conclusion}) without storing results: ${run.html_url}`);
-          return ok(JSON.stringify({ status: run?.status ?? "queued", hint: "not finished; call edit_media result again in about a minute" }));
+          return ok(JSON.stringify({ status: run?.status ?? "queued", hint: "not finished; call edit_media result again now (it waits up to 50 s itself)" }));
         }
         const status = JSON.parse(await readText(asset("status.json")!)) as { ok?: boolean; error?: string; mode?: string };
         if (!status.ok) return fail(new Error(`The ${status.mode ?? "edit"} job failed: ${status.error ?? "no reason stored"}`));

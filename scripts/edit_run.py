@@ -2,6 +2,7 @@
 """Edit executor v1 (project video-editor-engine, tasks 5-6). Runs in the render image (ffmpeg, fontconfig).
 
 Usage: edit_run.py PLAN.json MEDIADIR OUT.mp4 [--preview] [--dry] [--words TRANSCRIPT.json --words-src KEY --words-out WORDS.json [--words-only]]
+  --moments OUT.json  write the middle of every fx and transition (output seconds); --src-moments IN.json {file name: [seconds]} adds those of source clips
   --preview  half size, fast encode (for checking), --dry  only write and print the ffmpeg filter script.
   --words    map the words of a transcript.json (media_transcribe.py) from SOURCE seconds of media key KEY to OUTPUT seconds of this plan
              (trims, speed, joins) and write [{"text","start","end"}] to --words-out: ready as the word list of FX.kinetic.
@@ -298,7 +299,13 @@ def build(plan, mediadir, preview, tmp, maps=None):
     tail = "scale=trunc(iw/4)*2:trunc(ih/4)*2," if preview else ""
     chains.append(f"[{vlabel}]{tail}format=yuv420p[vout]")
     if maps is not None:
-        maps.update(clip_map=clip_map, starts=starts, total=total)
+        moments = [float(e["at"]) + float(e.get("dur") or 0.5) / 2 for e in plan.get("fx") or []]
+        for i in range(1, n):  # middle of each transition
+            t = clips[i].get("trans") or default_trans
+            if t:
+                moments.append(starts[i] + float(t.get("dur") or 0.4) / 2)
+        maps.update(clip_map=clip_map, starts=starts, total=total, moments=moments,
+                    names=[Path(media[c["src"]]).name for c in clips])
     return inputs, ";\n".join(chains), total, fps
 
 
@@ -331,6 +338,8 @@ def main():
     ap.add_argument("out")
     ap.add_argument("--preview", action="store_true")
     ap.add_argument("--dry", action="store_true")
+    ap.add_argument("--moments")
+    ap.add_argument("--src-moments")
     ap.add_argument("--words")
     ap.add_argument("--words-src", default="a")
     ap.add_argument("--words-out")
@@ -351,6 +360,13 @@ def main():
             print(f"mapped {len(mapped)} words into {Path(args.words_out).name} (output seconds, edit is {total:.2f}s)")
             if args.words_only:
                 return
+        if args.moments:
+            moments = list(maps["moments"])
+            src = json.loads(Path(args.src_moments).read_text(encoding="utf-8")) if args.src_moments else {}
+            for cm, st, name in zip(maps["clip_map"], maps["starts"], maps["names"]):
+                if cm:  # a moment inside a source clip, mapped through trim and speed
+                    moments += [st + (t - cm[1]) / cm[3] for t in src.get(name, []) if cm[1] <= t <= cm[2]]
+            Path(args.moments).write_text(json.dumps(sorted(round(t, 2) for t in moments if 0 <= t < total)), encoding="utf-8")
         script = Path(tmp) / "graph.txt"
         script.write_text(graph, encoding="utf-8")
         quality = ["-preset", "veryfast", "-crf", "28"] if args.preview else ["-preset", "medium", "-crf", "18", "-maxrate", "20M", "-bufsize", "40M"]

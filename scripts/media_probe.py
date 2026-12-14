@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Media probe (project video-editor-engine, task 3). Runs in the render image (ffmpeg, ffprobe, pillow).
 
-Usage: media_probe.py OUTDIR FILE [FILE ...]
+Usage: media_probe.py [--at 1.2,3.4] OUTDIR FILE [FILE ...]     --at: times that MUST be in the frame sheet (effects, transitions)
 For each file it measures what Claude needs to plan an edit WITHOUT watching the video:
   kind (video / photo / audio), size, duration, fps, orientation (phone rotation handled), audio yes/no,
   loudness (LUFS) and peak, silent spans, scene cuts, and a contact sheet of a few small key frames.
@@ -19,6 +19,7 @@ IMAGE_EXT = {".jpg", ".jpeg", ".png", ".webp", ".bmp", ".heic"}
 SCENE_THRESHOLD = 0.3
 MAX_FRAMES = 12
 THUMB_W = 360
+AT = []  # set by --at
 
 
 def run(cmd, check=False):
@@ -116,6 +117,18 @@ def pick_times(duration, cuts):
     return sorted(picked)
 
 
+def with_must(duration, times, must):
+    """Puts the asked moments into the sheet; the other frames fill the room that is left."""
+    must = sorted({round(t, 2) for t in must if 0 <= t < duration - 0.02})
+    if len(must) > MAX_FRAMES:
+        must = [must[int(i * len(must) / MAX_FRAMES)] for i in range(MAX_FRAMES)]
+    rest = [t for t in times if all(abs(t - m) >= 0.3 for m in must)]
+    room = MAX_FRAMES - len(must)
+    if len(rest) > room:
+        rest = [rest[int(i * len(rest) / room)] for i in range(room)]
+    return sorted(must + rest)
+
+
 def contact_sheet(thumbs, out_path):
     from PIL import Image, ImageDraw, ImageFont
     if not thumbs:
@@ -144,7 +157,7 @@ def key_frames(path, info, cuts, out_dir):
     sheet = out_dir / f"{stem}_frames.jpg"
     with tempfile.TemporaryDirectory() as tmp:
         thumbs = []
-        times = [0.0] if info["kind"] == "photo" else pick_times(info["duration"], cuts)
+        times = [0.0] if info["kind"] == "photo" else with_must(info["duration"], pick_times(info["duration"], cuts), AT)
         for i, t in enumerate(times):
             target = Path(tmp) / f"f{i:02d}.jpg"
             cmd = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y"]
@@ -153,7 +166,7 @@ def key_frames(path, info, cuts, out_dir):
             cmd += ["-i", str(path), "-frames:v", "1", "-vf", f"scale={THUMB_W}:-2", "-q:v", "4", str(target)]
             run(cmd)
             if target.exists():
-                thumbs.append((f"{t:.1f}s", target))
+                thumbs.append((f"{t:.2f}s FX" if t in AT else f"{t:.1f}s", target))
         if contact_sheet(thumbs, sheet):
             return sheet.name, times
     return None, "no frame could be extracted"
@@ -206,6 +219,9 @@ def line(info):
 
 
 def main():
+    if len(sys.argv) > 2 and sys.argv[1] == "--at":
+        AT.extend(round(float(t), 2) for t in sys.argv[2].split(",") if t)
+        del sys.argv[1:3]
     if len(sys.argv) < 3:
         sys.exit("usage: media_probe.py OUTDIR FILE [FILE ...]")
     out_dir = Path(sys.argv[1])

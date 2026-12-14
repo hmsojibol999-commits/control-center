@@ -135,7 +135,17 @@ def last_line(r):
     return lines[-1] if lines else ""
 
 
-def run_pre(steps, preview):
+def duration_of(path):
+    return float(run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path]).stdout.strip() or 0)
+
+
+def moment_args(moments, tmp):
+    """edit_run options: write this plan's effect/transition moments to <tmp>-moments.json, knowing those of earlier clips."""
+    Path(f"{tmp}-src.json").write_text(json.dumps(moments), encoding="utf-8")
+    return ["--moments", f"{tmp}-moments.json", "--src-moments", f"{tmp}-src.json"]
+
+
+def run_pre(steps, preview, moments):
     """Steps that make clips before the plan (parallax, edit, join, overlay). Returns short log lines."""
     if steps is None:
         return []
@@ -164,7 +174,8 @@ def run_pre(steps, preview):
             if not isinstance(s.get("plan"), dict):
                 raise RuntimeError(f"pre step {i + 1}: plan must be an object")
             Path(f"{tmp}.json").write_text(json.dumps(s["plan"], ensure_ascii=False), encoding="utf-8")
-            r = run([PY, "scripts/edit_run.py", f"{tmp}.json", MEDIA.resolve(), target] + (["--preview"] if preview else []))
+            r = run([PY, "scripts/edit_run.py", f"{tmp}.json", MEDIA.resolve(), target, *moment_args(moments, tmp)] + (["--preview"] if preview else []))
+            moments[out] = json.loads(Path(f"{tmp}-moments.json").read_text(encoding="utf-8"))
         elif kind == "words":
             if not isinstance(s.get("plan"), dict):
                 raise RuntimeError(f"pre step {i + 1}: plan must be an object")
@@ -179,7 +190,10 @@ def run_pre(steps, preview):
             name, ease = str(s.get("name", "crosswarp")), str(s.get("ease", "linear"))
             if not re.fullmatch(r"[A-Za-z0-9_]{1,30}", name) or not re.fullmatch(r"[A-Za-z]{2,12}", ease):
                 raise RuntimeError(f"pre step {i + 1}: bad transition name or ease")
-            r = run([PY, "gl_join.py", a, b, target, "--name", name, "--dur", number(s.get("dur"), "dur", 0.2, 3, 0.8), "--ease", ease], cwd="scripts")
+            dur = number(s.get("dur"), "dur", 0.2, 3, 0.8)
+            shift = duration_of(a) - dur  # where b starts in the joined clip
+            r = run([PY, "gl_join.py", a, b, target, "--name", name, "--dur", dur, "--ease", ease], cwd="scripts")
+            moments[out] = moments.get(a.name, []) + [shift + dur / 2] + [shift + t for t in moments.get(b.name, [])]
         else:
             html = s.get("html")
             if not isinstance(html, str) or not 20 <= len(html) <= 20000:
@@ -201,12 +215,14 @@ def do_render(payload):
     name = re.sub(r"[^A-Za-z0-9_-]", "", str(payload.get("name", "edit")))[:40] or "edit"
     kind = "preview" if preview else "final"
     (OUT / "render").mkdir(parents=True, exist_ok=True)
-    pre_log = run_pre(payload.get("pre"), preview)
+    moments = {}
+    pre_log = run_pre(payload.get("pre"), preview, moments)
     plan_file, mp4 = OUT / "plan.json", OUT / "render" / f"{name}-{kind}.mp4"
     plan_file.write_text(json.dumps(plan, ensure_ascii=False), encoding="utf-8")
-    log = run([PY, "scripts/edit_run.py", plan_file, MEDIA, mp4] + (["--preview"] if preview else [])).stdout
+    log = run([PY, "scripts/edit_run.py", plan_file, MEDIA, mp4, *moment_args(moments, OUT / "plan")] + (["--preview"] if preview else [])).stdout
+    at = ",".join(str(t) for t in json.loads((OUT / "plan-moments.json").read_text(encoding="utf-8")))
     log = "\n".join(pre_log + [log])
-    run([PY, "scripts/media_probe.py", OUT / "probe", mp4])
+    run([PY, "scripts/media_probe.py", *(["--at", at] if at else []), OUT / "probe", mp4])
     (OUT / "render" / "log.txt").write_text(log, encoding="utf-8")
     return [stash(mp4, mp4.name), stash(OUT / "render" / "log.txt", f"{name}-{kind}-log.txt"),
             stash(OUT / "probe" / "summary.txt", f"{name}-{kind}-summary.txt")] + \
