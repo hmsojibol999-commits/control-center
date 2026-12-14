@@ -4,7 +4,7 @@
  "goal": "Sajib uploads his own photos/videos and tells Claude what to edit. Claude is the brain: it writes a small edit plan (timeline JSON); the engine (ffmpeg + HTML motion graphics on GitHub runners) runs it like CapCut / After Effects / Alight Motion. Preview first, then final render; small changes only touch the part asked.",
  "status": "active",
  "created": "2026-12-13T18:43:56.884Z",
- "updated": "2026-12-14T05:07:07.252Z",
+ "updated": "2026-12-14T05:07:18.285Z",
  "tasks": [
   {
    "id": 1,
@@ -135,7 +135,6 @@
  "next": "Read result of run 49216909526 (Edit media end-to-end test, tests render2 'chain' pre steps): use actions tool for the log (check job fails on purpose to print). Fix if needed, then mark 21 done and record in CAPABILITIES.",
  "last_sha": "81e764f177d4103770355a2670a5b78ce9c0097a",
  "log": [
-  "12-14T03:19 auto: commit 1ea0a1a to dev: test fixture: music was too quiet (sine default amplitude 0.125) to show ducking",
   "12-14T03:19 auto: run_command cde3b557: set -e",
   "12-14T03:21 auto: commit d3a69fe to dev: video-editor-engine: edit_media tool (start/result/list/delete on the private dr",
   "12-14T03:22 auto: commit d2563fa to dev: edit_media: shorter tool text; budget 20_000 on purpose (tool usage moved to a s",
@@ -174,7 +173,8 @@
   "12-14T05:02 auto: commit e771388 to dev: CAPABILITIES/GAPS: 30 s motion test edit measured (task 15)",
   "12-14T05:02 task 15 done: CAPABILITIES e771388",
   "12-14T05:06 auto: commit 81e764f to dev: video-editor-engine task 21: edit_job render 'pre' steps (parallax, edit, join, ",
-  "12-14T05:07 task 21: 81e764f edit_job.py pre steps + edit-media.yml + edit-media-test.yml; e2e run 49216909526 started"
+  "12-14T05:07 task 21: 81e764f edit_job.py pre steps + edit-media.yml + edit-media-test.yml; e2e run 49216909526 started",
+  "12-14T05:07 auto: run_command 4c20e43a: sleep 100; echo waited"
  ],
  "notes": [
   "Sajib: wants to upload photos/videos; Claude edits like CapCut / After Effects / Alight Motion. Claude = brain, engine = hands.",
