@@ -1,0 +1,40 @@
+{
+ "slug": "planning-first",
+ "name": "planning-first",
+ "goal": "Planning is saved BEFORE work starts: every new project begins in a 'planning' stage, survives a new session, and moves to 'active' only after Sajib says yes. Also write the CapCut gap plan for the edit engine.",
+ "status": "active",
+ "created": "2026-12-14T15:03:09.876Z",
+ "updated": "2026-12-14T15:03:09.876Z",
+ "tasks": [
+  {
+   "id": 1,
+   "title": "Add planning stage to project-tools.ts + rules text; check PASS",
+   "status": "todo"
+  },
+  {
+   "id": 2,
+   "title": "Behaviour test of the planning flow with a fake GitHub (run_command)",
+   "status": "todo"
+  },
+  {
+   "id": 3,
+   "title": "Read edit_run.py features and write EDIT_UPGRADE_PLAN.md (CapCut gaps, phases)",
+   "status": "todo"
+  },
+  {
+   "id": 4,
+   "title": "Report to Sajib and ask: ship? which phase first?",
+   "status": "todo"
+  }
+ ],
+ "decisions": [],
+ "next": "Add planning stage to project-tools.ts + rules text; check PASS",
+ "last_sha": "5a6e02aa8f27d062146cb720b70b2b4c31fecf02",
+ "log": [],
+ "notes": [
+  "Sajib 12-14: from now planning is written down first, project starts after; new session must see it.",
+  "Sajib 12-14: asks if CapCut-like features are all in the MCP; wants the edit engine upgraded so Claude edits very fast.",
+  "Ask before every ship. Reply simple Bangla (he writes Latin letters), short, honest."
+ ],
+ "plan": "WHAT: (1) cloudflare/project-tools.ts: project_start saves status 'planning' (plan required, tasks optional); project_checkpoint can replace plan and switch to 'active'; marking tasks doing/done while planning is refused; project_resume tells the agent to finish the plan and wait for yes. (2) RULES.md + INSTRUCTIONS say: plan first, then project. (3) EDIT_UPGRADE_PLAN.md: honest CapCut gap list from edit_run.py, in phases, waiting for Sajib's yes.\nWHY: Sajib 12-14: planning talk was lost when moving to a new session.\nHOW: small edits, check on dev, test the tool behaviour with a fake GitHub on the runner, ask before ship (then he refreshes the connector)."
+}
