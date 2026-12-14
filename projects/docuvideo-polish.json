@@ -4,7 +4,7 @@
  "goal": "Polish DocuVideo MCP repo (video_generator, dev): better look and detail in docs/README, remove only PROVEN unused garbage, break nothing. Also test parallel-lane speed (no sub-agent tool exists in this chat).",
  "status": "active",
  "created": "2026-12-14T13:38:24.124Z",
- "updated": "2026-12-14T14:00:34.474Z",
+ "updated": "2026-12-14T14:20:52.028Z",
  "tasks": [
   {
    "id": 1,
@@ -56,7 +56,8 @@
   "12-14T13:53 auto: run_command f6694630: cat > /tmp/regroup.py <<'EOF'",
   "12-14T13:58 auto: run_command 16ddd70a: cat > /tmp/regroup.py <<'EOF'",
   "12-14T13:59 auto: run_command 46781972: cat > /tmp/regroup.py <<'EOF'",
-  "12-14T14:00 499d65d CAPABILITIES.md regroup; no other files changed"
+  "12-14T14:00 499d65d CAPABILITIES.md regroup; no other files changed",
+  "12-14T14:20 auto: run_command a9d2ac7f: grep -n '\"test\"' package.json; ls src/__tests__ | head -40; grep -rln \"video-editing\" src skills 2>/"
  ],
  "notes": [
   "Sajib 12-14: wants DocuVideo MCP polished: prettier, more detailed, garbage removed, NOTHING broken or lost.",
