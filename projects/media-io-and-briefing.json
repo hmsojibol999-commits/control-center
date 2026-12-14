@@ -4,7 +4,7 @@
  "goal": "Sajib uploads a big video the easy way from his phone, Claude takes it, edits it and gives back a tap-to-download link; and Claude never again needs to be told what MCP tools and powers exist.",
  "status": "active",
  "created": "2026-12-14T07:02:31.296Z",
- "updated": "2026-12-14T10:10:54.492Z",
+ "updated": "2026-12-14T10:12:12.977Z",
  "tasks": [
   {
    "id": 1,
@@ -60,7 +60,6 @@
  "next": "Task 2: POWERS.md fix (repo_read query, resume cut) + fresh-chat test; skill step 1 still says Termux (fix to Drive import). Then task 9. Ship 6608184+f1974d9 only after Sajib says ship.",
  "last_sha": "f1974d97d64a26e55688cf96408fd2e802dfdfc3",
  "log": [
-  "12-14T08:01 auto: commit 0d304e0 to dev: fix CAPABILITIES line break; WEAK_POINTS: anchor edit slip",
   "12-14T08:01 auto: commit 9c00996 to dev: WEAK_POINTS: restore the fx power line that my edit cut",
   "12-14T08:01 Task 4 done: pickMedia, published ids, duplicate error; runner regression ok (run 49239884820); docs 494cde9, 0d304e0, 9c00996",
   "12-14T08:02 Session end (limit): 4/9 tasks counted as 3 done + task 2 doing; all work on dev, nothing shipped",
@@ -99,7 +98,8 @@
   "12-14T10:05 Task 8 on dev 6608184 + docs f1974d9, NOT shipped. Frames: crosswarp seen, shake still only.",
   "12-14T10:07 auto: commit 08fd5f1 to dev: media-io task 8b: mixed Bangla+English captions drawn by Chromium (font per scri",
   "12-14T10:08 auto: run_command b39f2a19: docker pull -q ghcr.io/hmsojibol999-commits/docuvideo-render:dev >/dev/null && mkdir -p \"$CLAUDE_OUT",
-  "12-14T10:10 auto: commit 50a5974 to dev: media-io task 2: short POWERS.md (fits resume), skill step 1 = Drive import"
+  "12-14T10:10 auto: commit 50a5974 to dev: media-io task 2: short POWERS.md (fits resume), skill step 1 = Drive import",
+  "12-14T10:12 auto: commit d860bd0 to dev: media-io task 9 docs: CAPABILITIES (Chromium captions, Worker import), GAPS, HAN"
  ],
  "notes": [
   "Sajib: GitHub page upload is too much hassle; wants: upload big video once (Drive link), Claude takes it, edits like CapCut, gives results as a tap link. Public is fine, no personal videos.",
