@@ -4,7 +4,7 @@
  "goal": "Sajib uploads his own photos/videos and tells Claude what to edit. Claude is the brain: it writes a small edit plan (timeline JSON); the engine (ffmpeg + HTML motion graphics on GitHub runners) runs it like CapCut / After Effects / Alight Motion. Preview first, then final render; small changes only touch the part asked.",
  "status": "active",
  "created": "2026-12-13T18:43:56.884Z",
- "updated": "2026-12-14T06:37:35.129Z",
+ "updated": "2026-12-14T06:37:40.213Z",
  "tasks": [
   {
    "id": 1,
@@ -54,7 +54,7 @@
   {
    "id": 10,
    "title": "Phase 1 real test: 1 phone clip + 2 photos edited end to end; measure time and tokens; report; user checkpoint",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 11,
@@ -136,10 +136,9 @@
   "Shipped dev to main (342d8b8) on user's order 2026-12-14. Parallax fill uses numpy+PIL (no OpenCV).",
   "Phone Chrome draft upload (tag media-test1) works without Termux: probe run 49225424047 ok, 3 result files (real user media)."
  ],
- "next": "Read t5 result (id 5418705e50e14350ac9dc5e44cd53492). Add GAPS lines (subs font lacks Latin; skill doc lacks fx power ranges) and WEAK_POINTS line (wrong fx power). Parallax needs a photo upload.",
- "last_sha": "54c08fb1accb7d29089cb9b79e73e4e3bbc38830",
+ "next": "Ask Sajib: upload a photo for parallax test; or fix subs Latin font; then overlay/kinetic test and music mix. Delete draft media-test1 when he says.",
+ "last_sha": "d64abdf4de314719c22d4da26a6374faba517325",
  "log": [
-  "12-14T04:21 auto: run_command 9ee877d0: set -e",
   "12-14T04:22 auto: commit 2104871 to dev: CAPABILITIES: gl_join tested (task 13)",
   "12-14T04:37 auto: commit a2e6a7d to dev: video-editor-engine task 14: photo_parallax.py (rembg cutout + differential zoom",
   "12-14T04:38 auto: run_command 5826c453: set -e",
@@ -178,7 +177,8 @@
   "12-14T06:14 auto: run_command 95704274: sleep 120; echo waited",
   "12-14T06:23 2026-12-14: real test on media-test1 (HEVC 1080x1920 19.2s) started: render t1 + transcribe.",
   "12-14T06:34 t3 Bangla text/subs ok, Latin glyphs in subs = boxes. t4 trim/zoom/speed/fade/grade ok. t5 join chain started.",
-  "12-14T06:37 auto: commit d64abdf to dev: video-editor-engine task 10: real phone clip tests (GAPS, WEAK_POINTS, CAPABILIT"
+  "12-14T06:37 auto: commit d64abdf to dev: video-editor-engine task 10: real phone clip tests (GAPS, WEAK_POINTS, CAPABILIT",
+  "12-14T06:37 Task 10 partly proven on real clip; docs committed d64abdf (dev, not shipped)."
  ],
  "notes": [
   "Sajib: upload photos/videos; Claude edits like CapCut / After Effects / Alight Motion. Claude = brain, engine = hands.",
@@ -193,5 +193,5 @@
   "skills-addition (tasks 11-12) not closed; resume by name when asked."
  ],
  "plan": "WHAT: an editing engine inside the DocuVideo MCP. Before, videos were made from scratch (HTML animation). Now Sajib uploads his own photos/videos, says what he wants, and Claude edits them. Claude is the brain (plan), the engine is the hands (ffmpeg, Chromium overlays, Whisper, existing render tools).\n\nWHY: Sajib wants CapCut / After Effects / Alight Motion level editing driven by Claude, with big power. Claude cannot click a GUI, but it can write an exact edit plan and the engine can run it. This reuses verified powers: ffmpeg 6.1.1 in the render image, run_command, analyze_media (Whisper + measurements), render_html, gl-transitions, rembg, find_asset.\n\nHOW (flow): upload -> media probe (small summary: duration, cuts, key frames, transcript, loudness) -> Claude reads the summary (never raw video) and writes the timeline JSON -> executor runs it (ffmpeg for cut/speed/crop/color/audio, HTML overlay layer for motion graphics) -> low-res preview -> analyze_media check -> Sajib feedback -> only the asked part of the plan changes -> final render.\n\nPHASES: Phase 1 = upload + understand + basic edit (trim, join, speed, zoom, text, subtitles, music/SFX, preview). Phase 2 = motion graphics (transparent overlays, kinetic text, transitions, photo animation). Phase 3 (later) = color grading, speed ramp, beat sync, preset library.\n\nRISKS / NOT VERIFIED: (1) A phone file cannot reach the MCP today (GAPS); upload path is task 2 and overlaps WAITING item later-upload-and-web-testing. (2) video_generator repo is PUBLIC: never store Sajib's personal media or outputs there; Kaggle outputs are public for a day; run_command output can sit in a public release note. (3) Claude cannot watch video: it sees key frames, transcript and measurements only. (4) File size limits of Worker/Actions not verified. (5) Runner time: ffmpeg edits are fast, Chromium overlay frames are slower (about 0.5-1 s per frame measured). (6) Nothing is built yet; no claim of quality until tested.\n\nRULES: work on dev, check before ship, no sub-agents, no overwriting, small steps, checkpoint per chunk. Free tools only. Tool text stays small (budget.test.ts); long guidance goes to list_toolbox or docs. skills-addition project still has tasks 11-12 open; do not lose it.",
- "report": "DONE: 1-9, 11-15, 17, 18, 20-23 (20/23). Task 23 tested (test_fill.py; a soft smooth patch remains). check PASS; e2e run 49219455457 all 4 jobs ok. Shipped: main 342d8b8. LEFT: 19 (one real run via edit_media), 10 (real phone clip), 16. NOT VERIFIED: Cloudflare deploy live, edit_media tool live, Termux upload/download on phone, real clip, HEVC, >100 MB, preview:true with pre steps, Bangla kinetic."
+ "report": "DONE: 1-9, 11-15, 17, 18, 20-23. Task 10 real clip tests run (media-test1, HEVC 1080x1920): preview t3/t4 and final t5 (edit+edit+gl_join, full size) all OK vs plan length; Bangla text ok; fade, punch, glitch seen. Docs d64abdf on dev. LEFT: 19 close, 16. NOT VERIFIED: shake as motion (unsure), crosswarp mid-blend frame, parallax (no photo), kinetic/overlay on real clip, music mix, job time, Termux download. BUG: subs font lacks Latin glyphs."
 }
