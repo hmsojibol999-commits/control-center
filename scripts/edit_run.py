@@ -217,7 +217,7 @@ def build(plan, mediadir, preview, tmp):
         if not text:
             die(f"text {k + 1}: text is empty")
         at = num(t.get("at"), f"text {k + 1} at", 0, total, None)
-        dur = num(t.get("dur"), f"text {k + 1} dur", 0.1, 600, None)
+        dur = num(t.get("dur"), f"text {k + 1} dur", 0.02, 600, None)
         fsize = int(num(t.get("size"), f"text {k + 1} size", 12, 400, round(H * 0.04)))
         pos = t.get("pos", "bottom")
         y = {"bottom": f"h*0.78", "center": "(h-text_h)/2", "top": "h*0.12"}.get(pos)
