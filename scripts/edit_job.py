@@ -13,6 +13,9 @@ Env: MODE (probe | transcribe | render | import | share), MEDIA_ID, JOB_ID (32 h
       {"type":"edit","out":"ea.mp4","plan":{...}}                                                    an edit_run plan -> clip (plan fx punch/shake/glitch live here)
       {"type":"join","a":"ea.mp4","b":"eb.mp4","out":"ab.mp4","name":"crosswarp","dur":0.8,"ease":"inOut"}   GL transition between two clips of the same size and fps
       {"type":"overlay","out":"k.webm","size":"1080x1920","html":"<seek(t) page>"}                   alpha overlay (FX.kinetic etc.)
+      {"type":"autocut","video":"a.mp4","out":"cut.mp4","db":-35,"min":0.5,"size":"1080x1920"}          silent parts removed
+      {"type":"beatsync","music":"m.mp3","sources":["a.mp4","p.jpg"],"out":"bs.mp4","every":2,"dur":30,"size":"1080x1920"}  cuts on the beat
+      {"type":"rmbg","video":"a.mp4","out":"a_cut.webm"}                                             video background removed (<=10 s; use as a plan layer)
       {"type":"words","out":"w1.json","plan":{...},"transcript":"result-<job>-transcript.json","src":"a"}      transcript words -> OUTPUT seconds of that plan (plan WITHOUT overlays)
     An overlay html may hold the text __WORDS__ (e.g. const W=__WORDS__;) and then needs "words":"w1.json": the mapped words are put in its place.
     An out name must be new (nothing is overwritten). In preview, sizes are halved so all parts match.
@@ -154,10 +157,10 @@ def run_pre(steps, preview, moments):
         raise RuntimeError("payload.pre must be a list of at most 12 steps")
     log = []
     for i, s in enumerate(steps):
-        if not isinstance(s, dict) or s.get("type") not in {"parallax", "edit", "join", "overlay", "words", "crop"}:
-            raise RuntimeError(f"pre step {i + 1}: type must be parallax, edit, join, overlay, words or crop")
+        if not isinstance(s, dict) or s.get("type") not in {"parallax", "edit", "join", "overlay", "words", "crop", "autocut", "beatsync", "rmbg"}:
+            raise RuntimeError(f"pre step {i + 1}: type must be parallax, edit, join, overlay, words, crop, autocut, beatsync or rmbg")
         kind = s["type"]
-        out = media_name(s.get("out"), f"pre step {i + 1} out", {"overlay": ".webm", "words": ".json", "crop": ".jpg"}.get(kind, ".mp4"))
+        out = media_name(s.get("out"), f"pre step {i + 1} out", {"overlay": ".webm", "rmbg": ".webm", "words": ".json", "crop": ".jpg"}.get(kind, ".mp4"))
         if (MEDIA / out).exists():
             raise RuntimeError(f"pre step {i + 1}: out name {out!r} is already used")
         target = (MEDIA / out).resolve()
@@ -177,6 +180,23 @@ def run_pre(steps, preview, moments):
             Path(f"{tmp}.json").write_text(json.dumps(s["plan"], ensure_ascii=False), encoding="utf-8")
             r = run([PY, "scripts/edit_run.py", f"{tmp}.json", MEDIA.resolve(), target, *moment_args(moments, tmp)] + (["--preview"] if preview else []))
             moments[out] = json.loads(Path(f"{tmp}-moments.json").read_text(encoding="utf-8"))
+        elif kind in ("autocut", "beatsync", "rmbg"):
+            small = ["--preview"] if preview else []
+            size = str(s.get("size") or "1080x1920")
+            size_arg(size, False)
+            if kind == "autocut":
+                cmd = ["autocut", need(media_name(s.get("video"), "video")), target, "--db", number(s.get("db"), "db", -60, -10, -35),
+                       "--min", number(s.get("min"), "min", 0.2, 5, 0.5), "--size", size, *small]
+            elif kind == "beatsync":
+                names = s.get("sources")
+                if not isinstance(names, list) or not 1 <= len(names) <= 20:
+                    raise RuntimeError(f"pre step {i + 1}: sources must be 1 to 20 file names")
+                cmd = ["beatsync", need(media_name(s.get("music"), "music")), target, *[need(media_name(n, "source")) for n in names],
+                       "--every", int(number(s.get("every"), "every", 1, 16, 2)), "--dur", number(s.get("dur"), "dur", 2, 180, 30),
+                       "--size", size, *small]
+            else:
+                cmd = ["rmbg", need(media_name(s.get("video"), "video")), target]
+            r = run([PY, "scripts/edit_auto.py", *cmd])
         elif kind == "words":
             if not isinstance(s.get("plan"), dict):
                 raise RuntimeError(f"pre step {i + 1}: plan must be an object")
