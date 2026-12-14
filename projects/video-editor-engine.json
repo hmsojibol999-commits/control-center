@@ -4,7 +4,7 @@
  "goal": "Sajib uploads his own photos/videos and tells Claude what to edit. Claude is the brain: it writes a small edit plan (timeline JSON); the engine (ffmpeg + HTML motion graphics on GitHub runners) runs it like CapCut / After Effects / Alight Motion. Preview first, then final render; small changes only touch the part asked.",
  "status": "active",
  "created": "2026-12-13T18:43:56.884Z",
- "updated": "2026-12-14T05:16:14.134Z",
+ "updated": "2026-12-14T05:17:10.046Z",
  "tasks": [
   {
    "id": 1,
@@ -136,7 +136,6 @@
  "next": "Task 22: helper mapping transcript SOURCE seconds to OUTPUT seconds through cuts for FX.kinetic (see subs mapping in edit_run.py). Then 23, 16, 17 (also update 'video-editing' skill in skills.ts with pre steps), 19.",
  "last_sha": "c4bb3e25411adf4129906a6549692ebe38e43462",
  "log": [
-  "12-14T03:33 auto: commit 0cf38e5 to dev: CAPABILITIES: music ducking measured (filter level, not final mix)",
   "12-14T03:35 auto: run_command bf394756: set -e",
   "12-14T03:37 auto: commit c3c06cb to dev: video-editor-engine task 11: overlay_render.py (alpha webm), overlays in edit_ru",
   "12-14T03:37 auto: run_command 9ca339c9: set -e",
@@ -175,7 +174,8 @@
   "12-14T05:12 21 done: 81e764f, docs 367c0f8/c4bb3e2",
   "12-14T05:15 auto: commit 2118c2a to dev: video-editor-engine task 22: edit_run --words mapping, edit_job words step + __W",
   "12-14T05:16 auto: commit 0b33838 to dev: test_words.sh: remove stray quote lines",
-  "12-14T05:16 auto: run_command 135322f6: set -e"
+  "12-14T05:16 auto: run_command 135322f6: set -e",
+  "12-14T05:17 auto: commit 3533291 to dev: edit_run: rename build() out-param (info was shadowed by a local)"
  ],
  "notes": [
   "Sajib: wants to upload photos/videos; Claude edits like CapCut / After Effects / Alight Motion. Claude = brain, engine = hands.",
