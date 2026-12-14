@@ -81,6 +81,12 @@ Rule for editing: put a line in A only after a real test (say how and when). Unt
 - Big file (test 2026-12-14, generated 1080x1920 HEVC 30 fps 150 s noise clip, 359.5 MB, made by `media-draft-test.yml` input `big_id`): through the live connector, probe ok; preview render 150.00 s (24 MB). Final at CRF 18 without a cap failed to upload (HTTP 422; 5 s of it measured 62.4 MB, so size over 2 GiB is the likely cause, not proven). With `-maxrate 20M` (commit 689bd9f, run from dev) the final was 380.3 MB, under 14 min; mode `share` via the live Worker gave a public link (HTTP 200, 380335296 bytes, 150 s), then deleted. Not verified: Drive import of a video over 100 MB, real phone footage this long, the 2 GiB error message live.
 - Through the Worker (tests 2026-12-14 after ship ddf8f03): `edit_media import` with Sajib's Drive link made a new draft (clip2.mp4, 21.4 MB, 129.5 s, h264 1280x720; `result` first said in_progress with a call-again hint, then showed import.txt; draft deleted). `edit_media result` returned a finished probe (job 341f8824) and a render preview with 2 pre edits + gl_join + shake (job 935cdc8a). Not verified: a Drive link over 100 MB, the message for a link that is not 'Anyone with the link'.
 
+### A7. CapCut powers (project capcut-upgrade, tested 2026-12-14)
+
+- `scripts/test_capcut.py` in the render image :dev (run_command job 66c15b46, commit b9ff77a, self-made ffmpeg media only): 19 of 19 PASS. Numbers: reverse brightness 201 -> 26; freeze held 55/55 frames (5.00 s); speed ramp + transition after freeze 4.90 s; filters measured (warm 1.8, cool 1.9, bw 89.8, vintage 25.1, cinema 6.0, vivid 1.3, fade 21.4, sharp 0.7, blur 14.0, vignette 30.7); stabilize frame change 36.8 -> 26.3; denoise picture noise 12.9 -> 8.1, sound noise 0.168 -> 0.044; text styles box/clean/outline/yellow/title drew; autocut 4.00 s -> 2.19 s (2 parts); beatsync 7 cuts at 120 BPM; rmbg 15 frames, subject 16% of the frame. Also passed: short silent edit, rotate/flip/crop, fit blur, split screen box, chroma key, mask circle/rounded, blend and opacity, keyframes x/opacity/scale, layer timing + layer sound + sfx.
+- Wired in: `edit_job.py` pre steps autocut, beatsync, rmbg; agent guide `list_toolbox` topic `skill:capcut-powers` (commit 1809404, `check` PASS).
+- Not verified: the frame sheet of these tests was not looked at by eye; the powers through the live Worker (needs ship + connector refresh); see C, PENDING_REAL_TESTS.
+
 ## B. Documented by earlier work, not re-tested on 2026-12-13
 
 - `check_render`, `list_toolbox`, `list_presets`, sharded render workflow with fallback to the single-runner workflow.
@@ -107,6 +113,14 @@ Cannot (by design or by the tools):
 - `run_command`, `check` and `repo_*` only work on this repo, `video_generator`.
 - `render_html` uses the engine from `main` unless `engine_ref` is given; `ref` only chooses where `html_path` is read from (tested: preview run 49050291318 with `engine_ref: dev`).
 - Do not put secrets in commands: on a public repo the output sits in a release note for a short time.
+
+PENDING_REAL_TESTS (capcut-upgrade, need Sajib's real photo/video; none done):
+- Real phone clip (1080x1920 HEVC): reverse, freeze, ramp, stabilize (shaky handheld), denoise (dark/noisy clip), filters and a real .cube LUT.
+- Layers on real footage: PiP, split screen, chroma key on a real green screen, circle mask on a face, blend modes, keyframes.
+- autocut on a real talking clip (does the silence level -35 dB fit his voice?).
+- beatsync with real music and his photos (are the beats right by ear?).
+- rmbg on a moving person (edge quality, 10 s limit, time on the runner).
+- 1080x1920 speed of a plan with several layers.
 
 Not verified yet (no test done):
 - `gh_create_repo`, `gh_commit` and `gh_run_workflow` on other repos.

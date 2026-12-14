@@ -22,6 +22,8 @@ PLAN (v1):
  "subs":{"pos":"bottom", "lines":[{"src":"a", "s":1.2, "e":3.0, "text":"..."}]},     lines in SOURCE seconds (made by subs_from_transcript.py)
  "fx":[{"type":"punch|shake|glitch", "at":1.0, "dur":0.5, "power":0.12}],   effects on the VIDEO (output seconds); power: punch 0.01-0.5 zoom, shake 1-80 px, glitch 1-40 px
  "music":{"src":"m", "vol":0.2, "duck":true},
+MORE (edit_fx.py): clip reverse, freeze{at,dur}, rotate, flip, crop, fit "blur", filter, lut, denoise, stabilize, ramp [speeds];
+ layers[] (PiP, split screen, chroma, mask, blend, keys), sfx[], texts/subs "style".
  "overlays":[{"src":"o", "at":0.5}]}                                  o = alpha .webm from overlay_render.py, drawn over the whole edit from second `at`
 Times: in/out are seconds of the SOURCE, at/dur are seconds of the OUTPUT. A bad plan stops with 'plan error: ...'.
 """
@@ -34,6 +36,8 @@ import sys
 import tempfile
 import textwrap
 from pathlib import Path
+
+import edit_fx as cfx
 
 IMAGE_EXT = {".jpg", ".jpeg", ".png", ".webp", ".bmp"}
 XFADE_TYPES = {"fade", "dissolve", "wipeleft", "wiperight", "slideleft", "slideright", "circleopen",
@@ -58,6 +62,10 @@ def num(value, name, lo, hi, default=None):
 
 
 def probe(path):
+    if path.suffix.lower() == ".cube":
+        if not path.is_file():
+            die(f"cannot read {path.name}")
+        return {"path": path, "duration": 0.0, "video": False, "audio": False, "image": False}
     r = subprocess.run(["ffprobe", "-v", "error", "-show_format", "-show_streams", "-of", "json", str(path)],
                        capture_output=True, text=True)
     if r.returncode:
@@ -187,8 +195,25 @@ def build(plan, mediadir, preview, tmp, maps=None):
             d = (t_out - t_in) / speed
         else:
             die(f"{label}: {c['src']} has no picture")
-        ds.append(d)
-        clip_map.append((c["src"], t_in, t_out, speed) if (info["video"] and not info["image"]) else None)
+        moving = info["video"] and not info["image"]
+        v_time, a_time = f"setpts=(PTS-STARTPTS)/{speed:.5f}", atempo(speed) if speed != 1.0 else "anull"
+        pre = cfx.pre_filters(c, label, die, num)
+        if c.get("reverse"):
+            if not moving or t_out - t_in > 30:
+                die(f"{label}: reverse needs a video part of at most 30 s")
+            pre.append("reverse")
+        if c.get("ramp"):
+            if not moving:
+                die(f"{label}: ramp needs a video")
+            v_time, a_time, d = cfx.ramp(c, i, t_out - t_in, die, num)
+            pre.insert(0, "setpts=PTS-STARTPTS")
+        held = cfx.freeze(c, i, d, fps, die, num) if c.get("freeze") else None
+        full = d + (held[2] if held else 0)
+        ds.append(full)
+        linear = moving and not (c.get("reverse") or c.get("ramp") or held)
+        if moving and not linear and plan.get("subs"):
+            print(f"note: {label} uses reverse/ramp/freeze: its subtitles and words are NOT mapped")
+        clip_map.append((c["src"], t_in, t_out, speed) if linear else None)
         z0, z1 = (1.0, 1.15) if (c.get("motion") == "kenburns" and "zoom" not in c) else (1.0, 1.0)
         if "zoom" in c:
             zoom = c["zoom"]
@@ -199,30 +224,34 @@ def build(plan, mediadir, preview, tmp, maps=None):
         fx, fy = num(fx, f"{label} focus x", 0, 1), num(fy, f"{label} focus y", 0, 1)
         ss = 2 if info["image"] else 1
         fit = c.get("fit", "cover")
-        f = [f"setpts=(PTS-STARTPTS)/{speed:.5f}", f"fps={fps}"]
+        f = pre + [v_time, f"fps={fps}"]
         if fit == "cover":
             f += [f"scale={W * ss}:{H * ss}:force_original_aspect_ratio=increase", f"crop={W * ss}:{H * ss}"]
         elif fit == "contain":
             f += [f"scale={W * ss}:{H * ss}:force_original_aspect_ratio=decrease",
                   f"pad={W * ss}:{H * ss}:(ow-iw)/2:(oh-ih)/2:color=black"]
+        elif fit == "blur":
+            f.append(cfx.blur_fit(i, W * ss, H * ss))
         else:
-            die(f"{label}: fit must be cover or contain")
+            die(f"{label}: fit must be cover, contain or blur")
         if z0 != 1.0 or z1 != 1.0:
             frames = max(d * fps, 1)
             f.append(f"zoompan=z='{z0}+({z1}-{z0})*min(on/{frames:.1f},1)':x='(iw-iw/zoom)*{fx}':y='(ih-ih/zoom)*{fy}'"
                      f":d=1:s={W * ss}x{H * ss}:fps={fps}")
         if ss == 2:
             f.append(f"scale={W}:{H}:flags=lanczos")
-        f += ["setsar=1", "format=yuv420p"]
+        f += cfx.look_filters(c, label, files, die) + ["setsar=1", "format=yuv420p"] + ([held[0]] if held else [])
         chains.append(f"[{i}:v]" + ",".join(f) + f"[v{i}]")
 
         if info["audio"] and not info["image"] and not c.get("mute"):
             vol = num(c.get("vol"), f"{label} vol", 0, 4, 1.0)
-            tempo = atempo(speed) if speed != 1.0 else "anull"
-            chains.append(f"[{i}:a]asetpts=PTS-STARTPTS,{tempo},aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,"
-                          f"volume={vol},apad=whole_dur={d:.3f},atrim=end={d:.3f}[a{i}]")
+            clean = ["areverse"] if c.get("reverse") else []
+            clean += ["afftdn=nf=-25"] if c.get("denoise") else []
+            chain = ["asetpts=PTS-STARTPTS", *clean, a_time, "aresample=48000", "aformat=sample_fmts=fltp:channel_layouts=stereo",
+                     f"volume={vol}", f"apad=whole_dur={d:.3f}", f"atrim=end={d:.3f}"] + ([held[1]] if held else [])
+            chains.append(f"[{i}:a]" + ",".join(chain) + f"[a{i}]")
         else:
-            chains.append(f"anullsrc=r=48000:cl=stereo,atrim=end={d:.3f},asetpts=PTS-STARTPTS[a{i}]")
+            chains.append(f"anullsrc=r=48000:cl=stereo,atrim=end={full:.3f},asetpts=PTS-STARTPTS[a{i}]")
 
     n = len(clips)
     default_trans = plan.get("trans")
@@ -284,6 +313,8 @@ def build(plan, mediadir, preview, tmp, maps=None):
         chains.append(f"[{vlabel}]{f}[vfx{k}]")
         vlabel = f"vfx{k}"
 
+    vlabel, extra_audio, layer_moments = cfx.layers(plan, files, inputs, chains, vlabel, W, H, fps, total, die, num)
+
     items = list(plan.get("texts") or [])
     subs = plan.get("subs") or {}
     for line in subs.get("lines") or []:  # subtitle times are SOURCE seconds; map them through the cuts
@@ -294,8 +325,9 @@ def build(plan, mediadir, preview, tmp, maps=None):
             if b - a < 0.05:
                 continue
             items.append({"at": min(st + (a - cm[1]) / cm[3], total), "dur": (b - a) / cm[3], "text": line["text"],
-                          "pos": subs.get("pos", "bottom"), "size": subs.get("size"), "color": subs.get("color", "#ffffff"),
-                          "bg": subs.get("bg", "#00000099")})
+                          "pos": subs.get("pos"), "size": subs.get("size"), "color": subs.get("color"),
+                          "bg": subs.get("bg"), "style": subs.get("style")})
+    items = [cfx.text_style(t, die) for t in items]
     jobs = []
     for k, t in enumerate(items):  # mixed Bangla+English lines become Chromium PNGs, all in one browser start
         text = str(t.get("text", ""))
@@ -330,8 +362,10 @@ def build(plan, mediadir, preview, tmp, maps=None):
         txt_file = Path(tmp) / f"text{k}.txt"
         txt_file.write_text(text, encoding="utf-8")
         color, bg = t.get("color", "#ffffff"), t.get("bg", "#00000099")
+        border = int(num(t.get("border"), f"text {k + 1} border", 0, 20, 0))
+        boxed = 0 if str(bg).lower() == "#00000000" else 1
         chains.append(f"[{vlabel}]drawtext=fontfile='{font_for(text)}':textfile='{txt_file}':fontsize={fsize}:fontcolor={color}:"
-                      f"x=(w-text_w)/2:y={y}:text_align=center:box=1:boxcolor={bg}:boxborderw={fsize // 3}:"
+                      f"x=(w-text_w)/2:y={y}:text_align=center:box={boxed}:boxcolor={bg}:boxborderw={fsize // 3}:borderw={border}:bordercolor=black:"
                       f"enable='between(t,{at:.3f},{at + dur:.3f})'[vt{k}]")
         vlabel = f"vt{k}"
 
@@ -354,6 +388,12 @@ def build(plan, mediadir, preview, tmp, maps=None):
             chains.append(f"[{alabel}][mus]amix=inputs=2:duration=first:normalize=0[amix]")
         alabel = "amix"
 
+    extra_audio += cfx.sfx(plan, files, inputs, chains, total, die, num)
+    if extra_audio:
+        chains.append(f"[{alabel}]" + "".join(f"[{x}]" for x in extra_audio)
+                      + f"amix=inputs={len(extra_audio) + 1}:duration=first:normalize=0[xmix]")
+        alabel = "xmix"
+
     for k, o in enumerate(plan.get("overlays") or []):  # alpha videos made by overlay_render.py
         if o.get("src") not in files or not files[o["src"]]["video"]:
             die(f"overlay {k + 1}: src must be a media key of an alpha video (.webm or .mov)")
@@ -367,11 +407,13 @@ def build(plan, mediadir, preview, tmp, maps=None):
         chains.append(f"[{vlabel}][ov{k}]overlay=eof_action=pass:format=auto[vov{k}]")
         vlabel = f"vov{k}"
 
-    chains.append(f"[{alabel}]loudnorm=I=-16:TP=-1.5:LRA=11[aout]")
+    # loudnorm gives NaN (AAC then fails) on silence shorter than about 3 s: pad short edits, cut back after
+    pad, cut = ("apad=whole_dur=4,", f",atrim=end={total:.3f}") if total < 4 else ("", "")
+    chains.append(f"[{alabel}]{pad}loudnorm=I=-16:TP=-1.5:LRA=11{cut}[aout]")
     tail = "scale=trunc(iw/4)*2:trunc(ih/4)*2," if preview else ""
     chains.append(f"[{vlabel}]{tail}format=yuv420p[vout]")
     if maps is not None:
-        moments = [float(e["at"]) + float(e.get("dur") or 0.5) / 2 for e in plan.get("fx") or []]
+        moments = [float(e["at"]) + float(e.get("dur") or 0.5) / 2 for e in plan.get("fx") or []] + layer_moments
         for i in range(1, n):  # middle of each transition
             t = clips[i].get("trans") or default_trans
             if t:
