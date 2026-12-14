@@ -4,7 +4,7 @@
  "goal": "Polish DocuVideo MCP repo (video_generator, dev): better look and detail in docs/README, remove only PROVEN unused garbage, break nothing. Also test parallel-lane speed (no sub-agent tool exists in this chat).",
  "status": "active",
  "created": "2026-12-14T13:38:24.124Z",
- "updated": "2026-12-14T13:44:19.962Z",
+ "updated": "2026-12-14T13:45:34.223Z",
  "tasks": [
   {
    "id": 1,
@@ -41,7 +41,8 @@
  "next": "Find why CI check fails on dev head (run check, read first error) and fix only that",
  "last_sha": "901db92f0b05316649e25be91494f703af4ea51a",
  "log": [
-  "12-14T13:44 auto: run_command 7fcb32dc: cat > /tmp/refs.py <<'EOF'"
+  "12-14T13:44 auto: run_command 7fcb32dc: cat > /tmp/refs.py <<'EOF'",
+  "12-14T13:45 auto: commit 2d41ba8 to dev: polish: e2e check job is red only when a job failed (a red check blocked ship); "
  ],
  "notes": [
   "Sajib 12-14: wants DocuVideo MCP polished: prettier, more detail, garbage removed, NOTHING broken or lost.",
