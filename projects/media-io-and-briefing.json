@@ -4,7 +4,7 @@
  "goal": "Sajib uploads a big video the easy way from his phone, Claude takes it, edits it and gives back a tap-to-download link; and Claude never again needs to be told what MCP tools and powers exist.",
  "status": "active",
  "created": "2026-12-14T07:02:31.296Z",
- "updated": "2026-12-14T10:00:45.044Z",
+ "updated": "2026-12-14T10:01:46.786Z",
  "tasks": [
   {
    "id": 1,
@@ -59,7 +59,6 @@
  "next": "Task 8: font_for mixed Bangla+Latin -> FreeSans (scripts/edit_run.py); fx ranges in cloudflare/skills.ts line 126; eye test shake/crosswarp; check; ask before ship.",
  "last_sha": "e19720fb40d1527e2fee8e49c97e38d2e6275a78",
  "log": [
-  "12-14T07:58 auto: commit 5e532dd to dev: media-io-and-briefing task 4: media ids accept published releases, clear error o",
   "12-14T07:58 auto: run_command 2bd031b9: python3 -m py_compile scripts/media_fetch.py scripts/edit_job.py && echo compiled-ok && python3 scri",
   "12-14T07:58 auto: gh_run_workflow edit-media.yml on video_generator@dev",
   "12-14T07:59 auto: commit dc88968 to dev: POWERS: import and media id rules (tasks 3-4)",
@@ -98,7 +97,8 @@
   "12-14T09:57 auto: run_command 9fa42856: docker pull -q ghcr.io/hmsojibol999-commits/docuvideo-render:dev >/dev/null && docker run --rm ghcr.",
   "12-14T09:59 Task 8 doing. Cause: Noto Sans Bengali has no Latin glyphs (fc-list charset=41, :dev image). FreeSans has both.",
   "12-14T09:59 auto: commit 6608184 to dev: media-io task 8: mixed Bangla+Latin lines use FreeSans; fx power ranges in skill",
-  "12-14T10:00 auto: run_command bf4d5d8c: docker pull -q ghcr.io/hmsojibol999-commits/docuvideo-render:dev >/dev/null && mkdir -p \"$CLAUDE_OUT"
+  "12-14T10:00 auto: run_command bf4d5d8c: docker pull -q ghcr.io/hmsojibol999-commits/docuvideo-render:dev >/dev/null && mkdir -p \"$CLAUDE_OUT",
+  "12-14T10:01 auto: run_command 3fb60ce1: docker pull -q ghcr.io/hmsojibol999-commits/docuvideo-render:dev >/dev/null && mkdir -p \"$CLAUDE_OUT"
  ],
  "notes": [
   "Sajib: GitHub page upload is too much hassle; wants: upload big video once (Drive link), Claude takes it, edits like CapCut, gives results as a tap link. Public is fine, no personal videos.",
