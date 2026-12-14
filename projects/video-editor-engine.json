@@ -4,7 +4,7 @@
  "goal": "Sajib uploads his own photos/videos and tells Claude what to edit. Claude is the brain: it writes a small edit plan (timeline JSON); the engine (ffmpeg + HTML motion graphics on GitHub runners) runs it like CapCut / After Effects / Alight Motion. Preview first, then final render; small changes only touch the part asked.",
  "status": "active",
  "created": "2026-12-13T18:43:56.884Z",
- "updated": "2026-12-14T03:17:15.917Z",
+ "updated": "2026-12-14T03:17:56.295Z",
  "tasks": [
   {
    "id": 1,
@@ -125,7 +125,8 @@
   "12-14T03:15 auto: commit 7103769 to dev: edit_run: drawtext text_align=center (flag names, not letters)",
   "12-14T03:15 auto: commit 7bea937 to dev: test_edit_pipeline.sh: repeatable end-to-end test of probe/transcribe/subs/edit",
   "12-14T03:15 auto: run_command 99dd7351: set -e",
-  "12-14T03:17 auto: commit 5b5172a to dev: video-editor-engine: edit-media.yml workflow + edit_job.py (probe/transcribe/ren"
+  "12-14T03:17 auto: commit 5b5172a to dev: video-editor-engine: edit-media.yml workflow + edit_job.py (probe/transcribe/ren",
+  "12-14T03:17 auto: commit d32bbeb to dev: edit-media-test.yml: end-to-end test (seed draft, probe, render, transcribe, rea"
  ],
  "notes": [
   "Sajib: wants upload of photos/videos, Claude edits them like CapCut / After Effects / Alight Motion. Claude = brain, engine = hands.",
