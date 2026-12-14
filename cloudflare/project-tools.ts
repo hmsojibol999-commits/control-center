@@ -177,6 +177,17 @@ async function profileText(env: RepoEnv): Promise<string> {
   return "";
 }
 
+// POWERS.md (tool load queries + pitfalls) is shown under the profile, so a new chat does not rediscover the tools.
+async function powersText(env: RepoEnv): Promise<string> {
+  for (const ref of ["dev", defRef(env)]) {
+    try {
+      const f = await ghJson<{ content: string }>(env, `/contents/POWERS.md?ref=${encodeURIComponent(ref)}`);
+      return `## POWERS (tools: load with tool_search; full file POWERS.md)\n${b64dec(f.content).trim().slice(0, 2600)}\n\n`;
+    } catch { /* try the next ref */ }
+  }
+  return "";
+}
+
 export function registerProjectTools(server: McpServer, env: RepoEnv): void {
   server.registerTool("project_start", {
     description: "Start a resumable project: name, goal, ordered tasks, plan (full what/why/how), session_notes.",
@@ -257,7 +268,7 @@ export function registerProjectTools(server: McpServer, env: RepoEnv): void {
       commits: z.number().int().min(1).max(15).default(5),
     },
   }, async ({ name, commits }) => {
-    const profile = await profileText(env);
+    const profile = (await profileText(env)) + (await powersText(env));
     try {
       const slug = await resolveSlug(env, name);
       const text = await summary(env, slug, commits);
