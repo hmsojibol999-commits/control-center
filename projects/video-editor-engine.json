@@ -4,7 +4,7 @@
  "goal": "Sajib uploads his own photos/videos and tells Claude what to edit. Claude is the brain: it writes a small edit plan (timeline JSON); the engine (ffmpeg + HTML motion graphics on GitHub runners) runs it like CapCut / After Effects / Alight Motion. Preview first, then final render; small changes only touch the part asked.",
  "status": "active",
  "created": "2026-12-13T18:43:56.884Z",
- "updated": "2026-12-14T04:39:13.229Z",
+ "updated": "2026-12-14T04:41:23.006Z",
  "tasks": [
   {
    "id": 1,
@@ -117,7 +117,6 @@
  "next": "Task 14: photo animation (Ken Burns exists in edit_run; add parallax and rembg background removal), test. Task 10 still blocked on a real phone clip.",
  "last_sha": "2104871dd4b9c3a0e48a1dfb6c3edaca0f353987",
  "log": [
-  "12-14T03:14 auto: commit c679440 to dev: subs: even line split, allow short subtitle durations",
   "12-14T03:14 auto: run_command c700d352: set -e",
   "12-14T03:15 auto: commit 7103769 to dev: edit_run: drawtext text_align=center (flag names, not letters)",
   "12-14T03:15 auto: commit 7bea937 to dev: test_edit_pipeline.sh: repeatable end-to-end test of probe/transcribe/subs/edit",
@@ -156,7 +155,8 @@
   "12-14T04:37 auto: commit a2e6a7d to dev: video-editor-engine task 14: photo_parallax.py (rembg cutout + differential zoom",
   "12-14T04:38 auto: run_command 5826c453: set -e",
   "12-14T04:39 auto: commit fdfc54b to dev: test_parallax.sh: use a photo that exists (opencv messi5.jpg), curl -f",
-  "12-14T04:39 auto: run_command ac452862: set -e"
+  "12-14T04:39 auto: run_command ac452862: set -e",
+  "12-14T04:41 auto: commit 6ffbc8d to dev: CAPABILITIES/GAPS: photo parallax tested (task 14)"
  ],
  "notes": [
   "Sajib: wants upload of photos/videos, Claude edits them like CapCut / After Effects / Alight Motion. Claude = brain, engine = hands.",
