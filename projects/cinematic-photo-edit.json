@@ -4,7 +4,7 @@
  "goal": "Sajib sends photos (Drive link); Claude makes a cinematic video from them with existing edit powers (kenburns, grade, overlay vignette/grain/letterbox), tap link. Add skill:cinematic holding only tested recipes.",
  "status": "active",
  "created": "2026-12-14T10:59:45.255Z",
- "updated": "2026-12-14T10:59:45.255Z",
+ "updated": "2026-12-14T11:01:39.965Z",
  "tasks": [
   {
    "id": 1,
@@ -30,16 +30,34 @@
    "id": 5,
    "title": "Ask Sajib, ship; update CAPABILITIES, HANDOFF, GAPS; checkpoint",
    "status": "todo"
+  },
+  {
+   "id": 6,
+   "title": "Layered photo (2.5D): depth map (small depth model on runner, CPU) + rembg subject mask -> 3 layers (subject/mid/background); test real camera move, text behind subject",
+   "status": "todo"
+  },
+  {
+   "id": 7,
+   "title": "Atmosphere between layers (fog, light rays, particles, flare) and per-layer grade; test by eye",
+   "status": "todo"
+  },
+  {
+   "id": 8,
+   "title": "Element control: object remove/replace via mask + OpenCV inpaint; note limits (no generative inpaint yet); add GAPS lines",
+   "status": "todo"
   }
  ],
- "decisions": [],
- "next": "Import a photo from Drive link via edit_media import; verify it is accepted (image, not video) - not verified yet",
+ "decisions": [
+  "Sajib: motion effects alone are not enough; needs control of elements inside the picture (layers, masks) for professional look."
+ ],
+ "next": "Wait for Sajib's photo Drive links; task 1 import test; then layered 2.5D research test.",
  "last_sha": "d860bd09482af0157ac8e3b4bb6972940d20d50d",
  "log": [],
  "notes": [
   "Sajib: wants Claude to edit whatever he sends in its own style; photos too, cinematic. Reply simple Bangla, short, honest.",
+  "Sajib 12-14: only motion effects on a photo are not professional; needs control of elements inside the picture (layers, subject, background, objects).",
   "Ask before every public share and every ship. big.mp4 draft media-261214-a7ee22b405cf kept; share links mix1 (share-323fd6f3a2fc4c1c) and hl1 (share-ef1861a966274558) still live, delete when he says.",
-  "No cinematic skill existed 12-14: skills = seek-pure-animation, video-workflow, bangla-video, video-qa, creative-craft, motion-design, motion-styles, reference-breakdown, reference-build, video-editing.",
+  "No cinematic skill existed 12-14. Skill gets only tested recipes.",
   "Previous project media-io-and-briefing done; main=326fd20."
  ],
  "plan": "WHAT: a cinematic photo-to-video flow plus skill:cinematic. WHY: Sajib asked 'can you edit my pictures cinematically, check MCP skills, add a cinematic skill if missing'. skills list (2026-12-14) has no cinematic skill; video-editing, motion-styles, creative-craft exist. HOW: existing powers only: photo clip (dur, motion kenburns, zoom, focus), plan grade {brightness,contrast,saturation,gamma}, overlay pre step (transparent seek(t) page with FX.vignette, FX.grain, FX.finish, FX.grade looks e.g. cinema/noir/warm, letterbox bars), transitions fade/dissolve/fadeblack, texts/subs (Chromium for mixed Bangla+English), photo parallax (needs clear subject), music. Not verified: image import via Drive (importer checks for a video stream), overlay grain/vignette over photo clips, music mix. Skill only gets what was tested. Ask before every share and ship."
