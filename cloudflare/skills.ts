@@ -1,6 +1,6 @@
 // Returned by list_toolbox with topic "skills" (index) or "skill:<name>" (one skill). Short notes on what Claude cannot know alone about this engine.
 // Helpers, never templates. Written from our own verified docs (toolbox-doc.ts, CAPABILITIES.md, GAPS.md); nothing copied from outside sources.
-// Rules checked by src/__tests__/skills.test.ts: body 2000 chars max, when 140 max, no backticks inside a body.
+// Rules checked by src/__tests__/skills.test.ts: body 2200 chars max, when 140 max, no backticks inside a body.
 // Keep the exact layout of each entry (the test reads it).
 export const SKILLS: Record<string, { when: string; body: string }> = {
   "seek-pure-animation": {
