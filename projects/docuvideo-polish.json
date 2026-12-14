@@ -4,7 +4,7 @@
  "goal": "Polish DocuVideo MCP repo (video_generator, dev): better look and detail in docs/README, remove only PROVEN unused garbage, break nothing. Also test parallel-lane speed (no sub-agent tool exists in this chat).",
  "status": "paused",
  "created": "2026-12-14T13:38:24.124Z",
- "updated": "2026-12-14T14:27:24.158Z",
+ "updated": "2026-12-14T14:30:19.911Z",
  "tasks": [
   {
    "id": 1,
@@ -62,7 +62,8 @@
   "12-14T14:21 auto: commit 9eb58ae to dev: test: npm test now runs all 15 test files; skills body limit 2000 -> 2200 (video",
   "12-14T14:22 auto: run_command b57b0b7c: npm ci --no-audit --no-fund >/tmp/ci.log 2>&1; npm run build >/tmp/b.log 2>&1; npm test 2>&1 | grep ",
   "12-14T14:23 9eb58ae package.json test script + src/__tests__/skills.test.ts BODY_MAX",
-  "12-14T14:27 auto: run_command 199a5526: git rev-parse --short HEAD; (npm ci >/dev/null 2>&1; npm run build >/dev/null 2>&1; npm test 2>&1 | "
+  "12-14T14:27 auto: run_command 199a5526: git rev-parse --short HEAD; (npm ci >/dev/null 2>&1; npm run build >/dev/null 2>&1; npm test 2>&1 | ",
+  "12-14T14:30 auto: run_command 6627169a: set -e"
  ],
  "notes": [
   "Sajib 12-14: wants DocuVideo MCP polished: prettier, more detailed, garbage removed, NOTHING broken or lost.",
