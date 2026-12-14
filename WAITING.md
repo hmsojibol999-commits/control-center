@@ -11,7 +11,7 @@ Rule for agents: when the user says he will do a project, add its name and one l
 - `skills-addition`: STARTED 2026-12-13 (project skills-addition, project_start done). Remove this line when the project is done.
 - `live-preview`: add a live preview (added by the user 2026-12-13; next project, not started).
 
-- `capcut-upgrade`: CapCut-like powers in the edit engine; plan written in `EDIT_UPGRADE_PLAN.md`, waiting for the user's yes and phase (2026-12-14).
+- `capcut-upgrade`: STARTED 2026-12-14 (project capcut-upgrade, user said yes). Remove this line when shipped and done.
 
 ## Note
 
