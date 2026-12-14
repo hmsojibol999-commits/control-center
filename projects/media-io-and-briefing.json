@@ -4,7 +4,7 @@
  "goal": "Sajib uploads a big video the easy way from his phone, Claude takes it, edits it and gives back a tap-to-download link; and Claude never again needs to be told what MCP tools and powers exist.",
  "status": "active",
  "created": "2026-12-14T07:02:31.296Z",
- "updated": "2026-12-14T07:28:55.502Z",
+ "updated": "2026-12-14T07:28:59.688Z",
  "tasks": [
   {
    "id": 1,
@@ -52,13 +52,16 @@
    "status": "todo"
   }
  ],
- "decisions": [],
- "next": "Wait for Sajib's choice of upload way (A Drive link first, or C own upload page). Then task 1 (PROBLEMS file) and task 2 (POWERS.md). No building before he agrees.",
- "last_sha": "b9890a01806df3e52e331d69a4e6d4e87e48e056",
+ "decisions": [
+  "Upload way = Drive link import (A). Runner downloads once into a media draft the engine names itself; C (own upload page) only if A annoys him."
+ ],
+ "next": "Tell Sajib the recommendation; on his OK do task 1 (PROBLEMS file) and task 2 (POWERS.md), then task 3 import by Drive link (gdown, one download into a draft, engine makes the id).",
+ "last_sha": "7d0269b9b09b98c1e56b7412cab20a4c5ac962fb",
  "log": [
   "12-14T07:02 auto: commit b9890a0 to dev: WEAK_POINTS: forgot to load the tool list at chat start (media-io-and-briefing)",
   "12-14T07:28 auto: run_command 825196ee: set -x; pip install -q gdown 2>&1 | tail -1; python -c \"import gdown;print('gdown',gdown.__version__",
-  "12-14T07:28 auto: commit 7d0269b to dev: CAPABILITIES: Drive big-file download via gdown verified on a runner"
+  "12-14T07:28 auto: commit 7d0269b to dev: CAPABILITIES: Drive big-file download via gdown verified on a runner",
+  "12-14T07:28 gdown verified on runner: 499 MB public Drive file in 9 s, md5 ok (CAPABILITIES 7d0269b)."
  ],
  "notes": [
   "Sajib: upload hassle on GitHub page is too much; wants to upload a big video once, Claude takes it, edits, gives results. Public is fine, no personal videos.",
