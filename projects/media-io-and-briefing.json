@@ -4,7 +4,7 @@
  "goal": "Sajib uploads a big video the easy way from his phone, Claude takes it, edits it and gives back a tap-to-download link; and Claude never again needs to be told what MCP tools and powers exist.",
  "status": "active",
  "created": "2026-12-14T07:02:31.296Z",
- "updated": "2026-12-14T10:12:30.310Z",
+ "updated": "2026-12-14T10:13:17.250Z",
  "tasks": [
   {
    "id": 1,
@@ -61,7 +61,6 @@
  "next": "Ask Sajib: ship dev d860bd0 (CI must pass), then he refreshes connector; then real mixed-subs job + his own big (100MB+) Drive video test; then close task 9.",
  "last_sha": "d860bd09482af0157ac8e3b4bb6972940d20d50d",
  "log": [
-  "12-14T08:01 Task 4 done: pickMedia, published ids, duplicate error; runner regression ok (run 49239884820); docs 494cde9, 0d304e0, 9c00996",
   "12-14T08:02 Session end (limit): 4/9 tasks counted as 3 done + task 2 doing; all work on dev, nothing shipped",
   "12-14T08:04 auto: ship dev -> main 5a3d163",
   "12-14T08:04 Shipped dev to main (5a3d163). Live test through the connector still pending.",
@@ -100,7 +99,8 @@
   "12-14T10:08 auto: run_command b39f2a19: docker pull -q ghcr.io/hmsojibol999-commits/docuvideo-render:dev >/dev/null && mkdir -p \"$CLAUDE_OUT",
   "12-14T10:10 auto: commit 50a5974 to dev: media-io task 2: short POWERS.md (fits resume), skill step 1 = Drive import",
   "12-14T10:12 auto: commit d860bd0 to dev: media-io task 9 docs: CAPABILITIES (Chromium captions, Worker import), GAPS, HAN",
-  "12-14T10:12 Dev head d860bd0 NOT shipped (CI was queued). Chromium captions tested on runner only."
+  "12-14T10:12 Dev head d860bd0 NOT shipped (CI was queued). Chromium captions tested on runner only.",
+  "12-14T10:13 auto: ship dev -> main 326fd20"
  ],
  "notes": [
   "Sajib: GitHub page upload is too much hassle; wants: upload big video once (Drive link), Claude takes it, edits like CapCut, gives results as a tap link. Public is fine, no personal videos.",
