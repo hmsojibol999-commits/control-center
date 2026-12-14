@@ -4,7 +4,7 @@
  "goal": "All three phases of EDIT_UPGRADE_PLAN.md in the edit engine, each tested with self-made media; ship when tests pass; tests that need Sajib's real photo/video are listed and left for the end.",
  "status": "active",
  "created": "2026-12-14T15:18:24.348Z",
- "updated": "2026-12-14T15:54:33.627Z",
+ "updated": "2026-12-14T15:55:22.959Z",
  "tasks": [
   {
    "id": 1,
@@ -53,7 +53,8 @@
   "12-14T15:32 auto: run_command deb203a9: docker run --rm -v \"$PWD\":/w -v \"$CLAUDE_OUT\":/out ghcr.io/hmsojibol999-commits/docuvideo-render:dev",
   "12-14T15:36 auto: run_command 000f9034: cat > /tmp/d.sh <<'EOF'",
   "12-14T15:37 auto: commit b9ff77a to dev: capcut: stronger sharp and denoise; stabilize test no longer overwrites its own ",
-  "12-14T15:37 auto: run_command 66c15b46: docker run --rm -v \"$PWD\":/w -v \"$CLAUDE_OUT\":/out ghcr.io/hmsojibol999-commits/docuvideo-render:dev"
+  "12-14T15:37 auto: run_command 66c15b46: docker run --rm -v \"$PWD\":/w -v \"$CLAUDE_OUT\":/out ghcr.io/hmsojibol999-commits/docuvideo-render:dev",
+  "12-14T15:55 auto: commit 1809404 to dev: capcut: skill capcut-powers (list_toolbox skill:capcut-powers), skill count 11"
  ],
  "notes": [
   "Sajib 12-14 21:17: YES, do the whole CapCut project (all phases). Tests needing his real photo/video: keep for the end, list them. Do all self-made tests without waiting. If tests pass, merge (ship approved for this project).",
