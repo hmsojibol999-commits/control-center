@@ -4,7 +4,7 @@
  "goal": "Sajib sends photos (Drive link); Claude makes a cinematic video from them with existing edit powers (kenburns, grade, overlay vignette/grain/letterbox), tap link. Add skill:cinematic holding only tested recipes.",
  "status": "active",
  "created": "2026-12-14T10:59:45.255Z",
- "updated": "2026-12-14T11:23:00.693Z",
+ "updated": "2026-12-14T11:24:28.469Z",
  "tasks": [
   {
    "id": 1,
@@ -55,7 +55,8 @@
  "last_sha": "d860bd09482af0157ac8e3b4bb6972940d20d50d",
  "log": [
   "12-14T11:20 Drafts: p1 media-261214-71f981044ad1, p2 media-261214-59d7c58dec9c, p3 media-261214-dd5be6172efe.",
-  "12-14T11:23 auto: commit 901db92 to dev: cinematic-photo-edit task 2: edit_job pre step crop (cut a picture area out of a"
+  "12-14T11:23 auto: commit 901db92 to dev: cinematic-photo-edit task 2: edit_job pre step crop (cut a picture area out of a",
+  "12-14T11:24 auto: gh_run_workflow edit-media.yml on video_generator@dev"
  ],
  "notes": [
   "Sajib: wants Claude to edit whatever he sends in its own style; photos too, cinematic. Reply simple Bangla, short, honest.",
