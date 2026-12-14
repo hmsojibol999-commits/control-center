@@ -49,6 +49,8 @@ Rule for editing: put a line in A only after a real test (say how and when). Unt
 
 - Skills library live (2026-12-13, after ship 78893a9 and connector refresh): `list_toolbox` with topic `skills` returned the 5-skill index and topic `skill:bangla-video` returned that skill's text. Not verified: that the skills improve videos or save tokens (A/B measurement still open).
 
+- Music ducking in the edit engine (test 2026-12-14, job d4ef15bc, render image, sine music + edge voice, filter only): `sidechaincompress` (threshold 0.02, ratio 10, makeup 1) put the music at -24.3 LUFS during speech and -19.8 LUFS after it (about 4.5 dB lower; raw music level not measured). Whole-file loudness (`loudnorm` last) hides this: do not judge ducking from the final mix. Real edit video with real music not verified.
+
 ## B. Documented by earlier work, not re-tested on 2026-12-13
 
 - `check_render`, `list_toolbox`, `list_presets`, sharded render workflow with fallback to the single-runner workflow.
