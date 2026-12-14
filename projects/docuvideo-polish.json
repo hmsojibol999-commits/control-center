@@ -4,7 +4,7 @@
  "goal": "Polish DocuVideo MCP repo (video_generator, dev): better look and detail in docs/README, remove only PROVEN unused garbage, break nothing. Also test parallel-lane speed (no sub-agent tool exists in this chat).",
  "status": "active",
  "created": "2026-12-14T13:38:24.124Z",
- "updated": "2026-12-14T13:49:53.830Z",
+ "updated": "2026-12-14T13:50:00.609Z",
  "tasks": [
   {
    "id": 1,
@@ -46,7 +46,8 @@
   "12-14T13:46 auto: commit 2835676 to dev: docs: README matches the real engine (34 tools, repo map, document index); old f",
   "12-14T13:48 auto: run_command 51dbb5cb: cat > /tmp/refs.py <<'EOF'",
   "12-14T13:49 auto: run_command 45154044: cat package.json | head -50; echo ----; cat wrangler.jsonc; echo ----; cat > /tmp/graph.py <<'EOF'",
-  "12-14T13:49 auto: run_command 45e9dfd2: cat > /tmp/stems.py <<'EOF'"
+  "12-14T13:49 auto: run_command 45e9dfd2: cat > /tmp/stems.py <<'EOF'",
+  "12-14T13:50 auto: run_command ba643e01: npm ci --no-audit --no-fund >/tmp/ci.log 2>&1; tail -2 /tmp/ci.log; npm run build 2>&1 | tail -3; ec"
  ],
  "notes": [
   "Sajib 12-14: wants DocuVideo MCP polished: prettier, more detail, garbage removed, NOTHING broken or lost.",
