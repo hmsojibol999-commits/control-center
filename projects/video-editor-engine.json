@@ -4,7 +4,7 @@
  "goal": "Sajib uploads his own photos/videos and tells Claude what to edit. Claude is the brain: it writes a small edit plan (timeline JSON); the engine (ffmpeg + HTML motion graphics on GitHub runners) runs it like CapCut / After Effects / Alight Motion. Preview first, then final render; small changes only touch the part asked.",
  "status": "active",
  "created": "2026-12-13T18:43:56.884Z",
- "updated": "2026-12-14T05:12:12.037Z",
+ "updated": "2026-12-14T05:12:20.023Z",
  "tasks": [
   {
    "id": 1,
@@ -109,7 +109,7 @@
   {
    "id": 21,
    "title": "Wire gl_join.py, photo_parallax.py and plan fx into edit_job.py / edit-media.yml; test on dev",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 22,
@@ -130,12 +130,12 @@
   "Task 13: GL transitions are a separate step gl_join.py (joins two already edited clips), not inside edit_run.py; edit_run.py keeps its ffmpeg xfade list for simple joins.",
   "Task 14: photo animation = Ken Burns (already in edit_run.py) + photo_parallax.py (rembg cutout, differential zoom) producing an mp4 clip used like any clip.",
   "Agreed with Sajib 2026-12-14: open-source tools are the hands (ffmpeg, gl-transitions, rembg, Whisper, GSAP, later LUT/librosa/OpenCV), Claude is the brain (plan JSON, run, measure). No GUI editor, no new engine. Quality only after a test.",
-  "Task 15 done with TEST media; test_motion30.sh runs the whole chain in 187 s on a runner."
+  "Task 15 done with TEST media; test_motion30.sh runs the whole chain in 187 s on a runner.",
+  "Task 21: edit jobs take payload.pre steps (parallax, edit, join, overlay); plan fx already ran through edit_run. Tested e2e on dev (run 49216909526)."
  ],
- "next": "Read result of run 49216909526 (Edit media end-to-end test, tests render2 'chain' pre steps): use actions tool for the log (check job fails on purpose to print). Fix if needed, then mark 21 done and record in CAPABILITIES.",
- "last_sha": "81e764f177d4103770355a2670a5b78ce9c0097a",
+ "next": "Task 22: helper mapping transcript SOURCE seconds to OUTPUT seconds through cuts for FX.kinetic (see subs mapping in edit_run.py). Then 23, 16, 17 (also update 'video-editing' skill in skills.ts with pre steps), 19.",
+ "last_sha": "c4bb3e25411adf4129906a6549692ebe38e43462",
  "log": [
-  "12-14T03:22 auto: commit 17d391c to dev: video-editing skill (steps, plan format, Bangla rule, privacy); skill count 10",
   "12-14T03:28 auto: run_command 80c3007e: set -e",
   "12-14T03:31 auto: run_command 1f7951be: set -e",
   "12-14T03:32 auto: run_command d4ef15bc: set -e",
@@ -174,7 +174,8 @@
   "12-14T05:07 auto: run_command 4c20e43a: sleep 100; echo waited",
   "12-14T05:09 auto: run_command 3d8f37e7: sleep 120; echo waited",
   "12-14T05:12 auto: commit 367c0f8 to dev: CAPABILITIES/HANDOFF: edit job pre steps tested e2e (task 21)",
-  "12-14T05:12 auto: commit c4bb3e2 to dev: HANDOFF: restore Capabilities heading (my edit removed it); WEAK_POINTS line"
+  "12-14T05:12 auto: commit c4bb3e2 to dev: HANDOFF: restore Capabilities heading (my edit removed it); WEAK_POINTS line",
+  "12-14T05:12 21 done: 81e764f, docs 367c0f8/c4bb3e2"
  ],
  "notes": [
   "Sajib: wants to upload photos/videos; Claude edits like CapCut / After Effects / Alight Motion. Claude = brain, engine = hands.",
@@ -192,5 +193,5 @@
   "Test recipe: run_command setup none; docker pull/run render image :dev with -v $PWD:/w -v /tmp/work:/work -v $CLAUDE_OUT:/out and bash /w/scripts/test_<n>.sh (full chain: test_motion30.sh)."
  ],
  "plan": "WHAT: an editing engine inside the DocuVideo MCP. Before, videos were made from scratch (HTML animation). Now Sajib uploads his own photos/videos, says what he wants, and Claude edits them. Claude is the brain (plan), the engine is the hands (ffmpeg, Chromium overlays, Whisper, existing render tools).\n\nWHY: Sajib wants CapCut / After Effects / Alight Motion level editing driven by Claude, with big power. Claude cannot click a GUI, but it can write an exact edit plan and the engine can run it. This reuses verified powers: ffmpeg 6.1.1 in the render image, run_command, analyze_media (Whisper + measurements), render_html, gl-transitions, rembg, find_asset.\n\nHOW (flow): upload -> media probe (small summary: duration, cuts, key frames, transcript, loudness) -> Claude reads the summary (never raw video) and writes the timeline JSON -> executor runs it (ffmpeg for cut/speed/crop/color/audio, HTML overlay layer for motion graphics) -> low-res preview -> analyze_media check -> Sajib feedback -> only the asked part of the plan changes -> final render.\n\nPHASES: Phase 1 = upload + understand + basic edit (trim, join, speed, zoom, text, subtitles, music/SFX, preview). Phase 2 = motion graphics (transparent overlays, kinetic text, transitions, photo animation). Phase 3 (later) = color grading, speed ramp, beat sync, preset library.\n\nRISKS / NOT VERIFIED: (1) A phone file cannot reach the MCP today (GAPS); upload path is task 2 and overlaps WAITING item later-upload-and-web-testing. (2) video_generator repo is PUBLIC: never store Sajib's personal media or outputs there; Kaggle outputs are public for a day; run_command output can sit in a public release note. (3) Claude cannot watch video: it sees key frames, transcript and measurements only. (4) File size limits of Worker/Actions not verified. (5) Runner time: ffmpeg edits are fast, Chromium overlay frames are slower (about 0.5-1 s per frame measured). (6) Nothing is built yet; no claim of quality until tested.\n\nRULES: work on dev, check before ship, no sub-agents, no overwriting, small steps, checkpoint per chunk. Free tools only. Tool text stays small (budget.test.ts); long guidance goes to list_toolbox or docs. skills-addition project still has tasks 11-12 open; do not lose it.",
- "report": "DONE+TESTED (dev, last commit e771388): 1-9, 11-15, 18, 20 (16/23). Task 15: 30 s test edit (parallax -> crosswarp -> fx clip -> crosswarp -> graded clip, music, kinetic overlay): 30.40 s as planned, -15.8 LUFS, TP -11.4, run 187 s, frame sheet looked right (job f9f4fcc0). LEFT: 10 (blocked: real phone clip), 16, 17, 19, 21-23. NOT VERIFIED: punch/shake as motion, ducking in the mix, sound tags, real phone clip, Termux upload, HEVC, files >100 MB, ship, 1080x1920 speed, Bangla kinetic. GAPS: kinetic time mapping, parallax ghost, rembg not in image, gsap.js 'blocked' line in gl_join, analyze_media tool cannot see draft results."
+ "report": "DONE+TESTED (dev, last commit c4bb3e2): 1-9, 11-15, 18, 20, 21 (17/23). Task 21: edit_job.py render payload 'pre' steps (parallax, edit, join, overlay) tested in a real draft job: chain 7.00 s as planned; probe/render/transcribe jobs still pass; CI green. LEFT: 10 (blocked: real phone clip), 16, 17 (docs + update skill with pre steps), 19 (ship), 22, 23. NOT VERIFIED: frame sheet of the pre-step chain, preview:true with pre steps, bad-input messages, real phone clip, Termux upload, HEVC, files >100 MB, ship, 1080x1920 speed, Bangla kinetic, punch/shake as motion, ducking in mix. GAPS: kinetic time mapping (task 22), parallax ghost (23), rembg not in image, gsap.js 'blocked' line, analyze_media tool cannot see draft results."
 }
