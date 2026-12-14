@@ -15,6 +15,7 @@ PLAN (v1):
  "grade":{"brightness":0.0, "contrast":1.0, "saturation":1.0, "gamma":1.0},
  "texts":[{"at":1.0, "dur":2.0, "text":"Hello", "pos":"bottom|center|top", "size":64, "color":"#ffffff", "bg":"#00000099"}],
  "subs":{"pos":"bottom", "lines":[{"src":"a", "s":1.2, "e":3.0, "text":"..."}]},     lines in SOURCE seconds (made by subs_from_transcript.py)
+ "fx":[{"type":"punch|shake|glitch", "at":1.0, "dur":0.5, "power":0.12}],   effects on the VIDEO (output seconds); power: punch 0.01-0.5 zoom, shake 1-80 px, glitch 1-40 px
  "music":{"src":"m", "vol":0.2, "duck":true},
  "overlays":[{"src":"o", "at":0.5}]}                                  o = alpha .webm from overlay_render.py, drawn over the whole edit from second `at`
 Times: in/out are seconds of the SOURCE, at/dur are seconds of the OUTPUT. A bad plan stops with 'plan error: ...'.
@@ -200,6 +201,30 @@ def build(plan, mediadir, preview, tmp):
         g_ = num(grade.get("gamma"), "grade gamma", 0.1, 3, 1)
         chains.append(f"[{vlabel}]eq=brightness={b}:contrast={c_}:saturation={s_}:gamma={g_}[vg]")
         vlabel = "vg"
+
+    for k, e in enumerate(plan.get("fx") or []):  # video effects: ffmpeg filters on the joined video (overlay FX cannot move it)
+        kind = e.get("type")
+        if kind not in ("punch", "shake", "glitch"):
+            die(f"fx {k + 1}: type must be punch, shake or glitch")
+        a = num(e.get("at"), f"fx {k + 1} at", 0, total, None)
+        d = num(e.get("dur"), f"fx {k + 1} dur", 0.05, 10, 0.5)
+        b = a + d
+        win = f"between(t,{a:.3f},{b:.3f})"
+        if kind == "punch":
+            power = num(e.get("power"), f"fx {k + 1} power", 0.01, 0.5, 0.12)
+            z = f"(1+{power}*{win}*sin(PI*(t-{a:.3f})/{d:.3f}))"
+            f = (f"scale=w='trunc(iw*{z}/2)*2':h='trunc(ih*{z}/2)*2':eval=frame,crop={W}:{H}")
+        elif kind == "shake":
+            power = num(e.get("power"), f"fx {k + 1} power", 1, 80, 18)
+            z = f"(1+{2.2 * power / W:.5f}*{win})"
+            dec = f"{power}*{win}*(1-(t-{a:.3f})/{d:.3f})"
+            f = (f"scale=w='trunc(iw*{z}/2)*2':h='trunc(ih*{z}/2)*2':eval=frame,"
+                 f"crop={W}:{H}:x='(iw-{W})/2+{dec}*sin(t*70)':y='(ih-{H})/2+{dec}*cos(t*90)'")
+        else:
+            power = int(num(e.get("power"), f"fx {k + 1} power", 1, 40, 12))
+            f = f"rgbashift=rh=-{power}:bh={power}:enable='{win}',noise=alls=25:allf=t:enable='{win}'"
+        chains.append(f"[{vlabel}]{f}[vfx{k}]")
+        vlabel = f"vfx{k}"
 
     items = list(plan.get("texts") or [])
     subs = plan.get("subs") or {}
