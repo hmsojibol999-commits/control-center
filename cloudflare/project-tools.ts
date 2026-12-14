@@ -249,6 +249,7 @@ export function registerProjectTools(server: McpServer, env: RepoEnv): void {
         for (const title of a.add_tasks ?? []) st.tasks.push({ id: Math.max(0, ...st.tasks.map((x) => x.id)) + 1, title, status: "todo" });
         if (a.decision) { st.decisions.push(a.decision); if (st.decisions.length > 30) st.decisions.shift(); }
         if (a.next !== undefined) st.next = a.next;
+        if (st.status === "planning" && a.status === "active" && a.next === undefined) st.next = st.tasks.find((t) => t.status !== "done")?.title ?? "";
         if (a.status) st.status = a.status;
         if (a.note) pushLog(st, a.note);
         if (a.session_notes) st.notes = a.session_notes;
