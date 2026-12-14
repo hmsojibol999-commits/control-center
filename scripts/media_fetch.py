@@ -6,11 +6,12 @@ Usage:
   media_fetch.py get MEDIA_ID DIR           download the media files of that draft (files named result-* are skipped)
   media_fetch.py put MEDIA_ID FILE [FILE..] add or replace files in that draft (results of the editing jobs)
   media_fetch.py create MEDIA_ID            make a new empty draft with that id (used by the import job)
+  media_fetch.py share MEDIA_ID NAME TAG    copy one result mp4 into a new PUBLIC release TAG (share-...), print the link
   media_fetch.py cat MEDIA_ID NAME          print one small text file of the draft (max 300 KB)
   media_fetch.py delete MEDIA_ID            delete that draft (do this when the edit is finished)
   media_fetch.py prune DAYS                 delete media drafts older than DAYS days
 Needs GH_TOKEN with contents: write (a read-only token cannot see drafts: tested 2026-12-13) and GITHUB_REPOSITORY.
-Only draft releases whose tag starts with 'media-' are ever touched.
+Only draft releases whose tag starts with 'media-' are ever touched; 'share' also makes a public share- release.
 """
 import datetime
 import json
@@ -18,6 +19,7 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 import time
 from pathlib import Path
 
@@ -81,6 +83,28 @@ def upload(release, path):
     return name
 
 
+def share(media_id, name, tag):
+    if not re.fullmatch(r"share-[a-f0-9]{16}", tag):
+        sys.exit("bad share tag")
+    asset = next((a for a in find(media_id)["assets"] if a["name"] == name), None)
+    if not asset:
+        sys.exit(f"no file {name} in {media_id}")
+    public = re.sub(r"^result-[a-f0-9]{32}-", "", name)
+    with tempfile.TemporaryDirectory() as tmp:
+        local = Path(tmp) / public
+        download(asset, local)
+        body = json.dumps({"tag_name": tag, "name": tag, "draft": True, "body": "shared video (public), made by edit_media share"})
+        release = json.loads(curl(["-X", "POST", "-d", body, f"{API}/repos/{REPO}/releases"]))
+        url = f"{API}/repos/{REPO}/releases/{release['id']}"
+        try:
+            upload(release, local)
+            done = json.loads(curl(["-X", "PATCH", "-d", json.dumps({"draft": False, "make_latest": "false"}), url]))
+        except BaseException:
+            curl(["-X", "DELETE", url])  # never leave a half-made share behind
+            raise
+    print(done["assets"][0]["browser_download_url"])
+
+
 def main():
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
     if cmd == "list":
@@ -123,6 +147,8 @@ def main():
         else:
             sys.exit(f"draft {mid} was created but is not listed after 30 s")
         print(f"created {mid}")
+    elif cmd == "share" and len(sys.argv) == 5:
+        share(*sys.argv[2:5])
     elif cmd == "cat" and len(sys.argv) == 4:
         release = find(sys.argv[2])
         for asset in release["assets"]:

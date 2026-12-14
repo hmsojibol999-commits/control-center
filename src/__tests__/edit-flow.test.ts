@@ -59,6 +59,13 @@ test("pickMedia finds drafts and published releases and refuses two with one tag
   assert.throws(() => pickMedia([a, twin], MID), /2 releases share the tag.*clip\.mp4.*shot\.png/);
 });
 
+test("checkStart share needs one rendered mp4 of the draft", () => {
+  const file = "result-0123456789abcdef0123456789abcdef-edit1-final.mp4";
+  assert.equal(checkStart({ mode: "share", media_id: MID, payload: JSON.stringify({ file }) }).mode, "share");
+  assert.throws(() => checkStart({ mode: "share", media_id: MID, payload: JSON.stringify({ file: "clip.mp4" }) }), /share needs/);
+  assert.throws(() => checkStart({ mode: "share", media_id: MID }), /share needs/);
+});
+
 test("resultFiles sorts the files of one job and ignores other jobs", () => {
   const id = "0123456789abcdef0123456789abcdef";
   const names = [

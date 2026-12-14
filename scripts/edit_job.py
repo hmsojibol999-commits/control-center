@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Runner side of the editing engine (project video-editor-engine). Runs in the render image.
 
-Env: MODE (probe | transcribe | render | import), MEDIA_ID, JOB_ID (32 hex), PAYLOAD (json), GH_TOKEN, GITHUB_REPOSITORY.
+Env: MODE (probe | transcribe | render | import | share), MEDIA_ID, JOB_ID (32 hex), PAYLOAD (json), GH_TOKEN, GITHUB_REPOSITORY.
   import      download a Google Drive file (Anyone with the link) into a NEW draft MEDIA_ID  payload: {"drive_id":"<id>","name":"clip.mp4"}
+  share       copy one rendered mp4 of the draft into a PUBLIC release, store the link   payload: {"file":"result-<job>-x-final.mp4"}
   probe       measure every file of the draft, key frame sheets                       payload: {}
   transcribe  words with times + subtitle lines of one file                          payload: {"file":"clip.mp4","lang":"auto","model":"small","src":"a"}
   render      edit plan -> mp4 (preview = half size and fast)                        payload: {"plan":{...},"preview":true,"name":"edit1","pre":[steps]}
@@ -66,6 +67,17 @@ def do_import(payload):
     text = f"imported {name}: {target.stat().st_size / 1e6:.1f} MB, {float(info.get('format', {}).get('duration') or 0):.1f} s, {v.get('codec_name')} {v.get('width')}x{v.get('height')}\nmedia_id {MEDIA_ID}\n"
     (OUT / "import.txt").write_text(text, encoding="utf-8")
     return [stash(OUT / "import.txt", "import.txt")]
+
+
+def do_share(payload):
+    name = str(payload.get("file", ""))
+    if not re.fullmatch(r"result-[a-f0-9]{32}-[A-Za-z0-9_-]{1,60}\.mp4", name):
+        raise RuntimeError("file must be a rendered result-<job id>-<name>.mp4")
+    tag = f"share-{JOB_ID[:16]}"
+    url = run([PY, "scripts/media_fetch.py", "share", MEDIA_ID, name, tag]).stdout.strip().splitlines()[-1]
+    text = f"PUBLIC download link (anyone with it can download):\n{url}\nRemove it: edit_media delete, media_id {tag}\n"
+    (OUT / "share.txt").write_text(text, encoding="utf-8")
+    return [stash(OUT / "share.txt", "share.txt")]
 
 
 def do_probe():
@@ -208,10 +220,12 @@ def main():
         if not re.fullmatch(r"[a-f0-9]{32}", JOB_ID) or not re.fullmatch(r"media-[0-9a-z-]{4,40}", MEDIA_ID):
             raise RuntimeError("bad job id or media id")
         payload = json.loads(os.environ.get("PAYLOAD") or "{}")
-        if MODE != "import":
+        if MODE not in ("import", "share"):
             run([PY, "scripts/media_fetch.py", "get", MEDIA_ID, MEDIA])
         if MODE == "import":
             files = do_import(payload)
+        elif MODE == "share":
+            files = do_share(payload)
         elif MODE == "probe":
             files = do_probe()
         elif MODE == "transcribe":

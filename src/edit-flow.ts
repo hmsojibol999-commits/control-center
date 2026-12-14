@@ -1,7 +1,10 @@
 // Pure helpers for the edit_media tool (project video-editor-engine). No Cloudflare or GitHub code here.
 export const MEDIA_ID_RE = /^media-[0-9a-z-]{4,40}$/;
 export const JOB_ID_RE = /^[a-f0-9]{32}$/;
-export const MODES = ["probe", "transcribe", "render"];
+export const MODES = ["probe", "transcribe", "render", "share"];
+// A public copy of one result (mode share) lives in its own release with this tag.
+export const SHARE_ID_RE = /^share-[a-f0-9]{16}$/;
+const SHARE_FILE_RE = /^result-[a-f0-9]{32}-[A-Za-z0-9_-]{1,60}\.mp4$/;
 export const PAYLOAD_MAX = 60_000;
 
 // Import by link (project media-io-and-briefing task 3): Google Drive 'Anyone with the link' only (verified with gdown, CAPABILITIES.md).
@@ -55,7 +58,7 @@ export type StartArgs = { mode?: string; media_id?: string; payload?: string };
 // Checks a start request before anything is dispatched. Throws a short message the user or Claude can act on.
 export function checkStart(args: StartArgs): { mode: string; mediaId: string; payload: string } {
   const mode = args.mode ?? "";
-  if (!MODES.includes(mode)) throw new Error("mode must be probe, transcribe or render.");
+  if (!MODES.includes(mode)) throw new Error("mode must be probe, transcribe, render or share.");
   const mediaId = args.media_id ?? "";
   if (!MEDIA_ID_RE.test(mediaId)) throw new Error("media_id must look like media-261213-ab12cd34ef56 (printed by termux_upload.sh).");
   const payload = args.payload ?? "{}";
@@ -66,6 +69,10 @@ export function checkStart(args: StartArgs): { mode: string; mediaId: string; pa
   if (mode === "render") {
     const plan = (parsed as { plan?: unknown }).plan;
     if (typeof plan !== "object" || plan === null || Array.isArray(plan)) throw new Error("render needs payload.plan (an object).");
+  }
+  if (mode === "share") {
+    const file = (parsed as { file?: unknown }).file;
+    if (typeof file !== "string" || !SHARE_FILE_RE.test(file)) throw new Error('share needs payload {"file":"result-<job id>-<name>.mp4"}: a rendered video of this draft.');
   }
   return { mode, mediaId, payload };
 }
