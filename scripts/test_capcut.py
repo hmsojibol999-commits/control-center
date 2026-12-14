@@ -126,7 +126,7 @@ def media():
     ff("-f", "lavfi", "-i", "testsrc2=s=420x700:r=30:d=1", "-frames:v", "1", W / "tex.png")
     ff("-loop", "1", "-framerate", "30", "-t", "3", "-i", W / "tex.png", "-vf",
        "crop=360:640:x='30+14*sin(n*2.3)':y='30+14*cos(n*1.7)'", *enc, W / "shaky.mp4")
-    ff("-f", "lavfi", "-i", "color=0x808080:s=360x640:r=30:d=4,noise=alls=40:allf=t", "-f", "lavfi", "-i",
+    ff("-f", "lavfi", "-i", "color=0x808080:s=360x640:r=30:d=4,noise=alls=12:allf=t", "-f", "lavfi", "-i",
        "sine=f=440:r=48000:d=4,volume='if(lt(t,2),1,0)':eval=frame[s];anoisesrc=r=48000:d=4:a=0.03[n];[s][n]amix=inputs=2:normalize=0",
        *enc, "-c:a", "pcm_s16le", "-shortest", W / "noisy.mov")
     ff("-f", "lavfi", "-i", "testsrc2=s=360x640:r=30:d=4", "-f", "lavfi", "-i",
@@ -145,6 +145,13 @@ def one(name, media_=None, t=1.0, **clip):
     img = frame(out, t)
     shot(name, img)
     return out, img
+
+
+@test("short silent edit")
+def _():
+    for d in (0.5, 2, 2.9):
+        out = edit(f"silent{int(d * 10)}", [{"src": "a", "in": 0, "out": d, "mute": True}], Q)
+        assert abs(dur(out) - d) < 0.2 and rms(out, 0, d) < 0.001, (d, dur(out), rms(out, 0, d))
 
 
 @test("rotate flip crop")

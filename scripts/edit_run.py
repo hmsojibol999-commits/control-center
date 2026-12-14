@@ -407,7 +407,9 @@ def build(plan, mediadir, preview, tmp, maps=None):
         chains.append(f"[{vlabel}][ov{k}]overlay=eof_action=pass:format=auto[vov{k}]")
         vlabel = f"vov{k}"
 
-    chains.append(f"[{alabel}]loudnorm=I=-16:TP=-1.5:LRA=11[aout]")
+    # loudnorm gives NaN (AAC then fails) on silence shorter than about 3 s: pad short edits, cut back after
+    pad, cut = ("apad=whole_dur=4,", f",atrim=end={total:.3f}") if total < 4 else ("", "")
+    chains.append(f"[{alabel}]{pad}loudnorm=I=-16:TP=-1.5:LRA=11{cut}[aout]")
     tail = "scale=trunc(iw/4)*2:trunc(ih/4)*2," if preview else ""
     chains.append(f"[{vlabel}]{tail}format=yuv420p[vout]")
     if maps is not None:
