@@ -80,6 +80,12 @@ def atempo(speed):
 
 def font_for(text):
     bengali = any("\u0980" <= ch <= "\u09ff" for ch in text)
+    if bengali and any(ch.isascii() and ch.isalpha() for ch in text):
+        # Noto Sans Bengali has no Latin glyphs (English words drew as boxes): mixed lines use FreeSans (has both)
+        r = subprocess.run(["fc-match", "-f", "%{family}|%{file}", "FreeSans:style=Regular"], capture_output=True, text=True)
+        fam, _, path = r.stdout.partition("|")
+        if "FreeSans" in fam and path.strip():
+            return path.strip()
     pattern = ("Noto Sans Bengali" if bengali else "Noto Sans") + ":bold"
     r = subprocess.run(["fc-match", "-f", "%{file}", pattern], capture_output=True, text=True)
     if not r.stdout.strip():
