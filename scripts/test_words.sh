@@ -51,5 +51,3 @@ PY
 ls -l media | tail -n 4
 ffmpeg -hide_banner -loglevel error -y -c:v libvpx-vp9 -ss 2.6 -i media/k.webm -frames:v 1 -vf "alphaextract,signalstats,metadata=mode=print:file=-" -f null - | grep YAVG | head -1 | sed 's/^/alpha at 2.6 s (word two is on): /'
 rm -rf media out
-"""
-"""
