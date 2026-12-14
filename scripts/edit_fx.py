@@ -13,7 +13,7 @@ FILTERS = {
     "cinema": "colorbalance=rs=-0.1:bs=0.12:rh=0.1:bh=-0.1,eq=contrast=1.08:saturation=1.05",
     "vivid": "eq=saturation=1.35:contrast=1.08",
     "fade": "curves=all='0/0.08 1/0.92'",
-    "sharp": "unsharp=5:5:1.0",
+    "sharp": "unsharp=5:5:1.5",
     "blur": "gblur=sigma=12",
     "vignette": "vignette",
 }
@@ -57,7 +57,7 @@ def pre_filters(c, label, die, num):
     if c.get("stabilize"):
         f.append("deshake")
     if c.get("denoise"):
-        f.append("hqdn3d=4:3:6:4.5")
+        f.append("hqdn3d=8:6:12:9")
     return f
 
 

@@ -224,7 +224,7 @@ def _():
     s = {"a": "shaky.mp4"}
     def motion(p):
         return float(np.mean([np.abs(frame(p, t + 1 / 30) - frame(p, t)).mean() for t in (0.5, 0.9, 1.1, 1.3, 1.5)]))
-    a, b = motion(one("shaky", s)[0]), motion(one("stab", s, stabilize=True)[0])
+    a, b = motion(one("unstab", s)[0]), motion(one("stab", s, stabilize=True)[0])
     assert b < a * 0.8, (a, b)
     return f"frame change {a:.1f} -> {b:.1f}"
 
