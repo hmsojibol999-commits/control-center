@@ -62,8 +62,7 @@ Working order (also in the server instructions): do all non-render work and ever
 
 Not done on purpose: a template/JSON video builder (it would make videos look alike) and cutting the quality rules in the toolbox/agent prompt.
 
-## Capabilities
-
+- Edit jobs (`edit-media.yml` -> `scripts/edit_job.py`): modes probe, transcribe, render. Render payload may carry `pre` steps (parallax, edit, join, overlay) that make clips before the plan; the format is in the docstring of `edit_job.py`.
 Read `CAPABILITIES.md` first. Section A lists only what a real test proved, so do not re-test it. Add a line there only after a test; failures and guesses go in section C.
 
 ## If a session ends mid-task (limit reached, new agent)
