@@ -353,7 +353,7 @@ def main():
                 return
         script = Path(tmp) / "graph.txt"
         script.write_text(graph, encoding="utf-8")
-        quality = ["-preset", "veryfast", "-crf", "28"] if args.preview else ["-preset", "medium", "-crf", "18"]
+        quality = ["-preset", "veryfast", "-crf", "28"] if args.preview else ["-preset", "medium", "-crf", "18", "-maxrate", "20M", "-bufsize", "40M"]
         cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error"] + inputs + [
             "-filter_complex_script", str(script), "-map", "[vout]", "-map", "[aout]",
             "-c:v", "libx264"] + quality + ["-pix_fmt", "yuv420p", "-r", str(fps), "-c:a", "aac", "-b:a", "192k", "-ar", "48000",

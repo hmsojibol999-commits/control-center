@@ -75,6 +75,8 @@ def download(asset, target):
 def upload(release, path):
     path = Path(path)
     name = re.sub(r"[^A-Za-z0-9._-]", "_", path.name)
+    if path.stat().st_size >= 2**31:  # GitHub's limit per release file
+        sys.exit(f"{name} is {path.stat().st_size / 1e9:.2f} GB, over the 2 GiB limit: render a shorter part")
     for asset in release["assets"]:
         if asset["name"] == name:  # replace, GitHub refuses duplicate names
             curl(["-X", "DELETE", f"{API}/repos/{REPO}/releases/assets/{asset['id']}"])
