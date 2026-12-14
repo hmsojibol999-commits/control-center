@@ -11,6 +11,7 @@ on:
       - .github/workflows/edit-media-test.yml
       - .github/workflows/edit-media.yml
       - scripts/edit_job.py
+      - scripts/edit_run.py
       - scripts/gl_join.py
       - scripts/photo_parallax.py
       - scripts/overlay_render.py
