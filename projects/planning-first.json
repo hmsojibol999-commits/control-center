@@ -4,32 +4,34 @@
  "goal": "Planning is saved BEFORE work starts: every new project begins in a 'planning' stage, survives a new session, and moves to 'active' only after Sajib says yes. Also write the CapCut gap plan for the edit engine.",
  "status": "active",
  "created": "2026-12-14T15:03:09.876Z",
- "updated": "2026-12-14T15:07:59.855Z",
+ "updated": "2026-12-14T15:08:47.985Z",
  "tasks": [
   {
    "id": 1,
    "title": "Add planning stage to project-tools.ts + rules text; check PASS",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": 2,
    "title": "Behaviour test of the planning flow with a fake GitHub (run_command)",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": 3,
    "title": "Read edit_run.py features and write EDIT_UPGRADE_PLAN.md (CapCut gaps, phases)",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": 4,
    "title": "Report to Sajib and ask: ship? which phase first?",
-   "status": "todo"
+   "status": "doing"
   }
  ],
- "decisions": [],
- "next": "Add planning stage to project-tools.ts + rules text; check PASS",
- "last_sha": "5a6e02aa8f27d062146cb720b70b2b4c31fecf02",
+ "decisions": [
+  "project_start always saves stage 'planning'; tasks cannot be doing/done until status active. CapCut upgrade only planned (EDIT_UPGRADE_PLAN.md)."
+ ],
+ "next": "Sajib: yes to ship dev -> main? Which EDIT_UPGRADE_PLAN.md phase first?",
+ "last_sha": "5aed7e9bd1ef5aa90466a53c60df13dd0322eccc",
  "log": [
   "12-14T15:03 auto: commit 75546f3 to dev: planning stage: project_start saves 'planning', work starts only after the user'",
   "12-14T15:04 auto: commit 2300261 to dev: planning stage: shorten tool text to fit the budget",
@@ -39,8 +41,9 @@
  ],
  "notes": [
   "Sajib 12-14: from now planning is written down first, project starts after; new session must see it.",
-  "Sajib 12-14: asks if CapCut-like features are all in the MCP; wants the edit engine upgraded so Claude edits very fast.",
+  "Sajib 12-14: asks if CapCut-like features are all in the MCP; wants the edit engine upgraded so Claude edits very fast. Answer: not all; plan in EDIT_UPGRADE_PLAN.md, not built.",
   "Ask before every ship. Reply simple Bangla (he writes Latin letters), short, honest."
  ],
- "plan": "WHAT: (1) cloudflare/project-tools.ts: project_start saves status 'planning' (plan required, tasks optional); project_checkpoint can replace plan and switch to 'active'; marking tasks doing/done while planning is refused; project_resume tells the agent to finish the plan and wait for yes. (2) RULES.md + INSTRUCTIONS say: plan first, then project. (3) EDIT_UPGRADE_PLAN.md: honest CapCut gap list from edit_run.py, in phases, waiting for Sajib's yes.\nWHY: Sajib 12-14: planning talk was lost when moving to a new session.\nHOW: small edits, check on dev, test the tool behaviour with a fake GitHub on the runner, ask before ship (then he refreshes the connector)."
+ "plan": "WHAT: (1) cloudflare/project-tools.ts: project_start saves status 'planning' (plan required, tasks optional); project_checkpoint can replace plan and switch to 'active'; marking tasks doing/done while planning is refused; project_resume tells the agent to finish the plan and wait for yes. (2) RULES.md + INSTRUCTIONS say: plan first, then project. (3) EDIT_UPGRADE_PLAN.md: honest CapCut gap list from edit_run.py, in phases, waiting for Sajib's yes.\nWHY: Sajib 12-14: planning talk was lost when moving to a new session.\nHOW: small edits, check on dev, test the tool behaviour with a fake GitHub on the runner, ask before ship (then he refreshes the connector).",
+ "report": "DONE+VERIFIED: planning stage (75546f3, 2300261, 5aed7e9 on dev), check PASS; flow tested with fake GitHub (job c77ca09c): plan saved, replaced, work refused while planning, active works. EDIT_UPGRADE_PLAN.md written. LEFT: ship (needs yes), connector refresh. NOT verified: the NEXT-on-activate fix by the flow test (check only), live Worker behaviour."
 }
