@@ -17,7 +17,7 @@ All DocuVideo tools are DEFERRED: call `tool_search` first, then use them. Param
 - Repo: gh_read / repo_search / repo_outline / gh_tree (read), repo_commit (write to dev; check:true also tests), check, ship (dev -> main only when CI passed; then Sajib refreshes the connector).
 - Run anything: run_command (bash on a runner, then command_result with wait_seconds max 50; grep/tail/head read the full log).
 - Videos: render_html (HTML animation + voice), make_video (stock footage), wait_render / check_render, make_image, find_asset, screenshot, list_toolbox (read once before writing a video; topic skills / skill:video-editing).
-- User's own clip: edit_media (action list|start|result|delete; modes probe, transcribe, render). Read `list_toolbox` topic `skill:video-editing` first.
+- User's own clip: edit_media (action list|start|result|delete; modes probe, transcribe, render, share = PUBLIC tap link, ask first). Read `list_toolbox` topic `skill:video-editing` first.
 - Check output: analyze_media (full 32-hex job_id or public url; always after a render).
 
 ## 3. Pitfalls (all seen)
