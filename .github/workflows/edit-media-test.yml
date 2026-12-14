@@ -104,7 +104,6 @@ jobs:
         run: |
           set +e
           echo "jobs: $RES"
-          python3 scripts/media_fetch.py list
           for J in 0123456789abcdef0123456789abcdef fedcba9876543210fedcba9876543210 abcdef0123456789abcdef0123456789 00112233445566778899aabbccddeeff; do
             echo "=== status $J"; python3 scripts/media_fetch.py cat "$MID" "result-$J-status.json"; echo
           done
@@ -115,5 +114,6 @@ jobs:
           echo "=== chain log"; python3 scripts/media_fetch.py cat "$MID" result-abcdef0123456789abcdef0123456789-chain-final-log.txt
           echo "=== transcript"; python3 scripts/media_fetch.py cat "$MID" result-00112233445566778899aabbccddeeff-transcript.txt
           python3 scripts/media_fetch.py delete "$MID"
-          # fail on purpose so the actions tool prints this log
-          exit 1
+          # red only when a job really failed: ship refuses a commit with any red check
+          for r in $RES; do [ "${r#*=}" = success ] || exit 1; done
+          exit 0
