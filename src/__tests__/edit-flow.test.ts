@@ -1,0 +1,30 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { checkStart, resultFiles } from "../edit-flow.js";
+
+const MID = "media-261213-d2b5ffa6e264";
+
+test("checkStart accepts a probe and a render request", () => {
+  assert.deepEqual(checkStart({ mode: "probe", media_id: MID }), { mode: "probe", mediaId: MID, payload: "{}" });
+  const render = checkStart({ mode: "render", media_id: MID, payload: JSON.stringify({ plan: { v: 1 }, preview: true }) });
+  assert.equal(render.mode, "render");
+});
+
+test("checkStart rejects bad requests with a clear message", () => {
+  assert.throws(() => checkStart({ mode: "delete", media_id: MID }), /mode must be/);
+  assert.throws(() => checkStart({ mode: "probe", media_id: "media-../../x" }), /media_id must look like/);
+  assert.throws(() => checkStart({ mode: "probe", media_id: MID, payload: "[1]" }), /JSON object/);
+  assert.throws(() => checkStart({ mode: "probe", media_id: MID, payload: "not json" }), /JSON object/);
+  assert.throws(() => checkStart({ mode: "render", media_id: MID, payload: "{}" }), /payload\.plan/);
+  assert.throws(() => checkStart({ mode: "probe", media_id: MID, payload: JSON.stringify({ x: "a".repeat(61_000) }) }), /max/);
+});
+
+test("resultFiles sorts the files of one job and ignores other jobs", () => {
+  const id = "0123456789abcdef0123456789abcdef";
+  const names = [
+    "clip1.mp4", `result-${id}-status.json`, `result-${id}-summary.txt`, `result-${id}-probe.json`, `result-${id}-clip1_frames.jpg`,
+    `result-${id}-e2e-final.mp4`, "result-ffffffffffffffffffffffffffffffff-summary.txt",
+  ];
+  assert.deepEqual(resultFiles(names, id), { status: true, texts: ["summary.txt"], images: ["clip1_frames.jpg"], others: ["e2e-final.mp4"] });
+  assert.equal(resultFiles(["clip1.mp4"], id).status, false);
+});
