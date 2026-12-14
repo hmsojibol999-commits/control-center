@@ -4,7 +4,7 @@
  "goal": "Polish DocuVideo MCP repo (video_generator, dev): better look and detail in docs/README, remove only PROVEN unused garbage, break nothing. Also test parallel-lane speed (no sub-agent tool exists in this chat).",
  "status": "active",
  "created": "2026-12-14T13:38:24.124Z",
- "updated": "2026-12-14T13:59:09.437Z",
+ "updated": "2026-12-14T14:00:34.474Z",
  "tasks": [
   {
    "id": 1,
@@ -29,7 +29,7 @@
   {
    "id": 5,
    "title": "Tidy CAPABILITIES.md (28KB): fix layout, merge duplicates, drop no lines of verified facts",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": 6,
@@ -38,10 +38,11 @@
   }
  ],
  "decisions": [
-  "Nothing proven garbage: all TS reachable from entries; presets/examples/music/projects are loaded by path or hook. Delete nothing."
+  "Nothing proven garbage: all TS reachable from entries; presets/examples/music/projects are loaded by path or hook. Delete nothing.",
+  "CAPABILITIES section A grouped A1-A6 by script; 0 lines lost; check PASS. Ship only after Sajib says yes."
  ],
- "next": "Task 5: regroup CAPABILITIES.md section A by topic with a script that proves zero lines lost; then ask Sajib about the 2 hidden test findings.",
- "last_sha": "2835676cfac7af324d7e7e88c3c5f172dc8cbb36",
+ "next": "Task 6: ask Sajib (a) add 6 unrun tests to npm test? (b) shorten skill video-editing (2165>2000) or raise limit? (c) ship yes/no. Task 3 = nothing to delete.",
+ "last_sha": "499d65d221fdb3c1bd79a897043b2f44088fc765",
  "log": [
   "12-14T13:44 auto: run_command 7fcb32dc: cat > /tmp/refs.py <<'EOF'",
   "12-14T13:45 auto: commit 2d41ba8 to dev: polish: e2e check job is red only when a job failed (a red check blocked ship); ",
@@ -54,17 +55,19 @@
   "12-14T13:52 auto: run_command fc26ed59: cat > /tmp/regroup.py <<'EOF'",
   "12-14T13:53 auto: run_command f6694630: cat > /tmp/regroup.py <<'EOF'",
   "12-14T13:58 auto: run_command 16ddd70a: cat > /tmp/regroup.py <<'EOF'",
-  "12-14T13:59 auto: run_command 46781972: cat > /tmp/regroup.py <<'EOF'"
+  "12-14T13:59 auto: run_command 46781972: cat > /tmp/regroup.py <<'EOF'",
+  "12-14T14:00 499d65d CAPABILITIES.md regroup; no other files changed"
  ],
  "notes": [
-  "Sajib 12-14: wants DocuVideo MCP polished: prettier, more detail, garbage removed, NOTHING broken or lost.",
+  "Sajib 12-14: wants DocuVideo MCP polished: prettier, more detailed, garbage removed, NOTHING broken or lost.",
   "No sub-agent tool in this chat: use parallel tool calls and say so honestly.",
-  "Delete only proven-unused files. Audit result: none proven; presets/examples/music are dynamic.",
+  "Delete only proven-unused files. Audit result: none proven; presets/examples/music are dynamic. Nothing deleted.",
   "Ask before every ship. Reply simple Bangla, short, honest.",
   "Decision pending for Sajib: add the 6 unrun tests to npm test? skill video-editing is 2165 chars (limit 2000): shorten it or raise limit. Do not change without his yes.",
-  "CAPABILITIES regroup must prove zero lines lost (script compares line sets) before commit.",
+  "CAPABILITIES regroup done (499d65d, 0 lines lost, proven by script).",
+  "Previous agent hit chat limit; Sajib pasted its log; this agent continued from project_resume.",
   "cinematic-photo-edit paused at task 3 (his eye check of cin1 pending); drafts and share links still live."
  ],
  "plan": "WHAT: polish pass on video_generator (dev only). WHY: Sajib wants it prettier, more detailed, free of garbage, and nothing broken. HOW: (1) read-only first: check on dev to see the CI failure, repo_search for dynamic loaders before calling anything garbage (earlier name-only audit flagged presets/*.json, which src/presets.ts probably loads, so name-only is NOT proof). (2) delete only what is proven unused, one commit, check:true. (3) docs polish without changing logic: README outdated, CAPABILITIES long. Keep tool text small (budget.test.ts). Never touch main; ask before ship. Parallel lanes: independent reads/searches run in one batch (no sub-agent tool available here). Previous project cinematic-photo-edit is paused at task 3, unchanged.",
- "report": "DONE+VERIFIED: (1) e2e red fixed in 2d41ba8; e2e run 49300614938 and CI 49300745616 both success. (2) garbage audit: import graph = 70/70 TS/JS reachable; presets/*.json loaded by src/presets.ts (spec.test asserts 3); examples/ used by render_html.py hook + docs; music/ read by music.ts+doctor; projects/ by pages.yml; zero-ref scripts are standalone tests/CLIs with usage lines. No file proven garbage -> none deleted. (4) README matches 34 tools (checked vs tool list). FOUND (not changed): npm test runs 9 of 15 test files; the 6 skipped (analyze-compare, analyze-timeline, edit-flow, level-audio, skills, words-over-sounds) exist; all together 66 tests, 65 pass, 1 FAIL: skills.test 'each skill stays short': skill video-editing body 2165 > 2000 chars. LEFT: task 3 (nothing to delete), 5 CAPABILITIES regroup, 6 final. NOT verified: whether adding the 6 tests to npm test is wanted."
+ "report": "DONE+VERIFIED: e2e red fixed (2d41ba8); garbage audit: nothing proven unused, nothing deleted; README matches 34 tools (2835676); CAPABILITIES.md section A regrouped into A1-A6 (499d65d), script proved 0 lines lost / 0 added, check PASS. LEFT: task 6 (final summary, ask before ship). FOUND, not changed: npm test runs 9 of 15 test files; 6 skipped (analyze-compare, analyze-timeline, edit-flow, level-audio, skills, words-over-sounds), 66 tests, 65 pass, 1 FAIL: skills.test video-editing body 2165>2000 chars. NOT verified: whether Sajib wants the 6 tests in npm test."
 }
