@@ -4,7 +4,7 @@
  "goal": "Sajib uploads a big video the easy way from his phone, Claude takes it, edits it and gives back a tap-to-download link; and Claude never again needs to be told what MCP tools and powers exist.",
  "status": "active",
  "created": "2026-12-14T07:02:31.296Z",
- "updated": "2026-12-14T07:02:31.296Z",
+ "updated": "2026-12-14T07:02:38.459Z",
  "tasks": [
   {
    "id": 1,
@@ -55,7 +55,9 @@
  "decisions": [],
  "next": "Write the full PROBLEMS list into a repo file; update GAPS.md lines; checkpoint",
  "last_sha": "d64abdf4de314719c22d4da26a6374faba517325",
- "log": [],
+ "log": [
+  "12-14T07:02 auto: commit b9890a0 to dev: WEAK_POINTS: forgot to load the tool list at chat start (media-io-and-briefing)"
+ ],
  "notes": [
   "Sajib: upload hassle on GitHub page is too much; wants to upload a big video once, Claude takes it, edits, gives results.",
   "He said: public is fine, he will not upload personal videos.",
