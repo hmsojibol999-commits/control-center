@@ -4,7 +4,7 @@
  "goal": "Sajib uploads a big video the easy way from his phone, Claude takes it, edits it and gives back a tap-to-download link; and Claude never again needs to be told what MCP tools and powers exist.",
  "status": "active",
  "created": "2026-12-14T07:02:31.296Z",
- "updated": "2026-12-14T07:50:59.130Z",
+ "updated": "2026-12-14T07:51:48.437Z",
  "tasks": [
   {
    "id": 1,
@@ -19,7 +19,7 @@
   {
    "id": 3,
    "title": "Import by link: edit_media mode import {url,name}: runner downloads a public link into a media draft; test small file, then 300+ MB; record limits",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 4,
@@ -55,8 +55,8 @@
  "decisions": [
   "Upload way = Drive link import (A). Runner downloads once into a media draft the engine names itself; C (own upload page) only if A annoys him."
  ],
- "next": "Task 3: import by link in edit_media (mode import {url,name}); gdown by Drive id (cut from /file/d/ID/, no --fuzzy). Task 2 live check (POWERS in project_resume) only after ship + connector refresh + fresh chat: do at task 9.",
- "last_sha": "e9567b3f87904ff6576534c5410b6736da557927",
+ "next": "Run edit-media.yml on dev: mode import, drive_id 17-4Naz2kcZxWJFFqhTbCBl4pgZLCifOW, media_id media-261214-imp0rt000001, job a3f1c2d4e5b60718293a4b5c6d7e8f90; read the result via media_fetch (run_command cat) since tool import is not shipped; then delete the draft. Then 300+ MB test is task 6.",
+ "last_sha": "ab3541237eb0f3ed6639a330254032a9feeb70ed",
  "log": [
   "12-14T07:02 auto: commit b9890a0 to dev: WEAK_POINTS: forgot to load the tool list at chat start (media-io-and-briefing)",
   "12-14T07:28 auto: run_command 825196ee: set -x; pip install -q gdown 2>&1 | tail -1; python -c \"import gdown;print('gdown',gdown.__version__",
@@ -69,7 +69,8 @@
   "12-14T07:41 Task 1 done: MEDIA_IO_PROBLEMS.md + GAPS.md lines, commit 51d5eeb on dev",
   "12-14T07:47 auto: commit e9567b3 to dev: media-io-and-briefing task 2: POWERS.md + project_resume shows it",
   "12-14T07:48 Task 2 built: POWERS.md + powersText in project-tools.ts, commit e9567b3, check PASS; live test after ship",
-  "12-14T07:50 auto: commit ab35412 to dev: media-io-and-briefing task 3: edit_media import from a Drive link (tool, runner,"
+  "12-14T07:50 auto: commit ab35412 to dev: media-io-and-briefing task 3: edit_media import from a Drive link (tool, runner,",
+  "12-14T07:51 Task 3 code committed ab35412 (edit_media import, edit_job do_import, media_fetch create, workflow gdown step, tests); check PASS; runner test next"
  ],
  "notes": [
   "Sajib: GitHub page upload is too much hassle; wants: upload big video once (Drive link), Claude takes it, edits like CapCut, gives results as a tap link. Public is fine, no personal videos.",
