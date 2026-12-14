@@ -10,7 +10,7 @@ pip install -q faster-whisper 2>&1 | tail -n 0
 edge-tts --voice en-US-AriaNeural --text "Today I am going to Dhaka. The weather is very nice. We will all take photos together." --write-media $W/fx/en.mp3
 ffmpeg -hide_banner -loglevel error -y -f lavfi -i testsrc2=s=540x960:r=30:d=7 -i $W/fx/en.mp3 -map 0:v -map 1:a -c:v libx264 -preset ultrafast -pix_fmt yuv420p -c:a aac -shortest $W/fx/speech.mp4
 ffmpeg -hide_banner -loglevel error -y -f lavfi -i testsrc2=s=1600x1200 -frames:v 1 $W/fx/photo.jpg
-ffmpeg -hide_banner -loglevel error -y -f lavfi -i "sine=f=220:d=20" -f lavfi -i "sine=f=330:d=20" -filter_complex "amix=inputs=2:normalize=0,volume=0.8" $W/fx/music.mp3
+ffmpeg -hide_banner -loglevel error -y -f lavfi -i "sine=f=220:d=20" -f lavfi -i "sine=f=330:d=20" -filter_complex "amix=inputs=2:normalize=0,volume=5" $W/fx/music.mp3
 python scripts/media_transcribe.py $W/fx/speech.mp4 $W/tr/s --lang en --model small 2>&1 | grep -v -E 'Warning|onnxruntime' | head -n 4
 python scripts/subs_from_transcript.py $W/tr/s/transcript.json a > $W/tr/lines.json
 echo "--- subtitle lines:"; cat $W/tr/lines.json
