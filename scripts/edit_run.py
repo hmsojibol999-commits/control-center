@@ -1,0 +1,270 @@
+#!/usr/bin/env python3
+"""Edit executor v1 (project video-editor-engine, tasks 5-6). Runs in the render image (ffmpeg, fontconfig).
+
+Usage: edit_run.py PLAN.json MEDIADIR OUT.mp4 [--preview] [--dry]
+  --preview  half size, fast encode (for checking), --dry  only write and print the ffmpeg filter script.
+
+PLAN (v1):
+{"v":1, "size":[1080,1920], "fps":30,
+ "media":{"a":"clip1.mp4", "p":"photo.jpg", "m":"song.mp3"},           key -> file name inside MEDIADIR
+ "clips":[
+   {"src":"a", "in":2.0, "out":8.5, "speed":1.0, "zoom":[1.0,1.15], "focus":[0.5,0.4],
+    "fit":"cover|contain", "vol":1.0, "mute":false, "trans":{"type":"fade","dur":0.4}},   trans = transition INTO this clip
+   {"src":"p", "dur":3.0, "motion":"kenburns"}],                         photos need dur
+ "trans":{"type":"fade","dur":0.4},                                    default transition for every join (optional)
+ "grade":{"brightness":0.0, "contrast":1.0, "saturation":1.0, "gamma":1.0},
+ "texts":[{"at":1.0, "dur":2.0, "text":"Hello", "pos":"bottom|center|top", "size":64, "color":"#ffffff", "bg":"#00000099"}],
+ "music":{"src":"m", "vol":0.2, "duck":true}}
+Times: in/out are seconds of the SOURCE, at/dur are seconds of the OUTPUT. A bad plan stops with 'plan error: ...'.
+"""
+import argparse
+import json
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+IMAGE_EXT = {".jpg", ".jpeg", ".png", ".webp", ".bmp"}
+XFADE_TYPES = {"fade", "dissolve", "wipeleft", "wiperight", "slideleft", "slideright", "circleopen",
+               "circleclose", "fadeblack", "pixelize", "radial", "smoothleft", "smoothright"}
+
+
+die_prefix = "plan error: "
+
+
+def die(message):
+    sys.exit(die_prefix + message)
+
+
+def num(value, name, lo, hi, default=None):
+    if value is None:
+        if default is None:
+            die(f"{name} is required")
+        return float(default)
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not lo <= value <= hi:
+        die(f"{name} must be a number from {lo} to {hi}, got {value!r}")
+    return float(value)
+
+
+def probe(path):
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_format", "-show_streams", "-of", "json", str(path)],
+                       capture_output=True, text=True)
+    if r.returncode:
+        die(f"cannot read {path.name}: {r.stderr.strip()[:150]}")
+    data = json.loads(r.stdout)
+    kinds = {s["codec_type"] for s in data["streams"]}
+    return {"path": path, "duration": float(data["format"].get("duration") or 0), "video": "video" in kinds,
+            "audio": "audio" in kinds, "image": path.suffix.lower() in IMAGE_EXT}
+
+
+def atempo(speed):
+    parts = []
+    while speed > 2.0:
+        parts.append("atempo=2.0")
+        speed /= 2.0
+    while speed < 0.5:
+        parts.append("atempo=0.5")
+        speed *= 2.0
+    parts.append(f"atempo={speed:.5f}")
+    return ",".join(parts)
+
+
+def font_for(text):
+    bengali = any("\u0980" <= ch <= "\u09ff" for ch in text)
+    pattern = ("Noto Sans Bengali" if bengali else "Noto Sans") + ":bold"
+    r = subprocess.run(["fc-match", "-f", "%{file}", pattern], capture_output=True, text=True)
+    if not r.stdout.strip():
+        die(f"no font found for {pattern}")
+    return r.stdout.strip()
+
+
+def build(plan, mediadir, preview, tmp):
+    if plan.get("v") != 1:
+        die("v must be 1")
+    size = plan.get("size", [1080, 1920])
+    if not (isinstance(size, list) and len(size) == 2 and all(isinstance(x, int) and 64 <= x <= 4096 and x % 2 == 0 for x in size)):
+        die("size must be [width, height], even whole numbers 64..4096")
+    W, H = size
+    fps = int(num(plan.get("fps"), "fps", 10, 60, 30))
+    media = plan.get("media")
+    if not isinstance(media, dict) or not media:
+        die("media must map a key to a file name")
+    files = {key: probe(Path(mediadir) / Path(name).name) for key, name in media.items()}
+    clips = plan.get("clips")
+    if not isinstance(clips, list) or not clips:
+        die("clips must be a non-empty list")
+
+    inputs, chains, ds = [], [], []
+    for i, c in enumerate(clips):
+        label = f"clip {i + 1}"
+        if c.get("src") not in files:
+            die(f"{label}: src {c.get('src')!r} is not in media")
+        info = files[c["src"]]
+        speed = num(c.get("speed"), f"{label} speed", 0.25, 4, 1.0)
+        if info["image"]:
+            d = num(c.get("dur"), f"{label} dur (photos need dur)", 0.2, 600)
+            inputs += ["-loop", "1", "-framerate", str(fps), "-t", f"{d:.3f}", "-i", str(info["path"])]
+            speed = 1.0
+        elif info["video"]:
+            t_in = num(c.get("in"), f"{label} in", 0, 86400, 0)
+            t_out = num(c.get("out"), f"{label} out", 0, 86400, info["duration"])
+            if t_out > info["duration"] + 0.05:
+                die(f"{label}: out {t_out} is after the end of the file ({info['duration']:.2f}s)")
+            if t_out <= t_in:
+                die(f"{label}: out must be after in")
+            inputs += ["-ss", f"{t_in:.3f}", "-t", f"{t_out - t_in:.3f}", "-i", str(info["path"])]
+            d = (t_out - t_in) / speed
+        else:
+            die(f"{label}: {c['src']} has no picture")
+        ds.append(d)
+
+        z0, z1 = (1.0, 1.15) if (c.get("motion") == "kenburns" and "zoom" not in c) else (1.0, 1.0)
+        if "zoom" in c:
+            zoom = c["zoom"]
+            if not (isinstance(zoom, list) and len(zoom) == 2):
+                die(f"{label}: zoom must be [start, end]")
+            z0, z1 = num(zoom[0], f"{label} zoom start", 1, 3), num(zoom[1], f"{label} zoom end", 1, 3)
+        fx, fy = (c.get("focus") or [0.5, 0.5])
+        fx, fy = num(fx, f"{label} focus x", 0, 1), num(fy, f"{label} focus y", 0, 1)
+        ss = 2 if info["image"] else 1
+        fit = c.get("fit", "cover")
+        f = [f"setpts=(PTS-STARTPTS)/{speed:.5f}", f"fps={fps}"]
+        if fit == "cover":
+            f += [f"scale={W * ss}:{H * ss}:force_original_aspect_ratio=increase", f"crop={W * ss}:{H * ss}"]
+        elif fit == "contain":
+            f += [f"scale={W * ss}:{H * ss}:force_original_aspect_ratio=decrease",
+                  f"pad={W * ss}:{H * ss}:(ow-iw)/2:(oh-ih)/2:color=black"]
+        else:
+            die(f"{label}: fit must be cover or contain")
+        if z0 != 1.0 or z1 != 1.0:
+            frames = max(d * fps, 1)
+            f.append(f"zoompan=z='{z0}+({z1}-{z0})*min(on/{frames:.1f},1)':x='(iw-iw/zoom)*{fx}':y='(ih-ih/zoom)*{fy}'"
+                     f":d=1:s={W * ss}x{H * ss}:fps={fps}")
+        if ss == 2:
+            f.append(f"scale={W}:{H}:flags=lanczos")
+        f += ["setsar=1", "format=yuv420p"]
+        chains.append(f"[{i}:v]" + ",".join(f) + f"[v{i}]")
+
+        if info["audio"] and not info["image"] and not c.get("mute"):
+            vol = num(c.get("vol"), f"{label} vol", 0, 4, 1.0)
+            tempo = atempo(speed) if speed != 1.0 else "anull"
+            chains.append(f"[{i}:a]asetpts=PTS-STARTPTS,{tempo},aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,"
+                          f"volume={vol},apad=whole_dur={d:.3f},atrim=end={d:.3f}[a{i}]")
+        else:
+            chains.append(f"anullsrc=r=48000:cl=stereo,atrim=end={d:.3f},asetpts=PTS-STARTPTS[a{i}]")
+
+    n = len(clips)
+    default_trans = plan.get("trans")
+    if n == 1 or not (default_trans or any(c.get("trans") for c in clips[1:])):
+        joined = "".join(f"[v{i}][a{i}]" for i in range(n))
+        chains.append(f"{joined}concat=n={n}:v=1:a=1[vcat][acat]")
+        total = sum(ds)
+    else:
+        cur_v, cur_a, length = "v0", "a0", ds[0]
+        for i in range(1, n):
+            t = clips[i].get("trans") or default_trans or {"type": "fade", "dur": 0.08}
+            kind = t.get("type", "fade")
+            if kind not in XFADE_TYPES:
+                die(f"clip {i + 1}: transition {kind!r} is not one of {sorted(XFADE_TYPES)}")
+            x = num(t.get("dur"), f"clip {i + 1} transition dur", 0.05, 3, 0.4)
+            if x >= min(length, ds[i]):
+                die(f"clip {i + 1}: transition ({x}s) is not shorter than the clips around it")
+            chains.append(f"[{cur_v}][v{i}]xfade=transition={kind}:duration={x:.3f}:offset={length - x:.3f}[xv{i}]")
+            chains.append(f"[{cur_a}][a{i}]acrossfade=d={x:.3f}:c1=tri:c2=tri[xa{i}]")
+            cur_v, cur_a, length = f"xv{i}", f"xa{i}", length + ds[i] - x
+        chains.append(f"[{cur_v}]null[vcat]")
+        chains.append(f"[{cur_a}]anull[acat]")
+        total = length
+
+    vlabel = "vcat"
+    grade = plan.get("grade")
+    if grade:
+        b = num(grade.get("brightness"), "grade brightness", -1, 1, 0)
+        c_ = num(grade.get("contrast"), "grade contrast", 0, 3, 1)
+        s_ = num(grade.get("saturation"), "grade saturation", 0, 3, 1)
+        g_ = num(grade.get("gamma"), "grade gamma", 0.1, 3, 1)
+        chains.append(f"[{vlabel}]eq=brightness={b}:contrast={c_}:saturation={s_}:gamma={g_}[vg]")
+        vlabel = "vg"
+
+    for k, t in enumerate(plan.get("texts") or []):
+        text = str(t.get("text", ""))
+        if not text:
+            die(f"text {k + 1}: text is empty")
+        at = num(t.get("at"), f"text {k + 1} at", 0, total, None)
+        dur = num(t.get("dur"), f"text {k + 1} dur", 0.1, 600, None)
+        fsize = int(num(t.get("size"), f"text {k + 1} size", 12, 400, round(H * 0.04)))
+        pos = t.get("pos", "bottom")
+        y = {"bottom": f"h*0.78", "center": "(h-text_h)/2", "top": "h*0.12"}.get(pos)
+        if y is None:
+            die(f"text {k + 1}: pos must be bottom, center or top")
+        txt_file = Path(tmp) / f"text{k}.txt"
+        txt_file.write_text(text, encoding="utf-8")
+        color, bg = t.get("color", "#ffffff"), t.get("bg", "#00000099")
+        chains.append(f"[{vlabel}]drawtext=fontfile='{font_for(text)}':textfile='{txt_file}':fontsize={fsize}:fontcolor={color}:"
+                      f"x=(w-text_w)/2:y={y}:box=1:boxcolor={bg}:boxborderw={fsize // 3}:"
+                      f"enable='between(t,{at:.3f},{at + dur:.3f})'[vt{k}]")
+        vlabel = f"vt{k}"
+
+    alabel = "acat"
+    music = plan.get("music")
+    if music:
+        if music.get("src") not in files or not files[music["src"]]["audio"]:
+            die("music.src must be a media key of an audio file")
+        mvol = num(music.get("vol"), "music vol", 0, 2, 0.25)
+        inputs += ["-stream_loop", "-1", "-i", str(files[music["src"]]["path"])]
+        mi = len(clips)
+        fade_out = min(2.0, total)
+        chains.append(f"[{mi}:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,atrim=end={total:.3f},"
+                      f"asetpts=PTS-STARTPTS,volume={mvol},afade=t=in:d=1,afade=t=out:st={max(total - fade_out, 0):.3f}:d={fade_out:.3f}[mus]")
+        if music.get("duck"):
+            chains.append(f"[{alabel}]asplit=2[acm][acs]")
+            chains.append("[mus][acs]sidechaincompress=threshold=0.04:ratio=8:attack=20:release=400[musd]")
+            chains.append("[acm][musd]amix=inputs=2:duration=first:normalize=0[amix]")
+        else:
+            chains.append(f"[{alabel}][mus]amix=inputs=2:duration=first:normalize=0[amix]")
+        alabel = "amix"
+
+    chains.append(f"[{alabel}]loudnorm=I=-16:TP=-1.5:LRA=11[aout]")
+    tail = "scale=trunc(iw/4)*2:trunc(ih/4)*2," if preview else ""
+    chains.append(f"[{vlabel}]{tail}format=yuv420p[vout]")
+    return inputs, ";\n".join(chains), total, fps
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("plan")
+    ap.add_argument("mediadir")
+    ap.add_argument("out")
+    ap.add_argument("--preview", action="store_true")
+    ap.add_argument("--dry", action="store_true")
+    args = ap.parse_args()
+    try:
+        plan = json.loads(Path(args.plan).read_text(encoding="utf-8"))
+    except (OSError, ValueError) as error:
+        die(f"cannot read plan: {error}")
+    with tempfile.TemporaryDirectory() as tmp:
+        inputs, graph, total, fps = build(plan, args.mediadir, args.preview, tmp)
+        script = Path(tmp) / "graph.txt"
+        script.write_text(graph, encoding="utf-8")
+        quality = ["-preset", "veryfast", "-crf", "28"] if args.preview else ["-preset", "medium", "-crf", "18"]
+        cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "warning"] + inputs + [
+            "-filter_complex_script", str(script), "-map", "[vout]", "-map", "[aout]",
+            "-c:v", "libx264"] + quality + ["-pix_fmt", "yuv420p", "-r", str(fps), "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
+            "-movflags", "+faststart", args.out]
+        if args.dry:
+            print(graph)
+            print(" ".join(cmd))
+            return
+        r = subprocess.run(cmd, capture_output=True, text=True)
+        if r.returncode:
+            sys.exit("ffmpeg failed:\n" + r.stderr[-1500:] + "\n--- filter graph ---\n" + graph[-1500:])
+        if r.stderr.strip():
+            print("ffmpeg warnings:\n" + r.stderr.strip()[-600:])
+    got = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", args.out],
+                               capture_output=True, text=True).stdout.strip() or 0)
+    verdict = "OK" if abs(got - total) < 0.35 else "MISMATCH"
+    print(f"wrote {args.out}: {got:.2f}s, planned {total:.2f}s ({verdict}){' [preview]' if args.preview else ''}")
+
+
+if __name__ == "__main__":
+    main()
