@@ -2,9 +2,9 @@
  "slug": "engine-emotion-and-range",
  "name": "engine-emotion-and-range",
  "goal": "Make the engine able to build ANY kind of video (story, kids, motivational, comedy, explainer, ad, news, English lessons) from just a script plus Claude's brain, with real emotion so the video does not feel robotic. Limit: no direct AI video generation like Sora/Kling; everything else possible. Claude reads the script, decides mood per line (happy, sad, cry, fear, anger, love, humor, suspense) and adds the small details itself.",
- "status": "active",
+ "status": "planning",
  "created": "2026-12-15T13:07:17.916Z",
- "updated": "2026-12-15T15:57:44.569Z",
+ "updated": "2026-12-15T16:04:06.455Z",
  "tasks": [
   {
    "id": 1,
@@ -105,6 +105,106 @@
    "id": 20,
    "title": "Update CAPABILITIES.md, GAPS.md, HANDOFF.md with real results, check, ask Sajib, ship",
    "status": "todo"
+  },
+  {
+   "id": 21,
+   "title": "Limit-safety v2: RULES+HANDOFF rule: commit each file at once, 'doing' checkpoint with exact files + next step, never keep code only in chat; test a recovery drill",
+   "status": "todo"
+  },
+  {
+   "id": 22,
+   "title": "Audit map PROMPT_MAP.md: ChatGPT prompt vs existing powers (A done / B improve / C add) from CAPABILITIES+code; do not rebuild A",
+   "status": "todo"
+  },
+  {
+   "id": 23,
+   "title": "Skill 'director': script to storyboard checklist (scenes, timing, mood, assets, sfx, music, transitions, CTA); different treatment per script type",
+   "status": "todo"
+  },
+  {
+   "id": 24,
+   "title": "Optional storyboard JSON schema + validator script (planning/QC only, NOT a render builder); unit test",
+   "status": "todo"
+  },
+  {
+   "id": 25,
+   "title": "Genre skills pack A: documentary, news explainer, data visualization, science/tech explainer",
+   "status": "todo"
+  },
+  {
+   "id": 26,
+   "title": "Genre skills pack B: product ad, tech commercial, movie-trailer montage, reels/shorts",
+   "status": "todo"
+  },
+  {
+   "id": 27,
+   "title": "Genre skills pack C: gaming/anime/fantasy, motivational, business/finance, tutorial, kinetic typography",
+   "status": "todo"
+  },
+  {
+   "id": 28,
+   "title": "Typography parts: gradient/outline/glow/mask text, typewriter, tracking, highlight, hierarchy as FX options (check FX.kinetic/SplitText first)",
+   "status": "todo"
+  },
+  {
+   "id": 29,
+   "title": "Motion parts: spring easing, motion paths, animated arrows/connectors/callouts, counters, progress, timelines (check existing first)",
+   "status": "todo"
+  },
+  {
+   "id": 30,
+   "title": "Diagram/infographic parts: flow, timeline, comparison, chart animation (extend FX.lineChart/pie/donut); one real test",
+   "status": "todo"
+  },
+  {
+   "id": 31,
+   "title": "Effects parts: bokeh, light rays, lens flare, film grain, vignette, rain, sparkle, impact flash (check snow/fire/smoke/chroma first)",
+   "status": "todo"
+  },
+  {
+   "id": 32,
+   "title": "Transitions: content-based chooser guide + missing page transitions (circle reveal, push, zoom, flash, glitch); verify against FX.transition",
+   "status": "todo"
+  },
+  {
+   "id": 33,
+   "title": "Design tokens: palettes, type pairs, grid, safe areas, contrast/safe-area checker script; scene-variety rule (no same card repeated)",
+   "status": "todo"
+  },
+  {
+   "id": 34,
+   "title": "Three.js 3D part: rotating object, 3D text, lights, orbit camera, seek-pure; real preview test; Blender stays optional on-demand",
+   "status": "todo"
+  },
+  {
+   "id": 35,
+   "title": "Voice word timestamps per line (Whisper/forced align) auto feed words for FX.character/kinetic/subs; test with a real take",
+   "status": "todo"
+  },
+  {
+   "id": 36,
+   "title": "Sound design pack: free CC0 or code-made sfx (whoosh pop click riser impact success fail); licence notes; check SFX_NAMES first",
+   "status": "todo"
+  },
+  {
+   "id": 37,
+   "title": "Audio QC extension in analyze_media: clipping, long silence, sudden volume jump, music over voice, A/V sync; one real test",
+   "status": "todo"
+  },
+  {
+   "id": 38,
+   "title": "Asset manifest: per-scene needs, source, licence, attribution, hash, duplicate/broken check, procedural fallback; reuse existing providers",
+   "status": "todo"
+  },
+  {
+   "id": 39,
+   "title": "Video QC: black/frozen frames, text overflow, safe-area, missing assets, contact sheet + QC report (extend render scan + analyze_media)",
+   "status": "todo"
+  },
+  {
+   "id": 40,
+   "title": "Script coverage check: every script sentence in narration/captions; placeholder and debug text check",
+   "status": "todo"
   }
  ],
  "decisions": [
@@ -178,6 +278,6 @@
   "screenshot tool cannot run pages that need FX: use render_html preview with engine_ref dev",
   "Task 9 done: FX.character words/emo/look options (73e57af); CAPABILITIES A10 updated (8966a1f)"
  ],
- "plan": "WHY: Sajib wants the engine general (not only English learning), emotional, not robotic. Claude must understand the script alone and choose voice mood, faces, colours, music, camera and pace.\nFOUND TODAY (read in repo 2026-12-15): voice (voice_chatterbox.py) has only 5 roles hook/teach/example/calm/cta (exaggeration + cfg numbers), role picked by a simple guess, English only; Bangla uses edge voices (robotic risk); no emotion like sad/angry/whisper/excited; no breath or laugh; one voice per line option exists. Characters: 4 people (boy girl man woman), 5 expressions, 9 poses, no cry/laugh/scared/love, no walk/run/sit, no props, no places. No mood music and no auto ducking in render_html (only default music or a URL). No script-direction skill. analyze_media measures pitch/pace but has no robotic/flatness check. 13 skills, one is English-only.\nMAIN IDEA (GOAL.md): doors and windows, not templates. Every new part = one FX/option, one doc line, one real test. Free licences only.\nPHASES:\nA VOICE EMOTION (most impact): per-line emotion (validated on server, not an enum; budget test) mapped to exaggeration, cfg, pace, pauses; natural details (micro-pauses, sentence pace); distinct voices for dialogue; Bangla options; breath/laugh only if the model really supports it (not verified); a robotic check in analyze_media (pitch range, pace variety per line) measured on Ep01 v1 as baseline.\nB CHARACTER ACTING: more expressions (cry, laugh, scared, love, tired, proud, shy), poses (walk, run, sit, clap, jump, hug, thumbs up, facepalm), child and elder types, small props, lip sync from word times, eye look between people, expression from the emotion tag.\nC WORLD: SVG environments (room, classroom, street, office, park, night, rain, sunrise) and weather/particles; cinematic camera (push-in at the emotional moment, parallax layers, handheld feel).\nD SOUND: mood music (free licence or made by code) for happy, sad, tense, epic, calm, funny, romantic; automatic ducking under the voice; ambience; emotion sfx (sigh, gasp, heartbeat, sting). Check licences.\nE SKILLS: script-direction (script to emotion map per line: emotion, intensity, pace, pause, pose, music mood, camera, sfx, colour), emotion-craft (how to show each feeling with voice+face+colour+music+camera+pace), genre notes (kids story, motivational, comedy skit, explainer/documentary, ad, news), update video-workflow and video-qa; english-shorts becomes one genre.\nF ACCEPTANCE: one ~30 s emotional story from a plain script; ONLY rendered with Sajib's yes; analyze_media measures, Sajib's ear and eye decide.\nHONEST LIMITS: voice emotion depends on the free model (crying/laughing not verified); AI pictures cannot keep a face (SVG people instead); no photoreal people; I cannot hear, only measure.\nRULES: work on dev, check before ship, ask Sajib before ship, test with real runs and write 'not verified' honestly, one GAPS/WEAK_POINTS line when needed, checkpoint per chunk. No final video render unless Sajib says make the video; previews/tests only when needed and say why. Related waiting project: voice-research (own voice), keep separate. Paused project english-shorts-style-upgrade resumes after this (uses these upgrades).",
+ "plan": "Goal: engine makes ANY video (story, kids, motivational, comedy, explainer, documentary, ad, news, trailer, 3D, English lessons) from a script + Claude brain, with real emotion, sharp design, good sound, auto QC. No generative video (Sora/Kling) and no photoreal people. ADDITIVE: old engine stays; new parts are doors/windows (GOAL.md), no templates, no JSON video builder.\nMERGED with Sajib's big prompt (2026-12-15, ChatGPT 'Master Engine Upgrade'). Overlap: camera=11, mood music/ducking=12-13, skills=15-18. New work = tasks 21-46.\nCUT OR CHANGED vs the prompt (told to Sajib):\n- Blueprint JSON as a render builder: NO (GOAL.md: no JSON video builder). Storyboard JSON is optional, for planning/QC only (24).\n- New MCP tools: NO new tools (budget.test.ts). Director and single-command flow = skills in list_toolbox + existing render_html (23,41).\n- Photoreal people, generative video, ready 'movie action' scenes: impossible free. SVG people, procedural, stock only.\n- Blender 3D in every job: NO. Three.js in the render page (34); Blender stays on-demand.\n- Separate README/ARCHITECTURE docs: NO duplicates; use CAPABILITIES, HANDOFF, GAPS; add small TESTING.md + .env.example (46).\n- Music: no verified free music source yet; code-made or CC0 with licence check (12). Free music licence NOT verified.\n- Voice emotion limits stay (Chatterbox: no laugh/sigh, no Bangla).\nPHASES (do in this order): \n0 SAFETY: 21 limit-safety v2; 22 audit map PROMPT_MAP.md (A done / B improve / C add; do not rebuild A).\n1 WORLD+CAMERA: 10, 11.\n2 VISUAL PARTS: 28 typography, 29 motion, 30 diagram/infographic, 31 effects, 32 transitions chooser, 33 design tokens + contrast/safe-area check, 34 Three.js 3D.\n3 AUDIO: 35 word timestamps to FX, 12 mood music, 13 ducking+ambience+sfx, 14 grade/slow-mo, 36 sound design pack, 37 audio QC.\n4 ASSETS: 38 asset manifest (source, licence, hash, fallback).\n5 DIRECTOR+SKILLS: 23 director skill, 24 storyboard JSON validator, 25-27 genre skill packs, 15 script-direction, 16 emotion-craft, 17 genre skills (english-shorts = one genre), 18 update video-workflow/video-qa.\n6 QC: 39 video QC (black/frozen frames, overflow, contact sheet), 40 script coverage + placeholder check.\n7 ORCHESTRATION: 41 make-video single-command skill with stage progress, retry limit 2; 42 job safety (duplicate guard, fps/size fallback report); 43 security review (untrusted HTML/URL/path, size limits); 44 16:9 and 1:1 at 30/60 fps.\n8 CLOSE: 45 tests incl. backward compat (old examples still render); 46 docs (CAPABILITIES, HANDOFF, GAPS, TESTING.md, .env.example, Termux notes); then 19 acceptance (30 s emotional story, plus one non-English-lesson genre; render only with Sajib's yes); then 20 final check, ask Sajib, ONE ship.\nEach part = one FX/option, one doc line, one real test. Free licences only. Check existing FX (lineChart, pie, parallax, snow, fire, smoke, kinetic, transition, morph, character, bubble) BEFORE building: extend, do not duplicate.\nRULES: dev only; check before ship; ship only with Sajib's yes; no final render without his yes; previews only when needed; checkpoint per chunk and BEFORE each task as 'doing' with exact files and next step; 'not verified' honestly; one GAPS/WEAK_POINTS line when needed. Project stays status planning until Sajib says shuru.",
  "report": "DONE: 1-9, all on dev only (21 commits NOT in main: server code htmlspec.ts + voice files changed, so after ship Sajib must refresh the connector). check PASS (typecheck/build/test) on dev head 8966a1f. Verified by measure: tasks 4,5,6. Verified by eye at small size: 7,8,9 (previews 071288dd, 8292768b, ff8d5d01). NOT VERIFIED: voice by ear (agent cannot hear); flat limit rests on few takes (unsure); lip sync mouth shapes and eye direction (too small, unsure); walk/run/jump motion; phone/cup props tiny; girl talk pose arm high; full size details; full render. LEFT: 10-20 plus new features Sajib will add next session. SHIP PLAN: one merge to main at the end, only with Sajib's yes and passing tests."
 }
