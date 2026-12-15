@@ -4,7 +4,7 @@
  "goal": "Make the video engine able to produce more detailed, sharper, character-rich videos (Sajib's request after Ep01 feedback). Do this BEFORE the Ep01 remake (project english-shorts-style-upgrade).",
  "status": "planning",
  "created": "2026-12-15T10:09:10.794Z",
- "updated": "2026-12-15T10:09:10.794Z",
+ "updated": "2026-12-15T10:09:20.987Z",
  "tasks": [
   {
    "id": 1,
@@ -50,7 +50,9 @@
  "decisions": [],
  "next": "Agree the plan with the user, then checkpoint status active",
  "last_sha": "3b1b231267f2a619a627c1e6697741febd3f8a7b",
- "log": [],
+ "log": [
+  "12-15T10:09 auto: commit aa909c7 to dev: WAITING.md: add engine-detail-upgrade (written, waiting for Sajib's start)"
+ ],
  "notes": [
   "Sajib wants ALL improvements done; project is written first, he will say 'start' / 'shuru' later: do NOT edit before that",
   "Do this project before the Ep01 remake (english-shorts-style-upgrade)",
