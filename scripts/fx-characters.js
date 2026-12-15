@@ -3,6 +3,8 @@
      at:0, pop:0.4, flip:false, look:0, talk:[[s,e],...], keys:[{t, pose, expr, look}]})
    poses: idle talk explain point wave cheer hips shrug think walk run sit clap jump hug thumbsup facepalm
    exprs: neutral happy surprised sad angry cry laugh scared love tired proud shy
+   age:'adult'|'child'|'elder' (child = smaller, bigger head; elder = grey hair, glasses, stoop), glasses:true|false,
+   prop:'phone'|'book'|'bag'|'cup'|'laptop' (also per key {t,prop}; propHand:'L'|'R', default phone/cup R, book/bag L; laptop sits on the lap, best with pose sit)
    walk/run/jump move in place (front view); move the el with CSS if the person must travel.
    el: empty box with a size; the SVG fills it and stands on the bottom edge. */
 (() => {
@@ -61,6 +63,8 @@
     shy:       { dy: 0,   tilt: -5,  mouth: "smallsmile", blush: 1, lookY: 0.9, head: 6 },
   };
   const NUM = { dy: 0, tilt: 0, lid: 0, wide: 1, arc: 0, heart: 0, tear: 0, sweat: 0, blush: 0.55, lookY: 0, head: 0, shake: 0, bounce: 0 };
+  const AG = { adult: { s: 1, h: 1.2, st: 0 }, child: { s: 0.7, h: 1.55, st: 0 }, elder: { s: 0.96, h: 1.2, st: 6 } };
+  const PROPS = ["phone", "book", "bag", "cup"], PROPHAND = { phone: "R", book: "L", bag: "L", cup: "R" };
   const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
   const ease = (x) => x * x * (3 - 2 * x);
   const back = (x) => { const c = 1.70158; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
@@ -75,6 +79,13 @@
     if (style === "bun") return `<circle cx="200" cy="98" r="27" fill="${c}"/><path d="M136 184 Q132 112 200 112 Q268 112 264 184 Q244 144 200 142 Q156 144 136 184 Z" fill="${c}"/>`;
     return `<path d="M136 184 Q126 104 200 106 Q274 104 264 184 Q252 138 214 136 Q196 150 178 140 Q148 142 136 184 Z" fill="${c}"/>`;
   }
+  function propSvg(p, n) {
+    const g = (ty, inner) => `<g id="${p}pr${n}${ty}" opacity="0">${inner}</g>`;
+    return g("phone", `<rect x="-14" y="56" width="28" height="52" rx="6" fill="#1c1f2e"/><rect x="-10" y="61" width="20" height="38" rx="3" fill="#59c3ff"/>`)
+      + g("book", `<rect x="-32" y="52" width="64" height="76" rx="5" fill="#e0524d"/><rect x="-32" y="52" width="9" height="76" rx="3" fill="#a52f2b"/><rect x="-18" y="68" width="38" height="6" rx="3" fill="#fff" opacity="0.8"/><rect x="-18" y="82" width="28" height="6" rx="3" fill="#fff" opacity="0.8"/>`)
+      + g("bag", `<path d="M-13 118 Q0 78 13 118" stroke="#5b3fc9" stroke-width="7" fill="none" stroke-linecap="round"/><rect x="-36" y="116" width="72" height="62" rx="12" fill="#8a5cf6"/><rect x="-36" y="132" width="72" height="8" fill="#000" opacity="0.15"/>`)
+      + g("cup", `<path d="M14 76 Q34 76 34 90 Q34 104 14 104" stroke="#f4f1e8" stroke-width="6" fill="none"/><rect x="-16" y="62" width="30" height="46" rx="7" fill="#f4f1e8"/><rect x="-16" y="70" width="30" height="10" fill="#b5651d"/>`);
+  }
   function arm(p, side, c) {
     const x = side < 0 ? 140 : 260, n = side < 0 ? "L" : "R";
     return `<g id="${p}${n}u" transform="translate(${x} 305)">
@@ -82,6 +93,7 @@
       <g id="${p}${n}f" transform="translate(0 90)">
         <rect x="-16" y="-6" width="32" height="88" rx="16" fill="${c.skin}"/>
         <rect id="${p}th${n}" x="-7" y="94" width="14" height="30" rx="7" fill="${c.skin}" opacity="0"/>
+        ${propSvg(p, n)}
         <circle cx="0" cy="86" r="20" fill="${c.skin}"/>
       </g>
       <rect x="-21" y="-10" width="42" height="58" rx="19" fill="${c.shirt}"/>
@@ -114,6 +126,7 @@
             <g id="${p}eR"><ellipse cx="227" cy="190" rx="8" ry="10" fill="#1d1b26"/><circle cx="230" cy="186" r="3" fill="#fff"/></g>
           </g>
           ${eyeArc(173)}${eyeArc(227)}${heart(173)}${heart(227)}
+          ${c.glasses ? `<g><circle cx="173" cy="190" r="17" stroke="#2b2b35" stroke-width="4" fill="none"/><circle cx="227" cy="190" r="17" stroke="#2b2b35" stroke-width="4" fill="none"/><path d="M190 190 L210 190" stroke="#2b2b35" stroke-width="4"/></g>` : ""}
           ${tear(166, 0)}${tear(166, 1)}${tear(234, 0)}${tear(234, 1)}
           <path id="${p}sw" d="M258 136 Q270 156 258 164 Q246 156 258 136 Z" fill="#8fd8ff" opacity="0"/>
           <path id="${p}bL" d="" stroke="${c.hair}" stroke-width="6" stroke-linecap="round" fill="none"/>
@@ -122,6 +135,7 @@
           <path id="${p}mt" d="" fill="#ef7f8e"/>
           <path id="${p}ml" d="" stroke="#4a1722" stroke-width="5" stroke-linecap="round" fill="none"/>
         </g>
+        <g id="${p}lap" opacity="0"><rect x="150" y="468" width="100" height="10" rx="4" fill="#9aa0b4"/><rect x="158" y="402" width="84" height="68" rx="7" fill="#cfd3dc"/><circle cx="200" cy="436" r="8" fill="#9aa0b4"/></g>
         ${arm(p, -1, c)}
         ${arm(p, 1, c)}
       </g>
@@ -134,6 +148,9 @@
       const base = PRESETS[o.who || "boy"] || PRESETS.boy;
       const c = Object.assign({}, base, o.colors || {});
       if (o.hair) c.hairStyle = o.hair;
+      const age = o.age || "adult";
+      if (age === "elder" && !(o.colors && o.colors.hair)) c.hair = "#d9d9e2";
+      c.glasses = o.glasses != null ? !!o.glasses : age === "elder";
       const p = "c" + ++uid + "_";
       el.innerHTML = build(p, c);
       const g = (id) => el.querySelector("#" + p + id);
@@ -144,6 +161,9 @@
         thL: g("thL"), thR: g("thR"),
         acL: g("ac173"), acR: g("ac227"), htL: g("ht173"), htR: g("ht227"),
         tr: [g("tr166_0"), g("tr166_1"), g("tr234_0"), g("tr234_1")] };
+      m.age = age; m.lap = g("lap");
+      m.pr = {};
+      for (const h of ["L", "R"]) for (const ty of PROPS) m.pr[h + ty] = g("pr" + h + ty);
       made.set(el, m);
     }
     const at = o.at || 0, pop = o.pop == null ? 0.4 : o.pop;
@@ -170,6 +190,9 @@
     m.seat.setAttribute("opacity", x.seat.toFixed(3));
     m.seat.setAttribute("transform", `translate(0 ${(x.sit - 100 * x.seat).toFixed(2)})`);
     m.thL.setAttribute("opacity", x.thumbL.toFixed(3)); m.thR.setAttribute("opacity", x.thumbR.toFixed(3));
+    const pk = cur.prop !== undefined ? cur.prop : o.prop, pHand = o.propHand || PROPHAND[pk] || "R";
+    for (const h of ["L", "R"]) for (const ty of PROPS) m.pr[h + ty].setAttribute("opacity", pk === ty && h === pHand ? 1 : 0);
+    m.lap.setAttribute("opacity", pk === "laptop" ? 1 : 0);
 
     const eP = EXPRS[prev.expr] || EXPRS.neutral, eC = EXPRS[cur.expr] || EXPRS.neutral;
     const E = mixN(eP, eC, w, NUM);
@@ -237,15 +260,16 @@
     m.mf.setAttribute("d", mf); m.mt.setAttribute("d", mt); m.ml.setAttribute("d", ml);
 
     // life: breathing, head bob, shiver (scared/cry), laugh bounce, tilt
+    const ag = AG[m.age] || AG.adult;
     const br = 1 + 0.008 * S(t * 2.4);
-    m.body.setAttribute("transform", `translate(0 ${x.sit.toFixed(2)}) rotate(${x.lean.toFixed(2)} 200 516) translate(200 516) scale(${br.toFixed(4)}) translate(-200 -516)`);
+    m.body.setAttribute("transform", `translate(0 ${x.sit.toFixed(2)}) rotate(${(x.lean + ag.st).toFixed(2)} 200 516) translate(200 516) scale(${br.toFixed(4)}) translate(-200 -516)`);
     const hx = S(t * 38) * 1.6 * E.shake, hy = S(t * 2.4) * 1.6 + ab(S(t * 13)) * -E.bounce, rot = S(t * 1.3) * 1.2 + E.head + x.head;
-    m.head.setAttribute("transform", `translate(${hx.toFixed(2)} ${hy.toFixed(2)}) rotate(${rot.toFixed(2)} 200 260) translate(200 276) scale(1.2) translate(-200 -276)`);
+    m.head.setAttribute("transform", `translate(${hx.toFixed(2)} ${hy.toFixed(2)}) rotate(${rot.toFixed(2)} 200 260) translate(200 276) scale(${ag.h}) translate(-200 -276)`);
 
     // pop-in + flip + lift (jump/walk)
     const k = pop > 0 ? clamp((t - at) / pop, 0, 1) : 1, sc = pop > 0 ? back(k) : 1;
     const fl = o.flip ? "translate(400 0) scale(-1 1) " : "";
-    m.root.setAttribute("transform", `${fl}translate(0 ${x.lift.toFixed(2)}) translate(200 782) scale(${sc.toFixed(4)}) translate(-200 -782)`);
+    m.root.setAttribute("transform", `${fl}translate(0 ${x.lift.toFixed(2)}) translate(200 782) scale(${(sc * ag.s).toFixed(4)}) translate(-200 -782)`);
     m.root.setAttribute("opacity", Math.min(1, k * 2.5).toFixed(3));
     m.sh.setAttribute("transform", `translate(0 ${(-x.lift).toFixed(2)}) translate(200 782) scale(${(1 + x.lift / 400).toFixed(3)}) translate(-200 -782)`);
     return k;
