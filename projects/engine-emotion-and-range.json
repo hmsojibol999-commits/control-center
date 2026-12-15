@@ -4,7 +4,7 @@
  "goal": "Make the engine able to build ANY kind of video (story, kids, motivational, comedy, explainer, ad, news, English lessons) from just a script plus Claude's brain, with real emotion so the video does not feel robotic. Limit: no direct AI video generation like Sora/Kling; everything else possible. Claude reads the script, decides mood per line (happy, sad, cry, fear, anger, love, humor, suspense) and adds the small details itself.",
  "status": "active",
  "created": "2026-12-15T13:07:17.916Z",
- "updated": "2026-12-15T17:30:21.817Z",
+ "updated": "2026-12-15T17:32:59.088Z",
  "tasks": [
   {
    "id": 1,
@@ -257,7 +257,6 @@
  "next": "Task 14 step 4: examples/grade-test.html (5 looks + FX.timewarp slow-mo/hold), preview with engine_ref dev; step 5 CAPABILITIES A15",
  "last_sha": "1a202f8c2c40552a179e93c18f5cbb26a72f308b",
  "log": [
-  "12-15T16:25 task 21 doing: files RULES.md, HANDOFF.md",
   "12-15T16:25 auto: commit a4385d6 to dev: task 21: limit-safety v2 rules (RULES 3c, HANDOFF resume step 6)",
   "12-15T16:25 task 21 done a4385d6 (RULES 3c, HANDOFF 6); drill = rule only, not a live limit test",
   "12-15T16:26 auto: commit 60779fc to dev: task 22: PROMPT_MAP.md (prompt vs existing engine, A/B/C)",
@@ -296,7 +295,8 @@
   "12-15T17:23 auto: commit 9a4293a to dev: task 14: fx-time.js simplify timewarp loop",
   "12-15T17:23 auto: commit fea93aa to dev: task 14: five mood grade looks + unit test for FX.timewarp",
   "12-15T17:24 auto: commit 1a202f8 to dev: task 14: toolbox doc line for mood looks and FX.timewarp",
-  "12-15T17:30 task 14 steps 1-3 verified: check PASS on dev 1a202f8"
+  "12-15T17:30 task 14 steps 1-3 verified: check PASS on dev 1a202f8",
+  "12-15T17:32 auto: commit 4b989d8 to dev: task 14: examples/grade-test.html (5 mood looks + timewarp)"
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest, no filler",
