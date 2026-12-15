@@ -4,7 +4,7 @@
  "goal": "One English-learning short video, 9:16 (1080x1920), English voice-over, text only (no pictures). Sajib only downloads the final video; any agent can continue from the saved files and checkpoints if a session limit hits.",
  "status": "active",
  "created": "2026-12-15T06:04:09.224Z",
- "updated": "2026-12-15T06:11:32.350Z",
+ "updated": "2026-12-15T06:11:38.774Z",
  "tasks": [
   {
    "id": 1,
@@ -33,8 +33,8 @@
   }
  ],
  "decisions": [],
- "next": "check_render 2daf96c16e2745eb89659c53e828fd5a (preview), look at frames, fix en-short-1.html, then final render (omit rate param, it is rejected).",
- "last_sha": "4bd7657c42408d7d6d567fd4ef2151f983391019",
+ "next": "wait_render e125c88ff65048f88ea4cc0a2340ac57 (preview 2), check frames incl. outro at 24.8 and right cards; then final render preview:false (no rate param), analyze_media, deliver.",
+ "last_sha": "0125b703fb052f36f3179db919337180b6debc05",
  "log": [
   "12-15T06:04 Sajib asked to make it (= yes). Writing examples/en-short-1.html",
   "12-15T06:06 auto: commit cd9194b to dev: english-short-1: first version of examples/en-short-1.html (9:16, 3 mistakes)",
@@ -42,7 +42,8 @@
   "12-15T06:06 auto: render_html job 2daf96c16e2745eb89659c53e828fd5a (preview)",
   "12-15T06:07 examples/en-short-1.html on dev (4bd7657); preview job 2daf96c16e2745eb89659c53e828fd5a",
   "12-15T06:11 auto: commit 0125b70 to dev: english-short-1: cards enter earlier, bigger card text, caption word spacing",
-  "12-15T06:11 auto: render_html job e125c88ff65048f88ea4cc0a2340ac57 (preview)"
+  "12-15T06:11 auto: render_html job e125c88ff65048f88ea4cc0a2340ac57 (preview)",
+  "12-15T06:11 fixes committed 0125b70; preview 2 job e125c88ff65048f88ea4cc0a2340ac57"
  ],
  "notes": [
   "Sajib (Bangla, phone) asked 2026-12-15: make ONE English-learning short video 9:16; read the skills first; he will do nothing else, only download the video.",
@@ -51,5 +52,5 @@
   "Live link (phone browser) shows Claude's tool calls and jobs; Sajib may watch it."
  ],
  "plan": "WHAT: 'Common mistakes Bangla speakers make' short, about 30 s. 3 mistakes, each: wrong sentence (red, struck through) then correct one (green): 1) I am agree -> I agree. 2) Open the light -> Turn on the light. 3) Discuss about it -> Discuss it. Hook line at start, short outro.\nWHY: Sajib wants a ready English-learning short; skills read first (video-workflow, toolbox).\nHOW: file examples/en-short-1.html on branch dev (HTML contract: DURATION, seek(t), VOICE-driven times, FX.sfx for every motion, only spoken text visible, FX.captions in lower third). Brief: topic mood = common mistakes -> red/green contrast, split before/after, dark navy background with warm paper-white text, headline font Montserrat, body Inter; layout changes per scene; motion snappy. Voice edge en-US-AriaNeural, rate -8 for learners; music default low.\nSTEPS: 1 write html + commit to dev; 2 render_html preview:true (<=6 times), check frames, fix; 3 final render (start once, give job_id, do not poll loop); 4 analyze_media with full 32-hex id; 5 give Sajib the video link. Checkpoint after each step with file path and job_id.\nNOT in scope: pictures, Bangla text, shipping to main (video HTML lives on dev only).",
- "report": "DONE: examples/en-short-1.html written and committed on dev (commit 4bd7657): hook + 3 mistake pairs (wrong red struck, right green) + outro, own karaoke captions, sfx per motion, 5 different backgrounds. Preview render started: job 2daf96c16e2745eb89659c53e828fd5a (edge voice, 1080x1920, music default .2, no rate). LEFT: look at preview frames, fix, final render, analyze_media, deliver link. NOT VERIFIED: any frame, voice timing, FX call signatures used (quake, show, draw, strike, mark, confetti, icon nodes) - may need fixes. Known: render_html top-level rate param was rejected ('Expected number, received string'), so no rate set."
+ "report": "Preview 1 (job 2daf96c1...) looked at: hook, label, wrong card with red strike, captions, 5 backgrounds all work; voice 26.6 s total, 8 lines (0.35-25.4 s). Problems found and fixed in 0125b70: empty screen while 'Number one' is spoken (cards now enter earlier), caption words glued (margin instead of trailing space), cards small (bigger text). Preview 2 started: e125c88ff65048f88ea4cc0a2340ac57 (times 7, 10.3, 12.8, 16.8, 23.2, 24.8). NOT VERIFIED: right (green) cards, outro (bell, confetti), sounds, final video, analyze_media."
 }
