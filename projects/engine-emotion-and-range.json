@@ -4,7 +4,7 @@
  "goal": "Make the engine able to build ANY kind of video (story, kids, motivational, comedy, explainer, ad, news, English lessons) from just a script plus Claude's brain, with real emotion so the video does not feel robotic. Limit: no direct AI video generation like Sora/Kling; everything else possible. Claude reads the script, decides mood per line (happy, sad, cry, fear, anger, love, humor, suspense) and adds the small details itself.",
  "status": "active",
  "created": "2026-12-15T13:07:17.916Z",
- "updated": "2026-12-15T17:20:50.600Z",
+ "updated": "2026-12-15T17:22:08.896Z",
  "tasks": [
   {
    "id": 1,
@@ -69,12 +69,12 @@
   {
    "id": 13,
    "title": "Sound: automatic ducking under voice in render_html, ambience loops, emotion sfx (sigh, gasp, heartbeat, sting)",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 14,
    "title": "Colour/grade moods (warm, cold, faded) and slow-mo or hold at emotional beats as helpers",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 15,
@@ -251,10 +251,11 @@
   "Task 22 audit (60779fc PROMPT_MAP.md): toolbox.js already has ~60 FX (effects, 3D draw3, charts, camera) and ~125 sfx. So tasks 31, 34, 36 = test existing + fill gaps only, NOT rebuild.",
   "Task 10 done: FX.world (8098009, ac84488), skill 'world' (SKILL_COUNT now 14), CAPABILITIES A11 (5c4c671), preview 2dea15bb by eye small size.",
   "Task 11 done: FX.cam preview 7316f32f by eye small size; thin bottom edge line at 7.0 s unsure, noted in A12.",
-  "Task 12 done: mood music by code (no licence needed), test job a46b1a4a all PASS, CAPABILITIES A13 (2db2a2b)."
+  "Task 12 done: mood music by code (no licence needed), test job a46b1a4a all PASS, CAPABILITIES A13 (2db2a2b).",
+  "Task 13 done: 7 code-made sounds, test 58 PASS (job cff7eb3a), check PASS. Ducking already in render_html. Ambience loop not tested."
  ],
- "next": "Task 13 steps: (1) scripts/sfx_library.py add sigh gasp sad_sting tense_sting room_tone crickets crowd_murmur; (2) cloudflare/htmlspec.ts SFX_NAMES + cloudflare/toolbox-doc.ts line (budget test); (3) test script scripts/test_sfx_emotion.py; (4) CAPABILITIES A14. Then task 14.",
- "last_sha": "d294f8307bcf356f1eca0a143b08be6998189144",
+ "next": "Task 14: colour grade moods (warm, cold, faded) + slow-mo/hold at emotional beats as FX helpers. First repo_search existing FX grade/slow in scripts/toolbox.js and fx-*.js; extend, do not duplicate. Add test, CAPABILITIES A15.",
+ "last_sha": "71ac78d21ff11c103979fae829bb7b8033df1637",
  "log": [
   "12-15T15:37 auto: commit 73e57af to dev: task 9: FX.character lip sync from word times, emo tag expressions, look at elem",
   "12-15T15:51 auto: render_html job ff8d5d01fc464313b15b1e68a06d17db (preview)",
@@ -310,9 +311,11 @@
   "Chatterbox: [laugh]/[sigh] do not work; no Bangla -> Bangla stays on edge voices",
   "Ep01 v1 job id c4de836d387b4782ab2b5ca149bacf0a (baseline)",
   "Test pages: examples/characters-*-test.html, world-test.html, camera-test.html; use render_html preview with engine_ref dev",
+  "repo_read/repo_search default ref is NOT dev: always pass ref dev",
   "Task 6 flat limits in scripts/voice_measures.py (FLAT_RANGE_ST 10) unsure (few takes)",
-  "Task 12 music = code-made moods (scripts/mood_music.py); free music licence still NOT verified (not needed)"
+  "Task 12 music = code-made moods (scripts/mood_music.py); free music licence still NOT verified (not needed)",
+  "Task 13 sounds in scripts/sfx_library.py; test scripts/test_sfx_emotion.py; CAPABILITIES A14"
  ],
  "plan": "Goal: engine makes ANY video (story, kids, motivational, comedy, explainer, documentary, ad, news, trailer, 3D, English lessons) from a script + Claude brain, with real emotion, sharp design, good sound, auto QC. No generative video (Sora/Kling) and no photoreal people. ADDITIVE: old engine stays; new parts are doors/windows (GOAL.md), no templates, no JSON video builder.\nMERGED with Sajib's big prompt (2026-12-15, ChatGPT 'Master Engine Upgrade'). Overlap: camera=11, mood music/ducking=12-13, skills=15-18. New work = tasks 21-46.\nCUT OR CHANGED vs the prompt (told to Sajib):\n- Blueprint JSON as a render builder: NO (GOAL.md: no JSON video builder). Storyboard JSON is optional, for planning/QC only (24).\n- New MCP tools: NO new tools (budget.test.ts). Director and single-command flow = skills in list_toolbox + existing render_html (23,41).\n- Photoreal people, generative video, ready 'movie action' scenes: impossible free. SVG people, procedural, stock only.\n- Blender 3D in every job: NO. Three.js in the render page (34); Blender stays on-demand.\n- Separate README/ARCHITECTURE docs: NO duplicates; use CAPABILITIES, HANDOFF, GAPS; add small TESTING.md + .env.example (46).\n- Music: no verified free music source yet; code-made or CC0 with licence check (12). Free music licence NOT verified.\n- Voice emotion limits stay (Chatterbox: no laugh/sigh, no Bangla).\nPHASES (do in this order): \n0 SAFETY: 21 limit-safety v2; 22 audit map PROMPT_MAP.md (A done / B improve / C add; do not rebuild A).\n1 WORLD+CAMERA: 10, 11.\n2 VISUAL PARTS: 28 typography, 29 motion, 30 diagram/infographic, 31 effects, 32 transitions chooser, 33 design tokens + contrast/safe-area check, 34 Three.js 3D.\n3 AUDIO: 35 word timestamps to FX, 12 mood music, 13 ducking+ambience+sfx, 14 grade/slow-mo, 36 sound design pack, 37 audio QC.\n4 ASSETS: 38 asset manifest (source, licence, hash, fallback).\n5 DIRECTOR+SKILLS: 23 director skill, 24 storyboard JSON validator, 25-27 genre skill packs, 15 script-direction, 16 emotion-craft, 17 genre skills (english-shorts = one genre), 18 update video-workflow/video-qa.\n6 QC: 39 video QC (black/frozen frames, overflow, contact sheet), 40 script coverage + placeholder check.\n7 ORCHESTRATION: 41 make-video single-command skill with stage progress, retry limit 2; 42 job safety (duplicate guard, fps/size fallback report); 43 security review (untrusted HTML/URL/path, size limits); 44 16:9 and 1:1 at 30/60 fps.\n8 CLOSE: 45 tests incl. backward compat (old examples still render); 46 docs (CAPABILITIES, HANDOFF, GAPS, TESTING.md, .env.example, Termux notes); then 19 acceptance (30 s emotional story, plus one non-English-lesson genre; render only with Sajib's yes); then 20 final check, ask Sajib, ONE ship.\nEach part = one FX/option, one doc line, one real test. Free licences only. Check existing FX (lineChart, pie, parallax, snow, fire, smoke, kinetic, transition, morph, character, bubble) BEFORE building: extend, do not duplicate.\nRULES: dev only; check before ship; ship only with Sajib's yes; no final render without his yes; previews only when needed; checkpoint per chunk and BEFORE each task as 'doing' with exact files and next step; 'not verified' honestly; one GAPS/WEAK_POINTS line when needed. Project stays status planning until Sajib says shuru.",
- "report": "DONE: 1-12 on dev (CI success cb8f156; docs 2db2a2b). LEFT: 13-20, 23-46. VERIFIED: mood_music.py unit test 7 moods (job a46b1a4a). NOT VERIFIED: voice by ear; lip sync; walk/run motion; small props; world full-size; camera in motion by eye; mood music by ear and in a real render. UNSURE: thin bottom edge line in camera-test at 7.0 s; funny music very bright (5799 Hz). Next: task 13. No ship."
+ "report": "DONE: 1-13 on dev (check PASS 71ac78d). LEFT: 14-20, 23-46. VERIFIED: mood_music 7 moods (job a46b1a4a); 7 emotion sfx 58 checks PASS (job cff7eb3a). NOT VERIFIED: voice by ear; lip sync; walk/run motion; small props; world full-size; camera motion by eye; mood music and new sfx by ear and in a real render; ambience as seamless loop; ducking measured in a real render. UNSURE: thin bottom edge line in camera-test at 7.0 s; funny music very bright (5799 Hz). Next: task 14. No ship."
 }
