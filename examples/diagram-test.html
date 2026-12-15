@@ -13,7 +13,7 @@ const c = document.getElementById('c');
 function seek(t) {
   FX.flow(c, t, { id: 'h', steps: ['Idea', 'Draft', 'Ship'], x: 80, y: 160, w: 260, h: 130, gap: 90, at: 0.3, per: 0.7 });
   FX.flow(c, t, { id: 'v', dir: 'v', steps: ['Plan', 'Build', 'Test'], x: 410, y: 420, w: 260, h: 110, gap: 70, at: 2, per: 0.7, color: '#5ee0c1' });
-  FX.compare(c, t, { left: { title: 'Before', items: ['Slow', 'Manual', 'Costly'] }, right: { title: 'After', items: ['Fast', 'Auto', 'Cheap'] }, x: 80, y: 1000, w: 440, gap: 40, at: 3.5 });
+  FX.compare(c, t, { left: { title: 'Before', items: ['Slow', 'Manual', 'Costly'] }, right: { title: 'After', items: ['Fast', 'Auto', 'Cheap'] }, x: 50, y: 1000, w: 420, gap: 100, at: 3.5 });
 }
 seek(0);
 </script></body></html>
