@@ -4,7 +4,7 @@
  "goal": "Make the engine able to build ANY kind of video (story, kids, motivational, comedy, explainer, ad, news, English lessons) from just a script plus Claude's brain, with real emotion so the video does not feel robotic. Limit: no direct AI video generation like Sora/Kling; everything else possible. Claude reads the script, decides mood per line (happy, sad, cry, fear, anger, love, humor, suspense) and adds the small details itself.",
  "status": "active",
  "created": "2026-12-15T13:07:17.916Z",
- "updated": "2026-12-15T16:26:37.761Z",
+ "updated": "2026-12-15T16:26:46.595Z",
  "tasks": [
   {
    "id": 1,
@@ -54,7 +54,7 @@
   {
    "id": 10,
    "title": "World: SVG environments (room, classroom, street, office, park, night, rain, sunrise) plus weather/particles",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 11,
@@ -114,7 +114,7 @@
   {
    "id": 22,
    "title": "Audit map PROMPT_MAP.md: ChatGPT prompt vs existing powers (A done / B improve / C add) from CAPABILITIES+code; do not rebuild A",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 23,
@@ -247,12 +247,12 @@
   "Task 7 done: 12 expressions + 17 poses all drawn (job 071288dd, by eye small size). Test page fixed to 5x6 grid (bee79f5).",
   "2026-12-15: NO ship now. Sajib adds more big system features to THIS project in a new session; ship once at the very end, after all work is done and tests pass.",
   "2026-12-15: Sajib's ChatGPT prompt merged into this project as tasks 21-46; cuts listed in plan. Status planning until 'shuru'.",
-  "2026-12-15: Sajib wants non-stop work, no questions; new agent continues after limit. Only ship and final render need his yes."
+  "2026-12-15: Sajib wants non-stop work, no questions; new agent continues after limit. Only ship and final render need his yes.",
+  "Task 22 audit (60779fc PROMPT_MAP.md): toolbox.js already has ~60 FX (effects, 3D draw3, charts, camera) and ~125 sfx. So tasks 31, 34, 36 = test existing + fill gaps only, NOT rebuild."
  ],
- "next": "Task 22: list existing FX names/SFX names/voices by repo_search, write PROMPT_MAP.md (A/B/C) and commit.",
- "last_sha": "a4385d6cf203d3e7092bd678c4fbadfe444cf29c",
+ "next": "Task 10: read scripts/fx-characters.js style + toolbox doc format; add scripts/fx-world.js (FX.world: room, classroom, street, office, park, night, rain, sunrise SVG) + weather via existing rain/snow; test page examples/world-test.html; one doc line.",
+ "last_sha": "60779fca60c1a26f607aa34bc15b5563b8edf236",
  "log": [
-  "12-15T13:53 auto: run_command 60ffe920: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null",
   "12-15T13:53 Task 4 re-test running: job 60ffe920 (scripts/test_speakers_live.py, ace3518)",
   "12-15T13:54 auto: run_command 738cff5f: pip install -q \"edge-tts>=7.2\" numpy",
   "12-15T13:55 auto: run_command facbbde3: pip install -q \"edge-tts>=7.2\" numpy",
@@ -291,7 +291,8 @@
   "12-15T16:25 task 21 doing: files RULES.md, HANDOFF.md",
   "12-15T16:25 auto: commit a4385d6 to dev: task 21: limit-safety v2 rules (RULES 3c, HANDOFF resume step 6)",
   "12-15T16:25 task 21 done a4385d6 (RULES 3c, HANDOFF 6); drill = rule only, not a live limit test",
-  "12-15T16:26 auto: commit 60779fc to dev: task 22: PROMPT_MAP.md (prompt vs existing engine, A/B/C)"
+  "12-15T16:26 auto: commit 60779fc to dev: task 22: PROMPT_MAP.md (prompt vs existing engine, A/B/C)",
+  "12-15T16:26 task 22 done 60779fc; starting task 10 (new file scripts/fx-world.js planned)"
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest, no filler",
