@@ -231,6 +231,16 @@ SCIENCE or TECH EXPLAINER: 45-60 s. Hook = a surprising question. Then an everyd
 All: one idea per scene, text inside the safe area, skill:director for the checklist, skill:video-qa before delivery.
 Not verified: a full video of each genre (task 19); FX names checked in toolbox.js by name only.`,
   },
+  "genres-promo": {
+    when: "Promo pack B: product ad, tech commercial, movie-trailer montage, reels or shorts. Adds to genres-info AD and motion-design.",
+    body: `GENRES (promo, pack B). Adds to skill:genres-info (AD) and skill:motion-design. Claims, prices, names and logos only if the user gave them. Numbers are start points, not verified by ear.
+PRODUCT AD: 15-30 s. Hook = the problem in 2 s. Reveal at about 40 % with a hit (sfx impact) and a camera push. Then 2-3 benefits, one per scene, one big word plus one icon (find_asset). Proof only if supplied. Last 3 s: call to act, brand colour, logo if supplied. Voice excited, rate +5. Music happy, 0.2. No real faces; use FX.character or the product drawn as simple SVG shapes.
+TECH COMMERCIAL: 20-35 s. Clean look: dark or white background, one accent colour, thin lines, big spare type. The device or screen is a simple SVG or CSS mock; the UI is shown by a cursor, a typed line, a toggle. Features appear one by one with FX.stagger, each 3-4 s. Voice serious, rate 0, music epic or calm. Never invent specs. End on the name and one line.
+TRAILER MONTAGE: 30-45 s. Cold start, then a slow build: short lines of text on black, voice low and slow (rate -10, pauses 1.0). Cuts get faster toward the end (scenes 4 s, 3 s, 2 s, 1 s), then a silent beat 0.8 s, then the title with the biggest hit. FX.grade cold or faded, FX.cam push, riser sfx before each cut group. Music tense then epic. No footage of real films or real actors; graphic, world and character scenes only.
+REELS or SHORTS: 15-45 s, 1080x1920. A hook in the first 1.5 s that is visible AND spoken. A new visual every 2-3 s (zoom, swap, text pop). Captions in big words, 2-4 words at a time (FX.kinetic), inside the safe area (keep the lower 20 % and the top 10 % free). One idea only. Loop idea: last frame matches the first. Voice excited, rate +5. Music 0.15, so the voice stays clear. End with one small call to act, no long outro.
+All: one peak per 10 s, no two scenes with the same layout, then skill:video-qa.
+Not verified: a full video of each genre (task 19); safe-area numbers are rules of thumb.`,
+  },
   "director": {
     when: "Any video from a plain script: classify the type, plan scenes, assets, transitions and the end as a storyboard checklist BEFORE the HTML.",
     body: `DIRECTOR. Plain script in, storyboard checklist out, then build. Decide alone; do not ask the user.
