@@ -1,7 +1,7 @@
 /* FX.character: vector people as a pure function of t (sharp at any size). Load after toolbox: <script src="lib/fx-characters.js"></script>.
    FX.character(el, t, {who:'boy'|'girl'|'man'|'woman', colors:{skin,hair,shirt,pants,shoes}, hair:'short'|'long'|'bun',
      at:0, pop:0.4, flip:false, look:0, talk:[[s,e],...], keys:[{t, pose, expr, look}]})
-   poses: idle talk explain point wave cheer hips shrug   exprs: neutral happy surprised sad angry
+   poses: idle talk explain point wave cheer hips shrug think   exprs: neutral happy surprised sad angry
    el: empty box with a size; the SVG fills it and stands on the bottom edge. */
 (() => {
   const made = new WeakMap();
@@ -22,6 +22,7 @@
     cheer:   (t) => [155 + Math.sin(t * 8) * 4, 10, -155 - Math.sin(t * 8) * 4, -10],
     hips:    () => [40, -75, -40, 75],
     shrug:   () => [40, 100, -40, -100],
+    think:   (t) => [5, -4, 10, 150 + Math.sin(t * 1.8) * 3],
   };
   const EXPRS = { // brow dy, brow tilt (inner end lower = +), mouth type
     neutral:   { dy: 0,   tilt: 0,   mouth: "line" },
