@@ -101,6 +101,10 @@ Rule for editing: put a line in A only after a real test (say how and when). Unt
 - `gl_join` 'blocked gsap.js' fixed (2e67a9a, crosswarp join of 2 test clips ran with no 'blocked' line).
 - 30 vs 60 fps (one run each, same time, 8 s test page, 1080x1920, no sound, no voice, engine dev; times from the GitHub API): 30 fps whole run 126 s (Timeline job 87 s), 60 fps 149 s (Timeline 108 s), so 60 fps is about 18% slower overall and about 24% slower in the timeline job; file 1.13 MB vs 1.39 MB (+22%). `analyze_media`: h264 30.0 / 60.0 fps, both sheets clean. Not verified: a 54 s voice short (time may scale differently), a second run (variance unknown), smoothness of motion by eye (still frames only). Unsure: the 60 fps sheet at 0.0 s shows a small dark mark above the girl's head, not in the 30 fps sheet (not investigated).
 
+### A10. Character acting (project engine-emotion-and-range, task 7, 2026-12-15)
+
+- `FX.character` has 12 expressions (neutral happy surprised sad angry cry laugh scared love tired proud shy) and 17 poses (idle talk explain point wave cheer hips shrug think walk run sit clap jump hug thumbsup facepalm). Test page `examples/characters-emotions-test.html` (29 figures, 5x6 grid, 1080x1920), `render_html` preview with `engine_ref` dev, job 071288dd: all 29 drawn and in frame, 8 motion frames, no flash. Looked at by eye at small size: the new expressions and poses are drawn and different from each other. Not verified: fine details (tears, hearts, hand shapes) at full size, motion of walk/run/jump as an animation (still sheet only), full render.
+
 ## B. Documented by earlier work, not re-tested on 2026-12-13
 
 - `check_render`, `list_toolbox`, `list_presets`, sharded render workflow with fallback to the single-runner workflow.
