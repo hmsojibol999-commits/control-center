@@ -6,6 +6,9 @@
    age:'adult'|'child'|'elder' (child = smaller, bigger head; elder = grey hair, glasses, stoop), glasses:true|false,
    prop:'phone'|'book'|'bag'|'cup'|'laptop' (also per key {t,prop}; propHand:'L'|'R', default phone/cup R, book/bag L; laptop sits on the lap, best with pose sit)
    walk/run/jump move in place (front view); move the el with CSS if the person must travel.
+   words:[[s,e,'text'],...] or [{text,start,end}] = lip sync (mouth opens per syllable inside each word, closes between words; replaces talk). Bangla words work (syllables from duration).
+   emo:[[s,e,'sad'],...] = face from the voice emotion tag: happy excited sad angry scared whisper tender serious funny tired ('sad@woman' ok; a plain expr name works too); fades in/out 0.25 s over the keys.
+   look: number | 'left'|'right'|'center' (screen side) | element or CSS selector (eyes and head turn toward it); also per key {t,look}.
    el: empty box with a size; the SVG fills it and stands on the bottom edge. */
 (() => {
   const made = new WeakMap();
@@ -66,6 +69,35 @@
   const AG = { adult: { s: 1, h: 1.2, st: 0 }, child: { s: 0.7, h: 1.55, st: 0 }, elder: { s: 0.96, h: 1.2, st: 6 } };
   const PROPS = ["phone", "book", "bag", "cup"], PROPHAND = { phone: "R", book: "L", bag: "L", cup: "R" };
   const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+  const EMO = { happy: "happy", excited: "happy", sad: "sad", angry: "angry", scared: "scared", whisper: "neutral", tender: "love", serious: "neutral", funny: "laugh", tired: "tired" };
+  const emoExpr = (e) => EXPRS[e] ? e : (EMO[String(e || "").split("@")[0]] || "neutral");
+  const VOW = { a: 1, o: 0.85, e: 0.7, i: 0.5, u: 0.55, y: 0.5 };
+  // lip sync: mouth openness 0..1 at time t from word times (pure function of t)
+  function wordMouth(words, t) {
+    for (const w of words) {
+      const A = Array.isArray(w), s = A ? w[0] : (w.start != null ? w.start : w.s), e = A ? w[1] : (w.end != null ? w.end : w.e);
+      if (!(t >= s && t < e)) continue;
+      const vs = String((A ? w[2] : w.text) || "").toLowerCase().match(/[aeiouy]+/g) || [];
+      const n = Math.max(1, vs.length || Math.round((e - s) / 0.18)), ph = (t - s) / (e - s) * n, k = Math.min(n - 1, Math.floor(ph));
+      const v = vs[k] ? (VOW[vs[k][0]] || 0.7) : 0.7;
+      return Math.pow(Math.max(0, S(Math.PI * (ph - k))), 0.6) * v;
+    }
+    return 0;
+  }
+  // eye/head direction: number (local), 'left'|'right'|'center' (screen), element or selector
+  function lookVal(v, el, flip) {
+    if (typeof v === "number") return v;
+    if (v == null) return 0;
+    const f = flip ? -1 : 1;
+    if (v === "left") return -f;
+    if (v === "right") return f;
+    if (v === "center") return 0;
+    const o2 = typeof v === "string" ? document.querySelector(v) : v;
+    if (!o2 || !o2.getBoundingClientRect) return 0;
+    const a = el.getBoundingClientRect(), b = o2.getBoundingClientRect();
+    const dx = (b.left + b.width / 2) - (a.left + a.width / 2);
+    return Math.abs(dx) < 20 ? 0 : f * Math.sign(dx) * clamp(Math.abs(dx) / 160, 0.6, 1);
+  }
   const ease = (x) => x * x * (3 - 2 * x);
   const back = (x) => { const c = 1.70158; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
   const mixN = (A, B, w, Z) => { const r = {}; for (const k in Z) { const a = A[k] == null ? Z[k] : A[k], b = B[k] == null ? Z[k] : B[k]; r[k] = a + (b - a) * w; } return r; };
@@ -195,9 +227,17 @@
     m.lap.setAttribute("opacity", pk === "laptop" ? 1 : 0);
 
     const eP = EXPRS[prev.expr] || EXPRS.neutral, eC = EXPRS[cur.expr] || EXPRS.neutral;
-    const E = mixN(eP, eC, w, NUM);
+    let E = mixN(eP, eC, w, NUM), mouthType = eC.mouth;
+    for (const s of o.emo || []) {
+      const dIn = t - s[0], dOut = t - s[1];
+      if (dIn < 0 || dOut > 0.25) continue;
+      const em = EXPRS[emoExpr(s[2])], w2 = dOut <= 0 ? ease(clamp(dIn / 0.25, 0, 1)) : 1 - ease(clamp(dOut / 0.25, 0, 1));
+      E = mixN(E, em, w2, NUM);
+      if (w2 > 0.5) mouthType = em.mouth;
+    }
     const dy = E.dy, tilt = E.tilt;
-    const look = ((prev.look || 0) + ((cur.look || 0) - (prev.look || 0)) * w) + (o.look || 0);
+    const lp = lookVal(prev.look, el, o.flip), lc = lookVal(cur.look, el, o.flip);
+    const look = lp + (lc - lp) * w + lookVal(o.look, el, o.flip);
     // blink every 3.2 s for 0.14 s
     const ph = (t + 0.9) % 3.2, bl = ph < 0.14 ? Math.abs(ph / 0.07 - 1) : 1;
     const sur = E.wide;
@@ -227,8 +267,9 @@
 
     // mouth
     let a = 0;
-    for (const s of o.talk || []) if (t >= s[0] && t <= s[1]) a = Math.abs(S(t * 15)) * (0.55 + 0.45 * S(t * 6.7 + 1));
-    const type = eC.mouth, cx = 200, cy = 236;
+    if (o.words && o.words.length) a = wordMouth(o.words, t);
+    else for (const s of o.talk || []) if (t >= s[0] && t <= s[1]) a = Math.abs(S(t * 15)) * (0.55 + 0.45 * S(t * 6.7 + 1));
+    const type = mouthType, cx = 200, cy = 236;
     let mf = "", mt = "", ml = "";
     if (a > 0.02) {
       const h = 4 + 20 * a, wd = type === "smile" || type === "laugh" ? 24 : 18;
@@ -263,7 +304,7 @@
     const ag = AG[m.age] || AG.adult;
     const br = 1 + 0.008 * S(t * 2.4);
     m.body.setAttribute("transform", `translate(0 ${x.sit.toFixed(2)}) rotate(${(x.lean + ag.st).toFixed(2)} 200 516) translate(200 516) scale(${br.toFixed(4)}) translate(-200 -516)`);
-    const hx = S(t * 38) * 1.6 * E.shake, hy = S(t * 2.4) * 1.6 + ab(S(t * 13)) * -E.bounce, rot = S(t * 1.3) * 1.2 + E.head + x.head;
+    const hx = S(t * 38) * 1.6 * E.shake + look * 3, hy = S(t * 2.4) * 1.6 + ab(S(t * 13)) * -E.bounce, rot = S(t * 1.3) * 1.2 + E.head + x.head;
     m.head.setAttribute("transform", `translate(${hx.toFixed(2)} ${hy.toFixed(2)}) rotate(${rot.toFixed(2)} 200 260) translate(200 276) scale(${ag.h}) translate(-200 -276)`);
 
     // pop-in + flip + lift (jump/walk)
