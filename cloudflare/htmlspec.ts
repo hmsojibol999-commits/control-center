@@ -66,8 +66,8 @@ export const HtmlSpecShape = {
   width: z.number().int().min(240).max(1920).refine(even, "must be even").default(1920),
   height: z.number().int().min(240).max(1920).refine(even, "must be even").default(1080),
   fps: z.number().int().min(10).max(60).default(60),
-  music: z.union([z.enum(["default", "none"]), httpsUrl]).default("default")
-    .describe('"default", "none", or an https URL of an mp3/wav/ogg/m4a file'),
+  music: z.union([z.enum(["default", "none", "happy", "sad", "tense", "epic", "calm", "funny", "romantic"]), httpsUrl]).default("default")
+    .describe('"default", "none", a mood, or an https mp3/wav/ogg/m4a URL'),
   music_volume: z.number().min(0).max(1).default(0.35),
   assets: z.array(z.object({
     name: z.string().regex(/^[A-Za-z0-9_-][A-Za-z0-9._-]{0,79}$/, "plain file name only"),

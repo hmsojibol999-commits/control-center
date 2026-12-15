@@ -316,6 +316,12 @@ def sfx_track(cues, seconds, path):
     return used
 
 
+def mood_music(mood, seconds, path):
+    """Music for a mood (happy sad tense epic calm funny romantic), made by code: see scripts/mood_music.py."""
+    import mood_music as mm
+    write_wav(path, mm.make(mood, seconds))
+
+
 def default_music(seconds, path):
     """A calm, warm background loop: slow pad, soft bass and a few gentle plucks."""
     mix = np.zeros(int(seconds * SR) + SR)
@@ -772,6 +778,9 @@ def main():
     music = None
     if spec["music"] == "default":
         default_music(total, OUT / "music.wav")
+        music = (OUT / "music.wav", "wav")
+    elif spec["music"] in ("happy", "sad", "tense", "epic", "calm", "funny", "romantic"):
+        mood_music(spec["music"], total, OUT / "music.wav")
         music = (OUT / "music.wav", "wav")
     elif spec["music"] != "none":
         suffix = pathlib.Path(spec["music"].split("?")[0]).suffix.lower()

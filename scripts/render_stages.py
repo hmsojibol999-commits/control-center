@@ -281,6 +281,9 @@ def stage_final():
     if spec["music"] == "default":
         rh.default_music(total, OUT / "music.wav")
         music = (OUT / "music.wav", "wav")
+    elif spec["music"] in ("happy", "sad", "tense", "epic", "calm", "funny", "romantic"):
+        rh.mood_music(spec["music"], total, OUT / "music.wav")
+        music = (OUT / "music.wav", "wav")
     elif spec["music"] != "none":
         suffix = pathlib.Path(spec["music"].split("?")[0]).suffix.lower()
         if suffix not in rh.AUDIO_FORMATS:
