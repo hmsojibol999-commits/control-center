@@ -4,7 +4,7 @@
  "goal": "Make the video engine able to produce more detailed, sharper, character-rich videos (Sajib's request after Ep01 feedback). Do this BEFORE the Ep01 remake (project english-shorts-style-upgrade).",
  "status": "active",
  "created": "2026-12-15T10:09:10.794Z",
- "updated": "2026-12-15T10:39:32.822Z",
+ "updated": "2026-12-15T10:40:10.903Z",
  "tasks": [
   {
    "id": 1,
@@ -59,7 +59,8 @@
   "12-15T10:19 auto: render_html job 4f367ad4b329410b95d9e8a9db03c907 (preview)",
   "12-15T10:33 Resumed 12-15; verified job 4f367ad4 frames",
   "12-15T10:34 auto: commit 8d40eec to dev: engine-detail-upgrade task 1: think pose; test layout: bubbles 70px lower so the",
-  "12-15T10:35 auto: render_html job 2c835594891b4186a30e31c5448bf77a (preview)"
+  "12-15T10:35 auto: render_html job 2c835594891b4186a30e31c5448bf77a (preview)",
+  "12-15T10:40 auto: commit 9a907e1 to dev: GAPS: make_image NSFW false positive and no same-face seed"
  ],
  "notes": [
   "Sajib wants ALL improvements done; project engine-detail-upgrade is ACTIVE (he said start 2026-12-15)",
