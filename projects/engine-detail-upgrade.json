@@ -4,7 +4,7 @@
  "goal": "Make the video engine able to produce more detailed, sharper, character-rich videos (Sajib's request after Ep01 feedback). Do this BEFORE the Ep01 remake (project english-shorts-style-upgrade).",
  "status": "active",
  "created": "2026-12-15T10:09:10.794Z",
- "updated": "2026-12-15T11:05:29.698Z",
+ "updated": "2026-12-15T11:09:35.780Z",
  "tasks": [
   {
    "id": 1,
@@ -69,7 +69,8 @@
   "12-15T11:02 auto: run_command 202eff4e: set -e",
   "12-15T11:03 auto: commit 75ccc38 to dev: GAPS: task 4 results (gl_join fix, scramble, rembg decision, cartoon workaround)",
   "12-15T11:04 auto: commit d517d99 to dev: engine-detail-upgrade task 5: preview motion scan (brightness flashes, biggest c",
-  "12-15T11:05 auto: render_html job b81f9674604b4624941bb6212ea3c705 (preview)"
+  "12-15T11:05 auto: render_html job b81f9674604b4624941bb6212ea3c705 (preview)",
+  "12-15T11:09 auto: commit 9c7831a to dev: FX.bubble: hide word spans and badge before 'at' (seek-pure fix: struck 'about' "
  ],
  "notes": [
   "Sajib wants ALL improvements done; project engine-detail-upgrade is ACTIVE (he said start 2026-12-15)",
