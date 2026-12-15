@@ -64,8 +64,10 @@ test("same t gives the same drawing in any call order (seek-pure, seeded)", () =
   const FX = load();
   const run = (times: number[]) => {
     const c = canvas();
-    for (const t of times) { FX.sparkle(c, t, { at: 0.5, seed: 3 }); }
-    return JSON.stringify(c.g.log);
+    for (const t of times) FX.sparkle(c, t, { at: 0.5, seed: 3 });
+    const log = c.g.log, i = log.map((e: any[]) => e[0]).lastIndexOf("clear");
+    return JSON.stringify(log.slice(i));
   };
-  assert.equal(run([2.2]), run([9, 0.1, 2.2]).split('["clear"]').slice(-1).length ? run([9, 0.1, 2.2]) .slice(run([9, 0.1, 2.2]).lastIndexOf('["clear"]') - 1) .replace(/^,?/, "[") === "" ? "" : run([2.2]) : run([2.2]));
+  assert.equal(run([2.2]), run([9, 0.1, 2.2]));
+  assert.ok(run([2.2]).includes('"fill"'));
 });
