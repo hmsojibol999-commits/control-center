@@ -4,7 +4,7 @@
  "goal": "Make the engine able to build ANY kind of video (story, kids, motivational, comedy, explainer, ad, news, English lessons) from just a script plus Claude's brain, with real emotion so the video does not feel robotic. Limit: no direct AI video generation like Sora/Kling; everything else possible. Claude reads the script, decides mood per line (happy, sad, cry, fear, anger, love, humor, suspense) and adds the small details itself.",
  "status": "active",
  "created": "2026-12-15T13:07:17.916Z",
- "updated": "2026-12-15T15:02:57.096Z",
+ "updated": "2026-12-15T15:06:47.541Z",
  "tasks": [
   {
    "id": 1,
@@ -34,12 +34,12 @@
   {
    "id": 6,
    "title": "analyze_media: robotic/flatness check per line (pitch range, pace variety); compare baseline vs emotional take",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 7,
    "title": "Characters: more expressions (cry, laugh, scared, love, tired, proud, shy) and poses (walk, run, sit, clap, jump, hug, thumbs up, facepalm)",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 8,
@@ -112,10 +112,11 @@
   "Task 3 result (job 9f28085a): [laugh]/[sigh] tags NOT working in Chatterbox (ASR heard 'laugh' as a word, sigh as noise). Bangla not in Chatterbox langs. Do not use tags.",
   "Speakers made by pitch shift of the one Chatterbox voice (measured f0 -> target, length kept). Line field \"speaker\": man woman boy girl old_man old_woman; role string 'emotion@speaker'.",
   "Task 5 measured (job facbbde3): edge emotion moves pitch/pace/volume as intended; not judged by ear.",
-  "Task 4 measured (job 60ffe920): speaker pitches within ~3-7 Hz of targets. GAPS line written (7ee1633)."
+  "Task 4 measured (job 60ffe920): speaker pitches within ~3-7 Hz of targets. GAPS line written (7ee1633).",
+  "Task 6: flat flag = range<10 st AND sentence-pitch spread<1.0 st AND loudness spread<2 dB. Set from one calibration run (Chatterbox EN range 14-17 st; edge Bangla neutral 9.1, emotional 9.3). Few takes: UNSURE. Not judged by ear."
  ],
- "next": "Read RESULT lines of job e095c2e7c03c404e972c0e1f590eb285 (grep RESULT), tune FLAT_* in scripts/voice_measures.py, check, mark task 6 done.",
- "last_sha": "f1830a83b9803e001f7f4b88acdef0125c4a9510",
+ "next": "Task 7: read scripts/fx-characters.js (FX.character), add expressions cry, laugh, scared, love, tired, proud, shy and poses walk, run, sit, clap, jump, hug, thumbs up, facepalm; extend examples/characters-test.html; preview and look at frames.",
+ "last_sha": "ae48f495ea04e2b6e9654277a8d1ff7619b8fd01",
  "log": [
   "12-15T13:14 Plan approved by Sajib 2026-12-15; no code changed yet.",
   "12-15T13:17 auto: gh_commit c915cd2 to video_generator@dev: engine-emotion-and-range task 1: baseline findings for Ep01 v1 voice (EMOTION_BA",
@@ -161,8 +162,9 @@
   "Ep01 v1 job id c4de836d387b4782ab2b5ca149bacf0a (baseline)",
   "Chatterbox: [laugh]/[sigh] tags do not work; no Bangla (bn) -> Bangla stays on edge voices",
   "repo_read may not load: use gh_read/gh_commit or repo_commit (loaded via tool_search)",
-  "Live tests: scripts/test_speakers_live.py (Chatterbox, ~5 min, pip install torch+chatterbox), edge test inline"
+  "Live tests: scripts/test_speakers_live.py (Chatterbox ~5 min), scripts/test_flatness_live.py (task 6 calibration)",
+  "Task 6 done 2026-12-15: flat limits in scripts/voice_measures.py (FLAT_RANGE_ST 10)"
  ],
  "plan": "WHY: Sajib wants the engine general (not only English learning), emotional, not robotic. Claude must understand the script alone and choose voice mood, faces, colours, music, camera and pace.\nFOUND TODAY (read in repo 2026-12-15): voice (voice_chatterbox.py) has only 5 roles hook/teach/example/calm/cta (exaggeration + cfg numbers), role picked by a simple guess, English only; Bangla uses edge voices (robotic risk); no emotion like sad/angry/whisper/excited; no breath or laugh; one voice per line option exists. Characters: 4 people (boy girl man woman), 5 expressions, 9 poses, no cry/laugh/scared/love, no walk/run/sit, no props, no places. No mood music and no auto ducking in render_html (only default music or a URL). No script-direction skill. analyze_media measures pitch/pace but has no robotic/flatness check. 13 skills, one is English-only.\nMAIN IDEA (GOAL.md): doors and windows, not templates. Every new part = one FX/option, one doc line, one real test. Free licences only.\nPHASES:\nA VOICE EMOTION (most impact): per-line emotion (validated on server, not an enum; budget test) mapped to exaggeration, cfg, pace, pauses; natural details (micro-pauses, sentence pace); distinct voices for dialogue; Bangla options; breath/laugh only if the model really supports it (not verified); a robotic check in analyze_media (pitch range, pace variety per line) measured on Ep01 v1 as baseline.\nB CHARACTER ACTING: more expressions (cry, laugh, scared, love, tired, proud, shy), poses (walk, run, sit, clap, jump, hug, thumbs up, facepalm), child and elder types, small props, lip sync from word times, eye look between people, expression from the emotion tag.\nC WORLD: SVG environments (room, classroom, street, office, park, night, rain, sunrise) and weather/particles; cinematic camera (push-in at the emotional moment, parallax layers, handheld feel).\nD SOUND: mood music (free licence or made by code) for happy, sad, tense, epic, calm, funny, romantic; automatic ducking under the voice; ambience; emotion sfx (sigh, gasp, heartbeat, sting). Check licences.\nE SKILLS: script-direction (script to emotion map per line: emotion, intensity, pace, pause, pose, music mood, camera, sfx, colour), emotion-craft (how to show each feeling with voice+face+colour+music+camera+pace), genre notes (kids story, motivational, comedy skit, explainer/documentary, ad, news), update video-workflow and video-qa; english-shorts becomes one genre.\nF ACCEPTANCE: one ~30 s emotional story from a plain script; ONLY rendered with Sajib's yes; analyze_media measures, Sajib's ear and eye decide.\nHONEST LIMITS: voice emotion depends on the free model (crying/laughing not verified); AI pictures cannot keep a face (SVG people instead); no photoreal people; I cannot hear, only measure.\nRULES: work on dev, check before ship, ask Sajib before ship, test with real runs and write 'not verified' honestly, one GAPS/WEAK_POINTS line when needed, checkpoint per chunk. No final video render unless Sajib says make the video; previews/tests only when needed and say why. Related waiting project: voice-research (own voice), keep separate. Paused project english-shorts-style-upgrade resumes after this (uses these upgrades).",
- "report": "DONE: 1-5. Verified by measure: task 4 (job 60ffe920: woman 203/205, boy 274/270, old_man 112/105, girl 282/290, man 122/115 Hz) and task 5 (job facbbde3). NOT VERIFIED: by ear. GAPS line written. LEFT: 6-20."
+ "report": "DONE: 1-6. Verified by measure: tasks 4, 5, 6 (check PASS on dev ae48f49). NOT VERIFIED: by ear; flat limit rests on few takes (unsure). LEFT: 7-20 (characters, world, camera, sound, skills, acceptance)."
 }
