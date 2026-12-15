@@ -9,7 +9,6 @@ Rule for agents: when the user says he will do a project, add its name and one l
 - `later-upload-and-web-testing`: let a file from the user's phone reach the MCP, and test web pages that need voice. Planned earlier. Source: GAPS.md, HANDOFF.md.
 - `voice-research`: research Claude's voice (added by the user 2026-12-13; next project, not started). User's intent: we build our own voice ourselves, not depend on others' voice models.
 - `skills-addition`: STARTED 2026-12-13 (project skills-addition, project_start done). Remove this line when the project is done.
-- `live-preview`: add a live preview (added by the user 2026-12-13; next project, not started).
 
 - `capcut-upgrade`: STARTED 2026-12-14 (project capcut-upgrade, user said yes). Remove this line when shipped and done.
 

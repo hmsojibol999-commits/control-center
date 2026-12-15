@@ -87,6 +87,12 @@ Rule for editing: put a line in A only after a real test (say how and when). Unt
 - Wired in: `edit_job.py` pre steps autocut, beatsync, rmbg; agent guide `list_toolbox` topic `skill:capcut-powers` (commit 1809404, `check` PASS).
 - Not verified: the frame sheet of these tests was not looked at by eye; the powers through the live Worker (needs ship + connector refresh); see C, PENDING_REAL_TESTS.
 
+### A8. Live preview page (project live-preview, tested 2026-12-15, NOT yet with real GitHub token)
+
+- Server (run_command job f98d80ba, `wrangler dev --local`, fake secrets): page 200, wrong/short token 404, bad file paths 400, /ws 101, a real MCP tools/call (list_presets) appeared in /events and over WebSocket (run, then ok).
+- Browser (run_command job 669a7c39, Playwright headless Chromium 390x844, GitHub routes mocked): link Live, file pick loads iframe, sha change reloads it, Activity shows 3 real tool calls (2 ok, 1 error), Jobs shows running/success/failure cards, no overflow, 0 console errors; 4 screenshots seen by eye.
+- Not verified: real /head /file /runs with GH_TOKEN, a real phone, WebSocket after long idle, free-plan request use under polling, /lib/*.js in preview.
+
 ## B. Documented by earlier work, not re-tested on 2026-12-13
 
 - `check_render`, `list_toolbox`, `list_presets`, sharded render workflow with fallback to the single-runner workflow.
