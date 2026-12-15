@@ -778,7 +778,9 @@ def _():
     parts = [(k * 0.37 + j * 0.035, sine(4300 + 120 * (k % 3), 0.025, 90) * 0.8) for k in range(8) for j in range(3)]
     parts += [(k * 0.43 + 0.17 + j * 0.04, sine(5100, 0.025, 90) * 0.5) for k in range(6) for j in range(2)]
     x = place(parts)
-    return x * bell(len(x) / SR, 0.5) ** 0.3
+    b = bell(len(x) / SR, 0.5)
+    k = min(len(x), len(b))
+    return x[:k] * b[:k] ** 0.3
 
 
 @sound("crowd_murmur", 0.18)
