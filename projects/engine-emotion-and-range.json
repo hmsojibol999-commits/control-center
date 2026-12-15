@@ -4,7 +4,7 @@
  "goal": "Make the engine able to build ANY kind of video (story, kids, motivational, comedy, explainer, ad, news, English lessons) from just a script plus Claude's brain, with real emotion so the video does not feel robotic. Limit: no direct AI video generation like Sora/Kling; everything else possible. Claude reads the script, decides mood per line (happy, sad, cry, fear, anger, love, humor, suspense) and adds the small details itself.",
  "status": "active",
  "created": "2026-12-15T13:07:17.916Z",
- "updated": "2026-12-15T18:25:51.201Z",
+ "updated": "2026-12-15T18:26:58.602Z",
  "tasks": [
   {
    "id": 1,
@@ -266,7 +266,6 @@
  "next": "Task 27: one skill (gaming/anime/fantasy, motivational, business/finance, tutorial, kinetic typography) in cloudflare/skills.ts; read genres-story/explain/promo first; BODY_MAX 2200; SKILL_COUNT 22 in skills.test.ts; check.",
  "last_sha": "d3167156708ced779920caa0ef8c184d533743dd",
  "log": [
-  "12-15T16:57 auto: commit 7f33e67 to dev: task 12: shorten three schema descriptions to stay inside the tool-text budget",
   "12-15T16:59 auto: commit cb8f156 to dev: task 12: toolbox doc line for mood music + test script scripts/test_mood_music.p",
   "12-15T17:03 auto: run_command a46b1a4a: pip install numpy -q 2>&1 | tail -1; python scripts/test_mood_music.py 2>&1 | tail -40",
   "12-15T17:03 auto: commit 2db2a2b to dev: task 12: CAPABILITIES A13 mood music (test job a46b1a4a all PASS)",
@@ -305,7 +304,8 @@
   "12-15T18:17 auto: run_command 2b4b2bd4: python - <<'EOF'",
   "12-15T18:21 auto: run_command 3ca714b4: python - <<'EOF'",
   "12-15T18:22 auto: run_command 28df322d: python - <<'EOF'",
-  "12-15T18:25 auto: commit 01a4b18 to dev: task 27: skill genres-creative (gaming/anime/fantasy, motivational variants, bus"
+  "12-15T18:25 auto: commit 01a4b18 to dev: task 27: skill genres-creative (gaming/anime/fantasy, motivational variants, bus",
+  "12-15T18:26 auto: commit 0cb8a14 to dev: task 27: shorten genres-creative body under BODY_MAX"
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest, no filler",
