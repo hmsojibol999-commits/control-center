@@ -4,7 +4,7 @@
  "goal": "Make the engine able to build ANY kind of video (story, kids, motivational, comedy, explainer, ad, news, English lessons) from just a script plus Claude's brain, with real emotion so the video does not feel robotic. Limit: no direct AI video generation like Sora/Kling; everything else possible. Claude reads the script, decides mood per line (happy, sad, cry, fear, anger, love, humor, suspense) and adds the small details itself.",
  "status": "active",
  "created": "2026-12-15T13:07:17.916Z",
- "updated": "2026-12-15T19:13:55.502Z",
+ "updated": "2026-12-15T19:15:56.697Z",
  "tasks": [
   {
    "id": 1,
@@ -277,7 +277,6 @@
  "next": "Task 32: look at preview 88327ef7 (examples/cut-test.html, mid-cut times 1.4 3.2 5 6.8 8.6) with check_render; then add 'run one cut at a time per element' to fx-cut.js header and a chooser line in skills (director/genres, mind BODY_MAX 2200); mark 32 done. Then task 33.",
  "last_sha": "f8f0e06c3accf18d5dd9d5e368213680fc5f1c50",
  "log": [
-  "12-15T17:46 task 23 committed ae19d9b, check PASS",
   "12-15T17:47 auto: commit aa4c5a3 to dev: task 24: scripts/storyboard_validate.py (planning/QC only) + scripts/test_storyb",
   "12-15T17:47 auto: run_command 48235844: python scripts/test_storyboard.py",
   "12-15T18:17 auto: run_command 881a45fe: python scripts/test_storyboard.py; echo EXIT=$?",
@@ -316,7 +315,8 @@
   "12-15T19:12 auto: commit 87d6c74 to dev: task 32 step 2: examples/cut-test.html + FX.cut doc line",
   "12-15T19:13 auto: commit f8f0e06 to dev: task 32 step 2b: cut-test runs one cut at a time (scenes are a and b of neighbou",
   "12-15T19:13 auto: render_html job 88327ef79a294d2ca74a9f7dbea6ae26 (preview)",
-  "12-15T19:13 task 32 committed 1249a14, 87d6c74, f8f0e06 (check PASS)"
+  "12-15T19:13 task 32 committed 1249a14, 87d6c74, f8f0e06 (check PASS)",
+  "12-15T19:15 auto: commit 77f957f to dev: task 32 step 3: fx-cut header note (one cut at a time per element)"
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest, no filler",
