@@ -37,3 +37,7 @@ These lines are sure future projects. Claude's own weaknesses go to `WEAK_POINTS
 - 2026-12-14: no powers briefing: every new chat the agent has to find deferred tools by `tool_search` tries. Hurts: tokens and Sajib's patience (task 2, POWERS.md).
 - 2026-12-14: edit frame sheet samples fixed times, so shake/glitch windows and crosswarp mid-blend can be missed (task 7).
 - 2026-12-15 (engine-detail-upgrade task 6): no tool gives render run duration: `gh_runs` shows only the start minute, `actions` on a finished run shows no step times; the curl-to-API workaround needs `run_command`, which failed 4 times with GitHub 500 (workflow dispatch and release create) while the renders themselves worked. Hurts: the 30 vs 60 fps time could not be measured at first; a later run_command worked and gave the times (see CAPABILITIES A9). Still no tool that shows run duration directly.
+
+## Found during engine-emotion-and-range (2026-12-15)
+
+- 2026-12-15: Chatterbox (free model) has no laugh/sigh/breath (tags [laugh]/[sigh] are read as words or noise) and no Bangla; Bangla stays on edge voices (only rate/pitch/volume). Hurts: no crying/laughing voice, Bangla emotion is weak. Speakers are one voice pitch-shifted (not by ear judged).
