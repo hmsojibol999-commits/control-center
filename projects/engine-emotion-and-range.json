@@ -4,7 +4,7 @@
  "goal": "Make the engine able to build ANY kind of video (story, kids, motivational, comedy, explainer, ad, news, English lessons) from just a script plus Claude's brain, with real emotion so the video does not feel robotic. Limit: no direct AI video generation like Sora/Kling; everything else possible. Claude reads the script, decides mood per line (happy, sad, cry, fear, anger, love, humor, suspense) and adds the small details itself.",
  "status": "active",
  "created": "2026-12-15T13:07:17.916Z",
- "updated": "2026-12-15T15:10:43.958Z",
+ "updated": "2026-12-15T15:13:03.157Z",
  "tasks": [
   {
    "id": 1,
@@ -152,7 +152,8 @@
   "12-15T14:56 Baseline Ep01 v1 local: range 21.1 st but music hides pauses (1 sentence): UNSURE. Calibration run e095c2e7... running.",
   "12-15T15:02 auto: commit ae48f49 to dev: task 6: tune flat limit (range 10 st) from calibration run",
   "12-15T15:09 auto: commit 7ab95d9 to dev: task 7: FX.character new expressions (cry laugh scared love tired proud shy) and",
-  "12-15T15:10 auto: commit 4178234 to dev: task 7: characters emotion/pose test page"
+  "12-15T15:10 auto: commit 4178234 to dev: task 7: characters emotion/pose test page",
+  "12-15T15:13 auto: render_html job ab106b09aefe4a5fa1445817825b749e (preview)"
  ],
  "notes": [
   "Sajib writes Bangla in Latin letters; reply short simple Bangla",
