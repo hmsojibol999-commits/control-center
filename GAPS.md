@@ -36,3 +36,4 @@ These lines are sure future projects. Claude's own weaknesses go to `WEAK_POINTS
 - 2026-12-14: `edit_media` result has no wait: Sajib must type 'dekho' after each job (task 7).
 - 2026-12-14: no powers briefing: every new chat the agent has to find deferred tools by `tool_search` tries. Hurts: tokens and Sajib's patience (task 2, POWERS.md).
 - 2026-12-14: edit frame sheet samples fixed times, so shake/glitch windows and crosswarp mid-blend can be missed (task 7).
+- 2026-12-15 (engine-detail-upgrade task 6): no tool gives render run duration: `gh_runs` shows only the start minute, `actions` on a finished run shows no step times; the curl-to-API workaround needs `run_command`, which failed 4 times with GitHub 500 (workflow dispatch and release create) while the renders themselves worked. Hurts: the 30 vs 60 fps time could not be measured.
