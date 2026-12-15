@@ -4,7 +4,7 @@
  "goal": "Make the engine able to build ANY kind of video (story, kids, motivational, comedy, explainer, ad, news, English lessons) from just a script plus Claude's brain, with real emotion so the video does not feel robotic. Limit: no direct AI video generation like Sora/Kling; everything else possible. Claude reads the script, decides mood per line (happy, sad, cry, fear, anger, love, humor, suspense) and adds the small details itself.",
  "status": "active",
  "created": "2026-12-15T13:07:17.916Z",
- "updated": "2026-12-15T13:23:57.969Z",
+ "updated": "2026-12-15T13:24:50.901Z",
  "tasks": [
   {
    "id": 1,
@@ -118,7 +118,8 @@
   "12-15T13:17 Task 1 done: EMOTION_BASELINE.md committed (c915cd2) on dev. Only that file changed.",
   "12-15T13:20 auto: run_command 1a88210f: set -e",
   "12-15T13:22 Task 2 verified after resume: commit d85af7a, check PASS (typecheck, build, test). Files: scripts/voice_chatterbox.py, scripts/render_html.py, cloudflare/htmlspec.ts.",
-  "12-15T13:23 auto: commit f7c3755 to dev: task 3: natural voice details: gap after a sentence shaped by its ending plus se"
+  "12-15T13:23 auto: commit f7c3755 to dev: task 3: natural voice details: gap after a sentence shaped by its ending plus se",
+  "12-15T13:24 auto: run_command 9f28085a: set -e"
  ],
  "notes": [
   "Sajib writes Bangla in Latin letters; reply short simple Bangla",
