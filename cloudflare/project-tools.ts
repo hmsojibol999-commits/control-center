@@ -189,7 +189,7 @@ async function powersText(env: RepoEnv): Promise<string> {
   return "";
 }
 
-export function registerProjectTools(server: McpServer, env: RepoEnv): void {
+export function registerProjectTools(server: McpServer, env: RepoEnv, liveLink?: () => Promise<string>): void {
   server.registerTool("project_start", {
     description: "New project in stage 'planning': name, goal, plan (what/why/how), tasks.",
     inputSchema: {
@@ -273,7 +273,8 @@ export function registerProjectTools(server: McpServer, env: RepoEnv): void {
       commits: z.number().int().min(1).max(15).default(5),
     },
   }, async ({ name, commits }) => {
-    const profile = (await profileText(env)) + (await powersText(env));
+    const link = liveLink ? await liveLink().then((u) => `## LIVE LINK (Sajib's phone browser: preview, Claude's tool calls, jobs)\n${u}\n\n`).catch(() => "") : "";
+    const profile = (await profileText(env)) + (await powersText(env)) + link;
     try {
       const slug = await resolveSlug(env, name);
       const text = await summary(env, slug, commits);
