@@ -2,9 +2,9 @@
  "slug": "live-preview",
  "name": "live-preview",
  "goal": "Sajib opens ONE separate link in his phone browser (not inside the Claude app) and sees live: (A) the website / HTML animation Claude is building, refreshing by itself, and (B) the engine's job progress plus Claude's progress lines.",
- "status": "planning",
+ "status": "active",
  "created": "2026-12-15T04:50:46.860Z",
- "updated": "2026-12-15T04:53:18.185Z",
+ "updated": "2026-12-15T04:54:26.790Z",
  "tasks": [
   {
    "id": 1,
@@ -52,17 +52,19 @@
    "status": "todo"
   }
  ],
- "decisions": [],
- "next": "Agree the plan with the user, then checkpoint status active",
+ "decisions": [
+  "Sajib said yes 2026-12-15: build live-preview, show everything that is possible (preview, job progress, Claude tool-call feed, checkpoint lines)."
+ ],
+ "next": "Read RULES.md and the Worker code (cloudflare/, src/) to see where tool calls pass and where autoLog writes; then task 1 (measure Pages delay vs Worker serving dev file).",
  "last_sha": "0bc45c4d740bbae2a6d5a67a1ec1da3790a08927",
  "log": [],
  "notes": [
   "Sajib wants a SEPARATE link in the phone browser, not inside Claude app.",
-  "Inspiration: social media videos where AI edit/website build shows a live preview.",
-  "Claude's thinking is NOT shown (MCP cannot). But Claude's tool calls INSIDE our MCP can be shown as a live activity feed (Sajib's idea 2026-12-15).",
+  "Sajib said YES 2026-12-15: show everything possible live (preview, job progress, Claude tool-call feed, checkpoint lines).",
+  "Claude's thinking is NOT shown (MCP cannot). Claude's tool calls INSIDE our MCP can be shown as a live activity feed.",
   "Voice not in HTML preview (known gap).",
-  "Plan in stage planning. No editing until Sajib says yes.",
-  "WAITING.md still lists live-preview; remove that line only after he says start."
+  "Work on dev only. Ship only after asking Sajib; then he refreshes the connector.",
+  "On shipping: remove the live-preview line from WAITING.md (it is his notebook, do not rewrite other lines)."
  ],
  "plan": "WHAT: a live preview link served by our Cloudflare Worker. Claude app stays the chat; the link is a second tab.\nWHY: social-media tools feel cool because a preview updates while AI works. Inside Claude app we cannot add a preview box, so a separate link is the way.\nHOW (small levels, one verifiable step each):\nL1 Preview page. Worker route /live/<token>/<path> serves a file from branch dev (GH_TOKEN, no Pages deploy wait). Page polls the latest dev commit sha every ~3 s and reloads the iframe when it changes. Compare with GitHub Pages delay (pages.yml) and keep the faster one. Not verified yet: either speed.\nL1b HTML animation player: seek(t) pages get play/pause/scrub. No voice (VOICE is injected only by the render engine; known GAP).\nL2 Status panel: GitHub Actions run steps (done/RUNNING/waiting, like the actions tool) for render/edit jobs, shown on the page. Later upgrade polling to Durable Object WebSocket push (free plan allows SQLite-backed DO; 100k requests/day; WebSocket messages count 20:1).\nL2b Claude log: page reads project state from branch claude-state (checkpoint report/next/note), so no new MCP tool (tool text budget stays small). Updates only when Claude checkpoints.\nSecurity: secret token in the URL; dev files are public anyway (public repo).\nNOT in scope: live stream of Claude's thinking (MCP cannot); one-screen chat+preview inside Claude app (not possible); MCP progress notifications (not shown in Claude phone app, unsure).\nShip only after Sajib says yes; then he refreshes the connector.\nRESEARCH 2026-12-15: Bolt uses in-browser WebContainers; Cloudflare DO + WebSocket works on free plan; MCP progress exists but client display unsure."
 }
