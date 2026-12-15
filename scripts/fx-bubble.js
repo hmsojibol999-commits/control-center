@@ -27,7 +27,7 @@
       m = { bb: el.querySelector(".bb"), tl: el.querySelector(".tl"), mk: el.querySelector(".mk"), ws: Array.from(el.querySelectorAll(".w")), n: words.length };
       made.set(el, m);
     }
-    if (t < at) { el.style.visibility = "hidden"; return 0; }
+    if (t < at) { el.style.visibility = "hidden"; m.ws.forEach((w) => { w.style.visibility = "hidden"; }); m.mk.style.display = "none"; return 0; }
     el.style.visibility = "visible";
     const shown = o.times ? o.times.filter((x) => x <= t).length : Math.min(m.n, Math.floor((t - at) * wps) + 1);
     m.ws.forEach((w, i) => { w.style.visibility = i < shown ? "visible" : "hidden"; });
