@@ -2,9 +2,9 @@
  "slug": "english-short-1",
  "name": "english-short-1",
  "goal": "One English-learning short video, 9:16 (1080x1920), English voice-over, text only (no pictures). Sajib only downloads the final video; any agent can continue from the saved files and checkpoints if a session limit hits.",
- "status": "active",
+ "status": "paused",
  "created": "2026-12-15T06:04:09.224Z",
- "updated": "2026-12-15T06:15:03.625Z",
+ "updated": "2026-12-15T06:39:58.499Z",
  "tasks": [
   {
    "id": 1,
@@ -46,16 +46,14 @@
   "12-15T06:11 fixes committed 0125b70; preview 2 job e125c88ff65048f88ea4cc0a2340ac57",
   "12-15T06:14 auto: commit 484ad54 to dev: english-short-1: confetti and tada on the word English, no caption scale",
   "12-15T06:14 auto: render_html job ed5eaa47375e4983a1a09bbab5924387",
-  "12-15T06:15 FINAL render started: job ed5eaa47375e4983a1a09bbab5924387 (fps 30, 1080x1920, edge voice, music .2); html commit 484ad54"
+  "12-15T06:15 FINAL render started: job ed5eaa47375e4983a1a09bbab5924387 (fps 30, 1080x1920, edge voice, music .2); html commit 484ad54",
+  "12-15T06:39 Sajib cancelled the video 2026-12-15. Do not continue unless he asks again."
  ],
  "notes": [
-  "Sajib (Bangla, phone) asked 2026-12-15: make ONE English-learning short video 9:16; read the skills first; he will do nothing else, only download the video.",
-  "If the session limit ends mid-build, a new agent must continue from the saved files and checkpoints (file examples/en-short-1.html on dev, job_ids in checkpoint notes).",
-  "Topic chosen by Claude (Sajib gave none): 3 common mistakes of Bangla speakers (I am agree / Open the light / Discuss about). Text only, no pictures.",
-  "Final render job ed5eaa47375e4983a1a09bbab5924387 started; when Sajib returns, check it, analyze_media, give him the link.",
-  "Live link (phone browser) shows Claude's tool calls and jobs; Sajib may watch it.",
-  "Do not poll render in a loop; he says 'dekho' when ready."
+  "Sajib cancelled the english-short-1 video on 2026-12-15. Do not continue unless he asks again.",
+  "File examples/en-short-1.html stays on dev (not deleted). Render job ed5eaa47375e4983a1a09bbab5924387 may still finish; ignore it.",
+  "Sajib is Bangla, phone; keep replies short."
  ],
  "plan": "WHAT: 'Common mistakes Bangla speakers make' short, about 30 s. 3 mistakes, each: wrong sentence (red, struck through) then correct one (green): 1) I am agree -> I agree. 2) Open the light -> Turn on the light. 3) Discuss about it -> Discuss it. Hook line at start, short outro.\nWHY: Sajib wants a ready English-learning short; skills read first (video-workflow, toolbox).\nHOW: file examples/en-short-1.html on branch dev (HTML contract: DURATION, seek(t), VOICE-driven times, FX.sfx for every motion, only spoken text visible, FX.captions in lower third). Brief: topic mood = common mistakes -> red/green contrast, split before/after, dark navy background with warm paper-white text, headline font Montserrat, body Inter; layout changes per scene; motion snappy. Voice edge en-US-AriaNeural, rate -8 for learners; music default low.\nSTEPS: 1 write html + commit to dev; 2 render_html preview:true (<=6 times), check frames, fix; 3 final render (start once, give job_id, do not poll loop); 4 analyze_media with full 32-hex id; 5 give Sajib the video link. Checkpoint after each step with file path and job_id.\nNOT in scope: pictures, Bangla text, shipping to main (video HTML lives on dev only).",
- "report": "DONE: en-short-1.html (commit 484ad54 on dev) previewed twice; frames checked by eye: hook, label, red wrong card with strike, green correct card, 5 backgrounds, captions, outro bell+confetti all work. Voice 26.6 s, 8 lines. Final render started: job ed5eaa47375e4983a1a09bbab5924387 (fps 30, render params: engine edge, width 1080, height 1920, music default volume .2, voiceover 8 lines: 'Stop! Bangla speakers make these three mistakes.' / 'Number one. I am agree.' / 'No! Say: I agree.' / 'Number two. Open the light.' / 'No! Say: Turn on the light.' / 'Number three. Discuss about it.' / 'No! Say: Discuss it.' / 'Follow for more English.'). LEFT: wait for it (about 5-10 min), analyze_media, deliver link. NOT VERIFIED: final video, sounds, analyze_media. Gap: render_html top-level rate param rejected as string."
+ "report": "CANCELLED by Sajib 2026-12-15. State at cancel: examples/en-short-1.html on dev (484ad54) kept; final render job ed5eaa47375e4983a1a09bbab5924387 was started and could not be cancelled (no cancel tool loaded), it may finish on its own; result not looked at. Nothing else left to do."
 }
