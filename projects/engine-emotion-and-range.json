@@ -4,7 +4,7 @@
  "goal": "Make the engine able to build ANY kind of video (story, kids, motivational, comedy, explainer, ad, news, English lessons) from just a script plus Claude's brain, with real emotion so the video does not feel robotic. Limit: no direct AI video generation like Sora/Kling; everything else possible. Claude reads the script, decides mood per line (happy, sad, cry, fear, anger, love, humor, suspense) and adds the small details itself.",
  "status": "active",
  "created": "2026-12-15T13:07:17.916Z",
- "updated": "2026-12-15T17:19:31.910Z",
+ "updated": "2026-12-15T17:20:06.474Z",
  "tasks": [
   {
    "id": 1,
@@ -256,7 +256,6 @@
  "next": "Task 13 steps: (1) scripts/sfx_library.py add sigh gasp sad_sting tense_sting room_tone crickets crowd_murmur; (2) cloudflare/htmlspec.ts SFX_NAMES + cloudflare/toolbox-doc.ts line (budget test); (3) test script scripts/test_sfx_emotion.py; (4) CAPABILITIES A14. Then task 14.",
  "last_sha": "d294f8307bcf356f1eca0a143b08be6998189144",
  "log": [
-  "12-15T15:34 auto: commit 7073f9b to dev: task 8: CAPABILITIES A10 line for character types and props (preview 8292768b)",
   "12-15T15:35 task 8 done: CAPABILITIES A10 line (7073f9b), preview 8292768b; CI on 0297e37 in progress at resume",
   "12-15T15:36 task 9 started: reading scripts/fx-characters.js",
   "12-15T15:37 auto: commit 73e57af to dev: task 9: FX.character lip sync from word times, emo tag expressions, look at elem",
@@ -295,7 +294,8 @@
   "12-15T17:06 auto: commit ad40365 to dev: task 13: register 7 new sound names in SFX_NAMES + list_toolbox doc line",
   "12-15T17:07 auto: commit d294f83 to dev: task 13: scripts/test_sfx_emotion.py",
   "12-15T17:19 auto: run_command 0f86d248: pip install numpy -q 2>&1 | tail -1; python scripts/test_sfx_emotion.py 2>&1 | tail -40",
-  "12-15T17:19 task 13: resumed; running test_sfx_emotion.py job 0f86d248; next CAPABILITIES A14 then task 14"
+  "12-15T17:19 task 13: resumed; running test_sfx_emotion.py job 0f86d248; next CAPABILITIES A14 then task 14",
+  "12-15T17:20 auto: commit eb9b842 to dev: task 13: fix crickets length mismatch (off-by-one with bell)"
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest, no filler",
