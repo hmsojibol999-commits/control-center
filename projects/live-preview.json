@@ -4,7 +4,7 @@
  "goal": "Sajib opens ONE separate link in his phone browser (not inside the Claude app) and sees live: (A) the website / HTML animation Claude is building, refreshing by itself, and (B) the engine's job progress plus Claude's progress lines.",
  "status": "active",
  "created": "2026-12-15T04:50:46.860Z",
- "updated": "2026-12-15T05:02:17.589Z",
+ "updated": "2026-12-15T05:02:30.461Z",
  "tasks": [
   {
    "id": 1,
@@ -59,7 +59,8 @@
  "next": "Test locally on a runner (wrangler dev with fake secrets: page 200, wrong token 404, tools/call shows in /events and over WebSocket, bad paths 400). Then give Sajib the link (add live link line to project_resume), then jobs/feed polish and ship (ask first).",
  "last_sha": "0c050a83c6994ebd5b430750f0fa5c5843baa92e",
  "log": [
-  "12-15T05:00 auto: commit 0c050a8 to dev: live-preview: live page (preview, tool-call feed, job progress), LiveHub Durable"
+  "12-15T05:00 auto: commit 0c050a8 to dev: live-preview: live page (preview, tool-call feed, job progress), LiveHub Durable",
+  "12-15T05:02 auto: run_command 48a76095: set -u"
  ],
  "notes": [
   "Sajib wants a SEPARATE link in the phone browser, not inside Claude app.",
