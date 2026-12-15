@@ -4,7 +4,7 @@
  "goal": "Make the engine able to build ANY kind of video (story, kids, motivational, comedy, explainer, ad, news, English lessons) from just a script plus Claude's brain, with real emotion so the video does not feel robotic. Limit: no direct AI video generation like Sora/Kling; everything else possible. Claude reads the script, decides mood per line (happy, sad, cry, fear, anger, love, humor, suspense) and adds the small details itself.",
  "status": "active",
  "created": "2026-12-15T13:07:17.916Z",
- "updated": "2026-12-15T18:45:00.941Z",
+ "updated": "2026-12-15T18:45:57.732Z",
  "tasks": [
   {
    "id": 1,
@@ -144,7 +144,7 @@
   {
    "id": 28,
    "title": "Typography parts: gradient/outline/glow/mask text, typewriter, tracking, highlight, hierarchy as FX options (check FX.kinetic/SplitText first)",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 29,
@@ -268,10 +268,11 @@
   "Task 25 done: one skill genres-explain (documentary, news explainer, data viz, science/tech) b654fd8, SKILL_COUNT 20, check PASS. Pack B and C will be one skill each too (BODY_MAX 2200).",
   "Task 26 done: skill genres-promo (d316715), check PASS, SKILL_COUNT 21.",
   "Task 27 done: skill genres-creative (0cb8a14), check PASS, SKILL_COUNT 22. Skills tasks 23-27 finished; phase 2 visual parts start at 28.",
-  "Task 47 done: live preview removed (fbfa03d). Kept DO class history + migration v3 deleted_classes so deploy stays valid; render_html preview untouched."
+  "Task 47 done: live preview removed (fbfa03d). Kept DO class history + migration v3 deleted_classes so deploy stays valid; render_html preview untouched.",
+  "Task 28 done: FX.type (gradient, outline, track, sheen) + existing typewriter/mark/maskReveal cover typography; no new typewriter/mask built (would duplicate)."
  ],
- "next": "Task 28: commit examples/type-test.html + doc line in cloudflare/toolbox-doc.ts (FX.type), check, then mark 28 done and start 29.",
- "last_sha": "fbfa03d6d8f4ca88b037769ac831a03adec5fb39",
+ "next": "Task 29: motion parts. First repo_search existing (FX.draw, along, counter, progressRing, spring ease exist) and add only missing: animated arrow/connector, callout, timeline. Then test page + doc line.",
+ "last_sha": "896dada1113d01a35baf88ff10580eeb74cdc2c0",
  "log": [
   "12-15T17:19 auto: run_command 0f86d248: pip install numpy -q 2>&1 | tail -1; python scripts/test_sfx_emotion.py 2>&1 | tail -40",
   "12-15T17:19 task 13: resumed; running test_sfx_emotion.py job 0f86d248; next CAPABILITIES A14 then task 14",
@@ -337,5 +338,5 @@
   "Skills: BODY_MAX 2200 per skill body in cloudflare/skills.ts; SKILL_COUNT in src/__tests__/skills.test.ts"
  ],
  "plan": "Goal: engine makes ANY video (story, kids, motivational, comedy, explainer, documentary, ad, news, trailer, 3D, English lessons) from a script + Claude brain, with real emotion, sharp design, good sound, auto QC. No generative video (Sora/Kling) and no photoreal people. ADDITIVE: old engine stays; new parts are doors/windows (GOAL.md), no templates, no JSON video builder.\nMERGED with Sajib's big prompt (2026-12-15, ChatGPT 'Master Engine Upgrade'). Overlap: camera=11, mood music/ducking=12-13, skills=15-18. New work = tasks 21-46.\nCUT OR CHANGED vs the prompt (told to Sajib):\n- Blueprint JSON as a render builder: NO (GOAL.md: no JSON video builder). Storyboard JSON is optional, for planning/QC only (24).\n- New MCP tools: NO new tools (budget.test.ts). Director and single-command flow = skills in list_toolbox + existing render_html (23,41).\n- Photoreal people, generative video, ready 'movie action' scenes: impossible free. SVG people, procedural, stock only.\n- Blender 3D in every job: NO. Three.js in the render page (34); Blender stays on-demand.\n- Separate README/ARCHITECTURE docs: NO duplicates; use CAPABILITIES, HANDOFF, GAPS; add small TESTING.md + .env.example (46).\n- Music: no verified free music source yet; code-made or CC0 with licence check (12). Free music licence NOT verified.\n- Voice emotion limits stay (Chatterbox: no laugh/sigh, no Bangla).\nPHASES (do in this order): \n0 SAFETY: 21 limit-safety v2; 22 audit map PROMPT_MAP.md (A done / B improve / C add; do not rebuild A).\n1 WORLD+CAMERA: 10, 11.\n2 VISUAL PARTS: 28 typography, 29 motion, 30 diagram/infographic, 31 effects, 32 transitions chooser, 33 design tokens + contrast/safe-area check, 34 Three.js 3D.\n3 AUDIO: 35 word timestamps to FX, 12 mood music, 13 ducking+ambience+sfx, 14 grade/slow-mo, 36 sound design pack, 37 audio QC.\n4 ASSETS: 38 asset manifest (source, licence, hash, fallback).\n5 DIRECTOR+SKILLS: 23 director skill, 24 storyboard JSON validator, 25-27 genre skill packs, 15 script-direction, 16 emotion-craft, 17 genre skills (english-shorts = one genre), 18 update video-workflow/video-qa.\n6 QC: 39 video QC (black/frozen frames, overflow, contact sheet), 40 script coverage + placeholder check.\n7 ORCHESTRATION: 41 make-video single-command skill with stage progress, retry limit 2; 42 job safety (duplicate guard, fps/size fallback report); 43 security review (untrusted HTML/URL/path, size limits); 44 16:9 and 1:1 at 30/60 fps.\n8 CLOSE: 45 tests incl. backward compat (old examples still render); 46 docs (CAPABILITIES, HANDOFF, GAPS, TESTING.md, .env.example, Termux notes); then 19 acceptance (30 s emotional story, plus one non-English-lesson genre; render only with Sajib's yes); then 20 final check, ask Sajib, ONE ship.\nEach part = one FX/option, one doc line, one real test. Free licences only. Check existing FX (lineChart, pie, parallax, snow, fire, smoke, kinetic, transition, morph, character, bubble) BEFORE building: extend, do not duplicate.\nRULES: dev only; check before ship; ship only with Sajib's yes; no final render without his yes; previews only when needed; checkpoint per chunk and BEFORE each task as 'doing' with exact files and next step; 'not verified' honestly; one GAPS/WEAK_POINTS line when needed. Project stays status planning until Sajib says shuru.",
- "report": "DONE: 1-18, 21-27, 47 on dev (check PASS at fbfa03d, 66 tests). LEFT: 19, 20, 28-46 (28 in progress: FX.type gradient/outline/track/sheen committed). VERIFIED: check PASS; wrangler dry-run OK after live removal. NOT VERIFIED: real deploy of migration v3 (happens at ship); skills by use in real video; mood looks by taste; voice by ear; lip sync; camera by eye; music/sfx by ear; ducking in real render. No ship."
+ "report": "DONE: 1-18, 21-28, 47 on dev (check PASS at 896dada). LEFT: 19, 20, 29-46. VERIFIED: check PASS (typecheck, build, tests); FX.type unit test. NOT VERIFIED: examples/type-test.html by eye or preview; real deploy of migration v3 (at ship); skills by use; mood looks by taste; voice by ear; lip sync; camera by eye; music/sfx by ear; ducking in real render. No ship."
 }
