@@ -4,7 +4,7 @@
  "goal": "Make the engine able to build ANY kind of video (story, kids, motivational, comedy, explainer, ad, news, English lessons) from just a script plus Claude's brain, with real emotion so the video does not feel robotic. Limit: no direct AI video generation like Sora/Kling; everything else possible. Claude reads the script, decides mood per line (happy, sad, cry, fear, anger, love, humor, suspense) and adds the small details itself.",
  "status": "active",
  "created": "2026-12-15T13:07:17.916Z",
- "updated": "2026-12-15T17:45:29.631Z",
+ "updated": "2026-12-15T17:45:50.384Z",
  "tasks": [
   {
    "id": 1,
@@ -262,7 +262,6 @@
  "next": "Task 23: skill 'director' in cloudflare/skills.ts (script to storyboard checklist: scenes, timing, mood, assets, sfx, music, transitions, CTA; different treatment per script type; points to script-direction, genres-*, motion-design); SKILL_COUNT 19; check; commit.",
  "last_sha": "af2d9a61adf80344f92f7fbcc972f91b29b5e0db",
  "log": [
-  "12-15T16:47 auto: commit b978775 to dev: WIP: task 11: FX.cam camera (handheld, emotional push-in moments, pan, depth lay",
   "12-15T16:47 auto: commit 9483474 to dev: task 11: unit test for FX.cam (pure, hold/back, no jumps, handheld limits, depth",
   "12-15T16:48 task 11: fx-camera.js b978775 + unit test 9483474 (check PASS). Next: examples/camera-test.html, skill line in world, preview.",
   "12-15T16:48 auto: commit 8d8ca06 to dev: task 11: examples/camera-test.html (6 camera cells)",
@@ -301,7 +300,8 @@
   "12-15T17:43 auto: commit 6dc1f64 to dev: task 17: skills genres-story (kids, comedy, motivational) and genres-info (expla",
   "12-15T17:44 task 17 committed 6dc1f64, check PASS (SKILL_COUNT 18)",
   "12-15T17:44 auto: commit af2d9a6 to dev: task 18: video-workflow and video-qa get the emotion steps and checklist",
-  "12-15T17:45 task 18 committed af2d9a6, check PASS"
+  "12-15T17:45 task 18 committed af2d9a6, check PASS",
+  "12-15T17:45 auto: commit ae19d9b to dev: task 23: skill director (script to storyboard checklist), SKILL_COUNT 19"
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest, no filler",
