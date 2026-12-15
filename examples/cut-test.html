@@ -17,9 +17,11 @@ const DURATION = 10;
 const S = [1, 2, 3, 4, 5, 6].map((i) => document.getElementById('s' + i));
 const K = [{ kind: 'circle', x: 540, y: 960 }, { kind: 'push', dir: 'left' }, { kind: 'zoom' }, { kind: 'flash' }, { kind: 'glitch' }];
 function seek(t) {
-  // scene i -> i+1 at 1+2*i, so every cut is 0.8 s with 1.2 s rest
-  for (let i = 0; i < 5; i++) FX.cut(S[i], S[i + 1], t, { ...K[i], at: 1 + i * 1.8, dur: 0.8 });
-  S.forEach((el, i) => { el.style.zIndex = i + 1; });
+  // one cut is active at a time: hide every scene, then let FX.cut show its pair (a scene is a and b of neighbours, so never run two cuts)
+  const i = Math.max(-1, Math.min(4, Math.floor((t - 1) / 1.8)));
+  S.forEach((el, j) => { el.style.zIndex = j + 1; el.style.visibility = 'hidden'; el.style.transform = ''; el.style.filter = ''; el.style.clipPath = ''; el.style.opacity = 1; });
+  if (i < 0) { S[0].style.visibility = 'visible'; return; }
+  FX.cut(S[i], S[i + 1], t, { ...K[i], at: 1 + i * 1.8, dur: 0.8 });
 }
 seek(0);
 </script></body></html>
