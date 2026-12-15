@@ -2,19 +2,19 @@
  "slug": "english-shorts-style-upgrade",
  "name": "english-shorts-style-upgrade",
  "goal": "Make the English Shorts series (Ep01 discuss-about remake, then Ep02+) more attractive: more people/cartoon characters in every example, sharper visuals, more motion. User Sajib said Ep01 was impressive (the cartoon characters and examples were loved) but wants it better.",
- "status": "planning",
+ "status": "active",
  "created": "2026-12-15T10:01:42.325Z",
- "updated": "2026-12-15T10:02:00.498Z",
+ "updated": "2026-12-15T11:49:27.595Z",
  "tasks": [
   {
    "id": 1,
    "title": "Ask Sajib which to do first: remake Ep01, Ep02, or both (Ep01 first then Ep02) - he said he will remake later, details saved here",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": 2,
    "title": "Find better character images (people talking, 2 people, meeting) and test cutouts",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": 3,
@@ -37,12 +37,22 @@
    "status": "todo"
   }
  ],
- "decisions": [],
- "next": "Agree the plan with the user, then checkpoint status active",
- "last_sha": "5e6f48d8ab5112f5f5ef29932fd9a9ca362fa78f",
+ "decisions": [
+  "Ep01 first (Ep02 later). People = SVG FX.character, bubbles = FX.bubble (from engine-detail-upgrade), not AI images."
+ ],
+ "next": "Read examples/en-short-ep01-discuss-about.html + list_toolbox skills english-shorts and characters, then write v2 (task 3).",
+ "last_sha": "2cd9bb5d6698b6e55536d0b3414908afa148ba09",
  "log": [
   "12-15T10:02 auto: commit 3b1b231 to dev: WAITING.md: add english-shorts-style-upgrade (Sajib's feedback and plan for the "
  ],
- "notes": [],
- "plan": "WHAT: Remake Ep01 (examples/en-short-ep01-discuss-about.html) in an upgraded style, then use the same style for Ep02 and later episodes. WHY: Sajib's feedback: characters/examples were great; showing people in the examples makes the video more attractive; wants it sharper and more advanced. HOW: (1) People in every example: the rule scene gets 2 people talking, wrong sentence shown in one person's speech bubble with red X, right sentence in the other's with green tick; the quiz and answer scenes keep the characters. (2) Sharper: pick higher-quality character images with clean cutouts (assets .png, cutout true), bigger and bolder text, keep 1080x1920. (3) More motion: characters slide in, speech bubbles type in word by word, red X / green tick pop, confetti on the right answer. Keep what worked: dark ink style, red/green, Space Grotesk + Inter, 7 scenes, ~54 s, music_volume 0.2, chatterbox voice with per-line rate -5. Voiceover text of Ep01 v1 is cached; changing any line means a new voice generation (slow), so keep the text unless needed. Upload caption format: title with #shorts plus description with example, rule, quick test, hashtags."
+ "notes": [
+  "Sajib writes Bangla in Latin letters; reply short Bangla; says 'chalao' to continue",
+  "Sajib said 'shuru' 2026-12-15: project active; he told me to do what I think best and finish",
+  "Ep01 first, Ep02 later",
+  "Keep v1 file; make v2 as new file",
+  "Keep voice text unchanged (cached); render at 30 fps is enough",
+  "FX.character in scripts/fx-characters.js, FX.bubble in scripts/fx-bubble.js; example examples/characters-test.html",
+  "Ask Sajib before ship"
+ ],
+ "plan": "Goal: remake Ep01 (examples/en-short-ep01-discuss-about.html) as v2 in the upgraded style, then reuse for Ep02+. Sajib loved the cartoon characters/examples; wants sharper, more advanced, attractive people in examples.\nUPDATE 2026-12-15: engine-detail-upgrade is shipped (900bf00). Now available: FX.character (SVG people, poses/expressions, sharp at 1080x1920), FX.bubble (word-by-word typing bubble with red X / green tick), skills english-shorts + characters in list_toolbox, preview motion scan, 30 fps is enough (60 fps ~18% slower, +22% size, no visible gain).\nHOW: v2 file examples/en-short-ep01-v2.html (keep v1). Rule scene: 2 people, wrong sentence in one bubble with red X, right in the other with green tick (as characters-test.html). Quiz + answer scenes keep characters; confetti on right answer; slide-ins; bigger bolder text. Keep: dark ink style, red/green, Space Grotesk + Inter, 7 scenes, ~54 s, 1080x1920, music_volume 0.2, chatterbox rate -5. Keep voiceover text unchanged (v1 voice is cached; new text = slow new voice). Test: preview (motion scan + frame sheet, look by eye), then final render, analyze_media, deliver video + caption (title with #shorts, description with example, rule, quick test, hashtags). Work on dev. Ep01 v1 final job c4de836d387b4782ab2b5ca149bacf0a."
 }
