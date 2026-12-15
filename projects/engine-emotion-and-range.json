@@ -4,7 +4,7 @@
  "goal": "Make the engine able to build ANY kind of video (story, kids, motivational, comedy, explainer, ad, news, English lessons) from just a script plus Claude's brain, with real emotion so the video does not feel robotic. Limit: no direct AI video generation like Sora/Kling; everything else possible. Claude reads the script, decides mood per line (happy, sad, cry, fear, anger, love, humor, suspense) and adds the small details itself.",
  "status": "active",
  "created": "2026-12-15T13:07:17.916Z",
- "updated": "2026-12-15T13:56:58.694Z",
+ "updated": "2026-12-15T13:57:45.632Z",
  "tasks": [
   {
    "id": 1,
@@ -136,7 +136,8 @@
   "12-15T13:53 auto: run_command 60ffe920: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null",
   "12-15T13:53 Task 4 re-test running: job 60ffe920 (scripts/test_speakers_live.py, ace3518)",
   "12-15T13:54 auto: run_command 738cff5f: pip install -q \"edge-tts>=7.2\" numpy",
-  "12-15T13:55 auto: run_command facbbde3: pip install -q \"edge-tts>=7.2\" numpy"
+  "12-15T13:55 auto: run_command facbbde3: pip install -q \"edge-tts>=7.2\" numpy",
+  "12-15T13:57 auto: commit 7ee1633 to dev: GAPS: Chatterbox emotion limits"
  ],
  "notes": [
   "Sajib writes Bangla in Latin letters; reply short simple Bangla",
