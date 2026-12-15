@@ -4,7 +4,7 @@
  "goal": "Make the engine able to build ANY kind of video (story, kids, motivational, comedy, explainer, ad, news, English lessons) from just a script plus Claude's brain, with real emotion so the video does not feel robotic. Limit: no direct AI video generation like Sora/Kling; everything else possible. Claude reads the script, decides mood per line (happy, sad, cry, fear, anger, love, humor, suspense) and adds the small details itself.",
  "status": "active",
  "created": "2026-12-15T13:07:17.916Z",
- "updated": "2026-12-15T16:32:23.402Z",
+ "updated": "2026-12-15T16:32:30.979Z",
  "tasks": [
   {
    "id": 1,
@@ -253,7 +253,6 @@
  "next": "Task 10: render_html preview of examples/world-test.html (engine_ref dev), look at frames, fix bugs, then CAPABILITIES A11 line + mark done.",
  "last_sha": "ac844884587c8119233eb0fe2619180560395807",
  "log": [
-  "12-15T13:57 auto: commit 7ee1633 to dev: GAPS: Chatterbox emotion limits",
   "12-15T13:58 auto: commit 8d669ee to dev: task 6: voice movement measure (pitch range, sentence pitch/loudness spread, fla",
   "12-15T13:59 auto: commit f1830a8 to dev: task 6: calibration test script neutral vs emotional",
   "12-15T14:36 Verified f1830a8 (check PASS). Running scripts/test_flatness_live.py (calibration neutral vs emotional) via run_command.",
@@ -292,7 +291,8 @@
   "12-15T16:26 task 22 done 60779fc; starting task 10 (new file scripts/fx-world.js planned)",
   "12-15T16:30 auto: commit 8098009 to dev: task 10: FX.world SVG places + weather (scripts/fx-world.js), examples/world-tes",
   "12-15T16:31 auto: commit ac84488 to dev: task 10: world skill (14 skills), characters skill back under limit",
-  "12-15T16:32 task 10: code ac84488 (scripts/fx-world.js, examples/world-test.html, skill world, SKILL_COUNT 14), check PASS; preview not yet run"
+  "12-15T16:32 task 10: code ac84488 (scripts/fx-world.js, examples/world-test.html, skill world, SKILL_COUNT 14), check PASS; preview not yet run",
+  "12-15T16:32 auto: render_html job 2dea15bb279c445f8e454331ab312a31 (preview)"
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest, no filler",
