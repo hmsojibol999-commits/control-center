@@ -4,7 +4,7 @@
  "goal": "Make the engine able to build ANY kind of video (story, kids, motivational, comedy, explainer, ad, news, English lessons) from just a script plus Claude's brain, with real emotion so the video does not feel robotic. Limit: no direct AI video generation like Sora/Kling; everything else possible. Claude reads the script, decides mood per line (happy, sad, cry, fear, anger, love, humor, suspense) and adds the small details itself.",
  "status": "active",
  "created": "2026-12-15T13:07:17.916Z",
- "updated": "2026-12-15T15:34:59.505Z",
+ "updated": "2026-12-15T15:35:38.835Z",
  "tasks": [
   {
    "id": 1,
@@ -44,7 +44,7 @@
   {
    "id": 8,
    "title": "Characters: child and elder types, small props (phone, book, bag, cup, laptop); test page and sharpness check",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 9,
@@ -116,10 +116,9 @@
   "Task 6: flat flag = range<10 st AND sentence-pitch spread<1.0 st AND loudness spread<2 dB. Set from one calibration run (Chatterbox EN range 14-17 st; edge Bangla neutral 9.1, emotional 9.3). Few takes: UNSURE. Not judged by ear.",
   "Task 7 done: 12 expressions + 17 poses all drawn (job 071288dd, by eye small size). Test page fixed to 5x6 grid (bee79f5)."
  ],
- "next": "Task 8: look at preview job 8a4fcdcabe7a417b9e30216eed9d2a4d (examples/characters-types-test.html: age child/elder, glasses, props). Fix what looks wrong, add CAPABILITIES A10 line, mark 8 done. Then task 9.",
- "last_sha": "0297e37b051d55fe4f071c9aea62ce5365ce8fe8",
+ "next": "Task 9: lip sync from word times, eye look between people, expression driven by the emotion tag (FX.character). Optional first: make phone and cup props bigger (small at sheet size, unsure).",
+ "last_sha": "7073f9b152f37abd7264c33787ad3ddde227624a",
  "log": [
-  "12-15T13:23 auto: commit f7c3755 to dev: task 3: natural voice details: gap after a sentence shaped by its ending plus se",
   "12-15T13:24 auto: run_command 9f28085a: set -e",
   "12-15T13:25 Task 3 code committed f7c3755 (check PASS). Real model test running: run_command job 9f28085ae580439598cb5ddf41445369 (tags [laugh]/[sigh] + Bangla list).",
   "12-15T13:41 Task 3 closed; GAPS line pending",
@@ -158,7 +157,8 @@
   "12-15T15:27 auto: render_html job 8a4fcdcabe7a417b9e30216eed9d2a4d (preview)",
   "12-15T15:27 task 8 code committed 0297e37, preview job pending",
   "12-15T15:30 auto: render_html job 8292768b940f442b808681717d003b77 (preview)",
-  "12-15T15:34 auto: commit 7073f9b to dev: task 8: CAPABILITIES A10 line for character types and props (preview 8292768b)"
+  "12-15T15:34 auto: commit 7073f9b to dev: task 8: CAPABILITIES A10 line for character types and props (preview 8292768b)",
+  "12-15T15:35 task 8 done: CAPABILITIES A10 line (7073f9b), preview 8292768b; CI on 0297e37 in progress at resume"
  ],
  "notes": [
   "Sajib writes Bangla in Latin letters; reply short simple Bangla",
@@ -175,5 +175,5 @@
   "screenshot tool cannot run pages that need FX (no engine inject): use render_html preview with engine_ref dev"
  ],
  "plan": "WHY: Sajib wants the engine general (not only English learning), emotional, not robotic. Claude must understand the script alone and choose voice mood, faces, colours, music, camera and pace.\nFOUND TODAY (read in repo 2026-12-15): voice (voice_chatterbox.py) has only 5 roles hook/teach/example/calm/cta (exaggeration + cfg numbers), role picked by a simple guess, English only; Bangla uses edge voices (robotic risk); no emotion like sad/angry/whisper/excited; no breath or laugh; one voice per line option exists. Characters: 4 people (boy girl man woman), 5 expressions, 9 poses, no cry/laugh/scared/love, no walk/run/sit, no props, no places. No mood music and no auto ducking in render_html (only default music or a URL). No script-direction skill. analyze_media measures pitch/pace but has no robotic/flatness check. 13 skills, one is English-only.\nMAIN IDEA (GOAL.md): doors and windows, not templates. Every new part = one FX/option, one doc line, one real test. Free licences only.\nPHASES:\nA VOICE EMOTION (most impact): per-line emotion (validated on server, not an enum; budget test) mapped to exaggeration, cfg, pace, pauses; natural details (micro-pauses, sentence pace); distinct voices for dialogue; Bangla options; breath/laugh only if the model really supports it (not verified); a robotic check in analyze_media (pitch range, pace variety per line) measured on Ep01 v1 as baseline.\nB CHARACTER ACTING: more expressions (cry, laugh, scared, love, tired, proud, shy), poses (walk, run, sit, clap, jump, hug, thumbs up, facepalm), child and elder types, small props, lip sync from word times, eye look between people, expression from the emotion tag.\nC WORLD: SVG environments (room, classroom, street, office, park, night, rain, sunrise) and weather/particles; cinematic camera (push-in at the emotional moment, parallax layers, handheld feel).\nD SOUND: mood music (free licence or made by code) for happy, sad, tense, epic, calm, funny, romantic; automatic ducking under the voice; ambience; emotion sfx (sigh, gasp, heartbeat, sting). Check licences.\nE SKILLS: script-direction (script to emotion map per line: emotion, intensity, pace, pause, pose, music mood, camera, sfx, colour), emotion-craft (how to show each feeling with voice+face+colour+music+camera+pace), genre notes (kids story, motivational, comedy skit, explainer/documentary, ad, news), update video-workflow and video-qa; english-shorts becomes one genre.\nF ACCEPTANCE: one ~30 s emotional story from a plain script; ONLY rendered with Sajib's yes; analyze_media measures, Sajib's ear and eye decide.\nHONEST LIMITS: voice emotion depends on the free model (crying/laughing not verified); AI pictures cannot keep a face (SVG people instead); no photoreal people; I cannot hear, only measure.\nRULES: work on dev, check before ship, ask Sajib before ship, test with real runs and write 'not verified' honestly, one GAPS/WEAK_POINTS line when needed, checkpoint per chunk. No final video render unless Sajib says make the video; previews/tests only when needed and say why. Related waiting project: voice-research (own voice), keep separate. Paused project english-shorts-style-upgrade resumes after this (uses these upgrades).",
- "report": "DONE: 1-7. Verified by measure: tasks 4, 5, 6. Task 7 verified by eye at small size (preview job 071288dd, 29 figures). NOT VERIFIED: voice by ear; flat limit rests on few takes (unsure); fine details at full size and walk/run/jump as motion. LEFT: 8-20 (types+props, lip sync, world, camera, sound, skills, acceptance)."
+ "report": "DONE: 1-8. Verified by measure: tasks 4, 5, 6. Tasks 7 and 8 verified by eye at small size (previews 071288dd, 8292768b: figures drawn, in frame, no flash). NOT VERIFIED: voice by ear; flat limit rests on few takes (unsure); fine details at full size; walk/run/jump as motion; phone and cup props look very small (unsure). LEFT: 9-20 (lip sync/eyes/emotion link, world, camera, sound, skills, acceptance)."
 }
