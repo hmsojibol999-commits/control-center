@@ -10,6 +10,7 @@ A bad call stops with 'gl_join error: ...'.
 """
 import argparse
 import json
+import os
 import pathlib
 import subprocess
 import sys
