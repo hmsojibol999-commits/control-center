@@ -21,6 +21,17 @@ assert cb.sentence_tempo(0, 1) == 1.0
 assert cb.sentence_tempo(0, 3) == 1.0
 assert cb.sentence_tempo(2, 3) == 0.96
 assert cb.CACHE_VERSION == "v6"
+import voice_edge as ve
+assert ve.edge_settings({"text": "x"}, "bn-BD-NabanitaNeural", 0) == ("bn-BD-NabanitaNeural", 0, 0, 0)
+assert ve.edge_settings({"speaker": "man"}, "bn-BD-NabanitaNeural", 0)[0] == "bn-BD-PradeepNeural"
+assert ve.edge_settings({"speaker": "woman"}, "en-US-AriaNeural", 0)[0] == "en-US-JennyNeural"
+assert ve.edge_settings({"speaker": "man", "voice": "en-GB-RyanNeural"}, "en-US-AriaNeural", 0)[0] == "en-GB-RyanNeural"
+_sad, _hap = ve.edge_settings({"style": "sad"}, "x", 0), ve.edge_settings({"style": "happy"}, "x", 0)
+assert _sad[1] < 0 < _hap[1] and _sad[2] < 0 < _hap[2] and _sad[3] < 0
+assert ve.edge_settings({"style": "sad:1.5"}, "x", 0)[1] < _sad[1]
+assert ve.edge_settings({"style": "hook"}, "x", 10) == ("x", 10, 0, 0)
+assert ve.edge_settings({"style": "tired"}, "x", -45)[1] == -50
+assert ve.edge_settings({"speaker": "boy"}, "x", 0)[2] > 0 > ve.edge_settings({"speaker": "old_man"}, "x", 0)[2]
 assert cb.split_role("sad:1.2@boy") == ("sad:1.2", "boy")
 assert cb.split_role("sad@robot") == ("sad", "")
 assert cb.split_role("sad") == ("sad", "")

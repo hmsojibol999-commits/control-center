@@ -103,12 +103,13 @@ def probe(path):
         ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)]))
 
 
-async def tts(text, voice, rate, path):
+async def tts(text, voice, rate, path, pitch=0, volume=0):
     """Save speech to path and return word timings in seconds."""
     import edge_tts
     for attempt in range(3):
         try:
-            speaker = edge_tts.Communicate(text, voice, rate=f"{rate:+d}%", boundary="WordBoundary")
+            speaker = edge_tts.Communicate(text, voice, rate=f"{rate:+d}%", volume=f"{volume:+d}%",
+                                           pitch=f"{pitch:+d}Hz", boundary="WordBoundary")
             words = []
             with open(path, "wb") as out:
                 async for chunk in speaker.stream():
@@ -166,14 +167,18 @@ def make_voice(lines, voice, rate, engine="chatterbox", prepared=None):
         else:
             path = OUT / f"voice{i:03d}.mp3"
             line_rate = line.get("rate")
-            words = asyncio.run(tts(line["text"], line.get("voice") or voice,
-                                    int(rate if line_rate is None else line_rate), path))
+            from voice_edge import edge_settings
+            e_voice, e_rate, e_pitch, e_volume = edge_settings(
+                line, voice, int(rate if line_rate is None else line_rate))
+            words = asyncio.run(tts(line["text"], e_voice, e_rate, path, e_pitch, e_volume))
         length = probe(path)
         default_pause = 0.55 if i in ready else 0.35
-        if i in ready and line.get("style"):  # an emotion sets its own pause before the line
+        style = line.get("style")
+        if style:  # an emotion sets its own pause before the line
             try:
                 import voice_chatterbox as cb
-                default_pause = cb.settings(line["style"])[4]
+                if i in ready or cb.split_role(style)[0].partition(":")[0] in cb.EMOTIONS:
+                    default_pause = cb.settings(style)[4]
             except Exception:
                 pass
         pause = line.get("pause", default_pause)
