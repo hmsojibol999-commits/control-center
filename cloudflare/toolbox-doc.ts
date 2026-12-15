@@ -43,6 +43,7 @@ alert-scifi: alarm siren warning hum drone laser laser_charge zap beam engine hy
 nature: wind rain thunder waves crackle drip splash bubbles bubble
 object: knock door_close footstep footsteps stomp thud clap snap ticktock bell gong coin cash sparkle chime harp pluck page write stamp crumple glass explosion
 music-sport-game: drumroll crash kick snare hat tom applause cheer air_horn buzzer whistle ball_bounce net levelup fail tada ding_dong swell pad tension riser_long
+emotion-ambience: sigh gasp sad_sting tense_sting room_tone crickets crowd_murmur (ambience ~3 s: repeat every 2.6 s, vol .08-.15; heartbeat/stinger/wind/rain also work)
 Sound design: layer two sounds for big moments (impact + whoosh_fast together, or riser_long then boom); volume .15-.4 for one-shots and .08-.2 for ambience (wind rain hum drone engine pad); never more than 3 sounds at the same instant; leave a short silence before a big hit; match the sound to the motion (counter = counter or tick, alert = alarm or warning, scan = scan or ping, glitch = glitch + static, sports = air_horn buzzer whistle cheer applause). An unknown name is skipped and listed in the render report.
 
 GSAP: build one paused timeline at load, then in seek call tl.seek(t, false).
