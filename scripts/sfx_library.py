@@ -741,6 +741,54 @@ def _():
                   (0, unit(filt(white(3.0, 76), 400, 6000)) * np.linspace(0, 0.8, n) ** 2)])
 
 
+# ---- emotion and ambience (task 13) -----------------------------------------------------------
+@sound("sigh", 0.25)
+def _():
+    env = bell(1.5, 0.22) ** 1.3
+    breath = unit(filt(white(1.5, 101), 350, 2600))
+    return (breath * 0.9 + 0.12 * sweep(240, 150, 1.5, 0, 0.05)) * env
+
+
+@sound("gasp", 0.3)
+def _():
+    env = bell(0.55, 0.18) ** 0.8
+    return (unit(filt(white(0.55, 102), 700, 5500)) + 0.1 * sweep(300, 500, 0.55, 0, 0.02)) * env
+
+
+@sound("sad_sting", 0.4)
+def _():
+    h = ((1, 1), (2, 0.3))
+    return place([(0, hits(440, 1.6, 2.2, h)), (0.45, hits(349.2, 1.6, 2.2, h)),
+                  (0.95, hits(293.7, 2.0, 1.8, h)), (0.95, hits(233, 2.0, 1.8) * 0.5)])
+
+
+@sound("tense_sting", 0.45)
+def _():
+    return mixs(sweep(90, 60, 1.8, 1.5, 0.002) * 0.9, sine(220, 1.8, 2.2) * 0.5, sine(233, 1.8, 2.2) * 0.5,
+                burst(0.3, 2000, 8000, 12, 103) * 0.4)
+
+
+@sound("room_tone", 0.12)
+def _():
+    return (unit(filt(white(3.0, 104), 80, 500)) * 0.8 + 0.25 * sine(50, 3.0)) * bell(3.0, 0.5) ** 0.4
+
+
+@sound("crickets", 0.12)
+def _():
+    parts = [(k * 0.37 + j * 0.035, sine(4300 + 120 * (k % 3), 0.025, 90) * 0.8) for k in range(8) for j in range(3)]
+    parts += [(k * 0.43 + 0.17 + j * 0.04, sine(5100, 0.025, 90) * 0.5) for k in range(6) for j in range(2)]
+    x = place(parts)
+    return x * bell(len(x) / SR, 0.5) ** 0.3
+
+
+@sound("crowd_murmur", 0.18)
+def _():
+    n = max(1, int(3.2 * SR))
+    r = np.random.default_rng(105).random(int(3.2 * 10) + 2)
+    am = 0.6 + 0.4 * np.interp(np.linspace(0, len(r) - 1, n), np.arange(len(r)), r)
+    return unit(filt(white(3.2, 105), 180, 2200)) * am * bell(3.2, 0.5) ** 0.5
+
+
 # ---- public API --------------------------------------------------------------------------------
 def _finish(x, peak):
     x = np.nan_to_num(np.asarray(x, dtype=float)).copy()
