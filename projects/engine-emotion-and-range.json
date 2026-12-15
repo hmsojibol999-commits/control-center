@@ -4,7 +4,7 @@
  "goal": "Make the engine able to build ANY kind of video (story, kids, motivational, comedy, explainer, ad, news, English lessons) from just a script plus Claude's brain, with real emotion so the video does not feel robotic. Limit: no direct AI video generation like Sora/Kling; everything else possible. Claude reads the script, decides mood per line (happy, sad, cry, fear, anger, love, humor, suspense) and adds the small details itself.",
  "status": "active",
  "created": "2026-12-15T13:07:17.916Z",
- "updated": "2026-12-15T18:28:58.363Z",
+ "updated": "2026-12-15T18:29:18.399Z",
  "tasks": [
   {
    "id": 1,
@@ -267,7 +267,6 @@
  "next": "Task 28 typography: repo_search FX.kinetic, FX.reveal, SplitText in scripts/toolbox.js first; list what exists (gradient/outline/glow/mask text, typewriter, tracking, highlight); add only missing ones as small FX options in a new scripts/fx-type.js + test page examples/type-test.html + doc line.",
  "last_sha": "0cb8a14fa35389bf0d648483095b3e2f131367d7",
  "log": [
-  "12-15T17:03 auto: run_command a46b1a4a: pip install numpy -q 2>&1 | tail -1; python scripts/test_mood_music.py 2>&1 | tail -40",
   "12-15T17:03 auto: commit 2db2a2b to dev: task 12: CAPABILITIES A13 mood music (test job a46b1a4a all PASS)",
   "12-15T17:05 task 13 doing: ducking already in render_html (lines 395/405); adding 7 sounds",
   "12-15T17:06 auto: commit 4e37083 to dev: task 13: 7 emotion/ambience sounds in sfx_library.py (sigh gasp sad_sting tense_",
@@ -306,7 +305,8 @@
   "12-15T18:22 auto: run_command 28df322d: python - <<'EOF'",
   "12-15T18:25 auto: commit 01a4b18 to dev: task 27: skill genres-creative (gaming/anime/fantasy, motivational variants, bus",
   "12-15T18:26 auto: commit 0cb8a14 to dev: task 27: shorten genres-creative body under BODY_MAX",
-  "12-15T18:28 auto: commit 74ae292 to dev: task 28 step 1: scripts/fx-type.js (FX.type: gradient, outline, track, sheen)"
+  "12-15T18:28 auto: commit 74ae292 to dev: task 28 step 1: scripts/fx-type.js (FX.type: gradient, outline, track, sheen)",
+  "12-15T18:29 auto: commit 8889201 to dev: task 28 step 2: unit test for FX.type"
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest, no filler",
