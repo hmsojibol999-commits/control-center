@@ -46,12 +46,13 @@
   function arm(p, side, c) {
     const x = side < 0 ? 140 : 260;
     return `<g id="${p}${side < 0 ? "L" : "R"}u" transform="translate(${x} 305)">
-      <rect x="-14" y="0" width="28" height="98" rx="14" fill="${c.skin}"/>
+      <rect x="-17" y="0" width="34" height="98" rx="17" fill="${c.skin}"/>
       <g id="${p}${side < 0 ? "L" : "R"}f" transform="translate(0 90)">
-        <rect x="-14" y="-6" width="28" height="88" rx="14" fill="${c.skin}"/>
-        <circle cx="0" cy="86" r="17" fill="${c.skin}"/>
+        <rect x="-16" y="-6" width="32" height="88" rx="16" fill="${c.skin}"/>
+        <circle cx="0" cy="86" r="20" fill="${c.skin}"/>
       </g>
-      <rect x="-20" y="-16" width="40" height="64" rx="18" fill="${c.shirt}"/>
+      <rect x="-21" y="-10" width="42" height="58" rx="19" fill="${c.shirt}"/>
+      <rect x="-21" y="40" width="42" height="8" rx="4" fill="#000" opacity="0.14"/>
     </g>`;
   }
   function build(p, c) {
@@ -65,6 +66,7 @@
       <g id="${p}body">
         <rect x="183" y="236" width="34" height="62" rx="12" fill="${c.skin}"/>
         <path d="M135 300 Q135 278 165 276 L235 276 Q265 278 265 300 L270 500 Q270 516 254 516 L146 516 Q130 516 130 500 Z" fill="${c.shirt}"/>
+        <path d="M200 276 L235 276 Q265 278 265 300 L270 500 Q270 516 254 516 L200 516 Z" fill="#000" opacity="0.09"/>
         <path d="M180 276 L200 306 L220 276 Z" fill="${c.skin}"/>
         <g id="${p}head">
           ${hairBack(c.hairStyle, c.hair)}
@@ -154,7 +156,7 @@
     // idle life: breathing + head bob
     const br = 1 + 0.008 * Math.sin(t * 2.4);
     m.body.setAttribute("transform", `translate(200 516) scale(${br.toFixed(4)}) translate(-200 -516)`);
-    m.head.setAttribute("transform", `translate(0 ${(Math.sin(t * 2.4) * 1.6).toFixed(2)}) rotate(${(Math.sin(t * 1.3) * 1.2).toFixed(2)} 200 260)`);
+    m.head.setAttribute("transform", `translate(0 ${(Math.sin(t * 2.4) * 1.6).toFixed(2)}) rotate(${(Math.sin(t * 1.3) * 1.2).toFixed(2)} 200 260) translate(200 276) scale(1.2) translate(-200 -276)`);
 
     // pop-in + flip
     const k = pop > 0 ? clamp((t - at) / pop, 0, 1) : 1, sc = pop > 0 ? back(k) : 1;
