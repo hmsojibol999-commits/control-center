@@ -1,0 +1,46 @@
+{
+ "slug": "english-short-1",
+ "name": "english-short-1",
+ "goal": "One English-learning short video, 9:16 (1080x1920), English voice-over, text only (no pictures). Sajib only downloads the final video; any agent can continue from the saved files and checkpoints if a session limit hits.",
+ "status": "planning",
+ "created": "2026-12-15T06:04:09.224Z",
+ "updated": "2026-12-15T06:04:09.224Z",
+ "tasks": [
+  {
+   "id": 1,
+   "title": "Write examples/en-short-1.html (9:16, VOICE-timed) and commit to dev",
+   "status": "todo"
+  },
+  {
+   "id": 2,
+   "title": "Preview render (preview:true), check frames, fix",
+   "status": "todo"
+  },
+  {
+   "id": 3,
+   "title": "Final render (preview:false), give job_id",
+   "status": "todo"
+  },
+  {
+   "id": 4,
+   "title": "analyze_media with full job_id",
+   "status": "todo"
+  },
+  {
+   "id": 5,
+   "title": "Deliver video link to Sajib",
+   "status": "todo"
+  }
+ ],
+ "decisions": [],
+ "next": "Agree the plan with the user, then checkpoint status active",
+ "last_sha": "64895237a38184b3df643bdbe4c18e970c603b62",
+ "log": [],
+ "notes": [
+  "Sajib (Bangla, phone) asked 2026-12-15: make ONE English-learning short video 9:16; read the skills first; he will do nothing else, only download the video.",
+  "If the session limit ends mid-build, a new agent must continue from the saved files and checkpoints (file examples/en-short-1.html on dev, job_ids in checkpoint notes).",
+  "Topic chosen by Claude (Sajib gave none): 3 common mistakes of Bangla speakers (I am agree / Open the light / Discuss about). Text only, no pictures.",
+  "Live link (phone browser) shows Claude's tool calls and jobs; Sajib may watch it."
+ ],
+ "plan": "WHAT: 'Common mistakes Bangla speakers make' short, about 30 s. 3 mistakes, each: wrong sentence (red, struck through) then correct one (green): 1) I am agree -> I agree. 2) Open the light -> Turn on the light. 3) Discuss about it -> Discuss it. Hook line at start, short outro.\nWHY: Sajib wants a ready English-learning short; skills read first (video-workflow, toolbox).\nHOW: file examples/en-short-1.html on branch dev (HTML contract: DURATION, seek(t), VOICE-driven times, FX.sfx for every motion, only spoken text visible, FX.captions in lower third). Brief: topic mood = common mistakes -> red/green contrast, split before/after, dark navy background with warm paper-white text, headline font Montserrat, body Inter; layout changes per scene; motion snappy. Voice edge en-US-AriaNeural, rate -8 for learners; music default low.\nSTEPS: 1 write html + commit to dev; 2 render_html preview:true (<=6 times), check frames, fix; 3 final render (start once, give job_id, do not poll loop); 4 analyze_media with full 32-hex id; 5 give Sajib the video link. Checkpoint after each step with file path and job_id.\nNOT in scope: pictures, Bangla text, shipping to main (video HTML lives on dev only)."
+}
