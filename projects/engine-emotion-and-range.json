@@ -4,7 +4,7 @@
  "goal": "Make the engine able to build ANY kind of video (story, kids, motivational, comedy, explainer, ad, news, English lessons) from just a script plus Claude's brain, with real emotion so the video does not feel robotic. Limit: no direct AI video generation like Sora/Kling; everything else possible. Claude reads the script, decides mood per line (happy, sad, cry, fear, anger, love, humor, suspense) and adds the small details itself.",
  "status": "active",
  "created": "2026-12-15T13:07:17.916Z",
- "updated": "2026-12-15T13:46:13.668Z",
+ "updated": "2026-12-15T13:46:21.928Z",
  "tasks": [
   {
    "id": 1,
@@ -109,10 +109,11 @@
  ],
  "decisions": [
   "Sajib said 'Shuru koro': plan agreed, work started.",
-  "Task 3 result (job 9f28085a): [laugh]/[sigh] tags NOT working in Chatterbox (ASR heard 'laugh' as a word, sigh as noise). Bangla not in Chatterbox langs. Do not use tags."
+  "Task 3 result (job 9f28085a): [laugh]/[sigh] tags NOT working in Chatterbox (ASR heard 'laugh' as a word, sigh as noise). Bangla not in Chatterbox langs. Do not use tags.",
+  "Speakers made by pitch shift of the one Chatterbox voice (measured f0 -> target, length kept). Line field \"speaker\": man woman boy girl old_man old_woman; role string 'emotion@speaker'."
  ],
- "next": "Task 4: distinct voices for dialogue (male, female, child, old); test 2-person dialogue. Add one GAPS.md line: no breath/laugh/sigh and no Bangla in Chatterbox (measured by ASR only, not heard).",
- "last_sha": "f7c37558ac11cb31b73ac778acd01345bc605d80",
+ "next": "Read job 714e004bd91d48a4b3c48bd4d3b5bf1b (RESULT lines: target vs got pitch, NOTE lines). If pitches differ as intended and check PASS: mark task 4 done, write GAPS line, go to task 5 (Bangla edge voices emotion).",
+ "last_sha": "24692c20a1d3c775dbab4d0380fbbf39fb96ee7b",
  "log": [
   "12-15T13:14 Plan approved by Sajib 2026-12-15; no code changed yet.",
   "12-15T13:17 auto: gh_commit c915cd2 to video_generator@dev: engine-emotion-and-range task 1: baseline findings for Ep01 v1 voice (EMOTION_BA",
@@ -126,18 +127,20 @@
   "12-15T13:43 auto: commit 3bc6fd1 to dev: task 4: speakers (man woman boy girl old_man old_woman) by measured-pitch shift;",
   "12-15T13:44 auto: commit 06b32c7 to dev: task 4: speaker validated on the server (no enum), short description for the tok",
   "12-15T13:45 auto: commit 24692c2 to dev: task 4: shorten two tool descriptions to stay within the token budget",
-  "12-15T13:46 auto: run_command 714e004b: set -e"
+  "12-15T13:46 auto: run_command 714e004b: set -e",
+  "12-15T13:46 Task 4 code committed 24692c2 (check PASS); real test running"
  ],
  "notes": [
   "Sajib writes Bangla in Latin letters; reply short simple Bangla",
+  "Sajib said: do not ask me anything, just keep working, tell me when finished (2026-12-15). Still ask before ship and before a final video render",
   "Engine must make ANY video (not only English); script + Claude brain is enough; no direct AI video generation",
   "Claude reads script and adds emotion/details itself so videos are not robotic",
-  "Plan agreed 2026-12-15 ('Shuru koro'); work on dev; ask Sajib before ship",
-  "Render a final video only when Sajib says 'video banao'; tests only when needed, say why",
+  "Plan agreed 2026-12-15; work on dev; ship only with Sajib's yes",
   "english-shorts-style-upgrade is PAUSED; resume after this project",
   "Ep01 v1 job id c4de836d387b4782ab2b5ca149bacf0a (baseline)",
-  "In this chat repo_read/repo_commit did not load; use gh_read/gh_commit (repo video_generator, ref/branch dev)"
+  "Chatterbox: [laugh]/[sigh] tags do not work; no Bangla (bn) -> Bangla stays on edge voices",
+  "repo_read may not load: use gh_read/gh_commit or repo_commit (loaded via tool_search)"
  ],
  "plan": "WHY: Sajib wants the engine general (not only English learning), emotional, not robotic. Claude must understand the script alone and choose voice mood, faces, colours, music, camera and pace.\nFOUND TODAY (read in repo 2026-12-15): voice (voice_chatterbox.py) has only 5 roles hook/teach/example/calm/cta (exaggeration + cfg numbers), role picked by a simple guess, English only; Bangla uses edge voices (robotic risk); no emotion like sad/angry/whisper/excited; no breath or laugh; one voice per line option exists. Characters: 4 people (boy girl man woman), 5 expressions, 9 poses, no cry/laugh/scared/love, no walk/run/sit, no props, no places. No mood music and no auto ducking in render_html (only default music or a URL). No script-direction skill. analyze_media measures pitch/pace but has no robotic/flatness check. 13 skills, one is English-only.\nMAIN IDEA (GOAL.md): doors and windows, not templates. Every new part = one FX/option, one doc line, one real test. Free licences only.\nPHASES:\nA VOICE EMOTION (most impact): per-line emotion (validated on server, not an enum; budget test) mapped to exaggeration, cfg, pace, pauses; natural details (micro-pauses, sentence pace); distinct voices for dialogue; Bangla options; breath/laugh only if the model really supports it (not verified); a robotic check in analyze_media (pitch range, pace variety per line) measured on Ep01 v1 as baseline.\nB CHARACTER ACTING: more expressions (cry, laugh, scared, love, tired, proud, shy), poses (walk, run, sit, clap, jump, hug, thumbs up, facepalm), child and elder types, small props, lip sync from word times, eye look between people, expression from the emotion tag.\nC WORLD: SVG environments (room, classroom, street, office, park, night, rain, sunrise) and weather/particles; cinematic camera (push-in at the emotional moment, parallax layers, handheld feel).\nD SOUND: mood music (free licence or made by code) for happy, sad, tense, epic, calm, funny, romantic; automatic ducking under the voice; ambience; emotion sfx (sigh, gasp, heartbeat, sting). Check licences.\nE SKILLS: script-direction (script to emotion map per line: emotion, intensity, pace, pause, pose, music mood, camera, sfx, colour), emotion-craft (how to show each feeling with voice+face+colour+music+camera+pace), genre notes (kids story, motivational, comedy skit, explainer/documentary, ad, news), update video-workflow and video-qa; english-shorts becomes one genre.\nF ACCEPTANCE: one ~30 s emotional story from a plain script; ONLY rendered with Sajib's yes; analyze_media measures, Sajib's ear and eye decide.\nHONEST LIMITS: voice emotion depends on the free model (crying/laughing not verified); AI pictures cannot keep a face (SVG people instead); no photoreal people; I cannot hear, only measure.\nRULES: work on dev, check before ship, ask Sajib before ship, test with real runs and write 'not verified' honestly, one GAPS/WEAK_POINTS line when needed, checkpoint per chunk. No final video render unless Sajib says make the video; previews/tests only when needed and say why. Related waiting project: voice-research (own voice), keep separate. Paused project english-shorts-style-upgrade resumes after this (uses these upgrades).",
- "report": "DONE: tasks 1, 2, 3 (check PASS). Task 3 model test: [laugh]/[sigh] tags not verified as sounds; ASR heard laugh as a spoken word and sigh as garbage => tags not usable. Chatterbox langs have no Bangla (bn). Natural pauses/wobble code committed f7c3755. NOT VERIFIED: how emotions sound to the ear. LEFT: 4-20. GAPS.md line still to write."
+ "report": "DONE: tasks 1-3. Task 4 CODE committed 24692c2 on dev, check PASS (typecheck, build, test): files scripts/voice_chatterbox.py, render_html.py, render_stages.py, cloudflare/htmlspec.ts, scripts/test_voice_helpers.py; cache v6. RUNNING: real test job 714e004b... (6 lines, 6 speaker/emotion combos). NOT VERIFIED: how speakers sound by ear; pitch numbers pending; helper unit test (test_voice_helpers.py) runs inside that job. LEFT: finish 4, 5-20; GAPS line (no laugh/sigh/Bangla in Chatterbox)."
 }
