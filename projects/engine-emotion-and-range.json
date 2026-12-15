@@ -4,7 +4,7 @@
  "goal": "Make the engine able to build ANY kind of video (story, kids, motivational, comedy, explainer, ad, news, English lessons) from just a script plus Claude's brain, with real emotion so the video does not feel robotic. Limit: no direct AI video generation like Sora/Kling; everything else possible. Claude reads the script, decides mood per line (happy, sad, cry, fear, anger, love, humor, suspense) and adds the small details itself.",
  "status": "active",
  "created": "2026-12-15T13:07:17.916Z",
- "updated": "2026-12-15T19:09:30.712Z",
+ "updated": "2026-12-15T19:11:08.442Z",
  "tasks": [
   {
    "id": 1,
@@ -276,7 +276,6 @@
  "next": "Task 31: look at preview 33f2624d (examples/light-test.html) via check_render; if OK mark done. Then task 32: transitions chooser (check FX.transition first).",
  "last_sha": "7fd6d96250484fef6939e8ada8ebb700389ef342",
  "log": [
-  "12-15T17:43 auto: commit 6dc1f64 to dev: task 17: skills genres-story (kids, comedy, motivational) and genres-info (expla",
   "12-15T17:44 task 17 committed 6dc1f64, check PASS (SKILL_COUNT 18)",
   "12-15T17:44 auto: commit af2d9a6 to dev: task 18: video-workflow and video-qa get the emotion steps and checklist",
   "12-15T17:45 task 18 committed af2d9a6, check PASS",
@@ -315,7 +314,8 @@
   "12-15T19:09 auto: commit 6d43477 to dev: task 31 step 2b: light-test uses its own canvas per flash",
   "12-15T19:09 auto: commit 7fd6d96 to dev: task 31 step 2c: restore at:6 on second flash in light-test",
   "12-15T19:09 auto: render_html job 33f2624de6ca4fa9853d0180b99c3bd4 (preview)",
-  "12-15T19:09 task 31 committed (9426b98..7fd6d96, check PASS); preview 33f2624d running"
+  "12-15T19:09 task 31 committed (9426b98..7fd6d96, check PASS); preview 33f2624d running",
+  "12-15T19:11 auto: commit 1249a14 to dev: task 32 step 1: scripts/fx-cut.js (FX.cut: circle push zoom flash glitch) + unit"
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest, no filler",
