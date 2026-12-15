@@ -46,7 +46,7 @@ errs, warns = validate(copy.deepcopy(GOOD))
 if warns:
     print("FAIL good storyboard has warnings:", warns)
     fails.append("good warnings")
-case("not an object", lambda d: d.clear(), None)  # cleared dict: scenes missing
+case("empty object", lambda d: d.clear(), "duration must be")
 print("PASS" if validate([])[0] else "FAIL", "list at top level is an error")
 case("scenes missing", lambda d: d.pop("scenes"), "scenes must be")
 case("duration missing", lambda d: d.pop("duration"), "duration must be")
