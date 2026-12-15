@@ -94,6 +94,13 @@ Rule for editing: put a line in A only after a real test (say how and when). Unt
 - Not verified: real /head /file /runs with GH_TOKEN, a real phone, WebSocket after long idle, free-plan request use under polling, /lib/*.js in preview.
 - Real phone (Sajib, Android Chrome, 2026-12-15, after ship e24add3): page opens, 'Live' + real dev sha (ae3868f) = real /head works; real file list shown = /list works; Activity feed showed project_resume, repo_outline and run_command live with short summaries; Jobs tab badge showed 1 running job. Not looked at yet: Preview of a real file, Jobs cards in detail, WebSocket after long idle, free-plan request use.
 
+### A9. Engine detail upgrade (project engine-detail-upgrade, tested 2026-12-15)
+
+- Characters: `FX.character` (scripts/fx-characters.js) and `FX.bubble` (scripts/fx-bubble.js) are served as lib/fx-*.js. `examples/characters-test.html` (8 s, 1080x1920, 4 SVG people, typing bubbles, red X, green tick) rendered at 30 and 60 fps (jobs 86c5779d, 4ec3c4df); frame sheets looked at by eye: sharp, poses and bubbles as planned. AI `make_image` did NOT keep one face (same prompt gave different face/age/hair): recurring people = SVG, AI only for one-off pictures. Skills `english-shorts` and `characters` are in `list_toolbox` (13 skills).
+- Preview motion scan (`render_html.py`, ~150 samples: biggest changes, one-frame flashes, stills >= 3 s; commit d517d99): test `examples/scan-test.html` (job 61292e7a) found the flash at 2.00 s and the still 2.2-7.8 s. It exposed a seek-pure bug in `FX.bubble` (struck 'about' ghost), fixed in 9c7831a and re-previewed (job e002adc2): ghost gone. Not verified: scan time cost on long voice videos; the Ep01 red flash at 4.6 s was not re-checked.
+- `gl_join` 'blocked gsap.js' fixed (2e67a9a, crosswarp join of 2 test clips ran with no 'blocked' line).
+- 30 vs 60 fps (one run each, same time, 8 s test page, 1080x1920, no sound, no voice, engine dev; times from the GitHub API): 30 fps whole run 126 s (Timeline job 87 s), 60 fps 149 s (Timeline 108 s), so 60 fps is about 18% slower overall and about 24% slower in the timeline job; file 1.13 MB vs 1.39 MB (+22%). `analyze_media`: h264 30.0 / 60.0 fps, both sheets clean. Not verified: a 54 s voice short (time may scale differently), a second run (variance unknown), smoothness of motion by eye (still frames only). Unsure: the 60 fps sheet at 0.0 s shows a small dark mark above the girl's head, not in the 30 fps sheet (not investigated).
+
 ## B. Documented by earlier work, not re-tested on 2026-12-13
 
 - `check_render`, `list_toolbox`, `list_presets`, sharded render workflow with fallback to the single-runner workflow.
