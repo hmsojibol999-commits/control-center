@@ -4,7 +4,7 @@
  "goal": "Make the video engine able to produce more detailed, sharper, character-rich videos (Sajib's request after Ep01 feedback). Do this BEFORE the Ep01 remake (project english-shorts-style-upgrade).",
  "status": "active",
  "created": "2026-12-15T10:09:10.794Z",
- "updated": "2026-12-15T11:03:52.065Z",
+ "updated": "2026-12-15T11:03:56.541Z",
  "tasks": [
   {
    "id": 1,
@@ -24,12 +24,12 @@
   {
    "id": 4,
    "title": "Small gaps: seeded FX.scramble, gl_join 'blocked gsap.js' cause, rembg in the render image decision, cartoon asset source workaround",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 5,
    "title": "Better checking: denser frame sheet around transitions and effects, look by eye, motion check",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 6,
@@ -50,8 +50,8 @@
  "decisions": [
   "Recurring characters = SVG (FX.character); AI make_image only for one-off pictures (same prompt gave different face/age/hair/proportions)."
  ],
- "next": "Task 4 small gaps: (a) seeded FX.scramble in scripts/toolbox.js or fx file, (b) find cause of 'blocked gsap.js' in gl_join.py, (c) decide rembg in docker/render/Dockerfile (measure ~40 s install), (d) note cartoon asset workaround (SVG characters; Openverse 403). Use repo_search first.",
- "last_sha": "b3775b3c4c032682d4c0cb1dddb99b22118b7668",
+ "next": "Task 5: better checking. repo_search render_html.py for contact sheet / preview_times / motion strip code; add denser frames around transitions/effects (auto times near scene boundaries or user-given), and a motion check (frame difference numbers). Test with a preview render, look by eye.",
+ "last_sha": "75ccc3822c3c3365b1d0c130509bbaa9720d092a",
  "log": [
   "12-15T10:09 auto: commit aa909c7 to dev: WAITING.md: add engine-detail-upgrade (written, waiting for Sajib's start)",
   "12-15T10:12 auto: commit 4a6784c to dev: engine-detail-upgrade task 1: FX.character (SVG people, seek-pure) + examples/ch",
@@ -80,5 +80,5 @@
   "WEAK: write edit old-text only after reading file (made one wrong guess this session, nothing committed)"
  ],
  "plan": "WHAT: upgrade the engine, skills and checks so videos have more detail: consistent characters, sharper visuals, better motion, better checking. WHY: Sajib said Ep01 was impressive but wants it more advanced and sharper, with people shown in the examples. Today characters are still images from make_image (square) placed into 1080x1920, so edges may be soft (not measured), and there is no character pack, no English-shorts skill, and the frame sheet misses motion moments (Ep01 red flash at 4.6 s was not understood). HOW (in order): (1) CHARACTERS: build a character pack of SVG and/or Lottie people (boy and girl, several poses and expressions: happy, surprised, pointing, thinking). Lottie already renders (test 2026-12-13); SVG stays sharp at any size. First test: measure sharpness of the old jpg cutouts vs SVG at 1080x1920 and look at frames. Also test whether AI images keep the same face across scenes (not verified). (2) SKILLS in list_toolbox: add 'english-shorts' (layouts for STOP, rule, quiz, answer, outro; text sizes; motion presets) and 'characters' (which pose when, speech bubble that types word by word, red X and green tick pop, confetti). Check against the existing 5 skills first, do not duplicate. (3) SMALL GAPS from GAPS.md: seeded FX.scramble; the 'blocked gsap.js' message in gl_join (find the cause); rembg is not in the render image (about 40 s per run): decide whether to bake it in; find_asset gives no cartoon people (Openverse 403 from the runner): note a workaround. (4) CHECKING: denser frame sheet around transitions and effects so flashes and mid-blend frames are seen; always look at the frame sheet by eye; add a motion check. (5) SPEED: 60 fps for a 54 s short takes long; measure 30 vs 60 fps time and look; Kaggle GPU stays paused unless Sajib says so. Rules: work on dev, check before ship, test with real renders and mark not verified honestly, update CAPABILITIES.md only after real tests, one-line GAPS.md and WEAK_POINTS.md entries when needed, checkpoint per meaningful chunk. Sajib starts it by saying start (shuru); do not edit before that. Afterwards the Ep01 remake can start (see WAITING.md english-shorts-style-upgrade).",
- "report": "Done: tasks 1-3. Task 3: skills english-shorts and characters added to cloudflare/skills.ts (now 13 skills), SKILL_COUNT 13 in skills.test.ts, commit b3775b3, check PASS typecheck/build/test. Content comes from Ep01 file facts (sizes, colours, scene order, sfx names) and the character code I read; nothing invented. Not verified: serving via live list_toolbox (needs ship + connector refresh), a full remake with characters, Bangla in bubbles, lip movement at full speed. Left: tasks 4-8."
+ "report": "Done: tasks 1-4. Task 4: gl_join 'blocked gsap.js' fixed (commits d168f56, 2e67a9a; real run in render image: join OK, no blocked line). Seeded scramble already exists as FX.morph style scramble (code read, not render-tested). rembg NOT baked into image (decision, in GAPS.md 75ccc38). Cartoon workaround noted. Left: tasks 5-8. Not verified: render-tested scramble, live skills, full-speed character render, Bangla bubbles."
 }
