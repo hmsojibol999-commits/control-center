@@ -104,6 +104,7 @@ Rule for editing: put a line in A only after a real test (say how and when). Unt
 ### A10. Character acting (project engine-emotion-and-range, task 7, 2026-12-15)
 
 - `FX.character` has 12 expressions (neutral happy surprised sad angry cry laugh scared love tired proud shy) and 17 poses (idle talk explain point wave cheer hips shrug think walk run sit clap jump hug thumbsup facepalm). Test page `examples/characters-emotions-test.html` (29 figures, 5x6 grid, 1080x1920), `render_html` preview with `engine_ref` dev, job 071288dd: all 29 drawn and in frame, 8 motion frames, no flash. Looked at by eye at small size: the new expressions and poses are drawn and different from each other. Not verified: fine details (tears, hearts, hand shapes) at full size, motion of walk/run/jump as an animation (still sheet only), full render.
+- `FX.character` types and props (task 8, commit 0297e37, 2026-12-15): `age` child/elder, glasses, props phone book bag cup laptop. Test page `examples/characters-types-test.html` (7 figures, 1080x1920), `render_html` preview with `engine_ref` dev, job 8292768b: all figures drawn and in frame, 8 motion frames, scan: no flash, no still. Looked at by eye at small size: child and elder look different from adults, glasses and grey hair drawn, book/bag/laptop clearly seen. UNSURE: phone and cup are very small (look like a dot/ring in the hand). Not verified: full size, props in motion, other poses with props, full render.
 
 ## B. Documented by earlier work, not re-tested on 2026-12-13
 
