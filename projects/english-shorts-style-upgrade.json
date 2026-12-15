@@ -4,7 +4,7 @@
  "goal": "Make the English Shorts series (Ep01 discuss-about remake, then Ep02+) more attractive: more people/cartoon characters in every example, sharper visuals, more motion. User Sajib said Ep01 was impressive (the cartoon characters and examples were loved) but wants it better.",
  "status": "active",
  "created": "2026-12-15T10:01:42.325Z",
- "updated": "2026-12-15T11:50:51.664Z",
+ "updated": "2026-12-15T11:51:30.416Z",
  "tasks": [
   {
    "id": 1,
@@ -44,7 +44,8 @@
  "last_sha": "2cd9bb5d6698b6e55536d0b3414908afa148ba09",
  "log": [
   "12-15T10:02 auto: commit 3b1b231 to dev: WAITING.md: add english-shorts-style-upgrade (Sajib's feedback and plan for the ",
-  "12-15T11:50 auto: run_command 0bcdc873: cat > /tmp/mk.py <<'EOF'"
+  "12-15T11:50 auto: run_command 0bcdc873: cat > /tmp/mk.py <<'EOF'",
+  "12-15T11:51 auto: render_html job f5eaaf5b17f8404fbe38349c306fde67 (preview)"
  ],
  "notes": [
   "Sajib writes Bangla in Latin letters; reply short Bangla; says 'chalao' to continue",
