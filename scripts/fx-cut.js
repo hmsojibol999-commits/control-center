@@ -1,6 +1,7 @@
 /* FX.cut: simple page transitions between two stacked elements, no WebGL. Pure function of t (seek-pure). Load after toolbox: <script src="lib/fx-cut.js"></script>.
    FX.cut(a,b,t,{kind:'circle'|'push'|'zoom'|'flash'|'glitch',at,dur:.6,dir:'left'|'right'|'up'|'down',x,y,w,h,color,power}) a = outgoing, b = incoming. Both must be stacked (position:absolute; inset:0) and each its own wrapper: FX.cut sets their opacity, transform, filter, clip-path and visibility. Before at only a shows, after at+dur only b shows. Returns 0..1.
    circle: b opens as a growing circle from (x,y) (default centre). push: a slides out, b slides in (dir = where a goes). zoom: a zooms in, b grows in on top. flash: a burns to white, b fades down from white. glitch: hard swap in the middle with jitter, shifts and hue (power 1).
+   One cut at a time per element: a scene that is b of one cut and a of the next must not be in two FX.cut calls in the same seek (each call resets its pair). Run only the active cut and hide the rest (see examples/cut-test.html).
    Choose: same subject = push; focus on a point = circle; big reveal = zoom; shock or impact = flash; tech or error = glitch; new topic with a special look = FX.transition (WebGL, 337 names). */
 (function () {
   const FX = (window.FX = window.FX || {});
