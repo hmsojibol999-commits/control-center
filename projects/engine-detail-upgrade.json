@@ -4,7 +4,7 @@
  "goal": "Make the video engine able to produce more detailed, sharper, character-rich videos (Sajib's request after Ep01 feedback). Do this BEFORE the Ep01 remake (project english-shorts-style-upgrade).",
  "status": "active",
  "created": "2026-12-15T10:09:10.794Z",
- "updated": "2026-12-15T11:37:45.655Z",
+ "updated": "2026-12-15T11:44:01.769Z",
  "tasks": [
   {
    "id": 1,
@@ -79,7 +79,8 @@
   "12-15T11:13 auto: render_html job 8874c6a07570442eba723e04fd735385",
   "12-15T11:37 auto: render_html job 86c5779dca364d19b5eee89f19a6a784",
   "12-15T11:37 auto: render_html job 4ec3c4dfe00b4dada7f0df5946945949",
-  "12-15T11:37 T6 renders: 30fps 86c5779dca364d19b5eee89f19a6a784, 60fps 4ec3c4dfe00b4dada7f0df5946945949 (characters-test.html, 8s, dev). Not verified yet."
+  "12-15T11:37 T6 renders: 30fps 86c5779dca364d19b5eee89f19a6a784, 60fps 4ec3c4dfe00b4dada7f0df5946945949 (characters-test.html, 8s, dev). Not verified yet.",
+  "12-15T11:44 auto: commit 0c32bff to dev: GAPS: no run duration tool; run_command GitHub 500 (task 6)"
  ],
  "notes": [
   "Sajib wants ALL improvements done; project engine-detail-upgrade is ACTIVE (he said start 2026-12-15)",
