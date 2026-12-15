@@ -6,7 +6,7 @@ is less trustworthy, so it is marked unsure when few frames are clearly pitched.
 import numpy as np
 
 SR = 16000
-FLAT_RANGE_ST, FLAT_SPREAD_ST, FLAT_LEVEL_DB = 5.0, 1.0, 2.0  # starting guesses: task 6 checks them on measured takes
+FLAT_RANGE_ST, FLAT_SPREAD_ST, FLAT_LEVEL_DB = 10.0, 1.0, 2.0  # task 6: set from one calibration run (Chatterbox EN 14-17 st / spread 3.5-3.9; edge Bangla neutral 9.1 / 0.94, emotional 9.3 / 1.87); few takes, UNSURE
 FRAME, HOP = 640, 160            # 40 ms, 10 ms
 FMIN, FMAX = 60, 420
 YIN_LIMIT = 0.15
