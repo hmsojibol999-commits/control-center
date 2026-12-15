@@ -4,7 +4,7 @@
  "goal": "Make the engine able to build ANY kind of video (story, kids, motivational, comedy, explainer, ad, news, English lessons) from just a script plus Claude's brain, with real emotion so the video does not feel robotic. Limit: no direct AI video generation like Sora/Kling; everything else possible. Claude reads the script, decides mood per line (happy, sad, cry, fear, anger, love, humor, suspense) and adds the small details itself.",
  "status": "active",
  "created": "2026-12-15T13:07:17.916Z",
- "updated": "2026-12-15T14:53:44.141Z",
+ "updated": "2026-12-15T14:56:15.979Z",
  "tasks": [
   {
    "id": 1,
@@ -114,7 +114,7 @@
   "Task 5 measured (job facbbde3): edge emotion moves pitch/pace/volume as intended; not judged by ear.",
   "Task 4 measured (job 60ffe920): speaker pitches within ~3-7 Hz of targets. GAPS line written (7ee1633)."
  ],
- "next": "Task 6: read RESULT lines of the re-run test_flatness_live.py, tune FLAT_* in scripts/voice_measures.py, run baseline Ep01 v1 (c4de836d387b4782ab2b5ca149bacf0a) with analyze_media, mark done.",
+ "next": "Read RESULT lines of job e095c2e7c03c404e972c0e1f590eb285 (grep RESULT), tune FLAT_* in scripts/voice_measures.py, check, mark task 6 done.",
  "last_sha": "f1830a83b9803e001f7f4b88acdef0125c4a9510",
  "log": [
   "12-15T13:14 Plan approved by Sajib 2026-12-15; no code changed yet.",
@@ -147,7 +147,8 @@
   "12-15T14:49 Resumed; earlier run result lost (only short job ids in log). Re-running scripts/test_flatness_live.py via run_command.",
   "12-15T14:49 auto: run_command b4773a74: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1",
   "12-15T14:51 auto: run_command e095c2e7: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1",
-  "12-15T14:53 auto: run_command 624652f2: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1"
+  "12-15T14:53 auto: run_command 624652f2: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1",
+  "12-15T14:56 Baseline Ep01 v1 local: range 21.1 st but music hides pauses (1 sentence): UNSURE. Calibration run e095c2e7... running."
  ],
  "notes": [
   "Sajib writes Bangla in Latin letters; reply short simple Bangla",
