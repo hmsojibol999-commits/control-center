@@ -33,7 +33,8 @@ const styleName = z.string().refine((v) => {
   return EMOTION_NAMES.has(name) && (power === undefined || /^\d(\.\d+)?$/.test(power));
 }, { message: "Unknown style. Use: hook teach example calm cta happy excited sad tender angry scared whisper serious funny tired; optional intensity 0.3-1.5 like sad:1.2" });
 
-const SPEAKER_NAMES = ["man", "woman", "boy", "girl", "old_man", "old_woman"] as const;
+const SPEAKER_SET: ReadonlySet<string> = new Set(["man", "woman", "boy", "girl", "old_man", "old_woman"]);
+const speakerName = z.string().refine((v) => SPEAKER_SET.has(v), { message: "Unknown speaker. Use: man woman boy girl old_man old_woman" });
 
 export const HtmlSpecShape = {
   html: z.string().min(1).describe("Complete self-contained HTML. Must define DURATION (seconds) and seek(t)."),
@@ -45,8 +46,7 @@ export const HtmlSpecShape = {
     rate: rate.optional(),
     style: styleName.optional()
       .describe("Emotion for this line. Leave out: the engine picks it from the text."),
-    speaker: z.enum(SPEAKER_NAMES).optional()
-      .describe("Who speaks (English chatterbox lines): man woman boy girl old_man old_woman. Same speaker = same pitch in every line. Leave out: the plain voice."),
+    speaker: speakerName.optional().describe("man woman boy girl old_man old_woman"),
   })).max(100).default([])
     .describe("Spoken lines in order. Omit start to begin `pause` seconds (default 0.35) after the previous line."),
   engine: z.enum(["chatterbox", "edge"]).default("chatterbox")
