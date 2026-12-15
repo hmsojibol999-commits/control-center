@@ -4,7 +4,7 @@
  "goal": "Make the engine able to build ANY kind of video (story, kids, motivational, comedy, explainer, ad, news, English lessons) from just a script plus Claude's brain, with real emotion so the video does not feel robotic. Limit: no direct AI video generation like Sora/Kling; everything else possible. Claude reads the script, decides mood per line (happy, sad, cry, fear, anger, love, humor, suspense) and adds the small details itself.",
  "status": "active",
  "created": "2026-12-15T13:07:17.916Z",
- "updated": "2026-12-15T16:47:28.018Z",
+ "updated": "2026-12-15T16:48:12.343Z",
  "tasks": [
   {
    "id": 1,
@@ -251,10 +251,9 @@
   "Task 22 audit (60779fc PROMPT_MAP.md): toolbox.js already has ~60 FX (effects, 3D draw3, charts, camera) and ~125 sfx. So tasks 31, 34, 36 = test existing + fill gaps only, NOT rebuild.",
   "Task 10 done: FX.world (8098009, ac84488), skill 'world' (SKILL_COUNT now 14), CAPABILITIES A11 (5c4c671), preview 2dea15bb by eye small size."
  ],
- "next": "Task 11 camera: read toolbox.js camera/push/focus/parallax/shake/quake (lines 106-116, 567-576, 911-931); add FX.cam (handheld, push-in at emotional moment, parallax layers w/ depth) in scripts/fx-camera.js only for what is missing; test page examples/camera-test.html; preview; doc skill line.",
- "last_sha": "5c4c671a45dd019313031f97930007117f8cb17b",
+ "next": "Task 11: write examples/camera-test.html (6 cells: handheld, emotional push, 2 moments, layers+hand, pan, hold:false), commit, render_html preview engine_ref dev, then world skill line + CAPABILITIES A12, done=[11].",
+ "last_sha": "94834745cb7005e5c08df7f4e691d57e31e447b2",
  "log": [
-  "12-15T14:38 auto: run_command 1a2a68bd: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1",
   "12-15T14:49 Resumed; earlier run result lost (only short job ids in log). Re-running scripts/test_flatness_live.py via run_command.",
   "12-15T14:49 auto: run_command b4773a74: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1",
   "12-15T14:51 auto: run_command e095c2e7: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1",
@@ -293,7 +292,8 @@
   "12-15T16:35 auto: commit 5c4c671 to dev: task 10: CAPABILITIES A11 (FX.world preview 2dea15bb)",
   "12-15T16:35 task 10 done, task 11 doing (new file scripts/fx-camera.js planned, read toolbox.js 106-116, 567-576, 911-931 first)",
   "12-15T16:47 auto: commit b978775 to dev: WIP: task 11: FX.cam camera (handheld, emotional push-in moments, pan, depth lay",
-  "12-15T16:47 auto: commit 9483474 to dev: task 11: unit test for FX.cam (pure, hold/back, no jumps, handheld limits, depth"
+  "12-15T16:47 auto: commit 9483474 to dev: task 11: unit test for FX.cam (pure, hold/back, no jumps, handheld limits, depth",
+  "12-15T16:48 task 11: fx-camera.js b978775 + unit test 9483474 (check PASS). Next: examples/camera-test.html, skill line in world, preview."
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest, no filler",
