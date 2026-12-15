@@ -4,7 +4,7 @@
  "goal": "Make the engine able to build ANY kind of video (story, kids, motivational, comedy, explainer, ad, news, English lessons) from just a script plus Claude's brain, with real emotion so the video does not feel robotic. Limit: no direct AI video generation like Sora/Kling; everything else possible. Claude reads the script, decides mood per line (happy, sad, cry, fear, anger, love, humor, suspense) and adds the small details itself.",
  "status": "planning",
  "created": "2026-12-15T13:07:17.916Z",
- "updated": "2026-12-15T16:04:20.010Z",
+ "updated": "2026-12-15T16:25:10.865Z",
  "tasks": [
   {
    "id": 1,
@@ -246,7 +246,8 @@
   "Task 6: flat flag = range<10 st AND sentence-pitch spread<1.0 st AND loudness spread<2 dB. Set from one calibration run (Chatterbox EN range 14-17 st; edge Bangla neutral 9.1, emotional 9.3). Few takes: UNSURE. Not judged by ear.",
   "Task 7 done: 12 expressions + 17 poses all drawn (job 071288dd, by eye small size). Test page fixed to 5x6 grid (bee79f5).",
   "2026-12-15: NO ship now. Sajib adds more big system features to THIS project in a new session; ship once at the very end, after all work is done and tests pass.",
-  "2026-12-15: Sajib's ChatGPT prompt merged into this project as tasks 21-46; cuts listed in plan. Status planning until 'shuru'."
+  "2026-12-15: Sajib's ChatGPT prompt merged into this project as tasks 21-46; cuts listed in plan. Status planning until 'shuru'.",
+  "2026-12-15: Sajib wants non-stop work, no questions; new agent continues after limit. Only ship and final render need his yes."
  ],
  "next": "Wait for Sajib's 'shuru'. Then: status active, do 21 (limit-safety v2), 22 (audit map), then follow PHASES order in the plan. Do NOT ship.",
  "last_sha": "8966a1f0f5a7f7afab678978efbe9afc08fce332",
@@ -294,14 +295,16 @@
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest, no filler",
-  "Sajib: do not ask me small things, keep working, tell me when finished. Still ask before ship and before a final video render",
+  "NEW 2026-12-15: after 'shuru' work runs NON-STOP through the task list. Do NOT ask Sajib anything, no small questions. Decide yourself, note the choice in decision. When the limit ends, he opens a new agent and says 'continue'; resume from project_resume",
+  "Only two things still need his yes: ship (merge to main) and a final video render. Everything else: just do it",
+  "Many projects exist (waiting list in WAITING.md): do not start or touch other projects, stay in this one",
   "Project stays status planning until Sajib says 'shuru'; then status active and start with tasks 21, 22",
   "Do NOT ship now. ONE merge to main at the very end with Sajib's yes; he refreshes the connector after",
   "Work on dev only; english-shorts-style-upgrade is PAUSED and resumes after this project",
   "Engine must make ANY video (not only English) from script + Claude brain; no direct AI video generation",
   "Sajib's ChatGPT prompt (Master Engine Upgrade) is merged as tasks 21-46; update engine, never rebuild; keep old working things",
   "Prompt parts cut or changed are listed in PLAN (no JSON video builder, no new MCP tools, no photoreal, Blender on-demand only, no duplicate docs)",
-  "Tell Sajib when something in the prompt is harmful or impossible; max level inside free limits",
+  "Tell Sajib when something in the prompt is harmful or impossible (in the report, not as a question); max level inside free limits",
   "Task 21 (limit-safety v2): limit often ends mid-work; commit each file at once, 'doing' checkpoint with exact files + next step, never code only in chat",
   "Task list in PLAN order: 0 safety, 1 world+camera, 2 visual, 3 audio, 4 assets, 5 director+skills, 6 QC, 7 orchestration, 8 close",
   "Check existing FX/parts before building any new one: extend, do not duplicate; GOAL.md = doors and windows, not templates",
