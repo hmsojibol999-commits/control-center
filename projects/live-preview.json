@@ -4,7 +4,7 @@
  "goal": "Sajib opens ONE separate link in his phone browser (not inside the Claude app) and sees live: (A) the website / HTML animation Claude is building, refreshing by itself, and (B) the engine's job progress plus Claude's progress lines.",
  "status": "active",
  "created": "2026-12-15T04:50:46.860Z",
- "updated": "2026-12-15T05:42:07.335Z",
+ "updated": "2026-12-15T05:42:14.763Z",
  "tasks": [
   {
    "id": 1,
@@ -56,8 +56,8 @@
   "Sajib said yes 2026-12-15: build live-preview, show everything that is possible (preview, job progress, Claude tool-call feed, checkpoint lines).",
   "Pages (pages.yml) only runs on main push of projects/**, so it cannot preview dev: Worker serves dev files directly instead (task 1 settled by reading, no measurement needed)."
  ],
- "next": "Real GitHub routes (/head /file /runs) can only be tested with the real token: ask Sajib to ship, refresh connector, open the link. Before that: decide small polish (optional), update CAPABILITIES.md A with this test, remove live-preview line from WAITING.md on ship.",
- "last_sha": "31876f37efaef2acfbfe2fe42cce1671140a8a8a",
+ "next": "Sajib refreshes the connector, then project_resume shows the live link line; open it on phone and test real /head /file /runs. Then record result in CAPABILITIES A8, remaining tasks 4-7, 9 (player, jobs steps, claude-state lines, DO already in, feed done).",
+ "last_sha": "ae3868f3d1dae9c4b4991597f727e42f9c0b1646",
  "log": [
   "12-15T05:00 auto: commit 0c050a8 to dev: live-preview: live page (preview, tool-call feed, job progress), LiveHub Durable",
   "12-15T05:02 auto: run_command 48a76095: set -u",
@@ -68,17 +68,17 @@
   "12-15T05:38 auto: run_command 669a7c39: set -u",
   "12-15T05:40 browser test run_command 669a7c39: pass, nothing committed",
   "12-15T05:41 auto: commit ae3868f to dev: live-preview: CAPABILITIES A8 (local + browser tests), remove live-preview from ",
-  "12-15T05:42 auto: ship dev -> main e24add3"
+  "12-15T05:42 auto: ship dev -> main e24add3",
+  "12-15T05:42 shipped ae3868f -> main e24add3; WAITING live-preview line removed; CAPABILITIES A8 added"
  ],
  "notes": [
   "Sajib wants a SEPARATE link in the phone browser, not inside Claude app.",
   "Sajib said YES 2026-12-15: show everything possible live (preview, job progress, Claude tool-call feed, checkpoint lines). He also asked to use the frontend-design skill for a professional design (done: slate palette, timeline feed, amber=running teal=done coral=failed).",
   "Claude's thinking is NOT shown (MCP cannot). Claude's tool calls INSIDE our MCP are shown as a live activity feed.",
   "Voice not in HTML preview (known gap). Engine libs (/lib/*.js) not served in preview yet.",
-  "Work on dev only. Ship only after asking Sajib; then he refreshes the connector. After ship the Durable Object migration v2 deploys with main.",
-  "On shipping: remove the live-preview line from WAITING.md (his notebook, do not rewrite other lines).",
-  "Local server + headless browser tests passed 2026-12-15; only real-token GitHub routes remain, they need ship."
+  "Sajib said yes to ship 2026-12-15; shipped to main e24add3. After connector refresh, real-token test is next.",
+  "WAITING.md live-preview line already removed on ship."
  ],
  "plan": "WHAT: a live preview link served by our Cloudflare Worker. Claude app stays the chat; the link is a second tab.\nWHY: social-media tools feel cool because a preview updates while AI works. Inside Claude app we cannot add a preview box, so a separate link is the way.\nHOW (small levels, one verifiable step each):\nL1 Preview page. Worker route /live/<token>/<path> serves a file from branch dev (GH_TOKEN, no Pages deploy wait). Page polls the latest dev commit sha every ~3 s and reloads the iframe when it changes. Compare with GitHub Pages delay (pages.yml) and keep the faster one. Not verified yet: either speed.\nL1b HTML animation player: seek(t) pages get play/pause/scrub. No voice (VOICE is injected only by the render engine; known GAP).\nL2 Status panel: GitHub Actions run steps (done/RUNNING/waiting, like the actions tool) for render/edit jobs, shown on the page. Later upgrade polling to Durable Object WebSocket push (free plan allows SQLite-backed DO; 100k requests/day; WebSocket messages count 20:1).\nL2b Claude log: page reads project state from branch claude-state (checkpoint report/next/note), so no new MCP tool (tool text budget stays small). Updates only when Claude checkpoints.\nSecurity: secret token in the URL; dev files are public anyway (public repo).\nNOT in scope: live stream of Claude's thinking (MCP cannot); one-screen chat+preview inside Claude app (not possible); MCP progress notifications (not shown in Claude phone app, unsure).\nShip only after Sajib says yes; then he refreshes the connector.\nRESEARCH 2026-12-15: Bolt uses in-browser WebContainers; Cloudflare DO + WebSocket works on free plan; MCP progress exists but client display unsure.",
- "report": "DONE: live-preview on dev (31876f3, CI success). Local server test passed (job f98d80ba). BROWSER TEST PASSED (job 669a7c39, Playwright headless Chromium 390x844 mobile, wrangler dev --local, GitHub routes /head /list /runs /file MOCKED in the browser): link turns Live, 2 file picks shown, picked file loads in iframe, sha change aaaaaaa->bbbbbbb reloaded the iframe (2 loads), Activity timeline shows 3 real tool calls (2 ok teal, 1 error coral with the job id as summary), Jobs shows running (amber, 7/12), success (teal), failure (coral) cards and badge 1, no horizontal overflow, 0 console/page errors. 4 screenshots looked at by eye: clean dark slate design. LEFT: ship (ask first), then real-token check. NOT VERIFIED: real GitHub /head /file /runs, real phone, Safari/Chrome mobile differences, long-running WebSocket (reconnect after idle), request use on free plan under polling, running event shown in feed live, /lib/*.js in preview."
+ "report": "SHIPPED 2026-12-15: dev ae3868f merged to main e24add3 (check PASS typecheck+build+test). Cloudflare deploy of main + DO migration v2 NOT verified yet (no tool shows deploy). Tests before ship: local server (f98d80ba), headless browser with mocked GitHub (669a7c39). LEFT: Sajib refreshes connector; open live link from project_resume on phone; verify real /head /file /runs, WebSocket live feed, free-plan use under polling. Optional later: tasks 4 (seek player), 6 (claude-state lines on page). NOT VERIFIED: deploy live, real token routes, real phone."
 }
