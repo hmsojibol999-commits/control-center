@@ -4,7 +4,7 @@
  "goal": "Make the engine able to build ANY kind of video (story, kids, motivational, comedy, explainer, ad, news, English lessons) from just a script plus Claude's brain, with real emotion so the video does not feel robotic. Limit: no direct AI video generation like Sora/Kling; everything else possible. Claude reads the script, decides mood per line (happy, sad, cry, fear, anger, love, humor, suspense) and adds the small details itself.",
  "status": "active",
  "created": "2026-12-15T13:07:17.916Z",
- "updated": "2026-12-15T15:27:17.944Z",
+ "updated": "2026-12-15T15:27:22.861Z",
  "tasks": [
   {
    "id": 1,
@@ -116,10 +116,9 @@
   "Task 6: flat flag = range<10 st AND sentence-pitch spread<1.0 st AND loudness spread<2 dB. Set from one calibration run (Chatterbox EN range 14-17 st; edge Bangla neutral 9.1, emotional 9.3). Few takes: UNSURE. Not judged by ear.",
   "Task 7 done: 12 expressions + 17 poses all drawn (job 071288dd, by eye small size). Test page fixed to 5x6 grid (bee79f5)."
  ],
- "next": "Task 8: read scripts/fx-characters.js, add child and elder types and small props (phone, book, bag, cup, laptop); extend examples/characters-emotions-test.html (or a new props test); preview with engine_ref dev, look at frames.",
- "last_sha": "fe2b43abf9ed9479f63984d573efb6d2d84abf6a",
+ "next": "Task 8: look at preview job 8a4fcdcabe7a417b9e30216eed9d2a4d (examples/characters-types-test.html: age child/elder, glasses, props). Fix what looks wrong, add CAPABILITIES A10 line, mark 8 done. Then task 9.",
+ "last_sha": "0297e37b051d55fe4f071c9aea62ce5365ce8fe8",
  "log": [
-  "12-15T13:17 Task 1 done: EMOTION_BASELINE.md committed (c915cd2) on dev. Only that file changed.",
   "12-15T13:20 auto: run_command 1a88210f: set -e",
   "12-15T13:22 Task 2 verified after resume: commit d85af7a, check PASS (typecheck, build, test). Files: scripts/voice_chatterbox.py, scripts/render_html.py, cloudflare/htmlspec.ts.",
   "12-15T13:23 auto: commit f7c3755 to dev: task 3: natural voice details: gap after a sentence shaped by its ending plus se",
@@ -158,7 +157,8 @@
   "12-15T15:23 auto: commit fe2b43a to dev: task 7: WEAK_POINTS line (test page had more items than the canvas) + CAPABILITI",
   "12-15T15:24 task 7 done, task 8 next",
   "12-15T15:26 auto: commit 0297e37 to dev: task 8: FX.character age child/elder, glasses, props phone book bag cup laptop +",
-  "12-15T15:27 auto: render_html job 8a4fcdcabe7a417b9e30216eed9d2a4d (preview)"
+  "12-15T15:27 auto: render_html job 8a4fcdcabe7a417b9e30216eed9d2a4d (preview)",
+  "12-15T15:27 task 8 code committed 0297e37, preview job pending"
  ],
  "notes": [
   "Sajib writes Bangla in Latin letters; reply short simple Bangla",
