@@ -1,0 +1,52 @@
+{
+ "slug": "english-shorts-ep01-discuss-about",
+ "name": "English Shorts Ep01 - Discuss About",
+ "goal": "Produce a professional 9:16 (1080x1920) YouTube Short, ~45-60s, \"Stop Saying 'Discuss About'\", English learners, with voice-over, SFX, music, icons, illustrations. User wants only the final video.",
+ "status": "planning",
+ "created": "2026-12-15T06:59:05.391Z",
+ "updated": "2026-12-15T06:59:05.391Z",
+ "tasks": [
+  {
+   "id": 1,
+   "title": "Read toolbox libs/skills and presets",
+   "status": "todo"
+  },
+  {
+   "id": 2,
+   "title": "Collect icons and make illustrations",
+   "status": "todo"
+  },
+  {
+   "id": 3,
+   "title": "Write HTML for 6 scenes",
+   "status": "todo"
+  },
+  {
+   "id": 4,
+   "title": "Preview frames and fix",
+   "status": "todo"
+  },
+  {
+   "id": 5,
+   "title": "Final render with voice, SFX, music",
+   "status": "todo"
+  },
+  {
+   "id": 6,
+   "title": "Verify with analyze_media and deliver link",
+   "status": "todo"
+  }
+ ],
+ "decisions": [],
+ "next": "Agree the plan with the user, then checkpoint status active",
+ "last_sha": "484ad5495901fec3feb416a134538dd178af9403",
+ "log": [],
+ "notes": [
+  "Script: 6 scenes (Hook, Mistake, Correction, Alternative, Quick test A/B, Answer+CTA); full text from user's document",
+  "Format 9:16, 1080x1920, English, natural American voice, music 15-20dB below narration",
+  "Length up to ~1 min or slightly more is fine",
+  "User wants only final video; if limit ends he writes 'resume project' to a new agent",
+  "Red for mistakes, green for corrections; bold sans-serif; central safe area"
+ ],
+ "plan": "1) Read list_toolbox (libs + skills) and list_presets. 2) Find icons/assets via find_asset, make illustrations via make_image. 3) Write HTML (DURATION, seek(t)) with 6 scenes per script: hook, mistake, correction, alternative, quiz, answer+CTA. Red=mistake, green=correct, safe area, change composition every 2-4s, synced subtitles. 4) Preview frames, fix, then final render (chatterbox voice, rate about -5, sfx, music low). 5) Check with analyze_media, deliver video_url. Checkpoint after each chunk so a new agent can resume."
+}
