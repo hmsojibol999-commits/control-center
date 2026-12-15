@@ -80,6 +80,7 @@ Read `CAPABILITIES.md` first. Section A lists only what a real test proved, so d
 3. Before each task: checkpoint it as `doing` with the exact files and the next step. After it: checkpoint `done`. Then at most one small step is ever lost.
 4. `autoLog` writes a line for `repo_commit`, `gh_commit`, `ship`, `gh_run_workflow`, `run_command` and `render_html` (with the job_id), so even unsaved work leaves a trail.
 5. Keep tasks small: one verifiable step each.
+6. Limit-safety v2 (task 21, 2026-12-15): `RULES.md` 3c. Commit each file at once (`WIP:` prefix when unfinished), checkpoint `doing` with files + next step before a task, one-line `note` after each step. Look for `WIP:` commits in the repo log on resume.
 
 ## Memory layers (project memory-upgrade, 2026-12-13)
 

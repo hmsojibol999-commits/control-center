@@ -46,6 +46,15 @@ After `project_resume`, open your first reply with one short line: who the user 
 - When the user picks one to start: use `project_start`, then mark it as started in `WAITING.md` (remove the line when the project is done).
 - Never rewrite or delete the user's lines in `WAITING.md` without being asked.
 
+## 3c. Limit-safety (the free limit can end at ANY moment)
+
+- Code that exists only in the chat is lost at the limit. Commit every file to `dev` the moment it is written (`repo_commit`), not in a batch at the end. An unfinished file is committed too, with message prefix `WIP:` so the next agent sees it.
+- Before each task: `project_checkpoint` doing=[id] with the exact files and the next step (field `next`). After each commit of a task step: a one-line `note` checkpoint (cheap). After the task: done=[id] plus report and session_notes.
+- Split a task into steps of one commit each. Write a small stub or the test first, then grow it, so something usable is always saved.
+- Non-stop mode: when Sajib said `shuru`, go through the task list without asking him anything. Only `ship` and a final video render need his yes.
+- New agent after a limit: `project_resume`; if it shows `Changed since last checkpoint`, `auto:` lines or a `WIP:` commit, read those files, run `check`, checkpoint them, then go on. Never redo committed work.
+- Do not start a long run (render, big test) without a checkpoint first.
+
 ## 4. Docs to keep true
 
 - `CAPABILITIES.md`: a line goes into A only after a real test (say how and when). Failures and guesses go into C.
