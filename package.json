@@ -15,7 +15,7 @@
     "setup": "node scripts/setup.mjs",
     "doctor": "node scripts/doctor.mjs",
     "sample": "node scripts/run-sample.mjs",
-    "test": "node --test dist/__tests__/numbers.test.js dist/__tests__/analyze-flow.test.js dist/__tests__/spec.test.js dist/__tests__/cache.test.js dist/__tests__/footage.test.js dist/__tests__/guard.test.js dist/__tests__/budget.test.js dist/__tests__/transcript.test.js dist/__tests__/compare.test.js dist/__tests__/analyze-compare.test.js dist/__tests__/analyze-timeline.test.js dist/__tests__/edit-flow.test.js dist/__tests__/level-audio.test.js dist/__tests__/skills.test.js dist/__tests__/words-over-sounds.test.js dist/__tests__/live.test.js",
+    "test": "node --test dist/__tests__/numbers.test.js dist/__tests__/analyze-flow.test.js dist/__tests__/spec.test.js dist/__tests__/cache.test.js dist/__tests__/footage.test.js dist/__tests__/guard.test.js dist/__tests__/budget.test.js dist/__tests__/transcript.test.js dist/__tests__/compare.test.js dist/__tests__/analyze-compare.test.js dist/__tests__/analyze-timeline.test.js dist/__tests__/edit-flow.test.js dist/__tests__/level-audio.test.js dist/__tests__/skills.test.js dist/__tests__/words-over-sounds.test.js",
     "render:workflow": "node scripts/run-workflow-job.mjs",
     "deploy:worker": "wrangler deploy",
     "dev:worker": "wrangler dev",

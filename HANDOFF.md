@@ -103,6 +103,10 @@ Read `CAPABILITIES.md` first. Section A lists only what a real test proved, so d
 - Read with `list_toolbox({topic:'skills'})` (index) and `list_toolbox({topic:'skill:<name>'})` (one skill). Only read a skill when it fits the task.
 - A skill must hold something Claude cannot know alone about this engine. Measure with and without; drop what does not help.
 
+## Live preview page removed (task 47, 2026-12-16)
+
+- The phone page /live/<token> (LiveHub, live.ts, live-page.ts, live-core.ts) was deleted at Sajib's request. Wrangler migration v3 deletes the LiveHub class (its stored event list goes with it). project_resume no longer prints a LIVE LINK. Page previews stay: render_html preview and screenshot.
+
 ## Secrets
 
 - Cloudflare: `GH_TOKEN`, `MCP_API_KEY`
