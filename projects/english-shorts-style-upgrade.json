@@ -1,0 +1,46 @@
+{
+ "slug": "english-shorts-style-upgrade",
+ "name": "english-shorts-style-upgrade",
+ "goal": "Make the English Shorts series (Ep01 discuss-about remake, then Ep02+) more attractive: more people/cartoon characters in every example, sharper visuals, more motion. User Sajib said Ep01 was impressive (the cartoon characters and examples were loved) but wants it better.",
+ "status": "planning",
+ "created": "2026-12-15T10:01:42.325Z",
+ "updated": "2026-12-15T10:01:42.325Z",
+ "tasks": [
+  {
+   "id": 1,
+   "title": "Ask Sajib which to do first: remake Ep01, Ep02, or both (Ep01 first then Ep02) - he said he will remake later, details saved here",
+   "status": "todo"
+  },
+  {
+   "id": 2,
+   "title": "Find better character images (people talking, 2 people, meeting) and test cutouts",
+   "status": "todo"
+  },
+  {
+   "id": 3,
+   "title": "Rewrite rule scene with 2 people and speech bubbles (wrong = red X, right = green tick)",
+   "status": "todo"
+  },
+  {
+   "id": 4,
+   "title": "Add more motion: slide-ins, typing bubbles, pop marks, confetti",
+   "status": "todo"
+  },
+  {
+   "id": 5,
+   "title": "Sharpen text and visuals, then preview and check frames",
+   "status": "todo"
+  },
+  {
+   "id": 6,
+   "title": "Final render, analyze_media, deliver video and caption",
+   "status": "todo"
+  }
+ ],
+ "decisions": [],
+ "next": "Agree the plan with the user, then checkpoint status active",
+ "last_sha": "5e6f48d8ab5112f5f5ef29932fd9a9ca362fa78f",
+ "log": [],
+ "notes": [],
+ "plan": "WHAT: Remake Ep01 (examples/en-short-ep01-discuss-about.html) in an upgraded style, then use the same style for Ep02 and later episodes. WHY: Sajib's feedback: characters/examples were great; showing people in the examples makes the video more attractive; wants it sharper and more advanced. HOW: (1) People in every example: the rule scene gets 2 people talking, wrong sentence shown in one person's speech bubble with red X, right sentence in the other's with green tick; the quiz and answer scenes keep the characters. (2) Sharper: pick higher-quality character images with clean cutouts (assets .png, cutout true), bigger and bolder text, keep 1080x1920. (3) More motion: characters slide in, speech bubbles type in word by word, red X / green tick pop, confetti on the right answer. Keep what worked: dark ink style, red/green, Space Grotesk + Inter, 7 scenes, ~54 s, music_volume 0.2, chatterbox voice with per-line rate -5. Voiceover text of Ep01 v1 is cached; changing any line means a new voice generation (slow), so keep the text unless needed. Upload caption format: title with #shorts plus description with example, rule, quick test, hashtags."
+}
