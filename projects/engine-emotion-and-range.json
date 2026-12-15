@@ -4,7 +4,7 @@
  "goal": "Make the engine able to build ANY kind of video (story, kids, motivational, comedy, explainer, ad, news, English lessons) from just a script plus Claude's brain, with real emotion so the video does not feel robotic. Limit: no direct AI video generation like Sora/Kling; everything else possible. Claude reads the script, decides mood per line (happy, sad, cry, fear, anger, love, humor, suspense) and adds the small details itself.",
  "status": "active",
  "created": "2026-12-15T13:07:17.916Z",
- "updated": "2026-12-15T19:03:42.719Z",
+ "updated": "2026-12-15T19:06:33.341Z",
  "tasks": [
   {
    "id": 1,
@@ -275,7 +275,6 @@
  "next": "Look at previews 50a306bb (motion) and a26dea03 (diagram) with check_render; if OK mark 30 done. Then task 31: effects exist already (vignette, grain, rays, flare, rain, lightning, explosion): check for missing bokeh, sparkle, impact flash only.",
  "last_sha": "5f51e01da8b458d48a774d837f7682db87210332",
  "log": [
-  "12-15T17:30 task 14 steps 1-3 verified: check PASS on dev 1a202f8",
   "12-15T17:32 auto: commit 4b989d8 to dev: task 14: examples/grade-test.html (5 mood looks + timewarp)",
   "12-15T17:33 auto: render_html job 6bc9f5183b3d473ab64ff0181869e727 (preview)",
   "12-15T17:37 auto: commit 2ee2e44 to dev: task 14: CAPABILITIES A15 mood grades and timewarp (preview 6bc9f518)",
@@ -314,7 +313,8 @@
   "12-15T19:02 auto: render_html job 50a306bb7ae5441e8abeaee0dead9c2b (preview)",
   "12-15T19:02 auto: commit 5f51e01 to dev: task 30 step 2: examples/diagram-test.html + FX.flow/FX.compare doc line",
   "12-15T19:03 auto: render_html job a26dea03889446fdace5fed1e6e9bfbf (preview)",
-  "12-15T19:03 task 30 steps 1-2 committed (6197e46, 5f51e01, check PASS); previews: motion 50a306bb, diagram a26dea03 (1080x1920)"
+  "12-15T19:03 task 30 steps 1-2 committed (6197e46, 5f51e01, check PASS); previews: motion 50a306bb, diagram a26dea03 (1080x1920)",
+  "12-15T19:06 auto: commit 9426b98 to dev: WIP: task 31 step 1: scripts/fx-light.js (FX.sparkle, FX.flash) + unit test"
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest, no filler",
