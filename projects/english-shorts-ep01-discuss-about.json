@@ -4,7 +4,7 @@
  "goal": "Produce a professional 9:16 (1080x1920) YouTube Short, ~45-60s, \"Stop Saying 'Discuss About'\", English learners, with voice-over, SFX, music, icons, illustrations. User wants only the final video.",
  "status": "active",
  "created": "2026-12-15T06:59:05.391Z",
- "updated": "2026-12-15T06:59:15.010Z",
+ "updated": "2026-12-15T07:04:45.555Z",
  "tasks": [
   {
    "id": 1,
@@ -14,12 +14,12 @@
   {
    "id": 2,
    "title": "Collect icons and make illustrations",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 3,
    "title": "Write HTML for 6 scenes",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 4,
@@ -37,18 +37,22 @@
    "status": "todo"
   }
  ],
- "decisions": [],
- "next": "Read repo rule files, skills, then collect assets and write HTML.",
+ "decisions": [
+  "Style: dark ink + red/green, Space Grotesk/Inter; 7 scenes; chatterbox voice; 3 make_image illustrations (people, meeting, student); file examples/en-short-ep01-discuss-about.html on dev"
+ ],
+ "next": "Commit HTML to dev, preview render (preview_times), fix, then final render + analyze_media",
  "last_sha": "484ad5495901fec3feb416a134538dd178af9403",
  "log": [
   "12-15T06:59 User said go ahead (yes) for the video project; starting work."
  ],
  "notes": [
-  "Script: 6 scenes (Hook, Mistake, Correction, Alternative, Quick test A/B, Answer+CTA); full text from user's document",
-  "Format 9:16, 1080x1920, English, natural American voice, music 15-20dB below narration",
-  "Length up to ~1 min or slightly more is fine",
-  "User wants only final video; if limit ends he writes 'resume project' to a new agent",
-  "Red for mistakes, green for corrections; bold sans-serif; central safe area"
+  "Script: 6 scenes from user's doc; full text in first message of chat",
+  "Format 9:16 1080x1920 English; music low; ~1 min ok",
+  "User wants only final video; will not watch; if limit ends he says 'resume project' to new agent",
+  "Voice lines final (15 lines) cached by text: do not edit text after first preview",
+  "Render ~15 min expected: poll wait_render, analyze_media before delivering",
+  "Image urls: people https://video-generator.hmsojibol999.workers.dev/img/ac3b7d37660348c59058e8a242e91637.jpg ; student .../6a3f8a1b44fe4a25b55958a1b96dd6f4.jpg ; meeting old .../7e20684e868240338cf8b0c302502b2b.jpg (has logo, replace)"
  ],
- "plan": "1) Read list_toolbox (libs + skills) and list_presets. 2) Find icons/assets via find_asset, make illustrations via make_image. 3) Write HTML (DURATION, seek(t)) with 6 scenes per script: hook, mistake, correction, alternative, quiz, answer+CTA. Red=mistake, green=correct, safe area, change composition every 2-4s, synced subtitles. 4) Preview frames, fix, then final render (chatterbox voice, rate about -5, sfx, music low). 5) Check with analyze_media, deliver video_url. Checkpoint after each chunk so a new agent can resume."
+ "plan": "1) Read list_toolbox (libs + skills) and list_presets. 2) Find icons/assets via find_asset, make illustrations via make_image. 3) Write HTML (DURATION, seek(t)) with 6 scenes per script: hook, mistake, correction, alternative, quiz, answer+CTA. Red=mistake, green=correct, safe area, change composition every 2-4s, synced subtitles. 4) Preview frames, fix, then final render (chatterbox voice, rate about -5, sfx, music low). 5) Check with analyze_media, deliver video_url. Checkpoint after each chunk so a new agent can resume.",
+ "report": "Done: read rules/toolbox/skills, made 3 illustrations (people ac3b7d37..., meeting 7e20684e... has laptop logo so regenerating, student 6a3f8a1b...) on https://video-generator.hmsojibol999.workers.dev/img/<id>.jpg. Left: HTML, preview, final render. Not verified: all."
 }
