@@ -4,7 +4,7 @@
  "goal": "Make the English Shorts series (Ep01 discuss-about remake, then Ep02+) more attractive: more people/cartoon characters in every example, sharper visuals, more motion. User Sajib said Ep01 was impressive (the cartoon characters and examples were loved) but wants it better.",
  "status": "planning",
  "created": "2026-12-15T10:01:42.325Z",
- "updated": "2026-12-15T10:01:42.325Z",
+ "updated": "2026-12-15T10:02:00.498Z",
  "tasks": [
   {
    "id": 1,
@@ -40,7 +40,9 @@
  "decisions": [],
  "next": "Agree the plan with the user, then checkpoint status active",
  "last_sha": "5e6f48d8ab5112f5f5ef29932fd9a9ca362fa78f",
- "log": [],
+ "log": [
+  "12-15T10:02 auto: commit 3b1b231 to dev: WAITING.md: add english-shorts-style-upgrade (Sajib's feedback and plan for the "
+ ],
  "notes": [],
  "plan": "WHAT: Remake Ep01 (examples/en-short-ep01-discuss-about.html) in an upgraded style, then use the same style for Ep02 and later episodes. WHY: Sajib's feedback: characters/examples were great; showing people in the examples makes the video more attractive; wants it sharper and more advanced. HOW: (1) People in every example: the rule scene gets 2 people talking, wrong sentence shown in one person's speech bubble with red X, right sentence in the other's with green tick; the quiz and answer scenes keep the characters. (2) Sharper: pick higher-quality character images with clean cutouts (assets .png, cutout true), bigger and bolder text, keep 1080x1920. (3) More motion: characters slide in, speech bubbles type in word by word, red X / green tick pop, confetti on the right answer. Keep what worked: dark ink style, red/green, Space Grotesk + Inter, 7 scenes, ~54 s, music_volume 0.2, chatterbox voice with per-line rate -5. Voiceover text of Ep01 v1 is cached; changing any line means a new voice generation (slow), so keep the text unless needed. Upload caption format: title with #shorts plus description with example, rule, quick test, hashtags."
 }
