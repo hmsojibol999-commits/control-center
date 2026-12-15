@@ -4,7 +4,7 @@
  "goal": "Make the engine able to build ANY kind of video (story, kids, motivational, comedy, explainer, ad, news, English lessons) from just a script plus Claude's brain, with real emotion so the video does not feel robotic. Limit: no direct AI video generation like Sora/Kling; everything else possible. Claude reads the script, decides mood per line (happy, sad, cry, fear, anger, love, humor, suspense) and adds the small details itself.",
  "status": "active",
  "created": "2026-12-15T13:07:17.916Z",
- "updated": "2026-12-15T13:53:17.798Z",
+ "updated": "2026-12-15T13:53:24.250Z",
  "tasks": [
   {
    "id": 1,
@@ -131,7 +131,8 @@
   "12-15T13:46 Task 4 code committed 24692c2 (check PASS); real test running",
   "12-15T13:48 auto: commit 5da26c5 to dev: task 5: edge-tts voices get emotion (rate, pitch, volume) and speaker (man/woman",
   "12-15T13:52 Recovery: 5da26c5 (task 5 code, voice_edge.py) check PASS. Job 714e004b log empty (not readable).",
-  "12-15T13:53 auto: commit ace3518 to dev: task 4: live speaker test script"
+  "12-15T13:53 auto: commit ace3518 to dev: task 4: live speaker test script",
+  "12-15T13:53 auto: run_command 60ffe920: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null"
  ],
  "notes": [
   "Sajib writes Bangla in Latin letters; reply short simple Bangla",
