@@ -109,7 +109,7 @@ FX.sfx(W(0, 0).start, 'impact', 0.35);
 FX.sfx(W(0, 0).start + 0.12, 'swoosh_up', 0.2);
 FX.sfx(T.outro[0] - 0.04, 'whoosh', 0.22);
 FX.sfx(W(7, 0).start, 'pop', 0.25);
-FX.sfx(W(7, 2).start, 'tada', 0.22);
+FX.sfx(W(7, 3).start, 'tada', 0.22);
 
 const fin = FX.canvas(50);
 
@@ -135,11 +135,11 @@ function seek(t) {
   /* outro */
   FX.show(bell, t, { at: W(7, 0).start, dur: 0.5, from: 'pop' });
   FX.shake(bell, t, { at: W(7, 0).start + 0.5, dur: 0.5, power: 4 });
-  FX.confetti(confCanvas, t, { at: W(7, 2).start, x: 540, y: 1200, count: 120 });
+  FX.confetti(confCanvas, t, { at: W(7, 3).start, x: 540, y: 1000, count: 120 });
   /* captions */
   caps.forEach((c) => {
     FX.scene(c.el, t, { at: c.at, end: c.end, fade: 0.12 });
-    c.items.forEach((it) => { const on = t >= it.s, cur = on && t < it.e; it.el.style.color = cur ? C.gold : on ? C.paper : C.mute; it.el.style.transform = cur ? 'scale(1.08)' : 'scale(1)'; });
+    c.items.forEach((it) => { const on = t >= it.s, cur = on && t < it.e; it.el.style.color = cur ? C.gold : on ? C.paper : C.mute; it.el.style.transform = 'none'; });
   });
   FX.finish(fin, t, { grain: 0.04, vignette: 0.4 });
 }
