@@ -4,7 +4,7 @@
  "goal": "Make the engine able to build ANY kind of video (story, kids, motivational, comedy, explainer, ad, news, English lessons) from just a script plus Claude's brain, with real emotion so the video does not feel robotic. Limit: no direct AI video generation like Sora/Kling; everything else possible. Claude reads the script, decides mood per line (happy, sad, cry, fear, anger, love, humor, suspense) and adds the small details itself.",
  "status": "active",
  "created": "2026-12-15T13:07:17.916Z",
- "updated": "2026-12-15T18:21:06.248Z",
+ "updated": "2026-12-15T18:22:21.200Z",
  "tasks": [
   {
    "id": 1,
@@ -129,12 +129,12 @@
   {
    "id": 25,
    "title": "Genre skills pack A: documentary, news explainer, data visualization, science/tech explainer",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 26,
    "title": "Genre skills pack B: product ad, tech commercial, movie-trailer montage, reels/shorts",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 27,
@@ -259,10 +259,11 @@
   "Task 17 done: genres-story + genres-info (6dc1f64, check PASS). Next task 18: add emotion steps to existing skills video-workflow and video-qa without exceeding BODY_MAX 2200.",
   "Task 18 done (af2d9a6, check PASS). Order choice: finish skills tasks 23-27 now (cheap, same file), then phase 2 visual parts 28+; task 19/20 stay last.",
   "Task 23 done: skill director (ae19d9b, check PASS, SKILL_COUNT 19). Task 24 next: storyboard JSON schema + validator is code, not a skill; keep it planning/QC only.",
-  "Task 24 done: validator + test ALL PASS (fixed wrong test case e019d2f), director skill line 9 (516b9f4), check PASS. Task 25 next."
+  "Task 24 done: validator + test ALL PASS (fixed wrong test case e019d2f), director skill line 9 (516b9f4), check PASS. Task 25 next.",
+  "Task 25 done: one skill genres-explain (documentary, news explainer, data viz, science/tech) b654fd8, SKILL_COUNT 20, check PASS. Pack B and C will be one skill each too (BODY_MAX 2200)."
  ],
- "next": "Task 25: genre skills pack A in cloudflare/skills.ts (documentary, news explainer, data visualization, science/tech explainer); each body under BODY_MAX 2200; read genres-info first to avoid duplicating; SKILL_COUNT test must be raised; commit, check.",
- "last_sha": "516b9f497eac8f7abc43a1395d19d6cbed29a81c",
+ "next": "Task 26: skill genres-promo in cloudflare/skills.ts (product ad, tech commercial, movie-trailer montage, reels/shorts); read motion-design and genres-info AD first, do not duplicate; raise SKILL_COUNT to 21; commit via run_command python replace, check.",
+ "last_sha": "b654fd86725d89a6028282c8fdecc584181cc3e6",
  "log": [
   "12-15T16:56 auto: commit bfa3d20 to dev: task 12: scripts/mood_music.py (7 moods made by code, numpy only)",
   "12-15T16:57 auto: commit ce3d35c to dev: task 12: music accepts a mood name (happy sad tense epic calm funny romantic) in",
@@ -327,5 +328,5 @@
   "Skills: BODY_MAX 2200 per skill body in cloudflare/skills.ts; SKILL_COUNT in src/__tests__/skills.test.ts"
  ],
  "plan": "Goal: engine makes ANY video (story, kids, motivational, comedy, explainer, documentary, ad, news, trailer, 3D, English lessons) from a script + Claude brain, with real emotion, sharp design, good sound, auto QC. No generative video (Sora/Kling) and no photoreal people. ADDITIVE: old engine stays; new parts are doors/windows (GOAL.md), no templates, no JSON video builder.\nMERGED with Sajib's big prompt (2026-12-15, ChatGPT 'Master Engine Upgrade'). Overlap: camera=11, mood music/ducking=12-13, skills=15-18. New work = tasks 21-46.\nCUT OR CHANGED vs the prompt (told to Sajib):\n- Blueprint JSON as a render builder: NO (GOAL.md: no JSON video builder). Storyboard JSON is optional, for planning/QC only (24).\n- New MCP tools: NO new tools (budget.test.ts). Director and single-command flow = skills in list_toolbox + existing render_html (23,41).\n- Photoreal people, generative video, ready 'movie action' scenes: impossible free. SVG people, procedural, stock only.\n- Blender 3D in every job: NO. Three.js in the render page (34); Blender stays on-demand.\n- Separate README/ARCHITECTURE docs: NO duplicates; use CAPABILITIES, HANDOFF, GAPS; add small TESTING.md + .env.example (46).\n- Music: no verified free music source yet; code-made or CC0 with licence check (12). Free music licence NOT verified.\n- Voice emotion limits stay (Chatterbox: no laugh/sigh, no Bangla).\nPHASES (do in this order): \n0 SAFETY: 21 limit-safety v2; 22 audit map PROMPT_MAP.md (A done / B improve / C add; do not rebuild A).\n1 WORLD+CAMERA: 10, 11.\n2 VISUAL PARTS: 28 typography, 29 motion, 30 diagram/infographic, 31 effects, 32 transitions chooser, 33 design tokens + contrast/safe-area check, 34 Three.js 3D.\n3 AUDIO: 35 word timestamps to FX, 12 mood music, 13 ducking+ambience+sfx, 14 grade/slow-mo, 36 sound design pack, 37 audio QC.\n4 ASSETS: 38 asset manifest (source, licence, hash, fallback).\n5 DIRECTOR+SKILLS: 23 director skill, 24 storyboard JSON validator, 25-27 genre skill packs, 15 script-direction, 16 emotion-craft, 17 genre skills (english-shorts = one genre), 18 update video-workflow/video-qa.\n6 QC: 39 video QC (black/frozen frames, overflow, contact sheet), 40 script coverage + placeholder check.\n7 ORCHESTRATION: 41 make-video single-command skill with stage progress, retry limit 2; 42 job safety (duplicate guard, fps/size fallback report); 43 security review (untrusted HTML/URL/path, size limits); 44 16:9 and 1:1 at 30/60 fps.\n8 CLOSE: 45 tests incl. backward compat (old examples still render); 46 docs (CAPABILITIES, HANDOFF, GAPS, TESTING.md, .env.example, Termux notes); then 19 acceptance (30 s emotional story, plus one non-English-lesson genre; render only with Sajib's yes); then 20 final check, ask Sajib, ONE ship.\nEach part = one FX/option, one doc line, one real test. Free licences only. Check existing FX (lineChart, pie, parallax, snow, fire, smoke, kinetic, transition, morph, character, bubble) BEFORE building: extend, do not duplicate.\nRULES: dev only; check before ship; ship only with Sajib's yes; no final render without his yes; previews only when needed; checkpoint per chunk and BEFORE each task as 'doing' with exact files and next step; 'not verified' honestly; one GAPS/WEAK_POINTS line when needed. Project stays status planning until Sajib says shuru.",
- "report": "DONE: 1-18, 21-24 on dev (check PASS at 516b9f4). LEFT: 19, 20, 25-46. VERIFIED: storyboard_validate test ALL PASS (21 cases, run on runner); check PASS typecheck+build+test. NOT VERIFIED: skills by use in a real video (task 19); mood looks by taste; slow-mo with voice; voice by ear; lip sync; walk/run motion; small props; world full-size; camera by eye; music/sfx by ear; ambience loop; ducking in a real render. UNSURE: thin bottom edge line in camera-test at 7.0 s; funny music very bright. No ship."
+ "report": "DONE: 1-18, 21-25 on dev (check PASS at b654fd8). LEFT: 19, 20, 26-46. VERIFIED: check PASS; storyboard test ALL PASS. NOT VERIFIED: skills by use in a real video (task 19); mood looks by taste; slow-mo with voice; voice by ear; lip sync; walk/run motion; small props; world full-size; camera by eye; music/sfx by ear; ambience loop; ducking in a real render. UNSURE: thin bottom edge line in camera-test at 7.0 s; funny music very bright. No ship."
 }
