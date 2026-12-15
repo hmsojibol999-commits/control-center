@@ -2,14 +2,14 @@
  "slug": "english-short-1",
  "name": "english-short-1",
  "goal": "One English-learning short video, 9:16 (1080x1920), English voice-over, text only (no pictures). Sajib only downloads the final video; any agent can continue from the saved files and checkpoints if a session limit hits.",
- "status": "planning",
+ "status": "active",
  "created": "2026-12-15T06:04:09.224Z",
- "updated": "2026-12-15T06:04:09.224Z",
+ "updated": "2026-12-15T06:04:14.320Z",
  "tasks": [
   {
    "id": 1,
    "title": "Write examples/en-short-1.html (9:16, VOICE-timed) and commit to dev",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 2,
@@ -33,9 +33,11 @@
   }
  ],
  "decisions": [],
- "next": "Agree the plan with the user, then checkpoint status active",
+ "next": "Write examples/en-short-1.html (9:16, VOICE-timed) and commit to dev",
  "last_sha": "64895237a38184b3df643bdbe4c18e970c603b62",
- "log": [],
+ "log": [
+  "12-15T06:04 Sajib asked to make it (= yes). Writing examples/en-short-1.html"
+ ],
  "notes": [
   "Sajib (Bangla, phone) asked 2026-12-15: make ONE English-learning short video 9:16; read the skills first; he will do nothing else, only download the video.",
   "If the session limit ends mid-build, a new agent must continue from the saved files and checkpoints (file examples/en-short-1.html on dev, job_ids in checkpoint notes).",
