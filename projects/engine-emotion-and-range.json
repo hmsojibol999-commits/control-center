@@ -2,14 +2,14 @@
  "slug": "engine-emotion-and-range",
  "name": "engine-emotion-and-range",
  "goal": "Make the engine able to build ANY kind of video (story, kids, motivational, comedy, explainer, ad, news, English lessons) from just a script plus Claude's brain, with real emotion so the video does not feel robotic. Limit: no direct AI video generation like Sora/Kling; everything else possible. Claude reads the script, decides mood per line (happy, sad, cry, fear, anger, love, humor, suspense) and adds the small details itself.",
- "status": "planning",
+ "status": "active",
  "created": "2026-12-15T13:07:17.916Z",
- "updated": "2026-12-15T13:07:17.916Z",
+ "updated": "2026-12-15T13:14:57.435Z",
  "tasks": [
   {
    "id": 1,
    "title": "Baseline: measure how robotic Ep01 v1 voice is (pitch range, pace variety, pauses) with analyze_media; read voice code, write findings",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 2,
@@ -107,10 +107,14 @@
    "status": "todo"
   }
  ],
- "decisions": [],
- "next": "Agree the plan with the user, then checkpoint status active",
+ "decisions": [
+  "Sajib said 'Shuru koro': plan agreed, work started."
+ ],
+ "next": "Task 1: read voice code, measure Ep01 v1 voice with analyze_media, write baseline findings.",
  "last_sha": "453e2bebd86ac00567e7ff99874e48c31977f391",
- "log": [],
+ "log": [
+  "12-15T13:14 Plan approved by Sajib 2026-12-15; no code changed yet."
+ ],
  "notes": [
   "Sajib writes Bangla in Latin letters; reply short Bangla",
   "Sajib: engine must make ANY video (not only English), script + Claude brain is enough; no direct AI video generation needed",
