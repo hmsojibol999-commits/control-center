@@ -202,6 +202,23 @@ SUSPENSE: voice whisper or serious, rate -5, pauses 1 s or more | look tense | m
 RULES: contrast makes a feeling, so put a calm or silent beat right before the peak. Change one layer at a turn, not all at once. Return to neutral after the peak (grade ramp back, cam hold:false). Chatterbox cannot laugh or sigh: use sfx. Bangla edge voices carry emotion only as rate and pitch, so lean on face, colour and music.
 Not verified: by ear, by eye at full size, a full video with these sets (task 19).`,
   },
+  "genres-story": {
+    when: "Story genres: kids story, comedy skit, motivational video. Format, arc, voice, characters, colours, sound. Pair with script-direction.",
+    body: `GENRES (story). Decide the genre from the script, then use skill:script-direction for the table and skill:emotion-craft for the peak. Numbers are start points, not verified by ear.
+KIDS STORY: 40-60 s, 5-7 scenes. Arc: meet, problem, try (twice), solve, lesson. Voice happy or tender, rate -5, simple words, repeat the key word. FX.character boy or girl (age child), FX.world park, classroom or room, time day, bright primary colours. Text 70 px or more, few words. Music happy or calm, volume about 0.2. Fear stays mild: tense music short, no sting. Sounds: pop, whoosh. One clear lesson in the last line.
+COMEDY SKIT: 20-40 s, two characters with distinct voices (skill:characters). Arc: setup, expectation, twist, punchline in the last 2 s. Pause 0.15 between lines, then a 0.5 s beat right before the punchline. Faces surprised or shy, poses shrug or facepalm. Hard cuts, one quick camera push on the punchline. Music funny, low, drop it under the punchline. Sounds: pop, wrong. Never explain the joke.
+MOTIVATIONAL: 25-45 s. Voice serious or tender, rate -8, long pauses (0.8-1.2). Key words as FX.kinetic in big type. Dark to light: FX.world time sunrise and FX.grade faded changing to happy at the turn line. Music calm or epic, rising at the turn. Camera slow push 1.15. One person or silhouette is enough. Peak = the turn line; last line = a call to act. Do not attach quotes to real people unless the user gives the source.
+All: one peak per 10 s, calm lines around it, 1080x1920 unless asked.
+Not verified: a full video of each genre (task 19), numbers by ear.`,
+  },
+  "genres-info": {
+    when: "Info genres: explainer or documentary, ad, news. Structure, facts rule, visuals, voice, sound. Pair with script-direction.",
+    body: `GENRES (info). Facts first: numbers, names and claims come from the user or a source you checked; never invent them. Say the source on screen. Use skill:script-direction for the table.
+EXPLAINER or DOCUMENTARY: 40-60 s. Hook as a question in 3 s, then 3-5 points, one idea per scene, summary line at the end. Voice serious or teach, rate -5. Numbers as FX.lineChart, FX.pie, FX.donut or FX.bars; pictures from find_asset (CC0, name the source) or FX.parallax; FX.world for places. Text hierarchy: one big line, one small line. Music calm, volume 0.15. Camera slow pan. FX.transition between topics. No strong emotion effects.
+AD: 15-30 s. Hook with the problem in 2 s, product reveal at about 40 %, 2-3 benefits as big words with icons (find_asset), proof if the user has it, call to action in the last 3 s. Voice excited or serious, rate +5. Music happy or epic. Sounds: whoosh, pop, impact on reveals. Use the user's brand colours and logo only if supplied. No claims the user did not give (no best, no prices, no numbers). Keep text inside the safe area.
+NEWS: 30-60 s. Headline in the first 3 s, lower third with place and date. Voice serious, neutral, rate 0. Music none or calm and very low; no sting, no slow-mo. Chart or map with FX helpers. Generic SVG people only, no real faces, no invented quotes. Mark anything unverified as unverified. Last line = source and date.
+Not verified: a full video of each genre (task 19), numbers by ear.`,
+  },
 };
 
 function index(): string {
