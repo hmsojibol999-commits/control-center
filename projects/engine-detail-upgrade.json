@@ -4,7 +4,7 @@
  "goal": "Make the video engine able to produce more detailed, sharper, character-rich videos (Sajib's request after Ep01 feedback). Do this BEFORE the Ep01 remake (project english-shorts-style-upgrade).",
  "status": "active",
  "created": "2026-12-15T10:09:10.794Z",
- "updated": "2026-12-15T11:37:37.793Z",
+ "updated": "2026-12-15T11:37:45.655Z",
  "tasks": [
   {
    "id": 1,
@@ -50,7 +50,7 @@
  "decisions": [
   "Recurring characters = SVG (FX.character); AI make_image only for one-off pictures (same prompt gave different face/age/hair/proportions)."
  ],
- "next": "Task 6: speed test 30 vs 60 fps: render examples/characters-test.html twice (fps 30, 60, preview false, music none), compare run times with gh_runs, look at frames. Then task 7 docs, check, ship (ask Sajib).",
+ "next": "Task 6: wait both renders, compare run times with gh_runs, look at frames; then task 7 docs, check, ship (ask Sajib).",
  "last_sha": "e5d2d95481c5c0440b033c68aeefac7e80595350",
  "log": [
   "12-15T10:09 auto: commit aa909c7 to dev: WAITING.md: add engine-detail-upgrade (written, waiting for Sajib's start)",
@@ -78,7 +78,8 @@
   "12-15T11:13 auto: render_html job b933fd10ff2f490e839fa1bac7f3df23",
   "12-15T11:13 auto: render_html job 8874c6a07570442eba723e04fd735385",
   "12-15T11:37 auto: render_html job 86c5779dca364d19b5eee89f19a6a784",
-  "12-15T11:37 auto: render_html job 4ec3c4dfe00b4dada7f0df5946945949"
+  "12-15T11:37 auto: render_html job 4ec3c4dfe00b4dada7f0df5946945949",
+  "12-15T11:37 T6 renders: 30fps 86c5779dca364d19b5eee89f19a6a784, 60fps 4ec3c4dfe00b4dada7f0df5946945949 (characters-test.html, 8s, dev). Not verified yet."
  ],
  "notes": [
   "Sajib wants ALL improvements done; project engine-detail-upgrade is ACTIVE (he said start 2026-12-15)",
