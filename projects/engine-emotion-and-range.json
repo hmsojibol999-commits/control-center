@@ -4,7 +4,7 @@
  "goal": "Make the engine able to build ANY kind of video (story, kids, motivational, comedy, explainer, ad, news, English lessons) from just a script plus Claude's brain, with real emotion so the video does not feel robotic. Limit: no direct AI video generation like Sora/Kling; everything else possible. Claude reads the script, decides mood per line (happy, sad, cry, fear, anger, love, humor, suspense) and adds the small details itself.",
  "status": "active",
  "created": "2026-12-15T13:07:17.916Z",
- "updated": "2026-12-15T17:43:18.224Z",
+ "updated": "2026-12-15T17:44:11.007Z",
  "tasks": [
   {
    "id": 1,
@@ -89,12 +89,12 @@
   {
    "id": 17,
    "title": "Genre skills: kids story, motivational, comedy skit, explainer/documentary, ad, news; english-shorts becomes one genre",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 18,
    "title": "Update skills video-workflow and video-qa with the emotion steps and checklist",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 19,
@@ -255,12 +255,12 @@
   "Task 13 done: 7 code-made sounds, test 58 PASS (job cff7eb3a), check PASS. Ducking already in render_html. Ambience loop not tested.",
   "Task 14 done: preview 6bc9f518 matches maths; looks differ by eye at small size; CAPABILITIES A15 (2ee2e44).",
   "2026-12-15: new agent verified task 15 (3295a32) by check PASS; moving to task 16.",
-  "Task 16 done: skill emotion-craft (93f3358, check PASS). Task 17 plan: two skills (genres-story: kids, comedy, motivational; genres-info: explainer/documentary, ad, news) because BODY_MAX is 2200; english-shorts stays as the existing genre skill."
+  "Task 16 done: skill emotion-craft (93f3358, check PASS). Task 17 plan: two skills (genres-story: kids, comedy, motivational; genres-info: explainer/documentary, ad, news) because BODY_MAX is 2200; english-shorts stays as the existing genre skill.",
+  "Task 17 done: genres-story + genres-info (6dc1f64, check PASS). Next task 18: add emotion steps to existing skills video-workflow and video-qa without exceeding BODY_MAX 2200."
  ],
- "next": "Task 17: add skills genres-story and genres-info in cloudflare/skills.ts (insert after emotion-craft, before closing };), each body <=2200 chars, point to script-direction/emotion-craft/characters/world; SKILL_COUNT 18 in src/__tests__/skills.test.ts; repo_commit check:true.",
- "last_sha": "93f33588b146ca68f6547c49c97027673e76ae9b",
+ "next": "Task 18: read cloudflare/skills.ts lines 1-100 (video-workflow, video-qa), add short emotion steps (script-direction before HTML, emotion-craft for peak, emotion checklist in QA); keep each body <=2200 chars; check; commit.",
+ "last_sha": "6dc1f64482f296d6623fd05326cb7554e1de065e",
  "log": [
-  "12-15T16:32 auto: render_html job 2dea15bb279c445f8e454331ab312a31 (preview)",
   "12-15T16:35 auto: commit 5c4c671 to dev: task 10: CAPABILITIES A11 (FX.world preview 2dea15bb)",
   "12-15T16:35 task 10 done, task 11 doing (new file scripts/fx-camera.js planned, read toolbox.js 106-116, 567-576, 911-931 first)",
   "12-15T16:47 auto: commit b978775 to dev: WIP: task 11: FX.cam camera (handheld, emotional push-in moments, pan, depth lay",
@@ -299,7 +299,8 @@
   "12-15T17:41 task 15 verified: check PASS on dev 3295a32 (skill script-direction, SKILL_COUNT 15)",
   "12-15T17:41 auto: commit 93f3358 to dev: task 16: skill emotion-craft (how to show 8 feelings with voice, face, colour, m",
   "12-15T17:42 task 16 committed 93f3358, check PASS",
-  "12-15T17:43 auto: commit 6dc1f64 to dev: task 17: skills genres-story (kids, comedy, motivational) and genres-info (expla"
+  "12-15T17:43 auto: commit 6dc1f64 to dev: task 17: skills genres-story (kids, comedy, motivational) and genres-info (expla",
+  "12-15T17:44 task 17 committed 6dc1f64, check PASS (SKILL_COUNT 18)"
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest, no filler",
