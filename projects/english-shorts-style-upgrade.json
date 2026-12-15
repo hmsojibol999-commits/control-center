@@ -2,9 +2,9 @@
  "slug": "english-shorts-style-upgrade",
  "name": "english-shorts-style-upgrade",
  "goal": "Make the English Shorts series (Ep01 discuss-about remake, then Ep02+) more attractive: more people/cartoon characters in every example, sharper visuals, more motion. User Sajib said Ep01 was impressive (the cartoon characters and examples were loved) but wants it better.",
- "status": "active",
+ "status": "paused",
  "created": "2026-12-15T10:01:42.325Z",
- "updated": "2026-12-15T11:51:34.223Z",
+ "updated": "2026-12-15T12:14:32.933Z",
  "tasks": [
   {
    "id": 1,
@@ -40,7 +40,7 @@
  "decisions": [
   "Ep01 first (Ep02 later). People = SVG FX.character, bubbles = FX.bubble (from engine-detail-upgrade), not AI images."
  ],
- "next": "Look at preview f5eaaf5b17f8404fbe38349c306fde67 (frame sheet + motion scan), fix overlaps in scenes 2/6/7, then add more motion/sharpen (tasks 4-5).",
+ "next": "PAUSED by Sajib 2026-12-15 (he wants more engine upgrades first). Resume only when he says. Then look at preview f5eaaf5b17f8404fbe38349c306fde67, fix overlaps in v2 scenes 2/6/7.",
  "last_sha": "453e2bebd86ac00567e7ff99874e48c31977f391",
  "log": [
   "12-15T10:02 auto: commit 3b1b231 to dev: WAITING.md: add english-shorts-style-upgrade (Sajib's feedback and plan for the ",
@@ -50,12 +50,12 @@
  ],
  "notes": [
   "Sajib writes Bangla in Latin letters; reply short Bangla; says 'chalao' to continue",
-  "Sajib said 'shuru' 2026-12-15: project active; he told me to do what I think best and finish",
-  "Ep01 first, Ep02 later",
-  "Keep v1 file; make v2 as new file",
-  "Keep voice text unchanged (cached); render at 30 fps is enough",
-  "FX.character in scripts/fx-characters.js, FX.bubble in scripts/fx-bubble.js; example examples/characters-test.html",
+  "Remake PAUSED 2026-12-15: Sajib wants more engine upgrades first (new project, he will say what)",
+  "Render a final video only when Sajib says 'video banao'; test/preview only when needed, say why",
+  "Ep01 v1 is old (job c4de836d...); v2 is the remake, keep v1",
+  "Keep voice text unchanged (cached); 30 fps is enough",
   "Ask Sajib before ship"
  ],
- "plan": "Goal: remake Ep01 (examples/en-short-ep01-discuss-about.html) as v2 in the upgraded style, then reuse for Ep02+. Sajib loved the cartoon characters/examples; wants sharper, more advanced, attractive people in examples.\nUPDATE 2026-12-15: engine-detail-upgrade is shipped (900bf00). Now available: FX.character (SVG people, poses/expressions, sharp at 1080x1920), FX.bubble (word-by-word typing bubble with red X / green tick), skills english-shorts + characters in list_toolbox, preview motion scan, 30 fps is enough (60 fps ~18% slower, +22% size, no visible gain).\nHOW: v2 file examples/en-short-ep01-v2.html (keep v1). Rule scene: 2 people, wrong sentence in one bubble with red X, right in the other with green tick (as characters-test.html). Quiz + answer scenes keep characters; confetti on right answer; slide-ins; bigger bolder text. Keep: dark ink style, red/green, Space Grotesk + Inter, 7 scenes, ~54 s, 1080x1920, music_volume 0.2, chatterbox rate -5. Keep voiceover text unchanged (v1 voice is cached; new text = slow new voice). Test: preview (motion scan + frame sheet, look by eye), then final render, analyze_media, deliver video + caption (title with #shorts, description with example, rule, quick test, hashtags). Work on dev. Ep01 v1 final job c4de836d387b4782ab2b5ca149bacf0a."
+ "plan": "Goal: remake Ep01 (examples/en-short-ep01-discuss-about.html) as v2 in the upgraded style, then reuse for Ep02+. Sajib loved the cartoon characters/examples; wants sharper, more advanced, attractive people in examples.\nUPDATE 2026-12-15: engine-detail-upgrade is shipped (900bf00). Now available: FX.character (SVG people, poses/expressions, sharp at 1080x1920), FX.bubble (word-by-word typing bubble with red X / green tick), skills english-shorts + characters in list_toolbox, preview motion scan, 30 fps is enough (60 fps ~18% slower, +22% size, no visible gain).\nHOW: v2 file examples/en-short-ep01-v2.html (keep v1). Rule scene: 2 people, wrong sentence in one bubble with red X, right in the other with green tick (as characters-test.html). Quiz + answer scenes keep characters; confetti on right answer; slide-ins; bigger bolder text. Keep: dark ink style, red/green, Space Grotesk + Inter, 7 scenes, ~54 s, 1080x1920, music_volume 0.2, chatterbox rate -5. Keep voiceover text unchanged (v1 voice is cached; new text = slow new voice). Test: preview (motion scan + frame sheet, look by eye), then final render, analyze_media, deliver video + caption (title with #shorts, description with example, rule, quick test, hashtags). Work on dev. Ep01 v1 final job c4de836d387b4782ab2b5ca149bacf0a.",
+ "report": "Paused. Done: tasks 1-2. v2 file examples/en-short-ep01-v2.html (453e2be) = v1 + SVG boy/girl + FX.bubble in scenes 2, 6, 7. Preview job f5eaaf5b17f8404fbe38349c306fde67 started, NOT looked at: overlaps not verified. Left: tasks 3 (check), 4 motion, 5 sharpen, 6 final render (only when Sajib says make the video)."
 }
