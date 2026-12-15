@@ -4,7 +4,7 @@
  "goal": "Make the video engine able to produce more detailed, sharper, character-rich videos (Sajib's request after Ep01 feedback). Do this BEFORE the Ep01 remake (project english-shorts-style-upgrade).",
  "status": "active",
  "created": "2026-12-15T10:09:10.794Z",
- "updated": "2026-12-15T11:44:01.769Z",
+ "updated": "2026-12-15T11:44:07.608Z",
  "tasks": [
   {
    "id": 1,
@@ -50,8 +50,8 @@
  "decisions": [
   "Recurring characters = SVG (FX.character); AI make_image only for one-off pictures (same prompt gave different face/age/hair/proportions)."
  ],
- "next": "Task 6: wait both renders, compare run times with gh_runs, look at frames; then task 7 docs, check, ship (ask Sajib).",
- "last_sha": "e5d2d95481c5c0440b033c68aeefac7e80595350",
+ "next": "Task 6: retry run_command timing (curl GitHub API run times for runs 49531154701 / 49531167384) when GitHub is OK; else mark time 'not verified'. Then task 7 docs, check, ship (ask Sajib).",
+ "last_sha": "0c32bff4f8a209d41e0cdcd19407910e7f2920d6",
  "log": [
   "12-15T10:09 auto: commit aa909c7 to dev: WAITING.md: add engine-detail-upgrade (written, waiting for Sajib's start)",
   "12-15T10:12 auto: commit 4a6784c to dev: engine-detail-upgrade task 1: FX.character (SVG people, seek-pure) + examples/ch",
@@ -80,7 +80,8 @@
   "12-15T11:37 auto: render_html job 86c5779dca364d19b5eee89f19a6a784",
   "12-15T11:37 auto: render_html job 4ec3c4dfe00b4dada7f0df5946945949",
   "12-15T11:37 T6 renders: 30fps 86c5779dca364d19b5eee89f19a6a784, 60fps 4ec3c4dfe00b4dada7f0df5946945949 (characters-test.html, 8s, dev). Not verified yet.",
-  "12-15T11:44 auto: commit 0c32bff to dev: GAPS: no run duration tool; run_command GitHub 500 (task 6)"
+  "12-15T11:44 auto: commit 0c32bff to dev: GAPS: no run duration tool; run_command GitHub 500 (task 6)",
+  "12-15T11:44 T6: both renders OK, time not measured (GitHub 500). GAPS line 0c32bff."
  ],
  "notes": [
   "Sajib wants ALL improvements done; project engine-detail-upgrade is ACTIVE (he said start 2026-12-15)",
@@ -93,5 +94,5 @@
   "WEAK: write edit old-text only after reading file (made one wrong guess this session, nothing committed)"
  ],
  "plan": "WHAT: upgrade the engine, skills and checks so videos have more detail: consistent characters, sharper visuals, better motion, better checking. WHY: Sajib said Ep01 was impressive but wants it more advanced and sharper, with people shown in the examples. Today characters are still images from make_image (square) placed into 1080x1920, so edges may be soft (not measured), and there is no character pack, no English-shorts skill, and the frame sheet misses motion moments (Ep01 red flash at 4.6 s was not understood). HOW (in order): (1) CHARACTERS: build a character pack of SVG and/or Lottie people (boy and girl, several poses and expressions: happy, surprised, pointing, thinking). Lottie already renders (test 2026-12-13); SVG stays sharp at any size. First test: measure sharpness of the old jpg cutouts vs SVG at 1080x1920 and look at frames. Also test whether AI images keep the same face across scenes (not verified). (2) SKILLS in list_toolbox: add 'english-shorts' (layouts for STOP, rule, quiz, answer, outro; text sizes; motion presets) and 'characters' (which pose when, speech bubble that types word by word, red X and green tick pop, confetti). Check against the existing 5 skills first, do not duplicate. (3) SMALL GAPS from GAPS.md: seeded FX.scramble; the 'blocked gsap.js' message in gl_join (find the cause); rembg is not in the render image (about 40 s per run): decide whether to bake it in; find_asset gives no cartoon people (Openverse 403 from the runner): note a workaround. (4) CHECKING: denser frame sheet around transitions and effects so flashes and mid-blend frames are seen; always look at the frame sheet by eye; add a motion check. (5) SPEED: 60 fps for a 54 s short takes long; measure 30 vs 60 fps time and look; Kaggle GPU stays paused unless Sajib says so. Rules: work on dev, check before ship, test with real renders and mark not verified honestly, update CAPABILITIES.md only after real tests, one-line GAPS.md and WEAK_POINTS.md entries when needed, checkpoint per meaningful chunk. Sajib starts it by saying start (shuru); do not edit before that. Afterwards the Ep01 remake can start (see WAITING.md english-shorts-style-upgrade).",
- "report": "Done: tasks 1-5. Task 5: render_html.py preview now runs motion_scan (~150 samples: biggest changes, one-frame flashes, stills >=3 s); motion strip starts at the biggest change by default (d517d99, check PASS). Tested on examples/scan-test.html (job 61292e7a…): found the flash at 2.00 s and the still 2.2-7.8 s. It also exposed a real FX.bubble seek-pure bug (struck 'about' ghost before 'at'); fixed in 9c7831a, re-previewed (job e002adc2…): ghost gone. Not verified: scan time cost on long voice videos; Ep01 red flash at 4.6 s not re-checked. Left: tasks 6-8."
+ "report": "Done: tasks 1-5. Task 6 partly: characters-test.html (8 s, 1080x1920, no sound, dev) rendered at 30 fps (job 86c5779d..., 1.13 MB) and 60 fps (job 4ec3c4df..., 1.39 MB, +22%); analyze_media: h264 30.0 / 60.0 fps, frame sheets look the same by eye and clean. Both runs started 11:37 and finished within ~3 wait polls: exact run time NOT measured (run_command GitHub 500 x4; gh_runs/actions show no durations). Unsure: 60 fps sheet at 0.0 s shows a small dark mark above the girl's head, not in 30 fps (not checked). Left: time numbers, tasks 7-8."
 }
