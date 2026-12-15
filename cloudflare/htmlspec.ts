@@ -27,6 +27,12 @@ const voiceName = z.string().refine((v) => VOICE_SET.has(v), { message: `Unknown
 const sfxName = z.string().refine((v) => SFX_SET.has(v), { message: "Unknown sound name. All valid names are listed in list_toolbox." });
 const rate = z.number().int().min(-50).max(50);
 
+const EMOTION_NAMES: ReadonlySet<string> = new Set(["hook", "teach", "example", "calm", "cta", "happy", "excited", "sad", "tender", "angry", "scared", "whisper", "serious", "funny", "tired"]);
+const styleName = z.string().refine((v) => {
+  const [name, power] = v.toLowerCase().split(":");
+  return EMOTION_NAMES.has(name) && (power === undefined || /^\d(\.\d+)?$/.test(power));
+}, { message: "Unknown style. Use: hook teach example calm cta happy excited sad tender angry scared whisper serious funny tired; optional intensity 0.3-1.5 like sad:1.2" });
+
 export const HtmlSpecShape = {
   html: z.string().min(1).describe("Complete self-contained HTML. Must define DURATION (seconds) and seek(t)."),
   voiceover: z.array(z.object({
@@ -35,7 +41,7 @@ export const HtmlSpecShape = {
     pause: z.number().min(0).max(30).optional(),
     voice: voiceName.optional(),
     rate: rate.optional(),
-    style: z.enum(["hook", "teach", "example", "calm", "cta"]).optional()
+    style: styleName.optional()
       .describe("Emotion for this line. Leave out: the engine picks it from the text."),
   })).max(100).default([])
     .describe("Spoken lines in order. Omit start to begin `pause` seconds (default 0.35) after the previous line."),

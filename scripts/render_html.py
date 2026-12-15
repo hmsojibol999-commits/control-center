@@ -169,7 +169,14 @@ def make_voice(lines, voice, rate, engine="chatterbox", prepared=None):
             words = asyncio.run(tts(line["text"], line.get("voice") or voice,
                                     int(rate if line_rate is None else line_rate), path))
         length = probe(path)
-        pause = line.get("pause", 0.55 if i in ready else 0.35)
+        default_pause = 0.55 if i in ready else 0.35
+        if i in ready and line.get("style"):  # an emotion sets its own pause before the line
+            try:
+                import voice_chatterbox as cb
+                default_pause = cb.settings(line["style"])[4]
+            except Exception:
+                pass
+        pause = line.get("pause", default_pause)
         start = line.get("start")
         start = end + pause if start is None else max(start, end)
         tempo = 1.0

@@ -33,6 +33,48 @@ PRESETS = {
     "cta": (0.80, 0.35),
 }
 
+# emotion: (exaggeration, cfg_weight, pace multiplier, gap between sentences s, pause before the line s).
+# Starting guesses from common Chatterbox tuning advice (more exaggeration = more drama, lower cfg = slower).
+# NOT yet judged by ear or measured: tasks 3 and 6 check them. A name may carry an intensity: "sad:0.5" .. "sad:1.5".
+EMOTIONS = {
+    "happy": (0.85, 0.35, 1.05, 0.50, 0.45),
+    "excited": (0.95, 0.30, 1.12, 0.40, 0.35),
+    "sad": (0.60, 0.55, 0.80, 1.00, 0.90),
+    "tender": (0.55, 0.50, 0.88, 0.90, 0.80),
+    "angry": (0.90, 0.30, 1.08, 0.45, 0.40),
+    "scared": (0.85, 0.30, 1.10, 0.50, 0.50),
+    "whisper": (0.40, 0.60, 0.85, 0.90, 0.80),
+    "serious": (0.60, 0.50, 0.90, 0.80, 0.70),
+    "funny": (0.85, 0.35, 1.03, 0.55, 0.50),
+    "tired": (0.45, 0.55, 0.75, 1.00, 0.90),
+}
+NEUTRAL = (0.55, 0.50, 1.0, 0.7, 0.55)
+
+
+def known_role(role):
+    name = str(role).lower().partition(":")[0]
+    return name in PRESETS or name in EMOTIONS
+
+
+def settings(role):
+    """(exaggeration, cfg, pace multiplier, sentence gap, line pause) for an old role or an emotion[:intensity].
+    An unknown name falls back to the neutral 'example' voice instead of crashing."""
+    name, _, power = str(role).lower().partition(":")
+    if name in PRESETS:
+        e, c = PRESETS[name]
+        return (e, c, 1.0, SENTENCE_GAP, 0.55)
+    base = EMOTIONS.get(name)
+    if base is None:
+        e, c = PRESETS["example"]
+        return (e, c, 1.0, SENTENCE_GAP, 0.55)
+    try:
+        k = min(1.5, max(0.3, float(power))) if power else 1.0
+    except ValueError:
+        k = 1.0
+    e, c, p, g, w = (n + (b - n) * k for n, b in zip(NEUTRAL, base))
+    return (round(min(1.2, max(0.25, e)), 3), round(min(0.8, max(0.1, c)), 3), round(min(1.25, max(0.6, p)), 3),
+            round(min(2.0, max(0.2, g)), 3), round(min(2.0, max(0.2, w)), 3))
+
 
 def pick_role(text, index, count):
     """Guess how a line should be spoken. The user never has to set this."""
@@ -261,7 +303,9 @@ def _synthesize_uncached(jobs, log=print):
     results, notes = [], []
     spent = {"gen": 0.0, "listen": 0.0, "takes": 0, "sentences": 0}
     for n, (text, role, rate, path) in enumerate(jobs):
-        exaggeration, cfg = PRESETS[role]
+        exaggeration, cfg, pace_mult, gap_s, _ = settings(role)
+        if not known_role(role):
+            notes.append(f"unknown style '{role}' in line {n}: used the neutral example voice")
         pieces, words, offset = [], [], 0.0
         for m, sentence in enumerate(split_sentences(text)):
             best = None
@@ -275,7 +319,7 @@ def _synthesize_uncached(jobs, log=print):
                 samples = trim(wav.squeeze().detach().cpu().numpy().astype(np.float32), model.sr)
                 raw = f"{path}.take.wav"
                 save_wav(raw, samples, model.sr)
-                tempo = min(1.5, max(0.5, PACE * (1 + rate / 100)))
+                tempo = min(1.5, max(0.5, PACE * pace_mult * (1 + rate / 100)))
                 if abs(tempo - 1) > 0.01:
                     paced = f"{path}.paced.wav"
                     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw,
@@ -291,7 +335,7 @@ def _synthesize_uncached(jobs, log=print):
                 value = trimmed_score(sentence, heard)
                 keep = matched_heard(sentence, heard)
                 spoken = heard[keep[-1]]["end"] - heard[keep[0]]["start"] if keep else len(samples) / model.sr
-                stuck = too_long(spoken, sentence, rate)
+                stuck = too_long(spoken, sentence, rate + min(0, (pace_mult - 1) * 100))
                 rank = value - (0.1 if stuck else 0)
                 if best is None or rank > best[0]:
                     best = (rank, value, samples, heard, stuck)
@@ -329,9 +373,9 @@ def _synthesize_uncached(jobs, log=print):
                 ramp = np.linspace(0, 1, fade, dtype=np.float32)
                 samples[:fade] *= ramp
                 samples[-fade:] *= ramp[::-1]
-            gap = np.zeros(int(SENTENCE_GAP * model.sr), dtype=np.float32)
+            gap = np.zeros(int(gap_s * model.sr), dtype=np.float32)
             pieces += [samples, gap]
-            offset += length + SENTENCE_GAP
+            offset += length + gap_s
         save_wav(path, np.concatenate(pieces[:-1]), model.sr)
         results.append(words)
         log(f"Voice line {n + 1}/{len(jobs)} ({role}) done")
@@ -340,7 +384,7 @@ def _synthesize_uncached(jobs, log=print):
     return results, notes
 
 
-CACHE_VERSION = "v3"
+CACHE_VERSION = "v4"
 
 
 def _cache_dir():
@@ -350,7 +394,7 @@ def _cache_dir():
 
 
 def _cache_key(text, role, rate):
-    blob = json.dumps([CACHE_VERSION, WHISPER_MODEL, TAKES, GOOD_SCORE, PACE, SENTENCE_GAP, PRESETS[role], role, rate, text],
+    blob = json.dumps([CACHE_VERSION, WHISPER_MODEL, TAKES, GOOD_SCORE, PACE, SENTENCE_GAP, settings(role), str(role).lower(), rate, text],
                       sort_keys=True)
     return hashlib.sha256(blob.encode()).hexdigest()[:32]
 
