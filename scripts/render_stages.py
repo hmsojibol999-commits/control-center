@@ -87,7 +87,7 @@ def chatterbox_job(cb, spec, i):
     """(text, role, rate) of line i, exactly as it is spoken and cached."""
     lines = spec["voiceover"]
     line = lines[i]
-    role = line.get("style") or cb.pick_role(line["text"], i, len(lines))
+    role = cb.line_role(line, i, len(lines))
     line_rate = line.get("rate")
     return line["text"], role, int(spec.get("rate", 0) if line_rate is None else line_rate)
 

@@ -135,7 +135,7 @@ def chatterbox_voice(lines, voice, rate):
         jobs = []
         for i in picked:
             line = lines[i]
-            role = line.get("style") or cb.pick_role(line["text"], i, len(lines))
+            role = cb.line_role(line, i, len(lines))
             line_rate = line.get("rate")
             jobs.append((line["text"], role, int(rate if line_rate is None else line_rate), OUT / f"voice{i:03d}.wav"))
         words, notes = cb.synthesize(jobs, log=lambda m: print(m, flush=True))

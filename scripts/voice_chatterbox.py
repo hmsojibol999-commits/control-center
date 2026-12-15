@@ -50,16 +50,41 @@ EMOTIONS = {
 }
 NEUTRAL = (0.55, 0.50, 1.0, 0.7, 0.55)
 
+# speaker: (target median pitch in Hz, tempo multiplier). The model has ONE voice, so a speaker is made by moving
+# that voice's measured pitch to the target (length is kept). Starting guesses: NOT judged by ear, test shows the numbers.
+SPEAKERS = {
+    "man": (115, 1.0),
+    "woman": (205, 1.0),
+    "boy": (270, 1.0),
+    "girl": (290, 1.0),
+    "old_man": (105, 0.92),
+    "old_woman": (185, 0.92),
+}
+SHIFT_MIN, SHIFT_MAX = 0.65, 1.6  # beyond this the voice turns into a cartoon or breaks
+
+
+def split_role(role):
+    """'sad:1.2@boy' -> ('sad:1.2', 'boy'). An unknown speaker comes back as ''."""
+    base, _, speaker = str(role).lower().partition("@")
+    return base, speaker if speaker in SPEAKERS else ""
+
+
+def line_role(line, index, count):
+    """Style of a spoken line (given or guessed) plus its speaker, e.g. 'sad@boy'."""
+    role = line.get("style") or pick_role(line["text"], index, count)
+    return f"{role}@{line['speaker']}" if line.get("speaker") else role
+
 
 def known_role(role):
-    name = str(role).lower().partition(":")[0]
-    return name in PRESETS or name in EMOTIONS
+    base, _, speaker = str(role).lower().partition("@")
+    name = base.partition(":")[0]
+    return (name in PRESETS or name in EMOTIONS) and (not speaker or speaker in SPEAKERS)
 
 
 def settings(role):
     """(exaggeration, cfg, pace multiplier, sentence gap, line pause) for an old role or an emotion[:intensity].
     An unknown name falls back to the neutral 'example' voice instead of crashing."""
-    name, _, power = str(role).lower().partition(":")
+    name, _, power = str(role).lower().partition("@")[0].partition(":")
     if name in PRESETS:
         e, c = PRESETS[name]
         return (e, c, 1.0, SENTENCE_GAP, 0.55)
@@ -74,6 +99,49 @@ def settings(role):
     e, c, p, g, w = (n + (b - n) * k for n, b in zip(NEUTRAL, base))
     return (round(min(1.2, max(0.25, e)), 3), round(min(0.8, max(0.1, c)), 3), round(min(1.25, max(0.6, p)), 3),
             round(min(2.0, max(0.2, g)), 3), round(min(2.0, max(0.2, w)), 3))
+
+
+def estimate_pitch(samples, rate, low=70, high=400):
+    """Median pitch (Hz) of the voiced, louder frames, by autocorrelation; None if too little voiced sound."""
+    x = np.asarray(samples, dtype=np.float32)
+    frame, hop = int(0.04 * rate), int(0.02 * rate)
+    lo, hi = int(rate / high), int(rate / low)
+    if len(x) < frame * 2 or frame <= hi:
+        return None
+    gate = 0.4 * float(np.sqrt(np.mean(x * x)))
+    found = []
+    for start in range(0, len(x) - frame, hop):
+        w = x[start: start + frame] - x[start: start + frame].mean()
+        if float(np.sqrt(np.mean(w * w))) < gate or gate == 0:
+            continue
+        ac = np.correlate(w, w, "full")[frame - 1:]
+        if ac[0] <= 0:
+            continue
+        ac = ac / ac[0]
+        lag = lo + int(np.argmax(ac[lo:hi]))
+        if ac[lag] > 0.5:
+            found.append(rate / lag)
+    return float(np.median(found)) if len(found) >= 5 else None
+
+
+def shift_factor(speaker, pitch):
+    """Speed factor that moves a measured pitch to the speaker's target (1.0 when unknown)."""
+    if speaker not in SPEAKERS or not pitch:
+        return 1.0
+    return round(min(SHIFT_MAX, max(SHIFT_MIN, SPEAKERS[speaker][0] / pitch)), 3)
+
+
+def tempo_filters(x):
+    """ffmpeg atempo takes 0.5-2.0 per filter: chain them for other values."""
+    parts = []
+    while x > 2.0:
+        parts.append("atempo=2.0")
+        x /= 2.0
+    while x < 0.5:
+        parts.append("atempo=0.5")
+        x /= 0.5
+    parts.append(f"atempo={x:.4f}")
+    return ",".join(parts)
 
 
 def gap_after(sentence, base, n, m):
@@ -325,8 +393,10 @@ def _synthesize_uncached(jobs, log=print):
     spent = {"gen": 0.0, "listen": 0.0, "takes": 0, "sentences": 0}
     for n, (text, role, rate, path) in enumerate(jobs):
         exaggeration, cfg, pace_mult, gap_s, _ = settings(role)
+        speaker = split_role(role)[1]
+        speaker_tempo = SPEAKERS[speaker][1] if speaker else 1.0
         if not known_role(role):
-            notes.append(f"unknown style '{role}' in line {n}: used the neutral example voice")
+            notes.append(f"unknown style or speaker '{role}' in line {n}: that part was ignored (neutral voice)")
         pieces, words, offset = [], [], 0.0
         sentences = split_sentences(text)
         for m, sentence in enumerate(sentences):
@@ -341,11 +411,19 @@ def _synthesize_uncached(jobs, log=print):
                 samples = trim(wav.squeeze().detach().cpu().numpy().astype(np.float32), model.sr)
                 raw = f"{path}.take.wav"
                 save_wav(raw, samples, model.sr)
-                tempo = min(1.5, max(0.5, PACE * pace_mult * sentence_tempo(m, len(sentences)) * (1 + rate / 100)))
-                if abs(tempo - 1) > 0.01:
+                tempo = min(1.5, max(0.5, PACE * pace_mult * speaker_tempo * sentence_tempo(m, len(sentences)) * (1 + rate / 100)))
+                f0 = estimate_pitch(samples, model.sr) if speaker else None
+                shift = shift_factor(speaker, f0) if speaker else 1.0
+                if speaker and m == 0 and take == 0:
+                    notes.append(f"line {n} speaker {speaker}: pitch {f0 or 0:.0f} Hz measured, shift x{shift:.2f}")
+                if abs(tempo - 1) > 0.01 or abs(shift - 1) > 0.01:
                     paced = f"{path}.paced.wav"
+                    chain = []
+                    if abs(shift - 1) > 0.01:  # new pitch, same length: play faster, then slow back
+                        chain += [f"asetrate={int(model.sr * shift)}", f"aresample={model.sr}"]
+                    chain.append(tempo_filters(tempo / shift))
                     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw,
-                                    "-af", f"atempo={tempo:.3f}", paced], check=True)
+                                    "-af", ",".join(chain), paced], check=True)
                     with wave.open(paced, "rb") as handle:
                         samples = np.frombuffer(handle.readframes(handle.getnframes()), np.int16) / 32767.0
                     raw = paced
@@ -357,7 +435,7 @@ def _synthesize_uncached(jobs, log=print):
                 value = trimmed_score(sentence, heard)
                 keep = matched_heard(sentence, heard)
                 spoken = heard[keep[-1]]["end"] - heard[keep[0]]["start"] if keep else len(samples) / model.sr
-                stuck = too_long(spoken, sentence, rate + min(0, (pace_mult - 1) * 100))
+                stuck = too_long(spoken, sentence, rate + min(0, (pace_mult * speaker_tempo - 1) * 100))
                 rank = value - (0.1 if stuck else 0)
                 if best is None or rank > best[0]:
                     best = (rank, value, samples, heard, stuck)
@@ -407,7 +485,7 @@ def _synthesize_uncached(jobs, log=print):
     return results, notes
 
 
-CACHE_VERSION = "v5"
+CACHE_VERSION = "v6"
 
 
 def _cache_dir():
