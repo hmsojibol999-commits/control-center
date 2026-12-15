@@ -111,6 +111,10 @@ Rule for editing: put a line in A only after a real test (say how and when). Unt
 
 - `FX.world(el,t,{place,time,at,dur,weather,weatherAt,cars,seed})` (scripts/fx-world.js, commit 8098009/ac84488; skill `world`): SVG room, classroom, street, office, park; time day/night/sunrise/sunset/0..1; weather rain/storm/snow. Test page `examples/world-test.html` (9 small scenes in a 3x3 grid, 1080x1920), `render_html` preview with `engine_ref` dev, job 2dea15bb, `check` PASS. Looked at by eye at small size (4 sheets + 8 motion frames): all 9 scenes drawn and in frame; sunrise moves from night with moon and stars to a warm horizon sun and a bright day sky; night lights the windows and lamp glow; rain streaks and snow dots fall and grey the sky; street car and dashes move; classroom clock hands turn; motion scan: no flash, no still of 3 s or more. Not verified: full-size look, 60 fps speed with weather, FX.character standing on the 68% floor line, other aspect ratios, a full render.
 
+### A12. Camera (project engine-emotion-and-range, task 11, 2026-12-15)
+
+- `FX.cam(target,t,{moments,hand,breathe,pan,depths})` (scripts/fx-camera.js, commits b978775/9483474; skill `world`): handheld sway, emotional push-in moments (hold or return), pan, breathing, depth layers for parallax. Unit test src/__tests__/fx-camera.test.ts (check PASS). Test page `examples/camera-test.html` (6 cells, 8 s, 1080x1920), `render_html` preview with `engine_ref` dev, job 7316f32f: all 6 cells drawn; looked at by eye at small size: push-in grows the figure at 2.5-5 s and the 'then back' cells return by 7 s, pan moves the scene sideways, layers move at different speeds; motion scan: biggest change 2.0 s, no flash, no still of 3 s or more. UNSURE: a thin edge line at the bottom of the last cell at 7.0 s (not investigated). Not verified: handheld feel by eye in motion (stills only), full size, use with FX.character on the same scene, full render.
+
 ## B. Documented by earlier work, not re-tested on 2026-12-13
 
 - `check_render`, `list_toolbox`, `list_presets`, sharded render workflow with fallback to the single-runner workflow.
