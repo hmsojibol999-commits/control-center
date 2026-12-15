@@ -17,11 +17,13 @@ import { registerAssetTool } from "./asset-tool.js";
 import { registerKaggleTool } from "./kaggle-tool.js";
 import { registerAnalyzeTool } from "./analyze-tool.js";
 import { registerEditTool } from "./edit-tool.js";
+import { LiveHub, handleLive, liveEmitter, wrapTools, type LiveEmit, type LiveHubNs } from "./live.js";
 
-export { ImageStore };
+export { ImageStore, LiveHub };
 
 interface Env {
   MCP_API_KEY: string;
+  LIVE?: LiveHubNs;
   GH_TOKEN: string;
   GH_OWNER: string;
   GH_REPO: string;
@@ -201,8 +203,9 @@ async function readAsset(env: Env, apiUrl: string): Promise<Uint8Array> {
   return new Uint8Array(await response.arrayBuffer());
 }
 
-function buildServer(env: Env, origin: string): McpServer {
+function buildServer(env: Env, origin: string, emit?: LiveEmit): McpServer {
   const server = new McpServer({ name: "docuvideo-remote", version: "1.6.0" }, { instructions: INSTRUCTIONS });
+  if (emit) wrapTools(server, emit); // live page: every tool call is reported (never blocks the call)
 
   server.registerTool("make_video", {
     description:
@@ -450,7 +453,7 @@ function buildServer(env: Env, origin: string): McpServer {
 }
 
 export default {
-  async fetch(request: Request, env: Env): Promise<Response> {
+  async fetch(request: Request, env: Env, ctx?: { waitUntil(promise: Promise<unknown>): void }): Promise<Response> {
     const url = new URL(request.url);
     if (url.pathname === "/healthz" && request.method === "GET") {
       return Response.json({ ok: true, service: "docuvideo-mcp", transport: "streamable-http" });
@@ -465,6 +468,9 @@ export default {
         },
       });
     }
+    // Live preview page for the phone: /live/<token>/... (token comes from MCP_API_KEY, see cloudflare/live.ts).
+    const live = await handleLive(request, env, url);
+    if (live) return live;
     // AI images for the render runner. The random 32-character id is the only access control.
     const image = url.pathname.match(/^\/img\/([a-f0-9]+)\.jpg$/);
     if (image && request.method === "GET" && env.IMAGES && IMAGE_ID_RE.test(image[1])) {
@@ -481,7 +487,7 @@ export default {
       return new Response("GitHub integration is not configured", { status: 503 });
     }
 
-    const server = buildServer(env, url.origin);
+    const server = buildServer(env, url.origin, liveEmitter(env.LIVE, (p) => ctx?.waitUntil(p)));
     const transport = new WebStandardStreamableHTTPServerTransport({
       sessionIdGenerator: undefined,
       enableJsonResponse: true,
