@@ -4,7 +4,7 @@
  "goal": "Make the engine able to build ANY kind of video (story, kids, motivational, comedy, explainer, ad, news, English lessons) from just a script plus Claude's brain, with real emotion so the video does not feel robotic. Limit: no direct AI video generation like Sora/Kling; everything else possible. Claude reads the script, decides mood per line (happy, sad, cry, fear, anger, love, humor, suspense) and adds the small details itself.",
  "status": "active",
  "created": "2026-12-15T13:07:17.916Z",
- "updated": "2026-12-15T15:51:18.364Z",
+ "updated": "2026-12-15T15:54:32.770Z",
  "tasks": [
   {
    "id": 1,
@@ -119,7 +119,6 @@
  "next": "Task 9: lip sync from word times, eye look between people, expression driven by the emotion tag (FX.character). Optional first: make phone and cup props bigger (small at sheet size, unsure).",
  "last_sha": "7073f9b152f37abd7264c33787ad3ddde227624a",
  "log": [
-  "12-15T13:43 auto: commit 3bc6fd1 to dev: task 4: speakers (man woman boy girl old_man old_woman) by measured-pitch shift;",
   "12-15T13:44 auto: commit 06b32c7 to dev: task 4: speaker validated on the server (no enum), short description for the tok",
   "12-15T13:45 auto: commit 24692c2 to dev: task 4: shorten two tool descriptions to stay within the token budget",
   "12-15T13:46 auto: run_command 714e004b: set -e",
@@ -158,7 +157,8 @@
   "12-15T15:35 task 8 done: CAPABILITIES A10 line (7073f9b), preview 8292768b; CI on 0297e37 in progress at resume",
   "12-15T15:36 task 9 started: reading scripts/fx-characters.js",
   "12-15T15:37 auto: commit 73e57af to dev: task 9: FX.character lip sync from word times, emo tag expressions, look at elem",
-  "12-15T15:51 auto: render_html job ff8d5d01fc464313b15b1e68a06d17db (preview)"
+  "12-15T15:51 auto: render_html job ff8d5d01fc464313b15b1e68a06d17db (preview)",
+  "12-15T15:54 auto: commit 8966a1f to dev: task 9: CAPABILITIES A10 line for lip sync, emo tag, look (preview ff8d5d01)"
  ],
  "notes": [
   "Sajib writes Bangla in Latin letters; reply short simple Bangla",
