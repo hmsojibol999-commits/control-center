@@ -4,7 +4,7 @@
  "goal": "Sajib opens ONE separate link in his phone browser (not inside the Claude app) and sees live: (A) the website / HTML animation Claude is building, refreshing by itself, and (B) the engine's job progress plus Claude's progress lines.",
  "status": "active",
  "created": "2026-12-15T04:50:46.860Z",
- "updated": "2026-12-15T05:41:13.553Z",
+ "updated": "2026-12-15T05:42:07.335Z",
  "tasks": [
   {
    "id": 1,
@@ -67,7 +67,8 @@
   "12-15T05:10 local wrangler dev test run_command f98d80ba: pass; nothing committed (wrangler-test.jsonc/.dev.vars were temp on runner)",
   "12-15T05:38 auto: run_command 669a7c39: set -u",
   "12-15T05:40 browser test run_command 669a7c39: pass, nothing committed",
-  "12-15T05:41 auto: commit ae3868f to dev: live-preview: CAPABILITIES A8 (local + browser tests), remove live-preview from "
+  "12-15T05:41 auto: commit ae3868f to dev: live-preview: CAPABILITIES A8 (local + browser tests), remove live-preview from ",
+  "12-15T05:42 auto: ship dev -> main e24add3"
  ],
  "notes": [
   "Sajib wants a SEPARATE link in the phone browser, not inside Claude app.",
