@@ -221,6 +221,16 @@ AD: 15-30 s. Hook with the problem in 2 s, product reveal at about 40 %, 2-3 ben
 NEWS: 30-60 s. Headline in the first 3 s, lower third with place and date. Voice serious, neutral, rate 0. Music none or calm and very low; no sting, no slow-mo. Chart or map with FX helpers. Generic SVG people only, no real faces, no invented quotes. Mark anything unverified as unverified. Last line = source and date.
 Not verified: a full video of each genre (task 19), numbers by ear.`,
   },
+  "genres-explain": {
+    when: "Explain pack A: documentary, news explainer, data visualization, science or tech explainer. Adds detail to genres-info.",
+    body: `GENRES (explain, pack A). Adds to skill:genres-info; its facts rule stays: numbers and claims only from the user or a source you checked, source on screen. Numbers are start points, not verified by ear.
+DOCUMENTARY: 45-75 s. Cold open: one striking picture and one line in 3 s. Chapters of 8-12 s, each with a place or period label (lower third). Voice serious, rate -5, pause 0.6 between chapters. Pictures: find_asset CC0 with FX.parallax, FX.world for places. FX.grade faded for the past, warm for now. Music calm, 0.15, one swell. End: what changed or the open question, then the source line.
+NEWS EXPLAINER: 40-60 s. Order: what happened (one line), why it matters, 2-3 facts, what is next or unknown. Date and place in scene 1. Each claim carries its source; say unverified when it is. Timeline with FX.lineChart or FX.bars; a map is a schematic SVG, label it schematic. Voice serious, rate 0, music none or very low. No real faces, no quotes unless supplied.
+DATA VISUALIZATION: one chart, one message. The title states the finding (Sales doubled since 2020), not the topic. Order: title, axes, data draws in, then highlight the key point (accent colour, rest dimmed). Max 5 series, text 48 px or more on 1080 wide. Bars start at zero. Show unit and period. Numbers count up with FX.counter. Hold the final state 1.5 s after the voice line. FX.lineChart = trend, FX.bars = compare, FX.pie or FX.donut only for parts of a whole, up to 5 parts. Never crop or round to change the message.
+SCIENCE or TECH EXPLAINER: 45-60 s. Hook = a surprising question. Then an everyday analogy, then the real mechanism in 2-3 steps, one diagram scene per step (arrows, labels; FX.morph from the analogy shape to the real one). Show scale with one comparison. Voice teach, rate -5. Say how sure it is (scientists think), never invent certainty. One accent colour per concept, kept across scenes. End: one summary sentence and one thing to wonder about.
+All: one idea per scene, text inside the safe area, skill:director for the checklist, skill:video-qa before delivery.
+Not verified: a full video of each genre (task 19); FX names checked in toolbox.js by name only.`,
+  },
   "director": {
     when: "Any video from a plain script: classify the type, plan scenes, assets, transitions and the end as a storyboard checklist BEFORE the HTML.",
     body: `DIRECTOR. Plain script in, storyboard checklist out, then build. Decide alone; do not ask the user.
