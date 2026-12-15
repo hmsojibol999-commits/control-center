@@ -4,7 +4,7 @@
  "goal": "Make the engine able to build ANY kind of video (story, kids, motivational, comedy, explainer, ad, news, English lessons) from just a script plus Claude's brain, with real emotion so the video does not feel robotic. Limit: no direct AI video generation like Sora/Kling; everything else possible. Claude reads the script, decides mood per line (happy, sad, cry, fear, anger, love, humor, suspense) and adds the small details itself.",
  "status": "active",
  "created": "2026-12-15T13:07:17.916Z",
- "updated": "2026-12-15T13:59:40.362Z",
+ "updated": "2026-12-15T14:36:26.906Z",
  "tasks": [
   {
    "id": 1,
@@ -34,7 +34,7 @@
   {
    "id": 6,
    "title": "analyze_media: robotic/flatness check per line (pitch range, pace variety); compare baseline vs emotional take",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 7,
@@ -114,8 +114,8 @@
   "Task 5 measured (job facbbde3): edge emotion moves pitch/pace/volume as intended; not judged by ear.",
   "Task 4 measured (job 60ffe920): speaker pitches within ~3-7 Hz of targets. GAPS line written (7ee1633)."
  ],
- "next": "Task 6: analyze_media flatness check per line (pitch range, pace variety); compare baseline Ep01 v1 (c4de836d...) vs an emotional take. Read cloudflare/analyze-tool.ts + scripts/voice_measures.py first (repo_outline).",
- "last_sha": "7ee1633b1994a76ada5272c7c3535e82ed50094c",
+ "next": "Task 6: read RESULT lines of test_flatness_live.py run, tune FLAT_* limits in scripts/voice_measures.py, run baseline Ep01 v1 (c4de836d...) with analyze_media, then mark done.",
+ "last_sha": "f1830a83b9803e001f7f4b88acdef0125c4a9510",
  "log": [
   "12-15T13:14 Plan approved by Sajib 2026-12-15; no code changed yet.",
   "12-15T13:17 auto: gh_commit c915cd2 to video_generator@dev: engine-emotion-and-range task 1: baseline findings for Ep01 v1 voice (EMOTION_BA",
@@ -140,7 +140,8 @@
   "12-15T13:55 auto: run_command facbbde3: pip install -q \"edge-tts>=7.2\" numpy",
   "12-15T13:57 auto: commit 7ee1633 to dev: GAPS: Chatterbox emotion limits",
   "12-15T13:58 auto: commit 8d669ee to dev: task 6: voice movement measure (pitch range, sentence pitch/loudness spread, fla",
-  "12-15T13:59 auto: commit f1830a8 to dev: task 6: calibration test script neutral vs emotional"
+  "12-15T13:59 auto: commit f1830a8 to dev: task 6: calibration test script neutral vs emotional",
+  "12-15T14:36 Verified f1830a8 (check PASS). Running scripts/test_flatness_live.py (calibration neutral vs emotional) via run_command."
  ],
  "notes": [
   "Sajib writes Bangla in Latin letters; reply short simple Bangla",
