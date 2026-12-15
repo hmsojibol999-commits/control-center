@@ -2,9 +2,9 @@
  "slug": "english-shorts-ep01-discuss-about",
  "name": "English Shorts Ep01 - Discuss About",
  "goal": "Produce a professional 9:16 (1080x1920) YouTube Short, ~45-60s, \"Stop Saying 'Discuss About'\", English learners, with voice-over, SFX, music, icons, illustrations. User wants only the final video.",
- "status": "active",
+ "status": "done",
  "created": "2026-12-15T06:59:05.391Z",
- "updated": "2026-12-15T07:41:46.055Z",
+ "updated": "2026-12-15T08:09:46.518Z",
  "tasks": [
   {
    "id": 1,
@@ -29,18 +29,18 @@
   {
    "id": 5,
    "title": "Final render with voice, SFX, music",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 6,
    "title": "Verify with analyze_media and deliver link",
-   "status": "todo"
+   "status": "done"
   }
  ],
  "decisions": [
   "Style: dark ink + red/green, Space Grotesk/Inter; 7 scenes; chatterbox voice; 3 make_image illustrations (people, meeting, student); file examples/en-short-ep01-discuss-about.html on dev"
  ],
- "next": "Final render started (see log job_id). When done: wait_render, then analyze_media with the full job_id, then deliver video_url.",
+ "next": "Delivered final video to Sajib. Nothing left unless he asks for changes.",
  "last_sha": "5e6f48d8ab5112f5f5ef29932fd9a9ca362fa78f",
  "log": [
   "12-15T06:59 User said go ahead (yes) for the video project; starting work.",
@@ -65,5 +65,5 @@
   "Poll wait_render; analyze_media with full job_id before delivering"
  ],
  "plan": "1) Read list_toolbox (libs + skills) and list_presets. 2) Find icons/assets via find_asset, make illustrations via make_image. 3) Write HTML (DURATION, seek(t)) with 6 scenes per script: hook, mistake, correction, alternative, quiz, answer+CTA. Red=mistake, green=correct, safe area, change composition every 2-4s, synced subtitles. 4) Preview frames, fix, then final render (chatterbox voice, rate about -5, sfx, music low). 5) Check with analyze_media, deliver video_url. Checkpoint after each chunk so a new agent can resume.",
- "report": "Done: HTML on dev 5e6f48d (CI ok). Preview job 4fd68f27b7524cdab5504c4448984a00 seen: 54.34 s, 15 lines, scenes 1-7 look fine (STOP, rule, quiz, answer, follow). Left: final render, analyze_media. Not verified: countdown ring, sound mix, final length/loudness."
+ "report": "Final render job c4de836d387b4782ab2b5ca149bacf0a done: 55.67 s, 1080x1920 60fps h264, 85 MB, -16.1 LUFS, TP -1.4 dBTP, no clipping. Whisper transcript matches script. Video: https://github.com/hmsojibol999-commits/video_generator/releases/download/docuvideo-c4de836d387b4782ab2b5ca149bacf0a/video.mp4. Not verified by eye: countdown ring, red flash frame at 4.6 s, music mix balance by ear."
 }
