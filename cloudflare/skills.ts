@@ -232,6 +232,7 @@ Not verified: a full video of each genre (task 19), numbers by ear.`,
 6. OPEN AND END: hook in the first 3 s (question, problem, striking picture). End with one clear line: lesson, summary, call to act or source. Ad needs a call to act, news needs a source line.
 7. VARIETY: no two scenes with the same layout; the palette changes per chapter; one signature idea (skill:creative-craft).
 8. Write the checklist as short lines in your plan, build from it, then run skill:video-qa.
+9. Optional: rows as JSON, then run_command python scripts/storyboard_validate.py file.json (order, gaps, overlaps, DURATION). Planning check only.
 Not verified: a full script-to-video run with this list (task 19).`,
   },
 };
