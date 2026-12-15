@@ -12,6 +12,10 @@ Rule for agents: when the user says he will do a project, add its name and one l
 
 - `capcut-upgrade`: STARTED 2026-12-14 (project capcut-upgrade, user said yes). Remove this line when shipped and done.
 
+- `english-shorts-style-upgrade` (added 2026-12-15, user said he will remake later; project_start only saved the plan in stage 'planning', no editing yet). Sajib's feedback on Ep01 (discuss-about): cartoon characters and examples were loved; wants it more advanced and sharper, and wants PEOPLE shown in the examples to be more attractive. Plan: 2 people talking in the rule scene (wrong sentence = red X in one speech bubble, right = green tick in the other), better cutout character images, bigger bolder text, more motion (slide-ins, typing bubbles, pop marks, confetti). Keep: dark ink style, 7 scenes, ~54 s, 1080x1920, music_volume 0.2, chatterbox rate -5. Ep01 v1 final: examples/en-short-ep01-discuss-about.html, job c4de836d387b4782ab2b5ca149bacf0a. Open question: remake Ep01 first, Ep02, or both (Ep01 then Ep02).
+
+- `engine-detail-upgrade` (written 2026-12-15, Sajib will say start/shuru later; plan saved in stage 'planning', NO editing yet). Goal: engine makes more detailed, sharper, character-rich videos. Do it BEFORE the Ep01 remake. Tasks: SVG/Lottie character pack + sharpness test; same-face test for AI images; skills `english-shorts` and `characters`; small gaps (seeded FX.scramble, gl_join 'blocked gsap.js', rembg in image, cartoon asset source); denser frame sheet and motion check; 30 vs 60 fps speed test; update CAPABILITIES/GAPS, check, ship.
+
 ## Note
 
 - Only these two were found in the repo files (checked 2026-12-13). Other projects the user listed elsewhere are not here yet (not verified): he will tell them and an agent adds them.
