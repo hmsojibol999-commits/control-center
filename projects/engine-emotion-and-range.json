@@ -4,7 +4,7 @@
  "goal": "Make the engine able to build ANY kind of video (story, kids, motivational, comedy, explainer, ad, news, English lessons) from just a script plus Claude's brain, with real emotion so the video does not feel robotic. Limit: no direct AI video generation like Sora/Kling; everything else possible. Claude reads the script, decides mood per line (happy, sad, cry, fear, anger, love, humor, suspense) and adds the small details itself.",
  "status": "active",
  "created": "2026-12-15T13:07:17.916Z",
- "updated": "2026-12-15T18:57:00.569Z",
+ "updated": "2026-12-15T18:57:05.619Z",
  "tasks": [
   {
    "id": 1,
@@ -149,12 +149,12 @@
   {
    "id": 29,
    "title": "Motion parts: spring easing, motion paths, animated arrows/connectors/callouts, counters, progress, timelines (check existing first)",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": 30,
    "title": "Diagram/infographic parts: flow, timeline, comparison, chart animation (extend FX.lineChart/pie/donut); one real test",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 31,
@@ -269,12 +269,12 @@
   "Task 26 done: skill genres-promo (d316715), check PASS, SKILL_COUNT 21.",
   "Task 27 done: skill genres-creative (0cb8a14), check PASS, SKILL_COUNT 22. Skills tasks 23-27 finished; phase 2 visual parts start at 28.",
   "Task 47 done: live preview removed (fbfa03d). Kept DO class history + migration v3 deleted_classes so deploy stays valid; render_html preview untouched.",
-  "Task 28 done: FX.type (gradient, outline, track, sheen) + existing typewriter/mark/maskReveal cover typography; no new typewriter/mask built (would duplicate)."
+  "Task 28 done: FX.type (gradient, outline, track, sheen) + existing typewriter/mark/maskReveal cover typography; no new typewriter/mask built (would duplicate).",
+  "Task 29 done: FX.arrow, FX.callout, FX.timeline in scripts/fx-motion.js (b901cba, 250f3ab, 2e4aa33); check PASS. Preview by eye pending (job c5087ad4)."
  ],
- "next": "Task 29: motion parts. First repo_search existing (FX.draw, along, counter, progressRing, spring ease exist) and add only missing: animated arrow/connector, callout, timeline. Then test page + doc line.",
- "last_sha": "896dada1113d01a35baf88ff10580eeb74cdc2c0",
+ "next": "Task 30: diagram/infographic parts. repo_search FX.lineChart/pie/donut in scripts/toolbox.js first; add only missing flow/timeline/comparison/chart-animate; test page + doc line.",
+ "last_sha": "2e4aa336a8e28fceef6e6a8f26d6d59d219adc8b",
  "log": [
-  "12-15T17:20 auto: commit 71ac78d to dev: task 13: CAPABILITIES A14 emotion sfx and ambience (test job cff7eb3a all PASS)",
   "12-15T17:22 task 14: looks faded sad tense happy romantic in toolbox.js LOOKS + FX.timewarp slow-mo/hold; test src/__tests__/fx-grade-time.test.ts",
   "12-15T17:23 auto: commit 43573e5 to dev: WIP: task 14: scripts/fx-time.js FX.timewarp (first draft, loop being simplified",
   "12-15T17:23 auto: commit 9a4293a to dev: task 14: fx-time.js simplify timewarp loop",
@@ -313,7 +313,8 @@
   "12-15T18:47 auto: commit b901cba to dev: task 29 step 1: scripts/fx-motion.js (FX.arrow, FX.callout, FX.timeline)",
   "12-15T18:47 auto: commit 250f3ab to dev: task 29 step 2: unit test for fx-motion",
   "12-15T18:49 auto: commit 2e4aa33 to dev: task 29 step 3: examples/motion-test.html + doc line",
-  "12-15T18:57 auto: render_html job c5087ad48f5d4322a92a7d1869860fc4 (preview)"
+  "12-15T18:57 auto: render_html job c5087ad48f5d4322a92a7d1869860fc4 (preview)",
+  "12-15T18:57 task 29 check PASS; preview job c5087ad4 started"
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest, no filler",
