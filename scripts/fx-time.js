@@ -25,10 +25,10 @@
     return { list: out, end: cur };
   }
   function timewarp(t, segs) {
+    if (t <= 0) return t;
     const { list, end } = pieces(segs);
     let s = 0;
     for (const [a, b, r] of list) {
-      if (t <= a) return s + (t - (list.length ? list[0][0] : 0) * 0 - a) * 0 + (s === 0 && a === 0 ? t : 0);
       if (t < b) return s + (t - a) * r;
       s += (b - a) * r;
     }
