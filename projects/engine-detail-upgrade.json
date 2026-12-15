@@ -4,7 +4,7 @@
  "goal": "Make the video engine able to produce more detailed, sharper, character-rich videos (Sajib's request after Ep01 feedback). Do this BEFORE the Ep01 remake (project english-shorts-style-upgrade).",
  "status": "active",
  "created": "2026-12-15T10:09:10.794Z",
- "updated": "2026-12-15T10:41:03.710Z",
+ "updated": "2026-12-15T10:41:54.501Z",
  "tasks": [
   {
    "id": 1,
@@ -19,12 +19,12 @@
   {
    "id": 3,
    "title": "Add skills english-shorts and characters to list_toolbox (check the 5 existing skills first)",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 4,
    "title": "Small gaps: seeded FX.scramble, gl_join 'blocked gsap.js' cause, rembg in the render image decision, cartoon asset source workaround",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 5,
@@ -50,8 +50,8 @@
  "decisions": [
   "Recurring characters = SVG (FX.character); AI make_image only for one-off pictures (same prompt gave different face/age/hair/proportions)."
  ],
- "next": "Task 3: list_toolbox topic skills (check 11 existing skills first, esp. motion-styles, creative-craft), then add skills english-shorts and characters in cloudflare/skills.ts (+ test src/__tests__/skills.test.ts, keep budget test green).",
- "last_sha": "9a907e106e5fc707061c5982b5e07183c7a8827c",
+ "next": "Task 4 small gaps: (a) seeded FX.scramble in scripts/toolbox.js or fx file, (b) find cause of 'blocked gsap.js' in gl_join.py, (c) decide rembg in docker/render/Dockerfile (measure ~40 s install), (d) note cartoon asset workaround (SVG characters; Openverse 403). Use repo_search first.",
+ "last_sha": "b3775b3c4c032682d4c0cb1dddb99b22118b7668",
  "log": [
   "12-15T10:09 auto: commit aa909c7 to dev: WAITING.md: add engine-detail-upgrade (written, waiting for Sajib's start)",
   "12-15T10:12 auto: commit 4a6784c to dev: engine-detail-upgrade task 1: FX.character (SVG people, seek-pure) + examples/ch",
@@ -68,11 +68,13 @@
  "notes": [
   "Sajib wants ALL improvements done; project engine-detail-upgrade is ACTIVE (he said start 2026-12-15)",
   "Do this project before the Ep01 remake (english-shorts-style-upgrade)",
-  "Sajib writes Bangla in Latin letters; reply in short Bangla",
-  "fx-*.js in scripts/ are served automatically as lib/fx-*.js (render_html.py extra_libs); FX.character lives in scripts/fx-characters.js",
-  "list_toolbox skills now has 11 skills (seek-pure-animation, video-workflow, bangla-video, video-qa, creative-craft, motion-design, motion-styles, reference-breakdown, reference-build, video-editing, capcut-powers): check before adding english-shorts and characters",
-  "Preview render of a test page: render_html preview true, engine_ref dev, music none worked without voiceover; takes about 5 polls"
+  "Sajib writes Bangla in Latin letters; reply in short Bangla; he says 'chalao' to continue",
+  "fx-*.js in scripts/ are served automatically as lib/fx-*.js; FX.character in scripts/fx-characters.js, FX.bubble in scripts/fx-bubble.js",
+  "Decision: recurring people = SVG FX.character; AI make_image does not keep the same face",
+  "Skills now 13 (english-shorts, characters added in task 3)",
+  "Preview render: render_html preview true, engine_ref dev, music none; about 5 wait_render polls",
+  "WEAK: write edit old-text only after reading file (made one wrong guess this session, nothing committed)"
  ],
  "plan": "WHAT: upgrade the engine, skills and checks so videos have more detail: consistent characters, sharper visuals, better motion, better checking. WHY: Sajib said Ep01 was impressive but wants it more advanced and sharper, with people shown in the examples. Today characters are still images from make_image (square) placed into 1080x1920, so edges may be soft (not measured), and there is no character pack, no English-shorts skill, and the frame sheet misses motion moments (Ep01 red flash at 4.6 s was not understood). HOW (in order): (1) CHARACTERS: build a character pack of SVG and/or Lottie people (boy and girl, several poses and expressions: happy, surprised, pointing, thinking). Lottie already renders (test 2026-12-13); SVG stays sharp at any size. First test: measure sharpness of the old jpg cutouts vs SVG at 1080x1920 and look at frames. Also test whether AI images keep the same face across scenes (not verified). (2) SKILLS in list_toolbox: add 'english-shorts' (layouts for STOP, rule, quiz, answer, outro; text sizes; motion presets) and 'characters' (which pose when, speech bubble that types word by word, red X and green tick pop, confetti). Check against the existing 5 skills first, do not duplicate. (3) SMALL GAPS from GAPS.md: seeded FX.scramble; the 'blocked gsap.js' message in gl_join (find the cause); rembg is not in the render image (about 40 s per run): decide whether to bake it in; find_asset gives no cartoon people (Openverse 403 from the runner): note a workaround. (4) CHECKING: denser frame sheet around transitions and effects so flashes and mid-blend frames are seen; always look at the frame sheet by eye; add a motion check. (5) SPEED: 60 fps for a 54 s short takes long; measure 30 vs 60 fps time and look; Kaggle GPU stays paused unless Sajib says so. Rules: work on dev, check before ship, test with real renders and mark not verified honestly, update CAPABILITIES.md only after real tests, one-line GAPS.md and WEAK_POINTS.md entries when needed, checkpoint per meaningful chunk. Sajib starts it by saying start (shuru); do not edit before that. Afterwards the Ep01 remake can start (see WAITING.md english-shorts-style-upgrade).",
- "report": "Done: task 1 (character pack + bubble, commits 78130de, 8d40eec, preview 2c835594…). Task 2 done: made 2 AI images with the same character prompt, different pose (URLs d9d5d8252bde4de2a6284f7f4ba4570e, 8cbc5160f09049ba961b79e7921b2629): face, hair shape, age look and head/body proportions differ -> AI does NOT keep the same face (2 samples only; no seed option). Decision: SVG for recurring characters. GAPS.md line added (9a907e1): NSFW false positive 8007 on a harmless prompt. Left: task 3-8. Not verified: sharpness numbers jpg vs SVG, full-speed render, Bangla in bubbles."
+ "report": "Done: tasks 1-3. Task 3: skills english-shorts and characters added to cloudflare/skills.ts (now 13 skills), SKILL_COUNT 13 in skills.test.ts, commit b3775b3, check PASS typecheck/build/test. Content comes from Ep01 file facts (sizes, colours, scene order, sfx names) and the character code I read; nothing invented. Not verified: serving via live list_toolbox (needs ship + connector refresh), a full remake with characters, Bangla in bubbles, lip movement at full speed. Left: tasks 4-8."
 }
