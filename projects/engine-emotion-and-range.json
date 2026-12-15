@@ -4,7 +4,7 @@
  "goal": "Make the engine able to build ANY kind of video (story, kids, motivational, comedy, explainer, ad, news, English lessons) from just a script plus Claude's brain, with real emotion so the video does not feel robotic. Limit: no direct AI video generation like Sora/Kling; everything else possible. Claude reads the script, decides mood per line (happy, sad, cry, fear, anger, love, humor, suspense) and adds the small details itself.",
  "status": "active",
  "created": "2026-12-15T13:07:17.916Z",
- "updated": "2026-12-15T17:05:52.293Z",
+ "updated": "2026-12-15T17:06:05.820Z",
  "tasks": [
   {
    "id": 1,
@@ -256,7 +256,6 @@
  "next": "Task 13 steps: (1) scripts/sfx_library.py add sigh gasp sad_sting tense_sting room_tone crickets crowd_murmur; (2) cloudflare/htmlspec.ts SFX_NAMES + cloudflare/toolbox-doc.ts line (budget test); (3) test script scripts/test_sfx_emotion.py; (4) CAPABILITIES A14. Then task 14.",
  "last_sha": "2db2a2bc19a194d696a01e02b10d57612cce2b70",
  "log": [
-  "12-15T15:24 task 7 done, task 8 next",
   "12-15T15:26 auto: commit 0297e37 to dev: task 8: FX.character age child/elder, glasses, props phone book bag cup laptop +",
   "12-15T15:27 auto: render_html job 8a4fcdcabe7a417b9e30216eed9d2a4d (preview)",
   "12-15T15:27 task 8 code committed 0297e37, preview job pending",
@@ -295,7 +294,8 @@
   "12-15T16:59 auto: commit cb8f156 to dev: task 12: toolbox doc line for mood music + test script scripts/test_mood_music.p",
   "12-15T17:03 auto: run_command a46b1a4a: pip install numpy -q 2>&1 | tail -1; python scripts/test_mood_music.py 2>&1 | tail -40",
   "12-15T17:03 auto: commit 2db2a2b to dev: task 12: CAPABILITIES A13 mood music (test job a46b1a4a all PASS)",
-  "12-15T17:05 task 13 doing: ducking already in render_html (lines 395/405); adding 7 sounds"
+  "12-15T17:05 task 13 doing: ducking already in render_html (lines 395/405); adding 7 sounds",
+  "12-15T17:06 auto: commit 4e37083 to dev: task 13: 7 emotion/ambience sounds in sfx_library.py (sigh gasp sad_sting tense_"
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest, no filler",
