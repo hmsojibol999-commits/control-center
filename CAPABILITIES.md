@@ -119,6 +119,10 @@ Rule for editing: put a line in A only after a real test (say how and when). Unt
 
 - `scripts/mood_music.py` makes 7 moods by code (numpy only, no licence issue): happy sad tense epic calm funny romantic. `render_html` `music` accepts a mood name (commits bfa3d20, ce3d35c, 7f33e67, cb8f156). Test `scripts/test_mood_music.py` (run_command job a46b1a4a, python + numpy, 2026-12-15): all PASS: 12 s length, peak 0.3-0.55, no NaN, same input = same sound, not silent in the middle, fades in/out, all 7 moods differ, calm softer in highs than funny, lengths 1 / 2.5 / 40 s work, unknown mood refused. Not verified: by ear (taste), a real render with a mood name, ducking under voice (task 13), `analyze_media` music tag on it. UNSURE: 'funny' centroid 5799 Hz is very bright.
 
+### A14. Emotion sfx and ambience (project engine-emotion-and-range, task 13, 2026-12-15)
+
+- 7 new code-made sounds in `scripts/sfx_library.py` (numpy only, no licence issue): sigh gasp sad_sting tense_sting room_tone crickets crowd_murmur; names in `SFX_NAMES` (`cloudflare/htmlspec.ts`) and one line in `list_toolbox` (commits 4e37083, ad40365, d294f83). Test `scripts/test_sfx_emotion.py` (run_command job cff7eb3a, python + numpy): ALL PASS, 58 checks (exists, length, no NaN, peak, same input = same sound, not silent in the middle, starts/ends near zero, centroid range). First run failed on crickets (length off by one with the bell envelope); fixed in eb9b842. Ducking: `render_html.py` already ducks music (sidechaincompress ratio 6) and effects (ratio 3) under voice, read in the code (lines 394-406). Not verified: sounds by ear, ducking measured in a real render, ambience as a seamless loop (they are 3 s clips; looping not tested), a real render with these names, `analyze_media` sound tags on them.
+
 ## B. Documented by earlier work, not re-tested on 2026-12-13
 
 - `check_render`, `list_toolbox`, `list_presets`, sharded render workflow with fallback to the single-runner workflow.
