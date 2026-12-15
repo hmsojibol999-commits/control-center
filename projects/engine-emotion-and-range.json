@@ -4,7 +4,7 @@
  "goal": "Make the engine able to build ANY kind of video (story, kids, motivational, comedy, explainer, ad, news, English lessons) from just a script plus Claude's brain, with real emotion so the video does not feel robotic. Limit: no direct AI video generation like Sora/Kling; everything else possible. Claude reads the script, decides mood per line (happy, sad, cry, fear, anger, love, humor, suspense) and adds the small details itself.",
  "status": "active",
  "created": "2026-12-15T13:07:17.916Z",
- "updated": "2026-12-15T17:45:50.384Z",
+ "updated": "2026-12-15T17:46:41.273Z",
  "tasks": [
   {
    "id": 1,
@@ -119,12 +119,12 @@
   {
    "id": 23,
    "title": "Skill 'director': script to storyboard checklist (scenes, timing, mood, assets, sfx, music, transitions, CTA); different treatment per script type",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 24,
    "title": "Optional storyboard JSON schema + validator script (planning/QC only, NOT a render builder); unit test",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 25,
@@ -257,12 +257,12 @@
   "2026-12-15: new agent verified task 15 (3295a32) by check PASS; moving to task 16.",
   "Task 16 done: skill emotion-craft (93f3358, check PASS). Task 17 plan: two skills (genres-story: kids, comedy, motivational; genres-info: explainer/documentary, ad, news) because BODY_MAX is 2200; english-shorts stays as the existing genre skill.",
   "Task 17 done: genres-story + genres-info (6dc1f64, check PASS). Next task 18: add emotion steps to existing skills video-workflow and video-qa without exceeding BODY_MAX 2200.",
-  "Task 18 done (af2d9a6, check PASS). Order choice: finish skills tasks 23-27 now (cheap, same file), then phase 2 visual parts 28+; task 19/20 stay last."
+  "Task 18 done (af2d9a6, check PASS). Order choice: finish skills tasks 23-27 now (cheap, same file), then phase 2 visual parts 28+; task 19/20 stay last.",
+  "Task 23 done: skill director (ae19d9b, check PASS, SKILL_COUNT 19). Task 24 next: storyboard JSON schema + validator is code, not a skill; keep it planning/QC only."
  ],
- "next": "Task 23: skill 'director' in cloudflare/skills.ts (script to storyboard checklist: scenes, timing, mood, assets, sfx, music, transitions, CTA; different treatment per script type; points to script-direction, genres-*, motion-design); SKILL_COUNT 19; check; commit.",
- "last_sha": "af2d9a61adf80344f92f7fbcc972f91b29b5e0db",
+ "next": "Task 24: add scripts/storyboard_validate.py (JSON list of scenes: id, start, end, mood, text/voice, assets, music, sfx; checks order, gaps, overlaps, DURATION, missing fields) + unit test src/__tests__ or scripts/test_storyboard.py; one doc line in skill director; commit each file at once; check.",
+ "last_sha": "ae19d9bbe82f5e900efa81236b8ad6b6cb830771",
  "log": [
-  "12-15T16:47 auto: commit 9483474 to dev: task 11: unit test for FX.cam (pure, hold/back, no jumps, handheld limits, depth",
   "12-15T16:48 task 11: fx-camera.js b978775 + unit test 9483474 (check PASS). Next: examples/camera-test.html, skill line in world, preview.",
   "12-15T16:48 auto: commit 8d8ca06 to dev: task 11: examples/camera-test.html (6 camera cells)",
   "12-15T16:48 auto: render_html job 7316f32fe85a41f4898307ec79d0d32b (preview)",
@@ -301,7 +301,8 @@
   "12-15T17:44 task 17 committed 6dc1f64, check PASS (SKILL_COUNT 18)",
   "12-15T17:44 auto: commit af2d9a6 to dev: task 18: video-workflow and video-qa get the emotion steps and checklist",
   "12-15T17:45 task 18 committed af2d9a6, check PASS",
-  "12-15T17:45 auto: commit ae19d9b to dev: task 23: skill director (script to storyboard checklist), SKILL_COUNT 19"
+  "12-15T17:45 auto: commit ae19d9b to dev: task 23: skill director (script to storyboard checklist), SKILL_COUNT 19",
+  "12-15T17:46 task 23 committed ae19d9b, check PASS"
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest, no filler",
