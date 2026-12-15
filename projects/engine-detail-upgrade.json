@@ -2,14 +2,14 @@
  "slug": "engine-detail-upgrade",
  "name": "engine-detail-upgrade",
  "goal": "Make the video engine able to produce more detailed, sharper, character-rich videos (Sajib's request after Ep01 feedback). Do this BEFORE the Ep01 remake (project english-shorts-style-upgrade).",
- "status": "planning",
+ "status": "active",
  "created": "2026-12-15T10:09:10.794Z",
- "updated": "2026-12-15T10:09:20.987Z",
+ "updated": "2026-12-15T10:10:16.402Z",
  "tasks": [
   {
    "id": 1,
    "title": "Character pack: SVG/Lottie people with poses and expressions; measure sharpness vs old jpg cutouts",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 2,
@@ -48,8 +48,8 @@
   }
  ],
  "decisions": [],
- "next": "Agree the plan with the user, then checkpoint status active",
- "last_sha": "3b1b231267f2a619a627c1e6697741febd3f8a7b",
+ "next": "Task 1: look at lib/ (lottie), existing skills (list_toolbox skills) and how Ep01 used images; then build the SVG character pack and measure sharpness vs jpg cutouts.",
+ "last_sha": "aa909c735c2726a1baba242f00cb98923908b4bc",
  "log": [
   "12-15T10:09 auto: commit aa909c7 to dev: WAITING.md: add engine-detail-upgrade (written, waiting for Sajib's start)"
  ],
