@@ -4,7 +4,7 @@
  "goal": "Make the engine able to build ANY kind of video (story, kids, motivational, comedy, explainer, ad, news, English lessons) from just a script plus Claude's brain, with real emotion so the video does not feel robotic. Limit: no direct AI video generation like Sora/Kling; everything else possible. Claude reads the script, decides mood per line (happy, sad, cry, fear, anger, love, humor, suspense) and adds the small details itself.",
  "status": "active",
  "created": "2026-12-15T13:07:17.916Z",
- "updated": "2026-12-15T13:41:08.507Z",
+ "updated": "2026-12-15T13:43:23.915Z",
  "tasks": [
   {
    "id": 1,
@@ -122,7 +122,8 @@
   "12-15T13:23 auto: commit f7c3755 to dev: task 3: natural voice details: gap after a sentence shaped by its ending plus se",
   "12-15T13:24 auto: run_command 9f28085a: set -e",
   "12-15T13:25 Task 3 code committed f7c3755 (check PASS). Real model test running: run_command job 9f28085ae580439598cb5ddf41445369 (tags [laugh]/[sigh] + Bangla list).",
-  "12-15T13:41 Task 3 closed; GAPS line pending"
+  "12-15T13:41 Task 3 closed; GAPS line pending",
+  "12-15T13:43 auto: commit 3bc6fd1 to dev: task 4: speakers (man woman boy girl old_man old_woman) by measured-pitch shift;"
  ],
  "notes": [
   "Sajib writes Bangla in Latin letters; reply short simple Bangla",
