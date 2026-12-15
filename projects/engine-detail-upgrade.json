@@ -4,7 +4,7 @@
  "goal": "Make the video engine able to produce more detailed, sharper, character-rich videos (Sajib's request after Ep01 feedback). Do this BEFORE the Ep01 remake (project english-shorts-style-upgrade).",
  "status": "active",
  "created": "2026-12-15T10:09:10.794Z",
- "updated": "2026-12-15T10:33:06.722Z",
+ "updated": "2026-12-15T10:34:25.726Z",
  "tasks": [
   {
    "id": 1,
@@ -57,7 +57,8 @@
   "12-15T10:17 auto: run_command 8b560ae9: pip install pillow --break-system-packages -q 2>/dev/null || pip install pillow -q; python3 - <<'EOF",
   "12-15T10:19 auto: commit 78130de to dev: engine-detail-upgrade task 1: bigger head, thicker limbs, shaded sleeves; FX.bub",
   "12-15T10:19 auto: render_html job 4f367ad4b329410b95d9e8a9db03c907 (preview)",
-  "12-15T10:33 Resumed 12-15; verified job 4f367ad4 frames"
+  "12-15T10:33 Resumed 12-15; verified job 4f367ad4 frames",
+  "12-15T10:34 auto: commit 8d40eec to dev: engine-detail-upgrade task 1: think pose; test layout: bubbles 70px lower so the"
  ],
  "notes": [
   "Sajib wants ALL improvements done; project engine-detail-upgrade is ACTIVE (he said start 2026-12-15)",
