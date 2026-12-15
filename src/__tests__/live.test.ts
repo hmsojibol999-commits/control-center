@@ -68,6 +68,11 @@ test("preview paths: safe ones pass, tricks are refused", () => {
   }
 });
 
+test("unknown tool fields: first short plain field, never long text", () => {
+  assert.equal(summarizeArgs({ topic: "libs", html: "x".repeat(500) }), "topic: libs");
+  assert.equal(summarizeArgs({ html: "x".repeat(500) }), "");
+});
+
 test("mime types", () => {
   assert.equal(mimeFor("a/b.html"), "text/html; charset=utf-8");
   assert.equal(mimeFor("x.GLB"), "model/gltf-binary");

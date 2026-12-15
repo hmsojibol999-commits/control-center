@@ -57,6 +57,16 @@ export function summarizeArgs(args: unknown, max = 90): string {
     parts.push(parts.length === 0 ? v : `${k}: ${v}`);
     if (parts.length >= 2) break;
   }
+  if (parts.length === 0) {
+    // Unknown tool: show the first short plain field so the line is not empty.
+    for (const [k, v] of Object.entries(rec)) {
+      if (SECRET_KEY.test(k) || (typeof v !== "string" && typeof v !== "number" && typeof v !== "boolean")) continue;
+      const text = String(v);
+      if (text.length > 300) continue;
+      parts.push(`${k}: ${oneLine(text, 60)}`);
+      break;
+    }
+  }
   return oneLine(parts.join(" | ").replace(SECRET_VALUE, "***"), max);
 }
 

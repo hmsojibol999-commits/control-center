@@ -17,7 +17,7 @@ import { registerAssetTool } from "./asset-tool.js";
 import { registerKaggleTool } from "./kaggle-tool.js";
 import { registerAnalyzeTool } from "./analyze-tool.js";
 import { registerEditTool } from "./edit-tool.js";
-import { LiveHub, handleLive, liveEmitter, wrapTools, type LiveEmit, type LiveHubNs } from "./live.js";
+import { LiveHub, handleLive, liveEmitter, liveToken, wrapTools, type LiveEmit, type LiveHubNs } from "./live.js";
 
 export { ImageStore, LiveHub };
 
@@ -441,7 +441,7 @@ function buildServer(env: Env, origin: string, emit?: LiveEmit): McpServer {
 
   registerRepoTools(server, env, (text) => autoLog(env, text), (branch) => runCheck(env, branch, ["typecheck", "build", "test"], 90), async (apiUrl) => toBase64(await readAsset(env, apiUrl)));
   registerDevTools(server, env, (text) => autoLog(env, text));
-  registerProjectTools(server, env);
+  registerProjectTools(server, env, async () => `${origin}/live/${await liveToken(env.MCP_API_KEY)}`);
   registerAssetTool(server);
   registerKaggleTool(server, env);
   registerAnalyzeTool(server, env, (apiUrl) => readAsset(env, apiUrl), toBase64);
