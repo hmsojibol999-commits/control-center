@@ -4,12 +4,12 @@
  "goal": "Produce a professional 9:16 (1080x1920) YouTube Short, ~45-60s, \"Stop Saying 'Discuss About'\", English learners, with voice-over, SFX, music, icons, illustrations. User wants only the final video.",
  "status": "active",
  "created": "2026-12-15T06:59:05.391Z",
- "updated": "2026-12-15T07:06:36.067Z",
+ "updated": "2026-12-15T07:06:40.428Z",
  "tasks": [
   {
    "id": 1,
    "title": "Read toolbox libs/skills and presets",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": 2,
@@ -24,7 +24,7 @@
   {
    "id": 4,
    "title": "Preview frames and fix",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 5,
@@ -40,12 +40,13 @@
  "decisions": [
   "Style: dark ink + red/green, Space Grotesk/Inter; 7 scenes; chatterbox voice; 3 make_image illustrations (people, meeting, student); file examples/en-short-ep01-discuss-about.html on dev"
  ],
- "next": "Commit HTML to dev, preview render (preview_times), fix, then final render + analyze_media",
- "last_sha": "484ad5495901fec3feb416a134538dd178af9403",
+ "next": "Wait preview job ba07a9d8fabc407b8dbe694ffa45e8c7 (check_render), fix layout, then final render",
+ "last_sha": "889076c7cf12ff24c6c51847d3310f8951717c91",
  "log": [
   "12-15T06:59 User said go ahead (yes) for the video project; starting work.",
   "12-15T07:06 auto: commit 889076c to dev: en-short-ep01: discuss-about video html (7 scenes, 9:16)",
-  "12-15T07:06 auto: render_html job ba07a9d8fabc407b8dbe694ffa45e8c7 (preview)"
+  "12-15T07:06 auto: render_html job ba07a9d8fabc407b8dbe694ffa45e8c7 (preview)",
+  "12-15T07:06 HTML committed 889076c; preview job ba07a9d8fabc407b8dbe694ffa45e8c7 started (numeric top-level rate param fails; use per-line rate -5 in voiceover)."
  ],
  "notes": [
   "Script: 6 scenes from user's doc; full text in first message of chat",
