@@ -4,17 +4,17 @@
  "goal": "Make the video engine able to produce more detailed, sharper, character-rich videos (Sajib's request after Ep01 feedback). Do this BEFORE the Ep01 remake (project english-shorts-style-upgrade).",
  "status": "active",
  "created": "2026-12-15T10:09:10.794Z",
- "updated": "2026-12-15T10:35:38.599Z",
+ "updated": "2026-12-15T10:39:32.822Z",
  "tasks": [
   {
    "id": 1,
    "title": "Character pack: SVG/Lottie people with poses and expressions; measure sharpness vs old jpg cutouts",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 2,
    "title": "Test whether AI images keep the same face across scenes (decide AI vs SVG)",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 3,
@@ -48,8 +48,8 @@
   }
  ],
  "decisions": [],
- "next": "Task 1: add 'think' pose; keep bubble 10-20 px below the top edge (it touches y=0); then sharpness compare jpg cutout vs SVG at 1080x1920 by eye; mark task 1 done; then task 2.",
- "last_sha": "78130deb9050afa8bc6bf75486f82de24a7ade22",
+ "next": "Task 2: test whether make_image keeps the same face across scenes (2-3 images, same prompt + different pose); also do the sharpness side-by-side (old Ep01 jpg 1024x1024 vs SVG at 1080x1920) as part of the decision AI vs SVG. Then task 3 skills.",
+ "last_sha": "8d40eec7e799f46616fa5b5b3be5b701cf1681cb",
  "log": [
   "12-15T10:09 auto: commit aa909c7 to dev: WAITING.md: add engine-detail-upgrade (written, waiting for Sajib's start)",
   "12-15T10:12 auto: commit 4a6784c to dev: engine-detail-upgrade task 1: FX.character (SVG people, seek-pure) + examples/ch",
@@ -70,5 +70,5 @@
   "Preview render of a test page: render_html preview true, engine_ref dev, music none worked without voiceover; takes about 5 polls"
  ],
  "plan": "WHAT: upgrade the engine, skills and checks so videos have more detail: consistent characters, sharper visuals, better motion, better checking. WHY: Sajib said Ep01 was impressive but wants it more advanced and sharper, with people shown in the examples. Today characters are still images from make_image (square) placed into 1080x1920, so edges may be soft (not measured), and there is no character pack, no English-shorts skill, and the frame sheet misses motion moments (Ep01 red flash at 4.6 s was not understood). HOW (in order): (1) CHARACTERS: build a character pack of SVG and/or Lottie people (boy and girl, several poses and expressions: happy, surprised, pointing, thinking). Lottie already renders (test 2026-12-13); SVG stays sharp at any size. First test: measure sharpness of the old jpg cutouts vs SVG at 1080x1920 and look at frames. Also test whether AI images keep the same face across scenes (not verified). (2) SKILLS in list_toolbox: add 'english-shorts' (layouts for STOP, rule, quiz, answer, outro; text sizes; motion presets) and 'characters' (which pose when, speech bubble that types word by word, red X and green tick pop, confetti). Check against the existing 5 skills first, do not duplicate. (3) SMALL GAPS from GAPS.md: seeded FX.scramble; the 'blocked gsap.js' message in gl_join (find the cause); rembg is not in the render image (about 40 s per run): decide whether to bake it in; find_asset gives no cartoon people (Openverse 403 from the runner): note a workaround. (4) CHECKING: denser frame sheet around transitions and effects so flashes and mid-blend frames are seen; always look at the frame sheet by eye; add a motion check. (5) SPEED: 60 fps for a 54 s short takes long; measure 30 vs 60 fps time and look; Kaggle GPU stays paused unless Sajib says so. Rules: work on dev, check before ship, test with real renders and mark not verified honestly, update CAPABILITIES.md only after real tests, one-line GAPS.md and WEAK_POINTS.md entries when needed, checkpoint per meaningful chunk. Sajib starts it by saying start (shuru); do not edit before that. Afterwards the Ep01 remake can start (see WAITING.md english-shorts-style-upgrade).",
- "report": "Done: scripts/fx-characters.js (FX.character: 4 presets, 8 poses, 5 expressions, blink, breathing, mouth, pop-in, flip), scripts/fx-bubble.js (FX.bubble: typed words, red X + strike, green tick), examples/characters-test.html, commits 4a6784c, 78130de (CI green: typecheck, render, release). Verified by eye (job 4f367ad4b329410b95d9e8a9db03c907, preview 1080x1920): 4 characters draw with bigger head, thicker limbs, shaded sleeves; bubble typing, red 'about' strike, X and tick show. Left: 'think' pose, bubble touches top edge, sharpness jpg-vs-SVG compare, check not rerun. Not verified: lip movement in motion, full-speed render, Bangla."
+ "report": "Done: task 1 character pack. scripts/fx-characters.js (4 presets, 9 poses incl. think, 5 exprs, blink, breathing, mouth talk, pop-in, flip), scripts/fx-bubble.js (typed words, X+strike, tick), examples/characters-test.html. Commits 78130de, 8d40eec (check PASS typecheck/build/test). Verified by eye: preview job 2c835594891b4186a30e31c5448bf77a (6 frames + motion strip 4-5.4 s): think pose (hand at chin) shows, bubbles fully on screen, X/tick pop. Left: sharpness side-by-side jpg vs SVG not measured (SVG is vector, sharp by design: not measured). Not verified: lip movement at full speed, full-speed render, Bangla text in bubble. Next: task 2."
 }
