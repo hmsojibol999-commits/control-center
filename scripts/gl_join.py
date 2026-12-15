@@ -80,6 +80,8 @@ def main():
             "</script>")
     page_html = rh.inject(html, [])
     libs = {"lib/toolbox.js": pathlib.Path(rh.__file__).parent / "toolbox.js"}
+    if os.environ.get("GSAP_JS"):  # rh.inject adds a gsap script tag when GSAP_JS is set; serve it so nothing is reported blocked
+        libs["lib/gsap.js"] = pathlib.Path(os.environ["GSAP_JS"])
     libs.update(rh.extra_libs())
     blocked = []
 
