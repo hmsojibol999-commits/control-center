@@ -4,7 +4,7 @@
  "goal": "Sajib opens ONE separate link in his phone browser (not inside the Claude app) and sees live: (A) the website / HTML animation Claude is building, refreshing by itself, and (B) the engine's job progress plus Claude's progress lines.",
  "status": "active",
  "created": "2026-12-15T04:50:46.860Z",
- "updated": "2026-12-15T04:54:26.790Z",
+ "updated": "2026-12-15T05:00:53.020Z",
  "tasks": [
   {
    "id": 1,
@@ -57,7 +57,9 @@
  ],
  "next": "Read RULES.md and the Worker code (cloudflare/, src/) to see where tool calls pass and where autoLog writes; then task 1 (measure Pages delay vs Worker serving dev file).",
  "last_sha": "0bc45c4d740bbae2a6d5a67a1ec1da3790a08927",
- "log": [],
+ "log": [
+  "12-15T05:00 auto: commit 0c050a8 to dev: live-preview: live page (preview, tool-call feed, job progress), LiveHub Durable"
+ ],
  "notes": [
   "Sajib wants a SEPARATE link in the phone browser, not inside Claude app.",
   "Sajib said YES 2026-12-15: show everything possible live (preview, job progress, Claude tool-call feed, checkpoint lines).",
