@@ -158,6 +158,7 @@ POSES: idle talk explain point wave cheer hips shrug think. EXPRS: neutral happy
 WHEN: talk or explain for the speaker, point for the example, think for the quiz, cheer for the right answer, shrug plus sad for confusion, hips plus angry for the stubborn mistake-maker, wave for hello and outro. Give talk windows from VOICE line start and end.
 FX.bubble(el, t, text, opts): el = absolute box with a width; the bubble sits on the BOTTOM edge and grows UPWARD (three lines at size 56 need about 270 px; leave 70 px free above the box and 40 px for the badge). opts: at, wps 3.2 or times [one start per word from VOICE], side left|right (tail), size, color, ink, hi, text with [[word]] in the hi colour, mark x or tick, markAt (X turns it red, strikes the words 0.25 s later; tick turns it green).
 One element per person and per bubble; never two helpers on one element.
+WORLD (scripts/fx-world.js, test page examples/world-test.html): load lib/fx-world.js after toolbox. FX.world(el,t,{place:room|classroom|street|office|park, time:day|night|sunrise|sunset|0..1, at, dur, weather:none|rain|storm|snow, weatherAt, cars}) draws a 9:16 SVG place into a 9:16 box; ground line at 68% down (y 1300 of 1920): stand characters there, later in the DOM. Sunrise/sunset move the sun, sky, stars and lit windows over dur seconds.
 AI pictures (make_image) do NOT keep the same face between images (2 samples, no seed), so use these for anyone who appears more than once.
 Not verified: Bangla text in bubbles, lip movement at full speed, a full-speed render with people.`,
   },
