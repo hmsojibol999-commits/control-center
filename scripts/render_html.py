@@ -467,6 +467,57 @@ def preview_times(spec, timings, duration, total):
     return [min(max(0, t), total - 0.001) for t in times[:9]]
 
 
+def motion_scan(frame, total):
+    """Preview check (project engine-detail-upgrade task 5): look at the whole video every ~total/150 s (0.2 s at least) and measure
+    brightness and frame-to-frame change. Returns (report lines, time of the biggest change or None). Flashes, big jumps and long stills show up
+    as numbers even when the 9 contact frames miss them."""
+    try:
+        import io
+        import numpy as np
+        from PIL import Image
+    except Exception as error:
+        return [f"motion scan: skipped ({error})"], None
+    step = max(0.2, total / 150)
+    ts, bright, diff, prev = [], [], [], None
+    t = 0.0
+    while t < total - 0.001:
+        try:
+            im = np.asarray(Image.open(io.BytesIO(frame(t))).convert("L").resize((54, 96)), dtype=float)
+        except Exception:
+            t += step
+            continue
+        ts.append(t)
+        bright.append(float(im.mean()))
+        diff.append(0.0 if prev is None else float(np.abs(im - prev).mean()))
+        prev = im
+        t += step
+    if len(ts) < 3:
+        return ["motion scan: too few frames"], None
+    lines = [f"motion scan: {len(ts)} frames every {step:.2f}s (brightness 0-255, change = mean pixel change)"]
+    order = sorted(range(1, len(ts)), key=lambda i: -diff[i])
+    peaks = []
+    for i in order:
+        if all(abs(ts[i] - ts[j]) >= 1.0 for j in peaks):
+            peaks.append(i)
+        if len(peaks) == 4:
+            break
+    lines.append("biggest changes: " + ", ".join(f"{ts[i]:.2f}s ({diff[i]:.0f})" for i in peaks))
+    flashes = [ts[i] for i in range(1, len(ts) - 1)
+               if (bright[i] - bright[i - 1]) * (bright[i] - bright[i + 1]) > 0 and min(abs(bright[i] - bright[i - 1]), abs(bright[i] - bright[i + 1])) > 35]
+    lines.append("flashes (one-frame brightness spike >35): " + (", ".join(f"{x:.2f}s" for x in flashes[:6]) if flashes else "none"))
+    stills, start = [], None
+    for i in range(1, len(ts) + 1):
+        still = i < len(ts) and diff[i] < 0.3
+        if still and start is None:
+            start = ts[i - 1]
+        if not still and start is not None:
+            if ts[i - 1] - start >= 3.0:
+                stills.append(f"{start:.1f}-{ts[i - 1]:.1f}s")
+            start = None
+    lines.append("still for 3 s or more: " + (", ".join(stills[:4]) if stills else "none"))
+    return lines, ts[peaks[0]] if peaks else None
+
+
 def contact_sheet(count, width, height):
     portrait = height > width
     # Fewer frames per sheet means bigger frames (image viewers shrink anything over ~1500 px).
@@ -674,8 +725,9 @@ def main():
                     shot = page.screenshot(type="jpeg", quality=92, scale="css")
                 (OUT / f"p{n:02d}.jpg").write_bytes(shot)
             motion_at = spec.get("motion_at")
+            scan_lines, peak_at = motion_scan(frame, total)
             if motion_at is None:
-                motion_at = max(0.0, timings[1]["start"] - 0.4) if len(timings) > 1 else 0.0
+                motion_at = max(0.0, peak_at - 0.4) if peak_at is not None else (max(0.0, timings[1]["start"] - 0.4) if len(timings) > 1 else 0.0)
             for n in range(8):
                 at = min(motion_at + n * 0.2, total - 0.001)
                 try:
@@ -696,7 +748,8 @@ def main():
     report += [f"voice[{i}] {v['start']:.2f}-{v['end']:.2f}s words={len(v['words'])}" for i, v in enumerate(timings)]
     if preview:
         report.append("frames at: " + ", ".join(f"{t:.2f}" for t in times))
-        report.append(f"motion strip: 8 frames from {motion_at:.2f}s, every 0.2s (set motion_at to inspect another moment)")
+        report.append(f"motion strip: 8 frames from {motion_at:.2f}s, every 0.2s (default = biggest change found by the scan; set motion_at to inspect another moment)")
+        report += scan_lines
     report += CUT_NOTES
     report += [f"page error: {e}" for e in errors[:5]] + [f"blocked: {u}" for u in blocked[:5]]
     (OUT / "report.txt").write_text("\n".join(report)[:3000], encoding="utf-8")
