@@ -4,7 +4,7 @@
  "goal": "Make the engine able to build ANY kind of video (story, kids, motivational, comedy, explainer, ad, news, English lessons) from just a script plus Claude's brain, with real emotion so the video does not feel robotic. Limit: no direct AI video generation like Sora/Kling; everything else possible. Claude reads the script, decides mood per line (happy, sad, cry, fear, anger, love, humor, suspense) and adds the small details itself.",
  "status": "active",
  "created": "2026-12-15T13:07:17.916Z",
- "updated": "2026-12-15T16:57:00.272Z",
+ "updated": "2026-12-15T16:57:59.171Z",
  "tasks": [
   {
    "id": 1,
@@ -255,7 +255,6 @@
  "next": "Task 12: mood music. First repo_search existing music/sfx code (SFX_NAMES, music in toolbox.js, render_html music_volume); check free licence sources; make code-made mood music (happy sad tense epic calm funny romantic) as a new script; commit each file at once; test.",
  "last_sha": "d9f7a45607a913e50493056f2f478a5167ab40d8",
  "log": [
-  "12-15T15:10 auto: commit 4178234 to dev: task 7: characters emotion/pose test page",
   "12-15T15:13 auto: render_html job ab106b09aefe4a5fa1445817825b749e (preview)",
   "12-15T15:18 auto: commit bee79f5 to dev: task 7: characters test page layout 5x6 so all poses fit in 1080x1920",
   "12-15T15:19 auto: render_html job 071288dd20844dfabf1830d1fcbd2013 (preview)",
@@ -294,7 +293,8 @@
   "12-15T16:53 task 11 done d9f7a45",
   "12-15T16:55 session notes: ship-at-end yes recorded",
   "12-15T16:56 auto: commit bfa3d20 to dev: task 12: scripts/mood_music.py (7 moods made by code, numpy only)",
-  "12-15T16:57 auto: commit ce3d35c to dev: task 12: music accepts a mood name (happy sad tense epic calm funny romantic) in"
+  "12-15T16:57 auto: commit ce3d35c to dev: task 12: music accepts a mood name (happy sad tense epic calm funny romantic) in",
+  "12-15T16:57 auto: commit 7f33e67 to dev: task 12: shorten three schema descriptions to stay inside the tool-text budget"
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest, no filler",
