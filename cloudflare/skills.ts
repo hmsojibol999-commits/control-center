@@ -18,6 +18,7 @@ If a frame differs between two previews at the same time, something random or ti
     when: "Steps from brief to delivery: preview, final render, render times, analyze_media before delivering.",
     body: `VIDEO WORKFLOW (render_html).
 1. Read list_toolbox once. Write a 4-line brief: mood, colors, fonts, layout and motion.
+1b. Story, people or feeling: read skill:script-direction first (per-line table: emotion, pace, pause, face, music, camera, sfx, colour), then skill:emotion-craft for the peak line and a genre skill (genres-story, genres-info, english-shorts). Build the HTML from the table.
 2. Voice drives timing: use VOICE word times for every animation and sound, never guessed seconds.
 3. Preview: render_html with preview:true and preview_times (6 or fewer). check_render shows a contact sheet and a motion strip. Fix clipped text, overlap, frames that look alike. draft:true is a quick 30 fps check, never the final.
 4. Final render: preview:false. Times seen in tests (one run each, so only a guide): about 115 s for a 6 s voice video when its lines are cached, 250-290 s with a new line, about 540 s for a 17 s 1080p video. For a render of 2-3 minutes or more: start render_html once, do not poll in a loop, give the user the job_id.
@@ -42,6 +43,7 @@ License of Edge voices for videos that are sold: not verified.`,
     body: `VIDEO QA (after the preview and after the final render).
 Look: contact-sheet frames must not look alike (colors, layout); the motion strip shows no overlap, clipped text or jumps; headline 64 px or more on a 1080 px wide video and 2 lines at most; 80 px safe margin; captions in the lower third, not over key content.
 Rules: every visible word is spoken at that moment; every motion has its own FX.sfx at its start; all timing comes from VOICE words.
+Emotion check (videos with feeling): each peak line has voice emotion, face, look, music and camera set from the same tag (skill:emotion-craft); calm lines around it; at most one peak per 10 s; music about 0.2 under voice; slow-mo moves scene time only (voice and captions keep real t). analyze_media gives pitch range and pace per line (little pitch change = flat), but it cannot judge feeling: say so and look at the frames.
 Sound (analyze_media with the full 32-character job_id): script match (every script word heard); loudness and peak (seen in two tests: about -15 to -16 LUFS, true peak about -1.6 to -2.4 dB); speech speed and pauses; the faults list. A static-text video is reported as 'picture does not change': expected.
 Trust: words heard over music, applause or noise are marked UNSURE (Whisper can invent words there). Music detection was not proven live. Laughter detection is weak: do not rely on it. When the tool says unsure, say unsure.
 Fix loop: change one cause at a time, re-preview, then render. Do not call a video good without looking at the frames and reading the report.`,
