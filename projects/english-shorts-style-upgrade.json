@@ -4,7 +4,7 @@
  "goal": "Make the English Shorts series (Ep01 discuss-about remake, then Ep02+) more attractive: more people/cartoon characters in every example, sharper visuals, more motion. User Sajib said Ep01 was impressive (the cartoon characters and examples were loved) but wants it better.",
  "status": "active",
  "created": "2026-12-15T10:01:42.325Z",
- "updated": "2026-12-15T11:51:30.416Z",
+ "updated": "2026-12-15T11:51:34.223Z",
  "tasks": [
   {
    "id": 1,
@@ -19,7 +19,7 @@
   {
    "id": 3,
    "title": "Rewrite rule scene with 2 people and speech bubbles (wrong = red X, right = green tick)",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 4,
@@ -40,12 +40,13 @@
  "decisions": [
   "Ep01 first (Ep02 later). People = SVG FX.character, bubbles = FX.bubble (from engine-detail-upgrade), not AI images."
  ],
- "next": "Read examples/en-short-ep01-discuss-about.html + list_toolbox skills english-shorts and characters, then write v2 (task 3).",
- "last_sha": "2cd9bb5d6698b6e55536d0b3414908afa148ba09",
+ "next": "Look at preview f5eaaf5b17f8404fbe38349c306fde67 (frame sheet + motion scan), fix overlaps in scenes 2/6/7, then add more motion/sharpen (tasks 4-5).",
+ "last_sha": "453e2bebd86ac00567e7ff99874e48c31977f391",
  "log": [
   "12-15T10:02 auto: commit 3b1b231 to dev: WAITING.md: add english-shorts-style-upgrade (Sajib's feedback and plan for the ",
   "12-15T11:50 auto: run_command 0bcdc873: cat > /tmp/mk.py <<'EOF'",
-  "12-15T11:51 auto: render_html job f5eaaf5b17f8404fbe38349c306fde67 (preview)"
+  "12-15T11:51 auto: render_html job f5eaaf5b17f8404fbe38349c306fde67 (preview)",
+  "12-15T11:51 v2 file examples/en-short-ep01-v2.html (453e2be) = v1 + SVG boy/girl + FX.bubble in scenes 2,6,7. Preview job f5eaaf5b... not checked yet."
  ],
  "notes": [
   "Sajib writes Bangla in Latin letters; reply short Bangla; says 'chalao' to continue",
