@@ -76,7 +76,7 @@ const pairObjs = PAIRS.map((P, idx) => {
   const wTxt = mk('span', 'position:relative;display:inline-block', wc.txt);
   wWords.forEach((w, k) => wordSpan(wTxt, w + (k < wWords.length - 1 ? ' ' : ''), wt[k].start, ''));
   const rTxt = mk('span', 'position:relative;display:inline-block;color:' + C.green, rc.txt);
-  rWords.forEach((w, k) => rordSpan = wordSpan(rTxt, w + (k < rWords.length - 1 ? ' ' : ''), rt[k].start, ''));
+  rWords.forEach((w, k) => wordSpan(rTxt, w + (k < rWords.length - 1 ? ' ' : ''), rt[k].start, ''));
   const tLab = W(P.a, 0).start, tW = wt[0].start - 0.12, tNo = W(P.b, 0).start, tR = rt[0].start - 0.12;
   /* sounds: every motion gets one */
   FX.sfx(sc.at - 0.04, 'whoosh', 0.22);
