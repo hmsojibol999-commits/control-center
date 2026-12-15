@@ -259,7 +259,7 @@ Not verified: a full video of each genre (task 19).`,
 2. LENGTH: about 2.5-3 spoken words per second plus pauses; DURATION = last line end + 1.8 s. Default 1080x1920 unless asked. One idea per scene, a scene lasts 3-8 s.
 3. STORYBOARD, one row per scene: scene | start-end | on screen | mood tag | assets | camera | transition in | music | sfx | text. Emotion per line: skill:script-direction.
 4. ASSETS: say where each comes from: FX.character, FX.world, charts, find_asset (CC0, note the licence), make_image (one-off pictures only). Name what the engine cannot do (photoreal people, generated video, real footage) and the substitute.
-5. TRANSITIONS by content: same subject = push or match cut; time jump = FX.grade change or fade; new topic = FX.transition; shock = hard cut plus impact. Never the same transition three times in a row.
+5. TRANSITIONS by content: same subject = FX.cut push; focus on a detail = FX.cut circle; time jump = FX.grade change or fade; new topic = FX.transition or FX.cut zoom; shock = FX.cut flash or glitch. One FX.cut at a time per element. Never the same transition three times in a row.
 6. OPEN AND END: hook in the first 3 s (question, problem, striking picture). End with one clear line: lesson, summary, call to act or source. Ad needs a call to act, news needs a source line.
 7. VARIETY: no two scenes with the same layout; the palette changes per chapter; one signature idea (skill:creative-craft).
 8. Write the checklist as short lines in your plan, build from it, then run skill:video-qa.
