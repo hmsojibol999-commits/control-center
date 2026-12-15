@@ -4,7 +4,7 @@
  "goal": "Produce a professional 9:16 (1080x1920) YouTube Short, ~45-60s, \"Stop Saying 'Discuss About'\", English learners, with voice-over, SFX, music, icons, illustrations. User wants only the final video.",
  "status": "active",
  "created": "2026-12-15T06:59:05.391Z",
- "updated": "2026-12-15T07:31:08.616Z",
+ "updated": "2026-12-15T07:32:18.081Z",
  "tasks": [
   {
    "id": 1,
@@ -14,7 +14,7 @@
   {
    "id": 2,
    "title": "Collect icons and make illustrations",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 3,
@@ -40,8 +40,8 @@
  "decisions": [
   "Style: dark ink + red/green, Space Grotesk/Inter; 7 scenes; chatterbox voice; 3 make_image illustrations (people, meeting, student); file examples/en-short-ep01-discuss-about.html on dev"
  ],
- "next": "Wait preview job ba07a9d8fabc407b8dbe694ffa45e8c7 (check_render), fix layout, then final render",
- "last_sha": "889076c7cf12ff24c6c51847d3310f8951717c91",
+ "next": "Check preview job 130570438db7488daa4c02167733ed94; fix; then final render (same voiceover/assets, preview false, music_volume 0.2)",
+ "last_sha": "8f83cc3b8063769df8d29a58675c5f8e5c36675f",
  "log": [
   "12-15T06:59 User said go ahead (yes) for the video project; starting work.",
   "12-15T07:06 auto: commit 889076c to dev: en-short-ep01: discuss-about video html (7 scenes, 9:16)",
@@ -51,13 +51,15 @@
   "12-15T07:31 auto: render_html job 130570438db7488daa4c02167733ed94 (preview)"
  ],
  "notes": [
-  "Script: 6 scenes from user's doc; full text in first message of chat",
-  "Format 9:16 1080x1920 English; music low; ~1 min ok",
-  "User wants only final video; will not watch; if limit ends he says 'resume project' to new agent",
-  "Voice lines final (15 lines) cached by text: do not edit text after first preview",
-  "Render ~15 min expected: poll wait_render, analyze_media before delivering",
-  "Image urls: people https://video-generator.hmsojibol999.workers.dev/img/ac3b7d37660348c59058e8a242e91637.jpg ; student .../6a3f8a1b44fe4a25b55958a1b96dd6f4.jpg ; meeting old .../7e20684e868240338cf8b0c302502b2b.jpg (has logo, replace)"
+  "Script: 7 scenes from user's doc; style dark ink, red/green, Space Grotesk+Inter",
+  "Format 9:16 1080x1920 English; ~54 s; music low (music_volume 0.2)",
+  "User wants only final video; if limit ends he says 'resume project' to a new agent",
+  "Voice lines final: 15 lines cached (1075 s to generate): never change voiceover text. Pass per-line rate -5 (top-level rate param fails)",
+  "Voiceover text is in the HTML header comment (examples/en-short-ep01-discuss-about.html lines 1-30); assets people/meeting/student.png cutout",
+  "Image urls: https://video-generator.hmsojibol999.workers.dev/img/ + ac3b7d37660348c59058e8a242e91637.jpg (people), 7e20684e868240338cf8b0c302502b2b.jpg (meeting), 6a3f8a1b44fe4a25b55958a1b96dd6f4.jpg (student)",
+  "FX.icon stroke is in 24-unit viewBox: use ~2.4, not 6",
+  "Poll wait_render; analyze_media with full job_id before delivering"
  ],
  "plan": "1) Read list_toolbox (libs + skills) and list_presets. 2) Find icons/assets via find_asset, make illustrations via make_image. 3) Write HTML (DURATION, seek(t)) with 6 scenes per script: hook, mistake, correction, alternative, quiz, answer+CTA. Red=mistake, green=correct, safe area, change composition every 2-4s, synced subtitles. 4) Preview frames, fix, then final render (chatterbox voice, rate about -5, sfx, music low). 5) Check with analyze_media, deliver video_url. Checkpoint after each chunk so a new agent can resume.",
- "report": "Done: read rules/toolbox/skills, made 3 illustrations (people ac3b7d37..., meeting 7e20684e... has laptop logo so regenerating, student 6a3f8a1b...) on https://video-generator.hmsojibol999.workers.dev/img/<id>.jpg. Left: HTML, preview, final render. Not verified: all."
+ "report": "Done: HTML examples/en-short-ep01-discuss-about.html on dev (8f83cc3), first preview seen (voice cached, 54.3 s, 15 lines). Fixes applied: thinner icons (stroke ~2.4), bigger people/meeting, balanced captions. Left: 2nd preview job 130570438db7488daa4c02167733ed94, final render, analyze_media. Not verified: scene 7, countdown ring, sound mix."
 }
