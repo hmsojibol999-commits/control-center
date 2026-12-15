@@ -140,7 +140,7 @@ const g2 = mk('div', 'display:flex;flex-direction:column;align-items:center;gap:
 const tag2 = mk('div', 'font:700 48px/1 ' + FS + ';letter-spacing:8px;color:' + C.blue, g2); wordSpan(tag2, 'DIRECT', tDir, '');
 const pill2 = mk('div', 'padding:22px 40px;border-radius:34px;background:' + C.blue + ';color:#fff;font:700 80px/1 ' + FS, g2); wordSpan(pill2, 'OBJECT', tObj, '');
 const tAb7 = fw(7, 'about').start, tAf7 = fw(7, 'after').start;
-const abW = mk('div', 'position:absolute;left:0;top:1090px;width:1080px;text-align:center', s3.cam);
+const abW = mk('div', 'position:absolute;left:0;top:1260px;width:1080px;text-align:center', s3.cam);
 const abOp = mk('div', '', abW);
 const abChip = mk('div', 'display:inline-block;padding:20px 48px;border-radius:34px;background:' + C.red + ';color:#fff;font:700 80px/1 ' + FS + ';box-shadow:0 20px 50px rgba(255,77,94,.5)', abOp);
 const abTxt = mk('span', 'position:relative;display:inline-block', abChip); wordSpan(abTxt, 'ABOUT', tAb7, '');
@@ -232,8 +232,8 @@ const moreRow = mk('div', 'position:absolute;left:0;top:420px;width:1080px;text-
 row(moreRow, [['FOR', fw(14, 'for').start], ['MORE', fw(14, 'more').start]], 'font:700 96px/1 ' + FS + ';color:' + C.paper);
 const engRow = mk('div', 'position:absolute;left:0;top:545px;width:1080px;text-align:center', s7.cam);
 row(engRow, [['ENGLISH', fw(14, 'english').start], ['MISTAKES', fw(14, 'mistakes').start]], 'font:900 100px/1 ' + FS + ';color:' + C.green);
-const stu = mk('div', 'position:absolute;left:180px;top:700px;width:720px;height:720px', s7.cam, '<img src="assets/student.png" style="width:720px;height:720px;display:block">');
-const fixW = mk('div', 'position:absolute;left:0;top:1390px;width:1080px;text-align:center', s7.cam);
+const stu = mk('div', 'position:absolute;left:130px;top:680px;width:820px;height:820px', s7.cam, '<img src="assets/student.png" style="width:820px;height:820px;display:block">');
+const fixW = mk('div', 'position:absolute;left:0;top:1420px;width:1080px;text-align:center', s7.cam);
 const fixP = mk('div', 'display:inline-block;padding:18px 54px;border-radius:60px;background:' + C.green + ';color:' + C.ink + ';font:800 70px/1 ' + FS, fixW);
 row(fixP, [['FIX', tFix], ['TODAY', tToday]]);
 const cf2 = FX.canvas(9);
@@ -295,9 +295,9 @@ function seek(t) {
   chkNodes.forEach((n) => FX.draw(n, t, { at: fw(5, 'problem').start + 0.3, dur: 0.4 }));
   FX.mark(dSp, t, { at: tVerb, dur: 0.5, color: 'rgba(47,224,138,.35)' });
   FX.mark(pw, t, { at: tObj, dur: 0.5, color: 'rgba(76,141,255,.3)' });
-  FX.show(g1, t, { at: tVerb - 0.1, dur: 0.4, from: 'left', dist: 80 });
-  FX.show(g2, t, { at: tDir - 0.1, dur: 0.4, from: 'right', dist: 80 });
-  FX.show(abW, t, { at: tAb7 - 0.15, dur: 0.4, from: 'up', dist: 200 });
+  FX.show(pill1, t, { at: tDisc6 - 0.1, dur: 0.4, from: 'pop' });
+  FX.show(pill2, t, { at: tObj - 0.1, dur: 0.4, from: 'pop' });
+  FX.show(abW, t, { at: tAb7 - 0.15, dur: 0.4, from: 'pop' });
   FX.strike(abTxt, t, { at: tAb7 + 0.4, dur: 0.35, color: '#fff' });
   abOp.style.opacity = 1 - FX.p(t, tAf7, 0.3, 'out');
   abOp.style.transform = 'scale(' + (1 + 0.4 * FX.p(t, tAf7, 0.3, 'out')) + ')';
