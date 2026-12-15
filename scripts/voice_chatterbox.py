@@ -76,6 +76,27 @@ def settings(role):
             round(min(2.0, max(0.2, g)), 3), round(min(2.0, max(0.2, w)), 3))
 
 
+def gap_after(sentence, base, n, m):
+    """Pause after a sentence. Its ending shapes it (a trailing '...' waits longer, '?' and '!' move on faster)
+    and a small fixed wobble (+-10%, same every run) stops the rhythm sounding like a metronome."""
+    text = sentence.rstrip().rstrip("\"'\u201d\u2019)")
+    if text.endswith(("\u2026", "...")):
+        k = 1.45
+    elif text.endswith("?"):
+        k = 0.85
+    elif text.endswith("!"):
+        k = 0.8
+    else:
+        k = 1.0
+    wobble = 1 + ((n * 37 + m * 91) % 7 - 3) / 30
+    return round(min(2.0, max(0.15, base * k * wobble)), 3)
+
+
+def sentence_tempo(m, count):
+    """Tempo factor for sentence m of count: the last sentence of a multi-sentence line lands about 4% slower."""
+    return 0.96 if count > 1 and m == count - 1 else 1.0
+
+
 def pick_role(text, index, count):
     """Guess how a line should be spoken. The user never has to set this."""
     low = text.strip().lower()
@@ -307,7 +328,8 @@ def _synthesize_uncached(jobs, log=print):
         if not known_role(role):
             notes.append(f"unknown style '{role}' in line {n}: used the neutral example voice")
         pieces, words, offset = [], [], 0.0
-        for m, sentence in enumerate(split_sentences(text)):
+        sentences = split_sentences(text)
+        for m, sentence in enumerate(sentences):
             best = None
             spent["sentences"] += 1
             for take in range(TAKES):
@@ -319,7 +341,7 @@ def _synthesize_uncached(jobs, log=print):
                 samples = trim(wav.squeeze().detach().cpu().numpy().astype(np.float32), model.sr)
                 raw = f"{path}.take.wav"
                 save_wav(raw, samples, model.sr)
-                tempo = min(1.5, max(0.5, PACE * pace_mult * (1 + rate / 100)))
+                tempo = min(1.5, max(0.5, PACE * pace_mult * sentence_tempo(m, len(sentences)) * (1 + rate / 100)))
                 if abs(tempo - 1) > 0.01:
                     paced = f"{path}.paced.wav"
                     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw,
@@ -373,9 +395,10 @@ def _synthesize_uncached(jobs, log=print):
                 ramp = np.linspace(0, 1, fade, dtype=np.float32)
                 samples[:fade] *= ramp
                 samples[-fade:] *= ramp[::-1]
-            gap = np.zeros(int(gap_s * model.sr), dtype=np.float32)
+            pause = gap_after(sentence, gap_s, n, m)
+            gap = np.zeros(int(pause * model.sr), dtype=np.float32)
             pieces += [samples, gap]
-            offset += length + gap_s
+            offset += length + pause
         save_wav(path, np.concatenate(pieces[:-1]), model.sr)
         results.append(words)
         log(f"Voice line {n + 1}/{len(jobs)} ({role}) done")
@@ -384,7 +407,7 @@ def _synthesize_uncached(jobs, log=print):
     return results, notes
 
 
-CACHE_VERSION = "v4"
+CACHE_VERSION = "v5"
 
 
 def _cache_dir():
