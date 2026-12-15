@@ -4,7 +4,7 @@
  "goal": "Make the engine able to build ANY kind of video (story, kids, motivational, comedy, explainer, ad, news, English lessons) from just a script plus Claude's brain, with real emotion so the video does not feel robotic. Limit: no direct AI video generation like Sora/Kling; everything else possible. Claude reads the script, decides mood per line (happy, sad, cry, fear, anger, love, humor, suspense) and adds the small details itself.",
  "status": "active",
  "created": "2026-12-15T13:07:17.916Z",
- "updated": "2026-12-15T16:52:46.479Z",
+ "updated": "2026-12-15T16:53:39.377Z",
  "tasks": [
   {
    "id": 1,
@@ -59,12 +59,12 @@
   {
    "id": 11,
    "title": "Camera: push-in at emotional moment, parallax layers, handheld feel as FX options; test with frames and motion scan",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 12,
    "title": "Sound: mood music (free licence or made by code) for happy, sad, tense, epic, calm, funny, romantic; check licences",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 13,
@@ -249,12 +249,12 @@
   "2026-12-15: Sajib's ChatGPT prompt merged into this project as tasks 21-46; cuts listed in plan. Status planning until 'shuru'.",
   "2026-12-15: Sajib wants non-stop work, no questions; new agent continues after limit. Only ship and final render need his yes.",
   "Task 22 audit (60779fc PROMPT_MAP.md): toolbox.js already has ~60 FX (effects, 3D draw3, charts, camera) and ~125 sfx. So tasks 31, 34, 36 = test existing + fill gaps only, NOT rebuild.",
-  "Task 10 done: FX.world (8098009, ac84488), skill 'world' (SKILL_COUNT now 14), CAPABILITIES A11 (5c4c671), preview 2dea15bb by eye small size."
+  "Task 10 done: FX.world (8098009, ac84488), skill 'world' (SKILL_COUNT now 14), CAPABILITIES A11 (5c4c671), preview 2dea15bb by eye small size.",
+  "Task 11 done: FX.cam preview 7316f32f by eye small size; thin bottom edge line at 7.0 s unsure, noted in A12."
  ],
- "next": "Task 11: write examples/camera-test.html (6 cells: handheld, emotional push, 2 moments, layers+hand, pan, hold:false), commit, render_html preview engine_ref dev, then world skill line + CAPABILITIES A12, done=[11].",
- "last_sha": "94834745cb7005e5c08df7f4e691d57e31e447b2",
+ "next": "Task 12: mood music. First repo_search existing music/sfx code (SFX_NAMES, music in toolbox.js, render_html music_volume); check free licence sources; make code-made mood music (happy sad tense epic calm funny romantic) as a new script; commit each file at once; test.",
+ "last_sha": "d9f7a45607a913e50493056f2f478a5167ab40d8",
  "log": [
-  "12-15T14:53 auto: run_command 624652f2: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1",
   "12-15T14:56 Baseline Ep01 v1 local: range 21.1 st but music hides pauses (1 sentence): UNSURE. Calibration run e095c2e7... running.",
   "12-15T15:02 auto: commit ae48f49 to dev: task 6: tune flat limit (range 10 st) from calibration run",
   "12-15T15:09 auto: commit 7ab95d9 to dev: task 7: FX.character new expressions (cry laugh scared love tired proud shy) and",
@@ -293,7 +293,8 @@
   "12-15T16:48 task 11: fx-camera.js b978775 + unit test 9483474 (check PASS). Next: examples/camera-test.html, skill line in world, preview.",
   "12-15T16:48 auto: commit 8d8ca06 to dev: task 11: examples/camera-test.html (6 camera cells)",
   "12-15T16:48 auto: render_html job 7316f32fe85a41f4898307ec79d0d32b (preview)",
-  "12-15T16:52 auto: commit d9f7a45 to dev: task 11: world skill camera line (FX.cam) + CAPABILITIES A12 (camera preview 731"
+  "12-15T16:52 auto: commit d9f7a45 to dev: task 11: world skill camera line (FX.cam) + CAPABILITIES A12 (camera preview 731",
+  "12-15T16:53 task 11 done d9f7a45"
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest, no filler",
@@ -316,5 +317,5 @@
   "Task 6 flat limits in scripts/voice_measures.py (FLAT_RANGE_ST 10) unsure (few takes)"
  ],
  "plan": "Goal: engine makes ANY video (story, kids, motivational, comedy, explainer, documentary, ad, news, trailer, 3D, English lessons) from a script + Claude brain, with real emotion, sharp design, good sound, auto QC. No generative video (Sora/Kling) and no photoreal people. ADDITIVE: old engine stays; new parts are doors/windows (GOAL.md), no templates, no JSON video builder.\nMERGED with Sajib's big prompt (2026-12-15, ChatGPT 'Master Engine Upgrade'). Overlap: camera=11, mood music/ducking=12-13, skills=15-18. New work = tasks 21-46.\nCUT OR CHANGED vs the prompt (told to Sajib):\n- Blueprint JSON as a render builder: NO (GOAL.md: no JSON video builder). Storyboard JSON is optional, for planning/QC only (24).\n- New MCP tools: NO new tools (budget.test.ts). Director and single-command flow = skills in list_toolbox + existing render_html (23,41).\n- Photoreal people, generative video, ready 'movie action' scenes: impossible free. SVG people, procedural, stock only.\n- Blender 3D in every job: NO. Three.js in the render page (34); Blender stays on-demand.\n- Separate README/ARCHITECTURE docs: NO duplicates; use CAPABILITIES, HANDOFF, GAPS; add small TESTING.md + .env.example (46).\n- Music: no verified free music source yet; code-made or CC0 with licence check (12). Free music licence NOT verified.\n- Voice emotion limits stay (Chatterbox: no laugh/sigh, no Bangla).\nPHASES (do in this order): \n0 SAFETY: 21 limit-safety v2; 22 audit map PROMPT_MAP.md (A done / B improve / C add; do not rebuild A).\n1 WORLD+CAMERA: 10, 11.\n2 VISUAL PARTS: 28 typography, 29 motion, 30 diagram/infographic, 31 effects, 32 transitions chooser, 33 design tokens + contrast/safe-area check, 34 Three.js 3D.\n3 AUDIO: 35 word timestamps to FX, 12 mood music, 13 ducking+ambience+sfx, 14 grade/slow-mo, 36 sound design pack, 37 audio QC.\n4 ASSETS: 38 asset manifest (source, licence, hash, fallback).\n5 DIRECTOR+SKILLS: 23 director skill, 24 storyboard JSON validator, 25-27 genre skill packs, 15 script-direction, 16 emotion-craft, 17 genre skills (english-shorts = one genre), 18 update video-workflow/video-qa.\n6 QC: 39 video QC (black/frozen frames, overflow, contact sheet), 40 script coverage + placeholder check.\n7 ORCHESTRATION: 41 make-video single-command skill with stage progress, retry limit 2; 42 job safety (duplicate guard, fps/size fallback report); 43 security review (untrusted HTML/URL/path, size limits); 44 16:9 and 1:1 at 30/60 fps.\n8 CLOSE: 45 tests incl. backward compat (old examples still render); 46 docs (CAPABILITIES, HANDOFF, GAPS, TESTING.md, .env.example, Termux notes); then 19 acceptance (30 s emotional story, plus one non-English-lesson genre; render only with Sajib's yes); then 20 final check, ask Sajib, ONE ship.\nEach part = one FX/option, one doc line, one real test. Free licences only. Check existing FX (lineChart, pie, parallax, snow, fire, smoke, kinetic, transition, morph, character, bubble) BEFORE building: extend, do not duplicate.\nRULES: dev only; check before ship; ship only with Sajib's yes; no final render without his yes; previews only when needed; checkpoint per chunk and BEFORE each task as 'doing' with exact files and next step; 'not verified' honestly; one GAPS/WEAK_POINTS line when needed. Project stays status planning until Sajib says shuru.",
- "report": "DONE: 1-10 on dev (check PASS ac84488, then CAPABILITIES 5c4c671). Task 21 limit-safety rules (RULES 3c) done; task 22 PROMPT_MAP.md done. Task 10 FX.world verified by preview (small size, eye). NOT VERIFIED: voice by ear; lip sync details; walk/run motion; small props; world full-size and characters on the floor line; free music licence. LEFT: 11-20, 23-46. Next: task 11 camera. No ship."
+ "report": "DONE: 1-11 on dev (check PASS d9f7a45). Task 11 camera FX.cam + test + preview + A12 + skill line done. LEFT: 12-20, 23-46. NOT VERIFIED: voice by ear; lip sync; walk/run motion; small props; world full-size; camera in motion by eye; free music licence. UNSURE: thin bottom edge line in camera-test at 7.0 s. Next: task 12 mood music. No ship."
 }
