@@ -4,7 +4,7 @@
  "goal": "Produce a professional 9:16 (1080x1920) YouTube Short, ~45-60s, \"Stop Saying 'Discuss About'\", English learners, with voice-over, SFX, music, icons, illustrations. User wants only the final video.",
  "status": "active",
  "created": "2026-12-15T06:59:05.391Z",
- "updated": "2026-12-15T07:04:45.555Z",
+ "updated": "2026-12-15T07:06:16.153Z",
  "tasks": [
   {
    "id": 1,
@@ -43,7 +43,8 @@
  "next": "Commit HTML to dev, preview render (preview_times), fix, then final render + analyze_media",
  "last_sha": "484ad5495901fec3feb416a134538dd178af9403",
  "log": [
-  "12-15T06:59 User said go ahead (yes) for the video project; starting work."
+  "12-15T06:59 User said go ahead (yes) for the video project; starting work.",
+  "12-15T07:06 auto: commit 889076c to dev: en-short-ep01: discuss-about video html (7 scenes, 9:16)"
  ],
  "notes": [
   "Script: 6 scenes from user's doc; full text in first message of chat",
