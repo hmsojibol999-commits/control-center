@@ -4,7 +4,7 @@
  "goal": "Sajib opens ONE separate link in his phone browser (not inside the Claude app) and sees live: (A) the website / HTML animation Claude is building, refreshing by itself, and (B) the engine's job progress plus Claude's progress lines.",
  "status": "active",
  "created": "2026-12-15T04:50:46.860Z",
- "updated": "2026-12-15T05:59:15.495Z",
+ "updated": "2026-12-15T06:00:14.767Z",
  "tasks": [
   {
    "id": 1,
@@ -70,7 +70,8 @@
   "12-15T05:41 auto: commit ae3868f to dev: live-preview: CAPABILITIES A8 (local + browser tests), remove live-preview from ",
   "12-15T05:42 auto: ship dev -> main e24add3",
   "12-15T05:42 shipped ae3868f -> main e24add3; WAITING live-preview line removed; CAPABILITIES A8 added",
-  "12-15T05:59 auto: run_command c3a01c9a: echo live-test; sleep 25; echo done"
+  "12-15T05:59 auto: run_command c3a01c9a: echo live-test; sleep 25; echo done",
+  "12-15T06:00 auto: commit 6489523 to dev: live-preview: CAPABILITIES A8 real phone result"
  ],
  "notes": [
   "Sajib wants a SEPARATE link in the phone browser, not inside Claude app.",
