@@ -138,6 +138,29 @@ TEXT: texts and subs take style box, clean, outline, yellow or title.
 AUTO (pre steps, each writes a new file): autocut {video, out, db -35 (-60 to -10), min .5 (.2-5)} removes silence; beatsync {music, sources 1-20 pictures or videos, out, every 2, dur 30} cuts on the beat; rmbg {video, out .webm} removes the background, 10 s max, slow on CPU.
 Measured: sharp is subtle (+0.7 on the test), stabilize cut frame change 36.8 to 26.3, denoise picture noise 12.9 to 8.1. Not verified: real footage, 1080x1920 speed, real music beats, rmbg on a moving person.`,
   },
+  "english-shorts": {
+    when: "English-learning short (1080x1920, about 55 s, one mistake per episode): scene order, colours, text sizes, voice timing, sounds.",
+    body: `ENGLISH SHORTS. Reference: examples/en-short-ep01-discuss-about.html (v1, job c4de836d387b4782ab2b5ca149bacf0a). Copy the method, not the look: change colours, backgrounds and layout per episode.
+FORMAT: 1080x1920, about 54 s, 15 voice lines, 7 scenes: 1 hook (big STOP, wrong sentence in a bubble, warning chip), 2 the mistake (example sentence, INCORRECT stamp), 3 the correction (light paper background, CORRECT badge, green card, rule board with pills), 4 the other way, 5 quiz (option A, option B), 6 answer, 7 follow outro. Render: chatterbox, rate -5, music_volume 0.2, pause 2.3 before the answer line (countdown), 1.4 before the outro, DURATION = last line end + 1.8.
+COLOURS used: ink #0d0f14, paper #f3efe6, red #ff4d5e = mistake, green #2fe08a / #0f9d58 = correct, amber #ffc23d = small labels, blue #4c8dff = second highlight. Fonts: Space Grotesk for headings, Inter for body.
+TEXT SIZES used (px): STOP 280 weight 900; hook bubble words 170; example sentence 80; correct card 96; pills 80; labels 54-68 with letter-spacing 6-12; chip 58.
+TIMING: scene starts = voice line starts. Every word appears at its own VOICE word time (find the word in the line by text; fallback: line start + 0.3 s per word): 0.3 s, back ease, rise 40 px, scale .9 to 1. Never guess seconds.
+SOUNDS used in Ep01: whoosh, whoosh_fast, slide, swoosh_up, pop, riser (0.45 s before STOP), impact, wrong, strike, highlight; volumes 0.14-0.4.
+BACKGROUNDS: one FX.canvas per scene (aurora, grid, paper, bokeh); the correction scene is light on purpose.
+PEOPLE: use skill:characters (SVG people and speech bubbles) instead of the old square AI picture.
+Check: preview 6 frames per scene change, look at clipped text and bubbles. Not verified: a full remake with characters (project english-shorts-style-upgrade).`,
+  },
+  "characters": {
+    when: "People in a video: FX.character (SVG boy, girl, man, woman, poses, expressions) and FX.bubble (typed speech bubble, X and tick).",
+    body: `CHARACTERS (scripts/fx-characters.js and fx-bubble.js, test page examples/characters-test.html). Load after toolbox: script src lib/fx-characters.js and lib/fx-bubble.js. Both are pure functions of t (seek-pure), vector, sharp at any size.
+FX.character(el, t, opts): el = empty absolute box (tested 500x760); the person stands on its bottom edge. opts: who boy|girl|man|woman, colors {skin,hair,shirt,pants,shoes}, hair short|long|bun, at (appear time), pop 0.4, flip true (face left), look -1..1, talk [[start,end],...] mouth moves in those windows, keys [{t,pose,expr,look}] in time order (blend 0.35 s).
+POSES: idle talk explain point wave cheer hips shrug think. EXPRS: neutral happy surprised sad angry. Blink and breathing are automatic.
+WHEN: talk or explain for the speaker, point for the example, think for the quiz, cheer for the right answer, shrug plus sad for confusion, hips plus angry for the stubborn mistake-maker, wave for hello and outro. Give talk windows from VOICE line start and end.
+FX.bubble(el, t, text, opts): el = absolute box with a width; the bubble sits on the BOTTOM edge and grows UPWARD (three lines at size 56 need about 270 px; leave 70 px free above the box and 40 px for the badge). opts: at, wps 3.2 or times [one start per word from VOICE], side left|right (tail), size, color, ink, hi, text with [[word]] in the hi colour, mark x or tick, markAt (X turns it red, strikes the words 0.25 s later; tick turns it green).
+One element per person and per bubble; never two helpers on one element.
+AI pictures (make_image) do NOT keep the same face between images (2 samples, no seed), so use these for anyone who appears more than once.
+Not verified: Bangla text in bubbles, lip movement at full speed, a full-speed render with people.`,
+  },
 };
 
 function index(): string {
