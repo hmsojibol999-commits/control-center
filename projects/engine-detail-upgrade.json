@@ -4,7 +4,7 @@
  "goal": "Make the video engine able to produce more detailed, sharper, character-rich videos (Sajib's request after Ep01 feedback). Do this BEFORE the Ep01 remake (project english-shorts-style-upgrade).",
  "status": "active",
  "created": "2026-12-15T10:09:10.794Z",
- "updated": "2026-12-15T11:02:21.211Z",
+ "updated": "2026-12-15T11:02:28.131Z",
  "tasks": [
   {
    "id": 1,
@@ -64,7 +64,8 @@
   "12-15T10:35 auto: render_html job 2c835594891b4186a30e31c5448bf77a (preview)",
   "12-15T10:40 auto: commit 9a907e1 to dev: GAPS: make_image NSFW false positive and no same-face seed",
   "12-15T10:41 auto: commit b3775b3 to dev: engine-detail-upgrade task 3: skills english-shorts and characters",
-  "12-15T11:02 auto: commit d168f56 to dev: gl_join: serve lib/gsap.js when GSAP_JS is set (fixes the 'blocked gsap.js' mess"
+  "12-15T11:02 auto: commit d168f56 to dev: gl_join: serve lib/gsap.js when GSAP_JS is set (fixes the 'blocked gsap.js' mess",
+  "12-15T11:02 auto: commit 2e67a9a to dev: gl_join: import os (needed by the gsap serve line)"
  ],
  "notes": [
   "Sajib wants ALL improvements done; project engine-detail-upgrade is ACTIVE (he said start 2026-12-15)",
