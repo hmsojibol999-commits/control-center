@@ -1,0 +1,24 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>characters test</title>
+<style>
+body{margin:0;background:#14172b;overflow:hidden;width:1080px;height:1920px;position:relative;font-family:Inter,sans-serif}
+.c{position:absolute;width:480px;height:900px}
+.t{position:absolute;color:#fff;font:700 36px Inter,sans-serif}
+</style></head><body>
+<div class="c" id="a" style="left:40px;top:40px"></div>
+<div class="c" id="b" style="left:560px;top:40px"></div>
+<div class="c" id="c" style="left:40px;top:980px"></div>
+<div class="c" id="d" style="left:560px;top:980px"></div>
+<script src="lib/toolbox.js"></script>
+<script src="lib/fx-characters.js"></script>
+<script>
+const DURATION = 8;
+const $ = (id) => document.getElementById(id);
+function seek(t) {
+  FX.character($('a'), t, { who: 'boy',   keys: [{ t: 0, pose: 'talk', expr: 'happy' }, { t: 4, pose: 'point', expr: 'surprised' }], talk: [[0.5, 3.5]] });
+  FX.character($('b'), t, { who: 'girl',  keys: [{ t: 0, pose: 'explain', expr: 'neutral' }, { t: 4, pose: 'wave', expr: 'happy' }], talk: [[1, 3.5]], at: 0.3 });
+  FX.character($('c'), t, { who: 'man',   keys: [{ t: 0, pose: 'hips', expr: 'angry' }, { t: 4, pose: 'cheer', expr: 'happy' }], flip: true });
+  FX.character($('d'), t, { who: 'woman', keys: [{ t: 0, pose: 'shrug', expr: 'sad' }, { t: 4, pose: 'idle', expr: 'happy' }] });
+}
+seek(0);
+</script></body></html>
