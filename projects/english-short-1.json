@@ -4,7 +4,7 @@
  "goal": "One English-learning short video, 9:16 (1080x1920), English voice-over, text only (no pictures). Sajib only downloads the final video; any agent can continue from the saved files and checkpoints if a session limit hits.",
  "status": "active",
  "created": "2026-12-15T06:04:09.224Z",
- "updated": "2026-12-15T06:11:25.796Z",
+ "updated": "2026-12-15T06:11:32.350Z",
  "tasks": [
   {
    "id": 1,
@@ -41,7 +41,8 @@
   "12-15T06:06 auto: commit 4bd7657 to dev: english-short-1: fix typo in right-word loop",
   "12-15T06:06 auto: render_html job 2daf96c16e2745eb89659c53e828fd5a (preview)",
   "12-15T06:07 examples/en-short-1.html on dev (4bd7657); preview job 2daf96c16e2745eb89659c53e828fd5a",
-  "12-15T06:11 auto: commit 0125b70 to dev: english-short-1: cards enter earlier, bigger card text, caption word spacing"
+  "12-15T06:11 auto: commit 0125b70 to dev: english-short-1: cards enter earlier, bigger card text, caption word spacing",
+  "12-15T06:11 auto: render_html job e125c88ff65048f88ea4cc0a2340ac57 (preview)"
  ],
  "notes": [
   "Sajib (Bangla, phone) asked 2026-12-15: make ONE English-learning short video 9:16; read the skills first; he will do nothing else, only download the video.",
