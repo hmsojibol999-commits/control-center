@@ -115,6 +115,10 @@ Rule for editing: put a line in A only after a real test (say how and when). Unt
 
 - `FX.cam(target,t,{moments,hand,breathe,pan,depths})` (scripts/fx-camera.js, commits b978775/9483474; skill `world`): handheld sway, emotional push-in moments (hold or return), pan, breathing, depth layers for parallax. Unit test src/__tests__/fx-camera.test.ts (check PASS). Test page `examples/camera-test.html` (6 cells, 8 s, 1080x1920), `render_html` preview with `engine_ref` dev, job 7316f32f: all 6 cells drawn; looked at by eye at small size: push-in grows the figure at 2.5-5 s and the 'then back' cells return by 7 s, pan moves the scene sideways, layers move at different speeds; motion scan: biggest change 2.0 s, no flash, no still of 3 s or more. UNSURE: a thin edge line at the bottom of the last cell at 7.0 s (not investigated). Not verified: handheld feel by eye in motion (stills only), full size, use with FX.character on the same scene, full render.
 
+### A13. Mood music (project engine-emotion-and-range, task 12, 2026-12-15)
+
+- `scripts/mood_music.py` makes 7 moods by code (numpy only, no licence issue): happy sad tense epic calm funny romantic. `render_html` `music` accepts a mood name (commits bfa3d20, ce3d35c, 7f33e67, cb8f156). Test `scripts/test_mood_music.py` (run_command job a46b1a4a, python + numpy, 2026-12-15): all PASS: 12 s length, peak 0.3-0.55, no NaN, same input = same sound, not silent in the middle, fades in/out, all 7 moods differ, calm softer in highs than funny, lengths 1 / 2.5 / 40 s work, unknown mood refused. Not verified: by ear (taste), a real render with a mood name, ducking under voice (task 13), `analyze_media` music tag on it. UNSURE: 'funny' centroid 5799 Hz is very bright.
+
 ## B. Documented by earlier work, not re-tested on 2026-12-13
 
 - `check_render`, `list_toolbox`, `list_presets`, sharded render workflow with fallback to the single-runner workflow.
