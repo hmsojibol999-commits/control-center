@@ -4,7 +4,7 @@
  "goal": "Make the engine able to build ANY kind of video (story, kids, motivational, comedy, explainer, ad, news, English lessons) from just a script plus Claude's brain, with real emotion so the video does not feel robotic. Limit: no direct AI video generation like Sora/Kling; everything else possible. Claude reads the script, decides mood per line (happy, sad, cry, fear, anger, love, humor, suspense) and adds the small details itself.",
  "status": "active",
  "created": "2026-12-15T13:07:17.916Z",
- "updated": "2026-12-15T17:41:50.725Z",
+ "updated": "2026-12-15T17:42:52.211Z",
  "tasks": [
   {
    "id": 1,
@@ -84,12 +84,12 @@
   {
    "id": 16,
    "title": "Skill emotion-craft: how to show happy, sad, crying, fear, anger, love, humor, suspense with voice+face+colour+music+camera+pace",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 17,
    "title": "Genre skills: kids story, motivational, comedy skit, explainer/documentary, ad, news; english-shorts becomes one genre",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 18,
@@ -254,12 +254,12 @@
   "Task 12 done: mood music by code (no licence needed), test job a46b1a4a all PASS, CAPABILITIES A13 (2db2a2b).",
   "Task 13 done: 7 code-made sounds, test 58 PASS (job cff7eb3a), check PASS. Ducking already in render_html. Ambience loop not tested.",
   "Task 14 done: preview 6bc9f518 matches maths; looks differ by eye at small size; CAPABILITIES A15 (2ee2e44).",
-  "2026-12-15: new agent verified task 15 (3295a32) by check PASS; moving to task 16."
+  "2026-12-15: new agent verified task 15 (3295a32) by check PASS; moving to task 16.",
+  "Task 16 done: skill emotion-craft (93f3358, check PASS). Task 17 plan: two skills (genres-story: kids, comedy, motivational; genres-info: explainer/documentary, ad, news) because BODY_MAX is 2200; english-shorts stays as the existing genre skill."
  ],
- "next": "Task 16: add skill 'emotion-craft' in cloudflare/skills.ts (how to show happy, sad, crying, fear, anger, love, humor, suspense with voice+face+colour+music+camera+pace, using existing FX names); bump SKILL_COUNT 16 in src/__tests__/skills.test.ts; check; commit now.",
- "last_sha": "3295a3215d45d6bc8bc1b794d19d3403ca83fa2c",
+ "next": "Task 17: add skills genres-story and genres-info in cloudflare/skills.ts (insert after emotion-craft, before closing };), each body <=2200 chars, point to script-direction/emotion-craft/characters/world; SKILL_COUNT 18 in src/__tests__/skills.test.ts; repo_commit check:true.",
+ "last_sha": "93f33588b146ca68f6547c49c97027673e76ae9b",
  "log": [
-  "12-15T16:31 auto: commit ac84488 to dev: task 10: world skill (14 skills), characters skill back under limit",
   "12-15T16:32 task 10: code ac84488 (scripts/fx-world.js, examples/world-test.html, skill world, SKILL_COUNT 14), check PASS; preview not yet run",
   "12-15T16:32 auto: render_html job 2dea15bb279c445f8e454331ab312a31 (preview)",
   "12-15T16:35 auto: commit 5c4c671 to dev: task 10: CAPABILITIES A11 (FX.world preview 2dea15bb)",
@@ -298,7 +298,8 @@
   "12-15T17:37 auto: commit 2ee2e44 to dev: task 14: CAPABILITIES A15 mood grades and timewarp (preview 6bc9f518)",
   "12-15T17:38 auto: commit 3295a32 to dev: task 15: skill script-direction (script to per-line direction table), SKILL_COUN",
   "12-15T17:41 task 15 verified: check PASS on dev 3295a32 (skill script-direction, SKILL_COUNT 15)",
-  "12-15T17:41 auto: commit 93f3358 to dev: task 16: skill emotion-craft (how to show 8 feelings with voice, face, colour, m"
+  "12-15T17:41 auto: commit 93f3358 to dev: task 16: skill emotion-craft (how to show 8 feelings with voice, face, colour, m",
+  "12-15T17:42 task 16 committed 93f3358, check PASS"
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest, no filler",
@@ -320,5 +321,5 @@
   "Task 14: FX.grade looks + FX.timewarp (scripts/fx-time.js); CAPABILITIES A15; slow-mo must feed scene time s only, voice/captions keep real t"
  ],
  "plan": "Goal: engine makes ANY video (story, kids, motivational, comedy, explainer, documentary, ad, news, trailer, 3D, English lessons) from a script + Claude brain, with real emotion, sharp design, good sound, auto QC. No generative video (Sora/Kling) and no photoreal people. ADDITIVE: old engine stays; new parts are doors/windows (GOAL.md), no templates, no JSON video builder.\nMERGED with Sajib's big prompt (2026-12-15, ChatGPT 'Master Engine Upgrade'). Overlap: camera=11, mood music/ducking=12-13, skills=15-18. New work = tasks 21-46.\nCUT OR CHANGED vs the prompt (told to Sajib):\n- Blueprint JSON as a render builder: NO (GOAL.md: no JSON video builder). Storyboard JSON is optional, for planning/QC only (24).\n- New MCP tools: NO new tools (budget.test.ts). Director and single-command flow = skills in list_toolbox + existing render_html (23,41).\n- Photoreal people, generative video, ready 'movie action' scenes: impossible free. SVG people, procedural, stock only.\n- Blender 3D in every job: NO. Three.js in the render page (34); Blender stays on-demand.\n- Separate README/ARCHITECTURE docs: NO duplicates; use CAPABILITIES, HANDOFF, GAPS; add small TESTING.md + .env.example (46).\n- Music: no verified free music source yet; code-made or CC0 with licence check (12). Free music licence NOT verified.\n- Voice emotion limits stay (Chatterbox: no laugh/sigh, no Bangla).\nPHASES (do in this order): \n0 SAFETY: 21 limit-safety v2; 22 audit map PROMPT_MAP.md (A done / B improve / C add; do not rebuild A).\n1 WORLD+CAMERA: 10, 11.\n2 VISUAL PARTS: 28 typography, 29 motion, 30 diagram/infographic, 31 effects, 32 transitions chooser, 33 design tokens + contrast/safe-area check, 34 Three.js 3D.\n3 AUDIO: 35 word timestamps to FX, 12 mood music, 13 ducking+ambience+sfx, 14 grade/slow-mo, 36 sound design pack, 37 audio QC.\n4 ASSETS: 38 asset manifest (source, licence, hash, fallback).\n5 DIRECTOR+SKILLS: 23 director skill, 24 storyboard JSON validator, 25-27 genre skill packs, 15 script-direction, 16 emotion-craft, 17 genre skills (english-shorts = one genre), 18 update video-workflow/video-qa.\n6 QC: 39 video QC (black/frozen frames, overflow, contact sheet), 40 script coverage + placeholder check.\n7 ORCHESTRATION: 41 make-video single-command skill with stage progress, retry limit 2; 42 job safety (duplicate guard, fps/size fallback report); 43 security review (untrusted HTML/URL/path, size limits); 44 16:9 and 1:1 at 30/60 fps.\n8 CLOSE: 45 tests incl. backward compat (old examples still render); 46 docs (CAPABILITIES, HANDOFF, GAPS, TESTING.md, .env.example, Termux notes); then 19 acceptance (30 s emotional story, plus one non-English-lesson genre; render only with Sajib's yes); then 20 final check, ask Sajib, ONE ship.\nEach part = one FX/option, one doc line, one real test. Free licences only. Check existing FX (lineChart, pie, parallax, snow, fire, smoke, kinetic, transition, morph, character, bubble) BEFORE building: extend, do not duplicate.\nRULES: dev only; check before ship; ship only with Sajib's yes; no final render without his yes; previews only when needed; checkpoint per chunk and BEFORE each task as 'doing' with exact files and next step; 'not verified' honestly; one GAPS/WEAK_POINTS line when needed. Project stays status planning until Sajib says shuru.",
- "report": "DONE: 1-14 on dev (check PASS at 1a202f8; later commits 4b989d8 test page, 2ee2e44 docs only). LEFT: 15-20, 23-46. VERIFIED: mood_music 7 moods (job a46b1a4a); 7 emotion sfx 58 checks PASS (job cff7eb3a); task 14 unit test + preview 6bc9f518 numbers (grade ramp, timewarp slow/recover/freeze). NOT VERIFIED: mood looks by taste, slow-mo in a real video with voice; voice by ear; lip sync; walk/run motion; small props; world full-size; camera motion by eye; mood music and new sfx by ear; ambience loop; ducking in a real render. UNSURE: thin bottom edge line in camera-test at 7.0 s; funny music very bright (5799 Hz). Next: task 15 skill script-direction. No ship."
+ "report": "DONE: 1-16, 21, 22 on dev (check PASS at 93f3358). LEFT: 17-20, 23-46. VERIFIED: check PASS (typecheck, build, test) after task 15 and 16 skills; earlier items as before (mood_music, sfx, grade/timewarp). NOT VERIFIED: skills by use in a real video (task 19); mood looks by taste; slow-mo in a real video with voice; voice by ear; lip sync; walk/run motion; small props; world full-size; camera by eye; music/sfx by ear; ambience loop; ducking in a real render. UNSURE: thin bottom edge line in camera-test at 7.0 s; funny music very bright. No ship."
 }
