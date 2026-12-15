@@ -4,7 +4,7 @@
  "goal": "Make the engine able to build ANY kind of video (story, kids, motivational, comedy, explainer, ad, news, English lessons) from just a script plus Claude's brain, with real emotion so the video does not feel robotic. Limit: no direct AI video generation like Sora/Kling; everything else possible. Claude reads the script, decides mood per line (happy, sad, cry, fear, anger, love, humor, suspense) and adds the small details itself.",
  "status": "active",
  "created": "2026-12-15T13:07:17.916Z",
- "updated": "2026-12-15T16:25:38.221Z",
+ "updated": "2026-12-15T16:25:52.172Z",
  "tasks": [
   {
    "id": 1,
@@ -252,7 +252,6 @@
  "next": "Task 21: edit RULES.md (new section 3c limit-safety) + HANDOFF.md line via repo_commit on dev; then recovery drill; then task 22.",
  "last_sha": "8966a1f0f5a7f7afab678978efbe9afc08fce332",
  "log": [
-  "12-15T13:48 auto: commit 5da26c5 to dev: task 5: edge-tts voices get emotion (rate, pitch, volume) and speaker (man/woman",
   "12-15T13:52 Recovery: 5da26c5 (task 5 code, voice_edge.py) check PASS. Job 714e004b log empty (not readable).",
   "12-15T13:53 auto: commit ace3518 to dev: task 4: live speaker test script",
   "12-15T13:53 auto: run_command 60ffe920: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null",
@@ -291,7 +290,8 @@
   "12-15T15:54 task 9 done: 73e57af code, 8966a1f CAPABILITIES, preview ff8d5d01, check PASS",
   "12-15T15:55 auto: run_command bba33f10: git fetch origin main dev --unshallow 2>/dev/null || git fetch origin main dev; echo \"--- commits de",
   "12-15T15:57 handoff: 21 commits on dev not in main (tasks 1-9 + Ep01 v2); check PASS; no ship",
-  "12-15T16:25 task 21 doing: files RULES.md, HANDOFF.md"
+  "12-15T16:25 task 21 doing: files RULES.md, HANDOFF.md",
+  "12-15T16:25 auto: commit a4385d6 to dev: task 21: limit-safety v2 rules (RULES 3c, HANDOFF resume step 6)"
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest, no filler",
