@@ -4,7 +4,7 @@
  "goal": "Make the engine able to build ANY kind of video (story, kids, motivational, comedy, explainer, ad, news, English lessons) from just a script plus Claude's brain, with real emotion so the video does not feel robotic. Limit: no direct AI video generation like Sora/Kling; everything else possible. Claude reads the script, decides mood per line (happy, sad, cry, fear, anger, love, humor, suspense) and adds the small details itself.",
  "status": "active",
  "created": "2026-12-15T13:07:17.916Z",
- "updated": "2026-12-15T17:22:08.896Z",
+ "updated": "2026-12-15T17:22:46.497Z",
  "tasks": [
   {
    "id": 1,
@@ -254,10 +254,9 @@
   "Task 12 done: mood music by code (no licence needed), test job a46b1a4a all PASS, CAPABILITIES A13 (2db2a2b).",
   "Task 13 done: 7 code-made sounds, test 58 PASS (job cff7eb3a), check PASS. Ducking already in render_html. Ambience loop not tested."
  ],
- "next": "Task 14: colour grade moods (warm, cold, faded) + slow-mo/hold at emotional beats as FX helpers. First repo_search existing FX grade/slow in scripts/toolbox.js and fx-*.js; extend, do not duplicate. Add test, CAPABILITIES A15.",
+ "next": "Task 14 step 1: edit toolbox.js (LOOKS + timewarp + export ~line 1214), commit; 2 unit test; 3 toolbox-doc line 83 + check; 4 test page + preview; 5 CAPABILITIES A15.",
  "last_sha": "71ac78d21ff11c103979fae829bb7b8033df1637",
  "log": [
-  "12-15T15:37 auto: commit 73e57af to dev: task 9: FX.character lip sync from word times, emo tag expressions, look at elem",
   "12-15T15:51 auto: render_html job ff8d5d01fc464313b15b1e68a06d17db (preview)",
   "12-15T15:54 auto: commit 8966a1f to dev: task 9: CAPABILITIES A10 line for lip sync, emo tag, look (preview ff8d5d01)",
   "12-15T15:54 task 9 done: 73e57af code, 8966a1f CAPABILITIES, preview ff8d5d01, check PASS",
@@ -296,7 +295,8 @@
   "12-15T17:19 task 13: resumed; running test_sfx_emotion.py job 0f86d248; next CAPABILITIES A14 then task 14",
   "12-15T17:20 auto: commit eb9b842 to dev: task 13: fix crickets length mismatch (off-by-one with bell)",
   "12-15T17:20 auto: run_command cff7eb3a: pip install numpy -q 2>&1 | tail -1; python scripts/test_sfx_emotion.py 2>&1 | grep -v '^PASS' | tai",
-  "12-15T17:20 auto: commit 71ac78d to dev: task 13: CAPABILITIES A14 emotion sfx and ambience (test job cff7eb3a all PASS)"
+  "12-15T17:20 auto: commit 71ac78d to dev: task 13: CAPABILITIES A14 emotion sfx and ambience (test job cff7eb3a all PASS)",
+  "12-15T17:22 task 14: looks faded sad tense happy romantic in toolbox.js LOOKS + FX.timewarp slow-mo/hold; test src/__tests__/fx-grade-time.test.ts"
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest, no filler",
