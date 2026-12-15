@@ -4,7 +4,7 @@
  "goal": "One English-learning short video, 9:16 (1080x1920), English voice-over, text only (no pictures). Sajib only downloads the final video; any agent can continue from the saved files and checkpoints if a session limit hits.",
  "status": "active",
  "created": "2026-12-15T06:04:09.224Z",
- "updated": "2026-12-15T06:04:14.320Z",
+ "updated": "2026-12-15T06:06:17.745Z",
  "tasks": [
   {
    "id": 1,
@@ -36,7 +36,8 @@
  "next": "Write examples/en-short-1.html (9:16, VOICE-timed) and commit to dev",
  "last_sha": "64895237a38184b3df643bdbe4c18e970c603b62",
  "log": [
-  "12-15T06:04 Sajib asked to make it (= yes). Writing examples/en-short-1.html"
+  "12-15T06:04 Sajib asked to make it (= yes). Writing examples/en-short-1.html",
+  "12-15T06:06 auto: commit cd9194b to dev: english-short-1: first version of examples/en-short-1.html (9:16, 3 mistakes)"
  ],
  "notes": [
   "Sajib (Bangla, phone) asked 2026-12-15: make ONE English-learning short video 9:16; read the skills first; he will do nothing else, only download the video.",
