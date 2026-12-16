@@ -2,14 +2,14 @@
  "slug": "engine-sounds",
  "name": "engine-sounds",
  "goal": "Make the engine's sound professional using only free/open-source tools and our own code: first give Claude a measured 'ear' (emotion, naturalness, timing, level checks with honest accuracy per check), then fix voice, mix, music and sfx, judged by the ear tool and Sajib's A/B listening. Ship once.",
- "status": "planning",
+ "status": "active",
  "created": "2026-12-16T08:08:05.149Z",
- "updated": "2026-12-16T08:08:05.149Z",
+ "updated": "2026-12-16T08:08:09.719Z",
  "tasks": [
   {
    "id": 1,
    "title": "Audit: read analyze scripts (voice_measures, sound_events, audio_qc, analyze_media), render_html audio chain, mood_music, sfx_library, voice style code; list what exists and the known problems",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 2,
@@ -83,7 +83,7 @@
   }
  ],
  "decisions": [],
- "next": "Agree the plan with the user, then checkpoint status active",
+ "next": "Task 1 audit: repo_outline scripts/voice_measures.py sound_events.py audio_qc.py analyze_media.py render_html.py mood_music.py sfx_library.py",
  "last_sha": "3c32f89e24479fe571cdd3d2cb095b65909782c6",
  "log": [],
  "notes": [
