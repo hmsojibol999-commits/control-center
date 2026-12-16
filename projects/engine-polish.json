@@ -4,7 +4,7 @@
  "goal": "Polish and fully test everything built in engine-emotion-and-range (tasks 1-47) on dev, fix all real bugs, then ship ONCE. Long renders last.",
  "status": "active",
  "created": "2026-12-16T04:30:43.571Z",
- "updated": "2026-12-16T04:31:49.819Z",
+ "updated": "2026-12-16T04:31:56.149Z",
  "tasks": [
   {
    "id": 1,
@@ -101,7 +101,8 @@
  "next": "Task 1: list all test files (src/__tests__, scripts/test_*), compare with package.json test list, run and count.",
  "last_sha": "8b0244565d68618fb44b184b8bdf4c324de2853e",
  "log": [
-  "12-16T04:31 Sajib said shuru 12-16; project active"
+  "12-16T04:31 Sajib said shuru 12-16; project active",
+  "12-16T04:31 auto: run_command d69fe1b7: cd . ; echo \"== package.json test script\"; node -e \"const p=require('./package.json');console.log(p."
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest",
