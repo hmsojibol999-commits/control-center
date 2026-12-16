@@ -4,7 +4,7 @@
  "goal": "ONE final merged project. Finish everything half-done or waiting, with no duplicate work: engine-sounds tasks 6-15, engine-foundation, mcp-gateway, engine-detail-upgrade references, Ep01 remake (english-shorts-style-upgrade), plus the GAPS and WEAK_POINTS fixes. Light work first and shipped early; heavy renders last in ONE batch. The agent works by rules without asking Sajib, spends fewer tokens (ready-made plumbing, small tool text, one-command pipelines) and gets better through thinking-boost skills. Plan and details first (FINAL_PLAN.md); no coding until Sajib says start.",
  "status": "active",
  "created": "2026-12-16T10:56:13.310Z",
- "updated": "2026-12-16T14:03:09.995Z",
+ "updated": "2026-12-16T14:03:51.245Z",
  "tasks": [
   {
    "id": 1,
@@ -74,7 +74,7 @@
   {
    "id": 14,
    "title": "S2 Render report gets engine commit + HTML ref (foundation 2); media check before the release is published (foundation 4); warn-only first; flag OFF",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 15,
@@ -194,10 +194,11 @@
   "Skills live verified after connector refresh (12-16): think-first, agent-efficiency, weak-points-guard, debug-verify, script-sound, mcp-tools now in list_toolbox skills.",
   "Task 11: ear_report stays a run_command script (not in analyze_media: torch too heavy).",
   "Task 12: research only; provisional default Chatterbox, fallback Kokoro (Apache, CPU); Qwen3-TTS 0.6B optional A/B; Orpheus speed unsure; Step-Audio-EditX rejected (GPU). Final pick by ear in task 31.",
-  "Task 13: fallback voice = edge (already in the stage loop), not Kokoro: Kokoro has no Python path yet. Failure-path only, so no flag."
+  "Task 13: fallback voice = edge (already in the stage loop), not Kokoro: Kokoro has no Python path yet. Failure-path only, so no flag.",
+  "Task 14: flags REPORT_V2 / MEDIA_CHECK (env =1), OFF default. Check runs in final step (report.txt = release notes). Workflow env NOT wired yet: add to render-html-sharded.yml in task 32."
  ],
- "next": "Task 14: write scripts/release_notes.py (engine_lines, judge, media_check, extra_lines), test_release_notes.py, hook stage_final + render_html main end, add release_notes to ci.yml test list; preflight; repo_commit check:true.",
- "last_sha": "73017ce7f1c328beeff82bdab5348a9c907246a8",
+ "next": "Task 15: mix chain in scripts/render_html.py mux() (~l.380-424), flag MIX_V2 OFF: highpass, EQ, compressor, deesser, level match, keep ducking, -16 LUFS. repo_search 'def mux|loudnorm' first; audio-only before/after numbers; unit test; preflight.",
+ "last_sha": "801a47af482fdf1698e2ba9de02701a8a7159465",
  "log": [
   "12-16T12:56 auto: run_command 44490f42: set -e",
   "12-16T12:56 auto: commit 55da3d0 to dev: preflight: fix doubled .test in message",
@@ -256,5 +257,5 @@
   "Needs Sajib (not blocking): A/B listening, ship yes, connector refresh, real phone clips, optional Cloudflare API token"
  ],
  "plan": "Full details: FINAL_PLAN.md on dev. A new agent reads ONLY the stage in NEXT (repo_search '^## STAGE', then repo_read that range), not the whole file.\n\nMODE (Sajib 12-16): no questions. If a choice is open, take the default in FINAL_PLAN.md, write it in decisions, go on. Stop only for: money/credit card, deleting user data, public links, GPU/Kaggle/paid service. 'continue project mcp' = project_resume, follow NEXT, non-stop. Ship is NON-blocking: ask one short line, keep working. No duplicates: before a task repo_search its name and CAPABILITIES A; tested there = skip.\n\nORDER: LIGHT first, HEAVY last. LIGHT = unit tests, check, audio-only run_command, stills/preview of about 2 min or less. HEAVY = sharded render, full videos, long voice jobs (Chatterbox 20+ min): only in stage 6, ONE batch; each video = render + analyze_media + sheet + scan in ONE command. Long job: checkpoint, start once, no polling.\n\nSHIPS: #1 after stage 1; #2 after stage 4 (gateway, skills, pixelfx); #3 at the end. Render-touching code (mix, voice fallback, render report, release check) lands on dev behind an OFF-by-default flag, so #1 and #2 stay safe; proof in stage 6; default flipped and shipped in #3. Last commit before a ship via repo_commit (run_command pushes do not start CI).\n\nSTAGES\nS0 Recover: checkpoint, Chatterbox result (job 71f8530e, log lives about 1 h), verify skills-addition + capcut-upgrade.\nS1 Foundation (render-free): AGENT_CARD.md, preflight.py, Python tests in CI, small list_toolbox parts, CAPABILITIES index, skills batch 1. Ship #1.\nS2 Sounds (engine-sounds 6-15 + foundation 1,2,4; English only, CPU only): naturalness ear, one ear report, English voice pick, Chatterbox fallback, render report + media check, mix chain, styles, voice-length gap, music/sfx. Audio-only tests.\nS3 mcp-gateway: 2 tools, allowlist, trimmed replies, measure token cost; keep only if it saves tokens.\nS4 Detail references + skills batch 2: pixelfx effects (MIT), shot/camera/style skills from video-shotcraft and lemo-opuscar in own words. Ship #2.\nS5 Gaps that hurt the batch: run duration, analyze on drafts, VOICE page test.\nS6 HEAVY batch: Ep01 remake, A/B sound pack, live proof of render-touching code.\nS7 Finish: docs true, check, ship #3, report.\n\nTOKEN ARCHITECTURE: (1) session start = project_resume + AGENT_CARD.md only; other docs by search/range. (2) No new tool unless it replaces 2+ calls; tool text inside budget.test; long text in list_toolbox. (3) Ready-made PLUMBING in the engine (word times, caption safe area, sfx timing, mix, QC, report); creative look stays free (earlier decision: no template builder). (4) One-command pipelines, batch repo_read (10 files), repo_commit check:true, line ranges not whole files. (5) Short tool replies: summary + ids, grep for detail. (6) NEXT names exact file + step.\n\nSKILLS: thinking-boost skills in list_toolbox: think-first, agent-efficiency, weak-points-guard, then voice/sound/video direction. Growth loop: when a task shows a skill would help, add it in that commit (short).\n\nWEAK POINTS become guards: preflight (py_compile, bash -n, test listed in package.json, 32-hex job id), baseline before pass rule, import check first (set -e), exact old text before edit, render + checks in ONE command, canvas size set.\n\nDONE, DO NOT REDO: engine-polish, emotion-and-range (characters, world, camera, mood music, sfx, grades, QC), capcut powers, media-io, live-preview, engine-sounds 1-5. DROPPED: Kaggle GPU rendering. POSTPONED: Bangla voice (do not bring it up), own-voice training.\n\nNEEDS SAJIB (not blocking): listen to A/B, ship yes, connector refresh, real phone clips (capcut pending tests), optional Cloudflare API token.",
- "report": "Done 12/35 (1-8,10-13), dev only. Task 13: Chatterbox batch retried once, then the shard's lines use the edge voice; one FALLBACK line goes into the report notes. Verified: unit test with fake failing synthesizer (run_command job 43644c75: preflight OK, test OK), check PASS. Not verified: live run (stage 6). Left: 14-35."
+ "report": "Done 13/35 (1-8,10-14), dev 801a47a. Task 14: scripts/release_notes.py: REPORT_V2=1 adds 'engine sha' + 'html ref' to report.txt; MEDIA_CHECK=1 adds one CHECK OK/WARN line; never blocks. Hooked in both render paths. Verified: unit test with fake ffmpeg (job 227a36fe), preflight OK, check PASS. Not verified: CI on 801a47a, live render, workflow env flags. Left: 15-35."
 }
