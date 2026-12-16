@@ -4,7 +4,7 @@
  "goal": "Polish and fully test everything built in engine-emotion-and-range (tasks 1-47) on dev, fix all real bugs, then ship ONCE. Long renders last.",
  "status": "active",
  "created": "2026-12-16T04:30:43.571Z",
- "updated": "2026-12-16T04:42:25.009Z",
+ "updated": "2026-12-16T04:42:29.847Z",
  "tasks": [
   {
    "id": 1,
@@ -111,7 +111,8 @@
   "12-16T04:34 auto: run_command f77008e9: IMG=ghcr.io/hmsojibol999-commits/docuvideo-render:dev; docker pull -q $IMG >/dev/null 2>&1; for f in",
   "12-16T04:37 auto: commit 721a38d to dev: GAPS: run_command pushes do not start CI (verified), use repo_commit last",
   "12-16T04:40 auto: run_command 8abe1f89: IMG=ghcr.io/hmsojibol999-commits/docuvideo-render:dev; for f in test_overlay test_edit_pipeline test",
-  "12-16T04:42 auto: commit 48ce88d to dev: test_words.sh: pass moments arg to run_pre (stale test call)"
+  "12-16T04:42 auto: commit 48ce88d to dev: test_words.sh: pass moments arg to run_pre (stale test call)",
+  "12-16T04:42 auto: run_command e715dc58: IMG=ghcr.io/hmsojibol999-commits/docuvideo-render:dev; mkdir -p /tmp/outd; chmod 777 /tmp/outd; for "
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest",
