@@ -56,22 +56,30 @@ def classify(boxes, w, h):
 def scan(page, seek, times):
     """Run in the preview: seek to each time, collect the DOM boxes, return report lines. Never raises."""
     hits = {}
+    shown = set()
     w = h = None
     try:
         for t in times:
             seek(t)
             data = page.evaluate(DOM_JS)
             w, h = data["W"], data["H"]
+            shown.update(b.get("text", "") for b in data["boxes"])
             for f in classify(data["boxes"], w, h):
                 hits.setdefault((f["kind"], f["text"]), []).append(round(t, 1))
     except Exception as error:
         return [f"layout scan: skipped ({str(error)[:120]})"]
+    try:
+        from script_check import placeholders
+        ph = placeholders(sorted(shown))
+        extra = ["placeholder text on screen: " + ("; ".join(f"'{t[:30]}' ({why})" for t, why in ph[:6]) if ph else "none")]
+    except Exception as error:
+        extra = [f"placeholder check: skipped ({str(error)[:80]})"]
     if not hits:
-        return [f"layout scan: {len(times)} moments, no text off screen, cut or outside the safe area"]
+        return [f"layout scan: {len(times)} moments, no text off screen, cut or outside the safe area"] + extra
     label = {"off_screen": "OFF SCREEN", "cut_text": "CUT TEXT", "outside_safe": "outside safe area (warning)"}
     order = sorted(hits, key=lambda k: (list(label).index(k[0]), k[1]))
     lines = [f"layout scan: {len(times)} moments, {len(hits)} finding(s)"]
     for kind, text in order[:8]:
         ts = hits[(kind, text)]
         lines.append(f"{label[kind]}: '{text}' at {ts[0]}-{ts[-1]} s")
-    return lines
+    return lines + extra
