@@ -34,8 +34,8 @@ def test_reverb():
     y = sp.reverb(x, mix=0.3, decay=0.6)
     assert len(y) == len(x) + int(0.6 * SR)
     assert np.all(np.isfinite(y))
-    tail = y[len(x):]
-    assert float(np.max(np.abs(tail))) > 1e-4  # a real tail exists
+    tail = y[int(0.2 * SR):int(0.5 * SR)]  # dry click ended at 0.15 s: anything here is reverb
+    assert float(np.max(np.abs(tail))) > 1e-3  # a real tail exists
     assert np.allclose(sp.reverb(x, mix=0.0), x)  # mix 0 leaves it alone
     assert np.array_equal(sp.reverb(x, 0.3, 0.6), y)  # seeded: same every run
     o = sp.onsets(y)
