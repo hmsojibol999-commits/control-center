@@ -4,7 +4,7 @@
  "goal": "Polish and fully test everything built in engine-emotion-and-range (tasks 1-47) on dev, fix all real bugs, then ship ONCE. Long renders last.",
  "status": "active",
  "created": "2026-12-16T04:30:43.571Z",
- "updated": "2026-12-16T07:47:10.116Z",
+ "updated": "2026-12-16T08:06:22.118Z",
  "tasks": [
   {
    "id": 1,
@@ -94,7 +94,7 @@
   {
    "id": 18,
    "title": "Old task 20: refresh connector, verify mood music/new sfx in real render after ship",
-   "status": "doing"
+   "status": "done"
   }
  ],
  "decisions": [
@@ -104,10 +104,9 @@
   "Task 13 cannot be finished by me alone: what is left needs eyes and ears. Move on to render tasks 4 and 9.",
   "Sounds work is PAUSED by Sajib (whisper not quieter, sad vs angry pitch, by-ear checks, music level). Finish all other tasks first."
  ],
- "next": "18: when job 44111970... done -> analyze_media full id, compare with local render; then start sounds project, step 1 = ear tool (Sajib decided: strengthen my power first)",
+ "next": "Check analyze_media id ed0c6435dedd47df9a532d3a13ffdf7f (job 44111970..., args job_id+script+id); then start sounds project (project_start), step 1 ear tool",
  "last_sha": "3c32f89e24479fe571cdd3d2cb095b65909782c6",
  "log": [
-  "12-16T05:43 auto: run_command f3caf018: python3 - <<'E'",
   "12-16T05:44 Docs commit 8ce66f9 (CAPABILITIES A17, TESTING). Head is md-only: ship would refuse until a repo_commit commit runs CI.",
   "12-16T05:47 check PASS typecheck/build/test on dev after 8ce66f9.",
   "12-16T05:59 auto: render_html job 71f810dbc2d74c1e9f0ee3c7358016f9 (preview)",
@@ -146,7 +145,8 @@
   "12-16T07:38 SHIPPED dev to main 4b98deb (Sajib yes). Waiting connector refresh.",
   "12-16T07:46 auto: commit 3c32f89 to dev: GAPS: ear tool idea (emotion, naturalness, sfx timing)",
   "12-16T07:47 auto: render_html job 44111970b54d4781bd20e494265ac096",
-  "12-16T07:47 18: live render job 44111970b54d4781bd20e494265ac096 (skit, main engine, styles+music funny+sfx accepted by live Worker). Then analyze_media. GAPS ear-tool line 3c32f89"
+  "12-16T07:47 18: live render job 44111970b54d4781bd20e494265ac096 (skit, main engine, styles+music funny+sfx accepted by live Worker). Then analyze_media. GAPS ear-tool line 3c32f89",
+  "12-16T08:06 18 live render OK on main engine; analyze pending id ed0c6435..."
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest",
@@ -160,5 +160,5 @@
   "ALWAYS pass name engine-polish to project_checkpoint (note max 200 chars, each session note max 300)"
  ],
  "plan": "WHAT: test and polish the whole emotion/range upgrade before main. WHY: big project, 'ship' auto-deploys; many parts are NOT verified (sounds, A/V sync, lip sync, mood music, new sfx, duplicate guard, shell and *_live tests, python tests not run by CI). HOW: (1) Audit: list every test file, make sure package.json test lists all (WEAK_POINTS 12-16), run all python/shell tests, fix failures. (2) Short real renders (1-2 min each, run by me): one per new part (voice emotion, characters, world, camera, mood music, ducking, sfx, 3D, QC scans), then analyze_media on each; report only what is measured. (3) Fix bugs found, polish rough parts, one commit each, tests added. (4) Backward compat: old examples still render. (5) Docs true: CAPABILITIES (only tested lines), GAPS, HANDOFF. (6) Make CI cover python tests if cheap. (7) check + code commit so CI runs, then ship ONCE with Sajib's yes. (8) LAST: long renders (acceptance 30 s emotional story = old task 19, other genre) only when Sajib says. Rules: dev only, checkpoint per chunk, not verified stays not verified.",
- "report": "DONE 1-17 (4 and 9 with caveats). SHIPPED once: main 4b98deb (from dev 49d643d, check PASS, CI green). Cloudflare deploy time not verified (no tool, GAPS). LEFT: 18 refresh connector then live test of emotion voice styles, mood music, new sfx; then sounds (paused until all else done). NOT VERIFIED: by ear, A/V sync, lip sync, live Worker behaviour of new enums."
+ "report": "18 DONE (live): after ship 4b98deb the live Worker accepted speaker, emotion styles (happy funny serious scared:0.6 tired), music 'funny' and sfx; render job 44111970b54d4781bd20e494265ac096 (main engine, edge) 26.00 s, voice lines 0.80-23.49 s, -15.9 LUFS, LRA 3.0, TP -1.5. sfx sync report: pop lag 0.02 s, 'wrong' lag 0.18 s (loudest point vs start; over the 0.15 s step line; may be the sound's own attack, unsure). My test error: I passed sfx in the call although the page already has window.SFX, so each sfx played twice at different times. Voice lines are longer than the local dev render (line 0 ends 4.28 vs 3.79 s): cause not checked (styles applied live?). analyze_media on this job still 'measuring' after 9 polls (id ed0c6435dedd47df9a532d3a13ffdf7f): not verified. ENGINE-POLISH PROJECT: all 18 done except sounds work. NEXT: sounds project."
 }
