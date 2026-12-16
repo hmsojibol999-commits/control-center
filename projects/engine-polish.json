@@ -4,7 +4,7 @@
  "goal": "Polish and fully test everything built in engine-emotion-and-range (tasks 1-47) on dev, fix all real bugs, then ship ONCE. Long renders last.",
  "status": "active",
  "created": "2026-12-16T04:30:43.571Z",
- "updated": "2026-12-16T06:36:09.669Z",
+ "updated": "2026-12-16T06:40:29.199Z",
  "tasks": [
   {
    "id": 1,
@@ -104,10 +104,9 @@
   "Task 13 cannot be finished by me alone: what is left needs eyes and ears. Move on to render tasks 4 and 9.",
   "Sounds work is PAUSED by Sajib (whisper not quieter, sad vs angry pitch, by-ear checks, music level). Finish all other tasks first."
  ],
- "next": "Task 17 part 2: comedy skit (20-40 s, two characters) examples/skit-test.*, preview then full render via docker HTML_PAYLOAD route; then 13, 16.",
- "last_sha": "1dc9422ba77e85457b753a30f156f0a923018a5a",
+ "next": "17b: full skit render via docker HTML_PAYLOAD=repo:examples/skit-test.json (Sajib yes first), then analyze, then 13, 16",
+ "last_sha": "3d05ec76078eb1d5bd923aadff5fc200bf90a17a",
  "log": [
-  "12-16T05:22 auto: run_command 39eabc29: cd scripts && ls test_*.py | head -50 && for t in test_layout_scan.py test_script_check.py test_asse",
   "12-16T05:22 Task 10 verified: 4 QC test files print ALL PASS (layout_scan, script_check, asset_manifest, storyboard), run on fresh runner. Only the 4 test files ran; good+bad inputs both covered by test names.",
   "12-16T05:23 Task 11: duplicate guard has unit tests (src/__tests__/job-guard.test.ts), check test = PASS on dev. Retry limit and fps fallback are prompt text only.",
   "12-16T05:24 auto: render_html job ac16f3a1f89643218d36c3af1d3fa251 (preview)",
@@ -146,7 +145,8 @@
   "12-16T06:34 auto: commit acaa050 to dev: WIP: task 17b comedy skit page + spec (examples/skit-test.*)",
   "12-16T06:34 auto: commit 3d05ec7 to dev: WIP: skit-test remove stray line",
   "12-16T06:34 auto: run_command dabca464: mkdir -p out && chmod 777 out",
-  "12-16T06:36 auto: render_html job 6d96a9b3e2394e81b9ad77bf78374353 (preview)"
+  "12-16T06:36 auto: render_html job 6d96a9b3e2394e81b9ad77bf78374353 (preview)",
+  "12-16T06:40 17b skit preview OK (job 6d96a9b3), full render waits for Sajib yes"
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest",
@@ -160,5 +160,5 @@
   "Old project engine-emotion-and-range: 45/47; tasks 19 and 20 are tasks 17 and 16 here"
  ],
  "plan": "WHAT: test and polish the whole emotion/range upgrade before main. WHY: big project, 'ship' auto-deploys; many parts are NOT verified (sounds, A/V sync, lip sync, mood music, new sfx, duplicate guard, shell and *_live tests, python tests not run by CI). HOW: (1) Audit: list every test file, make sure package.json test lists all (WEAK_POINTS 12-16), run all python/shell tests, fix failures. (2) Short real renders (1-2 min each, run by me): one per new part (voice emotion, characters, world, camera, mood music, ducking, sfx, 3D, QC scans), then analyze_media on each; report only what is measured. (3) Fix bugs found, polish rough parts, one commit each, tests added. (4) Backward compat: old examples still render. (5) Docs true: CAPABILITIES (only tested lines), GAPS, HANDOFF. (6) Make CI cover python tests if cheap. (7) check + code commit so CI runs, then ship ONCE with Sajib's yes. (8) LAST: long renders (acceptance 30 s emotional story = old task 19, other genre) only when Sajib says. Rules: dev only, checkpoint per chunk, not verified stays not verified.",
- "report": "DONE 1-12,14,15 (4 and 9 with caveats). 17a: story 'Empty Chair' (examples/story-test.html/json, commits f783778 b132496 1dc9422) rendered locally in dev image (edge voice, job 2d9917c7, 410 s): 30.00 s, 1080x1920, 30 fps, 900 frames, -16.6 LUFS, TP -1.5, no freeze, black only 29.77-29.97 (planned fade), preview scan: no flash, no still>=3 s, layout clean. Fixed: voice too short (7 lines now), caption moved into safe area, still tail got camera push+wave. Seen by eye in small stills only. NOT VERIFIED: by ear, A/V sync, lip sync vs voice, motion feel, analyze_media tool, no punctuation in captions. LEFT: 17b skit, 13, 16, 18."
+ "report": "DONE 1-12,14,15 (4 and 9 with caveats). 17a story rendered local (job 2d9917c7): 30.00 s, 1080x1920, 30fps, -16.6 LUFS, TP -1.5, no freeze. 17b skit: preview job 6d96a9b3 (dev, no emotion styles/music, live enum limit): 26.00 s, 8 voice lines 0.80-23.49 s, 1080x1920 30fps, layout clean, no flash, no still>=3 s, camera push 21.6 s, fade 25.6 s (planned). By eye small stills: both characters, closet door tilt, word captions ok. NOT VERIFIED: full render, emotion voice, mood music funny, by ear, A/V sync, lip sync, door shake as motion, no punctuation in captions. LEFT: 17b full render, 13, 16, 18."
 }
