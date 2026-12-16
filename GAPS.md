@@ -12,7 +12,7 @@ These lines are sure future projects. Claude's own weaknesses go to `WEAK_POINTS
 - Hugging Face downloads run without a token (warning seen on the runner); heavy use may hit rate limits.
 - 2026-12-13: `run_command` cannot push `.github/workflows/` changes (commit fails without the reason shown).
 - 2026-12-13: no tool to cancel a queued Kaggle kernel.
-- 2026-12-13: render job times need a hand-written curl to the GitHub API; `actions` on a finished run does not show step times.
+- 2026-12-13: render job times need a hand-written curl to the GitHub API; `actions` on a finished run does not show step times. DONE 2026-12-16 (engine-final T26, 7ddd78b, not shipped): `actions` with a run id now shows start/end/total and slow steps; live check after ship is not verified.
 - 2026-12-13: untested idea: `render_html.py` launches Chromium with default flags; in a small probe the egl/vulkan flags were about 2x faster than swiftshader flags. Compare with the default flags.
 - A file on the user's phone cannot reach the MCP (already planned: project `later-upload-and-web-testing`).
 - 2026-12-13: after `ship` there is no tool to see when the Cloudflare deploy is live. `project_resume` right after ship (2 tries, about 1 min) still lacked the new PROFILE block, so it could not be verified in the same chat. Hurts: an agent cannot prove a shipped change works.
@@ -36,7 +36,7 @@ These lines are sure future projects. Claude's own weaknesses go to `WEAK_POINTS
 - 2026-12-14: `edit_media` result has no wait: Sajib must type 'dekho' after each job (task 7).
 - 2026-12-14: no powers briefing: every new chat the agent has to find deferred tools by `tool_search` tries. Hurts: tokens and Sajib's patience (task 2, POWERS.md).
 - 2026-12-14: edit frame sheet samples fixed times, so shake/glitch windows and crosswarp mid-blend can be missed (task 7).
-- 2026-12-15 (engine-detail-upgrade task 6): no tool gives render run duration: `gh_runs` shows only the start minute, `actions` on a finished run shows no step times; the curl-to-API workaround needs `run_command`, which failed 4 times with GitHub 500 (workflow dispatch and release create) while the renders themselves worked. Hurts: the 30 vs 60 fps time could not be measured at first; a later run_command worked and gave the times (see CAPABILITIES A9). Still no tool that shows run duration directly.
+- 2026-12-15 (engine-detail-upgrade task 6): no tool gives render run duration: `gh_runs` shows only the start minute, `actions` on a finished run shows no step times; the curl-to-API workaround needs `run_command`, which failed 4 times with GitHub 500 (workflow dispatch and release create) while the renders themselves worked. Hurts: the 30 vs 60 fps time could not be measured at first; a later run_command worked and gave the times (see CAPABILITIES A9). Still no tool that shows run duration directly. DONE 2026-12-16 (T26, 7ddd78b, not shipped): see the line above.
 
 ## Found during engine-emotion-and-range (2026-12-15)
 
