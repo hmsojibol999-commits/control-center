@@ -4,7 +4,7 @@
  "goal": "Make the engine able to build ANY kind of video (story, kids, motivational, comedy, explainer, ad, news, English lessons) from just a script plus Claude's brain, with real emotion so the video does not feel robotic. Limit: no direct AI video generation like Sora/Kling; everything else possible. Claude reads the script, decides mood per line (happy, sad, cry, fear, anger, love, humor, suspense) and adds the small details itself.",
  "status": "active",
  "created": "2026-12-15T13:07:17.916Z",
- "updated": "2026-12-16T03:05:26.005Z",
+ "updated": "2026-12-16T03:05:32.137Z",
  "tasks": [
   {
    "id": 1,
@@ -243,7 +243,6 @@
   }
  ],
  "decisions": [
-  "Speakers made by pitch shift of the one Chatterbox voice (measured f0 -> target, length kept). Line field \"speaker\": man woman boy girl old_man old_woman; role string 'emotion@speaker'.",
   "Task 5 measured (job facbbde3): edge emotion moves pitch/pace/volume as intended; not judged by ear.",
   "Task 4 measured (job 60ffe920): speaker pitches within ~3-7 Hz of targets. GAPS line written (7ee1633).",
   "Task 6: flat flag = range<10 st AND sentence-pitch spread<1.0 st AND loudness spread<2 dB. Set from one calibration run (Chatterbox EN range 14-17 st; edge Bangla neutral 9.1, emotional 9.3). Few takes: UNSURE. Not judged by ear.",
@@ -272,12 +271,12 @@
   "Tasks 29, 30 done, seen by eye in previews. Task 30 added only FX.flow+FX.compare (fx-diagram.js); task 31 adds only FX.sparkle+FX.flash (fx-light.js); other effects already exist.",
   "Task 31 done: FX.sparkle + FX.flash seen in preview 33f2624d (stars twinkle 1-7 s, flash at 4 s white and 6 s warm; scan flags both flashes = intended). Test page text LIGHT hidden under bg canvas (page only).",
   "Task 32 done: FX.cut (scripts/fx-cut.js), cut-test preview 88327ef7 seen by eye, header note 77f957f, director skill line 5 chooser ea23883, check PASS.",
-  "Task 33 done: scripts/design_check.py (tokens, contrast, safe, variety) + test ALL PASS (run_command), a9781e0, doc line + director pointer 4bd850d, check PASS. Task 34: FX.d3 already exists; read it first and extend (Three.js only if FX.d3 lacks lights/3D text)."
+  "Task 33 done: scripts/design_check.py (tokens, contrast, safe, variety) + test ALL PASS (run_command), a9781e0, doc line + director pointer 4bd850d, check PASS. Task 34: FX.d3 already exists; read it first and extend (Three.js only if FX.d3 lacks lights/3D text).",
+  "Task 34: FX.d3 already has rotate/lights/orbit/pin-HTML; gap was 3D text only -> FX.text3d (CSS 3D layered, seek-pure) instead of Three.js (no new lib). Found: fx-* unit tests were never in package.json test list; added them, fixed 4 failing (9f1ca80)."
  ],
- "next": "Task 34: repo_search FX.d3, draw3, orbit3, three in scripts/toolbox.js, libs manifest, toolbox-doc; decide extend vs Three.js lib; then stub + test page examples/d3-test.html (width 1080 height 1920, engine_ref dev).",
- "last_sha": "4bd850dc3a9ef7cb5d056e8479c79ffe79831540",
+ "next": "Task 34: look at preview 6bdce87d (check_render) for text3d-test; then add FX.text3d doc line to toolbox-doc.ts (near line 87 3D), director/skills pointer if BODY_MAX allows; mark 34 done. Then task 35.",
+ "last_sha": "0cc935c7cd39866b82d18f26507b106ecd408539",
  "log": [
-  "12-15T18:57 auto: render_html job c5087ad48f5d4322a92a7d1869860fc4 (preview)",
   "12-15T18:57 task 29 check PASS; preview job c5087ad4 started",
   "12-15T19:01 auto: commit 6197e46 to dev: task 30 step 1: scripts/fx-diagram.js (FX.flow, FX.compare) + unit test",
   "12-15T19:02 auto: render_html job 50a306bb7ae5441e8abeaee0dead9c2b (preview)",
@@ -316,7 +315,8 @@
   "12-16T03:03 auto: run_command c68ddc08: npm run build >/dev/null 2>&1; node --test dist/__tests__/spec.test.js 2>&1 | grep -B3 -A18 '^not ok",
   "12-16T03:04 auto: run_command 85df9f4a: npm run build >/dev/null 2>&1; node dist/__tests__/spec.test.js 2>&1 | head -25",
   "12-16T03:05 auto: commit 0cc935c to dev: WEAK_POINTS: fx unit tests were never in the CI test list",
-  "12-16T03:05 auto: render_html job 6bdce87d2ff94dfe9e55da32a17ab5b7 (preview)"
+  "12-16T03:05 auto: render_html job 6bdce87d2ff94dfe9e55da32a17ab5b7 (preview)",
+  "12-16T03:05 task 34: FX.text3d committed 3a9aa78/77bbade; fx tests now in CI 9f1ca80; preview job 6bdce87d running (examples/text3d-test.html)"
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest, no filler",
