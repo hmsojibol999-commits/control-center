@@ -4,7 +4,7 @@
  "goal": "ONE final merged project. Finish everything half-done or waiting, with no duplicate work: engine-sounds tasks 6-15, engine-foundation, mcp-gateway, engine-detail-upgrade references, Ep01 remake (english-shorts-style-upgrade), plus the GAPS and WEAK_POINTS fixes. Light work first and shipped early; heavy renders last in ONE batch. The agent works by rules without asking Sajib, spends fewer tokens (ready-made plumbing, small tool text, one-command pipelines) and gets better through thinking-boost skills. Plan and details first (FINAL_PLAN.md); no coding until Sajib says start.",
  "status": "active",
  "created": "2026-12-16T10:56:13.310Z",
- "updated": "2026-12-16T14:07:47.160Z",
+ "updated": "2026-12-16T14:14:27.540Z",
  "tasks": [
   {
    "id": 1,
@@ -79,7 +79,7 @@
   {
    "id": 15,
    "title": "S2 Mix chain in render_html.py: EQ, compressor, de-esser, per-line level match, ducking, -16 LUFS; flag OFF; audio-only before/after numbers",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 16,
@@ -180,6 +180,31 @@
    "id": 35,
    "title": "S7 Final report; mark engine-final done; leftovers (Ep02, Bangla voice, own-voice training, deterministic frame test, LICENSE file) to WAITING",
    "status": "todo"
+  },
+  {
+   "id": 36,
+   "title": "H1 Measure token cost: project_resume sections + each skill + AGENT_CARD size (chars); write table to HANDOFF_DESIGN.md",
+   "status": "todo"
+  },
+  {
+   "id": 37,
+   "title": "H2 Layer0 card (1 page: who, project, last result, NEXT, guards) + task-card format in NEXT with mandatory read-list (skills, files+lines, traps)",
+   "status": "todo"
+  },
+  {
+   "id": 38,
+   "title": "H3 Skill digests (10-15 lines each) in list_toolbox, keep full version; digest default, full on demand",
+   "status": "todo"
+  },
+  {
+   "id": 39,
+   "title": "H4 Dedupe POWERS/CAPABILITIES/AGENT_CARD (no fact lost); decisions carry WHY; add TRAPS.md",
+   "status": "todo"
+  },
+  {
+   "id": 40,
+   "title": "H5 Cold-start test in fresh chat: only 'continue project mcp'; agent must state files/skills read + NEXT before code; measure tokens",
+   "status": "todo"
   }
  ],
  "decisions": [
@@ -195,12 +220,12 @@
   "Task 11: ear_report stays a run_command script (not in analyze_media: torch too heavy).",
   "Task 12: research only; provisional default Chatterbox, fallback Kokoro (Apache, CPU); Qwen3-TTS 0.6B optional A/B; Orpheus speed unsure; Step-Audio-EditX rejected (GPU). Final pick by ear in task 31.",
   "Task 13: fallback voice = edge (already in the stage loop), not Kokoro: Kokoro has no Python path yet. Failure-path only, so no flag.",
-  "Task 14: flags REPORT_V2 / MEDIA_CHECK (env =1), OFF default. Check runs in final step (report.txt = release notes). Workflow env NOT wired yet: add to render-html-sharded.yml in task 32."
+  "Task 14: flags REPORT_V2 / MEDIA_CHECK (env =1), OFF default. Check runs in final step (report.txt = release notes). Workflow env NOT wired yet: add to render-html-sharded.yml in task 32.",
+  "Sajib 12-16: keep Sonnet, NO quality cut. Method: layered loading (L0 card, L1 task card with mandatory read-list, L2 full docs), skill digest+full, WHY in decisions, TRAPS.md, proof-before-code, cold-start test. Do H1-H5 before more engine code."
  ],
- "next": "Task 15: mix chain in scripts/render_html.py mux() (~l.380-424), flag MIX_V2 OFF: highpass, EQ, compressor, deesser, level match, keep ducking, -16 LUFS. repo_search 'def mux|loudnorm' first; audio-only before/after numbers; unit test; preflight.",
- "last_sha": "801a47af482fdf1698e2ba9de02701a8a7159465",
+ "next": "H1: measure sizes (project_resume sections, skills, AGENT_CARD), write table to HANDOFF_DESIGN.md on dev; then H2-H5. Task 15 code d333464 on dev (flag OFF); its audio test job d94f60f0e1d04c97a21bffdc8129960d was interrupted, NOT verified. No engine code until H1-H5 done.",
+ "last_sha": "d3334646fbe50cc2b1322fbe0bfa0a457da25638",
  "log": [
-  "12-16T12:56 auto: commit 532a57b to dev: engine-final tasks 4-5: run preflight test in CI; card says use preflight",
   "12-16T13:02 auto: commit 12d7910 to dev: engine-final task 6: list_toolbox returns small parts; topic 'all' gives the ful",
   "12-16T13:03 auto: commit 5552c84 to dev: list_toolbox: shorter topic description (budget)",
   "12-16T13:04 auto: commit a85c46d to dev: list_toolbox: topic description fits the budget",
@@ -239,23 +264,28 @@
   "12-16T14:03 auto: run_command 227a36fe: set -e; pip install -q numpy pyyaml pillow playwright; python3 scripts/preflight.py scripts/release_",
   "12-16T14:06 auto: commit d333464 to dev: engine-final task 15: MIX_V2 voice chain (per-line level match, EQ, de-esser), f",
   "12-16T14:07 auto: run_command 3398fa26: set -e",
-  "12-16T14:07 auto: run_command d94f60f0: set -e"
+  "12-16T14:07 auto: run_command d94f60f0: set -e",
+  "12-16T14:14 Task 15 code d333464 committed, test not verified; H1-H5 added"
  ],
  "notes": [
-  "PINNED COMMAND: 'continue project mcp (check skill)' = project_resume, list_toolbox topic skills (+ dev skills think-first, agent-efficiency, weak-points-guard in cloudflare/skills.ts), follow NEXT, work non-stop",
-  "Sajib writes Bangla (also Latin letters); reply short simple Bangla, friendly, honest; never invent",
-  "12-16: ONE final project engine-final; plan in FINAL_PLAN.md; Sajib said start. engine-sounds paused (merged)",
-  "No questions: pick the default, write it in decisions. Stop only for money, deleting data, public links, GPU/paid",
-  "12-16 ship rule: no ship until the work is complete; then ship tested parts; then run slow tests; then ship those",
-  "Order: light work first; HEAVY (renders, long voice) last in ONE batch. Render-touching code OFF by default until live proof",
-  "No duplicates: repo_search + CAPABILITIES INDEX before a task; never redo committed work",
-  "Save tokens: small tool text, one-command pipelines, short replies. No template video builder",
-  "Guards: AGENT_CARD.md; preflight; full 32-hex job id; render + checks in ONE command",
-  "English voice first, CPU only, free/open only; Bangla voice postponed (do not bring it up); Kaggle/GPU dropped",
-  "Licence: Fish S2 and Breeze TTS 2 non-commercial; Chatterbox MIT; UTMOS22 strong MIT (SpeechMOS, 12-16 web). window.SFX plays sfx: do not also pass sfx",
+  "PINNED COMMAND: 'continue project mcp' = project_resume, read NEXT task card + its mandatory read-list (only the skills it names), work non-stop, checkpoint per chunk",
+  "Sajib writes Bangla; reply short simple Bangla, friendly, honest, phone-friendly; never invent; say 'not verified'/'unsure'",
+  "12-16 20:13: QUALITY must not drop; keep Sonnet (no Haiku). Goal: context kept, handoff so new agent understands everything, skills still read",
+  "Method agreed: layered loading L0 card / L1 task card with read-list / L2 full docs; skill digest (10-15 lines)+full; decisions carry WHY; TRAPS.md; first reply names files+skills read before code; cold-start test",
+  "Do H1-H5 (handoff/token work) BEFORE more engine code. Only docs/card/skill organisation; do not delete facts",
+  "Limit may end any time: checkpoint before each task and after each chunk; commit each file at once; NEXT names exact file+step",
+  "Sajib has 10 Gmail accounts, switches chats when limit ends; sessions end after 1-2 min of work",
+  "Task 15 MIX_V2 committed d333464 (flag OFF); audio test job d94f60f0e1d04c97a21bffdc8129960d interrupted, not verified",
+  "Engine-final plan in FINAL_PLAN.md; read only stage in NEXT. Tasks 1-8,10-14 done; do not redo committed work",
+  "No questions: take default, record decision. Stop only for money, deleting user data, public links, GPU/paid",
+  "Ship rule: no ship until work complete; then ship tested parts; then slow tests; then ship those (tasks 9/25 blocked)",
+  "Order: light first, HEAVY renders last in ONE batch. Render-touching code OFF by default until live proof",
+  "English voice first, CPU only, free/open only; Bangla voice postponed (do not bring up); Kaggle/GPU dropped",
+  "Licence: Fish S2, Breeze TTS 2 non-commercial; Chatterbox MIT; UTMOS22 MIT. window.SFX plays sfx: do not also pass sfx",
   "Ep01 first, Ep02 later. 9:16 safe area: bottom y<=1594, top >=192; captions top 1360",
-  "Needs Sajib (not blocking): A/B listening, ship yes, connector refresh, real phone clips, optional Cloudflare API token"
+  "Guards: AGENT_CARD.md; preflight.py before commit; full 32-hex job id; render + checks in ONE command",
+  "Needs Sajib (not blocking): A/B listening, ship yes, connector refresh, real phone clips"
  ],
  "plan": "Full details: FINAL_PLAN.md on dev. A new agent reads ONLY the stage in NEXT (repo_search '^## STAGE', then repo_read that range), not the whole file.\n\nMODE (Sajib 12-16): no questions. If a choice is open, take the default in FINAL_PLAN.md, write it in decisions, go on. Stop only for: money/credit card, deleting user data, public links, GPU/Kaggle/paid service. 'continue project mcp' = project_resume, follow NEXT, non-stop. Ship is NON-blocking: ask one short line, keep working. No duplicates: before a task repo_search its name and CAPABILITIES A; tested there = skip.\n\nORDER: LIGHT first, HEAVY last. LIGHT = unit tests, check, audio-only run_command, stills/preview of about 2 min or less. HEAVY = sharded render, full videos, long voice jobs (Chatterbox 20+ min): only in stage 6, ONE batch; each video = render + analyze_media + sheet + scan in ONE command. Long job: checkpoint, start once, no polling.\n\nSHIPS: #1 after stage 1; #2 after stage 4 (gateway, skills, pixelfx); #3 at the end. Render-touching code (mix, voice fallback, render report, release check) lands on dev behind an OFF-by-default flag, so #1 and #2 stay safe; proof in stage 6; default flipped and shipped in #3. Last commit before a ship via repo_commit (run_command pushes do not start CI).\n\nSTAGES\nS0 Recover: checkpoint, Chatterbox result (job 71f8530e, log lives about 1 h), verify skills-addition + capcut-upgrade.\nS1 Foundation (render-free): AGENT_CARD.md, preflight.py, Python tests in CI, small list_toolbox parts, CAPABILITIES index, skills batch 1. Ship #1.\nS2 Sounds (engine-sounds 6-15 + foundation 1,2,4; English only, CPU only): naturalness ear, one ear report, English voice pick, Chatterbox fallback, render report + media check, mix chain, styles, voice-length gap, music/sfx. Audio-only tests.\nS3 mcp-gateway: 2 tools, allowlist, trimmed replies, measure token cost; keep only if it saves tokens.\nS4 Detail references + skills batch 2: pixelfx effects (MIT), shot/camera/style skills from video-shotcraft and lemo-opuscar in own words. Ship #2.\nS5 Gaps that hurt the batch: run duration, analyze on drafts, VOICE page test.\nS6 HEAVY batch: Ep01 remake, A/B sound pack, live proof of render-touching code.\nS7 Finish: docs true, check, ship #3, report.\n\nTOKEN ARCHITECTURE: (1) session start = project_resume + AGENT_CARD.md only; other docs by search/range. (2) No new tool unless it replaces 2+ calls; tool text inside budget.test; long text in list_toolbox. (3) Ready-made PLUMBING in the engine (word times, caption safe area, sfx timing, mix, QC, report); creative look stays free (earlier decision: no template builder). (4) One-command pipelines, batch repo_read (10 files), repo_commit check:true, line ranges not whole files. (5) Short tool replies: summary + ids, grep for detail. (6) NEXT names exact file + step.\n\nSKILLS: thinking-boost skills in list_toolbox: think-first, agent-efficiency, weak-points-guard, then voice/sound/video direction. Growth loop: when a task shows a skill would help, add it in that commit (short).\n\nWEAK POINTS become guards: preflight (py_compile, bash -n, test listed in package.json, 32-hex job id), baseline before pass rule, import check first (set -e), exact old text before edit, render + checks in ONE command, canvas size set.\n\nDONE, DO NOT REDO: engine-polish, emotion-and-range (characters, world, camera, mood music, sfx, grades, QC), capcut powers, media-io, live-preview, engine-sounds 1-5. DROPPED: Kaggle GPU rendering. POSTPONED: Bangla voice (do not bring it up), own-voice training.\n\nNEEDS SAJIB (not blocking): listen to A/B, ship yes, connector refresh, real phone clips (capcut pending tests), optional Cloudflare API token.",
- "report": "Done 13/35 (1-8,10-14), dev 801a47a. Task 14: scripts/release_notes.py: REPORT_V2=1 adds 'engine sha' + 'html ref' to report.txt; MEDIA_CHECK=1 adds one CHECK OK/WARN line; never blocks. Hooked in both render paths. Verified: unit test with fake ffmpeg (job 227a36fe), preflight OK, check PASS. Not verified: CI on 801a47a, live render, workflow env flags. Left: 15-35."
+ "report": "Done 13/35 (1-8,10-14), dev head d333464. Task 15 (MIX_V2: per-line level match, EQ, de-esser, flag OFF) code committed, check PASS, preflight OK; audio before/after numbers NOT verified (test job interrupted). Sajib asked to fix handoff/token cost first: added H1-H5 (measure, layered card + task cards, skill digests, dedupe + WHY + TRAPS, cold-start test). Left: H1-H5, then 15 verify, 16-35. Ship not done; tasks 9/25 blocked by Sajib's ship rule."
 }
