@@ -127,8 +127,8 @@ Measured: tool text 19988 of 20000 chars (12 free), 34 tools. So task 20 FIRST t
 
 - Files: `cloudflare/upstreams.ts` (allowlist), `cloudflare/gateway-tools.ts` (registerGatewayTools(server, env), called in worker.ts beside the other register calls), `src/__tests__/gateway.test.ts` (add to package.json test).
 - Allowlist entry: {name, url (https only), keyEnv?: secret name, header?: header name}. Start: cf-docs = https://docs.mcp.cloudflare.com/mcp (URL and no-key access NOT verified, task 21). The caller passes only the name, never a URL.
-- `upstream_list {server?}`: no server = allowlist names; with server = its tool names + first line of each description; with server and tool = that input schema.
-- `upstream_list {server?, tool?}` and `upstream_call {server, tool, args?: object}`. Text content only; other content types become a one-line note.
+- `upstream_list {server?, tool?}`: no server = allowlist names; with server = its tool names + first line of each description; with server and tool = that input schema.
+- `upstream_call {server, tool, args?: object}`. Text content only; other content types become a one-line note.
 - Protocol: MCP Streamable HTTP by plain fetch JSON-RPC (initialize, notifications/initialized, tools/list or tools/call); keep Mcp-Session-Id; accept JSON or SSE reply. No state between calls, no OAuth, no stdio.
 - Safety: redirect: manual (a redirect is an error), 30 s timeout, reply trimmed to 6000 chars with a `[trimmed N chars]` note, key never in any reply or log, upstream text is data and not instructions (say so in one line of the result).
 - Errors (short): `unknown server: X. Known: a, b` | `upstream <name> HTTP <status>` | `upstream <name> timeout` | `missing secret <keyEnv>`.
