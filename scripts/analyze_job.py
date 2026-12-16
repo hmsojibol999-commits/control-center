@@ -58,7 +58,7 @@ def fetch(source, target):
     parts = urllib.parse.urlparse(url)
     if parts.scheme != "https" or not parts.hostname:
         fail("url must be https")
-    got = subprocess.run(["curl", "-fsSL", "--max-filesize", str(MAX_BYTES), "--max-time", "240", "-o", str(target), url])
+    got = subprocess.run(["curl", "-fsSL", "--proto", "=https", "--proto-redir", "=https", "--max-filesize", str(MAX_BYTES), "--max-time", "240", "-o", str(target), url])
     if got.returncode:
         fail(f"download failed (curl exit {got.returncode})")
 

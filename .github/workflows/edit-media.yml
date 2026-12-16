@@ -65,9 +65,10 @@ jobs:
       - id: check
         env:
           GH_TOKEN: ${{ github.token }}
+          ENGINE_REF: ${{ inputs.ref }}
         run: |
           OWNER="${GITHUB_REPOSITORY_OWNER,,}"
-          TAG=latest; [ "${{ inputs.ref }}" = main ] || TAG=dev
+          TAG=latest; [ "$ENGINE_REF" = main ] || TAG=dev
           IMAGE="ghcr.io/$OWNER/docuvideo-render:$TAG"
           echo "image=$IMAGE" >> "$GITHUB_OUTPUT"
           echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin > /dev/null 2>&1 || true

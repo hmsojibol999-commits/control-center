@@ -58,11 +58,20 @@ def load_spec():
     return json.loads(data)
 
 
+class HttpsOnlyRedirect(urllib.request.HTTPRedirectHandler):
+    """Refuse a redirect that leaves https before the request is sent."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if not newurl.startswith("https://"):
+            sys.exit("Download redirected away from https")
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
 def download(url, path):
     if not url.startswith("https://"):
         sys.exit("Only https downloads are allowed")
     request = urllib.request.Request(url, headers={"User-Agent": "docuvideo"})
-    with urllib.request.urlopen(request, timeout=60) as response:
+    with urllib.request.build_opener(HttpsOnlyRedirect).open(request, timeout=60) as response:
         if not response.geturl().startswith("https://"):
             sys.exit("Download redirected away from https")
         data = response.read(MAX_DOWNLOAD + 1)
