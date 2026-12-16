@@ -815,6 +815,12 @@ def main():
         with open(OUT / "report.txt", "a", encoding="utf-8") as handle:
             handle.write("\n" + summary)
         print(summary)
+    import release_notes  # flags REPORT_V2 / MEDIA_CHECK, OFF by default
+    extra = release_notes.extra_lines(OUT / "video.mp4", total, os.environ.get("HTML_PAYLOAD", ""), html)
+    if extra:
+        with open(OUT / "report.txt", "a", encoding="utf-8") as handle:
+            handle.write("\n" + extra)
+        print(extra)
 
 
 if __name__ == "__main__":

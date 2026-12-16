@@ -16,6 +16,7 @@ import time
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import render_html as rh  # noqa: E402
+import release_notes  # noqa: E402
 from playwright.sync_api import sync_playwright  # noqa: E402
 
 OUT = rh.OUT
@@ -301,9 +302,13 @@ def stage_final():
     report = "\n".join(tl["report"])[:3000]
     report += sync_report(tl["cues"])
     summary = rh.audio_report(OUT / "video.mp4")
-    (OUT / "report.txt").write_text(report + ("\n" + summary if summary else ""), encoding="utf-8")
+    extra = release_notes.extra_lines(OUT / "video.mp4", total, os.environ.get("HTML_PAYLOAD", ""), html)  # flags OFF = ""
+    (OUT / "report.txt").write_text(report + ("\n" + summary if summary else "") + ("\n" + extra if extra else ""),
+                                    encoding="utf-8")
     if summary:
         print(summary)
+    if extra:
+        print(extra)
 
 
 if __name__ == "__main__":
