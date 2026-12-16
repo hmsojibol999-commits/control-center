@@ -4,7 +4,7 @@
  "goal": "ONE final merged project. Finish everything half-done or waiting, with no duplicate work: engine-sounds tasks 6-15, engine-foundation, mcp-gateway, engine-detail-upgrade references, Ep01 remake (english-shorts-style-upgrade), plus the GAPS and WEAK_POINTS fixes. Light work first and shipped early; heavy renders last in ONE batch. The agent works by rules without asking Sajib, spends fewer tokens (ready-made plumbing, small tool text, one-command pipelines) and gets better through thinking-boost skills. Plan and details first (FINAL_PLAN.md); no coding until Sajib says start.",
  "status": "active",
  "created": "2026-12-16T10:56:13.310Z",
- "updated": "2026-12-16T14:57:33.497Z",
+ "updated": "2026-12-16T14:58:24.900Z",
  "tasks": [
   {
    "id": 1,
@@ -228,7 +228,7 @@
   "T19: trim >=700 chars of tool text before adding the 2 gateway tools, budget stays 20000 (only 12 free). WHY: tool text is paid in every chat.",
   "T21: keep gateway with cf-docs only; no Context7/DeepWiki now. WHY: cf-docs needs no key, reply capped ~1.5k tok vs ~8k raw, tool text is small; no proof others save tokens."
  ],
- "next": "T22 pixelfx: READ FINAL_PLAN.md pixelfx lines + source + licence; DO copy only needed effects into toolbox with NOTICE.md; TRAP seek-pure, licence; TEST seek-pure test + check.",
+ "next": "T22: generate scripts/fx-pixel.js (esbuild bundle of pixelfx 5294518: confetti, cartoon-pow, poof; FX.pixel) + src/__tests__/fx-pixel.test.ts + third_party/pixelfx/NOTICE.md + doc line; then check + still frames.",
  "last_sha": "915ea90a2eb04d157cee6351d646d14c75a92148",
  "log": [
   "12-16T14:14 Task 15 code d333464 committed, test not verified; H1-H5 added",
