@@ -4,7 +4,7 @@
  "goal": "ONE final merged project. Finish everything half-done or waiting, with no duplicate work: engine-sounds tasks 6-15, engine-foundation, mcp-gateway, engine-detail-upgrade references, Ep01 remake (english-shorts-style-upgrade), plus the GAPS and WEAK_POINTS fixes. Light work first and shipped early; heavy renders last in ONE batch. The agent works by rules without asking Sajib, spends fewer tokens (ready-made plumbing, small tool text, one-command pipelines) and gets better through thinking-boost skills. Plan and details first (FINAL_PLAN.md); no coding until Sajib says start.",
  "status": "active",
  "created": "2026-12-16T10:56:13.310Z",
- "updated": "2026-12-16T16:07:55.128Z",
+ "updated": "2026-12-16T16:08:56.843Z",
  "tasks": [
   {
    "id": 1,
@@ -94,7 +94,7 @@
   {
    "id": 18,
    "title": "S2 Music + sfx: CC0 or own code, layering, reverb, onset timing test; sigh/laugh as sfx (Chatterbox has none); ready-made sound presets",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 19,
@@ -231,10 +231,11 @@
   "T17: fix is flag STABLE_SEED (OFF), 4172301. WHY: seed/pause depended on shard+cache position; default output unchanged. That it explains 'longer' is not verified; add to task 32 workflow env.",
   "T26: new pure helper src/run-times.ts, tool description NOT changed. WHY: tool text is paid in every chat (budget 20000, 12 free); times appear only in the reply of 'actions' with a run id.",
   "T27: option B, no code. WHY: render already stores summary+frames of its result in the private draft; option A (ai_edge_litert) = image rebuild, not quick. analyze_media stays job_id/url only.",
-  "T28: stub VOICE injected only for repo-path video pages (is_video_page); WHY: real timing needs a render, screenshot only checks layout/motion; normal sites unchanged."
+  "T28: stub VOICE injected only for repo-path video pages (is_video_page); WHY: real timing needs a render, screenshot only checks layout/motion; normal sites unchanged.",
+  "T18: sound_presets.py is standalone (presets, reverb, layer, onsets), not wired into render_html. WHY: render-touching code stays off until the heavy batch; numpy onsets keep CI numpy-only."
  ],
- "next": "T18 (light, flags OFF): READ FINAL_PLAN.md lines 101-115 (Task 18), scripts/sfx_library.py outline. DO: sound presets + reverb/layering code + onset unit test. TRAP: page window.SFX plays sfx; do not also pass sfx to render_html. Then T29 heavy plan.",
- "last_sha": "081fce2eabfa99f4fcd98d9b9378349a2ea689c9",
+ "next": "T29: HEAVY plan. READ FINAL_PLAN.md 153-165. DO: list every render (T15 rerun d94f60f0, T16 ear, T18 wiring, T30 Ep01, T31 A/B, T32 proof + STABLE_SEED), write into S6, checkpoint, ONE batch. TRAP: presets in render_html only behind a flag OFF.",
+ "last_sha": "5bdc34536bf145718a2550a2e862f899c36186ee",
  "log": [
   "12-16T14:57 auto: run_command 73b2555c: grep -rnE \"fx-\\*|startswith\\(.fx-|fx-.*\\.js|toolbox\\.js\" scripts/render_html.py scripts/*.sh .github",
   "12-16T14:58 auto: run_command ae2a8610: set -e",
@@ -289,5 +290,5 @@
   "T17 STABLE_SEED flag must go into task 32 workflow env"
  ],
  "plan": "engine-final: ONE final merged project (engine-sounds 6-15, foundation, mcp-gateway, detail refs, Ep01 remake, GAPS/WEAK_POINTS fixes). Full plan: FINAL_PLAN.md on dev; read ONLY the stage in NEXT (repo_search '^## STAGE'). Handoff design: HANDOFF_DESIGN.md (layers, proof-before-code, task card, facts moved from notes). Order: light first, HEAVY renders last in ONE batch; render-touching code OFF by default. Now: H1-H5 handoff/token work BEFORE engine code (tasks 36-40), then 15-35. Quality never lowered (Sajib).",
- "report": "Done 28/40. T28 done 79d5f38: screenshot.py injects stub VOICE + toolbox for repo video pages (4486dfd), test_shot_voice listed in CI (61397be), check PASS, preflight OK. Verified on a runner: VOICE page opens with no console errors, plain page unchanged, report carries stub note. NOT verified: real screenshot tool path (needs ship + connector refresh); image not viewed. T15 audio test NOT verified. T20-28 not shipped."
+ "report": "Done 29/40. T18 5bdc345: sound_presets.py + test (4 tests pass on a runner, preflight OK), in CI, check PASS. NOT verified: use in a real render, listening quality, sigh/laugh sfx. Still not verified: T15 audio test (job d94f60f0e1d04c97a21bffdc8129960d), T16 ear check. Ship tasks 9/25 blocked; T20-28 not shipped."
 }
