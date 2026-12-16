@@ -8,9 +8,9 @@ Rule for agents: when the user says he will do a project, add its name and one l
 - Kaggle GPU rendering for frames (earlier plan, tasks 7-8). Paused by the user: a GPU probe stayed queued over 20 min on 2026-12-13, speed not measured. Source: HANDOFF.md, CAPABILITIES.md C.
 - `later-upload-and-web-testing`: let a file from the user's phone reach the MCP, and test web pages that need voice. Planned earlier. Source: GAPS.md, HANDOFF.md.
 - `voice-research`: research Claude's voice (added by the user 2026-12-13; next project, not started). User's intent: we build our own voice ourselves, not depend on others' voice models.
-- `skills-addition`: STARTED 2026-12-13 (project skills-addition, project_start done). Remove this line when the project is done.
+- `skills-addition`: STARTED 2026-12-13 (project skills-addition, project_start done). Remove this line when the project is done. Status 12-16: 10/12; measure (task 11) and docs/ship (12) left.
 
-- `capcut-upgrade`: STARTED 2026-12-14 (project capcut-upgrade, user said yes). Remove this line when shipped and done.
+- `capcut-upgrade`: STARTED 2026-12-14 (project capcut-upgrade, user said yes). Remove this line when shipped and done. Status 12-16: CAPABILITIES A7 and TESTING say tests 19/19; no project state file found; real-phone tests pending.
 
 - `english-shorts-style-upgrade` (added 2026-12-15, user said he will remake later; project_start only saved the plan in stage 'planning', no editing yet). Sajib's feedback on Ep01 (discuss-about): cartoon characters and examples were loved; wants it more advanced and sharper, and wants PEOPLE shown in the examples to be more attractive. Plan: 2 people talking in the rule scene (wrong sentence = red X in one speech bubble, right = green tick in the other), better cutout character images, bigger bolder text, more motion (slide-ins, typing bubbles, pop marks, confetti). Keep: dark ink style, 7 scenes, ~54 s, 1080x1920, music_volume 0.2, chatterbox rate -5. Ep01 v1 final: examples/en-short-ep01-discuss-about.html, job c4de836d387b4782ab2b5ca149bacf0a. Open question: remake Ep01 first, Ep02, or both (Ep01 then Ep02).
 
