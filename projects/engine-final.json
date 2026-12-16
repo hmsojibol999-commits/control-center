@@ -4,7 +4,7 @@
  "goal": "ONE final merged project. Finish everything half-done or waiting, with no duplicate work: engine-sounds tasks 6-15, engine-foundation, mcp-gateway, engine-detail-upgrade references, Ep01 remake (english-shorts-style-upgrade), plus the GAPS and WEAK_POINTS fixes. Light work first and shipped early; heavy renders last in ONE batch. The agent works by rules without asking Sajib, spends fewer tokens (ready-made plumbing, small tool text, one-command pipelines) and gets better through thinking-boost skills. Plan and details first (FINAL_PLAN.md); no coding until Sajib says start.",
  "status": "active",
  "created": "2026-12-16T10:56:13.310Z",
- "updated": "2026-12-16T16:10:55.863Z",
+ "updated": "2026-12-16T16:11:01.846Z",
  "tasks": [
   {
    "id": 1,
@@ -238,7 +238,6 @@
  "next": "Light first: (a) wire sound_presets into render_html, flag SOUND_PRESET OFF, unit test, CI. (b) build Ep01 remake HTML, screenshot check only (T30 part 1). READ FINAL_PLAN.md 'T29 BATCH LIST' + Task 30. TRAP: safe area y 192-1594.",
  "last_sha": "c128f60af30332a8b898627c8ba2584de18ba6ec",
  "log": [
-  "12-16T15:00 auto: run_command c16ae4c0: set -e",
   "12-16T15:02 auto: run_command 55962750: set -e",
   "12-16T15:15 auto: render_html job a91722616d3049dab5f4799abd85c0ec (preview)",
   "12-16T15:18 T22 0725100: check dev PASS; preview job a91722616d3049dab5f4799abd85c0ec still running, frames not seen",
@@ -277,7 +276,8 @@
   "12-16T16:07 auto: run_command cc05cc16: grep -n -i \"test_shot_voice\\|test_.*\\.py\" .github/workflows/ci.yml | head -20",
   "12-16T16:07 auto: commit 5bdc345 to dev: engine-final T18: sound presets (flag-free module, not wired into render yet), t",
   "12-16T16:09 auto: commit c128f60 to dev: engine-final T29: heavy batch list written into FINAL_PLAN stage 6",
-  "12-16T16:10 auto: commit 2827e9e to dev: engine-final T18b: SOUND_PRESET flag (OFF) in render_html: music_volume, sfx gai"
+  "12-16T16:10 auto: commit 2827e9e to dev: engine-final T18b: SOUND_PRESET flag (OFF) in render_html: music_volume, sfx gai",
+  "12-16T16:11 auto: run_command 10ec88a0: set -e"
  ],
  "notes": [
   "PINNED: 'continue project mcp' = project_resume, read NEXT task card MUST-READ list, PROOF block, work non-stop, checkpoint per chunk. 12-16: 'New project MCP' in a new chat was read as continue.",
