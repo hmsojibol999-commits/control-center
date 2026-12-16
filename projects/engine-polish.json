@@ -4,7 +4,7 @@
  "goal": "Polish and fully test everything built in engine-emotion-and-range (tasks 1-47) on dev, fix all real bugs, then ship ONCE. Long renders last.",
  "status": "active",
  "created": "2026-12-16T04:30:43.571Z",
- "updated": "2026-12-16T05:42:15.253Z",
+ "updated": "2026-12-16T05:42:27.136Z",
  "tasks": [
   {
    "id": 1,
@@ -103,7 +103,6 @@
  "next": "Task 12: fix real bugs. Known: layout scan flags real word 'Test' as placeholder (false positive, in GAPS twice). Find in scripts (layout_scan/render_html), fix with test, one commit.",
  "last_sha": "4171c238891f1381d7c067f44714c5bc2ca00c74",
  "log": [
-  "12-16T04:47 auto: commit 7e9dfd1 to dev: test_toolbox_libs: print box/path rects for lottie visibility check (debug)",
   "12-16T04:47 auto: run_command 930eff28: docker run --rm -v \"$PWD\":/w -w /w ghcr.io/hmsojibol999-commits/docuvideo-render:dev python3 scripts",
   "12-16T04:48 auto: commit 2c67d2a to dev: fx-lottie: hold on last visible frame (frame==total drew nothing); fixes lottie ",
   "12-16T04:48 auto: run_command 408313fb: IMG=ghcr.io/hmsojibol999-commits/docuvideo-render:dev; mkdir -p /tmp/outd; chmod 777 /tmp/outd; dock",
@@ -142,7 +141,8 @@
   "12-16T05:34 auto: render_html job b8b0aab7e83f493b881811b87edca5f8 (preview)",
   "12-16T05:34 auto: render_html job 988473303bf84b0f9e94315fccc86125 (preview)",
   "12-16T05:34 Task 14 started. test-short.html preview FAILS without voiceover (3 jobs, 3 sizes), WORKS with voiceover (9:16, job fb002f2694b64154a1762d328b39cbe5). Cause not read from logs, inferred only.",
-  "12-16T05:42 GAPS commit 4171c23 (md only). 11 and 14 done with caveats: 30 fps and audio render not re-run here (old project task 44 measured 30/60 fps by ffprobe)."
+  "12-16T05:42 GAPS commit 4171c23 (md only). 11 and 14 done with caveats: 30 fps and audio render not re-run here (old project task 44 measured 30/60 fps by ffprobe).",
+  "12-16T05:42 auto: run_command 28dbe6f0: python3 - <<'E'"
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest",
