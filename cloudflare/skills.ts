@@ -150,6 +150,7 @@ COLOURS used: ink #0d0f14, paper #f3efe6, red #ff4d5e = mistake, green #2fe08a /
 TEXT SIZES used (px): STOP 280 weight 900; hook bubble words 170; example sentence 80; correct card 96; pills 80; labels 54-68 with letter-spacing 6-12; chip 58.
 TIMING: scene starts = voice line starts. Every word appears at its own VOICE word time (find the word in the line by text; fallback: line start + 0.3 s per word): 0.3 s, back ease, rise 40 px, scale .9 to 1. Never guess seconds.
 SOUNDS used in Ep01: whoosh, whoosh_fast, slide, swoosh_up, pop, riser (0.45 s before STOP), impact, wrong, strike, highlight; volumes 0.14-0.4.
+VOICE AND SOUND per line: skill:voice-direction and skill:sound-direction. Start: hook hook, mistake serious, correction happy:0.8, quiz teach, answer excited, outro cta (not verified by ear).
 BACKGROUNDS: one FX.canvas per scene (aurora, grid, paper, bokeh); the correction scene is light on purpose.
 PEOPLE: use skill:characters (SVG people and speech bubbles) instead of the old square AI picture.
 Check: preview 6 frames per scene change, look at clipped text and bubbles. Not verified: a full remake with characters (project english-shorts-style-upgrade).`,
@@ -350,6 +351,43 @@ Script: one viewer, one message, one feeling. Setup, but, therefore. Hook in the
 Voice: decide emotion, pace and pause per line first. Spell out numbers and names the voice may misread.
 Sound: the voice is the clock; keep music 8 to 15 dB under it. Align a sound effect by its peak. About -14 LUFS social, -16 long talk, true peak under -1 dBTP, measured on the final file. CC0 or own sound; note the licence.
 analyze_media checks words and levels, not emotion: ask the user to listen.`,
+  },
+  "voice-direction": {
+    when: "Setting voiceover fields: engine, style and intensity, speaker, rate, pause. Which line sounds how.",
+    body: `VOICE DIRECTION (render_html voiceover fields). Choose the feeling with skill:script-direction, then set it here.
+ENGINE: chatterbox (default) is English only; other languages always use edge (set voice).
+STYLE per line: happy excited sad tender angry scared whisper serious funny tired, or hook teach example calm cta. Intensity sad:0.5 to sad:1.5. Omit and the engine picks.
+SPEAKER: man woman boy girl old_man old_woman. Chatterbox has one voice; a speaker is that voice pitch-shifted, so check two speakers sound different.
+PACE: rate in percent (learners -5 to -15). pause = seconds before the line (default 0.35). Omit start.
+KNOWN LIMITS (measured): the ear model heard 26 of 27 Chatterbox style lines as neutral, and all 18 edge lines as neutral. The mix narrows level gaps (whisper -4.8 dB raw, -2.5 mixed). So never rely on voice alone for a feeling: add face, colour, music, sfx.
+Ask the user to listen; analyze_media cannot judge emotion.`,
+  },
+  "sound-direction": {
+    when: "Planning music, sound effects and levels for a whole video: what plays where and how loud.",
+    body: `SOUND DIRECTION (render_html music, music_volume, sfx). General loudness advice: skill:script-sound.
+ENGINE MIX: voice is set to -16 LUFS; music_volume 0.35 puts music about 10 LU under it, 0.2 about 15 LU under; music and effects duck under speech.
+MUSIC: one track per video: happy sad tense epic calm funny romantic, default, none or an https URL.
+CUE MAP before building, one row per moment: time, event, sfx, volume. One-shots 0.15-0.4, ambience 0.08-0.2 repeated about every 2.6 s, at most 3 sounds at once, short silence before a big hit.
+JOBS: transition = whoosh or slide; word or icon lands = pop; wrong = wrong or strike; right = correct or ding; build-up = riser then impact; feeling = sigh, gasp, sad_sting, heartbeat.
+TIMING: time cues from VOICE words. A sound peaks after its start (whoosh peaks 0.18 s in), so start it that much early.
+Sound names: list_toolbox. Unknown names are skipped and listed in the render report.
+Not verified: the mix by ear.`,
+  },
+  "video-direction": {
+    when: "Before a video with voice: which skills to read in what order, and the whole-video check across picture, voice and sound.",
+    body: `VIDEO DIRECTION (the order; details live in the named skills).
+1. skill:director = type, length, storyboard rows.
+2. skill:script-direction = per line emotion, pace, pause.
+3. skill:voice-direction, then skill:sound-direction.
+4. skill:camera-shots for moves.
+WHOLE-VIDEO CHECK on the storyboard, before HTML:
+- One main idea; the viewer can say it in one line.
+- One peak, in the last third unless the hook is the point.
+- Picture, voice and sound say the same thing at the same word.
+- Contrast: a quiet beat before the loud one; scene lengths vary.
+- Same character, colour and font meaning from start to end.
+AFTER preview: skill:shot-review and skill:video-qa.
+Read only the skills the video needs; a silent or motion-only video skips the voice ones.`,
   },
   "mcp-tools": {
     when: "Adding or changing a tool of this MCP server.",

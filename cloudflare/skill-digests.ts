@@ -88,6 +88,7 @@ const RAW: Record<string, string[]> = {
     "FORMAT: 1080x1920, about 54 s, 15 lines, 7 scenes: hook (STOP, wrong sentence bubble), the mistake, the correction (light paper, CORRECT badge), the other way, quiz, answer, follow outro.",
     "Render: chatterbox, rate -5, music_volume 0.2, pause 2.3 before the answer, 1.4 before the outro, DURATION = last line end + 1.8.",
     "Colours: ink, paper, red = mistake, green = correct, amber labels, blue second highlight. Fonts Space Grotesk + Inter. Exact hex, text sizes and sounds: full text.",
+    "Line styles and cues: skill:voice-direction, skill:sound-direction (start styles are in the full text).",
     "TIMING: scene starts = voice line starts; each word at its VOICE word time, never guessed. People: skill:characters. One FX.canvas background per scene.",
     "Not verified: a full remake with characters.",
   ],
