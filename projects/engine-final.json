@@ -4,7 +4,7 @@
  "goal": "ONE final merged project. Finish everything half-done or waiting, with no duplicate work: engine-sounds tasks 6-15, engine-foundation, mcp-gateway, engine-detail-upgrade references, Ep01 remake (english-shorts-style-upgrade), plus the GAPS and WEAK_POINTS fixes. Light work first and shipped early; heavy renders last in ONE batch. The agent works by rules without asking Sajib, spends fewer tokens (ready-made plumbing, small tool text, one-command pipelines) and gets better through thinking-boost skills. Plan and details first (FINAL_PLAN.md); no coding until Sajib says start.",
  "status": "active",
  "created": "2026-12-16T10:56:13.310Z",
- "updated": "2026-12-16T13:06:45.943Z",
+ "updated": "2026-12-16T13:07:53.710Z",
  "tasks": [
   {
    "id": 1,
@@ -34,12 +34,12 @@
   {
    "id": 6,
    "title": "S1 list_toolbox returns small topic parts, not the 19.5k guide (engine-foundation 3); measure tool-text size before/after",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": 7,
    "title": "S1 CAPABILITIES.md: add a 25-line INDEX at the top (area -> section); keep every old line; agents read the index by range",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 8,
@@ -188,8 +188,8 @@
   "12-16 18:52: Sajib repeated: ALL slow renders, tests and voice jobs go last (Stage 6), even inside earlier stages.",
   "Task 5: CI Python job already existed; added test_preflight. Task 8 skills were already in 4eac472. Lottie fix per TESTING.md (2c67d2a), not re-run."
  ],
- "next": "Task 6: cloudflare/worker.ts list_toolbox default -> small index + parts; measure size before/after. Then 7 (CAPABILITIES index), 9 (ship #1).",
- "last_sha": "532a57b41da2fc2bf8635f50146d576fae6f6a57",
+ "next": "Task 7: add INDEX at top of CAPABILITIES.md (keep all lines), then task 9 ship #1 (ask Sajib one line).",
+ "last_sha": "a85c46d04795ef70a4591d7c3d0e1aab39e71665",
  "log": [
   "12-16T10:57 Plan written: FINAL_PLAN.md (09fed15) + WAITING.md note; engine-sounds paused",
   "12-16T12:15 auto: commit 4eac472 to dev: skills: add think-first, agent-efficiency, weak-points-guard, debug-verify, scri",
@@ -208,7 +208,8 @@
   "12-16T13:03 auto: commit 5552c84 to dev: list_toolbox: shorter topic description (budget)",
   "12-16T13:04 auto: commit a85c46d to dev: list_toolbox: topic description fits the budget",
   "12-16T13:05 auto: run_command f3309c03: set -e",
-  "12-16T13:06 auto: run_command 7355dea7: set -e"
+  "12-16T13:06 auto: run_command 7355dea7: set -e",
+  "12-16T13:07 Task 6 size: full guide 19391 chars -> default 2152 (job 7355dea7de86408d89cf3a48299dfc65); CI green on a85c46d"
  ],
  "notes": [
   "Sajib writes Bangla (also Latin letters); reply short simple Bangla, friendly, honest; never invent",
