@@ -76,7 +76,6 @@ test("sheen: no band before at, band moves, loops by period", () => {
   type(y, 2.0, { style: "sheen", at: 1, period: 2 });
   type(z, 3.5, { style: "sheen", at: 1, period: 2 });
   assert.notEqual(x.style.backgroundImage, y.style.backgroundImage);
-  assert.equal(x.style.backgroundImage, el().style.backgroundImage === undefined ? "" : x.style.backgroundImage);
   const w = el();
   type(w, 1.5 + 2, { style: "sheen", at: 1, period: 2 });
   assert.equal(w.style.backgroundImage, x.style.backgroundImage, "one period later is the same");

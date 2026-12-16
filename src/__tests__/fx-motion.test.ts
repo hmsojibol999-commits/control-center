@@ -73,7 +73,7 @@ test("timeline: nodes pop in order along the line", () => {
   const m = c._fxm["timeline:t"];
   assert.ok(parseFloat(m.nodes[0].dot.attrs.r) >= 0);
   assert.equal(m.nodes[2].dot.attrs.r, "0");
-  FX.timeline(c, 1.0, o); // half way: middle node starts, last not yet
+  FX.timeline(c, 1.1, o); // just after half way: middle node has started, last not yet
   assert.ok(parseFloat(m.nodes[1].dot.attrs.r) > 0);
   assert.equal(m.nodes[2].dot.attrs.r, "0");
   assert.equal(FX.timeline(c, 5, o), 1);

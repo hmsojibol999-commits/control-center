@@ -12,7 +12,7 @@
     inOut: (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2),
     back: (x) => 1 + 2.7 * Math.pow(x - 1, 3) + 1.7 * Math.pow(x - 1, 2),
   };
-  const prog = (t, at, dur, kind) => (dur <= 0 ? (t >= at ? 1 : 0) : (EASE[kind || "out"] || EASE.out)(clamp((t - at) / dur)));
+  const prog = (t, at, dur, kind) => { const k = dur <= 0 ? (t >= at ? 1 : 0) : clamp((t - at) / dur); return k <= 0 ? 0 : k >= 1 ? 1 : (EASE[kind || "out"] || EASE.out)(k); };
   const num = (v, d) => (v == null || Number.isNaN(Number(v)) ? d : Number(v));
   const svgEl = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
   const box = (c, key, build) => {
@@ -62,7 +62,7 @@
       l.line.setAttribute("x1", ax); l.line.setAttribute("y1", ay);
       l.line.setAttribute("x2", ax + (bx - ax) * k); l.line.setAttribute("y2", ay + (by - ay) * k);
       l.line.style.opacity = k > 0 ? 1 : 0;
-      const hs = 22, hd = clamp((k - 0.8) / 0.2);
+      const hs = 22, hd = k >= 1 ? 1 : clamp((k - 0.8) / 0.2);
       l.head.setAttribute("d", vert ? `M${bx - hs} ${by - hs} L${bx} ${by} L${bx + hs} ${by - hs}` : `M${bx - hs} ${by - hs} L${bx} ${by} L${bx - hs} ${by + hs}`);
       l.head.style.opacity = hd;
     });

@@ -12,7 +12,7 @@
     inOut: (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2),
     back: (x) => 1 + 2.7 * Math.pow(x - 1, 3) + 1.7 * Math.pow(x - 1, 2),
   };
-  const prog = (t, at, dur, kind) => (dur <= 0 ? (t >= at ? 1 : 0) : (EASE[kind || "out"] || EASE.out)(clamp((t - at) / dur)));
+  const prog = (t, at, dur, kind) => { const k = dur <= 0 ? (t >= at ? 1 : 0) : clamp((t - at) / dur); return k <= 0 ? 0 : k >= 1 ? 1 : (EASE[kind || "out"] || EASE.out)(k); };
   const num = (v, d) => (v == null || Number.isNaN(Number(v)) ? d : Number(v));
   const svgEl = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
   const box = (c, key, build) => {
