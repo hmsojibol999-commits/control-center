@@ -4,7 +4,7 @@
  "goal": "Polish and fully test everything built in engine-emotion-and-range (tasks 1-47) on dev, fix all real bugs, then ship ONCE. Long renders last.",
  "status": "active",
  "created": "2026-12-16T04:30:43.571Z",
- "updated": "2026-12-16T05:22:12.400Z",
+ "updated": "2026-12-16T05:22:32.929Z",
  "tasks": [
   {
    "id": 1,
@@ -54,12 +54,12 @@
   {
    "id": 10,
    "title": "Test QC tools: layout_scan, script_check, asset_manifest, storyboard validator on good and bad inputs",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 11,
    "title": "Test job safety: duplicate guard, retry limit, fps/size fallback report",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 12,
@@ -100,10 +100,9 @@
  "decisions": [
   "Live connector validates voiceover style enum (old): emotion styles, mood music, new sfx cannot be rendered before ship. Do HTML-side tests first (5-8,10,11,14); ask Sajib about 4/9."
  ],
- "next": "Task 10: finish QC tool tests (layout_scan good/bad input still not confirmed), then 11, 14. Tasks 4 and 9 wait for Sajib's choice.",
+ "next": "Task 11: job safety (duplicate guard, retry limit, fps/size fallback report). Find where they live, test them.",
  "last_sha": "1cf5710d9e11a10faef802b5a3febe0965d1dd4b",
  "log": [
-  "12-16T04:31 Sajib said shuru 12-16; project active",
   "12-16T04:31 auto: run_command d69fe1b7: cd . ; echo \"== package.json test script\"; node -e \"const p=require('./package.json');console.log(p.",
   "12-16T04:32 auto: run_command a7a3f16c: node -e \"",
   "12-16T04:32 auto: run_command 6eaaede5: sed -n 1,24p .github/workflows/ci.yml; git log -3 --format='%h %s' -- .github/workflows/ci.yml",
@@ -142,7 +141,8 @@
   "12-16T05:19 auto: commit 1cf5710 to dev: QC tools: storyboard refuses NaN/inf and no longer crashes on list id/mood/music",
   "12-16T05:19 auto: run_command 28f595ba: cd scripts",
   "12-16T05:21 Verified: commit 1cf5710 on dev, CI green (Typecheck+test, Python tests). Task 10 in progress.",
-  "12-16T05:22 auto: run_command 39eabc29: cd scripts && ls test_*.py | head -50 && for t in test_layout_scan.py test_script_check.py test_asse"
+  "12-16T05:22 auto: run_command 39eabc29: cd scripts && ls test_*.py | head -50 && for t in test_layout_scan.py test_script_check.py test_asse",
+  "12-16T05:22 Task 10 verified: 4 QC test files print ALL PASS (layout_scan, script_check, asset_manifest, storyboard), run on fresh runner. Only the 4 test files ran; good+bad inputs both covered by test names."
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest",
@@ -155,5 +155,5 @@
   "Tasks 4 and 9 (voice emotion, mood music, new sfx) wait for Sajib's choice: ship first, or dispatch render workflow by hand"
  ],
  "plan": "WHAT: test and polish the whole emotion/range upgrade before main. WHY: big project, 'ship' auto-deploys; many parts are NOT verified (sounds, A/V sync, lip sync, mood music, new sfx, duplicate guard, shell and *_live tests, python tests not run by CI). HOW: (1) Audit: list every test file, make sure package.json test lists all (WEAK_POINTS 12-16), run all python/shell tests, fix failures. (2) Short real renders (1-2 min each, run by me): one per new part (voice emotion, characters, world, camera, mood music, ducking, sfx, 3D, QC scans), then analyze_media on each; report only what is measured. (3) Fix bugs found, polish rough parts, one commit each, tests added. (4) Backward compat: old examples still render. (5) Docs true: CAPABILITIES (only tested lines), GAPS, HANDOFF. (6) Make CI cover python tests if cheap. (7) check + code commit so CI runs, then ship ONCE with Sajib's yes. (8) LAST: long renders (acceptance 30 s emotional story = old task 19, other genre) only when Sajib says. Rules: dev only, checkpoint per chunk, not verified stays not verified.",
- "report": "DONE 1,2,3,5,6,7,8. Previews (engine_ref dev, 1080x1920, still frames + motion scan, no sound) all drew: characters-sync (expressions follow timeline), world-test (9 scenes, weather, time), camera-test (push/return), test-video-3 (FX.d3, 6 scenes), type, motion, diagram, cut, light, text3d tests. Flashes only where planned (light 4s/6s, cut 7s). Fixed test page light-test (LIGHT text hidden under bg canvas, b2e9e2b). NOT VERIFIED: motion feel in playback, mouth shapes/eye direction at full size, 3D scene 2 look (objects overlap from orbit angle) and synthwave sun colour (unsure), thin edge line at camera cell bottom (unsure), three-test.html is a screenshot page not a render page. Layout scan false positives: 'Test' placeholder word, safe-area on test labels (GAPS). LEFT: 4, 9 (blocked on live Worker), 10-18."
+ "report": "DONE 1,2,3,5,6,7,8,10. Task 10: layout_scan 14 PASS, script_check 14, asset_manifest 14, storyboard 14 (tail only, ALL PASS each). NOT VERIFIED: shell exit code (my loop showed tail's exit, not python's; ALL PASS lines are the evidence). Previous not-verified items still stand (motion feel, mouth shapes, 3D scene 2 look, synthwave sun colour). LEFT: 4, 9 (blocked on live Worker), 11-18."
 }
