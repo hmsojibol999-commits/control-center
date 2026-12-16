@@ -4,7 +4,7 @@
  "goal": "ONE final merged project. Finish everything half-done or waiting, with no duplicate work: engine-sounds tasks 6-15, engine-foundation, mcp-gateway, engine-detail-upgrade references, Ep01 remake (english-shorts-style-upgrade), plus the GAPS and WEAK_POINTS fixes. Light work first and shipped early; heavy renders last in ONE batch. The agent works by rules without asking Sajib, spends fewer tokens (ready-made plumbing, small tool text, one-command pipelines) and gets better through thinking-boost skills. Plan and details first (FINAL_PLAN.md); no coding until Sajib says start.",
  "status": "active",
  "created": "2026-12-16T10:56:13.310Z",
- "updated": "2026-12-16T16:09:44.241Z",
+ "updated": "2026-12-16T16:09:50.274Z",
  "tasks": [
   {
    "id": 1,
@@ -149,12 +149,12 @@
   {
    "id": 29,
    "title": "S6 HEAVY plan: list every render needed, checkpoint, then ONE batch; each video = render + analyze_media + sheet + scan in ONE command (mount CLAUDE_OUT)",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": 30,
    "title": "S6 Ep01 remake: 2 people, red X/green tick bubbles, bolder text, more motion, more attractive people; keep 7 scenes ~54 s, 1080x1920, music 0.2, chatterbox rate -5",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 31,
@@ -232,10 +232,11 @@
   "T26: new pure helper src/run-times.ts, tool description NOT changed. WHY: tool text is paid in every chat (budget 20000, 12 free); times appear only in the reply of 'actions' with a run id.",
   "T27: option B, no code. WHY: render already stores summary+frames of its result in the private draft; option A (ai_edge_litert) = image rebuild, not quick. analyze_media stays job_id/url only.",
   "T28: stub VOICE injected only for repo-path video pages (is_video_page); WHY: real timing needs a render, screenshot only checks layout/motion; normal sites unchanged.",
-  "T18: sound_presets.py is standalone (presets, reverb, layer, onsets), not wired into render_html. WHY: render-touching code stays off until the heavy batch; numpy onsets keep CI numpy-only."
+  "T18: sound_presets.py is standalone (presets, reverb, layer, onsets), not wired into render_html. WHY: render-touching code stays off until the heavy batch; numpy onsets keep CI numpy-only.",
+  "T29: audio-only runs first, Ep01 full video last. WHY: audio tests are short and cheap; the long render starts once at the end so a limit cannot waste it."
  ],
- "next": "T29: HEAVY plan. READ FINAL_PLAN.md 153-165. DO: list every render (T15 rerun d94f60f0, T16 ear, T18 wiring, T30 Ep01, T31 A/B, T32 proof + STABLE_SEED), write into S6, checkpoint, ONE batch. TRAP: presets in render_html only behind a flag OFF.",
- "last_sha": "5bdc34536bf145718a2550a2e862f899c36186ee",
+ "next": "Light first: (a) wire sound_presets into render_html, flag SOUND_PRESET OFF, unit test, CI. (b) build Ep01 remake HTML, screenshot check only (T30 part 1). READ FINAL_PLAN.md 'T29 BATCH LIST' + Task 30. TRAP: safe area y 192-1594.",
+ "last_sha": "c128f60af30332a8b898627c8ba2584de18ba6ec",
  "log": [
   "12-16T14:58 auto: run_command ae2a8610: set -e",
   "12-16T15:00 auto: run_command c16ae4c0: set -e",
@@ -290,5 +291,5 @@
   "T17 STABLE_SEED flag must go into task 32 workflow env"
  ],
  "plan": "engine-final: ONE final merged project (engine-sounds 6-15, foundation, mcp-gateway, detail refs, Ep01 remake, GAPS/WEAK_POINTS fixes). Full plan: FINAL_PLAN.md on dev; read ONLY the stage in NEXT (repo_search '^## STAGE'). Handoff design: HANDOFF_DESIGN.md (layers, proof-before-code, task card, facts moved from notes). Order: light first, HEAVY renders last in ONE batch; render-touching code OFF by default. Now: H1-H5 handoff/token work BEFORE engine code (tasks 36-40), then 15-35. Quality never lowered (Sajib).",
- "report": "Done 29/40. T18 5bdc345: sound_presets.py + test (4 tests pass on a runner, preflight OK), in CI, check PASS. NOT verified: use in a real render, listening quality, sigh/laugh sfx. Still not verified: T15 audio test (job d94f60f0e1d04c97a21bffdc8129960d), T16 ear check. Ship tasks 9/25 blocked; T20-28 not shipped."
+ "report": "Done 30/40. T29 c128f60: batch list R1-R6 in FINAL_PLAN stage 6 (audio-only runs first, Ep01 video last). No render started. NOT verified: T15 audio, T16 ear check, T18 in a real render. Ship tasks 9/25 blocked; T20-28 not shipped."
 }
