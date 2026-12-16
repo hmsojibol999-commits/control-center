@@ -4,7 +4,7 @@
  "goal": "Polish and fully test everything built in engine-emotion-and-range (tasks 1-47) on dev, fix all real bugs, then ship ONCE. Long renders last.",
  "status": "active",
  "created": "2026-12-16T04:30:43.571Z",
- "updated": "2026-12-16T07:47:02.227Z",
+ "updated": "2026-12-16T07:47:10.116Z",
  "tasks": [
   {
    "id": 1,
@@ -104,10 +104,9 @@
   "Task 13 cannot be finished by me alone: what is left needs eyes and ears. Move on to render tasks 4 and 9.",
   "Sounds work is PAUSED by Sajib (whisper not quieter, sad vs angry pitch, by-ear checks, music level). Finish all other tasks first."
  ],
- "next": "18: Sajib refreshes connector; then verify emotion styles, mood music, new sfx in a real live render. Then SOUNDS last.",
- "last_sha": "49d643dcf62189a2c2292ea51bcbbe5de7ed1288",
+ "next": "18: when job 44111970... done -> analyze_media full id, compare with local render; then start sounds project, step 1 = ear tool (Sajib decided: strengthen my power first)",
+ "last_sha": "3c32f89e24479fe571cdd3d2cb095b65909782c6",
  "log": [
-  "12-16T05:42 GAPS commit 9e729c9 (md only). Task 12: no open real bug left; earlier fixes: storyboard NaN/list crash 1cf5710, lottie last frame 2c67d2a, light-test text b2e9e2b.",
   "12-16T05:43 auto: run_command f3caf018: python3 - <<'E'",
   "12-16T05:44 Docs commit 8ce66f9 (CAPABILITIES A17, TESTING). Head is md-only: ship would refuse until a repo_commit commit runs CI.",
   "12-16T05:47 check PASS typecheck/build/test on dev after 8ce66f9.",
@@ -146,19 +145,19 @@
   "12-16T07:38 auto: ship dev -> main 4b98deb",
   "12-16T07:38 SHIPPED dev to main 4b98deb (Sajib yes). Waiting connector refresh.",
   "12-16T07:46 auto: commit 3c32f89 to dev: GAPS: ear tool idea (emotion, naturalness, sfx timing)",
-  "12-16T07:47 auto: render_html job 44111970b54d4781bd20e494265ac096"
+  "12-16T07:47 auto: render_html job 44111970b54d4781bd20e494265ac096",
+  "12-16T07:47 18: live render job 44111970b54d4781bd20e494265ac096 (skit, main engine, styles+music funny+sfx accepted by live Worker). Then analyze_media. GAPS ear-tool line 3c32f89"
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest",
-  "He gives commands; Claude decides and fixes ('sob tmr upor'); said 'shuru' 12-16: non-stop through task list, only ship needs his yes",
-  "ORDER: all non-render tasks, then render tests, THEN ship once (ship = ask him first)",
-  "SOUNDS LAST (12-16, Sajib said again): do ALL other work first; only after everything else is done, work on sounds (whisper not quieter, sad/angry pitch equal, by-ear, music level, sfx timing, level jumps). Do not start sounds before that",
-  "Work on dev only; last commit via repo_commit (run_command pushes do not start CI)",
-  "Pre-ship render: run_command setup none, docker run ghcr.io/hmsojibol999-commits/docuvideo-render:dev -e HTML_PAYLOAD=repo:examples/<spec>.json -e GITHUB_REF_NAME=dev; bash -c 'pip install -q edge-tts; python3 scripts/render_html.py'; spec has html_file, engine edge; images go to $CLAUDE_OUT",
+  "He gives commands; Claude decides and fixes ('sob tmr upor'); non-stop through task list, only ship needs his yes",
+  "SHIPPED main 4b98deb 12-16. Connector refreshed by Sajib 12-16.",
+  "SOUNDS = next big project after 18. Sajib (12-16): first strengthen my hearing power (ear tool: emotion check per line, naturalness score, sfx timing, level jumps; calibrate and report accuracy per check, no fake 90%), then fix voices/mix. Only free/open-source, own coding, no paid services",
+  "Sound plan order: 1 mix chain (EQ, compressor, de-esser, line level match, ducking, -16 LUFS) 2 english voice upgrade test 3 bangla model test 4 music/sfx 5 Sajib ears A/B",
+  "Licence warning: Fish S2 and some top models non-commercial; Chatterbox MIT; Bangla open models quality unverified",
   "Layout safe area 9:16: bottom y<=1594, top >=192; captions top 1360",
-  "ALWAYS pass name engine-polish to project_checkpoint (note max 200 chars, each session note max 300)",
-  "Old project engine-emotion-and-range: 45/47; tasks 19 and 20 are tasks 17 and 16 here",
-  "17b skit preview done (job 6d96a9b3); full render waits for Sajib yes"
+  "run_command: render + all checks + sheet in ONE command (fresh runner each time); mount -v $CLAUDE_OUT:/o; commit_message commits everything in the tree (out/ files!), avoid it",
+  "ALWAYS pass name engine-polish to project_checkpoint (note max 200 chars, each session note max 300)"
  ],
  "plan": "WHAT: test and polish the whole emotion/range upgrade before main. WHY: big project, 'ship' auto-deploys; many parts are NOT verified (sounds, A/V sync, lip sync, mood music, new sfx, duplicate guard, shell and *_live tests, python tests not run by CI). HOW: (1) Audit: list every test file, make sure package.json test lists all (WEAK_POINTS 12-16), run all python/shell tests, fix failures. (2) Short real renders (1-2 min each, run by me): one per new part (voice emotion, characters, world, camera, mood music, ducking, sfx, 3D, QC scans), then analyze_media on each; report only what is measured. (3) Fix bugs found, polish rough parts, one commit each, tests added. (4) Backward compat: old examples still render. (5) Docs true: CAPABILITIES (only tested lines), GAPS, HANDOFF. (6) Make CI cover python tests if cheap. (7) check + code commit so CI runs, then ship ONCE with Sajib's yes. (8) LAST: long renders (acceptance 30 s emotional story = old task 19, other genre) only when Sajib says. Rules: dev only, checkpoint per chunk, not verified stays not verified.",
  "report": "DONE 1-17 (4 and 9 with caveats). SHIPPED once: main 4b98deb (from dev 49d643d, check PASS, CI green). Cloudflare deploy time not verified (no tool, GAPS). LEFT: 18 refresh connector then live test of emotion voice styles, mood music, new sfx; then sounds (paused until all else done). NOT VERIFIED: by ear, A/V sync, lip sync, live Worker behaviour of new enums."
