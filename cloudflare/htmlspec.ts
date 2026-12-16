@@ -20,7 +20,8 @@ export const SFX_NAMES = ["whoosh", "swish", "pop", "click", "tick", "ding", "co
   "alarm", "siren", "warning", "hum", "drone", "laser", "laser_charge", "zap", "beam", "engine", "hyperspace", "launch", "hud_on", "data", "countdown", "flatline", "heartbeat", "boing", "magic", "fill", "counter",
   "wind", "rain", "thunder", "waves", "crackle", "drip", "splash", "bubbles", "bubble",
   "knock", "door_close", "footstep", "footsteps", "stomp", "thud", "clap", "snap", "ticktock", "bell", "gong", "coin", "cash", "sparkle", "chime", "harp", "pluck", "page", "write", "stamp", "crumple", "glass", "explosion",
-  "drumroll", "crash", "kick", "snare", "hat", "tom", "applause", "cheer", "air_horn", "buzzer", "whistle", "ball_bounce", "net", "levelup", "fail", "tada", "ding_dong", "swell", "pad", "tension", "riser_long", "sigh", "gasp", "sad_sting", "tense_sting", "room_tone", "crickets", "crowd_murmur"] as const;
+  "drumroll", "crash", "kick", "snare", "hat", "tom", "applause", "cheer", "air_horn", "buzzer", "whistle", "ball_bounce", "net", "levelup", "fail", "tada", "ding_dong", "swell", "pad", "tension", "riser_long", "sigh", "gasp", "sad_sting", "tense_sting", "room_tone", "crickets", "crowd_murmur",
+  "slide_whistle", "sad_trombone", "bonk", "slap", "birds", "traffic"] as const;
 const SFX_SET: ReadonlySet<string> = new Set(SFX_NAMES);
 const VOICE_SET: ReadonlySet<string> = new Set(HTML_VOICES);
 const voiceName = z.string().refine((v) => VOICE_SET.has(v), { message: `Unknown voice. Use one of: ${HTML_VOICES.join(", ")}` });

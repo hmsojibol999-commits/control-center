@@ -791,6 +791,64 @@ def _():
     return unit(filt(white(3.2, 105), 180, 2200)) * am * bell(3.2, 0.5) ** 0.5
 
 
+# ---- comedy and city ambience (task 36) ---------------------------------------------------------
+@sound("slide_whistle", 0.3)
+def _():
+    t = _t(0.7)
+    f = 500 + 1700 * (t / 0.7) ** 1.5 + 25 * np.sin(2 * np.pi * 9 * t)
+    return sine(f, 0.7, 1.2, 0.02) * bell(0.7, 0.8) ** 0.5
+
+
+@sound("sad_trombone", 0.4)
+def _():
+    h = ((1, 1.0), (2, 0.6), (3, 0.4), (4, 0.25))
+
+    def note(freq, length):
+        return hits(freq, length, 2.5, h, 0.03) * bell(length, 0.3) ** 0.4
+    t = _t(1.4)
+    f = np.linspace(185, 160, len(t)) + 5 * np.sin(2 * np.pi * 5 * t)
+    last = (sine(f, 1.4, 1.3, 0.04) + 0.5 * sine(f * 2, 1.4, 1.3, 0.04) + 0.3 * sine(f * 3, 1.4, 1.3, 0.04)) * bell(1.4, 0.25) ** 0.4
+    return place([(0, note(233, 0.5)), (0.55, note(220, 0.5)), (1.1, note(208, 0.5)), (1.65, last)])
+
+
+@sound("bonk", 0.4)
+def _():
+    return mixs(sweep(750, 260, 0.25, 14, 0.001, True), burst(0.04, 800, 5000, 90, 111) * 0.5, sine(130, 0.25, 18) * 0.5)
+
+
+@sound("slap", 0.4)
+def _():
+    return mixs(burst(0.18, 1200, 9000, 38, 112), burst(0.03, 3000, 12000, 200, 113) * 0.7, sine(220, 0.12, 40) * 0.3)
+
+
+@sound("birds", 0.12)
+def _():
+    rng = np.random.default_rng(114)
+    parts = []
+    for k in range(7):
+        at = k * 0.4 + float(rng.uniform(0, 0.2))
+        for j in range(int(rng.integers(2, 4))):
+            f0 = float(rng.uniform(2600, 3600))
+            parts.append((at + j * 0.11, sweep(f0, f0 + float(rng.uniform(600, 1400)), 0.09, 18, 0.004) * bell(0.09, 0.4)))
+    x = place(parts)
+    b = bell(len(x) / SR, 0.5)
+    k = min(len(x), len(b))
+    return x[:k] * b[:k] ** 0.3
+
+
+@sound("traffic", 0.14)
+def _():
+    n = max(1, int(3.2 * SR))
+    base = unit(filt(white(3.2, 115), 50, 700))
+    r = np.random.default_rng(116).random(8)
+    am = 0.55 + 0.45 * np.interp(np.linspace(0, 7, n), np.arange(8), r)
+    car = unit(filt(white(1.2, 117), 300, 2500)) * bell(1.2, 0.5) ** 2
+    x = np.zeros(n)
+    i = int(1.0 * SR)
+    x[i:i + len(car)] += car[: n - i]
+    return (base * am * 0.8 + 0.45 * x) * bell(3.2, 0.5) ** 0.5
+
+
 # ---- public API --------------------------------------------------------------------------------
 def _finish(x, peak):
     x = np.nan_to_num(np.asarray(x, dtype=float)).copy()
