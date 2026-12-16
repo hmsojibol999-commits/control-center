@@ -4,7 +4,7 @@
  "goal": "ONE final merged project. Finish everything half-done or waiting, with no duplicate work: engine-sounds tasks 6-15, engine-foundation, mcp-gateway, engine-detail-upgrade references, Ep01 remake (english-shorts-style-upgrade), plus the GAPS and WEAK_POINTS fixes. Light work first and shipped early; heavy renders last in ONE batch. The agent works by rules without asking Sajib, spends fewer tokens (ready-made plumbing, small tool text, one-command pipelines) and gets better through thinking-boost skills. Plan and details first (FINAL_PLAN.md); no coding until Sajib says start.",
  "status": "active",
  "created": "2026-12-16T10:56:13.310Z",
- "updated": "2026-12-16T15:34:15.168Z",
+ "updated": "2026-12-16T15:35:07.010Z",
  "tasks": [
   {
    "id": 1,
@@ -233,7 +233,6 @@
  "next": "T26: new src/run-times.ts (runTimes helper) + src/__tests__/run-times.test.ts + package.json test list; wire into cloudflare/repo-tools.ts 'actions' (running + completed); tool text unchanged (budget)",
  "last_sha": "4172301a0cecefc2a8d855071a67e02d735d7da9",
  "log": [
-  "12-16T14:36 H5 verified in HANDOFF_DESIGN.md. Light-first order: now task 19.",
   "12-16T14:36 auto: run_command ecb0c8ca: grep -n -A14 '^## STAGE 3' FINAL_PLAN.md || grep -n '^## ' FINAL_PLAN.md; grep -rn 'gateway' FINAL_P",
   "12-16T14:37 auto: run_command 04367992: node -e 'const fs=require(\"fs\");let t=0,n=0,h=\"\";for(const f of fs.readdirSync(\"cloudflare\").filter(",
   "12-16T14:37 auto: commit e29b5de to dev: engine-final task 19: mcp-gateway mini-design in FINAL_PLAN.md",
@@ -272,7 +271,8 @@
   "12-16T15:30 T24 done 9a99b9a: 3 skills, check PASS, not shipped",
   "12-16T15:30 auto: commit 4172301 to dev: engine-final T17: line seed and pause wobble depend on shard/cache position; STA",
   "12-16T15:33 T26 start: files src/run-times.ts, src/__tests__/run-times.test.ts, cloudflare/repo-tools.ts, package.json",
-  "12-16T15:34 auto: commit 3346335 to dev: engine-final T26: actions tool shows run start/end/total and slow step times (sr"
+  "12-16T15:34 auto: commit 3346335 to dev: engine-final T26: actions tool shows run start/end/total and slow step times (sr",
+  "12-16T15:35 auto: commit 7ddd78b to dev: engine-final T26: fix job type for typecheck"
  ],
  "notes": [
   "PINNED: 'continue project mcp' = project_resume, read NEXT task card MUST-READ list, PROOF block, work non-stop, checkpoint per chunk. 12-16: 'New project MCP' in a new chat was read as continue.",
