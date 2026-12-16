@@ -4,7 +4,7 @@
  "goal": "Polish and fully test everything built in engine-emotion-and-range (tasks 1-47) on dev, fix all real bugs, then ship ONCE. Long renders last.",
  "status": "active",
  "created": "2026-12-16T04:30:43.571Z",
- "updated": "2026-12-16T06:34:45.642Z",
+ "updated": "2026-12-16T06:34:56.762Z",
  "tasks": [
   {
    "id": 1,
@@ -107,7 +107,6 @@
  "next": "Task 17 part 2: comedy skit (20-40 s, two characters) examples/skit-test.*, preview then full render via docker HTML_PAYLOAD route; then 13, 16.",
  "last_sha": "1dc9422ba77e85457b753a30f156f0a923018a5a",
  "log": [
-  "12-16T05:19 auto: run_command 28f595ba: cd scripts",
   "12-16T05:21 Verified: commit 1cf5710 on dev, CI green (Typecheck+test, Python tests). Task 10 in progress.",
   "12-16T05:22 auto: run_command 39eabc29: cd scripts && ls test_*.py | head -50 && for t in test_layout_scan.py test_script_check.py test_asse",
   "12-16T05:22 Task 10 verified: 4 QC test files print ALL PASS (layout_scan, script_check, asset_manifest, storyboard), run on fresh runner. Only the 4 test files ran; good+bad inputs both covered by test names.",
@@ -146,7 +145,8 @@
   "12-16T06:25 17: story-test.html/json committed (1dc9422); preview OK; full render job 2d9917c7 running",
   "12-16T06:33 17a story done: examples/story-test.* 30.00 s, 1080x1920, 30fps, -16.6 LUFS; skit next",
   "12-16T06:34 auto: commit acaa050 to dev: WIP: task 17b comedy skit page + spec (examples/skit-test.*)",
-  "12-16T06:34 auto: commit 3d05ec7 to dev: WIP: skit-test remove stray line"
+  "12-16T06:34 auto: commit 3d05ec7 to dev: WIP: skit-test remove stray line",
+  "12-16T06:34 auto: run_command dabca464: mkdir -p out && chmod 777 out"
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest",
