@@ -4,7 +4,7 @@
  "goal": "Make the engine able to build ANY kind of video (story, kids, motivational, comedy, explainer, ad, news, English lessons) from just a script plus Claude's brain, with real emotion so the video does not feel robotic. Limit: no direct AI video generation like Sora/Kling; everything else possible. Claude reads the script, decides mood per line (happy, sad, cry, fear, anger, love, humor, suspense) and adds the small details itself.",
  "status": "active",
  "created": "2026-12-15T13:07:17.916Z",
- "updated": "2026-12-16T04:11:09.453Z",
+ "updated": "2026-12-16T04:12:38.464Z",
  "tasks": [
   {
    "id": 1,
@@ -224,12 +224,12 @@
   {
    "id": 44,
    "title": "Test 16:9 and 1:1 render at 30 and 60 fps; report fallback honestly; keep 1080x1920 60fps default",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 45,
    "title": "Tests: unit tests for new parts and validators + backward compat (old examples still render, existing tests untouched)",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 46,
@@ -243,7 +243,6 @@
   }
  ],
  "decisions": [
-  "Task 14 done: preview 6bc9f518 matches maths; looks differ by eye at small size; CAPABILITIES A15 (2ee2e44).",
   "2026-12-15: new agent verified task 15 (3295a32) by check PASS; moving to task 16.",
   "Task 16 done: skill emotion-craft (93f3358, check PASS). Task 17 plan: two skills (genres-story: kids, comedy, motivational; genres-info: explainer/documentary, ad, news) because BODY_MAX is 2200; english-shorts stays as the existing genre skill.",
   "Task 17 done: genres-story + genres-info (6dc1f64, check PASS). Next task 18: add emotion steps to existing skills video-workflow and video-qa without exceeding BODY_MAX 2200.",
@@ -272,9 +271,10 @@
   "Task 40 done ab8b4da+b96053a: scripts/script_check.py (coverage + placeholders, 20 tests PASS); preview reports placeholder text on screen. Coverage is a library/CLI (no new render param; analyze_media still does the post-render script match).",
   "Task 41 done 688c4ac+6a5fe81: skill make-video (8 stages, progress lines, retry max 2, fallback line) in cloudflare/skills.ts, SKILL_COUNT 23, check PASS. Pure guide, no new tool. Live read waits for ship; whole flow end to end = task 19.",
   "Task 42 done: src/job-guard.ts wired in render_html (best effort, in-memory); report states real size/fps (ec2f1d3), seen in preview a02b20cd. Retry max 2 is in make-video skill; no auto retry in Worker. Guard not added to make_video.",
-  "Task 43 done a11b095: https-only redirects (render, analyze curl), no input interpolation in edit-media shell; scripts/test_download_guard.py ALL PASS, check PASS. Private-IP blocking over https not added (runner has read-only token)."
+  "Task 43 done a11b095: https-only redirects (render, analyze curl), no input interpolation in edit-media shell; scripts/test_download_guard.py ALL PASS, check PASS. Private-IP blocking over https not added (runner has read-only token).",
+  "Task 44 done: local render in dev image, ffprobe: 1920x1080 and 1080x1080 at 30 and 60 fps all exact (2 s clip, silent music none). No fallback needed."
  ],
- "next": "Task 44: run scripts/render_html.py in render image (docker, HTML_PAYLOAD) for 1920x1080 and 1080x1080 at 30/60 fps, ffprobe; no releases",
+ "next": "Task 45: draft-render old examples/*.json via repo: payload in dev image; run python test_*.py and check",
  "last_sha": "a11b095104e0a5a47c91225ed8eb543f22a598fa",
  "log": [
   "12-16T03:24 auto: run_command 1fc143de: pip install numpy >/dev/null 2>&1; python scripts/test_audio_qc.py 2>&1 | tail -30; git log --onelin",
