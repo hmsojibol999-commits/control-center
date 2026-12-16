@@ -4,7 +4,7 @@
  "goal": "Make the engine able to build ANY kind of video (story, kids, motivational, comedy, explainer, ad, news, English lessons) from just a script plus Claude's brain, with real emotion so the video does not feel robotic. Limit: no direct AI video generation like Sora/Kling; everything else possible. Claude reads the script, decides mood per line (happy, sad, cry, fear, anger, love, humor, suspense) and adds the small details itself.",
  "status": "active",
  "created": "2026-12-15T13:07:17.916Z",
- "updated": "2026-12-16T04:09:43.790Z",
+ "updated": "2026-12-16T04:10:36.701Z",
  "tasks": [
   {
    "id": 1,
@@ -277,7 +277,6 @@
  "next": "Task 43 security: review scripts/render_html.py asset fetch/redirect/size/route, cloudflare/htmlspec.ts URL rules, workflow inputs, edit_media import; fix real holes only + tests",
  "last_sha": "ec2f1d310b5abe6f9634325d6f6098c6165dd9a8",
  "log": [
-  "12-16T03:21 auto: run_command 0468231c: pip install numpy >/dev/null 2>&1; python - <<'EOF'",
   "12-16T03:21 auto: run_command 30ec9c08: docker run --rm -v \"$PWD\":/w -w /w ghcr.io/hmsojibol999-commits/docuvideo-render:dev bash -c '",
   "12-16T03:24 auto: run_command 1fc143de: pip install numpy >/dev/null 2>&1; python scripts/test_audio_qc.py 2>&1 | tail -30; git log --onelin",
   "12-16T03:25 d4cba33 verified: test_audio_qc ALL PASS, check PASS",
@@ -316,7 +315,8 @@
   "12-16T04:08 auto: run_command c70d83c3: pip install -q pyyaml; cd .github/workflows; python3 - <<'E'",
   "12-16T04:08 auto: run_command a7cec333: sed -n 20,100p .github/workflows/edit-media.yml; grep -rn \"inputs:\\|ref:\" cloudflare/edit*-tool.ts 2",
   "12-16T04:09 auto: run_command 041cde5c: grep -n -B4 -A14 \"gdown\\|def do_import\\|def mode_import\" scripts/edit_job.py | head -80; grep -n -A2",
-  "12-16T04:09 auto: commit a11b095 to dev: task 43: https-only redirects for downloads (render, analyze), no input interpol"
+  "12-16T04:09 auto: commit a11b095 to dev: task 43: https-only redirects for downloads (render, analyze), no input interpol",
+  "12-16T04:10 auto: run_command 6e56a5ca: pip install -q numpy playwright pyyaml && python3 scripts/test_download_guard.py && python3 -m py_co"
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest, no filler",
