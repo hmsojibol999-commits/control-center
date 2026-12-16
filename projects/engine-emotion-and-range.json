@@ -4,7 +4,7 @@
  "goal": "Make the engine able to build ANY kind of video (story, kids, motivational, comedy, explainer, ad, news, English lessons) from just a script plus Claude's brain, with real emotion so the video does not feel robotic. Limit: no direct AI video generation like Sora/Kling; everything else possible. Claude reads the script, decides mood per line (happy, sad, cry, fear, anger, love, humor, suspense) and adds the small details itself.",
  "status": "active",
  "created": "2026-12-15T13:07:17.916Z",
- "updated": "2026-12-16T03:31:13.871Z",
+ "updated": "2026-12-16T03:32:17.138Z",
  "tasks": [
   {
    "id": 1,
@@ -277,7 +277,6 @@
  "next": "Task 39 video QC: repo_search ref dev in scripts/render_html.py and analyze_media.py for black/frozen/blurry/contact sheet (they exist: black, frozen, blurry in analyze_media); add only text overflow + safe-area check + QC report; unit test.",
  "last_sha": "bbfa35d385e04ca59369af9f65d09734460837c2",
  "log": [
-  "12-16T02:55 task 33 doing: no existing checker found (searched); fonts per Dockerfile",
   "12-16T02:55 auto: commit a9781e0 to dev: task 33 step 1: scripts/design_check.py (tokens, contrast, safe area, variety) +",
   "12-16T02:56 auto: run_command 2cf743f2: python scripts/test_design_check.py 2>&1 | grep -v '^PASS' ; python scripts/design_check.py contrast",
   "12-16T02:56 auto: commit 4bd850d to dev: task 33 step 2: doc line for design_check.py + director variety pointer",
@@ -316,7 +315,8 @@
   "12-16T03:29 task 37 done; 38 doing",
   "12-16T03:30 auto: commit bbfa35d to dev: task 38 step 1: scripts/asset_manifest.py (licence/dup/https/fallback/hash check",
   "12-16T03:30 auto: run_command c9745cff: python scripts/test_asset_manifest.py",
-  "12-16T03:31 test_asset_manifest ALL PASS (16 checks)"
+  "12-16T03:31 test_asset_manifest ALL PASS (16 checks)",
+  "12-16T03:32 auto: commit a979b32 to dev: task 39 step 1: scripts/layout_scan.py (off-screen, cut text, safe-area from DOM"
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest, no filler",
