@@ -4,7 +4,7 @@
  "goal": "Polish and fully test everything built in engine-emotion-and-range (tasks 1-47) on dev, fix all real bugs, then ship ONCE. Long renders last.",
  "status": "active",
  "created": "2026-12-16T04:30:43.571Z",
- "updated": "2026-12-16T05:34:24.748Z",
+ "updated": "2026-12-16T05:38:03.449Z",
  "tasks": [
   {
    "id": 1,
@@ -100,7 +100,7 @@
  "decisions": [
   "Live connector validates voiceover style enum (old): emotion styles, mood music, new sfx cannot be rendered before ship. Do HTML-side tests first (5-8,10,11,14); ask Sajib about 4/9."
  ],
- "next": "Task 14: check_render the 2 pending previews (16:9 job b8b0aab7e83f493b881811b87edca5f8, 1:1 job 988473303bf84b0f9e94315fccc86125), then ONE real short render at 30 fps and 60 fps with analyze_media.",
+ "next": "Task 14 rest: one real short render at 30 fps (and old example audio) + analyze_media; add a GAPS line: portrait-only examples cut off in 16:9/1:1 (layout scan caught it). Then task 12/13.",
  "last_sha": "1cf5710d9e11a10faef802b5a3febe0965d1dd4b",
  "log": [
   "12-16T04:42 auto: run_command e715dc58: IMG=ghcr.io/hmsojibol999-commits/docuvideo-render:dev; mkdir -p /tmp/outd; chmod 777 /tmp/outd; for ",
@@ -156,5 +156,5 @@
   "Task 11: retry limit + fps fallback are skill text only (cloudflare/skills.ts 280-281): GAPS.md line pending Sajib's ok"
  ],
  "plan": "WHAT: test and polish the whole emotion/range upgrade before main. WHY: big project, 'ship' auto-deploys; many parts are NOT verified (sounds, A/V sync, lip sync, mood music, new sfx, duplicate guard, shell and *_live tests, python tests not run by CI). HOW: (1) Audit: list every test file, make sure package.json test lists all (WEAK_POINTS 12-16), run all python/shell tests, fix failures. (2) Short real renders (1-2 min each, run by me): one per new part (voice emotion, characters, world, camera, mood music, ducking, sfx, 3D, QC scans), then analyze_media on each; report only what is measured. (3) Fix bugs found, polish rough parts, one commit each, tests added. (4) Backward compat: old examples still render. (5) Docs true: CAPABILITIES (only tested lines), GAPS, HANDOFF. (6) Make CI cover python tests if cheap. (7) check + code commit so CI runs, then ship ONCE with Sajib's yes. (8) LAST: long renders (acceptance 30 s emotional story = old task 19, other genre) only when Sajib says. Rules: dev only, checkpoint per chunk, not verified stays not verified.",
- "report": "DONE 1,2,3,5,6,7,8,10. Task 10: layout_scan 14 PASS, script_check 14, asset_manifest 14, storyboard 14 (tail only, ALL PASS each). NOT VERIFIED: shell exit code (my loop showed tail's exit, not python's; ALL PASS lines are the evidence). Previous not-verified items still stand (motion feel, mouth shapes, 3D scene 2 look, synthwave sun colour). LEFT: 4, 9 (blocked on live Worker), 11-18."
+ "report": "DONE 1,2,3,5,6,7,8,10. PARTLY: 11 (duplicate guard unit-tested, retry limit + fps fallback are skill text only), 14 (test-short.html previews with dev engine: 1920x1080 and 1080x1080 at 60 fps both drew, voice timings OK, no flashes). Finding: example is portrait-only (1080x1920): in 16:9 it sits in a narrow left column, in 1:1 'exhausted' and bottom parts are cut; layout scan reported 17 / 15 OFF SCREEN items, so the scan works. This is a page limit, not an engine bug (not verified in the code). Without voiceover, test-short preview fails (3 jobs); cause inferred, logs not read. NOT VERIFIED: 30 fps, real render with audio, motion feel, mouth shapes, 3D scene 2 look, synthwave sun colour. LEFT: 4, 9 (blocked on live Worker), 12-13, 15-18."
 }
