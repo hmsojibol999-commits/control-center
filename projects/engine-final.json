@@ -4,7 +4,7 @@
  "goal": "ONE final merged project. Finish everything half-done or waiting, with no duplicate work: engine-sounds tasks 6-15, engine-foundation, mcp-gateway, engine-detail-upgrade references, Ep01 remake (english-shorts-style-upgrade), plus the GAPS and WEAK_POINTS fixes. Light work first and shipped early; heavy renders last in ONE batch. The agent works by rules without asking Sajib, spends fewer tokens (ready-made plumbing, small tool text, one-command pipelines) and gets better through thinking-boost skills. Plan and details first (FINAL_PLAN.md); no coding until Sajib says start.",
  "status": "active",
  "created": "2026-12-16T10:56:13.310Z",
- "updated": "2026-12-16T14:01:43.268Z",
+ "updated": "2026-12-16T14:02:14.010Z",
  "tasks": [
   {
    "id": 1,
@@ -199,7 +199,6 @@
  "next": "Task 14: write scripts/release_notes.py (engine_lines, judge, media_check, extra_lines), test_release_notes.py, hook stage_final + render_html main end, add release_notes to ci.yml test list; preflight; repo_commit check:true.",
  "last_sha": "73017ce7f1c328beeff82bdab5348a9c907246a8",
  "log": [
-  "12-16T12:55 auto: commit ea34013 to dev: engine-final task 3: resume shows AGENT_CARD + skill names; shorter INSTRUCTIONS",
   "12-16T12:56 auto: commit f1413ea to dev: engine-final: Chatterbox numbers in log (task 1); scripts/preflight.py + test (t",
   "12-16T12:56 auto: run_command 44490f42: set -e",
   "12-16T12:56 auto: commit 55da3d0 to dev: preflight: fix doubled .test in message",
@@ -238,7 +237,8 @@
   "12-16T13:56 auto: commit 73017ce to dev: engine-final task 13: Chatterbox retry once then edge-voice fallback + report no",
   "12-16T13:57 auto: run_command 43644c75: set -e",
   "12-16T13:58 73017ce voice_chatterbox.synthesize_safe + fallback_note, render_stages stage_voice, test_voice_helpers; CI list has voice_helpers",
-  "12-16T14:01 task 14 start: new scripts/release_notes.py + test_release_notes.py, hook in render_stages.stage_final and render_html.main, CI list; flags REPORT_V2, MEDIA_CHECK (off)"
+  "12-16T14:01 task 14 start: new scripts/release_notes.py + test_release_notes.py, hook in render_stages.stage_final and render_html.main, CI list; flags REPORT_V2, MEDIA_CHECK (off)",
+  "12-16T14:02 auto: commit 801a47a to dev: engine-final task 14: release_notes.py (engine sha + HTML ref, media CHECK line)"
  ],
  "notes": [
   "PINNED COMMAND: 'continue project mcp (check skill)' = project_resume, list_toolbox topic skills (+ dev skills think-first, agent-efficiency, weak-points-guard in cloudflare/skills.ts), follow NEXT, work non-stop",
