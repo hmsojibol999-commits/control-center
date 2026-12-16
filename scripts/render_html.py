@@ -749,7 +749,8 @@ def main():
                 scan_lines += layout_scan.scan(page, lambda at: page.evaluate("t => seek(t)", min(at, duration - 0.001)),
                                                [total * (i + 0.5) / 12 for i in range(12)])
             except Exception as error:
-                scan_lines.append(f"layout scan: skipped ({str(error)[:120]})")            if motion_at is None:
+                scan_lines.append(f"layout scan: skipped ({str(error)[:120]})")
+            if motion_at is None:
                 motion_at = max(0.0, peak_at - 0.4) if peak_at is not None else (max(0.0, timings[1]["start"] - 0.4) if len(timings) > 1 else 0.0)
             for n in range(8):
                 at = min(motion_at + n * 0.2, total - 0.001)
