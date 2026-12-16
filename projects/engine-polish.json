@@ -4,7 +4,7 @@
  "goal": "Polish and fully test everything built in engine-emotion-and-range (tasks 1-47) on dev, fix all real bugs, then ship ONCE. Long renders last.",
  "status": "active",
  "created": "2026-12-16T04:30:43.571Z",
- "updated": "2026-12-16T06:04:12.638Z",
+ "updated": "2026-12-16T06:04:20.952Z",
  "tasks": [
   {
    "id": 1,
@@ -49,7 +49,7 @@
   {
    "id": 9,
    "title": "Short render: music, ducking, ambience, sfx + audio QC (clipping, silence, jumps)",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 10,
@@ -103,10 +103,9 @@
   "Order set by Sajib: finish all non-render tasks first, then the render test tasks (4, 9, 17), then ship once.",
   "Task 13 cannot be finished by me alone: what is left needs eyes and ears. Move on to render tasks 4 and 9."
  ],
- "next": "Task 4 and 9: try the manual render workflow (gh_run_workflow) with engine_ref dev and emotion voice styles / mood music / new sfx; if it fails, report and ask Sajib to ship first. Task 13 for Sajib's review at the end.",
+ "next": "Read run_command e5dd00b5236842639ea71e4fb92cdd2d: local render in dev render image (not live Worker): emotion styles, music tense, sfx sigh/gasp. Report only what analyze_media measured.",
  "last_sha": "8ce66f9e8dc3aff6ff1280cdc0a26b879ad79c7d",
  "log": [
-  "12-16T05:00 auto: render_html job a6bf3d7506d341fe8de7769ac17ffb12 (preview)",
   "12-16T05:00 auto: render_html job 9786505fb57c428fa6270608e6ac6e0f (preview)",
   "12-16T05:00 auto: render_html job 297e97f183894191b0cffc89bd14c1e1 (preview)",
   "12-16T05:04 auto: render_html job 9d47de4f2e4f46a98042da02de314fae (preview)",
@@ -145,7 +144,8 @@
   "12-16T05:47 check PASS typecheck/build/test on dev after 8ce66f9.",
   "12-16T05:59 auto: render_html job 71f810dbc2d74c1e9f0ee3c7358016f9 (preview)",
   "12-16T06:03 Camera-test re-checked at 6.8/7.0 s (job 71f810dbc2d74c1e9f0ee3c7358016f9): the thin edge line at the last cell is still UNSURE at this size; layout scan only flags test labels (safe area).",
-  "12-16T06:04 auto: run_command e5dd00b5: set -x"
+  "12-16T06:04 auto: run_command e5dd00b5: set -x",
+  "12-16T06:04 Tasks 4+9 before ship: render_html.py branch hook HTML_PAYLOAD=repo:examples/..json run in docker on the runner. Spec is temporary, not committed."
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest",
