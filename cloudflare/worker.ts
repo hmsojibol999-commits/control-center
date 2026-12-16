@@ -2,6 +2,7 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
 import { z } from "zod";
 import { validateSpec } from "../src/spec.js";
+import { findDuplicate, remember, renderKey, type Started } from "../src/job-guard.js";
 import { HTML_VOICES, HtmlSpecShape, packHtmlSpec } from "./htmlspec.js";
 import { ImageStore, IMAGE_ID_RE } from "./images.js";
 import { TOOLBOX_DOC } from "./toolbox-doc.js";
@@ -105,6 +106,8 @@ async function githubRequest<T>(env: Env, endpoint: string, init: RequestInit = 
   if (!body) return undefined as T;
   return JSON.parse(body) as T;
 }
+
+const STARTED_RENDERS: Started = new Map();
 
 async function dispatchRender(env: Env, jobId: string, specJson: string): Promise<void> {
   const workflow = encodeURIComponent(env.GH_WORKFLOW_FILE || "render-video.yml");
@@ -254,8 +257,18 @@ function buildServer(env: Env, origin: string): McpServer {
       if (!html) throw new Error("Give html or html_path.");
       const args = { ...rest, html };
       const payload = await packHtmlSpec(args);
+      const key = await renderKey(payload, engine_ref, args.preview === true);
+      const twin = await findDuplicate(STARTED_RENDERS, key, Date.now(), async (id) => (await findRun(env, id))?.status ?? null);
+      if (twin) {
+        return textResult({
+          job_id: twin,
+          status: "duplicate",
+          message: "The same render is already running. Use this job_id (wait_render). Change the HTML or a setting to start a new one.",
+        });
+      }
       const jobId = crypto.randomUUID().replaceAll("-", "");
       await dispatchHtmlRender(env, jobId, payload, args.preview === true, engine_ref);
+      remember(STARTED_RENDERS, key, jobId, Date.now());
       await autoLog(env, `render_html job ${jobId}${args.preview === true ? " (preview)" : ""}`);
       return textResult({
         job_id: jobId,
