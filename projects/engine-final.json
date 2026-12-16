@@ -4,7 +4,7 @@
  "goal": "ONE final merged project. Finish everything half-done or waiting, with no duplicate work: engine-sounds tasks 6-15, engine-foundation, mcp-gateway, engine-detail-upgrade references, Ep01 remake (english-shorts-style-upgrade), plus the GAPS and WEAK_POINTS fixes. Light work first and shipped early; heavy renders last in ONE batch. The agent works by rules without asking Sajib, spends fewer tokens (ready-made plumbing, small tool text, one-command pipelines) and gets better through thinking-boost skills. Plan and details first (FINAL_PLAN.md); no coding until Sajib says start.",
  "status": "active",
  "created": "2026-12-16T10:56:13.310Z",
- "updated": "2026-12-16T13:31:40.760Z",
+ "updated": "2026-12-16T13:32:13.306Z",
  "tasks": [
   {
    "id": 1,
@@ -226,7 +226,8 @@
   "12-16T13:17 c32425e task 10 done",
   "12-16T13:19 auto: ship dev -> main f0f6867",
   "12-16T13:19 Shipped f0f6867. Next agent: verify skills live via list_toolbox skills.",
-  "12-16T13:31 skills live on main f0f6867 verified"
+  "12-16T13:31 skills live on main f0f6867 verified",
+  "12-16T13:32 auto: commit d7ce9c5 to dev: engine-final task 11 (WIP): ear_report.py joins ear checks with trust labels + t"
  ],
  "notes": [
   "PINNED COMMAND: 'continue project mcp (check skill)' = project_resume, list_toolbox topic skills (+ dev skills think-first, agent-efficiency, weak-points-guard in cloudflare/skills.ts), follow NEXT, work non-stop",
