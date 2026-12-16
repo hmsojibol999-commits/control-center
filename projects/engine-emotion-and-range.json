@@ -4,7 +4,7 @@
  "goal": "Make the engine able to build ANY kind of video (story, kids, motivational, comedy, explainer, ad, news, English lessons) from just a script plus Claude's brain, with real emotion so the video does not feel robotic. Limit: no direct AI video generation like Sora/Kling; everything else possible. Claude reads the script, decides mood per line (happy, sad, cry, fear, anger, love, humor, suspense) and adds the small details itself.",
  "status": "active",
  "created": "2026-12-15T13:07:17.916Z",
- "updated": "2026-12-16T03:51:06.394Z",
+ "updated": "2026-12-16T03:54:40.430Z",
  "tasks": [
   {
    "id": 1,
@@ -204,12 +204,12 @@
   {
    "id": 40,
    "title": "Script coverage check: every script sentence in narration/captions; placeholder and debug text check",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 41,
    "title": "Single-command skill 'make-video': ordered stages (understand, plan, assets, voice, build, render, QC, retry max 2) with stage progress lines; uses existing render_html, no new tool",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 42,
@@ -243,7 +243,6 @@
   }
  ],
  "decisions": [
-  "Task 10 done: FX.world (8098009, ac84488), skill 'world' (SKILL_COUNT now 14), CAPABILITIES A11 (5c4c671), preview 2dea15bb by eye small size.",
   "Task 11 done: FX.cam preview 7316f32f by eye small size; thin bottom edge line at 7.0 s unsure, noted in A12.",
   "Task 12 done: mood music by code (no licence needed), test job a46b1a4a all PASS, CAPABILITIES A13 (2db2a2b).",
   "Task 13 done: 7 code-made sounds, test 58 PASS (job cff7eb3a), check PASS. Ducking already in render_html. Ambience loop not tested.",
@@ -272,12 +271,12 @@
   "Task 37: no new music-over-voice or A/V sync code; existing sound tags + UNSURE words cover music over words; A/V sync not measurable, not verified.",
   "Task 37 done d4cba33: volume_jump added; clipping/silence/lufs existed; music-over-voice = existing UNSURE words line; A/V sync not built (no reference).",
   "Task 38 done bbfa35d: scripts/asset_manifest.py is a planning/QC checker (licence, dup, https, fallback, hash); no download or broken-link HEAD check built (offline only). Doc line goes in task 46.",
-  "Task 39 done: layout scan (off-screen, cut text, safe area) in preview via scripts/layout_scan.py; black/frozen/blurry/contact sheet already existed. Real preview a22b1633 caught all 3 planted faults, 'Fine text' clean."
+  "Task 39 done: layout scan (off-screen, cut text, safe area) in preview via scripts/layout_scan.py; black/frozen/blurry/contact sheet already existed. Real preview a22b1633 caught all 3 planted faults, 'Fine text' clean.",
+  "Task 40 done ab8b4da+b96053a: scripts/script_check.py (coverage + placeholders, 20 tests PASS); preview reports placeholder text on screen. Coverage is a library/CLI (no new render param; analyze_media still does the post-render script match)."
  ],
- "next": "Task 40 script coverage: scripts/script_check.py: every script sentence found in voiceover/captions text + placeholder/debug text (lorem, TODO, undefined, NaN, [object, test) in page text; pure fn + unit test; wire into preview report. py_compile before real run.",
- "last_sha": "0badb4ec6b9b5841f2737a4504f009cc960edbfd",
+ "next": "Task 41 make-video skill: read cloudflare/skills.ts skill format + SKILL_COUNT in src/__tests__/skills.test.ts and the director/video-workflow skills; add skill 'make-video' (stages understand, plan, assets, voice, build, render, QC, retry max 2; BODY_MAX 2200); bump SKILL_COUNT; check.",
+ "last_sha": "b96053a40eab0ca69c48dda456601197dd0bfccb",
  "log": [
-  "12-16T03:05 auto: render_html job 6bdce87d2ff94dfe9e55da32a17ab5b7 (preview)",
   "12-16T03:05 task 34: FX.text3d committed 3a9aa78/77bbade; fx tests now in CI 9f1ca80; preview job 6bdce87d running (examples/text3d-test.html)",
   "12-16T03:09 auto: commit 45db5d8 to dev: task 34 step 3: FX.text3d doc line (preview 6bdce87d seen by eye)",
   "12-16T03:10 task 34 done 45db5d8; 35 doing",
@@ -316,7 +315,8 @@
   "12-16T03:50 auto: run_command 91de0514: python -m py_compile scripts/script_check.py && python scripts/test_script_check.py",
   "12-16T03:50 auto: commit b96053a to dev: task 40 step 2: layout scan also reports placeholder text seen on screen",
   "12-16T03:50 auto: run_command addfc784: python -m py_compile scripts/layout_scan.py scripts/render_html.py && python scripts/test_layout_sca",
-  "12-16T03:51 auto: render_html job 48c7c5f83cc84c0b8851e929822cc224 (preview)"
+  "12-16T03:51 auto: render_html job 48c7c5f83cc84c0b8851e929822cc224 (preview)",
+  "12-16T03:54 real preview 48c7c5f8: planted lorem + undefined found, clean line not flagged"
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest, no filler",
@@ -337,5 +337,5 @@
   "project_checkpoint next field max 300 chars"
  ],
  "plan": "Goal: engine makes ANY video (story, kids, motivational, comedy, explainer, documentary, ad, news, trailer, 3D, English lessons) from a script + Claude brain, with real emotion, sharp design, good sound, auto QC. No generative video (Sora/Kling) and no photoreal people. ADDITIVE: old engine stays; new parts are doors/windows (GOAL.md), no templates, no JSON video builder.\nMERGED with Sajib's big prompt (2026-12-15, ChatGPT 'Master Engine Upgrade'). Overlap: camera=11, mood music/ducking=12-13, skills=15-18. New work = tasks 21-46.\nCUT OR CHANGED vs the prompt (told to Sajib):\n- Blueprint JSON as a render builder: NO (GOAL.md: no JSON video builder). Storyboard JSON is optional, for planning/QC only (24).\n- New MCP tools: NO new tools (budget.test.ts). Director and single-command flow = skills in list_toolbox + existing render_html (23,41).\n- Photoreal people, generative video, ready 'movie action' scenes: impossible free. SVG people, procedural, stock only.\n- Blender 3D in every job: NO. Three.js in the render page (34); Blender stays on-demand.\n- Separate README/ARCHITECTURE docs: NO duplicates; use CAPABILITIES, HANDOFF, GAPS; add small TESTING.md + .env.example (46).\n- Music: no verified free music source yet; code-made or CC0 with licence check (12). Free music licence NOT verified.\n- Voice emotion limits stay (Chatterbox: no laugh/sigh, no Bangla).\nPHASES (do in this order): \n0 SAFETY: 21 limit-safety v2; 22 audit map PROMPT_MAP.md (A done / B improve / C add; do not rebuild A).\n1 WORLD+CAMERA: 10, 11.\n2 VISUAL PARTS: 28 typography, 29 motion, 30 diagram/infographic, 31 effects, 32 transitions chooser, 33 design tokens + contrast/safe-area check, 34 Three.js 3D.\n3 AUDIO: 35 word timestamps to FX, 12 mood music, 13 ducking+ambience+sfx, 14 grade/slow-mo, 36 sound design pack, 37 audio QC.\n4 ASSETS: 38 asset manifest (source, licence, hash, fallback).\n5 DIRECTOR+SKILLS: 23 director skill, 24 storyboard JSON validator, 25-27 genre skill packs, 15 script-direction, 16 emotion-craft, 17 genre skills (english-shorts = one genre), 18 update video-workflow/video-qa.\n6 QC: 39 video QC (black/frozen frames, overflow, contact sheet), 40 script coverage + placeholder check.\n7 ORCHESTRATION: 41 make-video single-command skill with stage progress, retry limit 2; 42 job safety (duplicate guard, fps/size fallback report); 43 security review (untrusted HTML/URL/path, size limits); 44 16:9 and 1:1 at 30/60 fps.\n8 CLOSE: 45 tests incl. backward compat (old examples still render); 46 docs (CAPABILITIES, HANDOFF, GAPS, TESTING.md, .env.example, Termux notes); then 19 acceptance (30 s emotional story, plus one non-English-lesson genre; render only with Sajib's yes); then 20 final check, ask Sajib, ONE ship.\nEach part = one FX/option, one doc line, one real test. Free licences only. Check existing FX (lineChart, pie, parallax, snow, fire, smoke, kinetic, transition, morph, character, bubble) BEFORE building: extend, do not duplicate.\nRULES: dev only; check before ship; ship only with Sajib's yes; no final render without his yes; previews only when needed; checkpoint per chunk and BEFORE each task as 'doing' with exact files and next step; 'not verified' honestly; one GAPS/WEAK_POINTS line when needed. Project stays status planning until Sajib says shuru.",
- "report": "DONE: 1-18, 21-37, 47 on dev (check PASS). LEFT: 19, 20, 38-46. VERIFIED: check PASS; test_audio_qc ALL PASS; real analyze_media on draft render 0a2a7206 (voice+music+whoosh+impact): 0 clipping, no jump, FINDINGS none, script 17/17, music tagged, UNSURE words line shown. NOT VERIFIED: sounds by ear; A/V sync; caption sync by ear; mood names in render_html music/sfx are refused by the live connector (dev not shipped; validation old: 'must be https URL', 'Unknown sound name'), so mood music + new sfx not tested in a real render. No ship."
+ "report": "DONE: 1-18, 21-40, 47 on dev (check PASS at f4cc573; later commits only scripts). LEFT: 19, 20, 41-46. VERIFIED: unit tests asset_manifest 16, layout_scan, script_check 20 all PASS; real previews a22b1633 (layout) and 48c7c5f8 (placeholders) seen by eye+report; audio QC real run earlier. NOT VERIFIED: sounds by ear, A/V sync, caption sync, voice/lip sync by ear, mood music/new sfx in a real render (connector validation old until ship), safe-area numbers are rules of thumb. No ship."
 }
