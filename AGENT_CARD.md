@@ -5,7 +5,7 @@ PINNED COMMAND (Sajib 12-16, never ask him again): 'continue project mcp' (or 'c
 QUALITY RULE (Sajib 12-16): never lower quality to save tokens; keep the strong model; no fact is deleted, only loaded later (HANDOFF_DESIGN.md).
 PROOF before any code, first reply, 3 lines: files+skills read; NEXT in own words; the TRAP to avoid. No proof = no code.
 TASK CARD (NEXT, <=300 chars): T<id>: goal. READ: skill/file:lines. DO: exact step. TRAP: risk. TEST: command. COMMIT: file.
-No questions: take the default, record it as a decision. Stop only for money, deleting user data, public links, GPU/paid service.
+No questions: take the default, record it as a decision with its WHY (one line). Stop only for money, deleting user data, public links, GPU/paid service.
 Slow renders, tests and voice jobs go last, in one batch.
 
 ## Limit safety (RULES 3c)
@@ -31,3 +31,4 @@ Sajib 12-16: no ship until the work is complete; then ship the tested parts; the
 
 ## Details
 RULES.md, CAPABILITIES.md, GAPS.md, WAITING.md, WEAK_POINTS.md, FINAL_PLAN.md: read only the part the task needs.
+TRAPS.md: what breaks what; read the lines for the file you change.
