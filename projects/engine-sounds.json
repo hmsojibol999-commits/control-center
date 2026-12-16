@@ -1,0 +1,103 @@
+{
+ "slug": "engine-sounds",
+ "name": "engine-sounds",
+ "goal": "Make the engine's sound professional using only free/open-source tools and our own code: first give Claude a measured 'ear' (emotion, naturalness, timing, level checks with honest accuracy per check), then fix voice, mix, music and sfx, judged by the ear tool and Sajib's A/B listening. Ship once.",
+ "status": "planning",
+ "created": "2026-12-16T08:08:05.149Z",
+ "updated": "2026-12-16T08:08:05.149Z",
+ "tasks": [
+  {
+   "id": 1,
+   "title": "Audit: read analyze scripts (voice_measures, sound_events, audio_qc, analyze_media), render_html audio chain, mood_music, sfx_library, voice style code; list what exists and the known problems",
+   "status": "todo"
+  },
+  {
+   "id": 2,
+   "title": "Build labelled voice test set (edge and chatterbox lines per emotion: neutral happy sad angry whisper scared) as a script, kept small",
+   "status": "todo"
+  },
+  {
+   "id": 3,
+   "title": "Ear check: per-line loudness, pitch, pace + short-term LUFS jump detector (DSP) with tests",
+   "status": "todo"
+  },
+  {
+   "id": 4,
+   "title": "Ear check: sfx and music onset timing vs scene events (librosa) with tests; explain the wrong sfx 0.18 s lag",
+   "status": "todo"
+  },
+  {
+   "id": 5,
+   "title": "Ear check: emotion per voice line with an open model (test install on runner), measure accuracy on the test set",
+   "status": "todo"
+  },
+  {
+   "id": 6,
+   "title": "Ear check: naturalness score with an open MOS predictor (test), report what it can and cannot say",
+   "status": "todo"
+  },
+  {
+   "id": 7,
+   "title": "Join the ear checks into one report script (run_command) and decide if analyze_media can take it within the tool budget",
+   "status": "todo"
+  },
+  {
+   "id": 8,
+   "title": "Mix chain in render_html.py: EQ, compressor, de-esser, per-line level match, ducking, -16 LUFS; measure before/after",
+   "status": "todo"
+  },
+  {
+   "id": 9,
+   "title": "Fix voice styles: whisper quieter and breathy, sad vs angry pitch distinct; verify with the ear checks",
+   "status": "todo"
+  },
+  {
+   "id": 10,
+   "title": "Find why live voice lines are longer than local render; fix or document",
+   "status": "todo"
+  },
+  {
+   "id": 11,
+   "title": "English voice upgrade test: Chatterbox settings and open candidates on Kaggle GPU, licences noted, compare with ear checks",
+   "status": "todo"
+  },
+  {
+   "id": 12,
+   "title": "Bangla voice test: edge bn vs open Bangla models, measure what can be measured",
+   "status": "todo"
+  },
+  {
+   "id": 13,
+   "title": "Music and sfx upgrade: CC0 sources, layering, reverb, timing fixes",
+   "status": "todo"
+  },
+  {
+   "id": 14,
+   "title": "A/B listening pack for Sajib (same lines, two versions) and record his picks",
+   "status": "todo"
+  },
+  {
+   "id": 15,
+   "title": "Docs true (CAPABILITIES tested lines only, GAPS, HANDOFF, TESTING), check, commit via repo_commit so CI runs, ask Sajib, ship ONCE",
+   "status": "todo"
+  }
+ ],
+ "decisions": [],
+ "next": "Agree the plan with the user, then checkpoint status active",
+ "last_sha": "3c32f89e24479fe571cdd3d2cb095b65909782c6",
+ "log": [],
+ "notes": [
+  "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest",
+  "He said 'shuru korun' 12-16: non-stop through the task list, only ship needs his yes",
+  "Sounds: only free/open-source, own coding, no paid service, no credit card",
+  "Claude cannot hear: build measured ear tools first; report accuracy per check honestly, never fake 90 percent",
+  "Licence warning: Fish S2 and some top models non-commercial; Chatterbox MIT; Bangla open models quality unverified",
+  "Engine-polish finished 18/18, shipped main 4b98deb; live Worker accepts styles, speaker, mood music",
+  "Known sound problems: whisper not quieter, sad/angry pitch equal, music level, wrong sfx lag 0.18 s (may be sound attack), level jumps, live voice lines longer than local (cause unchecked), analyze_media job ed0c6435dedd47df9a532d3a13ffdf7f stuck measuring",
+  "Page window.SFX already plays sfx: do not also pass sfx in render_html (they play twice)",
+  "run_command: fresh runner each time; do render + checks + sheet in ONE command; mount -v $CLAUDE_OUT:/o; avoid commit_message",
+  "Layout safe area 9:16: bottom y<=1594, top >=192; captions top 1360",
+  "ALWAYS pass name engine-sounds to project_checkpoint (note max 200 chars, each session note max 300)"
+ ],
+ "plan": "WHAT: sound upgrade after engine-polish (shipped main 4b98deb). WHY: Sajib wants pro sound with no paid service (no ElevenLabs); known problems: whisper not quieter, sad/angry pitch equal, music level, sfx timing (wrong lag 0.18 s), level jumps, Bangla emotion weak. Claude cannot hear, so first build measurable 'ears'. HOW: (A) EARS first: audit existing analyze code; build a small labelled test set (voice lines per emotion); checks in order of reliability: per-line loudness/pitch/pace + short-term LUFS jumps (DSP), sfx/music onset timing vs scene events (librosa), emotion per line (open model e.g. emotion2vec, test install on runner), naturalness score (MOS predictor e.g. UTMOS, test). Each check: measure accuracy on the test set and report it; below 90 percent = labelled UNSURE, never claim 90 without measuring. Run as scripts via run_command first; wire into analyze_media only if the tool-text budget allows (budget.test.ts). (B) FIX with the ears: mix chain in render_html.py (EQ, compressor, de-esser, per-line level match, ducking, -16 LUFS); voice styles (whisper quieter + breathy, sad vs angry distinct); English voice upgrade test (Chatterbox settings, Kaggle GPU candidates, check licences: Fish S2 and some top models are non-commercial); Bangla test (edge bn vs open Bangla fine-tunes on Kaggle, quality unverified); music and sfx (CC0 sources, layering, reverb, timing). (C) Sajib's ears: A/B packs, he picks. Rules: dev only, free only, own coding, checkpoint per chunk, one repo_commit per step, CI must stay green, ship ONCE with his yes, not verified stays not verified. Avoid run_command commit_message (it commits the whole tree); do render+checks in ONE command."
+}
