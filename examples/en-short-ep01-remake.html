@@ -95,11 +95,11 @@ sf(chipT, 'slide', 0.22); sf(chipT + 0.2, 'pop', 0.2);
 /* ================= SCENE 2: THE MISTAKE ================= */
 const s2 = mkScene(tS[1], tS[2]);
 const tFor = fw(3, 'for').start, tMany = fw(3, 'many').start, tLets = fw(3, "Let's").start, tAbout = fw(3, 'about').start, tInc = fw(4, 'incorrect').start;
-const lab2 = mk('div', 'position:absolute;left:0;top:205px;width:1080px;text-align:center', s2.cam);
+const lab2 = mk('div', 'position:absolute;left:0;top:225px;width:1080px;text-align:center', s2.cam);
 row(lab2, [['FOR', tFor], ['EXAMPLE', fw(3, 'example').start]], 'font:700 64px/1 ' + FS + ';letter-spacing:12px;color:' + C.amber);
 const pe = mk('div', FULL, s2.cam);
-const boyEl = mk('div', 'position:absolute;left:10px;top:800px;width:500px;height:760px', pe);
-const girlEl = mk('div', 'position:absolute;left:570px;top:800px;width:500px;height:760px', pe);
+const boyEl = mk('div', 'position:absolute;left:10px;top:750px;width:500px;height:760px', pe);
+const girlEl = mk('div', 'position:absolute;left:570px;top:750px;width:500px;height:760px', pe);
 const bub2 = mk('div', 'position:absolute;left:70px;top:290px;width:940px;height:380px', s2.cam);
 const b2body = mk('div', 'position:absolute;left:0;top:0;width:940px;height:330px;box-sizing:border-box;padding:0 50px;border-radius:70px;background:' + C.paper + ';box-shadow:0 30px 90px rgba(0,0,0,.5);display:flex;flex-direction:column;justify-content:center;color:' + C.ink + ';font:700 80px/1.12 ' + FS, bub2);
 mk('div', 'position:absolute;left:220px;top:285px;width:90px;height:90px;background:' + C.paper + ';transform:rotate(45deg);border-radius:0 0 22px 0', bub2);
@@ -107,7 +107,7 @@ const b2r1 = row(b2body, [["Let's", tLets], ['discuss', fw(3, 'discuss').start],
 const b2r2 = row(b2body, [['the', fw(3, 'the').start], ['problem.', fw(3, 'problem').start]]);
 const aboutSpan = b2r1.spans[2];
 const ul2 = mk('div', 'height:12px;border-radius:6px;background:' + C.red + ';margin-top:14px', b2body);
-const stampW = mk('div', 'position:absolute;left:210px;top:690px;width:660px', s2.cam);
+const stampW = mk('div', 'position:absolute;left:210px;top:665px;width:660px', s2.cam);
 const stampIn = mk('div', 'transform:rotate(-7deg);display:flex;align-items:center;justify-content:center;gap:22px;padding:22px 30px;border:9px solid ' + C.red + ';border-radius:30px;background:rgba(13,15,20,.9);font:800 84px/1 ' + FS + ';color:' + C.red + ';letter-spacing:5px', stampW);
 mk('div', 'flex:none', stampIn, FX.icon('warning', { size: 84, color: C.red, stroke: 2.4 }));
 const stampTx = mk('div', '', stampIn); wordSpan(stampTx, 'INCORRECT', tInc, '');
@@ -148,6 +148,11 @@ const abOp = mk('div', '', abW);
 const abChip = mk('div', 'display:inline-block;padding:20px 48px;border-radius:34px;background:' + C.red + ';color:#fff;font:700 80px/1 ' + FS + ';box-shadow:0 20px 50px rgba(255,77,94,.5)', abOp);
 const abTxt = mk('span', 'position:relative;display:inline-block', abChip); wordSpan(abTxt, 'ABOUT', tAb7, '');
 const glowT = tAf7 + 0.25;
+/* empty card with waiting dots until the sentence is spoken */
+const tCard = Math.min(fw(5, 'sentence').start, tL - 0.25);
+const dots = mk('div', 'position:absolute;left:0;right:0;top:50%;margin-top:-18px;display:flex;justify-content:center;gap:30px', card3);
+const dotEls = [0, 1, 2].map(() => mk('div', 'width:36px;height:36px;border-radius:50%;background:' + C.gDark, dots));
+sf(tCard, 'slide', 0.18);
 sf(tS[2] - 0.2, 'whoosh_fast', 0.25); sf(fw(5, 'correct').start, 'slide', 0.22); sf(fw(5, 'correct').start + 0.25, 'correct', 0.28);
 sf(tL, 'pop', 0.16); sf(tDi, 'pop', 0.16); sf(fw(5, 'the').start, 'pop', 0.14); sf(fw(5, 'problem').start, 'pop', 0.16); sf(fw(5, 'problem').start + 0.25, 'success', 0.2);
 sf(fw(6, 'the').start, 'slide', 0.2); sf(tVerb, 'pop', 0.18); sf(tDisc6, 'pop', 0.22); sf(tTakes, 'tick', 0.2); sf(tDir, 'pop', 0.18); sf(tObj, 'pop', 0.22);
@@ -187,7 +192,7 @@ sf(t9the, 'reveal', 0.22); sf(t9d, 'sparkle', 0.18); sf(t9talk, 'sparkle', 0.18)
 /* ================= SCENE 5: QUICK TEST ================= */
 const s5 = mkScene(tS[4], tS[5]);
 const tQ = fw(10, 'quick').start, tWh = fw(10, 'which').start, tA = fw(11, 'A').start, tB = fw(12, 'B').start;
-const qTitle = mk('div', 'position:absolute;left:0;top:215px;width:1080px;text-align:center', s5.cam);
+const qTitle = mk('div', 'position:absolute;left:0;top:225px;width:1080px;text-align:center', s5.cam);
 row(qTitle, [['QUICK', tQ], ['TEST!', fw(10, 'test').start]], 'font:900 132px/1 ' + FS + ';color:' + C.amber + ';letter-spacing:-2px');
 const qSub = mk('div', 'position:absolute;left:0;top:370px;width:1080px;text-align:center', s5.cam);
 row(qSub, [['WHICH', tWh], ['SENTENCE', fw(10, 'sentence').start], ['IS', fw(10, 'is').start], ['CORRECT?', fw(10, 'correct').start]], 'font:700 54px/1 ' + FS + ';letter-spacing:3px;color:' + C.paper);
@@ -231,17 +236,17 @@ sf(tWe, 'slide', 0.22); sf(tMeet + 0.1, 'success', 0.2); sf(tPat, 'slide', 0.22)
 /* ================= SCENE 7: FOLLOW ================= */
 const s7 = mkScene(tS[6], tS[7]);
 const tFol = fw(14, 'follow').start, tFix = fw(14, 'fix').start, tToday = fw(14, 'today').start;
-const folRow = mk('div', 'position:absolute;left:0;top:205px;width:1080px;display:flex;justify-content:center;align-items:center;gap:28px', s7.cam);
+const folRow = mk('div', 'position:absolute;left:0;top:225px;width:1080px;display:flex;justify-content:center;align-items:center;gap:28px', s7.cam);
 const bell = mk('div', 'flex:none', folRow, FX.icon('bell', { size: 170, color: C.amber, stroke: 2.2 }));
 const folTx = mk('div', 'font:900 170px/1 ' + FS + ';color:' + C.amber + ';letter-spacing:-3px', folRow); wordSpan(folTx, 'FOLLOW', tFol, '');
 const moreRow = mk('div', 'position:absolute;left:0;top:420px;width:1080px;text-align:center', s7.cam);
 row(moreRow, [['FOR', fw(14, 'for').start], ['MORE', fw(14, 'more').start]], 'font:700 96px/1 ' + FS + ';color:' + C.paper);
 const engRow = mk('div', 'position:absolute;left:0;top:545px;width:1080px;text-align:center', s7.cam);
 row(engRow, [['ENGLISH', fw(14, 'english').start], ['MISTAKES', fw(14, 'mistakes').start]], 'font:900 100px/1 ' + FS + ';color:' + C.green);
-const stu = mk('div', 'position:absolute;left:0;top:660px;width:1080px;height:760px', s7.cam);
+const stu = mk('div', 'position:absolute;left:0;top:600px;width:1080px;height:760px', s7.cam);
 const boy7 = mk('div', 'position:absolute;left:40px;top:0;width:500px;height:760px', stu);
 const girl7 = mk('div', 'position:absolute;left:540px;top:0;width:500px;height:760px', stu);
-const fixW = mk('div', 'position:absolute;left:0;top:1420px;width:1080px;text-align:center', s7.cam);
+const fixW = mk('div', 'position:absolute;left:0;top:1355px;width:1080px;text-align:center', s7.cam);
 const fixP = mk('div', 'display:inline-block;padding:18px 54px;border-radius:60px;background:' + C.green + ';color:' + C.ink + ';font:800 70px/1 ' + FS, fixW);
 row(fixP, [['FIX', tFix], ['TODAY', tToday]]);
 const cf2 = FX.canvas(9);
@@ -253,13 +258,13 @@ const capLayer = mk('div', FULL + ';pointer-events:none', stage);
 const caps = [];
 L.forEach((ln) => {
   const ws = ln.words || []; const chunks = []; let sent = [];
-  const flush = () => { if (!sent.length) return; const k = Math.ceil(sent.length / 5), sz = Math.ceil(sent.length / k); for (let a = 0; a < sent.length; a += sz) chunks.push(sent.slice(a, a + sz)); sent = []; };
+  const flush = () => { if (!sent.length) return; const k = Math.ceil(sent.length / 4), sz = Math.ceil(sent.length / k); for (let a = 0; a < sent.length; a += sz) chunks.push(sent.slice(a, a + sz)); sent = []; };
   ws.forEach((w, k) => { sent.push(w); if (/[.?!:]['"\u201d\u2019]?$/.test(String(w.text).trim())) flush(); });
   flush();
   chunks.forEach((ck, j) => {
     const at = ck[0].start - 0.03, nx = chunks[j + 1], end = nx ? nx[0].start - 0.03 : ck[ck.length - 1].end + 0.3;
-    const el = mk('div', 'position:absolute;left:60px;top:1570px;width:960px;text-align:center', capLayer);
-    const pill = mk('div', 'display:inline-block;padding:18px 36px;border-radius:38px;background:rgba(13,15,20,.82);font:800 58px/1.18 ' + FB + ';box-shadow:0 10px 40px rgba(0,0,0,.35)', el);
+    const el = mk('div', 'position:absolute;left:80px;top:1465px;width:920px;text-align:center', capLayer);
+    const pill = mk('div', 'display:inline-block;padding:18px 36px;border-radius:38px;background:rgba(13,15,20,.82);font:800 52px/1.18 ' + FB + ';box-shadow:0 10px 40px rgba(0,0,0,.35)', el);
     const items = ck.map((w, k) => { const txt = String(w.text).replace(/^['"\u201c\u201d\u2018\u2019]+|['"\u201c\u201d\u2018\u2019]+$/g, ''); const sp = mk('span', 'display:inline-block;white-space:pre', pill, txt + (k < ck.length - 1 ? ' ' : '')); return { el: sp, s: w.start, e: w.end }; });
     caps.push({ el, at, end, items });
   });
@@ -298,7 +303,9 @@ function seek(t) {
   /* 3 correction */
   FX.show(bdg, t, { at: fw(5, 'correct').start - 0.1, dur: 0.4, from: 'pop' });
   bdgNodes.forEach((n) => FX.draw(n, t, { at: fw(5, 'correct').start + 0.1, dur: 0.4 }));
-  FX.show(card3, t, { at: tL - 0.25, dur: 0.5, from: 'up', dist: 110 });
+  FX.show(card3, t, { at: tCard, dur: 0.5, from: 'up', dist: 110 });
+  dots.style.opacity = 1 - FX.p(t, tL - 0.15, 0.2, 'out');
+  dotEls.forEach((d, k) => { d.style.opacity = 0.3 + 0.7 * Math.abs(Math.sin(t * 4 - k * 0.8)); });
   FX.show(chk3, t, { at: fw(5, 'problem').start + 0.2, dur: 0.4, from: 'pop' });
   chkNodes.forEach((n) => FX.draw(n, t, { at: fw(5, 'problem').start + 0.3, dur: 0.4 }));
   FX.mark(dSp, t, { at: tVerb, dur: 0.5, color: 'rgba(47,224,138,.35)' });
@@ -331,7 +338,7 @@ function seek(t) {
   const pb = clamp(FX.p(t, cdAt + 0.7, 0.2, 'out') - FX.p(t, cdAt + 1.4, 0.2, 'out'));
   cardA.style.borderColor = 'rgba(255,194,61,' + (0.25 + 0.75 * pa) + ')';
   cardB.style.borderColor = 'rgba(76,141,255,' + (0.25 + 0.75 * pb) + ')';
-  FX.countdown(cdC, t, { at: cdAt, dur: cdDur, x: 540, y: 1395, r: 82, color: C.amber, text: '?' });
+  FX.countdown(cdC, t, { at: cdAt, dur: cdDur, x: 540, y: 1365, r: 82, color: C.amber, text: '?' });
 
   /* 6 answer */
   FX.show(meet, t, { at: tAns - 0.05, dur: 0.6, from: 'pop' });
