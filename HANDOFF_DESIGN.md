@@ -44,3 +44,14 @@ One short block: files + skills read, NEXT in own words, the trap it will avoid.
 
 ## Task card format (use in NEXT / checkpoint note, <= 300 chars)
 `T<id>: <goal>. READ: skill <name>; <file>:<lines>. DO: <exact step>. TRAP: <one risk>. TEST: <command>. COMMIT: <file>.`
+
+## Facts moved out of session notes (so notes can stay short; nothing lost)
+- Licence: Fish S2 and Breeze TTS 2 are non-commercial (do not use). Chatterbox MIT. UTMOS22 strong MIT (SpeechMOS).
+- window.SFX plays sfx: do not also pass sfx.
+- Ep01 first, Ep02 later. 9:16 safe area: bottom y<=1594, top >=192; captions top 1360.
+- English voice first, CPU only, free/open only. Bangla voice postponed (do not bring it up). Kaggle/GPU dropped.
+- Order: light work first; HEAVY (renders, long voice) last in ONE batch. Render-touching code stays OFF-by-default until live proof.
+- Ship rule: no ship until the work is complete; ship tested parts; then slow tests; then ship those (tasks 9 and 25 are blocked by this).
+- No questions: take the default and record it as a decision. Stop only for money, deleting user data, public links, GPU/paid.
+- Needs Sajib (not blocking): A/B listening, ship yes, connector refresh, real phone clips (capcut pending tests).
+- Sajib has about 10 Gmail accounts and switches chats when a limit ends; sessions can end after 1-2 minutes. Checkpoint before each task and after each chunk.
