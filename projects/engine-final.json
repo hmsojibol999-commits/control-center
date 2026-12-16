@@ -4,7 +4,7 @@
  "goal": "ONE final merged project. Finish everything half-done or waiting, with no duplicate work: engine-sounds tasks 6-15, engine-foundation, mcp-gateway, engine-detail-upgrade references, Ep01 remake (english-shorts-style-upgrade), plus the GAPS and WEAK_POINTS fixes. Light work first and shipped early; heavy renders last in ONE batch. The agent works by rules without asking Sajib, spends fewer tokens (ready-made plumbing, small tool text, one-command pipelines) and gets better through thinking-boost skills. Plan and details first (FINAL_PLAN.md); no coding until Sajib says start.",
  "status": "active",
  "created": "2026-12-16T10:56:13.310Z",
- "updated": "2026-12-16T16:45:07.101Z",
+ "updated": "2026-12-16T16:46:22.295Z",
  "tasks": [
   {
    "id": 1,
@@ -233,9 +233,10 @@
   "T27: option B, no code. WHY: render already stores summary+frames of its result in the private draft; option A (ai_edge_litert) = image rebuild, not quick. analyze_media stays job_id/url only.",
   "T28: stub VOICE injected only for repo-path video pages (is_video_page); WHY: real timing needs a render, screenshot only checks layout/motion; normal sites unchanged.",
   "T18: sound_presets.py is standalone (presets, reverb, layer, onsets), not wired into render_html. WHY: render-touching code stays off until the heavy batch; numpy onsets keep CI numpy-only.",
-  "T29: audio-only runs first, Ep01 full video last. WHY: audio tests are short and cheap; the long render starts once at the end so a limit cannot waste it."
+  "T29: audio-only runs first, Ep01 full video last. WHY: audio tests are short and cheap; the long render starts once at the end so a limit cannot waste it.",
+  "12-16 Sajib: voice/audio tasks (15,16,31 + live voice parts of 32) and heavy renders go LAST; do light non-voice work first. WHY: limit can end any time."
  ],
- "next": "T30: run render_html preview:true on examples/en-short-ep01-remake.html, re-check layout scan (8 warnings before: Are 2.3, EXAMPLE/FOR 6.9-11.5, But 11.5, Let's 16.0, QUICK 43.5, FOLLOW 52.7). Fix only real ones. Then heavy batch.",
+ "next": "T30 light: render_html preview:true of examples/en-short-ep01-remake.html, fix real layout warnings only. Then T33 docs (non-voice parts), then voice T15/T16, then ONE heavy batch (T31, T32, Ep01 full render), then T34/T35 ship.",
  "last_sha": "a8f120ec61e9a3d3d485fb81681f59dfc39f3135",
  "log": [
   "12-16T15:30 T24 done 9a99b9a: 3 skills, check PASS, not shipped",
@@ -282,7 +283,8 @@
  "notes": [
   "PINNED: 'continue project mcp' = project_resume, read NEXT must-read list, PROOF block, work non-stop, checkpoint per chunk.",
   "Sajib: Bangla, short, simple, friendly, honest; never invent; 'not verified'/'unsure'. QUALITY never lower; no fact deleted.",
-  "12-16: Sajib asked about Kitten TTS as Chatterbox alternative. Answer: KittenTTS 2 is 1.7B with non-open weights license; keep Chatterbox; offer Kitten/Kokoro in T31 A/B only if Sajib says yes (not decided).",
+  "12-16 ORDER: light non-voice first; voice tasks (15,16,31) and heavy renders LAST (Sajib's words).",
+  "Kitten TTS asked: keep Chatterbox; add Kitten/Kokoro to T31 A/B only if Sajib says yes (not decided).",
   "Task 15 MIX_V2 d333464 flag OFF; audio test job d94f60f0e1d04c97a21bffdc8129960d interrupted, NOT verified; rerun test only.",
   "No questions: take default, record decision. Stop only for money, deleting user data, public links, GPU/paid.",
   "Ship: none until all work complete (tasks 9/25 blocked); Bangla voice postponed.",
