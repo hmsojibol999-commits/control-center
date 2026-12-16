@@ -245,7 +245,7 @@ export function registerRepoTools(server: McpServer, env: RepoEnv, onEvent?: (te
   });
 
   server.registerTool("repo_read", {
-    description: "Read up to 10 files (or line ranges) in one call. Use start/end to read only the part you need. Set numbers:true to prefix line numbers.",
+    description: "Read up to 10 files in one call; start/end for line ranges; numbers:true adds line numbers.",
     inputSchema: {
       files: z.array(z.object({
         path: z.string().min(1).max(300),
@@ -319,11 +319,11 @@ export function registerRepoTools(server: McpServer, env: RepoEnv, onEvent?: (te
 
   server.registerTool("repo_commit", {
     description:
-      "Change files and commit them in ONE commit. Per file use exactly one of: content (full text), edits (find/replace: old must match once, or all:true), base64 (binary), delete:true, rename_to. Prefer edits for small changes. Fails safely (nothing committed) if any edit does not match.",
+      "Change files in ONE commit. Per file use one of: content, edits (old must match once, or all:true), base64, delete, rename_to. Prefer edits. Nothing is committed if an edit fails.",
     inputSchema: {
       message: z.string().min(1).max(500),
       branch: z.string().max(200).optional().describe("Default dev. main is locked."),
-      create_branch_from: z.string().max(200).optional().describe("Create branch from this ref first if it does not exist"),
+      create_branch_from: z.string().max(200).optional().describe("Create the branch from this ref if missing"),
       changes: z.array(z.object({
         path: z.string().min(1).max(300),
         content: z.string().optional(),
@@ -333,7 +333,7 @@ export function registerRepoTools(server: McpServer, env: RepoEnv, onEvent?: (te
         rename_to: z.string().max(300).optional(),
         executable: z.boolean().optional(),
       })).min(1).max(40),
-      check: z.boolean().optional().describe("true = after committing also run typecheck+build+test and return the result (saves a call)"),
+      check: z.boolean().optional().describe("true = also run check after committing"),
     },
   }, async ({ message, branch, create_branch_from, changes, check }) => {
     try {
@@ -408,7 +408,7 @@ export function registerRepoTools(server: McpServer, env: RepoEnv, onEvent?: (te
 
   server.registerTool("repo_git", {
     description:
-      "Git operations. action: branches | create_branch(name, from) | delete_branch(name) | log(ref, path, n) | show(sha) | diff(base, head) | restore(to, branch: new commit making branch equal to an older commit) | merge(head into base).",
+      "Git: branches | create_branch(name, from) | delete_branch(name) | log(ref, path, n) | show(sha) | diff(base, head) | restore(to, branch: make branch equal to commit to) | merge(head into base).",
     inputSchema: {
       action: z.enum(["branches", "create_branch", "delete_branch", "log", "show", "diff", "restore", "merge"]),
       name: z.string().max(200).optional(),
@@ -492,10 +492,10 @@ export function registerRepoTools(server: McpServer, env: RepoEnv, onEvent?: (te
 
   server.registerTool("run_command", {
     description:
-      "Run bash on a fresh GitHub Ubuntu runner with the repo checked out. setup picks Node 22 and/or Python 3.12. commit_message commits and pushes file changes. Returns job_id; then command_result (wait_seconds).",
+      "Run bash on a fresh GitHub runner with the repo checked out. setup: Node 22 and/or Python 3.12. commit_message commits and pushes changes. Returns job_id for command_result.",
     inputSchema: {
       command: z.string().min(1).max(8000),
-      ref: z.string().max(200).optional().describe("Branch to check out. Default dev. Commits to main are refused."),
+      ref: z.string().max(200).optional().describe("Default dev; commits to main refused."),
       setup: z.enum(["node", "python", "both", "none"]).default("node"),
       commit_message: z.string().max(300).optional(),
       timeout_minutes: z.number().int().min(1).max(60).default(15),

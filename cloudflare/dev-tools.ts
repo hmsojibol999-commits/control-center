@@ -92,7 +92,7 @@ export async function runCheck(env: RepoEnv, ref: string, steps: string[], waitS
 export function registerDevTools(server: McpServer, env: RepoEnv, onEvent?: (text: string) => Promise<void>): void {
   server.registerTool("repo_outline", {
     description:
-      "Cheap overview of files: line numbers of functions, classes, types, exports, tool names and markdown headings. Use it before repo_read so you read only the lines you need.",
+      "Cheap file overview: line numbers of functions, classes, types, exports, tool names, markdown headings. Use before repo_read.",
     inputSchema: {
       paths: z.array(z.string().min(1).max(300)).min(1).max(10),
       ref: z.string().max(200).optional(),
@@ -109,7 +109,7 @@ export function registerDevTools(server: McpServer, env: RepoEnv, onEvent?: (tex
 
   server.registerTool("check", {
     description:
-      "Run typecheck, build and tests on a branch in ONE call (default dev). Waits up to wait_seconds and returns PASS/FAIL per step with only the first error lines. If it is still running it returns a job_id for command_result.",
+      "Typecheck, build and tests on a branch (default dev) in ONE call. Returns PASS/FAIL per step with the first error lines; if still running, a job_id for command_result.",
     inputSchema: {
       ref: z.string().max(200).default("dev"),
       steps: z.array(z.enum(["typecheck", "build", "test"])).min(1).default(["typecheck", "build", "test"]),

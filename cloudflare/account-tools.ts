@@ -152,7 +152,7 @@ export function registerAccountTools(server: McpServer, env: RepoEnv, onEvent?: 
   });
 
   server.registerTool("gh_commit", {
-    description: `Change files in a repository of ${owner} in ONE commit. Each change is either full text content or delete:true for that file. Defaults to the repository's default branch.`,
+    description: `Change files in a repository of ${owner} in ONE commit: content or delete:true per file. Default branch unless branch is set.`,
     inputSchema: {
       repo: repoField,
       message: z.string().min(1).max(500),

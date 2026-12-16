@@ -242,7 +242,7 @@ function buildServer(env: Env, origin: string): McpServer {
       ref: z.string().max(200).optional().describe("Branch for html_path. Default dev."),
       engine_ref: z.string().max(200).optional().describe("Render engine branch. Default main."),
       edits: z.array(z.object({ old: z.string().min(1), new: z.string(), all: z.boolean().optional() })).max(50).optional()
-        .describe("Optional find/replace applied to html_path in memory before rendering (not committed). Save with repo_commit edits."),
+        .describe("In-memory find/replace on html_path before rendering (not committed)."),
     },
   }, async (input) => {
     try {
@@ -301,7 +301,7 @@ function buildServer(env: Env, origin: string): McpServer {
 
   server.registerTool("make_image", {
     description:
-      "Create a square AI picture (Cloudflare Workers AI) for a video. Returns the picture so you can check it, plus an https url to pass in render_html assets. Kept for 7 days. Describe subject, style and background in English; ask for no text. For a cut-out, add 'isolated on a pure white background, no shadow' and pass the asset with cutout:true and a .png name.",
+      "Create a square AI picture (Cloudflare Workers AI). Returns the picture to check plus an https url for render_html assets (kept 7 days). Describe subject, style, background in English; no text. For a cut-out add 'isolated on a pure white background, no shadow' and use cutout:true (.png name) in the asset.",
     inputSchema: {
       prompt: z.string().min(3).max(1500),
       steps: z.number().int().min(1).max(8).default(6),
