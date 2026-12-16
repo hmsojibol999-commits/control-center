@@ -4,7 +4,7 @@
  "goal": "Make the engine able to build ANY kind of video (story, kids, motivational, comedy, explainer, ad, news, English lessons) from just a script plus Claude's brain, with real emotion so the video does not feel robotic. Limit: no direct AI video generation like Sora/Kling; everything else possible. Claude reads the script, decides mood per line (happy, sad, cry, fear, anger, love, humor, suspense) and adds the small details itself.",
  "status": "active",
  "created": "2026-12-15T13:07:17.916Z",
- "updated": "2026-12-16T03:11:09.524Z",
+ "updated": "2026-12-16T03:12:11.356Z",
  "tasks": [
   {
    "id": 1,
@@ -277,7 +277,6 @@
  "next": "Task 35: word timestamps per voice line to feed FX.character/kinetic/subs. First repo_search how VOICE/word times exist already (VOICE.words? render_stages.py, Whisper/forced align, FX.kinetic words param) and extend, do not duplicate. Then checkpoint doing 35 with files.",
  "last_sha": "45db5d8bbdefb3d21027c560b41a029a86250645",
  "log": [
-  "12-15T19:02 auto: commit 5f51e01 to dev: task 30 step 2: examples/diagram-test.html + FX.flow/FX.compare doc line",
   "12-15T19:03 auto: render_html job a26dea03889446fdace5fed1e6e9bfbf (preview)",
   "12-15T19:03 task 30 steps 1-2 committed (6197e46, 5f51e01, check PASS); previews: motion 50a306bb, diagram a26dea03 (1080x1920)",
   "12-15T19:06 auto: commit 9426b98 to dev: WIP: task 31 step 1: scripts/fx-light.js (FX.sparkle, FX.flash) + unit test",
@@ -316,7 +315,8 @@
   "12-16T03:05 task 34: FX.text3d committed 3a9aa78/77bbade; fx tests now in CI 9f1ca80; preview job 6bdce87d running (examples/text3d-test.html)",
   "12-16T03:09 auto: commit 45db5d8 to dev: task 34 step 3: FX.text3d doc line (preview 6bdce87d seen by eye)",
   "12-16T03:10 task 34 done 45db5d8; 35 doing",
-  "12-16T03:11 auto: commit 3738d9a to dev: task 35 step 1: scripts/fx-words.js (FX.words flatten/find/at/time over VOICE wo"
+  "12-16T03:11 auto: commit 3738d9a to dev: task 35 step 1: scripts/fx-words.js (FX.words flatten/find/at/time over VOICE wo",
+  "12-16T03:12 auto: render_html job cca5d4eadd6f43b19204fdf58fb16123 (preview)"
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest, no filler",
