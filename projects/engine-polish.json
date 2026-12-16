@@ -4,7 +4,7 @@
  "goal": "Polish and fully test everything built in engine-emotion-and-range (tasks 1-47) on dev, fix all real bugs, then ship ONCE. Long renders last.",
  "status": "active",
  "created": "2026-12-16T04:30:43.571Z",
- "updated": "2026-12-16T07:38:36.159Z",
+ "updated": "2026-12-16T07:46:48.210Z",
  "tasks": [
   {
    "id": 1,
@@ -107,7 +107,6 @@
  "next": "18: Sajib refreshes connector; then verify emotion styles, mood music, new sfx in a real live render. Then SOUNDS last.",
  "last_sha": "49d643dcf62189a2c2292ea51bcbbe5de7ed1288",
  "log": [
-  "12-16T05:42 GAPS commit 4171c23 (md only). 11 and 14 done with caveats: 30 fps and audio render not re-run here (old project task 44 measured 30/60 fps by ffprobe).",
   "12-16T05:42 auto: run_command 28dbe6f0: python3 - <<'E'",
   "12-16T05:42 GAPS commit 9e729c9 (md only). Task 12: no open real bug left; earlier fixes: storyboard NaN/list crash 1cf5710, lottie last frame 2c67d2a, light-test text b2e9e2b.",
   "12-16T05:43 auto: run_command f3caf018: python3 - <<'E'",
@@ -146,7 +145,8 @@
   "12-16T07:14 auto: render_html job fa9a25e3243643828fe71401d854f4fe (preview)",
   "12-16T07:18 13 done; check PASS; CI dev green on head 49d643d; waiting Sajib yes to ship",
   "12-16T07:38 auto: ship dev -> main 4b98deb",
-  "12-16T07:38 SHIPPED dev to main 4b98deb (Sajib yes). Waiting connector refresh."
+  "12-16T07:38 SHIPPED dev to main 4b98deb (Sajib yes). Waiting connector refresh.",
+  "12-16T07:46 auto: commit 3c32f89 to dev: GAPS: ear tool idea (emotion, naturalness, sfx timing)"
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest",
