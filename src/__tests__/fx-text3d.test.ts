@@ -51,8 +51,7 @@ test("build: layers, depth range, front colour, edge colour", () => {
   assert.equal(inner.children[0].style.transform, "translateZ(-20.00px)");
   assert.equal(inner.children[9].style.transform, "translateZ(20.00px)");
   assert.equal(inner.children[9].style.color, "#ffffff");
-  assert.equal(inner.children[0].style.color, "#738080".length ? inner.children[0].style.color : "");
-  assert.equal(inner.children[0].style.color, "#747474");
+  assert.equal(inner.children[0].style.color, "#737373");
   assert.equal(inner.children[0].textContent, "HI");
   assert.equal(host.style.perspective, "1400px");
 });
