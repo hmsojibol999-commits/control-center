@@ -4,7 +4,7 @@
  "goal": "Add a small on-demand skills library inside the DocuVideo MCP (same on every account): 5 skills that teach Claude only what it cannot know itself (our engine rules, workflow, Bangla, QA, creative craft), read via list_toolbox topic, token-cheap, tested, shipped.",
  "status": "active",
  "created": "2026-12-13T17:31:31.140Z",
- "updated": "2026-12-13T18:29:19.231Z",
+ "updated": "2026-12-16T12:40:10.377Z",
  "tasks": [
   {
    "id": 1,
@@ -89,7 +89,8 @@
   "12-13T18:21 7 skills; motion-design points to motion-styles; commit 623fd1c, main 04dbc75",
   "12-13T18:27 auto: commit f63ba0f to dev: Add reference-breakdown and reference-build skills (match a reference video's cr",
   "12-13T18:29 auto: ship dev -> main e5d8c09",
-  "12-13T18:29 9 skills in cloudflare/skills.ts; commit f63ba0f, main e5d8c09"
+  "12-13T18:29 9 skills in cloudflare/skills.ts; commit f63ba0f, main e5d8c09",
+  "12-16T12:40 auto: commit 55372b3 to dev: engine-final: AGENT_CARD.md + pointer in RULES; status notes in WAITING (tasks 2"
  ],
  "notes": [
   "User Sajib: skills live inside the MCP, not Claude-app skills (switches accounts).",
