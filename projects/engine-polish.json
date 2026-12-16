@@ -4,7 +4,7 @@
  "goal": "Polish and fully test everything built in engine-emotion-and-range (tasks 1-47) on dev, fix all real bugs, then ship ONCE. Long renders last.",
  "status": "active",
  "created": "2026-12-16T04:30:43.571Z",
- "updated": "2026-12-16T04:58:28.993Z",
+ "updated": "2026-12-16T05:00:40.732Z",
  "tasks": [
   {
    "id": 1,
@@ -29,22 +29,22 @@
   {
    "id": 5,
    "title": "Short render: characters, expressions, lip sync + frame check",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 6,
    "title": "Short render: world/environments, weather, camera moves + motion scan",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 7,
    "title": "Short render: typography, motion, diagram, effects, transitions parts",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 8,
    "title": "Short render: Three.js 3D part",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 9,
@@ -100,7 +100,7 @@
  "decisions": [
   "Live connector validates voiceover style enum (old): emotion styles, mood music, new sfx cannot be rendered before ship. Do HTML-side tests first (5-8,10,11,14); ask Sajib about 4/9."
  ],
- "next": "Do tasks 5-8 (preview renders, engine_ref dev, old styles only) using pages in examples/; then 10, 11, 14. Task 4 and 9 (voice emotion, mood music, new sfx) wait for Sajib's choice: ship first, or dispatch render workflow by hand.",
+ "next": "Preview renders (engine_ref dev, old styles) of examples: characters-*, world-test, camera-test, type/motion/diagram/light/cut, three-test/text3d-test; then check_render each; then 10, 11, 14.",
  "last_sha": "ea7bc7f5d96497b7fd06beb4298ac7ed14951579",
  "log": [
   "12-16T04:31 Sajib said shuru 12-16; project active",
@@ -121,7 +121,8 @@
   "12-16T04:48 auto: run_command 408313fb: IMG=ghcr.io/hmsojibol999-commits/docuvideo-render:dev; mkdir -p /tmp/outd; chmod 777 /tmp/outd; dock",
   "12-16T04:55 auto: commit 453a8ac to dev: CI: add Python tests job (12 pure test scripts)",
   "12-16T04:56 auto: commit ea7bc7f to dev: TESTING.md: correct docker command, CI python job, polish task 2 results",
-  "12-16T04:58 12-16: render_html refused style sad/excited (live schema enum = hook teach example calm cta); confirmed"
+  "12-16T04:58 12-16: render_html refused style sad/excited (live schema enum = hook teach example calm cta); confirmed",
+  "12-16T05:00 Sajib said continue 12-16; starting tasks 5-8 preview renders"
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest",
