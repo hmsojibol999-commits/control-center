@@ -16,6 +16,8 @@ Rule for agents: when the user says he will do a project, add its name and one l
 
 - `engine-detail-upgrade` (written 2026-12-15, Sajib will say start/shuru later; plan saved in stage 'planning', NO editing yet). Goal: engine makes more detailed, sharper, character-rich videos. Do it BEFORE the Ep01 remake. Tasks: SVG/Lottie character pack + sharpness test; same-face test for AI images; skills `english-shorts` and `characters`; small gaps (seeded FX.scramble, gl_join 'blocked gsap.js', rembg in image, cartoon asset source); denser frame sheet and motion check; 30 vs 60 fps speed test; update CAPABILITIES/GAPS, check, ship.
 
+- `mcp-gateway` (added 2026-12-16; NEXT after engine-sounds is finished; NOT started). Free Claude allows one custom connector, so DocuVideo calls outside remote MCP servers as a gateway. Idea: 2 tools only (upstream_list, upstream_call), fixed URL allowlist, keys in Cloudflare secrets, long replies trimmed, no OAuth and no local/stdio servers. Order: gateway, Cloudflare Docs test, measure token cost, then Context7, DeepWiki. HyperFrames (Apache 2.0): learn from its code, not as a server. Sajib's wishes: free, open source preferred (Context7 backend and DeepWiki are not fully open), only what runs on GitHub, no Kaggle/GPU, save tokens without losing quality.
+
 ## Note
 
 - Only these two were found in the repo files (checked 2026-12-13). Other projects the user listed elsewhere are not here yet (not verified): he will tell them and an agent adds them.
