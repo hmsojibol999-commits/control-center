@@ -4,7 +4,7 @@
  "goal": "Polish and fully test everything built in engine-emotion-and-range (tasks 1-47) on dev, fix all real bugs, then ship ONCE. Long renders last.",
  "status": "active",
  "created": "2026-12-16T04:30:43.571Z",
- "updated": "2026-12-16T05:47:24.326Z",
+ "updated": "2026-12-16T05:59:33.952Z",
  "tasks": [
   {
    "id": 1,
@@ -105,7 +105,6 @@
  "next": "Task 13 (polish what can be checked without ears), then render tasks 4, 9, 17 (need manual workflow because the live Worker rejects new voice styles/mood music/sfx before ship), then task 16 ship once with his yes, then 18.",
  "last_sha": "8ce66f9e8dc3aff6ff1280cdc0a26b879ad79c7d",
  "log": [
-  "12-16T04:56 auto: commit ea7bc7f to dev: TESTING.md: correct docker command, CI python job, polish task 2 results",
   "12-16T04:58 12-16: render_html refused style sad/excited (live schema enum = hook teach example calm cta); confirmed",
   "12-16T05:00 Sajib said continue 12-16; starting tasks 5-8 preview renders",
   "12-16T05:00 auto: render_html job a6bf3d7506d341fe8de7769ac17ffb12 (preview)",
@@ -144,7 +143,8 @@
   "12-16T05:42 GAPS commit 9e729c9 (md only). Task 12: no open real bug left; earlier fixes: storyboard NaN/list crash 1cf5710, lottie last frame 2c67d2a, light-test text b2e9e2b.",
   "12-16T05:43 auto: run_command f3caf018: python3 - <<'E'",
   "12-16T05:44 Docs commit 8ce66f9 (CAPABILITIES A17, TESTING). Head is md-only: ship would refuse until a repo_commit commit runs CI.",
-  "12-16T05:47 check PASS typecheck/build/test on dev after 8ce66f9."
+  "12-16T05:47 check PASS typecheck/build/test on dev after 8ce66f9.",
+  "12-16T05:59 auto: render_html job 71f810dbc2d74c1e9f0ee3c7358016f9 (preview)"
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest",
