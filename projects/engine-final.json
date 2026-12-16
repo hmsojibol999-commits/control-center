@@ -4,7 +4,7 @@
  "goal": "ONE final merged project. Finish everything half-done or waiting, with no duplicate work: engine-sounds tasks 6-15, engine-foundation, mcp-gateway, engine-detail-upgrade references, Ep01 remake (english-shorts-style-upgrade), plus the GAPS and WEAK_POINTS fixes. Light work first and shipped early; heavy renders last in ONE batch. The agent works by rules without asking Sajib, spends fewer tokens (ready-made plumbing, small tool text, one-command pipelines) and gets better through thinking-boost skills. Plan and details first (FINAL_PLAN.md); no coding until Sajib says start.",
  "status": "active",
  "created": "2026-12-16T10:56:13.310Z",
- "updated": "2026-12-16T16:15:57.962Z",
+ "updated": "2026-12-16T16:16:16.206Z",
  "tasks": [
   {
    "id": 1,
@@ -238,7 +238,6 @@
  "next": "T30: check preview of examples/en-short-ep01-remake.html (safe area y192-1594, people, bubbles, captions y1570); fix, then heavy batch. TEST: render_html preview:true",
  "last_sha": "c75b6602f893697459a85e52880616c32681aa85",
  "log": [
-  "12-16T15:18 T22 verified: check PASS, preview a91722616d3049dab5f4799abd85c0ec shows pow, poof, confetti",
   "12-16T15:23 T23 start: find sources + licences for video-shotcraft, lemo-opuscar; then write skill in own words",
   "12-16T15:23 auto: run_command 1a48ed70: cd /tmp; for r in Vincentwei1021/video-shotcraft lemomo-ai/lemo-opuscar; do n=${r##*/}; git clone -q",
   "12-16T15:25 auto: run_command d561294e: cd /tmp; git clone -q --depth 1 https://github.com/Vincentwei1021/video-shotcraft s; cd s; ls refere",
@@ -277,7 +276,8 @@
   "12-16T16:11 auto: run_command 10ec88a0: set -e",
   "12-16T16:12 T18b 2827e9e SOUND_PRESET flag OFF in render_html + test_sound_preset_wire.py; CI green (Typecheck, Python tests). Now T30 part 1: Ep01 remake HTML.",
   "12-16T16:13 auto: run_command ebd7c18d: set -e",
-  "12-16T16:15 T30: c75b660 HTML verified by reading; starting preview render (1080x1920) of examples/en-short-ep01-remake.html"
+  "12-16T16:15 T30: c75b660 HTML verified by reading; starting preview render (1080x1920) of examples/en-short-ep01-remake.html",
+  "12-16T16:16 auto: render_html job 1d6d58aa8d0d4d97998bb5a85180d18a (preview)"
  ],
  "notes": [
   "PINNED: 'continue project mcp' = project_resume, read NEXT task card MUST-READ list, PROOF block, work non-stop, checkpoint per chunk. 12-16: 'New project MCP' in a new chat was read as continue.",
