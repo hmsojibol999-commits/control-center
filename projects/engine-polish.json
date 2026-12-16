@@ -4,7 +4,7 @@
  "goal": "Polish and fully test everything built in engine-emotion-and-range (tasks 1-47) on dev, fix all real bugs, then ship ONCE. Long renders last.",
  "status": "active",
  "created": "2026-12-16T04:30:43.571Z",
- "updated": "2026-12-16T06:12:05.973Z",
+ "updated": "2026-12-16T06:13:42.945Z",
  "tasks": [
   {
    "id": 1,
@@ -101,9 +101,10 @@
   "Live connector validates voiceover style enum (old): emotion styles, mood music, new sfx cannot be rendered before ship. Do HTML-side tests first (5-8,10,11,14); ask Sajib about 4/9.",
   "Layout scan keeps flagging lone word 'Test': kept on purpose, not a bug.",
   "Order set by Sajib: finish all non-render tasks first, then the render test tasks (4, 9, 17), then ship once.",
-  "Task 13 cannot be finished by me alone: what is left needs eyes and ears. Move on to render tasks 4 and 9."
+  "Task 13 cannot be finished by me alone: what is left needs eyes and ears. Move on to render tasks 4 and 9.",
+  "Sounds work is PAUSED by Sajib (whisper not quieter, sad vs angry pitch, by-ear checks, music level). Finish all other tasks first."
  ],
- "next": "Task 17: acceptance render (30 s emotional story) only with Sajib's yes; also listen test of polish-emotion render. Then 13 review, 16 ship with yes, 18.",
+ "next": "Task 17 acceptance story render (non-sound parts: picture, story, timing), then 13 non-sound polish, 16 final check; ask Sajib once for ship yes. Sounds topic parked.",
  "last_sha": "8ce66f9e8dc3aff6ff1280cdc0a26b879ad79c7d",
  "log": [
   "12-16T05:04 auto: render_html job bc1208193b3843a482062df7f8a25ab6 (preview)",
@@ -149,13 +150,13 @@
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest",
-  "Sajib does not know engine internals: he gives commands, Claude fixes, updates, improves everything; 'sob tmr upor' = decide yourself",
-  "ORDER (Sajib, 12-16): finish ALL non-render tasks first, then render/test tasks (4, 9, 17), THEN ship once. No ship before.",
+  "He gives commands; Claude decides and fixes ('sob tmr upor')",
+  "ORDER: all non-render tasks, then render tests, THEN ship once (ship = ask him first)",
+  "SOUNDS PAUSED (12-16): later project: whisper not quieter by loudness, sad/angry pitch nearly equal, by-ear check, music level, sfx timing, level jumps 0.25-1.25 s. Do not work on it now",
   "Work on dev only; last commit via repo_commit (run_command pushes do not start CI)",
-  "Pages that use VOICE need voiceover lines in render_html previews (from .spec.json)",
-  "Render tasks 4 and 9 cannot run on the live Worker before ship (it rejects emotion voice styles, mood music, new sfx): need a manual workflow dispatch (gh_run_workflow, not tried this session; old note: run_command dispatch had GitHub 500 errors) - decide with Sajib",
-  "ALWAYS pass name engine-polish to project_checkpoint: resuming another project by name makes it the active one",
-  "Old project engine-emotion-and-range: 45/47, tasks 19 and 20 moved to the end of this project"
+  "Pre-ship render route: run_command + docker render image + HTML_PAYLOAD=repo:examples/..json (dev branch only); live Worker rejects new styles/music/sfx before ship",
+  "ALWAYS pass name engine-polish to project_checkpoint (note max 200 chars)",
+  "Old project engine-emotion-and-range: 45/47; tasks 19 and 20 are tasks 17 and 16 here"
  ],
  "plan": "WHAT: test and polish the whole emotion/range upgrade before main. WHY: big project, 'ship' auto-deploys; many parts are NOT verified (sounds, A/V sync, lip sync, mood music, new sfx, duplicate guard, shell and *_live tests, python tests not run by CI). HOW: (1) Audit: list every test file, make sure package.json test lists all (WEAK_POINTS 12-16), run all python/shell tests, fix failures. (2) Short real renders (1-2 min each, run by me): one per new part (voice emotion, characters, world, camera, mood music, ducking, sfx, 3D, QC scans), then analyze_media on each; report only what is measured. (3) Fix bugs found, polish rough parts, one commit each, tests added. (4) Backward compat: old examples still render. (5) Docs true: CAPABILITIES (only tested lines), GAPS, HANDOFF. (6) Make CI cover python tests if cheap. (7) check + code commit so CI runs, then ship ONCE with Sajib's yes. (8) LAST: long renders (acceptance 30 s emotional story = old task 19, other genre) only when Sajib says. Rules: dev only, checkpoint per chunk, not verified stays not verified.",
  "report": "DONE 1-12,14,15 (4 and 9 with caveats). Local dev-image render (edge voice, not Chatterbox, not live Worker): per line median pitch happy 241 Hz, sad 192, angry 193, whisper 178; pace (words/s from timings) happy 2.3, sad 2.2, angry 5.1, whisper 1.75; loudness happy -14.5, sad -16.8, angry -14.7, whisper -16.8 LUFS; mix -16.7 LUFS, true peak -1.5, no silence. Music tense and sfx sigh/gasp rendered; music window 14.3-15.1 s -40.9 LUFS (far below voice), 0-0.4 s silent. NOT VERIFIED: by ear, A/V sync, Chatterbox emotion, whisper is NOT quieter by loudness, 'sad' vs 'angry' pitch nearly equal, sfx timing, level-jump findings at 0.25-1.25 s. LEFT: 13, 16, 17, 18."
