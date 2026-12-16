@@ -101,6 +101,54 @@ def settings(role):
             round(min(2.0, max(0.2, g)), 3), round(min(2.0, max(0.2, w)), 3))
 
 
+def style_fx_on():
+    """STYLE_FX=1: whisper becomes breathy and quieter; sad/tired quieter, angry louder. Off by default."""
+    return os.environ.get("STYLE_FX") == "1"
+
+
+# style -> level change in dB at intensity 1.0 (scaled by the intensity). Starting values, NOT judged by ear.
+STYLE_GAIN_DB = {"whisper": -6.0, "tired": -2.0, "sad": -1.5, "angry": 1.0}
+
+
+def whisperize(samples, rate, seed=7, n_fft=512):
+    """Breathy voice: keep the loudness shape of every frequency band, throw the pitch away (STFT magnitude with
+    random phase, fixed seed). Length and overall loudness (RMS) stay the same. Silence stays silent."""
+    x = np.asarray(samples, dtype=np.float32)
+    hop = n_fft // 4
+    if len(x) < n_fft * 2:
+        return x
+    win = np.hanning(n_fft).astype(np.float32)
+    xp = np.pad(x, (n_fft, n_fft))
+    frames = 1 + (len(xp) - n_fft) // hop
+    idx = np.arange(n_fft)[None, :] + hop * np.arange(frames)[:, None]
+    spec = np.fft.rfft(xp[idx] * win, axis=1)
+    phase = np.random.default_rng(seed).uniform(0, 2 * np.pi, spec.shape)
+    pieces = np.fft.irfft(np.abs(spec) * np.exp(1j * phase), n=n_fft, axis=1) * win
+    out = np.zeros(len(xp), dtype=np.float64)
+    weight = np.zeros(len(xp), dtype=np.float64)
+    for i in range(frames):
+        out[i * hop: i * hop + n_fft] += pieces[i]
+        weight[i * hop: i * hop + n_fft] += win * win
+    out = (out / np.maximum(weight, 1e-6))[n_fft: n_fft + len(x)].astype(np.float32)
+    before, after = float(np.sqrt(np.mean(x * x))), float(np.sqrt(np.mean(out * out)))
+    return out * (before / after) if after > 0 else out
+
+
+def apply_style(samples, rate, role):
+    """Style colour on a finished line (flag STYLE_FX). Off or an unlisted style: the samples come back unchanged."""
+    if not style_fx_on():
+        return samples
+    name, _, power = str(role).lower().partition("@")[0].partition(":")
+    if name not in STYLE_GAIN_DB:
+        return samples
+    try:
+        k = min(1.5, max(0.3, float(power))) if power else 1.0
+    except ValueError:
+        k = 1.0
+    out = whisperize(samples, rate) if name == "whisper" else np.asarray(samples, dtype=np.float32)
+    return np.clip(out * (10 ** (STYLE_GAIN_DB[name] * k / 20)), -1.0, 1.0).astype(np.float32)
+
+
 def estimate_pitch(samples, rate, low=70, high=400):
     """Median pitch (Hz) of the voiced, louder frames, by autocorrelation; None if too little voiced sound."""
     x = np.asarray(samples, dtype=np.float32)
@@ -492,7 +540,7 @@ def _synthesize_uncached(jobs, log=print):
             gap = np.zeros(int(pause * model.sr), dtype=np.float32)
             pieces += [samples, gap]
             offset += length + pause
-        save_wav(path, np.concatenate(pieces[:-1]), model.sr)
+        save_wav(path, apply_style(np.concatenate(pieces[:-1]), model.sr, role), model.sr)
         results.append(words)
         log(f"Voice line {n + 1}/{len(jobs)} ({role}) done")
     notes.insert(0, f"voice time: generate {spent['gen']:.0f}s, listen {spent['listen']:.0f}s, "
@@ -513,6 +561,8 @@ def _cache_key(text, role, rate):
     parts = [CACHE_VERSION, WHISPER_MODEL, TAKES, GOOD_SCORE, PACE, SENTENCE_GAP, settings(role), str(role).lower(), rate, text]
     if stable_seed_on():  # stable takes are cached apart; keys are unchanged while the flag is off
         parts.append("stable-seed")
+    if style_fx_on():  # styled lines are cached apart; keys are unchanged while the flag is off
+        parts.append("style-fx-1")
     blob = json.dumps(parts, sort_keys=True)
     return hashlib.sha256(blob.encode()).hexdigest()[:32]
 
