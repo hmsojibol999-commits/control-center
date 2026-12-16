@@ -4,7 +4,7 @@
  "goal": "ONE final merged project. Finish everything half-done or waiting, with no duplicate work: engine-sounds tasks 6-15, engine-foundation, mcp-gateway, engine-detail-upgrade references, Ep01 remake (english-shorts-style-upgrade), plus the GAPS and WEAK_POINTS fixes. Light work first and shipped early; heavy renders last in ONE batch. The agent works by rules without asking Sajib, spends fewer tokens (ready-made plumbing, small tool text, one-command pipelines) and gets better through thinking-boost skills. Plan and details first (FINAL_PLAN.md); no coding until Sajib says start.",
  "status": "active",
  "created": "2026-12-16T10:56:13.310Z",
- "updated": "2026-12-16T14:24:56.201Z",
+ "updated": "2026-12-16T14:25:39.463Z",
  "tasks": [
   {
    "id": 1,
@@ -228,7 +228,6 @@
  "next": "T39 (H4): dedupe POWERS/CAPABILITIES/AGENT_CARD, no fact lost. READ: AGENT_CARD, POWERS, CAPABILITIES INDEX, HANDOFF_DESIGN. DO: repeats to one home + pointer; decisions carry WHY; add TRAPS.md. TRAP: delete no fact; card <=40 lines; budget.test green. TEST: check. COMMIT: each file at once.",
  "last_sha": "08c5723a7ee1a3403d67a75242a543b84626f5ec",
  "log": [
-  "12-16T13:15 auto: run_command 2f496068: set -e",
   "12-16T13:15 123f5b8 WIP ear_naturalness.py + test; run job 2f49606823cf4082ac04039bb760d5e4 started",
   "12-16T13:17 auto: commit c32425e to dev: engine-final task 10: naturalness ear measured (UTMOS22 MOS), log",
   "12-16T13:17 c32425e task 10 done",
@@ -267,7 +266,8 @@
   "12-16T14:19 Shipped dev 4b50ea7 to main 10bc13b",
   "12-16T14:21 T38: plan = cloudflare/skill-digests.ts (digest per skill), skillsText skill:<n>=digest, :full=body; test added. No code yet.",
   "12-16T14:23 auto: commit 08c5723 to dev: engine-final H3: skill digests (23 long skills), skill:<name> = digest, skill:<n",
-  "12-16T14:24 T38 H3 done 08c5723, check PASS"
+  "12-16T14:24 T38 H3 done 08c5723, check PASS",
+  "12-16T14:25 auto: commit 6531e11 to dev: engine-final H4: TRAPS.md (what breaks what), POWERS repeats point to AGENT_CARD"
  ],
  "notes": [
   "PINNED: 'continue project mcp' = project_resume, read NEXT task card MUST-READ list, PROOF block, work non-stop, checkpoint per chunk. 12-16: 'New project MCP' in a new chat was read as continue.",
