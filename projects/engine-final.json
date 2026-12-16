@@ -4,7 +4,7 @@
  "goal": "ONE final merged project. Finish everything half-done or waiting, with no duplicate work: engine-sounds tasks 6-15, engine-foundation, mcp-gateway, engine-detail-upgrade references, Ep01 remake (english-shorts-style-upgrade), plus the GAPS and WEAK_POINTS fixes. Light work first and shipped early; heavy renders last in ONE batch. The agent works by rules without asking Sajib, spends fewer tokens (ready-made plumbing, small tool text, one-command pipelines) and gets better through thinking-boost skills. Plan and details first (FINAL_PLAN.md); no coding until Sajib says start.",
  "status": "active",
  "created": "2026-12-16T10:56:13.310Z",
- "updated": "2026-12-16T14:40:24.781Z",
+ "updated": "2026-12-16T14:43:08.615Z",
  "tasks": [
   {
    "id": 1,
@@ -230,7 +230,6 @@
  "next": "T20: READ FINAL_PLAN 'Task 19 mini-design'. DO: 1) trim long tool descriptions 2) upstreams.ts + gateway-tools.ts + gateway.test.ts. TRAP: budget.test 20000. TEST: check. COMMIT: cloudflare/, package.json.",
  "last_sha": "3393fc720a9d5abd3be0a2111f21419f4305a4af",
  "log": [
-  "12-16T13:37 auto: commit 3d551df to dev: engine-final task 11: ear_naturalness load_model skips torch.hub fork check (Git",
   "12-16T13:37 auto: run_command 130d26f8: set -e",
   "12-16T13:37 3d551df hub fix; rerun 130d26f8b1614e59b837abb4017afb06",
   "12-16T13:39 auto: commit 4c6f5ea to dev: engine-final task 11: ear report live test, log, weak point + gap lines",
@@ -269,7 +268,8 @@
   "12-16T14:38 auto: commit c376594 to dev: engine-final: AGENT_CARD back under 2600 chars (test green); tidy task 19 design",
   "12-16T14:39 c376594 check PASS (also fixed AGENT_CARD size, broken by 6b9695d which ran no check).",
   "12-16T14:39 auto: run_command 44c5f9fa: echo \"- 12-16: AGENT_CARD edit committed with gh_commit, no check run: budget test stayed red. Run c",
-  "12-16T14:40 Looked at the 6 longest tool defs for T20 trim; nothing edited yet."
+  "12-16T14:40 Looked at the 6 longest tool defs for T20 trim; nothing edited yet.",
+  "12-16T14:43 auto: run_command 8368dbee: node -e '"
  ],
  "notes": [
   "PINNED: 'continue project mcp' = project_resume, read NEXT task card MUST-READ list, PROOF block, work non-stop, checkpoint per chunk. 12-16: 'New project MCP' in a new chat was read as continue.",
