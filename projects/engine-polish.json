@@ -4,7 +4,7 @@
  "goal": "Polish and fully test everything built in engine-emotion-and-range (tasks 1-47) on dev, fix all real bugs, then ship ONCE. Long renders last.",
  "status": "active",
  "created": "2026-12-16T04:30:43.571Z",
- "updated": "2026-12-16T05:18:28.974Z",
+ "updated": "2026-12-16T05:19:35.927Z",
  "tasks": [
   {
    "id": 1,
@@ -138,7 +138,8 @@
   "12-16T05:13 auto: render_html job aaf89102f0594cb68ef2ba24be1f17c8 (preview)",
   "12-16T05:13 auto: render_html job 22e5ba9ac3ca4500a004ecc9d37ca617 (preview)",
   "12-16T05:17 auto: run_command c5fd56ec: set -e",
-  "12-16T05:18 auto: run_command 6c47d8c3: cd scripts"
+  "12-16T05:18 auto: run_command 6c47d8c3: cd scripts",
+  "12-16T05:19 auto: commit 1cf5710 to dev: QC tools: storyboard refuses NaN/inf and no longer crashes on list id/mood/music"
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest",
