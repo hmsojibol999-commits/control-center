@@ -4,7 +4,7 @@
  "goal": "Make the engine's sound professional using only free/open-source tools and our own code: first give Claude a measured 'ear' (emotion, naturalness, timing, level checks with honest accuracy per check), then fix voice, mix, music and sfx, judged by the ear tool and Sajib's A/B listening. Ship once.",
  "status": "active",
  "created": "2026-12-16T08:08:05.149Z",
- "updated": "2026-12-16T08:08:31.550Z",
+ "updated": "2026-12-16T08:08:58.042Z",
  "tasks": [
   {
    "id": 1,
@@ -86,7 +86,8 @@
  "next": "Task 2: write scripts/ear_testset.py (edge lines per emotion with labels json, per-line wav) + run in render image; then task 3 per-line loudness before vs after mix",
  "last_sha": "3c32f89e24479fe571cdd3d2cb095b65909782c6",
  "log": [
-  "12-16T08:08 Task 1 audit done: mix chain in render_html.py mux() lines 364-424; hypothesis whisper flattened by compressor+dynamic loudnorm"
+  "12-16T08:08 Task 1 audit done: mix chain in render_html.py mux() lines 364-424; hypothesis whisper flattened by compressor+dynamic loudnorm",
+  "12-16T08:08 auto: commit a0cf37a to dev: engine-sounds task 2-3: scripts/ear_probe.py (per-style level and pitch, raw vs "
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest",
