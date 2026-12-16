@@ -4,7 +4,7 @@
  "goal": "Make the engine's sound professional using only free/open-source tools and our own code: first give Claude a measured 'ear' (emotion, naturalness, timing, level checks with honest accuracy per check), then fix voice, mix, music and sfx, judged by the ear tool and Sajib's A/B listening. Ship once.",
  "status": "active",
  "created": "2026-12-16T08:08:05.149Z",
- "updated": "2026-12-16T08:17:06.649Z",
+ "updated": "2026-12-16T08:18:31.969Z",
  "tasks": [
   {
    "id": 1,
@@ -14,12 +14,12 @@
   {
    "id": 2,
    "title": "Build labelled voice test set (edge and chatterbox lines per emotion: neutral happy sad angry whisper scared) as a script, kept small",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 3,
    "title": "Ear check: per-line loudness, pitch, pace + short-term LUFS jump detector (DSP) with tests",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": 4,
@@ -83,8 +83,8 @@
   }
  ],
  "decisions": [],
- "next": "Write and run scripts/ear_testset.py (edge labelled lines), then task 3 ear check + tests",
- "last_sha": "a0cf37abfe4cfaeb8c9666f78d0a180f5d393e7e",
+ "next": "Task 4: sfx/music onset timing check (librosa) with tests; explain 0.18 s sfx lag",
+ "last_sha": "eb1c7a80ad2716e209f1413411e85eac6ecc8f13",
  "log": [
   "12-16T08:08 Task 1 audit done: mix chain in render_html.py mux() lines 364-424; hypothesis whisper flattened by compressor+dynamic loudnorm",
   "12-16T08:08 auto: commit a0cf37a to dev: engine-sounds task 2-3: scripts/ear_probe.py (per-style level and pitch, raw vs ",
@@ -99,15 +99,16 @@
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest",
   "He said 'shuru korun' 12-16: non-stop through the task list, only ship needs his yes",
   "Sounds: only free/open-source, own coding, no paid service, no credit card",
-  "Claude cannot hear: build measured ear tools first; report accuracy per check honestly, never fake 90 percent",
-  "Licence warning: Fish S2 and some top models non-commercial; Chatterbox MIT; Bangla open models quality unverified",
-  "Engine-polish finished 18/18, shipped main 4b98deb; live Worker accepts styles, speaker, mood music",
-  "Known sound problems: whisper not quieter, sad/angry pitch equal, music level, wrong sfx lag 0.18 s (may be sound attack), level jumps, live voice lines longer than local (cause unchecked), analyze_media job ed0c6435dedd47df9a532d3a13ffdf7f stuck measuring",
-  "Page window.SFX already plays sfx: do not also pass sfx in render_html (they play twice)",
-  "run_command: fresh runner each time; do render + checks + sheet in ONE command; mount -v $CLAUDE_OUT:/o; avoid commit_message",
+  "Claude cannot hear: measured ear tools first; report accuracy honestly, never fake 90 percent",
+  "Licence: Fish S2 and some top models non-commercial; Chatterbox MIT; Bangla open models unverified",
+  "Task 5: edge styles are only rate/pitch/volume, so not ground truth for emotion; need a human-labelled public set (check licence)",
+  "Page window.SFX already plays sfx: do not also pass sfx in render_html (play twice)",
+  "run_command: fresh runner; render + checks in ONE command; mount -v $CLAUDE_OUT:/o; avoid commit_message",
   "Layout safe area 9:16: bottom y<=1594, top >=192; captions top 1360",
-  "ALWAYS pass name engine-sounds to project_checkpoint (note max 200 chars, each session note max 300)"
+  "Known: live voice lines longer than local (task 10); analyze_media job ed0c6435dedd47df9a532d3a13ffdf7f stuck",
+  "ALWAYS pass name engine-sounds to project_checkpoint",
+  "Approval prompts can time out: Sajib approves when he is there"
  ],
  "plan": "WHAT: sound upgrade after engine-polish (shipped main 4b98deb). WHY: Sajib wants pro sound with no paid service (no ElevenLabs); known problems: whisper not quieter, sad/angry pitch equal, music level, sfx timing (wrong lag 0.18 s), level jumps, Bangla emotion weak. Claude cannot hear, so first build measurable 'ears'. HOW: (A) EARS first: audit existing analyze code; build a small labelled test set (voice lines per emotion); checks in order of reliability: per-line loudness/pitch/pace + short-term LUFS jumps (DSP), sfx/music onset timing vs scene events (librosa), emotion per line (open model e.g. emotion2vec, test install on runner), naturalness score (MOS predictor e.g. UTMOS, test). Each check: measure accuracy on the test set and report it; below 90 percent = labelled UNSURE, never claim 90 without measuring. Run as scripts via run_command first; wire into analyze_media only if the tool-text budget allows (budget.test.ts). (B) FIX with the ears: mix chain in render_html.py (EQ, compressor, de-esser, per-line level match, ducking, -16 LUFS); voice styles (whisper quieter + breathy, sad vs angry distinct); English voice upgrade test (Chatterbox settings, Kaggle GPU candidates, check licences: Fish S2 and some top models are non-commercial); Bangla test (edge bn vs open Bangla fine-tunes on Kaggle, quality unverified); music and sfx (CC0 sources, layering, reverb, timing). (C) Sajib's ears: A/B packs, he picks. Rules: dev only, free only, own coding, checkpoint per chunk, one repo_commit per step, CI must stay green, ship ONCE with his yes, not verified stays not verified. Avoid run_command commit_message (it commits the whole tree); do render+checks in ONE command.",
- "report": "AUDIT (task 1, read from code, nothing run): EXISTING: analyze_media.py (loudness, silences, volume_jumps line 189, clipping, frozen/black), voice_measures.py (YIN pitch, pauses, per-second energy, 'variety' flat check with guessed limits), sound_events.py (YAMNet tags), render_html.py audio_report + sfx sync lines. VOICE: edge styles in voice_edge.py EDGE_EMOTIONS (rate%,pitch Hz,volume%): sad (-18,-12,-15), angry (6,-4,15), whisper (-10,-8,-45), happy (8,12,5), scared (10,14,-5); Chatterbox presets in voice_chatterbox.py (exaggeration,cfg,pace,gap,pause) 'NOT yet judged by ear or measured'. MIX (render_html.py mux lines 364-424): all voice lines amix -> highpass 80 -> acompressor ratio 3 -> loudnorm I=VOICE_LUFS (dynamic) over the WHOLE voice track, then music ducked ratio 6, sfx ratio 3, final loudnorm again. HYPOTHESIS (not tested): compressor + dynamic loudnorm lift quiet lines, so whisper volume -45% and sad -15% get flattened. Pitch of sad vs angry differs only by 8 Hz in edge settings (-12 vs -4): small. Live voice longer than local: cause unknown. NEXT: test the hypothesis by measuring per-line level before and after the mix."
+ "report": "DONE: ear_probe (job 7320ace0, one voice, one sentence): whisper vs neutral raw -4.8 dB, mixed -2.5; sad -1.5 -> -0.9; angry +1.0 -> -0.5. So the mix flattens styles (which filter: not isolated). Sad vs angry pitch 149 vs 157 Hz. ear_testset.py (18 edge lines, run ok). ear_levels.py + test_ear_levels.py pass in render image (job fea732a2). NOT VERIFIED: jump limit 6 LU is a guess; ear_levels not run on a real video; test not in CI (CI python step has no ffmpeg); chatterbox lines not in set."
 }
