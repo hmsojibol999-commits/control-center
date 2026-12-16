@@ -4,7 +4,7 @@
  "goal": "Make the engine able to build ANY kind of video (story, kids, motivational, comedy, explainer, ad, news, English lessons) from just a script plus Claude's brain, with real emotion so the video does not feel robotic. Limit: no direct AI video generation like Sora/Kling; everything else possible. Claude reads the script, decides mood per line (happy, sad, cry, fear, anger, love, humor, suspense) and adds the small details itself.",
  "status": "active",
  "created": "2026-12-15T13:07:17.916Z",
- "updated": "2026-12-16T03:55:16.988Z",
+ "updated": "2026-12-16T03:56:10.183Z",
  "tasks": [
   {
    "id": 1,
@@ -277,7 +277,6 @@
  "next": "Task 41 make-video skill: read cloudflare/skills.ts skill format + SKILL_COUNT in src/__tests__/skills.test.ts and the director/video-workflow skills; add skill 'make-video' (stages understand, plan, assets, voice, build, render, QC, retry max 2; BODY_MAX 2200); bump SKILL_COUNT; check.",
  "last_sha": "b96053a40eab0ca69c48dda456601197dd0bfccb",
  "log": [
-  "12-16T03:09 auto: commit 45db5d8 to dev: task 34 step 3: FX.text3d doc line (preview 6bdce87d seen by eye)",
   "12-16T03:10 task 34 done 45db5d8; 35 doing",
   "12-16T03:11 auto: commit 3738d9a to dev: task 35 step 1: scripts/fx-words.js (FX.words flatten/find/at/time over VOICE wo",
   "12-16T03:12 auto: render_html job cca5d4eadd6f43b19204fdf58fb16123 (preview)",
@@ -316,7 +315,8 @@
   "12-16T03:50 auto: run_command addfc784: python -m py_compile scripts/layout_scan.py scripts/render_html.py && python scripts/test_layout_sca",
   "12-16T03:51 auto: render_html job 48c7c5f83cc84c0b8851e929822cc224 (preview)",
   "12-16T03:54 real preview 48c7c5f8: planted lorem + undefined found, clean line not flagged",
-  "12-16T03:55 auto: commit 688c4ac to dev: task 41 step 1: skill make-video (8 stages, retry max 2) + SKILL_COUNT 23"
+  "12-16T03:55 auto: commit 688c4ac to dev: task 41 step 1: skill make-video (8 stages, retry max 2) + SKILL_COUNT 23",
+  "12-16T03:56 auto: commit 6a5fe81 to dev: task 41 step 2: drop two unverified claims from make-video skill"
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest, no filler",
