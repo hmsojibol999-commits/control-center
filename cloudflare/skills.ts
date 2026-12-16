@@ -281,6 +281,61 @@ RETRY: if a stage fails, fix the cause and rerun that stage only. Maximum 2 retr
 FALLBACK: size, fps or a voice not possible = say so in one line and use the nearest (1080x1920 at 30 fps, edge voice). Never claim a result no tool measured.
 Checkpoint after stage 5 and after stage 7. Not verified: the whole flow end to end (task 19).`,
   },
+  "think-first": {
+    when: "Before any non-trivial change, design or decision in a project.",
+    body: `THINK FIRST.
+1. Say what done means in one line, in terms you can check.
+2. Look for existing work: repo_search the name, read CAPABILITIES section A. Never redo tested work.
+3. Read the real code before changing it. A plan or an old chat is not proof.
+4. Compare the simplest way with one other. Add a new tool, service or dependency only for a named need.
+5. Ask what could break behind the change, and how you would see it.
+6. Free and open only. Money, deleting data, public links, GPU or ship: ask first.
+Act in small steps. Stay inside what was asked; report other problems, do not fix them unasked.`,
+  },
+  "agent-efficiency": {
+    when: "Saving tokens and surviving the usage limit during long work.",
+    body: `AGENT EFFICIENCY.
+Read less: repo_outline and repo_search first, then line ranges. Batch up to 10 files in one repo_read.
+Call less: repo_commit with check:true. Put render, checks and frame sheet in ONE run_command (the runner is fresh each time).
+Wait less: a long render or job is started once; keep the id, do not poll in a loop.
+Survive the limit: checkpoint before a long run and after each meaningful chunk, with exact files, job ids and the next step. Commit code the moment it is written.
+Reply short: answer first, only what the user needs.`,
+  },
+  "weak-points-guard": {
+    when: "Before editing, testing or running a job: guards against mistakes already made here.",
+    body: `GUARDS (from WEAK_POINTS.md; read that file for new lines).
+- Job id: take the full 32-hex id from the reply or actions list. Never pad or invent one.
+- Edit: copy the exact old text from a fresh read; keep the anchor line and newline in the new text; read the diff.
+- Test: after adding a test file, list it in package.json test and see the test count go up.
+- Script: python -m py_compile or bash -n before a real run; check imports first with set -e.
+- Pass rule: measure the baseline before writing it.
+- Page: pass width and height; confirm it has DURATION and seek; check the last item is inside the frame.`,
+  },
+  "debug-verify": {
+    when: "A failure or odd result, or before saying that something works.",
+    body: `DEBUG AND VERIFY.
+Debug: read the whole error and reproduce it. Check what changed (git log, diff). Trace the bad value to where it starts. Compare with a similar thing that works. One cause guess, one small change, test. After 3 failed fixes, question the design.
+Test: for a bug, first write a test that fails for that reason when practical, then fix.
+Verify: run the command that proves the claim, read the output, report exactly that. A partial check proves only that part; compiling is not testing. Not run = say not verified.`,
+  },
+  "script-sound": {
+    when: "Writing a video script or hook, or fixing voice, music, sfx or loudness.",
+    body: `SCRIPT AND SOUND. Numbers are starting points.
+Script: one viewer, one message, one feeling. Setup, but, therefore. Hook in the first 3 s, readable muted. Cut lines the picture already says. About 2.5 words per second, slower for learners. No invented facts or quotes.
+Voice: decide emotion, pace and pause per line first. Spell out numbers and names the voice may misread.
+Sound: the voice is the clock; keep music 8 to 15 dB under it. Align a sound effect by its peak. About -14 LUFS social, -16 long talk, true peak under -1 dBTP, measured on the final file. CC0 or own sound; note the licence.
+analyze_media checks words and levels, not emotion: ask the user to listen.`,
+  },
+  "mcp-tools": {
+    when: "Adding or changing a tool of this MCP server.",
+    body: `MCP TOOLS.
+Add a tool only if it replaces two or more calls. Tool text costs tokens in chats: keep names clear and descriptions short; put long guidance in list_toolbox or a doc. budget.test.ts must stay green.
+Inputs: a zod schema with limits and safe defaults. Outputs: short summary and ids, details on request.
+Errors: say what failed and what to do next.
+Safety: never return or log secrets; keep main locked and destructive actions explicit.
+This server uses @modelcontextprotocol/sdk v1: do not migrate unasked.
+After the change: check, then ship only with the user's yes; he refreshes the connector.`,
+  },
 };
 
 function index(): string {
