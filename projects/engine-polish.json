@@ -4,7 +4,7 @@
  "goal": "Polish and fully test everything built in engine-emotion-and-range (tasks 1-47) on dev, fix all real bugs, then ship ONCE. Long renders last.",
  "status": "active",
  "created": "2026-12-16T04:30:43.571Z",
- "updated": "2026-12-16T05:24:19.134Z",
+ "updated": "2026-12-16T05:24:41.063Z",
  "tasks": [
   {
    "id": 1,
@@ -103,7 +103,6 @@
  "next": "Task 11 rest: retry limit + fps/size fallback exist only as skill text (cloudflare/skills.ts 280-281), no code to test. Decide: add GAPS.md line, then move to task 14.",
  "last_sha": "1cf5710d9e11a10faef802b5a3febe0965d1dd4b",
  "log": [
-  "12-16T04:33 auto: commit 921fe80 to dev: GAPS: correct ship/CI note (cause unsure, not docs-only)",
   "12-16T04:33 auto: run_command 6290dbd9: pip install -q numpy playwright pyyaml 2>&1 | tail -1; for f in scripts/test_*.py; do case $f in *_l",
   "12-16T04:34 auto: run_command 5a1aae6f: pip install -q pillow numpy 2>&1 | tail -1; for f in scripts/test_capcut.py scripts/test_fill.py; do",
   "12-16T04:34 auto: run_command f77008e9: IMG=ghcr.io/hmsojibol999-commits/docuvideo-render:dev; docker pull -q $IMG >/dev/null 2>&1; for f in",
@@ -142,7 +141,8 @@
   "12-16T05:22 Task 10 verified: 4 QC test files print ALL PASS (layout_scan, script_check, asset_manifest, storyboard), run on fresh runner. Only the 4 test files ran; good+bad inputs both covered by test names.",
   "12-16T05:23 Task 11: duplicate guard has unit tests (src/__tests__/job-guard.test.ts), check test = PASS on dev. Retry limit and fps fallback are prompt text only.",
   "12-16T05:24 auto: render_html job ac16f3a1f89643218d36c3af1d3fa251 (preview)",
-  "12-16T05:24 auto: render_html job 12fdab75b7d441ed939048bbd2166522 (preview)"
+  "12-16T05:24 auto: render_html job 12fdab75b7d441ed939048bbd2166522 (preview)",
+  "12-16T05:24 auto: render_html job 6de53bfb2d5b403bb1947089218db57e (preview)"
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest",
