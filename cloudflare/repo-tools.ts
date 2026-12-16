@@ -595,7 +595,7 @@ export function registerRepoTools(server: McpServer, env: RepoEnv, onEvent?: (te
       if (rerun) { await gh(env, `/actions/runs/${id}/rerun-failed-jobs`, { method: "POST" }); return ok(`Re-run requested for ${id}`); }
       const r = await ghJson<Run>(env, `/actions/runs/${id}`);
       if (r.status !== "completed") {
-        const { jobs } = await ghJson<{ jobs: Array<JobT & { status: string; steps?: Array<{ name: string; status: string; conclusion: string | null; started_at?: string | null; completed_at?: string | null }> }> }>(env, `/actions/runs/${id}/jobs?per_page=30`);
+        const { jobs } = await ghJson<{ jobs: Array<{ name: string; status: string; started_at?: string | null; completed_at?: string | null; steps?: Array<{ name: string; status: string; conclusion: string | null; started_at?: string | null; completed_at?: string | null }> }> }>(env, `/actions/runs/${id}/jobs?per_page=30`);
         const mark = (s: { status: string; conclusion: string | null }) => (s.status === "completed" ? (s.conclusion === "success" ? "done" : s.conclusion ?? "done") : s.status === "in_progress" ? "RUNNING" : "waiting");
         return ok(`${r.name}: ${r.status} (${r.head_branch ?? ""}) started ${r.created_at.slice(5, 16)}\n${runTimes(r, jobs)}\n${jobs.map((j) => `## ${j.name} ${j.status}\n${(j.steps ?? []).map((s) => `${mark(s)}: ${s.name}`).join("\n")}`).join("\n")}`);
       }
