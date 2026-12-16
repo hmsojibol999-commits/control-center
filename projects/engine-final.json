@@ -4,7 +4,7 @@
  "goal": "ONE final merged project. Finish everything half-done or waiting, with no duplicate work: engine-sounds tasks 6-15, engine-foundation, mcp-gateway, engine-detail-upgrade references, Ep01 remake (english-shorts-style-upgrade), plus the GAPS and WEAK_POINTS fixes. Light work first and shipped early; heavy renders last in ONE batch. The agent works by rules without asking Sajib, spends fewer tokens (ready-made plumbing, small tool text, one-command pipelines) and gets better through thinking-boost skills. Plan and details first (FINAL_PLAN.md); no coding until Sajib says start.",
  "status": "active",
  "created": "2026-12-16T10:56:13.310Z",
- "updated": "2026-12-16T14:06:04.002Z",
+ "updated": "2026-12-16T14:07:05.637Z",
  "tasks": [
   {
    "id": 1,
@@ -200,7 +200,6 @@
  "next": "Task 15: mix chain in scripts/render_html.py mux() (~l.380-424), flag MIX_V2 OFF: highpass, EQ, compressor, deesser, level match, keep ducking, -16 LUFS. repo_search 'def mux|loudnorm' first; audio-only before/after numbers; unit test; preflight.",
  "last_sha": "801a47af482fdf1698e2ba9de02701a8a7159465",
  "log": [
-  "12-16T12:56 auto: commit 55da3d0 to dev: preflight: fix doubled .test in message",
   "12-16T12:56 auto: run_command 0f4e41e9: set -e",
   "12-16T12:56 auto: commit 532a57b to dev: engine-final tasks 4-5: run preflight test in CI; card says use preflight",
   "12-16T13:02 auto: commit 12d7910 to dev: engine-final task 6: list_toolbox returns small parts; topic 'all' gives the ful",
@@ -239,7 +238,8 @@
   "12-16T14:01 task 14 start: new scripts/release_notes.py + test_release_notes.py, hook in render_stages.stage_final and render_html.main, CI list; flags REPORT_V2, MEDIA_CHECK (off)",
   "12-16T14:02 auto: commit 801a47a to dev: engine-final task 14: release_notes.py (engine sha + HTML ref, media CHECK line)",
   "12-16T14:03 auto: run_command 227a36fe: set -e; pip install -q numpy pyyaml pillow playwright; python3 scripts/preflight.py scripts/release_",
-  "12-16T14:06 auto: commit d333464 to dev: engine-final task 15: MIX_V2 voice chain (per-line level match, EQ, de-esser), f"
+  "12-16T14:06 auto: commit d333464 to dev: engine-final task 15: MIX_V2 voice chain (per-line level match, EQ, de-esser), f",
+  "12-16T14:07 auto: run_command 3398fa26: set -e"
  ],
  "notes": [
   "PINNED COMMAND: 'continue project mcp (check skill)' = project_resume, list_toolbox topic skills (+ dev skills think-first, agent-efficiency, weak-points-guard in cloudflare/skills.ts), follow NEXT, work non-stop",
