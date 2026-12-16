@@ -4,7 +4,7 @@
  "goal": "Make the engine able to build ANY kind of video (story, kids, motivational, comedy, explainer, ad, news, English lessons) from just a script plus Claude's brain, with real emotion so the video does not feel robotic. Limit: no direct AI video generation like Sora/Kling; everything else possible. Claude reads the script, decides mood per line (happy, sad, cry, fear, anger, love, humor, suspense) and adds the small details itself.",
  "status": "active",
  "created": "2026-12-15T13:07:17.916Z",
- "updated": "2026-12-16T04:03:40.034Z",
+ "updated": "2026-12-16T04:04:10.485Z",
  "tasks": [
   {
    "id": 1,
@@ -277,7 +277,6 @@
  "next": "Task 42 job safety: repo_search src/ and cloudflare/ for existing duplicate guard (cache.ts hash, render_html tag at scripts/render_html.py:623), retry limits, fps/size fallback; add only what is missing + unit test; honest fallback report line.",
  "last_sha": "6a5fe817801f6bbc40264945fb527f32ec79f484",
  "log": [
-  "12-16T03:16 task 35 done; 36 doing",
   "12-16T03:17 auto: commit cf2e907 to dev: task 36 step 1: 6 code-made sounds (slide_whistle sad_trombone bonk slap birds t",
   "12-16T03:18 auto: run_command 58e203b0: pip install numpy >/dev/null 2>&1; python scripts/test_sfx_comedy.py 2>&1 | tail -70; python scripts",
   "12-16T03:19 task 36 done cf2e907; 37 doing",
@@ -316,7 +315,8 @@
   "12-16T03:59 auto: commit 8910378 to dev: task 42 step 2: render_html returns the running job_id for an identical request",
   "12-16T04:00 auto: run_command 2c226e17: npm ci >/dev/null 2>&1; npm run build >/dev/null 2>&1; node --test dist/__tests__/job-guard.test.js ",
   "12-16T04:03 auto: commit ec2f1d3 to dev: task 42 step 3: render report states real output size and fps (says when draft l",
-  "12-16T04:03 auto: run_command 8a0a5ca2: python3 -m py_compile scripts/render_html.py && echo COMPILE_OK; grep -n -A3 'report = \\[f\"duration'"
+  "12-16T04:03 auto: run_command 8a0a5ca2: python3 -m py_compile scripts/render_html.py && echo COMPILE_OK; grep -n -A3 'report = \\[f\"duration'",
+  "12-16T04:04 auto: render_html job a02b20cd7d8644c3bc34445307a5dc64 (preview)"
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest, no filler",
