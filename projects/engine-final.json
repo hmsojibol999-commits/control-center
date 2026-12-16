@@ -4,7 +4,7 @@
  "goal": "ONE final merged project. Finish everything half-done or waiting, with no duplicate work: engine-sounds tasks 6-15, engine-foundation, mcp-gateway, engine-detail-upgrade references, Ep01 remake (english-shorts-style-upgrade), plus the GAPS and WEAK_POINTS fixes. Light work first and shipped early; heavy renders last in ONE batch. The agent works by rules without asking Sajib, spends fewer tokens (ready-made plumbing, small tool text, one-command pipelines) and gets better through thinking-boost skills. Plan and details first (FINAL_PLAN.md); no coding until Sajib says start.",
  "status": "active",
  "created": "2026-12-16T10:56:13.310Z",
- "updated": "2026-12-16T14:18:33.645Z",
+ "updated": "2026-12-16T14:19:15.677Z",
  "tasks": [
   {
    "id": 1,
@@ -226,7 +226,6 @@
  "next": "T38 (H3): skill digests. READ: cloudflare/skills.ts (repo_outline, then ranges), HANDOFF_DESIGN.md. DO: digest (10-15 lines) per skill in list_toolbox, full via 'skill:<name>:full'; keep full text. TRAP: Worker change needs ship+refresh; keep budget.test green. TEST: check. COMMIT: skills.ts.",
  "last_sha": "4b50ea712582d86a5ba9486a9a390bcb5ae05120",
  "log": [
-  "12-16T13:08 auto: commit b67fef0 to dev: engine-final task 7: CAPABILITIES.md index (area -> section)",
   "12-16T13:12 Session start: resumed, task 10 doing",
   "12-16T13:13 Pinned command; skills checked; UTMOS licence MIT",
   "12-16T13:13 auto: commit eccc8e9 to dev: pin command 'continue project mcp' in AGENT_CARD and PROFILE",
@@ -265,7 +264,8 @@
   "12-16T14:16 H1 done: HANDOFF_DESIGN.md 6afc791, check PASS",
   "12-16T14:16 auto: commit 9d8c2c2 to dev: engine-final H2: AGENT_CARD layered loading, proof-before-code, task-card format",
   "12-16T14:17 auto: commit 4b50ea7 to dev: engine-final H2: keep facts moved out of session notes in HANDOFF_DESIGN.md",
-  "12-16T14:18 H2 done: AGENT_CARD 9d8c2c2, facts moved 4b50ea7"
+  "12-16T14:18 H2 done: AGENT_CARD 9d8c2c2, facts moved 4b50ea7",
+  "12-16T14:19 auto: ship dev -> main 10bc13b"
  ],
  "notes": [
   "PINNED: 'continue project mcp' = project_resume, read NEXT task card MUST-READ list, PROOF block, work non-stop, checkpoint per chunk",
