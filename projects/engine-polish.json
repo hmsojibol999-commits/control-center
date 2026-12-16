@@ -4,7 +4,7 @@
  "goal": "Polish and fully test everything built in engine-emotion-and-range (tasks 1-47) on dev, fix all real bugs, then ship ONCE. Long renders last.",
  "status": "active",
  "created": "2026-12-16T04:30:43.571Z",
- "updated": "2026-12-16T05:00:58.306Z",
+ "updated": "2026-12-16T05:04:29.535Z",
  "tasks": [
   {
    "id": 1,
@@ -125,7 +125,8 @@
   "12-16T05:00 Sajib said continue 12-16; starting tasks 5-8 preview renders",
   "12-16T05:00 auto: render_html job a6bf3d7506d341fe8de7769ac17ffb12 (preview)",
   "12-16T05:00 auto: render_html job 9786505fb57c428fa6270608e6ac6e0f (preview)",
-  "12-16T05:00 auto: render_html job 297e97f183894191b0cffc89bd14c1e1 (preview)"
+  "12-16T05:00 auto: render_html job 297e97f183894191b0cffc89bd14c1e1 (preview)",
+  "12-16T05:04 auto: render_html job 9d47de4f2e4f46a98042da02de314fae (preview)"
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest",
