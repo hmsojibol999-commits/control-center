@@ -4,7 +4,7 @@
  "goal": "ONE final merged project. Finish everything half-done or waiting, with no duplicate work: engine-sounds tasks 6-15, engine-foundation, mcp-gateway, engine-detail-upgrade references, Ep01 remake (english-shorts-style-upgrade), plus the GAPS and WEAK_POINTS fixes. Light work first and shipped early; heavy renders last in ONE batch. The agent works by rules without asking Sajib, spends fewer tokens (ready-made plumbing, small tool text, one-command pipelines) and gets better through thinking-boost skills. Plan and details first (FINAL_PLAN.md); no coding until Sajib says start.",
  "status": "active",
  "created": "2026-12-16T10:56:13.310Z",
- "updated": "2026-12-16T14:15:13.028Z",
+ "updated": "2026-12-16T14:16:00.129Z",
  "tasks": [
   {
    "id": 1,
@@ -184,12 +184,12 @@
   {
    "id": 36,
    "title": "H1 Measure token cost: project_resume sections + each skill + AGENT_CARD size (chars); write table to HANDOFF_DESIGN.md",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": 37,
    "title": "H2 Layer0 card (1 page: who, project, last result, NEXT, guards) + task-card format in NEXT with mandatory read-list (skills, files+lines, traps)",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 38,
@@ -223,10 +223,9 @@
   "Task 14: flags REPORT_V2 / MEDIA_CHECK (env =1), OFF default. Check runs in final step (report.txt = release notes). Workflow env NOT wired yet: add to render-html-sharded.yml in task 32.",
   "Sajib 12-16: keep Sonnet, NO quality cut. Method: layered loading (L0 card, L1 task card with mandatory read-list, L2 full docs), skill digest+full, WHY in decisions, TRAPS.md, proof-before-code, cold-start test. Do H1-H5 before more engine code."
  ],
- "next": "H1: measure sizes (project_resume sections, skills, AGENT_CARD), write table to HANDOFF_DESIGN.md on dev; then H2-H5. Task 15 code d333464 on dev (flag OFF); its audio test job d94f60f0e1d04c97a21bffdc8129960d was interrupted, NOT verified. No engine code until H1-H5 done.",
- "last_sha": "d3334646fbe50cc2b1322fbe0bfa0a457da25638",
+ "next": "T37 (H2): shrink L0. READ: HANDOFF_DESIGN.md. DO: rewrite AGENT_CARD.md L0 (<=2500 chars: pointer to task-card format, proof-before-code rule); next checkpoint use plan<=800 chars, notes<=10 lines, report<=600. TRAP: keep every pinned rule. TEST: check. COMMIT: AGENT_CARD.md.",
+ "last_sha": "6afc791a68c97f07211b976f6b7e84e284983657",
  "log": [
-  "12-16T13:04 auto: commit a85c46d to dev: list_toolbox: topic description fits the budget",
   "12-16T13:05 auto: run_command f3309c03: set -e",
   "12-16T13:06 auto: run_command 7355dea7: set -e",
   "12-16T13:07 Task 6 size: full guide 19391 chars -> default 2152 (job 7355dea7de86408d89cf3a48299dfc65); CI green on a85c46d",
@@ -265,7 +264,8 @@
   "12-16T14:07 auto: run_command d94f60f0: set -e",
   "12-16T14:14 Task 15 code d333464 committed, test not verified; H1-H5 added",
   "12-16T14:14 auto: run_command d38c1664: set -e",
-  "12-16T14:15 auto: commit 6afc791 to dev: engine-final H1: measure handoff token cost, HANDOFF_DESIGN.md (layered loading "
+  "12-16T14:15 auto: commit 6afc791 to dev: engine-final H1: measure handoff token cost, HANDOFF_DESIGN.md (layered loading ",
+  "12-16T14:16 H1 done: HANDOFF_DESIGN.md 6afc791, check PASS"
  ],
  "notes": [
   "PINNED COMMAND: 'continue project mcp' = project_resume, read NEXT task card + its mandatory read-list (only the skills it names), work non-stop, checkpoint per chunk",
