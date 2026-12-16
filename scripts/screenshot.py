@@ -10,6 +10,8 @@ from urllib.parse import quote
 
 from playwright.sync_api import sync_playwright
 
+import shot_voice
+
 MAX_HEIGHT = 6000
 GL_ARGS = ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"]
 
@@ -47,6 +49,27 @@ def main():
     with sync_playwright() as p:
         browser = p.chromium.launch(args=GL_ARGS)
         page = browser.new_page(viewport={"width": width, "height": height})
+        voice_note = None
+        if spec.get("path"):
+            html = page_file.read_text(encoding="utf-8", errors="replace")
+            if shot_voice.is_video_page(html):
+                voice_note = shot_voice.NOTE
+                lib_files = shot_voice.libs()
+                origin = url[: url.index("/", 8) + 1]
+                body = shot_voice.inject(html, origin, gsap="lib/gsap.js" in lib_files)
+
+                def handle(route):
+                    req = route.request.url.split("#")[0]
+                    if req == url:
+                        route.fulfill(body=body, content_type="text/html; charset=utf-8")
+                        return
+                    name = req[len(origin):].split("?")[0]
+                    if req.startswith(origin) and name in lib_files:
+                        route.fulfill(path=str(lib_files[name]), content_type="application/javascript")
+                    else:
+                        route.continue_()
+
+                page.route("**/*", handle)
         page.on("console", lambda m: problems.append(f"console.{m.type}: {m.text}") if m.type in ("error", "warning") else None)
         page.on("pageerror", lambda e: problems.append(f"page error: {e}"))
         page.on("requestfailed", lambda r: problems.append(f"request failed: {r.url}"))
@@ -61,6 +84,8 @@ def main():
             options.update(full_page=True, clip={"x": 0, "y": 0, "width": width, "height": min(max(total, height), MAX_HEIGHT)})
         page.screenshot(**options)
         lines = [f"status={response.status if response else '?'} size={width}x{height} full_page={full} title={page.title()[:120]}"]
+        if voice_note:
+            lines.append(voice_note)
         lines += [line[:300] for line in problems[:20]] or ["no console errors"]
         browser.close()
     (out / "report.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
