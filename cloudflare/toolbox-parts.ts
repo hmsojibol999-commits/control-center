@@ -1,5 +1,5 @@
 // Splits TOOLBOX_DOC (kept as one string) into parts, so list_toolbox does not send everything every time.
-// Each cut starts a segment at its marker; segments with the same name are joined.
+// Each cut starts a segment at its marker; segments with the same name are joined. Default = core + rules + index.
 const CUTS: Array<[part: string, marker: string]> = [
   ["core", "HTML page contract"],
   ["api", "FX.p(t,at,dur,ease)"],

@@ -283,7 +283,7 @@ function buildServer(env: Env, origin: string): McpServer {
 
   server.registerTool("list_toolbox", {
     description: "How to write HTML for render_html: voice timings, motion helpers, sound effects, images. Read once before writing a video.",
-    inputSchema: { topic: z.string().optional().describe("none = rules + part list; libs; skills") },
+    inputSchema: { topic: z.string().optional().describe("empty = rules, part list; libs; skills") },
   }, async ({ topic }) => ({ content: [{ type: "text" as const, text: skillsText(topic) ?? (topic === "libs" ? LIBS_DOC : toolboxText(TOOLBOX_DOC, topic)) }] }));
 
   server.registerTool("get_html_prompt", {
