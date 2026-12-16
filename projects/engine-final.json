@@ -4,7 +4,7 @@
  "goal": "ONE final merged project. Finish everything half-done or waiting, with no duplicate work: engine-sounds tasks 6-15, engine-foundation, mcp-gateway, engine-detail-upgrade references, Ep01 remake (english-shorts-style-upgrade), plus the GAPS and WEAK_POINTS fixes. Light work first and shipped early; heavy renders last in ONE batch. The agent works by rules without asking Sajib, spends fewer tokens (ready-made plumbing, small tool text, one-command pipelines) and gets better through thinking-boost skills. Plan and details first (FINAL_PLAN.md); no coding until Sajib says start.",
  "status": "active",
  "created": "2026-12-16T10:56:13.310Z",
- "updated": "2026-12-16T15:58:04.519Z",
+ "updated": "2026-12-16T15:58:18.054Z",
  "tasks": [
   {
    "id": 1,
@@ -144,7 +144,7 @@
   {
    "id": 28,
    "title": "S5 Screenshot test for pages that need VOICE; phone-file path only if cheap (later-upload-and-web-testing)",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 29,
@@ -230,10 +230,11 @@
   "T23: skills camera-shots + shot-review from video-shotcraft (Apache-2.0) only. WHY: lemo-opuscar docs are CC BY-NC 4.0, so nothing taken from them. Commit 1909f75, check PASS, not shipped.",
   "T17: fix is flag STABLE_SEED (OFF), 4172301. WHY: seed/pause depended on shard+cache position; default output unchanged. That it explains 'longer' is not verified; add to task 32 workflow env.",
   "T26: new pure helper src/run-times.ts, tool description NOT changed. WHY: tool text is paid in every chat (budget 20000, 12 free); times appear only in the reply of 'actions' with a run id.",
-  "T27: option B, no code. WHY: render already stores summary+frames of its result in the private draft; option A (ai_edge_litert) = image rebuild, not quick. analyze_media stays job_id/url only."
+  "T27: option B, no code. WHY: render already stores summary+frames of its result in the private draft; option A (ai_edge_litert) = image rebuild, not quick. analyze_media stays job_id/url only.",
+  "T28: stub VOICE injected only for repo-path video pages (is_video_page); WHY: real timing needs a render, screenshot only checks layout/motion; normal sites unchanged."
  ],
- "next": "T28: finish wiring shot_voice into screenshot.py; run preflight + test_shot_voice.py; list test; mark done; then T29.",
- "last_sha": "daa3f94b8eafcbcf160d31d729b6bdfe5f087a4c",
+ "next": "T29: HEAVY plan: list every render (T15 audio rerun d94f60f0, T16/18, T30 Ep01, T31 A/B, T32 proof + STABLE_SEED env), checkpoint, ONE batch. READ: FINAL_PLAN.md '## STAGE S6', HANDOFF_DESIGN.md 'Task order'. Light T16/T18 code (flags OFF) may come first.",
+ "last_sha": "79d5f382a4d0e37a29e4be98bc38b91486d6d155",
  "log": [
   "12-16T14:52 auto: run_command f13d1b56: set -e",
   "12-16T14:53 auto: run_command e1b77a5a: set -e",
@@ -279,14 +280,14 @@
  "notes": [
   "PINNED: 'continue project mcp' = project_resume, read NEXT task card MUST-READ list, PROOF block, work non-stop, checkpoint per chunk. 12-16: 'New project MCP' in a new chat was read as continue.",
   "Sajib: Bangla, short, simple, friendly, honest; never invent; 'not verified'/'unsure'. QUALITY never lower; keep Sonnet; no fact deleted, only loaded later",
-  "Doing H4 (dedupe + WHY + TRAPS.md) then H5 cold-start test BEFORE engine code. See HANDOFF_DESIGN.md",
-  "H3 done 08c5723: digests in skill-digests.ts, skill:<n>:full = full text. Not shipped (needs Sajib yes + connector refresh)",
-  "Facts (licences, safe area, order, ship rule, needs Sajib) are in HANDOFF_DESIGN.md 'Facts moved out of session notes'",
+  "H1-H5 done; HANDOFF_DESIGN.md holds facts moved out of notes (licences, safe area, order, ship rule)",
   "Limit can end any time: checkpoint before each task, commit each file at once, NEXT = exact file+step",
   "Task 15 MIX_V2 committed d333464 (flag OFF); audio test job d94f60f0e1d04c97a21bffdc8129960d interrupted, NOT verified; rerun test only, do not redo code",
   "No questions: take default, record decision. Stop only for money, deleting user data, public links, GPU/paid",
-  "Ship: none until all work complete (tasks 9/25 blocked); Bangla voice postponed (do not bring up)"
+  "Ship: none until all work complete (tasks 9/25 blocked); Bangla voice postponed (do not bring up)",
+  "T28 done: screenshot stub voice wired; not shipped; phone-file path stays in project later-upload-and-web-testing",
+  "T17 STABLE_SEED flag must go into task 32 workflow env"
  ],
  "plan": "engine-final: ONE final merged project (engine-sounds 6-15, foundation, mcp-gateway, detail refs, Ep01 remake, GAPS/WEAK_POINTS fixes). Full plan: FINAL_PLAN.md on dev; read ONLY the stage in NEXT (repo_search '^## STAGE'). Handoff design: HANDOFF_DESIGN.md (layers, proof-before-code, task card, facts moved from notes). Order: light first, HEAVY renders last in ONE batch; render-touching code OFF by default. Now: H1-H5 handoff/token work BEFORE engine code (tasks 36-40), then 15-35. Quality never lowered (Sajib).",
- "report": "Done 27/40. T27 done b64c257: option B (no code). Render result already has summary+frames in the private draft; analyze_media still job_id/url only; no sound tags, no words of the result. Skill video-editing +1 line, BODY_MAX 2400, GAPS 12-14 done. check PASS. NOT verified: live (needs ship + connector refresh). T20-24, T26, T27 not shipped. Task 15 audio test still NOT verified (HEAVY batch)."
+ "report": "Done 28/40. T28 done 79d5f38: screenshot.py injects stub VOICE + toolbox for repo video pages (4486dfd), test_shot_voice listed in CI (61397be), check PASS, preflight OK. Verified on a runner: VOICE page opens with no console errors, plain page unchanged, report carries stub note. NOT verified: real screenshot tool path (needs ship + connector refresh); image not viewed. T15 audio test NOT verified. T20-28 not shipped."
 }
