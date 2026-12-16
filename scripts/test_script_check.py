@@ -26,6 +26,7 @@ check("one word short of 10 still covered (>=80%)", c["missing"] == [])
 c = coverage("The quick brown fox jumps over the lazy dog today.", "The quick brown fox")
 check("half the sentence = missing", len(c["missing"]) == 1)
 check("empty script: 0 total", coverage("", "x")["total"] == 0)
+check("None script/spoken: 0 total, no crash", coverage(None, None, None)["total"] == 0)
 check("Bangla sentence covered", coverage("\u0986\u09ae\u09bf \u09ad\u09be\u09b2\u09cb \u0986\u099b\u09bf\u0964", "\u0986\u09ae\u09bf \u09ad\u09be\u09b2\u09cb \u0986\u099b\u09bf")["missing"] == [])
 
 ph = dict(placeholders(["Lorem ipsum dolor", "Score: undefined", "NaN%", "Hello {{name}}", "TODO fix", "test", "[object Object]", "Fine title", "The latest news", "A nullable value"]))

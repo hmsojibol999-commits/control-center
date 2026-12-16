@@ -27,6 +27,7 @@ def sentences(script):
 
 
 def coverage(script, spoken="", shown=""):
+    script, spoken, shown = script or "", spoken or "", shown or ""
     pool = set(words(spoken)) | set(words(shown))
     spoken_set = set(words(spoken))
     missing, total, spoken_only = [], 0, 0

@@ -67,6 +67,14 @@ case("too long scene warns", lambda d: (d.update(duration=30), d["scenes"][2].up
 case("three same transitions warn", lambda d: [s.update(transition="fade") for s in d["scenes"]], None, "in a row")
 case("two peaks too close warn", set_scene(0, peak=True), None, "two peaks")
 case("order does not matter (sorted)", lambda d: d["scenes"].reverse())
+case("NaN start refused", set_scene(0, start=float("nan")), "must be numbers")
+case("NaN end refused", set_scene(0, end=float("nan")), "must be numbers")
+case("NaN duration refused", lambda d: d.update(duration=float("nan")), "duration must be")
+case("infinite duration refused", lambda d: d.update(duration=float("inf")), "duration must be")
+case("infinite end refused", set_scene(2, end=float("inf")), "must be numbers")
+case("id is a list: error, no crash", set_scene(0, id=[1]), "id must be")
+case("mood is a list: error, no crash", set_scene(0, mood=["sad"]), "unknown mood")
+case("music is a list: error, no crash", set_scene(0, music=["sad"]), "unknown music")
 
 if fails:
     print(f"{len(fails)} FAILED: {fails}")

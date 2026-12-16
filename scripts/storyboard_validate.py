@@ -12,6 +12,7 @@ Format (JSON):
 Only id, start, end, mood and (voice or text) are required.
 """
 import json
+import math
 import sys
 
 MOODS = {
@@ -26,7 +27,7 @@ PEAK_WINDOW = 10.0  # at most one peak per this many seconds
 
 
 def _num(v):
-    return isinstance(v, (int, float)) and not isinstance(v, bool)
+    return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
 
 
 def validate(data):
@@ -52,6 +53,9 @@ def validate(data):
         sid = s.get("id")
         if sid is None:
             errors.append(f"{tag}: id missing")
+        elif not isinstance(sid, (int, str)) or isinstance(sid, bool):
+            errors.append(f"{tag}: id must be a number or text")
+            sid = None
         elif sid in seen_ids:
             errors.append(f"{tag}: duplicate id {sid}")
         else:
@@ -68,12 +72,12 @@ def validate(data):
         mood = s.get("mood")
         if not mood:
             errors.append(f"{tag}: mood missing")
-        elif mood not in MOODS:
+        elif not isinstance(mood, str) or mood not in MOODS:
             errors.append(f"{tag}: unknown mood '{mood}'")
         if not (s.get("voice") or s.get("text")):
             errors.append(f"{tag}: voice or text missing (every scene needs something said or shown)")
         mus = s.get("music")
-        if mus is not None and mus not in MUSIC:
+        if mus is not None and (not isinstance(mus, str) or mus not in MUSIC):
             errors.append(f"{tag}: unknown music '{mus}'")
         for key in ("assets", "sfx"):
             v = s.get(key)

@@ -25,6 +25,13 @@ def sha256_file(path):
     return h.hexdigest()
 
 
+def inside(base, f):
+    """True when file f (relative) stays inside the manifest folder."""
+    root = os.path.realpath(base)
+    p = os.path.realpath(os.path.join(base, f))
+    return not os.path.isabs(f) and (p == root or p.startswith(root + os.sep))
+
+
 def validate(items, base="."):
     errors, warnings = [], []
     if not isinstance(items, list) or not items:
@@ -51,8 +58,8 @@ def validate(items, base="."):
             errors.append(f"{tag}: license '{lic}' is not on the free list")
         if lic in NEEDS_CREDIT and not str(a.get("attribution") or "").strip():
             warnings.append(f"{tag}: license {lic} needs attribution, none given")
-        if src.startswith("http"):
-            if not src.startswith("https://"):
+        if src.lower().startswith("http") or "://" in src:
+            if not src.lower().startswith("https://"):
                 errors.append(f"{tag}: url must be https")
             if src in urls:
                 errors.append(f"{tag}: same source url as another asset")
@@ -64,7 +71,9 @@ def validate(items, base="."):
         f = a.get("file")
         if f:
             p = os.path.join(base, f)
-            if not os.path.isfile(p):
+            if not inside(base, str(f)):
+                errors.append(f"{tag}: file '{f}' is outside the manifest folder")
+            elif not os.path.isfile(p):
                 errors.append(f"{tag}: file '{f}' missing")
             elif os.path.getsize(p) == 0:
                 errors.append(f"{tag}: file '{f}' is empty")
@@ -76,7 +85,7 @@ def validate(items, base="."):
 def fill_hashes(items, base="."):
     for a in items:
         f = a.get("file")
-        if f and os.path.isfile(os.path.join(base, f)):
+        if f and inside(base, str(f)) and os.path.isfile(os.path.join(base, f)):
             a["sha256"] = sha256_file(os.path.join(base, f))
     return items
 
