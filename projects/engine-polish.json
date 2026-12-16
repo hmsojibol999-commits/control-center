@@ -4,7 +4,7 @@
  "goal": "Polish and fully test everything built in engine-emotion-and-range (tasks 1-47) on dev, fix all real bugs, then ship ONCE. Long renders last.",
  "status": "active",
  "created": "2026-12-16T04:30:43.571Z",
- "updated": "2026-12-16T06:13:42.945Z",
+ "updated": "2026-12-16T06:14:24.582Z",
  "tasks": [
   {
    "id": 1,
@@ -107,7 +107,6 @@
  "next": "Task 17 acceptance story render (non-sound parts: picture, story, timing), then 13 non-sound polish, 16 final check; ask Sajib once for ship yes. Sounds topic parked.",
  "last_sha": "8ce66f9e8dc3aff6ff1280cdc0a26b879ad79c7d",
  "log": [
-  "12-16T05:04 auto: render_html job bc1208193b3843a482062df7f8a25ab6 (preview)",
   "12-16T05:04 auto: render_html job f81f56bdb4b44ef18709adb5b4151a0a (preview)",
   "12-16T05:08 auto: render_html job 533f0385f4644df1a3d263826e59b4ba (preview)",
   "12-16T05:09 auto: render_html job 7ec3a0b81071440cb0e8905d9dc79a22 (preview)",
@@ -146,7 +145,8 @@
   "12-16T06:04 Tasks 4+9 before ship: render_html.py branch hook HTML_PAYLOAD=repo:examples/..json run in docker on the runner. Spec is temporary, not committed.",
   "12-16T06:05 Local dev-image render OK (job e5dd00b5): 15.1 s, 30 fps, -16.7 LUFS, TP -1.5, 0 silences. Emotion lines, music tense, sfx sigh/gasp ran.",
   "12-16T06:10 auto: run_command ea0fa463: mkdir -p out chk && chmod 777 out chk",
-  "12-16T06:12 Per-line (edge voice, job ea0fa463): median Hz happy 241, sad 192, angry 193, whisper 178; angry fastest, whisper slowest. Chatterbox untested."
+  "12-16T06:12 Per-line (edge voice, job ea0fa463): median Hz happy 241, sad 192, angry 193, whisper 178; angry fastest, whisper slowest. Chatterbox untested.",
+  "12-16T06:14 auto: run_command 9f27cac3: mkdir -p out chk && chmod 777 out chk"
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest",
