@@ -4,7 +4,7 @@
  "goal": "ONE final merged project. Finish everything half-done or waiting, with no duplicate work: engine-sounds tasks 6-15, engine-foundation, mcp-gateway, engine-detail-upgrade references, Ep01 remake (english-shorts-style-upgrade), plus the GAPS and WEAK_POINTS fixes. Light work first and shipped early; heavy renders last in ONE batch. The agent works by rules without asking Sajib, spends fewer tokens (ready-made plumbing, small tool text, one-command pipelines) and gets better through thinking-boost skills. Plan and details first (FINAL_PLAN.md); no coding until Sajib says start.",
  "status": "active",
  "created": "2026-12-16T10:56:13.310Z",
- "updated": "2026-12-16T13:08:45.339Z",
+ "updated": "2026-12-16T13:10:39.838Z",
  "tasks": [
   {
    "id": 1,
@@ -49,12 +49,12 @@
   {
    "id": 9,
    "title": "S1 Ship #1 (render-free parts): last commit via repo_commit, CI green, one-line ask to Sajib, tell him to refresh the connector; keep working",
-   "status": "todo"
+   "status": "blocked"
   },
   {
    "id": 10,
    "title": "S2 Naturalness ear: open MOS predictor on CPU (model-card licence), measure on the test set, report what it can and cannot say",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 11,
@@ -129,7 +129,7 @@
   {
    "id": 25,
    "title": "S4 Ship #2 (render-free: gateway, skills, pixelfx): last commit via repo_commit, CI green, ask Sajib, connector refresh; keep working",
-   "status": "todo"
+   "status": "blocked"
   },
   {
    "id": 26,
@@ -186,9 +186,10 @@
   "Start-load design (extends task 3): project_resume also shows AGENT_CARD.md (rules, guards, powers, CAPABILITIES index) + skill names auto-built from SKILLS. Skill bodies and details load on demand. Card <=2600 chars.",
   "12-16 18:38 (Dhaka): Sajib said start. Work begins at Stage 0.",
   "12-16 18:52: Sajib repeated: ALL slow renders, tests and voice jobs go last (Stage 6), even inside earlier stages.",
-  "Task 5: CI Python job already existed; added test_preflight. Task 8 skills were already in 4eac472. Lottie fix per TESTING.md (2c67d2a), not re-run."
+  "Task 5: CI Python job already existed; added test_preflight. Task 8 skills were already in 4eac472. Lottie fix per TESTING.md (2c67d2a), not re-run.",
+  "Sajib 12-16: NO early ship. After all work: ship #A = parts that passed tests; then run the slow tests left for last; then ship those. Replaces ships #1/#2 (tasks 9, 25)."
  ],
- "next": "Task 9: check CI on b67fef0, ship #1 if Sajib says yes; meanwhile task 10 (naturalness ear, licence from model card first).",
+ "next": "Task 10: naturalness ear. Read FINAL_PLAN stage S2 + existing ear scripts, check model-card licence, measure on CPU. No ship.",
  "last_sha": "b67fef0d0d98d776fd149053d11213b5523e0146",
  "log": [
   "12-16T10:57 Plan written: FINAL_PLAN.md (09fed15) + WAITING.md note; engine-sounds paused",
@@ -214,21 +215,17 @@
  ],
  "notes": [
   "Sajib writes Bangla (also Latin letters); reply short simple Bangla, friendly, honest; never invent",
-  "12-16: ONE final project engine-final merges engine-sounds 6-15, engine-foundation, mcp-gateway, detail references, Ep01 remake, GAPS, WEAK_POINTS. engine-sounds is paused (merged).",
-  "12-16: plan and details FIRST (FINAL_PLAN.md); no coding until Sajib says start/shuru",
-  "No questions: pick the default, write it in decisions, go on. Stop only for money, deleting data, public links, GPU/paid. 'continue project mcp' = project_resume and go non-stop",
-  "Order: light work first, HEAVY (renders, long voice) last in ONE batch. Ship render-free parts early (#1, #2) and tell Sajib to refresh the connector; render-touching code ships OFF by default, flipped in #3",
-  "Ship is non-blocking: ask one short line, keep working. Last commit before ship via repo_commit (run_command pushes do not start CI)",
-  "No duplicates: before a task repo_search it + read CAPABILITIES A; tested = skip. Never redo committed work",
-  "Save tokens: ready-made plumbing in the engine (not the creative look), small tool text, one-command pipelines, short replies, NEXT names file + step. No template video builder (earlier decision)",
-  "Skills: add thinking-boost skills (think-first, agent-efficiency, weak-points-guard, direction skills); growth loop: add a skill when a task shows the need",
-  "Weak points = guards: preflight (py_compile, bash -n, test in package.json, 32-hex id), baseline before pass rule, import check first, exact old text before edit, render + checks in ONE command",
+  "12-16: ONE final project engine-final; plan in FINAL_PLAN.md; Sajib said start. engine-sounds paused (merged)",
+  "No questions: pick the default, write it in decisions. Stop only for money, deleting data, public links, GPU/paid. 'continue project mcp' = go non-stop",
+  "12-16 NEW ship rule: no ship until the work is complete; then ship tested parts; then run slow tests; then ship those",
+  "Order: light work first; HEAVY (renders, long voice) last in ONE batch. Render-touching code OFF by default until its live proof",
+  "No duplicates: repo_search + CAPABILITIES INDEX before a task; never redo committed work",
+  "Save tokens: small tool text, one-command pipelines, short replies. No template video builder",
+  "Guards: AGENT_CARD.md; preflight; full 32-hex job id; render + checks in ONE command",
   "English voice first, CPU only, free/open only; Bangla voice postponed (do not bring it up); Kaggle/GPU dropped",
-  "Licence: Fish S2 and Breeze TTS 2 non-commercial; Chatterbox MIT; others verify on model cards. Page window.SFX already plays sfx: do not also pass sfx in render_html",
-  "Ep01 first, Ep02 later (assumption). Layout safe area 9:16: bottom y<=1594, top >=192; captions top 1360",
-  "run_command: fresh runner; do all in ONE command; avoid commit_message; always pass name engine-final to project_checkpoint (engine-sounds is paused)",
-  "Needs Sajib (not blocking): A/B listening, ship yes, connector refresh, real phone clips (capcut pending), optional Cloudflare API token for neuron usage",
-  "Approval prompts can time out: Sajib approves when he is there"
+  "Licence: Fish S2 and Breeze TTS 2 non-commercial; Chatterbox MIT; others verify on model cards. window.SFX already plays sfx: do not also pass sfx",
+  "Ep01 first, Ep02 later. 9:16 safe area: bottom y<=1594, top >=192; captions top 1360",
+  "Needs Sajib (not blocking): A/B listening, ship yes, connector refresh, real phone clips, optional Cloudflare API token"
  ],
  "plan": "Full details: FINAL_PLAN.md on dev. A new agent reads ONLY the stage in NEXT (repo_search '^## STAGE', then repo_read that range), not the whole file.\n\nMODE (Sajib 12-16): no questions. If a choice is open, take the default in FINAL_PLAN.md, write it in decisions, go on. Stop only for: money/credit card, deleting user data, public links, GPU/Kaggle/paid service. 'continue project mcp' = project_resume, follow NEXT, non-stop. Ship is NON-blocking: ask one short line, keep working. No duplicates: before a task repo_search its name and CAPABILITIES A; tested there = skip.\n\nORDER: LIGHT first, HEAVY last. LIGHT = unit tests, check, audio-only run_command, stills/preview of about 2 min or less. HEAVY = sharded render, full videos, long voice jobs (Chatterbox 20+ min): only in stage 6, ONE batch; each video = render + analyze_media + sheet + scan in ONE command. Long job: checkpoint, start once, no polling.\n\nSHIPS: #1 after stage 1; #2 after stage 4 (gateway, skills, pixelfx); #3 at the end. Render-touching code (mix, voice fallback, render report, release check) lands on dev behind an OFF-by-default flag, so #1 and #2 stay safe; proof in stage 6; default flipped and shipped in #3. Last commit before a ship via repo_commit (run_command pushes do not start CI).\n\nSTAGES\nS0 Recover: checkpoint, Chatterbox result (job 71f8530e, log lives about 1 h), verify skills-addition + capcut-upgrade.\nS1 Foundation (render-free): AGENT_CARD.md, preflight.py, Python tests in CI, small list_toolbox parts, CAPABILITIES index, skills batch 1. Ship #1.\nS2 Sounds (engine-sounds 6-15 + foundation 1,2,4; English only, CPU only): naturalness ear, one ear report, English voice pick, Chatterbox fallback, render report + media check, mix chain, styles, voice-length gap, music/sfx. Audio-only tests.\nS3 mcp-gateway: 2 tools, allowlist, trimmed replies, measure token cost; keep only if it saves tokens.\nS4 Detail references + skills batch 2: pixelfx effects (MIT), shot/camera/style skills from video-shotcraft and lemo-opuscar in own words. Ship #2.\nS5 Gaps that hurt the batch: run duration, analyze on drafts, VOICE page test.\nS6 HEAVY batch: Ep01 remake, A/B sound pack, live proof of render-touching code.\nS7 Finish: docs true, check, ship #3, report.\n\nTOKEN ARCHITECTURE: (1) session start = project_resume + AGENT_CARD.md only; other docs by search/range. (2) No new tool unless it replaces 2+ calls; tool text inside budget.test; long text in list_toolbox. (3) Ready-made PLUMBING in the engine (word times, caption safe area, sfx timing, mix, QC, report); creative look stays free (earlier decision: no template builder). (4) One-command pipelines, batch repo_read (10 files), repo_commit check:true, line ranges not whole files. (5) Short tool replies: summary + ids, grep for detail. (6) NEXT names exact file + step.\n\nSKILLS: thinking-boost skills in list_toolbox: think-first, agent-efficiency, weak-points-guard, then voice/sound/video direction. Growth loop: when a task shows a skill would help, add it in that commit (short).\n\nWEAK POINTS become guards: preflight (py_compile, bash -n, test listed in package.json, 32-hex job id), baseline before pass rule, import check first (set -e), exact old text before edit, render + checks in ONE command, canvas size set.\n\nDONE, DO NOT REDO: engine-polish, emotion-and-range (characters, world, camera, mood music, sfx, grades, QC), capcut powers, media-io, live-preview, engine-sounds 1-5. DROPPED: Kaggle GPU rendering. POSTPONED: Bangla voice (do not bring it up), own-voice training.\n\nNEEDS SAJIB (not blocking): listen to A/B, ship yes, connector refresh, real phone clips (capcut pending tests), optional Cloudflare API token.",
  "report": "Done 8/35 (1-8), dev only, not shipped. Task 6: list_toolbox default 19391 -> 2152 chars. Task 7: CAPABILITIES index, b67fef0, typecheck/build/test PASS. Asked Sajib to ship #1; no answer yet. Left: 9-35."
