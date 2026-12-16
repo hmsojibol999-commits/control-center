@@ -4,7 +4,7 @@
  "goal": "ONE final merged project. Finish everything half-done or waiting, with no duplicate work: engine-sounds tasks 6-15, engine-foundation, mcp-gateway, engine-detail-upgrade references, Ep01 remake (english-shorts-style-upgrade), plus the GAPS and WEAK_POINTS fixes. Light work first and shipped early; heavy renders last in ONE batch. The agent works by rules without asking Sajib, spends fewer tokens (ready-made plumbing, small tool text, one-command pipelines) and gets better through thinking-boost skills. Plan and details first (FINAL_PLAN.md); no coding until Sajib says start.",
  "status": "active",
  "created": "2026-12-16T10:56:13.310Z",
- "updated": "2026-12-16T13:17:59.372Z",
+ "updated": "2026-12-16T13:19:29.545Z",
  "tasks": [
   {
    "id": 1,
@@ -221,7 +221,8 @@
   "12-16T13:15 auto: run_command 2f496068: set -e",
   "12-16T13:15 123f5b8 WIP ear_naturalness.py + test; run job 2f49606823cf4082ac04039bb760d5e4 started",
   "12-16T13:17 auto: commit c32425e to dev: engine-final task 10: naturalness ear measured (UTMOS22 MOS), log",
-  "12-16T13:17 c32425e task 10 done"
+  "12-16T13:17 c32425e task 10 done",
+  "12-16T13:19 auto: ship dev -> main f0f6867"
  ],
  "notes": [
   "PINNED COMMAND: 'continue project mcp (check skill)' = project_resume, list_toolbox topic skills (+ dev skills think-first, agent-efficiency, weak-points-guard in cloudflare/skills.ts), follow NEXT, work non-stop",
