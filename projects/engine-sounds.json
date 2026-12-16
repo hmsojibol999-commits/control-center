@@ -4,7 +4,7 @@
  "goal": "Make the engine's sound professional using only free/open-source tools and our own code: first give Claude a measured 'ear' (emotion, naturalness, timing, level checks with honest accuracy per check), then fix voice, mix, music and sfx, judged by the ear tool and Sajib's A/B listening. Ship once.",
  "status": "active",
  "created": "2026-12-16T08:08:05.149Z",
- "updated": "2026-12-16T08:41:15.966Z",
+ "updated": "2026-12-16T08:47:42.670Z",
  "tasks": [
   {
    "id": 1,
@@ -29,7 +29,7 @@
   {
    "id": 5,
    "title": "Ear check: emotion per voice line with an open model (test install on runner), measure accuracy on the test set",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": 6,
@@ -82,9 +82,11 @@
    "status": "todo"
   }
  ],
- "decisions": [],
- "next": "Task 5: emotion model (e.g. emotion2vec) test install on runner; human-labelled public set, check licence",
- "last_sha": "133e6075d954da7fff5bd73dd80cff14ac9372ed",
+ "decisions": [
+  "Emotion check = emotion2vec+ base (FunASR model licence); edge styles do not carry emotion by this check"
+ ],
+ "next": "Task 6: open MOS predictor (e.g. UTMOS) test. Then task 11: run ear_emotion on Chatterbox lines early (edge has no audible emotion)",
+ "last_sha": "13a39bb1595a03f7f743e9e03537482e0d739fac",
  "log": [
   "12-16T08:08 Task 1 audit done: mix chain in render_html.py mux() lines 364-424; hypothesis whisper flattened by compressor+dynamic loudnorm",
   "12-16T08:08 auto: commit a0cf37a to dev: engine-sounds task 2-3: scripts/ear_probe.py (per-style level and pitch, raw vs ",
@@ -116,5 +118,5 @@
   "Approval prompts can time out: Sajib approves when he is there"
  ],
  "plan": "WHAT: sound upgrade after engine-polish (shipped main 4b98deb). WHY: Sajib wants pro sound with no paid service (no ElevenLabs); known problems: whisper not quieter, sad/angry pitch equal, music level, sfx timing (wrong lag 0.18 s), level jumps, Bangla emotion weak. Claude cannot hear, so first build measurable 'ears'. HOW: (A) EARS first: audit existing analyze code; build a small labelled test set (voice lines per emotion); checks in order of reliability: per-line loudness/pitch/pace + short-term LUFS jumps (DSP), sfx/music onset timing vs scene events (librosa), emotion per line (open model e.g. emotion2vec, test install on runner), naturalness score (MOS predictor e.g. UTMOS, test). Each check: measure accuracy on the test set and report it; below 90 percent = labelled UNSURE, never claim 90 without measuring. Run as scripts via run_command first; wire into analyze_media only if the tool-text budget allows (budget.test.ts). (B) FIX with the ears: mix chain in render_html.py (EQ, compressor, de-esser, per-line level match, ducking, -16 LUFS); voice styles (whisper quieter + breathy, sad vs angry distinct); English voice upgrade test (Chatterbox settings, Kaggle GPU candidates, check licences: Fish S2 and some top models are non-commercial); Bangla test (edge bn vs open Bangla fine-tunes on Kaggle, quality unverified); music and sfx (CC0 sources, layering, reverb, timing). (C) Sajib's ears: A/B packs, he picks. Rules: dev only, free only, own coding, checkpoint per chunk, one repo_commit per step, CI must stay green, ship ONCE with his yes, not verified stays not verified. Avoid run_command commit_message (it commits the whole tree); do render+checks in ONE command.",
- "report": "DONE 1-4. ear_probe: mix flattens styles (whisper vs neutral -4.8 -> -2.5 dB); sad/angry pitch 149/157 Hz. ear_testset, ear_levels, ear_onsets + tests pass in render image (not in CI: needs ffmpeg). Task 4 (job d6bd6e55): 'wrong' 0.18 s was not a mix lag: onset 0.000, loudest at 0.17 s (second tone); mix adds 0.01 s (pop, click, ding, wrong). whoosh peaks at 0.18 s though code comment says 0.11 (fix in task 13). librosa not in image, used numpy. NOT VERIFIED: music timing vs scenes not checked; onsets not run on a real video's stem; jump limit 6 LU is a guess."
+ "report": "DONE 1-5. Task 5 (job ee38df75): emotion2vec+ base on RAVDESS 216 files (5 labels, sentence 1 take 1): 93.1% all-labels, 93.5% five; neutral 100, happy 94, sad 94, angry 98, fearful 83 (UNSURE). Likely optimistic: acted data, may overlap model training (not checked). All 18 edge lines (6 styles) heard as neutral. Earlier: mix flattens styles (whisper -4.8 -> -2.5 dB); 'wrong' sfx 0.18 s is its peak, not lag. NOT VERIFIED: model on TTS/Bangla voices; no whisper class; Chatterbox not measured."
 }
