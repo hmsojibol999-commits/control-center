@@ -4,7 +4,7 @@
  "goal": "Polish and fully test everything built in engine-emotion-and-range (tasks 1-47) on dev, fix all real bugs, then ship ONCE. Long renders last.",
  "status": "active",
  "created": "2026-12-16T04:30:43.571Z",
- "updated": "2026-12-16T06:05:57.818Z",
+ "updated": "2026-12-16T06:10:21.064Z",
  "tasks": [
   {
    "id": 1,
@@ -106,7 +106,6 @@
  "next": "Tasks 4 and 9: per-line check (pitch/pace per emotion line, music over voice, A/V sync) not done yet; then Sajib listens. Then 17, 16 ship with yes, 18.",
  "last_sha": "8ce66f9e8dc3aff6ff1280cdc0a26b879ad79c7d",
  "log": [
-  "12-16T05:00 auto: render_html job 297e97f183894191b0cffc89bd14c1e1 (preview)",
   "12-16T05:04 auto: render_html job 9d47de4f2e4f46a98042da02de314fae (preview)",
   "12-16T05:04 auto: render_html job bc1208193b3843a482062df7f8a25ab6 (preview)",
   "12-16T05:04 auto: render_html job f81f56bdb4b44ef18709adb5b4151a0a (preview)",
@@ -145,7 +144,8 @@
   "12-16T06:03 Camera-test re-checked at 6.8/7.0 s (job 71f810dbc2d74c1e9f0ee3c7358016f9): the thin edge line at the last cell is still UNSURE at this size; layout scan only flags test labels (safe area).",
   "12-16T06:04 auto: run_command e5dd00b5: set -x",
   "12-16T06:04 Tasks 4+9 before ship: render_html.py branch hook HTML_PAYLOAD=repo:examples/..json run in docker on the runner. Spec is temporary, not committed.",
-  "12-16T06:05 Local dev-image render OK (job e5dd00b5): 15.1 s, 30 fps, -16.7 LUFS, TP -1.5, 0 silences. Emotion lines, music tense, sfx sigh/gasp ran."
+  "12-16T06:05 Local dev-image render OK (job e5dd00b5): 15.1 s, 30 fps, -16.7 LUFS, TP -1.5, 0 silences. Emotion lines, music tense, sfx sigh/gasp ran.",
+  "12-16T06:10 auto: run_command ea0fa463: mkdir -p out chk && chmod 777 out chk"
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest",
