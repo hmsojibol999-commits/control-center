@@ -15,7 +15,7 @@ const coreDoc = readFileSync(join(root, "cloudflare", "toolbox-doc.ts"), "utf8")
 const entries = [...skillsSrc.matchAll(/^ {2}"([a-z-]+)": \{\n {4}when: "([^"\n]+)",\n {4}body: `([\s\S]*?)`,\n {2}\},/gm)].map((m) => ({ name: m[1], when: m[2], body: m[3] }));
 
 const SKILL_COUNT = 34;
-const BODY_MAX = 2450; // raised from 2200 on purpose (video-editing is ~2400 chars after the T27 'check a result' line; nothing was cut)
+const BODY_MAX = 2400; // raised from 2200 on purpose (video-editing is ~2350 chars after the T27 'check a result' line; nothing was cut)
 const WHEN_MAX = 140;
 
 test("all skills are found by the test (layout kept)", () => {
