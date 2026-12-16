@@ -28,6 +28,12 @@ def main():
     def predict(path):
         return model.generate(str(path), granularity="utterance", extract_embedding=False)[0]
 
+    if sys.argv[1] == "-":  # only score a labelled set (argv[2])
+        folder = pathlib.Path(sys.argv[2])
+        for row in json.loads((folder / "labels.json").read_text()):
+            print(f"  set asked={row['style']:10} s{row['sentence']} heard={top(predict(folder / row['file']))}")
+        return
+
     wanted = set(RAVDESS.values())
     seen, right_all, right_five = collections.Counter(), collections.Counter(), collections.Counter()
     confused = collections.Counter()
