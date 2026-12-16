@@ -4,7 +4,7 @@
  "goal": "Polish and fully test everything built in engine-emotion-and-range (tasks 1-47) on dev, fix all real bugs, then ship ONCE. Long renders last.",
  "status": "active",
  "created": "2026-12-16T04:30:43.571Z",
- "updated": "2026-12-16T05:17:24.692Z",
+ "updated": "2026-12-16T05:17:55.435Z",
  "tasks": [
   {
    "id": 1,
@@ -29,22 +29,22 @@
   {
    "id": 5,
    "title": "Short render: characters, expressions, lip sync + frame check",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 6,
    "title": "Short render: world/environments, weather, camera moves + motion scan",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 7,
    "title": "Short render: typography, motion, diagram, effects, transitions parts",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 8,
    "title": "Short render: Three.js 3D part",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 9,
@@ -100,8 +100,8 @@
  "decisions": [
   "Live connector validates voiceover style enum (old): emotion styles, mood music, new sfx cannot be rendered before ship. Do HTML-side tests first (5-8,10,11,14); ask Sajib about 4/9."
  ],
- "next": "Preview renders (engine_ref dev, old styles) of examples: characters-*, world-test, camera-test, type/motion/diagram/light/cut, three-test/text3d-test; then check_render each; then 10, 11, 14.",
- "last_sha": "ea7bc7f5d96497b7fd06beb4298ac7ed14951579",
+ "next": "Task 10: test QC tools (layout_scan, script_check, asset_manifest, storyboard validator) on good and bad inputs. Then 11, 14. Tasks 4 and 9 wait for Sajib (ship first vs manual render workflow).",
+ "last_sha": "b2e9e2b11a88b3116a1f4731939dbe5829316255",
  "log": [
   "12-16T04:31 Sajib said shuru 12-16; project active",
   "12-16T04:31 auto: run_command d69fe1b7: cd . ; echo \"== package.json test script\"; node -e \"const p=require('./package.json');console.log(p.",
@@ -141,13 +141,14 @@
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest",
-  "Sajib: big project, test well, polish, fix bugs, THEN merge to main (no ship before polish done)",
+  "Sajib does not know the engine internals: he only gives commands, Claude must fix, update, improve everything",
+  "Big project, test well, polish, fix bugs, THEN merge to main (no ship before polish done)",
   "Do every 1-2 min test yourself; long renders last, with his yes",
-  "Project active (Sajib said shuru 12-16). Tasks 19+20 of engine-emotion-and-range moved to the end here",
   "Work on dev only; ship once; make the LAST commit with repo_commit (run_command pushes do not start CI, ship needs a CI run)",
-  "Shell tests in render image need -v /tmp/out:/out (scripts write /out)",
-  "rembg test: pip install rembg[cpu] first (docstring of test_capcut.py)"
+  "Example pages are 1080x1920: always pass width 1080 height 1920 to render_html previews; check page has DURATION and seek",
+  "Shell tests in render image need -v /tmp/out:/out",
+  "Tasks 4 and 9 (voice emotion, mood music, new sfx) wait for Sajib's choice: ship first, or dispatch render workflow by hand"
  ],
  "plan": "WHAT: test and polish the whole emotion/range upgrade before main. WHY: big project, 'ship' auto-deploys; many parts are NOT verified (sounds, A/V sync, lip sync, mood music, new sfx, duplicate guard, shell and *_live tests, python tests not run by CI). HOW: (1) Audit: list every test file, make sure package.json test lists all (WEAK_POINTS 12-16), run all python/shell tests, fix failures. (2) Short real renders (1-2 min each, run by me): one per new part (voice emotion, characters, world, camera, mood music, ducking, sfx, 3D, QC scans), then analyze_media on each; report only what is measured. (3) Fix bugs found, polish rough parts, one commit each, tests added. (4) Backward compat: old examples still render. (5) Docs true: CAPABILITIES (only tested lines), GAPS, HANDOFF. (6) Make CI cover python tests if cheap. (7) check + code commit so CI runs, then ship ONCE with Sajib's yes. (8) LAST: long renders (acceptance 30 s emotional story = old task 19, other genre) only when Sajib says. Rules: dev only, checkpoint per chunk, not verified stays not verified.",
- "report": "Tasks 1-3 DONE. CI has a 'Python tests' job (12 pure scripts); runs 49722165453 and 49722204595 both success. TESTING.md corrected (ea7bc7f). Fixes: fx-lottie last frame 2c67d2a, test_words.sh 48ce88d, GAPS CI cause 721a38d. NOT VERIFIED: *_live.py; sounds/A-V/lip sync by ear; mood music + new sfx in a real render (live Worker refuses until ship)."
+ "report": "DONE 1,2,3,5,6,7,8. Previews (engine_ref dev, 1080x1920, still frames + motion scan, no sound) all drew: characters-sync (expressions follow timeline), world-test (9 scenes, weather, time), camera-test (push/return), test-video-3 (FX.d3, 6 scenes), type, motion, diagram, cut, light, text3d tests. Flashes only where planned (light 4s/6s, cut 7s). Fixed test page light-test (LIGHT text hidden under bg canvas, b2e9e2b). NOT VERIFIED: motion feel in playback, mouth shapes/eye direction at full size, 3D scene 2 look (objects overlap from orbit angle) and synthwave sun colour (unsure), thin edge line at camera cell bottom (unsure), three-test.html is a screenshot page not a render page. Layout scan false positives: 'Test' placeholder word, safe-area on test labels (GAPS). LEFT: 4, 9 (blocked on live Worker), 10-18."
 }
