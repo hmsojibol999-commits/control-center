@@ -4,7 +4,7 @@
  "goal": "ONE final merged project. Finish everything half-done or waiting, with no duplicate work: engine-sounds tasks 6-15, engine-foundation, mcp-gateway, engine-detail-upgrade references, Ep01 remake (english-shorts-style-upgrade), plus the GAPS and WEAK_POINTS fixes. Light work first and shipped early; heavy renders last in ONE batch. The agent works by rules without asking Sajib, spends fewer tokens (ready-made plumbing, small tool text, one-command pipelines) and gets better through thinking-boost skills. Plan and details first (FINAL_PLAN.md); no coding until Sajib says start.",
  "status": "active",
  "created": "2026-12-16T10:56:13.310Z",
- "updated": "2026-12-16T15:55:33.388Z",
+ "updated": "2026-12-16T15:56:22.047Z",
  "tasks": [
   {
    "id": 1,
@@ -235,7 +235,6 @@
  "next": "T28: finish wiring shot_voice into screenshot.py; run preflight + test_shot_voice.py; list test; mark done; then T29.",
  "last_sha": "daa3f94b8eafcbcf160d31d729b6bdfe5f087a4c",
  "log": [
-  "12-16T14:46 auto: run_command 92860b89: node -e '",
   "12-16T14:46 auto: run_command f75e5946: head -12 src/__tests__/skills.test.ts; cat tsconfig.json; grep -n \"ok(\\|fail(\\|^export function ok\\|",
   "12-16T14:48 auto: commit 31e8a09 to dev: engine-final T20 step 2: mcp-gateway upstream_list + upstream_call (src/gateway.",
   "12-16T14:51 T20 verified on dev 31e8a09: check PASS, register + test list wired. Not shipped, not live-tested yet.",
@@ -274,7 +273,8 @@
   "12-16T15:42 T27 done b64c257; check PASS; not shipped",
   "12-16T15:43 auto: commit daa3f94 to dev: engine-final T28: shot_voice.py (stub VOICE + toolbox for screenshots) + test (W",
   "12-16T15:55 T28 doing: wire scripts/shot_voice.py into scripts/screenshot.py (route inject for repo video pages); then list test in CI/package.json",
-  "12-16T15:55 auto: commit 4486dfd to dev: engine-final T28: screenshot.py injects stub VOICE + toolbox for repo video page"
+  "12-16T15:55 auto: commit 4486dfd to dev: engine-final T28: screenshot.py injects stub VOICE + toolbox for repo video page",
+  "12-16T15:56 auto: run_command 03d20039: set -e"
  ],
  "notes": [
   "PINNED: 'continue project mcp' = project_resume, read NEXT task card MUST-READ list, PROOF block, work non-stop, checkpoint per chunk. 12-16: 'New project MCP' in a new chat was read as continue.",
