@@ -4,7 +4,7 @@
  "goal": "Make the engine able to build ANY kind of video (story, kids, motivational, comedy, explainer, ad, news, English lessons) from just a script plus Claude's brain, with real emotion so the video does not feel robotic. Limit: no direct AI video generation like Sora/Kling; everything else possible. Claude reads the script, decides mood per line (happy, sad, cry, fear, anger, love, humor, suspense) and adds the small details itself.",
  "status": "active",
  "created": "2026-12-15T13:07:17.916Z",
- "updated": "2026-12-16T03:12:14.050Z",
+ "updated": "2026-12-16T03:12:19.841Z",
  "tasks": [
   {
    "id": 1,
@@ -243,7 +243,6 @@
   }
  ],
  "decisions": [
-  "Task 4 measured (job 60ffe920): speaker pitches within ~3-7 Hz of targets. GAPS line written (7ee1633).",
   "Task 6: flat flag = range<10 st AND sentence-pitch spread<1.0 st AND loudness spread<2 dB. Set from one calibration run (Chatterbox EN range 14-17 st; edge Bangla neutral 9.1, emotional 9.3). Few takes: UNSURE. Not judged by ear.",
   "Task 7 done: 12 expressions + 17 poses all drawn (job 071288dd, by eye small size). Test page fixed to 5x6 grid (bee79f5).",
   "2026-12-15: NO ship now. Sajib adds more big system features to THIS project in a new session; ship once at the very end, after all work is done and tests pass.",
@@ -272,12 +271,12 @@
   "Task 32 done: FX.cut (scripts/fx-cut.js), cut-test preview 88327ef7 seen by eye, header note 77f957f, director skill line 5 chooser ea23883, check PASS.",
   "Task 33 done: scripts/design_check.py (tokens, contrast, safe, variety) + test ALL PASS (run_command), a9781e0, doc line + director pointer 4bd850d, check PASS. Task 34: FX.d3 already exists; read it first and extend (Three.js only if FX.d3 lacks lights/3D text).",
   "Task 34: FX.d3 already has rotate/lights/orbit/pin-HTML; gap was 3D text only -> FX.text3d (CSS 3D layered, seek-pure) instead of Three.js (no new lib). Found: fx-* unit tests were never in package.json test list; added them, fixed 4 failing (9f1ca80).",
-  "Task 34 done: FX.text3d (scripts/fx-text3d.js, CSS 3D layers, 6 unit tests) seen by eye in preview 6bdce87d; doc 45db5d8; no Three.js lib added (FX.d3 already covers objects/lights/orbit). Fx unit tests now run in CI (package.json), 4 old failures fixed 9f1ca80."
+  "Task 34 done: FX.text3d (scripts/fx-text3d.js, CSS 3D layers, 6 unit tests) seen by eye in preview 6bdce87d; doc 45db5d8; no Three.js lib added (FX.d3 already covers objects/lights/orbit). Fx unit tests now run in CI (package.json), 4 old failures fixed 9f1ca80.",
+  "Task 35: word timestamps already exist (CTC forced alignment + Whisper in voice_chatterbox.py; edge word marks); gap was glue only -> FX.words (flatten, find, time, at) in scripts/fx-words.js; no new alignment code."
  ],
- "next": "Task 35: word timestamps per voice line to feed FX.character/kinetic/subs. First repo_search how VOICE/word times exist already (VOICE.words? render_stages.py, Whisper/forced align, FX.kinetic words param) and extend, do not duplicate. Then checkpoint doing 35 with files.",
- "last_sha": "45db5d8bbdefb3d21027c560b41a029a86250645",
+ "next": "Task 35: look at preview cca5d4ea (check_render): report voice[i] words counts, frames show caption words in sync, 'NEVER!' flash at word time, cur line. Then doc line in toolbox-doc.ts (near line 5 VOICE) + skill pointer (genres-creative KINETIC line ok already); mark 35 done; task 36.",
+ "last_sha": "3738d9af479bf3c54c0f68a87b2fac117e571a39",
  "log": [
-  "12-15T19:03 task 30 steps 1-2 committed (6197e46, 5f51e01, check PASS); previews: motion 50a306bb, diagram a26dea03 (1080x1920)",
   "12-15T19:06 auto: commit 9426b98 to dev: WIP: task 31 step 1: scripts/fx-light.js (FX.sparkle, FX.flash) + unit test",
   "12-15T19:06 auto: commit 55a4d72 to dev: task 31 step 1b: fix seek-pure test for fx-light",
   "12-15T19:07 auto: commit 91ac320 to dev: task 30 step 3: diagram-test gap 100 so the VS badge is not cramped",
@@ -316,7 +315,8 @@
   "12-16T03:10 task 34 done 45db5d8; 35 doing",
   "12-16T03:11 auto: commit 3738d9a to dev: task 35 step 1: scripts/fx-words.js (FX.words flatten/find/at/time over VOICE wo",
   "12-16T03:12 auto: render_html job cca5d4eadd6f43b19204fdf58fb16123 (preview)",
-  "12-16T03:12 auto: run_command 5623ec68: npm ci >/dev/null 2>&1; npm run build >/dev/null 2>&1; npm test 2>&1 | grep -E '^# (tests|pass|fail)"
+  "12-16T03:12 auto: run_command 5623ec68: npm ci >/dev/null 2>&1; npm run build >/dev/null 2>&1; npm test 2>&1 | grep -E '^# (tests|pass|fail)",
+  "12-16T03:12 task 35 step 1 committed 3738d9a (FX.words lib+test+example); preview job cca5d4ea (chatterbox, words-test) running"
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest, no filler",
