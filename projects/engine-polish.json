@@ -4,7 +4,7 @@
  "goal": "Polish and fully test everything built in engine-emotion-and-range (tasks 1-47) on dev, fix all real bugs, then ship ONCE. Long renders last.",
  "status": "active",
  "created": "2026-12-16T04:30:43.571Z",
- "updated": "2026-12-16T05:59:33.952Z",
+ "updated": "2026-12-16T06:03:32.077Z",
  "tasks": [
   {
    "id": 1,
@@ -24,7 +24,7 @@
   {
    "id": 4,
    "title": "Short render: voice emotion lines + analyze_media (flatness, pitch, pace)",
-   "status": "blocked"
+   "status": "doing"
   },
   {
    "id": 5,
@@ -100,12 +100,12 @@
  "decisions": [
   "Live connector validates voiceover style enum (old): emotion styles, mood music, new sfx cannot be rendered before ship. Do HTML-side tests first (5-8,10,11,14); ask Sajib about 4/9.",
   "Layout scan keeps flagging lone word 'Test': kept on purpose, not a bug.",
-  "Order set by Sajib: finish all non-render tasks first, then the render test tasks (4, 9, 17), then ship once."
+  "Order set by Sajib: finish all non-render tasks first, then the render test tasks (4, 9, 17), then ship once.",
+  "Task 13 cannot be finished by me alone: what is left needs eyes and ears. Move on to render tasks 4 and 9."
  ],
- "next": "Task 13 (polish what can be checked without ears), then render tasks 4, 9, 17 (need manual workflow because the live Worker rejects new voice styles/mood music/sfx before ship), then task 16 ship once with his yes, then 18.",
+ "next": "Task 4 and 9: try the manual render workflow (gh_run_workflow) with engine_ref dev and emotion voice styles / mood music / new sfx; if it fails, report and ask Sajib to ship first. Task 13 for Sajib's review at the end.",
  "last_sha": "8ce66f9e8dc3aff6ff1280cdc0a26b879ad79c7d",
  "log": [
-  "12-16T04:58 12-16: render_html refused style sad/excited (live schema enum = hook teach example calm cta); confirmed",
   "12-16T05:00 Sajib said continue 12-16; starting tasks 5-8 preview renders",
   "12-16T05:00 auto: render_html job a6bf3d7506d341fe8de7769ac17ffb12 (preview)",
   "12-16T05:00 auto: render_html job 9786505fb57c428fa6270608e6ac6e0f (preview)",
@@ -144,7 +144,8 @@
   "12-16T05:43 auto: run_command f3caf018: python3 - <<'E'",
   "12-16T05:44 Docs commit 8ce66f9 (CAPABILITIES A17, TESTING). Head is md-only: ship would refuse until a repo_commit commit runs CI.",
   "12-16T05:47 check PASS typecheck/build/test on dev after 8ce66f9.",
-  "12-16T05:59 auto: render_html job 71f810dbc2d74c1e9f0ee3c7358016f9 (preview)"
+  "12-16T05:59 auto: render_html job 71f810dbc2d74c1e9f0ee3c7358016f9 (preview)",
+  "12-16T06:03 Camera-test re-checked at 6.8/7.0 s (job 71f810dbc2d74c1e9f0ee3c7358016f9): the thin edge line at the last cell is still UNSURE at this size; layout scan only flags test labels (safe area)."
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest",
