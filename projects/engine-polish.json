@@ -4,7 +4,7 @@
  "goal": "Polish and fully test everything built in engine-emotion-and-range (tasks 1-47) on dev, fix all real bugs, then ship ONCE. Long renders last.",
  "status": "active",
  "created": "2026-12-16T04:30:43.571Z",
- "updated": "2026-12-16T04:55:32.732Z",
+ "updated": "2026-12-16T04:55:42.160Z",
  "tasks": [
   {
    "id": 1,
@@ -116,7 +116,8 @@
   "12-16T04:47 auto: commit 7e9dfd1 to dev: test_toolbox_libs: print box/path rects for lottie visibility check (debug)",
   "12-16T04:47 auto: run_command 930eff28: docker run --rm -v \"$PWD\":/w -w /w ghcr.io/hmsojibol999-commits/docuvideo-render:dev python3 scripts",
   "12-16T04:48 auto: commit 2c67d2a to dev: fx-lottie: hold on last visible frame (frame==total drew nothing); fixes lottie ",
-  "12-16T04:48 auto: run_command 408313fb: IMG=ghcr.io/hmsojibol999-commits/docuvideo-render:dev; mkdir -p /tmp/outd; chmod 777 /tmp/outd; dock"
+  "12-16T04:48 auto: run_command 408313fb: IMG=ghcr.io/hmsojibol999-commits/docuvideo-render:dev; mkdir -p /tmp/outd; chmod 777 /tmp/outd; dock",
+  "12-16T04:55 auto: commit 453a8ac to dev: CI: add Python tests job (12 pure test scripts)"
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest",
