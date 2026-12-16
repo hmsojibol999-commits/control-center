@@ -45,7 +45,7 @@ plan = json.load(open("/work/words/p1.json"))
 html = '<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:transparent}#c{position:absolute;left:0;right:0;top:640px;text-align:center;font:800 52px sans-serif;color:#fff}</style><script src="lib/toolbox.js"></script></head><body><div id="c"></div><script>window.DURATION=6;const W=__WORDS__;function seek(t){FX.kinetic(document.getElementById("c"),t,W,{per:3});}seek(0);</script></body></html>'
 steps = [{"type": "words", "out": "w1.json", "plan": plan, "transcript": "tr.json", "src": "a"},
          {"type": "overlay", "out": "k.webm", "size": "540x960", "html": html, "words": "w1.json"}]
-for line in edit_job.run_pre(steps, False):
+for line in edit_job.run_pre(steps, False, {}):
     print(line)
 PY
 ls -l media | tail -n 4
