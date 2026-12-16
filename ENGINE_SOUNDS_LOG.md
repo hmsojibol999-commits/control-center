@@ -32,6 +32,9 @@ Mix is in scripts/render_html.py mux(): compressor + dynamic loudnorm over the w
 - Job 480f8f882adb4e2cba5fe08adab9e912 FAILED: ModuleNotFoundError playwright (ear_testset imports render_html).
   Fix: pip install playwright too. Rerun started after this note; its job id is in the project note.
 
+- Result (job 6e7961cf932f4a4ebe2c675a2d8ce436, 12-16): 27 lines (3 sentences x 9 styles), CPU. Generate 527 s, listen 56 s, 30 takes;
+  total 625 s. emotion2vec heard 26/27 neutral, 1 sad (s2 sad:1.5). Not judged by ear; emotion2vec accuracy on TTS not verified.
+
 ## Plan from here (Sajib agreed 2026-12-16)
 1. Measure Chatterbox English lines. 2. Orpheus and Qwen3-TTS (licences to verify on model cards; Kaggle: ask).
 3. Sajib picks by ear. 4. Put the winner in, fix the mix. No more time on edge emotion settings.
