@@ -4,7 +4,7 @@
  "goal": "Polish and fully test everything built in engine-emotion-and-range (tasks 1-47) on dev, fix all real bugs, then ship ONCE. Long renders last.",
  "status": "active",
  "created": "2026-12-16T04:30:43.571Z",
- "updated": "2026-12-16T06:21:54.253Z",
+ "updated": "2026-12-16T06:23:27.657Z",
  "tasks": [
   {
    "id": 1,
@@ -107,7 +107,6 @@
  "next": "Task 17: write 30 s emotional story spec on dev (non-sound parts), preview render via run_command docker HTML_PAYLOAD route, check picture/timing.",
  "last_sha": "8ce66f9e8dc3aff6ff1280cdc0a26b879ad79c7d",
  "log": [
-  "12-16T05:13 auto: render_html job 7ccb2256a002423bb4033c18b867e2ac (preview)",
   "12-16T05:13 auto: render_html job 2ddc07d534f242cd9e6c5dfcaa5e4933 (preview)",
   "12-16T05:13 auto: render_html job aaf89102f0594cb68ef2ba24be1f17c8 (preview)",
   "12-16T05:13 auto: render_html job 22e5ba9ac3ca4500a004ecc9d37ca617 (preview)",
@@ -146,7 +145,8 @@
   "12-16T06:19 auto: commit f783778 to dev: WIP: task 17 acceptance story page + spec (examples/story-test.*)",
   "12-16T06:20 auto: run_command 244a799c: set -x",
   "12-16T06:21 auto: commit b132496 to dev: WIP: story-test pacing 7 lines to fill 30 s",
-  "12-16T06:21 auto: run_command 89dd91bf: python3 - <<'EOF'"
+  "12-16T06:21 auto: run_command 89dd91bf: python3 - <<'EOF'",
+  "12-16T06:23 auto: commit 1dc9422 to dev: WIP: story-test bigger people, caption inside safe area, closing push and wave"
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest",
