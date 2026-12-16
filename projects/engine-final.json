@@ -4,7 +4,7 @@
  "goal": "ONE final merged project. Finish everything half-done or waiting, with no duplicate work: engine-sounds tasks 6-15, engine-foundation, mcp-gateway, engine-detail-upgrade references, Ep01 remake (english-shorts-style-upgrade), plus the GAPS and WEAK_POINTS fixes. Light work first and shipped early; heavy renders last in ONE batch. The agent works by rules without asking Sajib, spends fewer tokens (ready-made plumbing, small tool text, one-command pipelines) and gets better through thinking-boost skills. Plan and details first (FINAL_PLAN.md); no coding until Sajib says start.",
  "status": "active",
  "created": "2026-12-16T10:56:13.310Z",
- "updated": "2026-12-16T12:55:02.062Z",
+ "updated": "2026-12-16T12:56:03.674Z",
  "tasks": [
   {
    "id": 1,
@@ -197,7 +197,8 @@
   "12-16T12:39 Task 1: old log had no result lines; rerun started, job 6e7961cf932f4a4ebe2c675a2d8ce436 (read with grep SYNTH_SECONDS|EMOTION)",
   "12-16T12:53 auto: commit 3969aa0 to dev: WEAK_POINTS: ran a heavy voice job early",
   "12-16T12:53 Already running job 6e7961cf932f4a4ebe2c675a2d8ce436 may finish; do not wait or rerun before Stage 6.",
-  "12-16T12:55 auto: commit ea34013 to dev: engine-final task 3: resume shows AGENT_CARD + skill names; shorter INSTRUCTIONS"
+  "12-16T12:55 auto: commit ea34013 to dev: engine-final task 3: resume shows AGENT_CARD + skill names; shorter INSTRUCTIONS",
+  "12-16T12:56 auto: commit f1413ea to dev: engine-final: Chatterbox numbers in log (task 1); scripts/preflight.py + test (t"
  ],
  "notes": [
   "Sajib writes Bangla (also Latin letters); reply short simple Bangla, friendly, honest; never invent",
