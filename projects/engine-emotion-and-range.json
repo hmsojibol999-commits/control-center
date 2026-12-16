@@ -4,7 +4,7 @@
  "goal": "Make the engine able to build ANY kind of video (story, kids, motivational, comedy, explainer, ad, news, English lessons) from just a script plus Claude's brain, with real emotion so the video does not feel robotic. Limit: no direct AI video generation like Sora/Kling; everything else possible. Claude reads the script, decides mood per line (happy, sad, cry, fear, anger, love, humor, suspense) and adds the small details itself.",
  "status": "active",
  "created": "2026-12-15T13:07:17.916Z",
- "updated": "2026-12-16T03:33:38.677Z",
+ "updated": "2026-12-16T03:33:42.541Z",
  "tasks": [
   {
    "id": 1,
@@ -277,7 +277,6 @@
  "next": "Task 39 video QC: repo_search ref dev in scripts/render_html.py and analyze_media.py for black/frozen/blurry/contact sheet (they exist: black, frozen, blurry in analyze_media); add only text overflow + safe-area check + QC report; unit test.",
  "last_sha": "bbfa35d385e04ca59369af9f65d09734460837c2",
  "log": [
-  "12-16T02:57 task 33 done 4bd850d; 34 doing",
   "12-16T02:58 auto: commit 3a9aa78 to dev: task 34 step 1: scripts/fx-text3d.js (FX.text3d layered 3D text, CSS 3D, seek-pu",
   "12-16T02:59 auto: commit 77bbade to dev: task 34 step 1b: fix text3d edge colour test (115 = 0x73) and drop a no-op asser",
   "12-16T02:59 auto: run_command 29f8e8df: npx tsx --test src/__tests__/fx-text3d.test.ts 2>&1 | tail -30 || node --experimental-strip-types --",
@@ -316,7 +315,8 @@
   "12-16T03:32 auto: commit a979b32 to dev: task 39 step 1: scripts/layout_scan.py (off-screen, cut text, safe-area from DOM",
   "12-16T03:32 auto: commit f4cc573 to dev: task 39 step 2: preview runs layout scan (12 moments) after the motion scan",
   "12-16T03:33 auto: run_command 32d385b8: python scripts/test_layout_scan.py",
-  "12-16T03:33 auto: commit c64dfbd to dev: task 39 step 3: fix two wrong expectations in layout test"
+  "12-16T03:33 auto: commit c64dfbd to dev: task 39 step 3: fix two wrong expectations in layout test",
+  "12-16T03:33 auto: run_command 73fda872: python scripts/test_layout_scan.py | tail -4"
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest, no filler",
