@@ -4,7 +4,7 @@
  "goal": "ONE final merged project. Finish everything half-done or waiting, with no duplicate work: engine-sounds tasks 6-15, engine-foundation, mcp-gateway, engine-detail-upgrade references, Ep01 remake (english-shorts-style-upgrade), plus the GAPS and WEAK_POINTS fixes. Light work first and shipped early; heavy renders last in ONE batch. The agent works by rules without asking Sajib, spends fewer tokens (ready-made plumbing, small tool text, one-command pipelines) and gets better through thinking-boost skills. Plan and details first (FINAL_PLAN.md); no coding until Sajib says start.",
  "status": "active",
  "created": "2026-12-16T10:56:13.310Z",
- "updated": "2026-12-16T13:56:57.063Z",
+ "updated": "2026-12-16T13:57:50.542Z",
  "tasks": [
   {
    "id": 1,
@@ -198,7 +198,6 @@
  "next": "Task 13: Chatterbox fallback/retry in sharded voice stage (retry once, then fallback voice, one report line). Find the voice stage code with repo_search first (render_html.py / chatterbox), unit test with a fake failing synthesizer, preflight, repo_commit check:true. No ship.",
  "last_sha": "7744631f744063bf7d1b36184ebad1557f45400d",
  "log": [
-  "12-16T12:39 Task 1: old log had no result lines; rerun started, job 6e7961cf932f4a4ebe2c675a2d8ce436 (read with grep SYNTH_SECONDS|EMOTION)",
   "12-16T12:53 auto: commit 3969aa0 to dev: WEAK_POINTS: ran a heavy voice job early",
   "12-16T12:53 Already running job 6e7961cf932f4a4ebe2c675a2d8ce436 may finish; do not wait or rerun before Stage 6.",
   "12-16T12:55 auto: commit ea34013 to dev: engine-final task 3: resume shows AGENT_CARD + skill names; shorter INSTRUCTIONS",
@@ -237,7 +236,8 @@
   "12-16T13:41 4c6f5ea task 11 done",
   "12-16T13:55 auto: commit 7744631 to dev: engine-final task 12: English voice research (licences + CPU) into ENGINE_SOUNDS",
   "12-16T13:56 ENGINE_SOUNDS_LOG.md commit 7744631; check PASS",
-  "12-16T13:56 auto: commit 73017ce to dev: engine-final task 13: Chatterbox retry once then edge-voice fallback + report no"
+  "12-16T13:56 auto: commit 73017ce to dev: engine-final task 13: Chatterbox retry once then edge-voice fallback + report no",
+  "12-16T13:57 auto: run_command 43644c75: set -e"
  ],
  "notes": [
   "PINNED COMMAND: 'continue project mcp (check skill)' = project_resume, list_toolbox topic skills (+ dev skills think-first, agent-efficiency, weak-points-guard in cloudflare/skills.ts), follow NEXT, work non-stop",
