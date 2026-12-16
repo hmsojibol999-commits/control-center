@@ -4,7 +4,7 @@
  "goal": "Make the engine's sound professional using only free/open-source tools and our own code: first give Claude a measured 'ear' (emotion, naturalness, timing, level checks with honest accuracy per check), then fix voice, mix, music and sfx, judged by the ear tool and Sajib's A/B listening. Ship once.",
  "status": "active",
  "created": "2026-12-16T08:08:05.149Z",
- "updated": "2026-12-16T09:09:04.239Z",
+ "updated": "2026-12-16T09:20:27.256Z",
  "tasks": [
   {
    "id": 1,
@@ -111,7 +111,8 @@
   "12-16T08:54 Chatterbox measure running: job 480f8f882adb4e2cba5fe08adab9e912 (command_result). Log: ENGINE_SOUNDS_LOG.md",
   "12-16T09:02 auto: commit 77e4c28 to dev: engine-sounds: log failed chatterbox run; weak point",
   "12-16T09:02 auto: run_command 71f8530e: set -e",
-  "12-16T09:02 Chatterbox rerun job 71f8530e1005461d80031f56b73bd0a3 (first run failed: playwright missing)"
+  "12-16T09:02 Chatterbox rerun job 71f8530e1005461d80031f56b73bd0a3 (first run failed: playwright missing)",
+  "12-16T09:20 auto: commit 60580cd to dev: WAITING: add mcp-gateway as the next project (not started)"
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest",
