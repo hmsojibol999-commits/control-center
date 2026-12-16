@@ -66,3 +66,8 @@ Task 6 (naturalness score) is still open. Task 12 (Bangla) is postponed.
   - Step-Audio-EditX 3B: Apache-2.0, but needs an NVIDIA GPU (12-16 GB, tested on L40S). REJECTED (GPU only, no Kaggle).
 - Provisional pick: default = Chatterbox (MIT, emotion levers); fallback = Kokoro (Apache, CPU, fast, already installed). Qwen3-TTS 0.6B = optional third candidate for the S6 A/B. Final pick by Sajib's ear (task 31).
 - Not verified: any quality claim; RTF on our runner; Chatterbox RTF.
+
+## engine-final task 17: why line lengths differ (2026-12-16, code reading only, nothing rendered)
+- Found: torch seed and pause wobble used n = position among the lines being synthesized (only uncached ones, per shard). Sharded, unsharded and part-cached runs can give one line a different take and length.
+- Fix: STABLE_SEED=1 seeds from text + style + rate. OFF by default, not wired in the workflows (task 32).
+- Not verified: that this explains why live lines were LONGER (it explains different, not the direction). Same pinned torch 2.6.0 and chatterbox-tts 0.1.7 in both workflows. Proof needs per-line durations from two real runs (heavy batch).

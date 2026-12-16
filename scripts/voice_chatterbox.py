@@ -160,6 +160,20 @@ def gap_after(sentence, base, n, m):
     return round(min(2.0, max(0.15, base * k * wobble)), 3)
 
 
+def stable_seed_on():
+    """STABLE_SEED=1: take seeds and pause wobble come from the line itself. Off by default."""
+    return os.environ.get("STABLE_SEED") == "1"
+
+
+def seed_index(n, text, role, rate):
+    """Number that seeds a line's takes and pauses. Off: n, the position among the lines being synthesized,
+    which changes with the shard layout and the cache, so one line can get a different take and length."""
+    if not stable_seed_on():
+        return n
+    blob = json.dumps([text, str(role).lower(), rate])
+    return int(hashlib.sha256(blob.encode()).hexdigest()[:6], 16)
+
+
 def sentence_tempo(m, count):
     """Tempo factor for sentence m of count: the last sentence of a multi-sentence line lands about 4% slower."""
     return 0.96 if count > 1 and m == count - 1 else 1.0
@@ -399,11 +413,12 @@ def _synthesize_uncached(jobs, log=print):
             notes.append(f"unknown style or speaker '{role}' in line {n}: that part was ignored (neutral voice)")
         pieces, words, offset = [], [], 0.0
         sentences = split_sentences(text)
+        key_n = seed_index(n, text, role, rate)
         for m, sentence in enumerate(sentences):
             best = None
             spent["sentences"] += 1
             for take in range(TAKES):
-                torch.manual_seed(1234 + n * 101 + m * 11 + take)
+                torch.manual_seed(1234 + key_n * 101 + m * 11 + take)
                 began = time.time()
                 wav = model.generate(sentence, language_id="en", exaggeration=exaggeration, cfg_weight=cfg)
                 spent["gen"] += time.time() - began
@@ -473,7 +488,7 @@ def _synthesize_uncached(jobs, log=print):
                 ramp = np.linspace(0, 1, fade, dtype=np.float32)
                 samples[:fade] *= ramp
                 samples[-fade:] *= ramp[::-1]
-            pause = gap_after(sentence, gap_s, n, m)
+            pause = gap_after(sentence, gap_s, key_n, m)
             gap = np.zeros(int(pause * model.sr), dtype=np.float32)
             pieces += [samples, gap]
             offset += length + pause
@@ -495,8 +510,10 @@ def _cache_dir():
 
 
 def _cache_key(text, role, rate):
-    blob = json.dumps([CACHE_VERSION, WHISPER_MODEL, TAKES, GOOD_SCORE, PACE, SENTENCE_GAP, settings(role), str(role).lower(), rate, text],
-                      sort_keys=True)
+    parts = [CACHE_VERSION, WHISPER_MODEL, TAKES, GOOD_SCORE, PACE, SENTENCE_GAP, settings(role), str(role).lower(), rate, text]
+    if stable_seed_on():  # stable takes are cached apart; keys are unchanged while the flag is off
+        parts.append("stable-seed")
+    blob = json.dumps(parts, sort_keys=True)
     return hashlib.sha256(blob.encode()).hexdigest()[:32]
 
 
