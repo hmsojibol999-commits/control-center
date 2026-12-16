@@ -4,7 +4,7 @@
  "goal": "Make the engine able to build ANY kind of video (story, kids, motivational, comedy, explainer, ad, news, English lessons) from just a script plus Claude's brain, with real emotion so the video does not feel robotic. Limit: no direct AI video generation like Sora/Kling; everything else possible. Claude reads the script, decides mood per line (happy, sad, cry, fear, anger, love, humor, suspense) and adds the small details itself.",
  "status": "active",
  "created": "2026-12-15T13:07:17.916Z",
- "updated": "2026-12-16T04:21:03.998Z",
+ "updated": "2026-12-16T04:21:29.813Z",
  "tasks": [
   {
    "id": 1,
@@ -234,7 +234,7 @@
   {
    "id": 46,
    "title": "Docs: CAPABILITIES, HANDOFF, GAPS updated; short TESTING.md and .env.example check with Termux notes; no duplicate README/ARCHITECTURE",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 47,
@@ -243,7 +243,6 @@
   }
  ],
  "decisions": [
-  "Task 16 done: skill emotion-craft (93f3358, check PASS). Task 17 plan: two skills (genres-story: kids, comedy, motivational; genres-info: explainer/documentary, ad, news) because BODY_MAX is 2200; english-shorts stays as the existing genre skill.",
   "Task 17 done: genres-story + genres-info (6dc1f64, check PASS). Next task 18: add emotion steps to existing skills video-workflow and video-qa without exceeding BODY_MAX 2200.",
   "Task 18 done (af2d9a6, check PASS). Order choice: finish skills tasks 23-27 now (cheap, same file), then phase 2 visual parts 28+; task 19/20 stay last.",
   "Task 23 done: skill director (ae19d9b, check PASS, SKILL_COUNT 19). Task 24 next: storyboard JSON schema + validator is code, not a skill; keep it planning/QC only.",
@@ -272,10 +271,11 @@
   "Task 42 done: src/job-guard.ts wired in render_html (best effort, in-memory); report states real size/fps (ec2f1d3), seen in preview a02b20cd. Retry max 2 is in make-video skill; no auto retry in Worker. Guard not added to make_video.",
   "Task 43 done a11b095: https-only redirects (render, analyze curl), no input interpolation in edit-media shell; scripts/test_download_guard.py ALL PASS, check PASS. Private-IP blocking over https not added (runner has read-only token).",
   "Task 44 done: local render in dev image, ffprobe: 1920x1080 and 1080x1080 at 30 and 60 fps all exact (2 s clip, silent music none). No fallback needed.",
-  "Task 45 done: check PASS; old examples render (the 4 VOICE-based ones need voiceover lines). Python tests: 13 files PASS; test_capcut 18/19 (rembg not in image, on-demand) and toolbox_libs lottie 15/16 also fails on main. Shell and *_live tests not run."
+  "Task 45 done: check PASS; old examples render (the 4 VOICE-based ones need voiceover lines). Python tests: 13 files PASS; test_capcut 18/19 (rembg not in image, on-demand) and toolbox_libs lottie 15/16 also fails on main. Shell and *_live tests not run.",
+  "Task 46 done cbdc59b (TESTING.md, CAPABILITIES A16, HANDOFF, GAPS). .env.example needed no change. No ship: task 19 still open."
  ],
- "next": "Task 46: CAPABILITIES (A only tested), HANDOFF, GAPS, new TESTING.md, .env.example check; doc line for asset_manifest/script_check",
- "last_sha": "a11b095104e0a5a47c91225ed8eb543f22a598fa",
+ "next": "Task 19: waits for Sajib's yes to render the ~30 s emotional story. Then task 20: docs, check, ship ONCE (his ship yes of 12-15 stands when all tasks done).",
+ "last_sha": "cbdc59bcafdfbde99b66587e1f475ce7cf102cc0",
  "log": [
   "12-16T03:31 test_asset_manifest ALL PASS (16 checks)",
   "12-16T03:32 auto: commit a979b32 to dev: task 39 step 1: scripts/layout_scan.py (off-screen, cut text, safe-area from DOM",
@@ -337,5 +337,5 @@
   "project_checkpoint next field max 300 chars"
  ],
  "plan": "Goal: engine makes ANY video (story, kids, motivational, comedy, explainer, documentary, ad, news, trailer, 3D, English lessons) from a script + Claude brain, with real emotion, sharp design, good sound, auto QC. No generative video (Sora/Kling) and no photoreal people. ADDITIVE: old engine stays; new parts are doors/windows (GOAL.md), no templates, no JSON video builder.\nMERGED with Sajib's big prompt (2026-12-15, ChatGPT 'Master Engine Upgrade'). Overlap: camera=11, mood music/ducking=12-13, skills=15-18. New work = tasks 21-46.\nCUT OR CHANGED vs the prompt (told to Sajib):\n- Blueprint JSON as a render builder: NO (GOAL.md: no JSON video builder). Storyboard JSON is optional, for planning/QC only (24).\n- New MCP tools: NO new tools (budget.test.ts). Director and single-command flow = skills in list_toolbox + existing render_html (23,41).\n- Photoreal people, generative video, ready 'movie action' scenes: impossible free. SVG people, procedural, stock only.\n- Blender 3D in every job: NO. Three.js in the render page (34); Blender stays on-demand.\n- Separate README/ARCHITECTURE docs: NO duplicates; use CAPABILITIES, HANDOFF, GAPS; add small TESTING.md + .env.example (46).\n- Music: no verified free music source yet; code-made or CC0 with licence check (12). Free music licence NOT verified.\n- Voice emotion limits stay (Chatterbox: no laugh/sigh, no Bangla).\nPHASES (do in this order): \n0 SAFETY: 21 limit-safety v2; 22 audit map PROMPT_MAP.md (A done / B improve / C add; do not rebuild A).\n1 WORLD+CAMERA: 10, 11.\n2 VISUAL PARTS: 28 typography, 29 motion, 30 diagram/infographic, 31 effects, 32 transitions chooser, 33 design tokens + contrast/safe-area check, 34 Three.js 3D.\n3 AUDIO: 35 word timestamps to FX, 12 mood music, 13 ducking+ambience+sfx, 14 grade/slow-mo, 36 sound design pack, 37 audio QC.\n4 ASSETS: 38 asset manifest (source, licence, hash, fallback).\n5 DIRECTOR+SKILLS: 23 director skill, 24 storyboard JSON validator, 25-27 genre skill packs, 15 script-direction, 16 emotion-craft, 17 genre skills (english-shorts = one genre), 18 update video-workflow/video-qa.\n6 QC: 39 video QC (black/frozen frames, overflow, contact sheet), 40 script coverage + placeholder check.\n7 ORCHESTRATION: 41 make-video single-command skill with stage progress, retry limit 2; 42 job safety (duplicate guard, fps/size fallback report); 43 security review (untrusted HTML/URL/path, size limits); 44 16:9 and 1:1 at 30/60 fps.\n8 CLOSE: 45 tests incl. backward compat (old examples still render); 46 docs (CAPABILITIES, HANDOFF, GAPS, TESTING.md, .env.example, Termux notes); then 19 acceptance (30 s emotional story, plus one non-English-lesson genre; render only with Sajib's yes); then 20 final check, ask Sajib, ONE ship.\nEach part = one FX/option, one doc line, one real test. Free licences only. Check existing FX (lineChart, pie, parallax, snow, fire, smoke, kinetic, transition, morph, character, bubble) BEFORE building: extend, do not duplicate.\nRULES: dev only; check before ship; ship only with Sajib's yes; no final render without his yes; previews only when needed; checkpoint per chunk and BEFORE each task as 'doing' with exact files and next step; 'not verified' honestly; one GAPS/WEAK_POINTS line when needed. Project stays status planning until Sajib says shuru.",
- "report": "DONE: 1-18, 21-40, 47 on dev (check PASS at f4cc573; later commits only scripts). LEFT: 19, 20, 41-46. VERIFIED: unit tests asset_manifest 16, layout_scan, script_check 20 all PASS; real previews a22b1633 (layout) and 48c7c5f8 (placeholders) seen by eye+report; audio QC real run earlier. NOT VERIFIED: sounds by ear, A/V sync, caption sync, voice/lip sync by ear, mood music/new sfx in a real render (connector validation old until ship), safe-area numbers are rules of thumb. No ship."
+ "report": "DONE: 1-18, 21-47 on dev. LEFT: 19 (acceptance render, needs Sajib's yes), 20 (final check + ship). Check PASS at a11b095 (later commits docs only). Old examples render with voice lines; sizes 16:9 and 1:1 at 30/60 fps exact. NOT VERIFIED: sounds, A/V, caption and lip sync by ear; mood music/new sfx in a real render (needs ship); duplicate guard on live Worker; shell and *_live tests not run."
 }
