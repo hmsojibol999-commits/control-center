@@ -74,6 +74,7 @@ const RAW: Record<string, string[]> = {
     "2 LOOK: mode probe, then result (about 2 min). 3 WORDS: mode transcribe; Bangla comes as Devanagari: keep times, rewrite in Bangla script, mark unsure. 4 EDIT: mode render {pre, plan, preview true, name}; preview is half size; change only what was asked; final preview false.",
     "5 DELIVER: mode share makes a PUBLIC link: ask the user first. Delete: action delete.",
     "The PLAN schema (clips, trans, grade, texts, subs, music, fx ranges, overlays) and PRE steps (parallax, edit, join, words, overlay) are ONLY in the full text: read :full before writing a plan.",
+    "CHECK A RESULT: analyze_media cannot open a private draft. A render stores <name>-<kind>-summary.txt + frames of its result in the draft (loudness, silence, cuts): read them with edit_media result. No sound tags, no words of the result.",
     "Not verified: real phone footage, files over 100 MB.",
   ],
   "capcut-powers": [
