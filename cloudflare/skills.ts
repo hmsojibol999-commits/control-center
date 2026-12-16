@@ -275,11 +275,10 @@ Not verified: a full script-to-video run with this list (task 19).`,
 4. VOICE: per-line emotion, voices per speaker; words feed captions (FX.words). Bangla and English mixed lines: see video-editing notes.
 5. BUILD: one HTML file, committed to dev at once (repo_commit). Palette and safe area: python scripts/design_check.py.
 6. PREVIEW: render_html preview:true, width 1080 height 1920. Read the report: motion scan, layout scan (OFF SCREEN, CUT TEXT, outside safe area), placeholder text. Fix, then preview again.
-7. RENDER: draft:true first (about 1 min per 8 s of video); the final render only when the preview is clean. A render of 2-3 min or more: start once, give the job_id, do not poll.
+7. RENDER: draft:true first; the final render only when the preview is clean. A render of 2-3 min or more: start once, give the job_id, do not poll.
 8. QC: analyze_media with the full 32-hex job_id and the script: words 100 percent, no black, frozen, clipping, jump, long silence. Optional: python scripts/script_check.py script.txt narration.txt.
 RETRY: if a stage fails, fix the cause and rerun that stage only. Maximum 2 retries per stage. Then stop and report: what failed, what was tried, what is left. Never loop.
 FALLBACK: size, fps or a voice not possible = say so in one line and use the nearest (1080x1920 at 30 fps, edge voice). Never claim a result no tool measured.
-SAME JOB TWICE: if the same html and settings were just rendered, reuse that job_id.
 Checkpoint after stage 5 and after stage 7. Not verified: the whole flow end to end (task 19).`,
   },
 };
