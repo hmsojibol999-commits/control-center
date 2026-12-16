@@ -318,6 +318,10 @@ def sfx_track(cues, seconds, path):
         mix[i:i + len(seg)] += seg * min(1.0, max(0.0, volume))
         used += 1
     if used:
+        if PRESET:  # SOUND_PRESET=1: sfx gain and reverb tail from the preset (duck is not wired yet)
+            import sound_presets
+            n = len(mix)
+            mix = sound_presets.reverb(mix * PRESET["sfx_gain"], PRESET["reverb_mix"], PRESET["reverb_decay"])[:n]
         peak = float(np.max(np.abs(mix)))
         if peak > 0.9:  # stacked effects must not hard-clip before the mix chain
             mix = mix * (0.9 / peak)
@@ -364,6 +368,26 @@ def default_music(seconds, path):
 def mix_v2_on():
     """MIX_V2=1 turns on the extra voice processing (level match per line, EQ, de-esser). Off by default."""
     return os.environ.get("MIX_V2") == "1"
+
+
+PRESET = None  # set by apply_preset when SOUND_PRESET=1 and the spec names a sound_preset
+
+
+def sound_preset_on():
+    """SOUND_PRESET=1 lets spec['sound_preset'] (clean, punchy, cinematic, calm) set music level, sfx gain and sfx reverb. Off by default."""
+    return os.environ.get("SOUND_PRESET") == "1"
+
+
+def apply_preset(spec):
+    """Flag off or no sound_preset in the spec: change nothing and return None. Otherwise set music_volume and PRESET."""
+    global PRESET
+    PRESET = None
+    if not sound_preset_on() or not spec.get("sound_preset"):
+        return None
+    import sound_presets
+    PRESET = sound_presets.preset(str(spec["sound_preset"]))
+    spec["music_volume"] = PRESET["music_volume"]
+    return PRESET
 
 
 def voice_line_filter(index, n, tempo, start, v2):
@@ -689,6 +713,7 @@ def render_frames(html, libs, assets_dir, allowed, spec, frames, fps, duration, 
 
 def main():
     spec = load_spec()
+    apply_preset(spec)
     OUT.mkdir(exist_ok=True)
     assets = OUT / "assets"
     assets.mkdir(exist_ok=True)
