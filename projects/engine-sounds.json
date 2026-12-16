@@ -4,7 +4,7 @@
  "goal": "Make the engine's sound professional using only free/open-source tools and our own code: first give Claude a measured 'ear' (emotion, naturalness, timing, level checks with honest accuracy per check), then fix voice, mix, music and sfx, judged by the ear tool and Sajib's A/B listening. Ship once.",
  "status": "active",
  "created": "2026-12-16T08:08:05.149Z",
- "updated": "2026-12-16T08:54:09.875Z",
+ "updated": "2026-12-16T08:54:15.638Z",
  "tasks": [
   {
    "id": 1,
@@ -59,7 +59,7 @@
   {
    "id": 11,
    "title": "English voice upgrade test: Chatterbox settings and open candidates on Kaggle GPU, licences noted, compare with ear checks",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 12,
@@ -86,8 +86,8 @@
   "Emotion check = emotion2vec+ base (FunASR model licence); edge styles do not carry emotion by this check",
   "Sajib 12-16: English voice first; Bangla is postponed (task 12 waits)"
  ],
- "next": "Measure Chatterbox English lines with ear_emotion (part of task 11), then Orpheus/Qwen3 on Kaggle GPU only after Sajib's yes",
- "last_sha": "13a39bb1595a03f7f743e9e03537482e0d739fac",
+ "next": "Read job 480f8f88 result, write it into ENGINE_SOUNDS_LOG.md, then Orpheus/Qwen3 (Kaggle: ask first)",
+ "last_sha": "9d54387e4fb247081a0bbc2d9e2f0fb0ba311cb1",
  "log": [
   "12-16T08:08 Task 1 audit done: mix chain in render_html.py mux() lines 364-424; hypothesis whisper flattened by compressor+dynamic loudnorm",
   "12-16T08:08 auto: commit a0cf37a to dev: engine-sounds task 2-3: scripts/ear_probe.py (per-style level and pitch, raw vs ",
@@ -106,18 +106,20 @@
   "12-16T08:53 auto: commit 5f7b480 to dev: engine-sounds: add ENGINE_SOUNDS_LOG.md (results of tasks 1-5, plan)",
   "12-16T08:53 auto: run_command ce5f28b1: grep -rn \"chatterbox-tts\\|pip install.*chatterbox\\|requirements.*voice\" .github/workflows scripts/re",
   "12-16T08:54 auto: commit 9d54387 to dev: engine-sounds task 11 step 1: ear_chatterbox test set; ear_emotion can score onl",
-  "12-16T08:54 auto: run_command 480f8f88: (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg) >/dev/null 2>&1; echo ff=$?"
+  "12-16T08:54 auto: run_command 480f8f88: (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg) >/dev/null 2>&1; echo ff=$?",
+  "12-16T08:54 Chatterbox measure running: job 480f8f882adb4e2cba5fe08adab9e912 (command_result). Log: ENGINE_SOUNDS_LOG.md"
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest",
-  "12-16: perfect ENGLISH voice first; Bangla later, do not bring it up now",
-  "He said 'shuru korun' 12-16: non-stop through the task list, only ship needs his yes",
+  "12-16: perfect ENGLISH voice first; Bangla later, do not bring it up",
+  "12-16: save EVERY task's work and results for the next agent: append to ENGINE_SOUNDS_LOG.md (dev) + checkpoint",
+  "'shuru/calao': non-stop through the task list, only ship needs his yes",
   "Sounds: only free/open-source, own coding, no paid service, no credit card",
   "Claude cannot hear: measured ear tools first; report accuracy honestly, never fake 90 percent",
   "Licence: Fish S2 and Breeze TTS 2 non-commercial; Chatterbox MIT; Orpheus/Qwen3/Step Audio EditX to verify on model cards",
   "Kaggle GPU: ask before using it",
-  "Page window.SFX already plays sfx: do not also pass sfx in render_html (play twice)",
-  "run_command: fresh runner; render + checks in ONE command; mount -v $CLAUDE_OUT:/o; avoid commit_message",
+  "Page window.SFX already plays sfx: do not also pass sfx in render_html",
+  "run_command: fresh runner; do all in ONE command; avoid commit_message",
   "Layout safe area 9:16: bottom y<=1594, top >=192; captions top 1360",
   "Known: live voice lines longer than local (task 10); analyze_media job ed0c6435dedd47df9a532d3a13ffdf7f stuck",
   "ALWAYS pass name engine-sounds to project_checkpoint",
