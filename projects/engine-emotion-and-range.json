@@ -4,7 +4,7 @@
  "goal": "Make the engine able to build ANY kind of video (story, kids, motivational, comedy, explainer, ad, news, English lessons) from just a script plus Claude's brain, with real emotion so the video does not feel robotic. Limit: no direct AI video generation like Sora/Kling; everything else possible. Claude reads the script, decides mood per line (happy, sad, cry, fear, anger, love, humor, suspense) and adds the small details itself.",
  "status": "active",
  "created": "2026-12-15T13:07:17.916Z",
- "updated": "2026-12-16T03:21:04.409Z",
+ "updated": "2026-12-16T03:21:37.752Z",
  "tasks": [
   {
    "id": 1,
@@ -277,7 +277,6 @@
  "next": "Task 37: audio QC in analyze_media. repo_search scripts/analyze_media.py for clipping, silence, jump, lufs, music-over-voice, sync; add only missing measures + a unit test on a generated wav; then one real analyze_media run.",
  "last_sha": "cf2e9077d0ffd6b490f4497252bb471e9bed02ab",
  "log": [
-  "12-15T19:11 auto: commit 1249a14 to dev: task 32 step 1: scripts/fx-cut.js (FX.cut: circle push zoom flash glitch) + unit",
   "12-15T19:12 auto: commit 87d6c74 to dev: task 32 step 2: examples/cut-test.html + FX.cut doc line",
   "12-15T19:13 auto: commit f8f0e06 to dev: task 32 step 2b: cut-test runs one cut at a time (scenes are a and b of neighbou",
   "12-15T19:13 auto: render_html job 88327ef79a294d2ca74a9f7dbea6ae26 (preview)",
@@ -316,7 +315,8 @@
   "12-16T03:19 task 36 done cf2e907; 37 doing",
   "12-16T03:20 auto: commit d4cba33 to dev: task 37 step 1: analyze_media volume_jump finding (sudden level change between a",
   "12-16T03:20 auto: run_command 51df1170: pip install numpy >/dev/null 2>&1; python scripts/test_audio_qc.py 2>&1 | tail -20",
-  "12-16T03:21 auto: run_command 0468231c: pip install numpy >/dev/null 2>&1; python - <<'EOF'"
+  "12-16T03:21 auto: run_command 0468231c: pip install numpy >/dev/null 2>&1; python - <<'EOF'",
+  "12-16T03:21 auto: run_command 30ec9c08: docker run --rm -v \"$PWD\":/w -w /w ghcr.io/hmsojibol999-commits/docuvideo-render:dev bash -c '"
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest, no filler",
