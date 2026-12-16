@@ -4,7 +4,7 @@
  "goal": "ONE final merged project. Finish everything half-done or waiting, with no duplicate work: engine-sounds tasks 6-15, engine-foundation, mcp-gateway, engine-detail-upgrade references, Ep01 remake (english-shorts-style-upgrade), plus the GAPS and WEAK_POINTS fixes. Light work first and shipped early; heavy renders last in ONE batch. The agent works by rules without asking Sajib, spends fewer tokens (ready-made plumbing, small tool text, one-command pipelines) and gets better through thinking-boost skills. Plan and details first (FINAL_PLAN.md); no coding until Sajib says start.",
  "status": "active",
  "created": "2026-12-16T10:56:13.310Z",
- "updated": "2026-12-16T14:53:53.574Z",
+ "updated": "2026-12-16T14:54:55.914Z",
  "tasks": [
   {
    "id": 1,
@@ -109,12 +109,12 @@
   {
    "id": 21,
    "title": "S3 Test Cloudflare Docs MCP, measure token cost; add Context7/DeepWiki only if tokens are saved; drop the gateway if cost > benefit (record it)",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 22,
    "title": "S4 pixelfx (MIT): read source, copy only needed effects into the toolbox with NOTICE.md, seek-pure test, one line in the toolbox doc",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 23,
@@ -225,12 +225,12 @@
   "Sajib 12-16 20:19: shipped dev 4b50ea7 -> main 10bc13b (CI passed, ship tool checked). Includes tasks 12-14 code, Task 15 MIX_V2 (flag OFF, identical output when OFF; audio before/after NOT verified), AGENT_CARD, HANDOFF_DESIGN. Skills-only Worker change not in this ship.",
   "T38: digests in cloudflare/skill-digests.ts (23 long skills; 6 short served whole). skill:<n>=digest, :full=body. WHY: layered loading, no fact deleted; digest names what only :full holds. Not shipped: needs ship + connector refresh.",
   "T39 done 6531e11: TRAPS.md added, POWERS repeats point to AGENT_CARD (card 34 lines, POWERS 2358 chars, check PASS). WHY: one home per fact, no fact deleted, card <=40 lines, POWERS <2600.",
-  "T19: trim >=700 chars of tool text before adding the 2 gateway tools, budget stays 20000 (only 12 free). WHY: tool text is paid in every chat."
+  "T19: trim >=700 chars of tool text before adding the 2 gateway tools, budget stays 20000 (only 12 free). WHY: tool text is paid in every chat.",
+  "T21: keep gateway with cf-docs only; no Context7/DeepWiki now. WHY: cf-docs needs no key, reply capped ~1.5k tok vs ~8k raw, tool text is small; no proof others save tokens."
  ],
- "next": "T21: run_command on dev: npm build, call upstreamList/upstreamCall (dist/gateway.js) on cf-docs with real fetch; measure reply chars vs gateway tool text; keep or drop, record decision. COMMIT: cloudflare/upstreams.ts.",
- "last_sha": "31e8a0975d335e0be9881f2dd3d9f63c32a87ad4",
+ "next": "T22 pixelfx: READ FINAL_PLAN.md pixelfx lines + source + licence; DO copy only needed effects into toolbox with NOTICE.md; TRAP seek-pure, licence; TEST seek-pure test + check.",
+ "last_sha": "915ea90a2eb04d157cee6351d646d14c75a92148",
  "log": [
-  "12-16T14:01 task 14 start: new scripts/release_notes.py + test_release_notes.py, hook in render_stages.stage_final and render_html.main, CI list; flags REPORT_V2, MEDIA_CHECK (off)",
   "12-16T14:02 auto: commit 801a47a to dev: engine-final task 14: release_notes.py (engine sha + HTML ref, media CHECK line)",
   "12-16T14:03 auto: run_command 227a36fe: set -e; pip install -q numpy pyyaml pillow playwright; python3 scripts/preflight.py scripts/release_",
   "12-16T14:06 auto: commit d333464 to dev: engine-final task 15: MIX_V2 voice chain (per-line level match, EQ, de-esser), f",
@@ -269,7 +269,8 @@
   "12-16T14:51 T20 verified on dev 31e8a09: check PASS, register + test list wired. Not shipped, not live-tested yet.",
   "12-16T14:52 auto: run_command f13d1b56: set -e",
   "12-16T14:53 auto: run_command e1b77a5a: set -e",
-  "12-16T14:53 auto: commit 915ea90 to dev: engine-final T21: cf-docs tested live (no key); comment updated"
+  "12-16T14:53 auto: commit 915ea90 to dev: engine-final T21: cf-docs tested live (no key); comment updated",
+  "12-16T14:54 T21 done, dev 915ea90, check PASS. Live test from GitHub runner only, deployed Worker not tested (not shipped)."
  ],
  "notes": [
   "PINNED: 'continue project mcp' = project_resume, read NEXT task card MUST-READ list, PROOF block, work non-stop, checkpoint per chunk. 12-16: 'New project MCP' in a new chat was read as continue.",
