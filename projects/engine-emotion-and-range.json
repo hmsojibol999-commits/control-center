@@ -4,7 +4,7 @@
  "goal": "Make the engine able to build ANY kind of video (story, kids, motivational, comedy, explainer, ad, news, English lessons) from just a script plus Claude's brain, with real emotion so the video does not feel robotic. Limit: no direct AI video generation like Sora/Kling; everything else possible. Claude reads the script, decides mood per line (happy, sad, cry, fear, anger, love, humor, suspense) and adds the small details itself.",
  "status": "active",
  "created": "2026-12-15T13:07:17.916Z",
- "updated": "2026-12-16T03:37:30.789Z",
+ "updated": "2026-12-16T03:37:55.720Z",
  "tasks": [
   {
    "id": 1,
@@ -277,7 +277,6 @@
  "next": "Task 39 video QC: repo_search ref dev in scripts/render_html.py and analyze_media.py for black/frozen/blurry/contact sheet (they exist: black, frozen, blurry in analyze_media); add only text overflow + safe-area check + QC report; unit test.",
  "last_sha": "bbfa35d385e04ca59369af9f65d09734460837c2",
  "log": [
-  "12-16T03:00 auto: run_command 27ecf52b: sed -n 18p package.json | tr ' ' '\\n' | grep -c 'test.js'; sed -n 18p package.json | tr ' ' '\\n' | g",
   "12-16T03:00 auto: run_command f0f9e6aa: npm run build >/dev/null 2>&1; L=$(sed -n 18p package.json); for f in dist/__tests__/*.test.js; do c",
   "12-16T03:01 auto: run_command e68e37bc: npm run build >/dev/null 2>&1; node --test dist/__tests__/fx-diagram.test.js dist/__tests__/fx-motio",
   "12-16T03:02 auto: commit 9f1ca80 to dev: task 34 step 2: run all fx-* unit tests in CI (they were missing from package.js",
@@ -316,7 +315,8 @@
   "12-16T03:33 auto: run_command 73fda872: python scripts/test_layout_scan.py | tail -4",
   "12-16T03:34 auto: render_html job db4cadd226764e2ea6007182c7a9ad7a (preview)",
   "12-16T03:37 auto: commit efac150 to dev: task 39 step 4: fix missing newline in render_html (SyntaxError from step 2)",
-  "12-16T03:37 auto: run_command 9210cb75: python -m py_compile scripts/render_html.py scripts/layout_scan.py && echo COMPILE_OK"
+  "12-16T03:37 auto: run_command 9210cb75: python -m py_compile scripts/render_html.py scripts/layout_scan.py && echo COMPILE_OK",
+  "12-16T03:37 auto: render_html job a22b16332e7c4fdfb3215822990e1af9 (preview)"
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest, no filler",
