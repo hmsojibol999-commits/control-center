@@ -4,7 +4,7 @@
  "goal": "Make the engine able to build ANY kind of video (story, kids, motivational, comedy, explainer, ad, news, English lessons) from just a script plus Claude's brain, with real emotion so the video does not feel robotic. Limit: no direct AI video generation like Sora/Kling; everything else possible. Claude reads the script, decides mood per line (happy, sad, cry, fear, anger, love, humor, suspense) and adds the small details itself.",
  "status": "active",
  "created": "2026-12-15T13:07:17.916Z",
- "updated": "2026-12-16T04:23:22.188Z",
+ "updated": "2026-12-16T04:25:37.268Z",
  "tasks": [
   {
    "id": 1,
@@ -104,7 +104,7 @@
   {
    "id": 20,
    "title": "Update CAPABILITIES.md, GAPS.md, HANDOFF.md with real results, check, ask Sajib, ship",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 21,
@@ -274,10 +274,9 @@
   "Task 46 done cbdc59b (TESTING.md, CAPABILITIES A16, HANDOFF, GAPS). .env.example needed no change. No ship: task 19 still open.",
   "Sajib (12-16): render takes time; he will test the render AFTER the whole project is completed. So do task 20 first, task 19 (render test) last. Limit nearly over, he moves to a new session."
  ],
- "next": "New session: task 20 first (final check, docs), ship ONCE per his 12-15 ship yes, noting task 19 untested. Then tell him to refresh the connector; render test (19) only when he says.",
+ "next": "Task 20: check PASS on dev (cbdc59b); ship ONCE per Sajib's 12-15 yes (task 19 untested). Then tell him to refresh connector; render test 19 only on his word.",
  "last_sha": "cbdc59bcafdfbde99b66587e1f475ce7cf102cc0",
  "log": [
-  "12-16T03:31 test_asset_manifest ALL PASS (16 checks)",
   "12-16T03:32 auto: commit a979b32 to dev: task 39 step 1: scripts/layout_scan.py (off-screen, cut text, safe-area from DOM",
   "12-16T03:32 auto: commit f4cc573 to dev: task 39 step 2: preview runs layout scan (12 moments) after the motion scan",
   "12-16T03:33 auto: run_command 32d385b8: python scripts/test_layout_scan.py",
@@ -316,7 +315,8 @@
   "12-16T04:16 auto: run_command bf88a54f: git fetch -q --depth=1 origin main && git worktree add -q /tmp/main FETCH_HEAD && git log -1 --forma",
   "12-16T04:17 auto: run_command 79f29d27: cat > /tmp/r.py <<'P'",
   "12-16T04:20 auto: run_command 6e4e9e1d: ls *.md .env* 2>/dev/null; cat .env.example 2>/dev/null; echo ---; grep -n \"^#\" CAPABILITIES.md; ech",
-  "12-16T04:21 auto: run_command e2fd71c0: cat > TESTING.md <<'E'"
+  "12-16T04:21 auto: run_command e2fd71c0: cat > TESTING.md <<'E'",
+  "12-16T04:25 12-16: final check PASS typecheck/build/test; CI dev success; about to ship"
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest, no filler",
