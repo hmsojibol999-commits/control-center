@@ -4,7 +4,7 @@
  "goal": "Polish and fully test everything built in engine-emotion-and-range (tasks 1-47) on dev, fix all real bugs, then ship ONCE. Long renders last.",
  "status": "active",
  "created": "2026-12-16T04:30:43.571Z",
- "updated": "2026-12-16T05:44:18.120Z",
+ "updated": "2026-12-16T05:47:24.326Z",
  "tasks": [
   {
    "id": 1,
@@ -69,7 +69,7 @@
   {
    "id": 13,
    "title": "Polish rough parts found (visual, audio, docs wording)",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 14,
@@ -99,12 +99,12 @@
  ],
  "decisions": [
   "Live connector validates voiceover style enum (old): emotion styles, mood music, new sfx cannot be rendered before ship. Do HTML-side tests first (5-8,10,11,14); ask Sajib about 4/9.",
-  "Layout scan keeps flagging lone word 'Test': kept on purpose, not a bug."
+  "Layout scan keeps flagging lone word 'Test': kept on purpose, not a bug.",
+  "Order set by Sajib: finish all non-render tasks first, then the render test tasks (4, 9, 17), then ship once."
  ],
- "next": "Task 16: run check; make the LAST commit with repo_commit (a code or tiny change, so CI runs); then ask Sajib for ship yes. Open: 13 (eyes/ears), 4 and 9 (his choice), 17, 18.",
+ "next": "Task 13 (polish what can be checked without ears), then render tasks 4, 9, 17 (need manual workflow because the live Worker rejects new voice styles/mood music/sfx before ship), then task 16 ship once with his yes, then 18.",
  "last_sha": "8ce66f9e8dc3aff6ff1280cdc0a26b879ad79c7d",
  "log": [
-  "12-16T04:55 auto: commit 453a8ac to dev: CI: add Python tests job (12 pure test scripts)",
   "12-16T04:56 auto: commit ea7bc7f to dev: TESTING.md: correct docker command, CI python job, polish task 2 results",
   "12-16T04:58 12-16: render_html refused style sad/excited (live schema enum = hook teach example calm cta); confirmed",
   "12-16T05:00 Sajib said continue 12-16; starting tasks 5-8 preview renders",
@@ -143,17 +143,16 @@
   "12-16T05:42 auto: run_command 28dbe6f0: python3 - <<'E'",
   "12-16T05:42 GAPS commit 9e729c9 (md only). Task 12: no open real bug left; earlier fixes: storyboard NaN/list crash 1cf5710, lottie last frame 2c67d2a, light-test text b2e9e2b.",
   "12-16T05:43 auto: run_command f3caf018: python3 - <<'E'",
-  "12-16T05:44 Docs commit 8ce66f9 (CAPABILITIES A17, TESTING). Head is md-only: ship would refuse until a repo_commit commit runs CI."
+  "12-16T05:44 Docs commit 8ce66f9 (CAPABILITIES A17, TESTING). Head is md-only: ship would refuse until a repo_commit commit runs CI.",
+  "12-16T05:47 check PASS typecheck/build/test on dev after 8ce66f9."
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest",
   "Sajib does not know engine internals: he gives commands, Claude fixes, updates, improves everything; 'sob tmr upor' = decide yourself",
-  "Big project, test well, polish, fix bugs, THEN merge to main (no ship before polish done)",
-  "Do every 1-2 min test yourself; long renders last, with his yes",
-  "Work on dev only; ship once; last commit via repo_commit (run_command pushes do not start CI)",
+  "ORDER (Sajib, 12-16): finish ALL non-render tasks first, then render/test tasks (4, 9, 17), THEN ship once. No ship before.",
+  "Work on dev only; last commit via repo_commit (run_command pushes do not start CI)",
   "Pages that use VOICE need voiceover lines in render_html previews (from .spec.json)",
-  "Shell tests in render image need -v /tmp/out:/out",
-  "Tasks 4 and 9 wait for Sajib's choice: ship first, or dispatch render workflow by hand",
+  "Render tasks 4 and 9 cannot run on the live Worker before ship (it rejects emotion voice styles, mood music, new sfx): need a manual workflow dispatch (gh_run_workflow, not tried this session; old note: run_command dispatch had GitHub 500 errors) - decide with Sajib",
   "ALWAYS pass name engine-polish to project_checkpoint: resuming another project by name makes it the active one",
   "Old project engine-emotion-and-range: 45/47, tasks 19 and 20 moved to the end of this project"
  ],
