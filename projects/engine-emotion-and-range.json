@@ -4,7 +4,7 @@
  "goal": "Make the engine able to build ANY kind of video (story, kids, motivational, comedy, explainer, ad, news, English lessons) from just a script plus Claude's brain, with real emotion so the video does not feel robotic. Limit: no direct AI video generation like Sora/Kling; everything else possible. Claude reads the script, decides mood per line (happy, sad, cry, fear, anger, love, humor, suspense) and adds the small details itself.",
  "status": "active",
  "created": "2026-12-15T13:07:17.916Z",
- "updated": "2026-12-16T03:14:01.827Z",
+ "updated": "2026-12-16T03:16:54.728Z",
  "tasks": [
   {
    "id": 1,
@@ -179,12 +179,12 @@
   {
    "id": 35,
    "title": "Voice word timestamps per line (Whisper/forced align) auto feed words for FX.character/kinetic/subs; test with a real take",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 36,
    "title": "Sound design pack: free CC0 or code-made sfx (whoosh pop click riser impact success fail); licence notes; check SFX_NAMES first",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 37,
@@ -243,7 +243,6 @@
   }
  ],
  "decisions": [
-  "Task 6: flat flag = range<10 st AND sentence-pitch spread<1.0 st AND loudness spread<2 dB. Set from one calibration run (Chatterbox EN range 14-17 st; edge Bangla neutral 9.1, emotional 9.3). Few takes: UNSURE. Not judged by ear.",
   "Task 7 done: 12 expressions + 17 poses all drawn (job 071288dd, by eye small size). Test page fixed to 5x6 grid (bee79f5).",
   "2026-12-15: NO ship now. Sajib adds more big system features to THIS project in a new session; ship once at the very end, after all work is done and tests pass.",
   "2026-12-15: Sajib's ChatGPT prompt merged into this project as tasks 21-46; cuts listed in plan. Status planning until 'shuru'.",
@@ -272,12 +271,12 @@
   "Task 33 done: scripts/design_check.py (tokens, contrast, safe, variety) + test ALL PASS (run_command), a9781e0, doc line + director pointer 4bd850d, check PASS. Task 34: FX.d3 already exists; read it first and extend (Three.js only if FX.d3 lacks lights/3D text).",
   "Task 34: FX.d3 already has rotate/lights/orbit/pin-HTML; gap was 3D text only -> FX.text3d (CSS 3D layered, seek-pure) instead of Three.js (no new lib). Found: fx-* unit tests were never in package.json test list; added them, fixed 4 failing (9f1ca80).",
   "Task 34 done: FX.text3d (scripts/fx-text3d.js, CSS 3D layers, 6 unit tests) seen by eye in preview 6bdce87d; doc 45db5d8; no Three.js lib added (FX.d3 already covers objects/lights/orbit). Fx unit tests now run in CI (package.json), 4 old failures fixed 9f1ca80.",
-  "Task 35: word timestamps already exist (CTC forced alignment + Whisper in voice_chatterbox.py; edge word marks); gap was glue only -> FX.words (flatten, find, time, at) in scripts/fx-words.js; no new alignment code."
+  "Task 35: word timestamps already exist (CTC forced alignment + Whisper in voice_chatterbox.py; edge word marks); gap was glue only -> FX.words (flatten, find, time, at) in scripts/fx-words.js; no new alignment code.",
+  "Task 35 done: FX.words (scripts/fx-words.js, 5 unit tests, 121 tests pass) verified with a real Chatterbox take (preview cca5d4ea: caption + NEVER flash at word start 0.97 s). Sync with audio by ear not verified. Doc be245bd."
  ],
- "next": "Task 35: look at preview cca5d4ea (check_render): report voice[i] words counts, frames show caption words in sync, 'NEVER!' flash at word time, cur line. Then doc line in toolbox-doc.ts (near line 5 VOICE) + skill pointer (genres-creative KINETIC line ok already); mark 35 done; task 36.",
- "last_sha": "3738d9af479bf3c54c0f68a87b2fac117e571a39",
+ "next": "Task 36 sound pack: read SFX_NAMES in cloudflare/htmlspec.ts line 17 and scripts/sfx_library.py; list missing among whoosh pop click riser impact success fail; add only missing, code-made; names also into toolbox-doc.ts (budget test); one real test.",
+ "last_sha": "be245bd188f0667bc3bf1a8bfabfd7c6116ac1a5",
  "log": [
-  "12-15T19:06 auto: commit 55a4d72 to dev: task 31 step 1b: fix seek-pure test for fx-light",
   "12-15T19:07 auto: commit 91ac320 to dev: task 30 step 3: diagram-test gap 100 so the VS badge is not cramped",
   "12-15T19:08 auto: commit c228b97 to dev: task 31 step 2: examples/light-test.html + FX.sparkle/FX.flash doc line",
   "12-15T19:09 auto: commit 6d43477 to dev: task 31 step 2b: light-test uses its own canvas per flash",
@@ -316,7 +315,8 @@
   "12-16T03:12 auto: render_html job cca5d4eadd6f43b19204fdf58fb16123 (preview)",
   "12-16T03:12 auto: run_command 5623ec68: npm ci >/dev/null 2>&1; npm run build >/dev/null 2>&1; npm test 2>&1 | grep -E '^# (tests|pass|fail)",
   "12-16T03:12 task 35 step 1 committed 3738d9a (FX.words lib+test+example); preview job cca5d4ea (chatterbox, words-test) running",
-  "12-16T03:14 auto: commit be245bd to dev: task 35 step 2: FX.words doc line"
+  "12-16T03:14 auto: commit be245bd to dev: task 35 step 2: FX.words doc line",
+  "12-16T03:16 task 35 done; 36 doing"
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest, no filler",
@@ -336,5 +336,5 @@
   "Edit files via repo_commit edits (old must match once); unit tests pattern src/__tests__/fx-motion.test.ts"
  ],
  "plan": "Goal: engine makes ANY video (story, kids, motivational, comedy, explainer, documentary, ad, news, trailer, 3D, English lessons) from a script + Claude brain, with real emotion, sharp design, good sound, auto QC. No generative video (Sora/Kling) and no photoreal people. ADDITIVE: old engine stays; new parts are doors/windows (GOAL.md), no templates, no JSON video builder.\nMERGED with Sajib's big prompt (2026-12-15, ChatGPT 'Master Engine Upgrade'). Overlap: camera=11, mood music/ducking=12-13, skills=15-18. New work = tasks 21-46.\nCUT OR CHANGED vs the prompt (told to Sajib):\n- Blueprint JSON as a render builder: NO (GOAL.md: no JSON video builder). Storyboard JSON is optional, for planning/QC only (24).\n- New MCP tools: NO new tools (budget.test.ts). Director and single-command flow = skills in list_toolbox + existing render_html (23,41).\n- Photoreal people, generative video, ready 'movie action' scenes: impossible free. SVG people, procedural, stock only.\n- Blender 3D in every job: NO. Three.js in the render page (34); Blender stays on-demand.\n- Separate README/ARCHITECTURE docs: NO duplicates; use CAPABILITIES, HANDOFF, GAPS; add small TESTING.md + .env.example (46).\n- Music: no verified free music source yet; code-made or CC0 with licence check (12). Free music licence NOT verified.\n- Voice emotion limits stay (Chatterbox: no laugh/sigh, no Bangla).\nPHASES (do in this order): \n0 SAFETY: 21 limit-safety v2; 22 audit map PROMPT_MAP.md (A done / B improve / C add; do not rebuild A).\n1 WORLD+CAMERA: 10, 11.\n2 VISUAL PARTS: 28 typography, 29 motion, 30 diagram/infographic, 31 effects, 32 transitions chooser, 33 design tokens + contrast/safe-area check, 34 Three.js 3D.\n3 AUDIO: 35 word timestamps to FX, 12 mood music, 13 ducking+ambience+sfx, 14 grade/slow-mo, 36 sound design pack, 37 audio QC.\n4 ASSETS: 38 asset manifest (source, licence, hash, fallback).\n5 DIRECTOR+SKILLS: 23 director skill, 24 storyboard JSON validator, 25-27 genre skill packs, 15 script-direction, 16 emotion-craft, 17 genre skills (english-shorts = one genre), 18 update video-workflow/video-qa.\n6 QC: 39 video QC (black/frozen frames, overflow, contact sheet), 40 script coverage + placeholder check.\n7 ORCHESTRATION: 41 make-video single-command skill with stage progress, retry limit 2; 42 job safety (duplicate guard, fps/size fallback report); 43 security review (untrusted HTML/URL/path, size limits); 44 16:9 and 1:1 at 30/60 fps.\n8 CLOSE: 45 tests incl. backward compat (old examples still render); 46 docs (CAPABILITIES, HANDOFF, GAPS, TESTING.md, .env.example, Termux notes); then 19 acceptance (30 s emotional story, plus one non-English-lesson genre; render only with Sajib's yes); then 20 final check, ask Sajib, ONE ship.\nEach part = one FX/option, one doc line, one real test. Free licences only. Check existing FX (lineChart, pie, parallax, snow, fire, smoke, kinetic, transition, morph, character, bubble) BEFORE building: extend, do not duplicate.\nRULES: dev only; check before ship; ship only with Sajib's yes; no final render without his yes; previews only when needed; checkpoint per chunk and BEFORE each task as 'doing' with exact files and next step; 'not verified' honestly; one GAPS/WEAK_POINTS line when needed. Project stays status planning until Sajib says shuru.",
- "report": "DONE: 1-18, 21-34, 47 on dev (check PASS 45db5d8; npm test 112 tests incl. all fx-* now). LEFT: 19, 20, 35-46. VERIFIED: check PASS; design_check ALL PASS; text3d, cut, motion, diagram, light previews seen by eye. FOUND+FIXED: fx-* unit tests were never in CI list; 4 failed, fixed. NOT VERIFIED/unsure: black sliver at ~8.6s cut-test; circle vs zoom look; timeline grey base; migration v3 deploy; skills by use; palettes by eye; safe-area numbers = rules of thumb; voice by ear; lip sync; camera; music/sfx by ear; ducking. No ship."
+ "report": "DONE: 1-18, 21-35, 47 on dev (check PASS be245bd; npm test 121 pass incl. all fx-*). LEFT: 19, 20, 36-46. VERIFIED: check PASS; design_check ALL PASS; previews by eye: text3d, cut, motion, diagram, light; words-test with a real Chatterbox take. NOT VERIFIED/unsure: caption sync vs audio by ear; black sliver ~8.6s cut-test; circle vs zoom look; timeline grey base; migration v3 deploy; skills by use; palettes by eye; safe-area numbers rules of thumb; voice by ear; lip sync; camera; music/sfx by ear; ducking. No ship."
 }
