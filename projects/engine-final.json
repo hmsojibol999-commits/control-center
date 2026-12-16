@@ -4,7 +4,7 @@
  "goal": "ONE final merged project. Finish everything half-done or waiting, with no duplicate work: engine-sounds tasks 6-15, engine-foundation, mcp-gateway, engine-detail-upgrade references, Ep01 remake (english-shorts-style-upgrade), plus the GAPS and WEAK_POINTS fixes. Light work first and shipped early; heavy renders last in ONE batch. The agent works by rules without asking Sajib, spends fewer tokens (ready-made plumbing, small tool text, one-command pipelines) and gets better through thinking-boost skills. Plan and details first (FINAL_PLAN.md); no coding until Sajib says start.",
  "status": "active",
  "created": "2026-12-16T10:56:13.310Z",
- "updated": "2026-12-16T15:30:02.979Z",
+ "updated": "2026-12-16T15:30:43.827Z",
  "tasks": [
   {
    "id": 1,
@@ -232,7 +232,6 @@
  "next": "T17: find why live voice lines are longer than local render (repo_search 'longer' in *.md, then voice_chatterbox.py / render_stages.py). Code reading only; renders go to HEAVY batch.",
  "last_sha": "9a99b9a30446a6aaa103bb0c278ad910adba54d3",
  "log": [
-  "12-16T14:29 auto: run_command af9d52a7: git show 6531e11 -p -- POWERS.md AGENT_CARD.md | head -90; wc -l AGENT_CARD.md; wc -c POWERS.md; npm",
   "12-16T14:33 auto: gh_commit 6b9695d to video_generator@dev: engine-final H5: ORDER RULE in AGENT_CARD (light tasks first, heavy last)",
   "12-16T14:33 auto: run_command 3ff4b7de: cat >> HANDOFF_DESIGN.md <<'EOF'",
   "12-16T14:36 H5 verified in HANDOFF_DESIGN.md. Light-first order: now task 19.",
@@ -271,7 +270,8 @@
   "12-16T15:25 auto: run_command 4dadf39c: cd /tmp; git clone -q --depth 1 https://github.com/Vincentwei1021/video-shotcraft s; cd s/references",
   "12-16T15:26 auto: commit 1909f75 to dev: engine-final T23: skills camera-shots and shot-review (own words; ideas from vid",
   "12-16T15:29 auto: commit 9a99b9a to dev: engine-final T24: skills voice-direction, sound-direction, video-direction; engl",
-  "12-16T15:30 T24 done 9a99b9a: 3 skills, check PASS, not shipped"
+  "12-16T15:30 T24 done 9a99b9a: 3 skills, check PASS, not shipped",
+  "12-16T15:30 auto: commit 4172301 to dev: engine-final T17: line seed and pause wobble depend on shard/cache position; STA"
  ],
  "notes": [
   "PINNED: 'continue project mcp' = project_resume, read NEXT task card MUST-READ list, PROOF block, work non-stop, checkpoint per chunk. 12-16: 'New project MCP' in a new chat was read as continue.",
