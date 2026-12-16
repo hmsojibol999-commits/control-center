@@ -32,6 +32,14 @@ test("each skill stays short", () => {
   }
 });
 
+test("toolbox part markers exist in the guide, in order", () => {
+  const parts = readFileSync(join(root, "cloudflare", "toolbox-parts.ts"), "utf8");
+  const markers = [...parts.matchAll(/^ {2}\["[a-z0-9]+", "([^"]+)"\],$/gm)].map((m) => m[1]);
+  assert.equal(markers.length, 10);
+  const at = markers.map((m) => coreDoc.indexOf(m));
+  assert.ok(at.every((p, i) => p >= 0 && (i === 0 || p > at[i - 1])), `marker positions: ${at.join(",")}`);
+});
+
 test("list_toolbox serves skills and the core doc points to them", () => {
   assert.ok(/skillsText\(topic\)/.test(workerSrc), "worker.ts must call skillsText(topic) in list_toolbox");
   assert.ok(/topic \\"skills\\"|topic "skills"/.test(coreDoc), "core doc must mention the skills topic");
