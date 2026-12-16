@@ -294,6 +294,29 @@ Checkpoint after stage 5 and after stage 7. Not verified: the whole flow end to 
 6. Free and open only. Money, deleting data, public links, GPU or ship: ask first.
 Act in small steps. Stay inside what was asked; report other problems, do not fix them unasked.`,
   },
+  "camera-shots": {
+    when: "Planning shots and camera moves for a video: which move says what, and how long to hold.",
+    body: `CAMERA AND SHOTS. Pick the move by what the viewer should feel. Numbers are starting points.
+- Slow push in: please look. 3 s or more.
+- Snap zoom (about 0.2 s, ease in, small overshoot or short shake): THIS one. Show the wide view first, then hold to read.
+- Depth slide: 3 layers moving at different speeds (far blurred, middle sharp, near fast). End on the subject and lift it.
+- Freeze and orbit: stop the content, keep the camera moving. For the one peak number.
+- Pull back while the rest dims: ending, only this matters.
+RULES: one move per shot; one trick is the star only once per video; keep dense information facing front, tilt only for mood; no handheld shake by default; full screen beat hits 3 at most; opening has one hero and one complete arc; speed comes from easing and stagger, never linear motion.
+Hold at least 1 s after key text or a logo lands.
+Ideas from video-shotcraft (Apache-2.0), rewritten.`,
+  },
+  "shot-review": {
+    when: "Directing and reviewing before delivery: feature coverage, phone readability, rework habits.",
+    body: `SHOT REVIEW.
+PLAN: list what must be shown and give each a shot. Cut shots that repeat information. From a reference, list its techniques first, then choose what fits this video.
+READABILITY (short side 1080 px): narration text letter height 56 px or more, other text to be read 32 px or more. Text in zoomed shots must stay sharp: make the source large and scale down.
+HONEST SCREENS: a real product page is shown from a real screenshot; mock content is full and believable, with no private data.
+SOUND: lock the picture first, then place effects on frames; any timing change means placing them again.
+CHECK: look at rendered frames yourself for layout, shake, blur and overlap before the user sees them.
+FEEDBACK: if it is unclear which part is meant, ask first; undo a wrong change instead of patching over it.
+Ideas from video-shotcraft (Apache-2.0), rewritten.`,
+  },
   "agent-efficiency": {
     when: "Saving tokens and surviving the usage limit during long work.",
     body: `AGENT EFFICIENCY.
