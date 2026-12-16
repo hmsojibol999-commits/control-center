@@ -4,7 +4,7 @@
  "goal": "ONE final merged project. Finish everything half-done or waiting, with no duplicate work: engine-sounds tasks 6-15, engine-foundation, mcp-gateway, engine-detail-upgrade references, Ep01 remake (english-shorts-style-upgrade), plus the GAPS and WEAK_POINTS fixes. Light work first and shipped early; heavy renders last in ONE batch. The agent works by rules without asking Sajib, spends fewer tokens (ready-made plumbing, small tool text, one-command pipelines) and gets better through thinking-boost skills. Plan and details first (FINAL_PLAN.md); no coding until Sajib says start.",
  "status": "active",
  "created": "2026-12-16T10:56:13.310Z",
- "updated": "2026-12-16T16:12:20.295Z",
+ "updated": "2026-12-16T16:13:28.039Z",
  "tasks": [
   {
    "id": 1,
@@ -238,7 +238,6 @@
  "next": "T30 part 1: build examples/en-short-ep01-remake.html from en-short-ep01-discuss-about.html using FX.character + FX.bubble (2 people, red X / green tick bubbles). READ skill:characters, Ep01 html. TRAP: safe area y 192-1594. TEST: render_html preview:true. COMMIT: the html.",
  "last_sha": "2827e9eb75d6ec064fd3ad91a02b6d467d1bbd71",
  "log": [
-  "12-16T15:15 auto: render_html job a91722616d3049dab5f4799abd85c0ec (preview)",
   "12-16T15:18 T22 0725100: check dev PASS; preview job a91722616d3049dab5f4799abd85c0ec still running, frames not seen",
   "12-16T15:18 T22 verified: check PASS, preview a91722616d3049dab5f4799abd85c0ec shows pow, poof, confetti",
   "12-16T15:23 T23 start: find sources + licences for video-shotcraft, lemo-opuscar; then write skill in own words",
@@ -277,7 +276,8 @@
   "12-16T16:09 auto: commit c128f60 to dev: engine-final T29: heavy batch list written into FINAL_PLAN stage 6",
   "12-16T16:10 auto: commit 2827e9e to dev: engine-final T18b: SOUND_PRESET flag (OFF) in render_html: music_volume, sfx gai",
   "12-16T16:11 auto: run_command 10ec88a0: set -e",
-  "12-16T16:12 T18b 2827e9e SOUND_PRESET flag OFF in render_html + test_sound_preset_wire.py; CI green (Typecheck, Python tests). Now T30 part 1: Ep01 remake HTML."
+  "12-16T16:12 T18b 2827e9e SOUND_PRESET flag OFF in render_html + test_sound_preset_wire.py; CI green (Typecheck, Python tests). Now T30 part 1: Ep01 remake HTML.",
+  "12-16T16:13 auto: run_command ebd7c18d: set -e"
  ],
  "notes": [
   "PINNED: 'continue project mcp' = project_resume, read NEXT task card MUST-READ list, PROOF block, work non-stop, checkpoint per chunk. 12-16: 'New project MCP' in a new chat was read as continue.",
