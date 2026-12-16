@@ -4,7 +4,7 @@
  "goal": "ONE final merged project. Finish everything half-done or waiting, with no duplicate work: engine-sounds tasks 6-15, engine-foundation, mcp-gateway, engine-detail-upgrade references, Ep01 remake (english-shorts-style-upgrade), plus the GAPS and WEAK_POINTS fixes. Light work first and shipped early; heavy renders last in ONE batch. The agent works by rules without asking Sajib, spends fewer tokens (ready-made plumbing, small tool text, one-command pipelines) and gets better through thinking-boost skills. Plan and details first (FINAL_PLAN.md); no coding until Sajib says start.",
  "status": "active",
  "created": "2026-12-16T10:56:13.310Z",
- "updated": "2026-12-16T14:36:47.354Z",
+ "updated": "2026-12-16T14:36:52.621Z",
  "tasks": [
   {
    "id": 1,
@@ -229,7 +229,6 @@
  "next": "T19: gateway mini-design into FINAL_PLAN.md. READ: FINAL_PLAN '## STAGE' S3; cloudflare/ outline; budget.test. DO: 2 tools, allowlist, secrets, trim. TRAP: tool-text budget. COMMIT: FINAL_PLAN.md. 15 is in the HEAVY batch.",
  "last_sha": "9f5a5f9ec24cee88efa3f729b88e524e3743d470",
  "log": [
-  "12-16T13:19 Shipped f0f6867. Next agent: verify skills live via list_toolbox skills.",
   "12-16T13:31 skills live on main f0f6867 verified",
   "12-16T13:32 auto: commit d7ce9c5 to dev: engine-final task 11 (WIP): ear_report.py joins ear checks with trust labels + t",
   "12-16T13:32 auto: run_command 14e16a94: set -e",
@@ -268,7 +267,8 @@
   "12-16T14:29 auto: run_command af9d52a7: git show 6531e11 -p -- POWERS.md AGENT_CARD.md | head -90; wc -l AGENT_CARD.md; wc -c POWERS.md; npm",
   "12-16T14:33 auto: gh_commit 6b9695d to video_generator@dev: engine-final H5: ORDER RULE in AGENT_CARD (light tasks first, heavy last)",
   "12-16T14:33 auto: run_command 3ff4b7de: cat >> HANDOFF_DESIGN.md <<'EOF'",
-  "12-16T14:36 H5 verified in HANDOFF_DESIGN.md. Light-first order: now task 19."
+  "12-16T14:36 H5 verified in HANDOFF_DESIGN.md. Light-first order: now task 19.",
+  "12-16T14:36 auto: run_command ecb0c8ca: grep -n -A14 '^## STAGE 3' FINAL_PLAN.md || grep -n '^## ' FINAL_PLAN.md; grep -rn 'gateway' FINAL_P"
  ],
  "notes": [
   "PINNED: 'continue project mcp' = project_resume, read NEXT task card MUST-READ list, PROOF block, work non-stop, checkpoint per chunk. 12-16: 'New project MCP' in a new chat was read as continue.",
