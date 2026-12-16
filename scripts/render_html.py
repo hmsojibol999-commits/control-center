@@ -361,6 +361,26 @@ def default_music(seconds, path):
     write_wav(path, mix[: int(seconds * SR)])
 
 
+def mix_v2_on():
+    """MIX_V2=1 turns on the extra voice processing (level match per line, EQ, de-esser). Off by default."""
+    return os.environ.get("MIX_V2") == "1"
+
+
+def voice_line_filter(index, n, tempo, start, v2):
+    """Filter text for one voice line. v2 adds a per-line level match so quiet and loud lines sit together."""
+    level = f"loudnorm=I=-18:TP=-2:LRA=7," if v2 else ""
+    return (f"[{index}:a]atempo={tempo:.3f},{level}adelay={int(start * 1000)}:all=1,"
+            f"aresample={SR}[v{n}]")
+
+
+def voice_eq_filter(v2):
+    """EQ and de-esser for the joined voice (v2 only): trim mud, add presence, tame hiss."""
+    if not v2:
+        return ""
+    return ("equalizer=f=250:t=q:w=1:g=-2,equalizer=f=3500:t=q:w=1:g=2,"
+            "deesser=i=0.4:m=0.5:f=0.5,")
+
+
 def mux(silent, final, total, clips, music, music_volume, effects):
     """Mix voice, music and effects as separate stems, then set the final loudness.
 
@@ -376,13 +396,13 @@ def mux(silent, final, total, clips, music, music_volume, effects):
     voices = []
     for n, (path, start, tempo) in enumerate(clips):
         cmd += ["-i", str(path)]
-        graph.append(f"[{index}:a]atempo={tempo:.3f},adelay={int(start * 1000)}:all=1,aresample={SR}[v{n}]")
+        graph.append(voice_line_filter(index, n, tempo, start, mix_v2_on()))
         voices.append(f"[v{n}]")
         index += 1
     keys = int(bool(music)) + int(bool(effects)) if voices else 0
     if voices:
         chain = (f"{''.join(voices)}amix=inputs={len(voices)}:duration=longest:normalize=0,apad,"
-                 f"atrim=0:{total:.3f},highpass=f=80,"
+                 f"atrim=0:{total:.3f},highpass=f=80,{voice_eq_filter(mix_v2_on())}"
                  "acompressor=threshold=0.125:ratio=3:attack=8:release=120:makeup=1.5,"
                  f"loudnorm=I={VOICE_LUFS}:TP=-2:LRA=7,aresample={SR}")
         if keys:
@@ -815,6 +835,12 @@ def main():
         with open(OUT / "report.txt", "a", encoding="utf-8") as handle:
             handle.write("\n" + summary)
         print(summary)
+    import release_notes  # flags REPORT_V2 / MEDIA_CHECK, OFF by default
+    extra = release_notes.extra_lines(OUT / "video.mp4", total, os.environ.get("HTML_PAYLOAD", ""), html)
+    if extra:
+        with open(OUT / "report.txt", "a", encoding="utf-8") as handle:
+            handle.write("\n" + extra)
+        print(extra)
 
 
 if __name__ == "__main__":

@@ -58,7 +58,8 @@ def label(rate):
 
 def load_model():
     import torch
-    return torch.hub.load("tarepan/SpeechMOS:v1.2.0", "utmos22_strong", trust_repo=True)
+    # skip_validation: torch.hub asks the GitHub API about forks first; from a shared runner that call is often rate limited
+    return torch.hub.load("tarepan/SpeechMOS:v1.2.0", "utmos22_strong", trust_repo=True, skip_validation=True)
 
 
 def main():
