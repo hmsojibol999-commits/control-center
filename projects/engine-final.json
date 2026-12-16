@@ -4,7 +4,7 @@
  "goal": "ONE final merged project. Finish everything half-done or waiting, with no duplicate work: engine-sounds tasks 6-15, engine-foundation, mcp-gateway, engine-detail-upgrade references, Ep01 remake (english-shorts-style-upgrade), plus the GAPS and WEAK_POINTS fixes. Light work first and shipped early; heavy renders last in ONE batch. The agent works by rules without asking Sajib, spends fewer tokens (ready-made plumbing, small tool text, one-command pipelines) and gets better through thinking-boost skills. Plan and details first (FINAL_PLAN.md); no coding until Sajib says start.",
  "status": "active",
  "created": "2026-12-16T10:56:13.310Z",
- "updated": "2026-12-16T17:08:39.016Z",
+ "updated": "2026-12-16T17:09:14.083Z",
  "tasks": [
   {
    "id": 1,
@@ -239,7 +239,6 @@
  "next": "T30: check_render 67c0841350f04b228251d7cc890b58df (don't restart), look at frames + layout scan; then T33 docs (non-voice), then voice T15/T16, heavy batch, T34/35.",
  "last_sha": "09197704cccb03b09299e7c6428228172e41f6a1",
  "log": [
-  "12-16T15:43 auto: commit daa3f94 to dev: engine-final T28: shot_voice.py (stub VOICE + toolbox for screenshots) + test (W",
   "12-16T15:55 T28 doing: wire scripts/shot_voice.py into scripts/screenshot.py (route inject for repo video pages); then list test in CI/package.json",
   "12-16T15:55 auto: commit 4486dfd to dev: engine-final T28: screenshot.py injects stub VOICE + toolbox for repo video page",
   "12-16T15:56 auto: run_command 03d20039: set -e",
@@ -278,7 +277,8 @@
   "12-16T17:07 auto: run_command b567ffbc: f=$(git show --name-only --format= 0919770 c75b660 | grep '\\.html$' | head -1); echo \"$f\"; wc -lc \"$",
   "12-16T17:07 auto: run_command 5cee3e42: f=$(git grep -lE \"INCORRECT\" -- '*.html' | head -1); echo \"$f\"; wc -lc \"$f\"; cut -c1-700 \"$f\"",
   "12-16T17:08 auto: run_command c9a40b22: for f in $(git grep -l \"FX.character\" -- 'examples/*.html' | grep -i ep01); do echo \"== $f\"; grep -n",
-  "12-16T17:08 auto: run_command 2c7577f3: f=examples/en-short-ep01-remake.html; grep -nE \"boyEl|girlEl|top:1[0-9]{3}px;width:960|who: .boy|xb2"
+  "12-16T17:08 auto: run_command 2c7577f3: f=examples/en-short-ep01-remake.html; grep -nE \"boyEl|girlEl|top:1[0-9]{3}px;width:960|who: .boy|xb2",
+  "12-16T17:09 auto: run_command 5327d1e8: set -e; f=examples/en-short-ep01-remake.html"
  ],
  "notes": [
   "PINNED: 'continue project mcp' = project_resume, read NEXT must-read list, PROOF block, work non-stop, checkpoint per chunk.",
