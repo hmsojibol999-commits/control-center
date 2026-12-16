@@ -14,7 +14,7 @@ Slow renders, tests and voice jobs go last, in one batch.
 ## Guards
 - Full 32-hex job id, never padded or invented.
 - Copy exact old text from a fresh read before editing; keep the anchor; read the diff.
-- py_compile changed .py, bash -n changed .sh; new test file goes in package.json test.
+- Before a code commit: python3 scripts/preflight.py <changed files> (syntax, test list); new test file goes in package.json test.
 - Long command: set -e and import check first. Render + all checks in ONE command, -v "$CLAUDE_OUT":/o.
 - Measure the baseline before writing a pass rule.
 - 9:16 pages: pass width/height; check DURATION and seek.

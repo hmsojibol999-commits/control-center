@@ -40,6 +40,6 @@ jobs:
       - run: pip install -q numpy pyyaml pillow playwright
       - name: Pure python tests (no ffmpeg, no browser)
         run: |
-          for t in asset_manifest audio_qc design_check download_guard fill layout_scan mood_music script_check sfx_comedy sfx_emotion storyboard voice_helpers; do
+          for t in asset_manifest audio_qc design_check download_guard fill layout_scan mood_music preflight script_check sfx_comedy sfx_emotion storyboard voice_helpers; do
             echo "== $t"; python3 scripts/test_$t.py || exit 1
           done
