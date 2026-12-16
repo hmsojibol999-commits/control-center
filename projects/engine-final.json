@@ -4,7 +4,7 @@
  "goal": "ONE final merged project. Finish everything half-done or waiting, with no duplicate work: engine-sounds tasks 6-15, engine-foundation, mcp-gateway, engine-detail-upgrade references, Ep01 remake (english-shorts-style-upgrade), plus the GAPS and WEAK_POINTS fixes. Light work first and shipped early; heavy renders last in ONE batch. The agent works by rules without asking Sajib, spends fewer tokens (ready-made plumbing, small tool text, one-command pipelines) and gets better through thinking-boost skills. Plan and details first (FINAL_PLAN.md); no coding until Sajib says start.",
  "status": "active",
  "created": "2026-12-16T10:56:13.310Z",
- "updated": "2026-12-16T15:36:09.088Z",
+ "updated": "2026-12-16T15:39:13.330Z",
  "tasks": [
   {
    "id": 1,
@@ -234,7 +234,6 @@
  "next": "T27: analyze_media for private draft clips (local analysis; ai_edge_litert in image or skip sound tags). READ: skill:video-editing digest, src/analyze-flow.ts, cloudflare/analyze-tool.ts. Light; no render.",
  "last_sha": "0fffe12569b47cf50720bd3fea141bba90ddada2",
  "log": [
-  "12-16T14:37 auto: commit e29b5de to dev: engine-final task 19: mcp-gateway mini-design in FINAL_PLAN.md",
   "12-16T14:38 auto: commit c376594 to dev: engine-final: AGENT_CARD back under 2600 chars (test green); tidy task 19 design",
   "12-16T14:39 c376594 check PASS (also fixed AGENT_CARD size, broken by 6b9695d which ran no check).",
   "12-16T14:39 auto: run_command 44c5f9fa: echo \"- 12-16: AGENT_CARD edit committed with gh_commit, no check run: budget test stayed red. Run c",
@@ -273,7 +272,8 @@
   "12-16T15:34 auto: commit 3346335 to dev: engine-final T26: actions tool shows run start/end/total and slow step times (sr",
   "12-16T15:35 auto: commit 7ddd78b to dev: engine-final T26: fix job type for typecheck",
   "12-16T15:36 auto: commit 0fffe12 to dev: engine-final T26: GAPS 12-13 and 12-15 marked done (not shipped)",
-  "12-16T15:36 T26 done 7ddd78b, GAPS 0fffe12"
+  "12-16T15:36 T26 done 7ddd78b, GAPS 0fffe12",
+  "12-16T15:39 auto: commit 12fbb13 to dev: engine-final T27: option B, drafts are checked by the render's own summary+frame"
  ],
  "notes": [
   "PINNED: 'continue project mcp' = project_resume, read NEXT task card MUST-READ list, PROOF block, work non-stop, checkpoint per chunk. 12-16: 'New project MCP' in a new chat was read as continue.",
