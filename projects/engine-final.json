@@ -4,7 +4,7 @@
  "goal": "ONE final merged project. Finish everything half-done or waiting, with no duplicate work: engine-sounds tasks 6-15, engine-foundation, mcp-gateway, engine-detail-upgrade references, Ep01 remake (english-shorts-style-upgrade), plus the GAPS and WEAK_POINTS fixes. Light work first and shipped early; heavy renders last in ONE batch. The agent works by rules without asking Sajib, spends fewer tokens (ready-made plumbing, small tool text, one-command pipelines) and gets better through thinking-boost skills. Plan and details first (FINAL_PLAN.md); no coding until Sajib says start.",
  "status": "active",
  "created": "2026-12-16T10:56:13.310Z",
- "updated": "2026-12-16T12:57:48.739Z",
+ "updated": "2026-12-16T13:02:45.417Z",
  "tasks": [
   {
    "id": 1,
@@ -203,7 +203,8 @@
   "12-16T12:56 auto: run_command 44490f42: set -e",
   "12-16T12:56 auto: commit 55da3d0 to dev: preflight: fix doubled .test in message",
   "12-16T12:56 auto: run_command 0f4e41e9: set -e",
-  "12-16T12:56 auto: commit 532a57b to dev: engine-final tasks 4-5: run preflight test in CI; card says use preflight"
+  "12-16T12:56 auto: commit 532a57b to dev: engine-final tasks 4-5: run preflight test in CI; card says use preflight",
+  "12-16T13:02 auto: commit 12d7910 to dev: engine-final task 6: list_toolbox returns small parts; topic 'all' gives the ful"
  ],
  "notes": [
   "Sajib writes Bangla (also Latin letters); reply short simple Bangla, friendly, honest; never invent",
