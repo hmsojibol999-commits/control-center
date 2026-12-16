@@ -1,0 +1,34 @@
+# engine-sounds work log (read this to continue the project)
+
+Rule (Sajib, 2026-12-16): after EVERY task add a section here (what was done, files, job ids, numbers, not verified,
+next) and commit it. Add, do not overwrite old sections.
+Wish: English voice first; Bangla later. Kaggle GPU only after his yes.
+
+## Task 1: audit (code read only)
+Mix is in scripts/render_html.py mux(): compressor + dynamic loudnorm over the whole voice track.
+
+## Tasks 2-3
+- scripts/ear_probe.py (job 7320ace0ed56469aa1e235218f5811a2, one voice, one sentence), level vs neutral raw -> mixed:
+  whisper -4.8 -> -2.5 dB; sad -1.5 -> -0.9; angry +1.0 -> -0.5. The mix flattens styles (filter not isolated).
+  Pitch sad/angry 149/157 Hz.
+- scripts/ear_testset.py: 18 edge lines + labels.json. scripts/ear_levels.py + test (passed, job fea732a2).
+- Not verified: jump limit 6 LU is a guess; not run on a real video; ear tests are not in CI (need ffmpeg).
+
+## Task 4: sfx timing
+- scripts/ear_onsets.py + test (job d6bd6e55bc3443878b43cdbd55dd7956).
+- 'wrong' 0.18 s is its loudest point (second tone), onset 0.000; mix adds about 0.01 s.
+- whoosh peaks at 0.18 s, code comment says 0.11 (fix in task 13). Music timing not checked.
+
+## Task 5: emotion check
+- scripts/ear_emotion.py, emotion2vec+ base (job ee38df7508a74abca90061c9af5a1d3a).
+- RAVDESS 216 files: 93.1% all labels, 93.5% five; neutral 100, happy 94, sad 94, angry 98, fearful 83.
+- All 18 edge lines heard as neutral.
+- Not verified: accuracy on TTS voices; possible overlap of RAVDESS with model training; no whisper class.
+- Run: host python on runner (setup python), pip torch (cpu) funasr huggingface_hub soundfile, apt-get update + ffmpeg;
+  RAVDESS: https://zenodo.org/api/records/1188976/files/Audio_Speech_Actors_01-24.zip/content (send a user agent;
+  CC BY-NC-SA, measuring only). About 7 minutes.
+
+## Plan from here (Sajib agreed 2026-12-16)
+1. Measure Chatterbox English lines. 2. Orpheus and Qwen3-TTS (licences to verify on model cards; Kaggle: ask).
+3. Sajib picks by ear. 4. Put the winner in, fix the mix. No more time on edge emotion settings.
+Task 6 (naturalness score) is still open. Task 12 (Bangla) is postponed.
