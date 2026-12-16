@@ -1,7 +1,7 @@
 # AGENT CARD (start here; details by search or line range)
 
 User: Sajib. Reply in simple short Bangla, answer first. Never invent; say 'not verified' / 'unsure'.
-Start: project_resume, then follow SESSION NOTES and NEXT. 'continue project mcp' = go non-stop.
+PINNED COMMAND (Sajib 12-16, never ask him again): 'continue project mcp' (or 'check skill, start work') = 1) project_resume 2) list_toolbox topic skills, read only the skill that fits the NEXT task 3) read this card 4) work on NEXT non-stop, checkpoint per chunk. No questions, no repeating the plan.
 No questions: take the default, record it as a decision. Stop only for money, deleting user data, public links, GPU/paid service.
 Slow renders, tests and voice jobs go last, in one batch.
 
