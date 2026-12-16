@@ -4,7 +4,7 @@
  "goal": "Polish and fully test everything built in engine-emotion-and-range (tasks 1-47) on dev, fix all real bugs, then ship ONCE. Long renders last.",
  "status": "active",
  "created": "2026-12-16T04:30:43.571Z",
- "updated": "2026-12-16T07:13:14.322Z",
+ "updated": "2026-12-16T07:14:46.686Z",
  "tasks": [
   {
    "id": 1,
@@ -107,7 +107,6 @@
  "next": "Task 13 polish (non-sound), then 16 (check, CI, ask Sajib, ship once), 18, then SOUNDS last",
  "last_sha": "49d643dcf62189a2c2292ea51bcbbe5de7ed1288",
  "log": [
-  "12-16T05:30 auto: render_html job fb002f2694b64154a1762d328b39cbe5 (preview)",
   "12-16T05:34 auto: render_html job b8b0aab7e83f493b881811b87edca5f8 (preview)",
   "12-16T05:34 auto: render_html job 988473303bf84b0f9e94315fccc86125 (preview)",
   "12-16T05:34 Task 14 started. test-short.html preview FAILS without voiceover (3 jobs, 3 sizes), WORKS with voiceover (9:16, job fb002f2694b64154a1762d328b39cbe5). Cause not read from logs, inferred only.",
@@ -146,7 +145,8 @@
   "12-16T06:49 auto: run_command dbd2805f: IMG=ghcr.io/hmsojibol999-commits/docuvideo-render:dev",
   "12-16T07:11 auto: commit 49d643d to dev: remove accidentally committed render output (out/) from 879c3ca",
   "12-16T07:11 17b skit full render done and measured; out/ files removed from dev (49d643d)",
-  "12-16T07:13 Task 13 started: list non-sound rough parts from GAPS/WEAK_POINTS and fix small ones"
+  "12-16T07:13 Task 13 started: list non-sound rough parts from GAPS/WEAK_POINTS and fix small ones",
+  "12-16T07:14 auto: render_html job fa9a25e3243643828fe71401d854f4fe (preview)"
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest",
