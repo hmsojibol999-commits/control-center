@@ -18,6 +18,8 @@ Rule for agents: when the user says he will do a project, add its name and one l
 
 - `mcp-gateway` (added 2026-12-16; NEXT after engine-sounds is finished; NOT started). Free Claude allows one custom connector, so DocuVideo calls outside remote MCP servers as a gateway. Idea: 2 tools only (upstream_list, upstream_call), fixed URL allowlist, keys in Cloudflare secrets, long replies trimmed, no OAuth and no local/stdio servers. Order: gateway, Cloudflare Docs test, measure token cost, then Context7, DeepWiki. HyperFrames (Apache 2.0): learn from its code, not as a server. Sajib's wishes: free, open source preferred (Context7 backend and DeepWiki are not fully open), only what runs on GitHub, no Kaggle/GPU, save tokens without losing quality.
 
+- `engine-detail-upgrade` references (added 2026-12-16, user agreed; NOT started). Use: github.com/patch-gg/pixelfx (MIT, see NOTICE.md; copy only needed effects, pixel style); github.com/Vincentwei1021/video-shotcraft (Apache-2.0; ideas for shots and camera moves only, Remotion has its own licence); github.com/lemomo-ai/lemo-opuscar (learn style and directing guides; check licence per part, some non-commercial); librosa (audio checks). Later if needed: ManimCommunity/manim, pmndrs/react-three-rapier (needs React). Skipped: ahujasid/mcp-for-blender. Read from page or search results only (manim, librosa, rapier from memory); source code not read yet.
+
 ## Note
 
 - Only these two were found in the repo files (checked 2026-12-13). Other projects the user listed elsewhere are not here yet (not verified): he will tell them and an agent adds them.
