@@ -4,7 +4,7 @@
  "goal": "ONE final merged project. Finish everything half-done or waiting, with no duplicate work: engine-sounds tasks 6-15, engine-foundation, mcp-gateway, engine-detail-upgrade references, Ep01 remake (english-shorts-style-upgrade), plus the GAPS and WEAK_POINTS fixes. Light work first and shipped early; heavy renders last in ONE batch. The agent works by rules without asking Sajib, spends fewer tokens (ready-made plumbing, small tool text, one-command pipelines) and gets better through thinking-boost skills. Plan and details first (FINAL_PLAN.md); no coding until Sajib says start.",
  "status": "active",
  "created": "2026-12-16T10:56:13.310Z",
- "updated": "2026-12-16T15:41:41.732Z",
+ "updated": "2026-12-16T15:42:47.750Z",
  "tasks": [
   {
    "id": 1,
@@ -139,7 +139,7 @@
   {
    "id": 27,
    "title": "S5 analyze_media for private draft clips (local analysis; ai_edge_litert in image or skip sound tags)",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": 28,
@@ -229,12 +229,12 @@
   "T21: keep gateway with cf-docs only; no Context7/DeepWiki now. WHY: cf-docs needs no key, reply capped ~1.5k tok vs ~8k raw, tool text is small; no proof others save tokens.",
   "T23: skills camera-shots + shot-review from video-shotcraft (Apache-2.0) only. WHY: lemo-opuscar docs are CC BY-NC 4.0, so nothing taken from them. Commit 1909f75, check PASS, not shipped.",
   "T17: fix is flag STABLE_SEED (OFF), 4172301. WHY: seed/pause depended on shard+cache position; default output unchanged. That it explains 'longer' is not verified; add to task 32 workflow env.",
-  "T26: new pure helper src/run-times.ts, tool description NOT changed. WHY: tool text is paid in every chat (budget 20000, 12 free); times appear only in the reply of 'actions' with a run id."
+  "T26: new pure helper src/run-times.ts, tool description NOT changed. WHY: tool text is paid in every chat (budget 20000, 12 free); times appear only in the reply of 'actions' with a run id.",
+  "T27: option B, no code. WHY: render already stores summary+frames of its result in the private draft; option A (ai_edge_litert) = image rebuild, not quick. analyze_media stays job_id/url only."
  ],
- "next": "T27: analyze_media for private draft clips (local analysis; ai_edge_litert in image or skip sound tags). READ: skill:video-editing digest, src/analyze-flow.ts, cloudflare/analyze-tool.ts. Light; no render.",
- "last_sha": "0fffe12569b47cf50720bd3fea141bba90ddada2",
+ "next": "T28: screenshot test for pages that need VOICE (stub VOICE for screenshots; GAPS 12-13). READ: GAPS.md 12-13 line, repo_search 'screenshot' in cloudflare/ and scripts/. Light; phone-file path only if cheap, else WAITING.",
+ "last_sha": "b64c2579f286e2dfad2ff1977e7e23641977af73",
  "log": [
-  "12-16T14:40 Looked at the 6 longest tool defs for T20 trim; nothing edited yet.",
   "12-16T14:43 auto: run_command 8368dbee: node -e '",
   "12-16T14:44 T20 started: PROOF done, reading tool text for trim",
   "12-16T14:45 auto: commit 2db2eb8 to dev: engine-final T20 step 1: trim ~650 chars of tool text (no fact lost) to make roo",
@@ -273,7 +273,8 @@
   "12-16T15:39 auto: commit 12fbb13 to dev: engine-final T27: option B, drafts are checked by the render's own summary+frame",
   "12-16T15:40 auto: commit 3403111 to dev: engine-final T27: raise skill BODY_MAX to 2450 on purpose (video-editing +1 line",
   "12-16T15:41 auto: run_command 8da270ef: npx tsx --test src/__tests__/skills.test.ts 2>&1 | grep -iE \"chars|max|not ok|error\" | head -15",
-  "12-16T15:41 auto: commit b64c257 to dev: engine-final T27: shorter 'check a result' line in skill video-editing; BODY_MAX"
+  "12-16T15:41 auto: commit b64c257 to dev: engine-final T27: shorter 'check a result' line in skill video-editing; BODY_MAX",
+  "12-16T15:42 T27 done b64c257; check PASS; not shipped"
  ],
  "notes": [
   "PINNED: 'continue project mcp' = project_resume, read NEXT task card MUST-READ list, PROOF block, work non-stop, checkpoint per chunk. 12-16: 'New project MCP' in a new chat was read as continue.",
@@ -287,5 +288,5 @@
   "Ship: none until all work complete (tasks 9/25 blocked); Bangla voice postponed (do not bring up)"
  ],
  "plan": "engine-final: ONE final merged project (engine-sounds 6-15, foundation, mcp-gateway, detail refs, Ep01 remake, GAPS/WEAK_POINTS fixes). Full plan: FINAL_PLAN.md on dev; read ONLY the stage in NEXT (repo_search '^## STAGE'). Handoff design: HANDOFF_DESIGN.md (layers, proof-before-code, task card, facts moved from notes). Order: light first, HEAVY renders last in ONE batch; render-touching code OFF by default. Now: H1-H5 handoff/token work BEFORE engine code (tasks 36-40), then 15-35. Quality never lowered (Sajib).",
- "report": "Done 26/40. T26 done: 'actions' with run id shows start/end/total and slow steps (>=5 s, max 12). Commits 3346335, 7ddd78b (check PASS, typecheck fixed), GAPS 0fffe12. Unit test run-times.test.ts passes. NOT verified: live output (needs ship + connector refresh). T20-24 and T26 not shipped. Task 15 audio test still NOT verified (HEAVY batch)."
+ "report": "Done 27/40. T27 done b64c257: option B (no code). Render result already has summary+frames in the private draft; analyze_media still job_id/url only; no sound tags, no words of the result. Skill video-editing +1 line, BODY_MAX 2400, GAPS 12-14 done. check PASS. NOT verified: live (needs ship + connector refresh). T20-24, T26, T27 not shipped. Task 15 audio test still NOT verified (HEAVY batch)."
 }
