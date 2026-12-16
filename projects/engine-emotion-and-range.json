@@ -4,7 +4,7 @@
  "goal": "Make the engine able to build ANY kind of video (story, kids, motivational, comedy, explainer, ad, news, English lessons) from just a script plus Claude's brain, with real emotion so the video does not feel robotic. Limit: no direct AI video generation like Sora/Kling; everything else possible. Claude reads the script, decides mood per line (happy, sad, cry, fear, anger, love, humor, suspense) and adds the small details itself.",
  "status": "active",
  "created": "2026-12-15T13:07:17.916Z",
- "updated": "2026-12-16T03:56:10.183Z",
+ "updated": "2026-12-16T03:56:59.911Z",
  "tasks": [
   {
    "id": 1,
@@ -209,12 +209,12 @@
   {
    "id": 41,
    "title": "Single-command skill 'make-video': ordered stages (understand, plan, assets, voice, build, render, QC, retry max 2) with stage progress lines; uses existing render_html, no new tool",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 42,
    "title": "Job safety: duplicate-job guard, retry limit, clear fallback report when fps/size not possible; check existing flow first",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 43,
@@ -243,7 +243,6 @@
   }
  ],
  "decisions": [
-  "Task 11 done: FX.cam preview 7316f32f by eye small size; thin bottom edge line at 7.0 s unsure, noted in A12.",
   "Task 12 done: mood music by code (no licence needed), test job a46b1a4a all PASS, CAPABILITIES A13 (2db2a2b).",
   "Task 13 done: 7 code-made sounds, test 58 PASS (job cff7eb3a), check PASS. Ducking already in render_html. Ambience loop not tested.",
   "Task 14 done: preview 6bc9f518 matches maths; looks differ by eye at small size; CAPABILITIES A15 (2ee2e44).",
@@ -272,12 +271,12 @@
   "Task 37 done d4cba33: volume_jump added; clipping/silence/lufs existed; music-over-voice = existing UNSURE words line; A/V sync not built (no reference).",
   "Task 38 done bbfa35d: scripts/asset_manifest.py is a planning/QC checker (licence, dup, https, fallback, hash); no download or broken-link HEAD check built (offline only). Doc line goes in task 46.",
   "Task 39 done: layout scan (off-screen, cut text, safe area) in preview via scripts/layout_scan.py; black/frozen/blurry/contact sheet already existed. Real preview a22b1633 caught all 3 planted faults, 'Fine text' clean.",
-  "Task 40 done ab8b4da+b96053a: scripts/script_check.py (coverage + placeholders, 20 tests PASS); preview reports placeholder text on screen. Coverage is a library/CLI (no new render param; analyze_media still does the post-render script match)."
+  "Task 40 done ab8b4da+b96053a: scripts/script_check.py (coverage + placeholders, 20 tests PASS); preview reports placeholder text on screen. Coverage is a library/CLI (no new render param; analyze_media still does the post-render script match).",
+  "Task 41 done 688c4ac+6a5fe81: skill make-video (8 stages, progress lines, retry max 2, fallback line) in cloudflare/skills.ts, SKILL_COUNT 23, check PASS. Pure guide, no new tool. Live read waits for ship; whole flow end to end = task 19."
  ],
- "next": "Task 41 make-video skill: read cloudflare/skills.ts skill format + SKILL_COUNT in src/__tests__/skills.test.ts and the director/video-workflow skills; add skill 'make-video' (stages understand, plan, assets, voice, build, render, QC, retry max 2; BODY_MAX 2200); bump SKILL_COUNT; check.",
- "last_sha": "b96053a40eab0ca69c48dda456601197dd0bfccb",
+ "next": "Task 42 job safety: repo_search src/ and cloudflare/ for existing duplicate guard (cache.ts hash, render_html tag at scripts/render_html.py:623), retry limits, fps/size fallback; add only what is missing + unit test; honest fallback report line.",
+ "last_sha": "6a5fe817801f6bbc40264945fb527f32ec79f484",
  "log": [
-  "12-16T03:10 task 34 done 45db5d8; 35 doing",
   "12-16T03:11 auto: commit 3738d9a to dev: task 35 step 1: scripts/fx-words.js (FX.words flatten/find/at/time over VOICE wo",
   "12-16T03:12 auto: render_html job cca5d4eadd6f43b19204fdf58fb16123 (preview)",
   "12-16T03:12 auto: run_command 5623ec68: npm ci >/dev/null 2>&1; npm run build >/dev/null 2>&1; npm test 2>&1 | grep -E '^# (tests|pass|fail)",
@@ -316,7 +315,8 @@
   "12-16T03:51 auto: render_html job 48c7c5f83cc84c0b8851e929822cc224 (preview)",
   "12-16T03:54 real preview 48c7c5f8: planted lorem + undefined found, clean line not flagged",
   "12-16T03:55 auto: commit 688c4ac to dev: task 41 step 1: skill make-video (8 stages, retry max 2) + SKILL_COUNT 23",
-  "12-16T03:56 auto: commit 6a5fe81 to dev: task 41 step 2: drop two unverified claims from make-video skill"
+  "12-16T03:56 auto: commit 6a5fe81 to dev: task 41 step 2: drop two unverified claims from make-video skill",
+  "12-16T03:56 make-video skill committed; storyboard_validate.py exists (verified by search)"
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest, no filler",
