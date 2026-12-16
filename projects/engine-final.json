@@ -4,7 +4,7 @@
  "goal": "ONE final merged project. Finish everything half-done or waiting, with no duplicate work: engine-sounds tasks 6-15, engine-foundation, mcp-gateway, engine-detail-upgrade references, Ep01 remake (english-shorts-style-upgrade), plus the GAPS and WEAK_POINTS fixes. Light work first and shipped early; heavy renders last in ONE batch. The agent works by rules without asking Sajib, spends fewer tokens (ready-made plumbing, small tool text, one-command pipelines) and gets better through thinking-boost skills. Plan and details first (FINAL_PLAN.md); no coding until Sajib says start.",
  "status": "active",
  "created": "2026-12-16T10:56:13.310Z",
- "updated": "2026-12-16T14:21:36.716Z",
+ "updated": "2026-12-16T14:23:40.932Z",
  "tasks": [
   {
    "id": 1,
@@ -227,7 +227,6 @@
  "next": "T38 (H3): skill digests. READ: cloudflare/skills.ts (repo_outline, then ranges), HANDOFF_DESIGN.md. DO: digest (10-15 lines) per skill in list_toolbox, full via 'skill:<name>:full'; keep full text. TRAP: Worker change needs ship+refresh; keep budget.test green. TEST: check. COMMIT: skills.ts.",
  "last_sha": "4b50ea712582d86a5ba9486a9a390bcb5ae05120",
  "log": [
-  "12-16T13:13 auto: commit eccc8e9 to dev: pin command 'continue project mcp' in AGENT_CARD and PROFILE",
   "12-16T13:15 auto: commit 123f5b8 to dev: engine-final task 10 (WIP): ear_naturalness.py (UTMOS22 MOS + damaged-copy ranki",
   "12-16T13:15 auto: run_command 2f496068: set -e",
   "12-16T13:15 123f5b8 WIP ear_naturalness.py + test; run job 2f49606823cf4082ac04039bb760d5e4 started",
@@ -266,7 +265,8 @@
   "12-16T14:18 H2 done: AGENT_CARD 9d8c2c2, facts moved 4b50ea7",
   "12-16T14:19 auto: ship dev -> main 10bc13b",
   "12-16T14:19 Shipped dev 4b50ea7 to main 10bc13b",
-  "12-16T14:21 T38: plan = cloudflare/skill-digests.ts (digest per skill), skillsText skill:<n>=digest, :full=body; test added. No code yet."
+  "12-16T14:21 T38: plan = cloudflare/skill-digests.ts (digest per skill), skillsText skill:<n>=digest, :full=body; test added. No code yet.",
+  "12-16T14:23 auto: commit 08c5723 to dev: engine-final H3: skill digests (23 long skills), skill:<name> = digest, skill:<n"
  ],
  "notes": [
   "PINNED: 'continue project mcp' = project_resume, read NEXT task card MUST-READ list, PROOF block, work non-stop, checkpoint per chunk",
