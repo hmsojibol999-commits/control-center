@@ -769,6 +769,8 @@ def main():
             render_frames(html, libs, assets, allowed, spec, frames, fps, duration, silent, draft)
 
     report = [f"duration={total:.2f}s"]
+    report.append(f"output: {spec['width']}x{spec['height']} at {fps} fps"
+                  + (f" (draft: asked {spec['fps']} fps)" if fps != spec["fps"] else ""))
     report += [f"voice[{i}] {v['start']:.2f}-{v['end']:.2f}s words={len(v['words'])}" for i, v in enumerate(timings)]
     if preview:
         report.append("frames at: " + ", ".join(f"{t:.2f}" for t in times))
