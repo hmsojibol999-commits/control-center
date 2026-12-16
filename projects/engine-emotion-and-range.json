@@ -4,7 +4,7 @@
  "goal": "Make the engine able to build ANY kind of video (story, kids, motivational, comedy, explainer, ad, news, English lessons) from just a script plus Claude's brain, with real emotion so the video does not feel robotic. Limit: no direct AI video generation like Sora/Kling; everything else possible. Claude reads the script, decides mood per line (happy, sad, cry, fear, anger, love, humor, suspense) and adds the small details itself.",
  "status": "active",
  "created": "2026-12-15T13:07:17.916Z",
- "updated": "2026-12-16T04:13:17.213Z",
+ "updated": "2026-12-16T04:16:01.011Z",
  "tasks": [
   {
    "id": 1,
@@ -277,7 +277,6 @@
  "next": "Task 45: draft-render old examples/*.json via repo: payload in dev image; run python test_*.py and check",
  "last_sha": "a11b095104e0a5a47c91225ed8eb543f22a598fa",
  "log": [
-  "12-16T03:25 auto: render_html job 0a2a720622344aa4be7a315c4d4d3d79",
   "12-16T03:29 task 37 done; 38 doing",
   "12-16T03:30 auto: commit bbfa35d to dev: task 38 step 1: scripts/asset_manifest.py (licence/dup/https/fallback/hash check",
   "12-16T03:30 auto: run_command c9745cff: python scripts/test_asset_manifest.py",
@@ -316,7 +315,8 @@
   "12-16T04:10 auto: run_command 6e56a5ca: pip install -q numpy playwright pyyaml && python3 scripts/test_download_guard.py && python3 -m py_co",
   "12-16T04:11 auto: run_command afb19e02: cat > /tmp/m.py <<'E'",
   "12-16T04:12 auto: run_command 42c80c62: ls examples/ | head -60; echo ---; ls scripts/test_*; echo ---; grep -n \"test\" package.json .github/",
-  "12-16T04:13 auto: run_command e25dd088: cat > /tmp/t.sh <<'E'"
+  "12-16T04:13 auto: run_command e25dd088: cat > /tmp/t.sh <<'E'",
+  "12-16T04:16 auto: run_command bf88a54f: git fetch -q --depth=1 origin main && git worktree add -q /tmp/main FETCH_HEAD && git log -1 --forma"
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest, no filler",
