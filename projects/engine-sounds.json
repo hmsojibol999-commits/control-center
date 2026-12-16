@@ -4,7 +4,7 @@
  "goal": "Make the engine's sound professional using only free/open-source tools and our own code: first give Claude a measured 'ear' (emotion, naturalness, timing, level checks with honest accuracy per check), then fix voice, mix, music and sfx, judged by the ear tool and Sajib's A/B listening. Ship once.",
  "status": "active",
  "created": "2026-12-16T08:08:05.149Z",
- "updated": "2026-12-16T09:02:32.333Z",
+ "updated": "2026-12-16T09:02:35.393Z",
  "tasks": [
   {
    "id": 1,
@@ -86,8 +86,8 @@
   "Emotion check = emotion2vec+ base (FunASR model licence); edge styles do not carry emotion by this check",
   "Sajib 12-16: English voice first; Bangla is postponed (task 12 waits)"
  ],
- "next": "Read job 480f8f88 result, write it into ENGINE_SOUNDS_LOG.md, then Orpheus/Qwen3 (Kaggle: ask first)",
- "last_sha": "9d54387e4fb247081a0bbc2d9e2f0fb0ba311cb1",
+ "next": "command_result 71f8530e1005461d80031f56b73bd0a3, write numbers into ENGINE_SOUNDS_LOG.md, then Orpheus/Qwen3 (Kaggle: ask)",
+ "last_sha": "77e4c28dc3dd9fdd207acd22477fdbc3b7458ce3",
  "log": [
   "12-16T08:08 Task 1 audit done: mix chain in render_html.py mux() lines 364-424; hypothesis whisper flattened by compressor+dynamic loudnorm",
   "12-16T08:08 auto: commit a0cf37a to dev: engine-sounds task 2-3: scripts/ear_probe.py (per-style level and pitch, raw vs ",
@@ -109,7 +109,8 @@
   "12-16T08:54 auto: run_command 480f8f88: (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg) >/dev/null 2>&1; echo ff=$?",
   "12-16T08:54 Chatterbox measure running: job 480f8f882adb4e2cba5fe08adab9e912 (command_result). Log: ENGINE_SOUNDS_LOG.md",
   "12-16T09:02 auto: commit 77e4c28 to dev: engine-sounds: log failed chatterbox run; weak point",
-  "12-16T09:02 auto: run_command 71f8530e: set -e"
+  "12-16T09:02 auto: run_command 71f8530e: set -e",
+  "12-16T09:02 Chatterbox rerun job 71f8530e1005461d80031f56b73bd0a3 (first run failed: playwright missing)"
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest",
