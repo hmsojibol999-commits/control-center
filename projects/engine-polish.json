@@ -4,7 +4,7 @@
  "goal": "Polish and fully test everything built in engine-emotion-and-range (tasks 1-47) on dev, fix all real bugs, then ship ONCE. Long renders last.",
  "status": "active",
  "created": "2026-12-16T04:30:43.571Z",
- "updated": "2026-12-16T05:43:56.642Z",
+ "updated": "2026-12-16T05:44:18.120Z",
  "tasks": [
   {
    "id": 1,
@@ -79,12 +79,12 @@
   {
    "id": 15,
    "title": "Docs: CAPABILITIES (tested lines only), GAPS, HANDOFF, TESTING.md",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 16,
    "title": "Final: check, code commit so CI runs, ask Sajib, ship ONCE",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 17,
@@ -101,10 +101,9 @@
   "Live connector validates voiceover style enum (old): emotion styles, mood music, new sfx cannot be rendered before ship. Do HTML-side tests first (5-8,10,11,14); ask Sajib about 4/9.",
   "Layout scan keeps flagging lone word 'Test': kept on purpose, not a bug."
  ],
- "next": "Task 15: docs true (CAPABILITIES tested lines only, GAPS, HANDOFF, TESTING.md). Task 13 stays open: visual/audio polish needs Sajib's eyes and ears. Then 16 (final check, ask Sajib, ship once).",
- "last_sha": "9e729c9f097558e338cac0444f8b928285dafbad",
+ "next": "Task 16: run check; make the LAST commit with repo_commit (a code or tiny change, so CI runs); then ask Sajib for ship yes. Open: 13 (eyes/ears), 4 and 9 (his choice), 17, 18.",
+ "last_sha": "8ce66f9e8dc3aff6ff1280cdc0a26b879ad79c7d",
  "log": [
-  "12-16T04:48 auto: run_command 408313fb: IMG=ghcr.io/hmsojibol999-commits/docuvideo-render:dev; mkdir -p /tmp/outd; chmod 777 /tmp/outd; dock",
   "12-16T04:55 auto: commit 453a8ac to dev: CI: add Python tests job (12 pure test scripts)",
   "12-16T04:56 auto: commit ea7bc7f to dev: TESTING.md: correct docker command, CI python job, polish task 2 results",
   "12-16T04:58 12-16: render_html refused style sad/excited (live schema enum = hook teach example calm cta); confirmed",
@@ -143,7 +142,8 @@
   "12-16T05:42 GAPS commit 4171c23 (md only). 11 and 14 done with caveats: 30 fps and audio render not re-run here (old project task 44 measured 30/60 fps by ffprobe).",
   "12-16T05:42 auto: run_command 28dbe6f0: python3 - <<'E'",
   "12-16T05:42 GAPS commit 9e729c9 (md only). Task 12: no open real bug left; earlier fixes: storyboard NaN/list crash 1cf5710, lottie last frame 2c67d2a, light-test text b2e9e2b.",
-  "12-16T05:43 auto: run_command f3caf018: python3 - <<'E'"
+  "12-16T05:43 auto: run_command f3caf018: python3 - <<'E'",
+  "12-16T05:44 Docs commit 8ce66f9 (CAPABILITIES A17, TESTING). Head is md-only: ship would refuse until a repo_commit commit runs CI."
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest",
@@ -158,5 +158,5 @@
   "Old project engine-emotion-and-range: 45/47, tasks 19 and 20 moved to the end of this project"
  ],
  "plan": "WHAT: test and polish the whole emotion/range upgrade before main. WHY: big project, 'ship' auto-deploys; many parts are NOT verified (sounds, A/V sync, lip sync, mood music, new sfx, duplicate guard, shell and *_live tests, python tests not run by CI). HOW: (1) Audit: list every test file, make sure package.json test lists all (WEAK_POINTS 12-16), run all python/shell tests, fix failures. (2) Short real renders (1-2 min each, run by me): one per new part (voice emotion, characters, world, camera, mood music, ducking, sfx, 3D, QC scans), then analyze_media on each; report only what is measured. (3) Fix bugs found, polish rough parts, one commit each, tests added. (4) Backward compat: old examples still render. (5) Docs true: CAPABILITIES (only tested lines), GAPS, HANDOFF. (6) Make CI cover python tests if cheap. (7) check + code commit so CI runs, then ship ONCE with Sajib's yes. (8) LAST: long renders (acceptance 30 s emotional story = old task 19, other genre) only when Sajib says. Rules: dev only, checkpoint per chunk, not verified stays not verified.",
- "report": "DONE 1,2,3,5,6,7,8,10,11,12,14. 12: no real open bug; 'Test' flag kept by design. 11/14 caveats as before (30 fps + audio render not re-run here). NOT VERIFIED: motion feel, mouth shapes, 3D scene 2 look, synthwave sun colour, all sounds by ear. LEFT: 4, 9 (blocked on live Worker), 13 (needs eyes/ears), 15-18."
+ "report": "DONE 1,2,3,5,6,7,8,10,11,12,14,15. Docs: CAPABILITIES A17 + TESTING note (8ce66f9), GAPS (4171c23, 9e729c9). NOT VERIFIED: motion feel, mouth shapes, 3D scene 2 look, synthwave sun colour, sounds by ear, 30 fps + audio render here. LEFT: 4, 9 (need Sajib: ship first or manual render), 13 (eyes/ears), 16 (final check, ship only with yes), 17 (acceptance render, last, with yes), 18 (after ship)."
 }
