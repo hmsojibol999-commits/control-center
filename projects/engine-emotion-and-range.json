@@ -4,7 +4,7 @@
  "goal": "Make the engine able to build ANY kind of video (story, kids, motivational, comedy, explainer, ad, news, English lessons) from just a script plus Claude's brain, with real emotion so the video does not feel robotic. Limit: no direct AI video generation like Sora/Kling; everything else possible. Claude reads the script, decides mood per line (happy, sad, cry, fear, anger, love, humor, suspense) and adds the small details itself.",
  "status": "active",
  "created": "2026-12-15T13:07:17.916Z",
- "updated": "2026-12-16T03:12:19.841Z",
+ "updated": "2026-12-16T03:14:01.827Z",
  "tasks": [
   {
    "id": 1,
@@ -277,7 +277,6 @@
  "next": "Task 35: look at preview cca5d4ea (check_render): report voice[i] words counts, frames show caption words in sync, 'NEVER!' flash at word time, cur line. Then doc line in toolbox-doc.ts (near line 5 VOICE) + skill pointer (genres-creative KINETIC line ok already); mark 35 done; task 36.",
  "last_sha": "3738d9af479bf3c54c0f68a87b2fac117e571a39",
  "log": [
-  "12-15T19:06 auto: commit 9426b98 to dev: WIP: task 31 step 1: scripts/fx-light.js (FX.sparkle, FX.flash) + unit test",
   "12-15T19:06 auto: commit 55a4d72 to dev: task 31 step 1b: fix seek-pure test for fx-light",
   "12-15T19:07 auto: commit 91ac320 to dev: task 30 step 3: diagram-test gap 100 so the VS badge is not cramped",
   "12-15T19:08 auto: commit c228b97 to dev: task 31 step 2: examples/light-test.html + FX.sparkle/FX.flash doc line",
@@ -316,7 +315,8 @@
   "12-16T03:11 auto: commit 3738d9a to dev: task 35 step 1: scripts/fx-words.js (FX.words flatten/find/at/time over VOICE wo",
   "12-16T03:12 auto: render_html job cca5d4eadd6f43b19204fdf58fb16123 (preview)",
   "12-16T03:12 auto: run_command 5623ec68: npm ci >/dev/null 2>&1; npm run build >/dev/null 2>&1; npm test 2>&1 | grep -E '^# (tests|pass|fail)",
-  "12-16T03:12 task 35 step 1 committed 3738d9a (FX.words lib+test+example); preview job cca5d4ea (chatterbox, words-test) running"
+  "12-16T03:12 task 35 step 1 committed 3738d9a (FX.words lib+test+example); preview job cca5d4ea (chatterbox, words-test) running",
+  "12-16T03:14 auto: commit be245bd to dev: task 35 step 2: FX.words doc line"
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest, no filler",
