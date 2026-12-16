@@ -4,7 +4,7 @@
  "goal": "Make the engine able to build ANY kind of video (story, kids, motivational, comedy, explainer, ad, news, English lessons) from just a script plus Claude's brain, with real emotion so the video does not feel robotic. Limit: no direct AI video generation like Sora/Kling; everything else possible. Claude reads the script, decides mood per line (happy, sad, cry, fear, anger, love, humor, suspense) and adds the small details itself.",
  "status": "active",
  "created": "2026-12-15T13:07:17.916Z",
- "updated": "2026-12-16T02:56:36.561Z",
+ "updated": "2026-12-16T02:57:27.025Z",
  "tasks": [
   {
    "id": 1,
@@ -169,12 +169,12 @@
   {
    "id": 33,
    "title": "Design tokens: palettes, type pairs, grid, safe areas, contrast/safe-area checker script; scene-variety rule (no same card repeated)",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 34,
    "title": "Three.js 3D part: rotating object, 3D text, lights, orbit camera, seek-pure; real preview test; Blender stays optional on-demand",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 35,
@@ -243,7 +243,6 @@
   }
  ],
  "decisions": [
-  "Task 3 result (job 9f28085a): [laugh]/[sigh] tags NOT working in Chatterbox (ASR heard 'laugh' as a word, sigh as noise). Bangla not in Chatterbox langs. Do not use tags.",
   "Speakers made by pitch shift of the one Chatterbox voice (measured f0 -> target, length kept). Line field \"speaker\": man woman boy girl old_man old_woman; role string 'emotion@speaker'.",
   "Task 5 measured (job facbbde3): edge emotion moves pitch/pace/volume as intended; not judged by ear.",
   "Task 4 measured (job 60ffe920): speaker pitches within ~3-7 Hz of targets. GAPS line written (7ee1633).",
@@ -272,12 +271,12 @@
   "Task 29 done: FX.arrow, FX.callout, FX.timeline in scripts/fx-motion.js (b901cba, 250f3ab, 2e4aa33); check PASS. Preview by eye pending (job c5087ad4).",
   "Tasks 29, 30 done, seen by eye in previews. Task 30 added only FX.flow+FX.compare (fx-diagram.js); task 31 adds only FX.sparkle+FX.flash (fx-light.js); other effects already exist.",
   "Task 31 done: FX.sparkle + FX.flash seen in preview 33f2624d (stars twinkle 1-7 s, flash at 4 s white and 6 s warm; scan flags both flashes = intended). Test page text LIGHT hidden under bg canvas (page only).",
-  "Task 32 done: FX.cut (scripts/fx-cut.js), cut-test preview 88327ef7 seen by eye, header note 77f957f, director skill line 5 chooser ea23883, check PASS."
+  "Task 32 done: FX.cut (scripts/fx-cut.js), cut-test preview 88327ef7 seen by eye, header note 77f957f, director skill line 5 chooser ea23883, check PASS.",
+  "Task 33 done: scripts/design_check.py (tokens, contrast, safe, variety) + test ALL PASS (run_command), a9781e0, doc line + director pointer 4bd850d, check PASS. Task 34: FX.d3 already exists; read it first and extend (Three.js only if FX.d3 lacks lights/3D text)."
  ],
- "next": "Task 33 files: scripts/design_check.py (tokens, contrast, safe, variety CLI+functions), scripts/test_design_check.py, doc line in toolbox-doc.ts, skill director line 7 pointer. Step 1 commit script+test, then doc, then check, mark done.",
- "last_sha": "ea23883cb901f377308a5af55838ab05b163ec23",
+ "next": "Task 34: repo_search FX.d3, draw3, orbit3, three in scripts/toolbox.js, libs manifest, toolbox-doc; decide extend vs Three.js lib; then stub + test page examples/d3-test.html (width 1080 height 1920, engine_ref dev).",
+ "last_sha": "4bd850dc3a9ef7cb5d056e8479c79ffe79831540",
  "log": [
-  "12-15T18:22 auto: run_command 28df322d: python - <<'EOF'",
   "12-15T18:25 auto: commit 01a4b18 to dev: task 27: skill genres-creative (gaming/anime/fantasy, motivational variants, bus",
   "12-15T18:26 auto: commit 0cb8a14 to dev: task 27: shorten genres-creative body under BODY_MAX",
   "12-15T18:28 auto: commit 74ae292 to dev: task 28 step 1: scripts/fx-type.js (FX.type: gradient, outline, track, sheen)",
@@ -316,7 +315,8 @@
   "12-16T02:55 task 33 doing: no existing checker found (searched); fonts per Dockerfile",
   "12-16T02:55 auto: commit a9781e0 to dev: task 33 step 1: scripts/design_check.py (tokens, contrast, safe area, variety) +",
   "12-16T02:56 auto: run_command 2cf743f2: python scripts/test_design_check.py 2>&1 | grep -v '^PASS' ; python scripts/design_check.py contrast",
-  "12-16T02:56 auto: commit 4bd850d to dev: task 33 step 2: doc line for design_check.py + director variety pointer"
+  "12-16T02:56 auto: commit 4bd850d to dev: task 33 step 2: doc line for design_check.py + director variety pointer",
+  "12-16T02:57 task 33 done 4bd850d; 34 doing"
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest, no filler",
@@ -336,5 +336,5 @@
   "Edit files via repo_commit edits (old must match once); unit tests pattern src/__tests__/fx-motion.test.ts"
  ],
  "plan": "Goal: engine makes ANY video (story, kids, motivational, comedy, explainer, documentary, ad, news, trailer, 3D, English lessons) from a script + Claude brain, with real emotion, sharp design, good sound, auto QC. No generative video (Sora/Kling) and no photoreal people. ADDITIVE: old engine stays; new parts are doors/windows (GOAL.md), no templates, no JSON video builder.\nMERGED with Sajib's big prompt (2026-12-15, ChatGPT 'Master Engine Upgrade'). Overlap: camera=11, mood music/ducking=12-13, skills=15-18. New work = tasks 21-46.\nCUT OR CHANGED vs the prompt (told to Sajib):\n- Blueprint JSON as a render builder: NO (GOAL.md: no JSON video builder). Storyboard JSON is optional, for planning/QC only (24).\n- New MCP tools: NO new tools (budget.test.ts). Director and single-command flow = skills in list_toolbox + existing render_html (23,41).\n- Photoreal people, generative video, ready 'movie action' scenes: impossible free. SVG people, procedural, stock only.\n- Blender 3D in every job: NO. Three.js in the render page (34); Blender stays on-demand.\n- Separate README/ARCHITECTURE docs: NO duplicates; use CAPABILITIES, HANDOFF, GAPS; add small TESTING.md + .env.example (46).\n- Music: no verified free music source yet; code-made or CC0 with licence check (12). Free music licence NOT verified.\n- Voice emotion limits stay (Chatterbox: no laugh/sigh, no Bangla).\nPHASES (do in this order): \n0 SAFETY: 21 limit-safety v2; 22 audit map PROMPT_MAP.md (A done / B improve / C add; do not rebuild A).\n1 WORLD+CAMERA: 10, 11.\n2 VISUAL PARTS: 28 typography, 29 motion, 30 diagram/infographic, 31 effects, 32 transitions chooser, 33 design tokens + contrast/safe-area check, 34 Three.js 3D.\n3 AUDIO: 35 word timestamps to FX, 12 mood music, 13 ducking+ambience+sfx, 14 grade/slow-mo, 36 sound design pack, 37 audio QC.\n4 ASSETS: 38 asset manifest (source, licence, hash, fallback).\n5 DIRECTOR+SKILLS: 23 director skill, 24 storyboard JSON validator, 25-27 genre skill packs, 15 script-direction, 16 emotion-craft, 17 genre skills (english-shorts = one genre), 18 update video-workflow/video-qa.\n6 QC: 39 video QC (black/frozen frames, overflow, contact sheet), 40 script coverage + placeholder check.\n7 ORCHESTRATION: 41 make-video single-command skill with stage progress, retry limit 2; 42 job safety (duplicate guard, fps/size fallback report); 43 security review (untrusted HTML/URL/path, size limits); 44 16:9 and 1:1 at 30/60 fps.\n8 CLOSE: 45 tests incl. backward compat (old examples still render); 46 docs (CAPABILITIES, HANDOFF, GAPS, TESTING.md, .env.example, Termux notes); then 19 acceptance (30 s emotional story, plus one non-English-lesson genre; render only with Sajib's yes); then 20 final check, ask Sajib, ONE ship.\nEach part = one FX/option, one doc line, one real test. Free licences only. Check existing FX (lineChart, pie, parallax, snow, fire, smoke, kinetic, transition, morph, character, bubble) BEFORE building: extend, do not duplicate.\nRULES: dev only; check before ship; ship only with Sajib's yes; no final render without his yes; previews only when needed; checkpoint per chunk and BEFORE each task as 'doing' with exact files and next step; 'not verified' honestly; one GAPS/WEAK_POINTS line when needed. Project stays status planning until Sajib says shuru.",
- "report": "DONE: 1-18, 21-32, 47 on dev (check PASS ea23883). LEFT: 19, 20, 33-46. VERIFIED: check PASS incl. unit tests fx-motion/diagram/light/cut; previews seen by eye: motion, diagram, light, cut (push, flash at 6.8s OK; scan biggest change 7.0s = flash). NOT VERIFIED/unsure: small black sliver on right edge at ~8.6s (glitch cut? unsure); circle vs zoom exact look; timeline grey base before start; migration v3 deploy; skills by use; looks by taste; voice by ear; lip sync; camera; music/sfx by ear; ducking in real render. No ship."
+ "report": "DONE: 1-18, 21-33, 47 on dev (check PASS 4bd850d). LEFT: 19, 20, 34-46. VERIFIED: check PASS; test_design_check.py ALL PASS (run_command); earlier previews by eye: motion, diagram, light, cut. NOT VERIFIED/unsure: black sliver at ~8.6s in cut-test; circle vs zoom look; timeline grey base; migration v3 deploy; skills by use; palettes/fonts by eye; safe-area numbers = rules of thumb; voice by ear; lip sync; camera; music/sfx by ear; ducking. No ship."
 }
