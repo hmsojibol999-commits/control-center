@@ -8,7 +8,7 @@ These lines are sure future projects. Claude's own weaknesses go to `WEAK_POINTS
 
 - Cloudflare Workers AI has no tool to show the neurons left today. The 10,000/day free pool is shared by `make_image` and any Whisper use; running out would fail with an error and no warning. Not possible now: the Worker only holds `GH_TOKEN` and `MCP_API_KEY`; reading usage needs a Cloudflare API token with Account Analytics: Read plus the account id as new secrets (user's step; exact GraphQL dataset not verified).
 - Cloudflare docs give no maximum request size for whisper-large-v3-turbo (tutorial only chunks audio). The real limit has to be found by a test.
-- 2026-12-13: `screenshot` of a video HTML that needs VOICE (e.g. voice-sample.html) fails, because only the render engine injects VOICE; so such pages cannot be checked by screenshot.
+- 2026-12-13: `screenshot` of a video HTML that needs VOICE (e.g. voice-sample.html) fails, because only the render engine injects VOICE; so such pages cannot be checked by screenshot. DONE 2026-12-16 (engine-final T28, 4486dfd, not shipped): screenshot.py injects a STUB voice + toolbox for repo video pages (made-up timings, noted in the report); real speech timing is still only checked in a render.
 - Hugging Face downloads run without a token (warning seen on the runner); heavy use may hit rate limits.
 - 2026-12-13: `run_command` cannot push `.github/workflows/` changes (commit fails without the reason shown).
 - 2026-12-13: no tool to cancel a queued Kaggle kernel.
