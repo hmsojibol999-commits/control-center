@@ -261,7 +261,7 @@ Not verified: a full video of each genre (task 19).`,
 4. ASSETS: say where each comes from: FX.character, FX.world, charts, find_asset (CC0, note the licence), make_image (one-off pictures only). Name what the engine cannot do (photoreal people, generated video, real footage) and the substitute.
 5. TRANSITIONS by content: same subject = FX.cut push; focus on a detail = FX.cut circle; time jump = FX.grade change or fade; new topic = FX.transition or FX.cut zoom; shock = FX.cut flash or glitch. One FX.cut at a time per element. Never the same transition three times in a row.
 6. OPEN AND END: hook in the first 3 s (question, problem, striking picture). End with one clear line: lesson, summary, call to act or source. Ad needs a call to act, news needs a source line.
-7. VARIETY: no two scenes with the same layout; the palette changes per chapter; one signature idea (skill:creative-craft).
+7. VARIETY: no two scenes with the same layout; the palette changes per chapter; one signature idea (skill:creative-craft). Check: python scripts/design_check.py variety|tokens.
 8. Write the checklist as short lines in your plan, build from it, then run skill:video-qa.
 9. Optional: rows as JSON, then run_command python scripts/storyboard_validate.py file.json (order, gaps, overlaps, DURATION). Planning check only.
 Not verified: a full script-to-video run with this list (task 19).`,
