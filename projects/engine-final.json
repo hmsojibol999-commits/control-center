@@ -4,7 +4,7 @@
  "goal": "ONE final merged project. Finish everything half-done or waiting, with no duplicate work: engine-sounds tasks 6-15, engine-foundation, mcp-gateway, engine-detail-upgrade references, Ep01 remake (english-shorts-style-upgrade), plus the GAPS and WEAK_POINTS fixes. Light work first and shipped early; heavy renders last in ONE batch. The agent works by rules without asking Sajib, spends fewer tokens (ready-made plumbing, small tool text, one-command pipelines) and gets better through thinking-boost skills. Plan and details first (FINAL_PLAN.md); no coding until Sajib says start.",
  "status": "active",
  "created": "2026-12-16T10:56:13.310Z",
- "updated": "2026-12-16T14:46:39.298Z",
+ "updated": "2026-12-16T14:48:31.756Z",
  "tasks": [
   {
    "id": 1,
@@ -230,7 +230,6 @@
  "next": "T20 step1: trim tool text ~650 chars (repo-tools, project-tools, worker, dev-tools, account-tools), commit with check. Then step2: upstreams.ts + gateway-tools.ts + gateway.test.ts (+package.json test list, worker.ts register call).",
  "last_sha": "3393fc720a9d5abd3be0a2111f21419f4305a4af",
  "log": [
-  "12-16T13:55 auto: commit 7744631 to dev: engine-final task 12: English voice research (licences + CPU) into ENGINE_SOUNDS",
   "12-16T13:56 ENGINE_SOUNDS_LOG.md commit 7744631; check PASS",
   "12-16T13:56 auto: commit 73017ce to dev: engine-final task 13: Chatterbox retry once then edge-voice fallback + report no",
   "12-16T13:57 auto: run_command 43644c75: set -e",
@@ -269,7 +268,8 @@
   "12-16T14:44 T20 started: PROOF done, reading tool text for trim",
   "12-16T14:45 auto: commit 2db2eb8 to dev: engine-final T20 step 1: trim ~650 chars of tool text (no fact lost) to make roo",
   "12-16T14:46 auto: run_command 92860b89: node -e '",
-  "12-16T14:46 auto: run_command f75e5946: head -12 src/__tests__/skills.test.ts; cat tsconfig.json; grep -n \"ok(\\|fail(\\|^export function ok\\|"
+  "12-16T14:46 auto: run_command f75e5946: head -12 src/__tests__/skills.test.ts; cat tsconfig.json; grep -n \"ok(\\|fail(\\|^export function ok\\|",
+  "12-16T14:48 auto: commit 31e8a09 to dev: engine-final T20 step 2: mcp-gateway upstream_list + upstream_call (src/gateway."
  ],
  "notes": [
   "PINNED: 'continue project mcp' = project_resume, read NEXT task card MUST-READ list, PROOF block, work non-stop, checkpoint per chunk. 12-16: 'New project MCP' in a new chat was read as continue.",
