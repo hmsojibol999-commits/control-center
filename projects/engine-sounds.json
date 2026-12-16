@@ -2,9 +2,9 @@
  "slug": "engine-sounds",
  "name": "engine-sounds",
  "goal": "Make the engine's sound professional using only free/open-source tools and our own code: first give Claude a measured 'ear' (emotion, naturalness, timing, level checks with honest accuracy per check), then fix voice, mix, music and sfx, judged by the ear tool and Sajib's A/B listening. Ship once.",
- "status": "active",
+ "status": "paused",
  "created": "2026-12-16T08:08:05.149Z",
- "updated": "2026-12-16T09:57:32.150Z",
+ "updated": "2026-12-16T10:56:18.109Z",
  "tasks": [
   {
    "id": 1,
@@ -85,10 +85,11 @@
  "decisions": [
   "Emotion check = emotion2vec+ base (FunASR model licence); edge styles do not carry emotion by this check",
   "Sajib 12-16: English voice first; Bangla is postponed (task 12 waits)",
-  "Sajib 12-16: use only what runs on GitHub. No Kaggle, nothing that needs a GPU (no such power; Kaggle wastes a lot of time). Task 11: CPU-capable candidates only."
+  "Sajib 12-16: use only what runs on GitHub. No Kaggle, nothing that needs a GPU (no such power; Kaggle wastes a lot of time). Task 11: CPU-capable candidates only.",
+  "12-16: merged into project engine-final (tasks 6-15 live in its stage 2). Do not continue engine-sounds separately."
  ],
- "next": "command_result 71f8530e1005461d80031f56b73bd0a3, write numbers into ENGINE_SOUNDS_LOG.md, then Orpheus/Qwen3 (Kaggle: ask)",
- "last_sha": "77e4c28dc3dd9fdd207acd22477fdbc3b7458ce3",
+ "next": "Work continues in engine-final: stage 0 first (Chatterbox job 71f8530e result, then ENGINE_SOUNDS_LOG.md).",
+ "last_sha": "a723c5195d642e78808a9fefd9dc71026db8da91",
  "log": [
   "12-16T08:08 Task 1 audit done: mix chain in render_html.py mux() lines 364-424; hypothesis whisper flattened by compressor+dynamic loudnorm",
   "12-16T08:08 auto: commit a0cf37a to dev: engine-sounds task 2-3: scripts/ear_probe.py (per-style level and pitch, raw vs ",
