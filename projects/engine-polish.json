@@ -4,7 +4,7 @@
  "goal": "Polish and fully test everything built in engine-emotion-and-range (tasks 1-47) on dev, fix all real bugs, then ship ONCE. Long renders last.",
  "status": "active",
  "created": "2026-12-16T04:30:43.571Z",
- "updated": "2026-12-16T06:14:24.582Z",
+ "updated": "2026-12-16T06:17:21.097Z",
  "tasks": [
   {
    "id": 1,
@@ -104,10 +104,9 @@
   "Task 13 cannot be finished by me alone: what is left needs eyes and ears. Move on to render tasks 4 and 9.",
   "Sounds work is PAUSED by Sajib (whisper not quieter, sad vs angry pitch, by-ear checks, music level). Finish all other tasks first."
  ],
- "next": "Task 17 acceptance story render (non-sound parts: picture, story, timing), then 13 non-sound polish, 16 final check; ask Sajib once for ship yes. Sounds topic parked.",
+ "next": "Task 17: write 30 s emotional story spec on dev (non-sound parts), preview render via run_command docker HTML_PAYLOAD route, check picture/timing.",
  "last_sha": "8ce66f9e8dc3aff6ff1280cdc0a26b879ad79c7d",
  "log": [
-  "12-16T05:04 auto: render_html job f81f56bdb4b44ef18709adb5b4151a0a (preview)",
   "12-16T05:08 auto: render_html job 533f0385f4644df1a3d263826e59b4ba (preview)",
   "12-16T05:09 auto: render_html job 7ec3a0b81071440cb0e8905d9dc79a22 (preview)",
   "12-16T05:12 auto: render_html job 1b0fd1547e1742f6aabab905f7ac7288 (preview)",
@@ -146,7 +145,8 @@
   "12-16T06:05 Local dev-image render OK (job e5dd00b5): 15.1 s, 30 fps, -16.7 LUFS, TP -1.5, 0 silences. Emotion lines, music tense, sfx sigh/gasp ran.",
   "12-16T06:10 auto: run_command ea0fa463: mkdir -p out chk && chmod 777 out chk",
   "12-16T06:12 Per-line (edge voice, job ea0fa463): median Hz happy 241, sad 192, angry 193, whisper 178; angry fastest, whisper slowest. Chatterbox untested.",
-  "12-16T06:14 auto: run_command 9f27cac3: mkdir -p out chk && chmod 777 out chk"
+  "12-16T06:14 auto: run_command 9f27cac3: mkdir -p out chk && chmod 777 out chk",
+  "12-16T06:17 Sajib said shuru: starting task 17 (acceptance story render)"
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest",
