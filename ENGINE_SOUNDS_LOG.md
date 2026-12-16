@@ -56,3 +56,13 @@ Task 6 (naturalness score) is still open. Task 12 (Bangla) is postponed.
 - analyze_media wiring: NOT done on purpose. Its workflow installs only numpy + ai-edge-litert; torch + funasr add minutes and model downloads. It stays a run_command script (add to skill text later).
 - Fix found: torch.hub.load asks the GitHub API (fork check) and a shared runner was rate limited (KeyError 'Authorization'); load_model now passes skip_validation=True (3d551df).
 - Not verified: --sfx path of ear_report (only ear_onsets itself was tested, task 4); Chatterbox lines (heavy batch).
+
+## engine-final task 12: English voice research (2026-12-16, web, nothing run by us)
+- Licence + CPU, from model cards / READMEs (speed numbers are THIRD-PARTY, other hardware: not verified on our runner):
+  - Chatterbox: MIT (known). Our CPU run: 527 s to generate 27 lines (task 11 step 1); audio seconds not recorded, so RTF NOT measured.
+  - Kokoro-82M: Apache-2.0. Already in make_video (q8 ONNX, CPU). Third-party RTF 0.3-0.5 on 4-6 core laptop CPUs (faster than real time). Preset voices only, no emotion control.
+  - Qwen3-TTS 0.6B / 1.7B: Apache-2.0 (seen on README copies + NVIDIA model card; re-check original card before use). Third-party CPU int4 ONNX RTF about 2.0-2.3 on a 4-vCPU box (slower than real time). 0.6B-Base = voice clone from ~3 s reference; ONNX/MNN CPU ports exist.
+  - Orpheus 3B: Apache-2.0 (Llama-3B base). CPU speed: NO number found, UNSURE; a 3B model on 4 CPUs is likely slow (my guess, not measured). Smaller sizes announced; not checked if released.
+  - Step-Audio-EditX 3B: Apache-2.0, but needs an NVIDIA GPU (12-16 GB, tested on L40S). REJECTED (GPU only, no Kaggle).
+- Provisional pick: default = Chatterbox (MIT, emotion levers); fallback = Kokoro (Apache, CPU, fast, already installed). Qwen3-TTS 0.6B = optional third candidate for the S6 A/B. Final pick by Sajib's ear (task 31).
+- Not verified: any quality claim; RTF on our runner; Chatterbox RTF.
