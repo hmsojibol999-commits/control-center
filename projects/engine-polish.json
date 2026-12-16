@@ -2,14 +2,14 @@
  "slug": "engine-polish",
  "name": "engine-polish",
  "goal": "Polish and fully test everything built in engine-emotion-and-range (tasks 1-47) on dev, fix all real bugs, then ship ONCE. Long renders last.",
- "status": "planning",
+ "status": "active",
  "created": "2026-12-16T04:30:43.571Z",
- "updated": "2026-12-16T04:30:43.571Z",
+ "updated": "2026-12-16T04:31:49.819Z",
  "tasks": [
   {
    "id": 1,
    "title": "Audit tests: list all test files, confirm each is in package.json test, count before/after",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 2,
@@ -98,9 +98,11 @@
   }
  ],
  "decisions": [],
- "next": "Agree the plan with the user, then checkpoint status active",
+ "next": "Task 1: list all test files (src/__tests__, scripts/test_*), compare with package.json test list, run and count.",
  "last_sha": "8b0244565d68618fb44b184b8bdf4c324de2853e",
- "log": [],
+ "log": [
+  "12-16T04:31 Sajib said shuru 12-16; project active"
+ ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest",
   "Sajib: big project, so test well, polish, fix bugs, THEN merge to main",
