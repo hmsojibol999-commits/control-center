@@ -39,3 +39,12 @@ Mix is in scripts/render_html.py mux(): compressor + dynamic loudnorm over the w
 1. Measure Chatterbox English lines. 2. Orpheus and Qwen3-TTS (licences to verify on model cards; Kaggle: ask).
 3. Sajib picks by ear. 4. Put the winner in, fix the mix. No more time on edge emotion settings.
 Task 6 (naturalness score) is still open. Task 12 (Bangla) is postponed.
+
+## engine-final task 10: naturalness ear (2026-12-16)
+- scripts/ear_naturalness.py + test_ear_naturalness.py (in CI python list). Model UTMOS22 strong via torch.hub tarepan/SpeechMOS:v1.2.0; licence MIT (SpeechMOS + UTMOS22 weights, per model cards).
+- Run (job 2f49606823cf4082ac04039bb760d5e4, python runner, CPU): 18 edge lines + 72 damaged copies, whole run 40 s incl. model download. Cheap: no heavy batch needed.
+- Clean lines: mean MOS 4.43 (4.36-4.49); styles all 4.41-4.46 (neutral 4.46, whisper 4.45, happy 4.43).
+- Clean > damaged (18 pairs each, rate): clip 1.00 (MOS 2.77), noise 1.00 (1.56), muffled 1.00 (4.29, gap only 0.13), pitch+speed 1.00 (3.73).
+- It CAN: catch clipping, noise, wrong pitch/speed. Muffled is a weak signal (gap 0.13).
+- It CANNOT: tell styles/emotion apart (all about 4.4), judge words or accent. Only 18 lines, one voice (edge), numpy damage: sample small. Not checked on Chatterbox lines or by human ear. Rate 1.00 on 18 pairs is NOT a proven 90 percent.
+- Next: task 11 joins this into ear_report.py; run it on Chatterbox lines in the heavy batch.
