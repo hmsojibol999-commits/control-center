@@ -4,7 +4,7 @@
  "goal": "Make the engine able to build ANY kind of video (story, kids, motivational, comedy, explainer, ad, news, English lessons) from just a script plus Claude's brain, with real emotion so the video does not feel robotic. Limit: no direct AI video generation like Sora/Kling; everything else possible. Claude reads the script, decides mood per line (happy, sad, cry, fear, anger, love, humor, suspense) and adds the small details itself.",
  "status": "active",
  "created": "2026-12-15T13:07:17.916Z",
- "updated": "2026-12-16T03:03:51.345Z",
+ "updated": "2026-12-16T03:04:32.693Z",
  "tasks": [
   {
    "id": 1,
@@ -277,7 +277,6 @@
  "next": "Task 34: repo_search FX.d3, draw3, orbit3, three in scripts/toolbox.js, libs manifest, toolbox-doc; decide extend vs Three.js lib; then stub + test page examples/d3-test.html (width 1080 height 1920, engine_ref dev).",
  "last_sha": "4bd850dc3a9ef7cb5d056e8479c79ffe79831540",
  "log": [
-  "12-15T18:47 auto: commit b901cba to dev: task 29 step 1: scripts/fx-motion.js (FX.arrow, FX.callout, FX.timeline)",
   "12-15T18:47 auto: commit 250f3ab to dev: task 29 step 2: unit test for fx-motion",
   "12-15T18:49 auto: commit 2e4aa33 to dev: task 29 step 3: examples/motion-test.html + doc line",
   "12-15T18:57 auto: render_html job c5087ad48f5d4322a92a7d1869860fc4 (preview)",
@@ -316,7 +315,8 @@
   "12-16T03:01 auto: run_command e68e37bc: npm run build >/dev/null 2>&1; node --test dist/__tests__/fx-diagram.test.js dist/__tests__/fx-motio",
   "12-16T03:02 auto: commit 9f1ca80 to dev: task 34 step 2: run all fx-* unit tests in CI (they were missing from package.js",
   "12-16T03:03 auto: run_command 641e6f7c: npm run build >/dev/null 2>&1; npm test 2>&1 | grep -E '^# (tests|pass|fail)|^not ok'",
-  "12-16T03:03 auto: run_command c68ddc08: npm run build >/dev/null 2>&1; node --test dist/__tests__/spec.test.js 2>&1 | grep -B3 -A18 '^not ok"
+  "12-16T03:03 auto: run_command c68ddc08: npm run build >/dev/null 2>&1; node --test dist/__tests__/spec.test.js 2>&1 | grep -B3 -A18 '^not ok",
+  "12-16T03:04 auto: run_command 85df9f4a: npm run build >/dev/null 2>&1; node dist/__tests__/spec.test.js 2>&1 | head -25"
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest, no filler",
