@@ -4,7 +4,7 @@
  "goal": "Make the engine's sound professional using only free/open-source tools and our own code: first give Claude a measured 'ear' (emotion, naturalness, timing, level checks with honest accuracy per check), then fix voice, mix, music and sfx, judged by the ear tool and Sajib's A/B listening. Ship once.",
  "status": "active",
  "created": "2026-12-16T08:08:05.149Z",
- "updated": "2026-12-16T08:47:42.670Z",
+ "updated": "2026-12-16T08:52:34.640Z",
  "tasks": [
   {
    "id": 1,
@@ -64,7 +64,7 @@
   {
    "id": 12,
    "title": "Bangla voice test: edge bn vs open Bangla models, measure what can be measured",
-   "status": "todo"
+   "status": "blocked"
   },
   {
    "id": 13,
@@ -83,9 +83,10 @@
   }
  ],
  "decisions": [
-  "Emotion check = emotion2vec+ base (FunASR model licence); edge styles do not carry emotion by this check"
+  "Emotion check = emotion2vec+ base (FunASR model licence); edge styles do not carry emotion by this check",
+  "Sajib 12-16: English voice first; Bangla is postponed (task 12 waits)"
  ],
- "next": "Task 6: open MOS predictor (e.g. UTMOS) test. Then task 11: run ear_emotion on Chatterbox lines early (edge has no audible emotion)",
+ "next": "Measure Chatterbox English lines with ear_emotion (part of task 11), then Orpheus/Qwen3 on Kaggle GPU only after Sajib's yes",
  "last_sha": "13a39bb1595a03f7f743e9e03537482e0d739fac",
  "log": [
   "12-16T08:08 Task 1 audit done: mix chain in render_html.py mux() lines 364-424; hypothesis whisper flattened by compressor+dynamic loudnorm",
@@ -105,11 +106,12 @@
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest",
+  "12-16: perfect ENGLISH voice first; Bangla later, do not bring it up now",
   "He said 'shuru korun' 12-16: non-stop through the task list, only ship needs his yes",
   "Sounds: only free/open-source, own coding, no paid service, no credit card",
   "Claude cannot hear: measured ear tools first; report accuracy honestly, never fake 90 percent",
-  "Licence: Fish S2 and some top models non-commercial; Chatterbox MIT; Bangla open models unverified",
-  "Task 5: edge styles are only rate/pitch/volume, so not ground truth for emotion; need a human-labelled public set (check licence)",
+  "Licence: Fish S2 and Breeze TTS 2 non-commercial; Chatterbox MIT; Orpheus/Qwen3/Step Audio EditX to verify on model cards",
+  "Kaggle GPU: ask before using it",
   "Page window.SFX already plays sfx: do not also pass sfx in render_html (play twice)",
   "run_command: fresh runner; render + checks in ONE command; mount -v $CLAUDE_OUT:/o; avoid commit_message",
   "Layout safe area 9:16: bottom y<=1594, top >=192; captions top 1360",
