@@ -4,7 +4,7 @@
  "goal": "ONE final merged project. Finish everything half-done or waiting, with no duplicate work: engine-sounds tasks 6-15, engine-foundation, mcp-gateway, engine-detail-upgrade references, Ep01 remake (english-shorts-style-upgrade), plus the GAPS and WEAK_POINTS fixes. Light work first and shipped early; heavy renders last in ONE batch. The agent works by rules without asking Sajib, spends fewer tokens (ready-made plumbing, small tool text, one-command pipelines) and gets better through thinking-boost skills. Plan and details first (FINAL_PLAN.md); no coding until Sajib says start.",
  "status": "active",
  "created": "2026-12-16T10:56:13.310Z",
- "updated": "2026-12-16T14:33:48.979Z",
+ "updated": "2026-12-16T14:33:57.483Z",
  "tasks": [
   {
    "id": 1,
@@ -229,7 +229,6 @@
  "next": "T40 (H5): this chat = cold-start test (read AGENT_CARD, POWERS, TRAPS, skill:agent-efficiency; tokens NOT measured). DO: record in HANDOFF_DESIGN.md, mark done. Then task 15: rerun audio test only. TRAP: no MIX_V2 code redo. COMMIT: HANDOFF_DESIGN.md.",
  "last_sha": "6531e11e25e1488806082d4905ddacf698bcc686",
  "log": [
-  "12-16T13:17 c32425e task 10 done",
   "12-16T13:19 auto: ship dev -> main f0f6867",
   "12-16T13:19 Shipped f0f6867. Next agent: verify skills live via list_toolbox skills.",
   "12-16T13:31 skills live on main f0f6867 verified",
@@ -268,7 +267,8 @@
   "12-16T14:24 T38 H3 done 08c5723, check PASS",
   "12-16T14:25 auto: commit 6531e11 to dev: engine-final H4: TRAPS.md (what breaks what), POWERS repeats point to AGENT_CARD",
   "12-16T14:29 auto: run_command af9d52a7: git show 6531e11 -p -- POWERS.md AGENT_CARD.md | head -90; wc -l AGENT_CARD.md; wc -c POWERS.md; npm",
-  "12-16T14:33 auto: gh_commit 6b9695d to video_generator@dev: engine-final H5: ORDER RULE in AGENT_CARD (light tasks first, heavy last)"
+  "12-16T14:33 auto: gh_commit 6b9695d to video_generator@dev: engine-final H5: ORDER RULE in AGENT_CARD (light tasks first, heavy last)",
+  "12-16T14:33 auto: run_command 3ff4b7de: cat >> HANDOFF_DESIGN.md <<'EOF'"
  ],
  "notes": [
   "PINNED: 'continue project mcp' = project_resume, read NEXT task card MUST-READ list, PROOF block, work non-stop, checkpoint per chunk. 12-16: 'New project MCP' in a new chat was read as continue.",
