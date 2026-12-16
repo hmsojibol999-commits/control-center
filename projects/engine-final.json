@@ -4,7 +4,7 @@
  "goal": "ONE final merged project. Finish everything half-done or waiting, with no duplicate work: engine-sounds tasks 6-15, engine-foundation, mcp-gateway, engine-detail-upgrade references, Ep01 remake (english-shorts-style-upgrade), plus the GAPS and WEAK_POINTS fixes. Light work first and shipped early; heavy renders last in ONE batch. The agent works by rules without asking Sajib, spends fewer tokens (ready-made plumbing, small tool text, one-command pipelines) and gets better through thinking-boost skills. Plan and details first (FINAL_PLAN.md); no coding until Sajib says start.",
  "status": "active",
  "created": "2026-12-16T10:56:13.310Z",
- "updated": "2026-12-16T13:12:05.670Z",
+ "updated": "2026-12-16T13:13:06.352Z",
  "tasks": [
   {
    "id": 1,
@@ -212,19 +212,21 @@
   "12-16T13:06 auto: run_command 7355dea7: set -e",
   "12-16T13:07 Task 6 size: full guide 19391 chars -> default 2152 (job 7355dea7de86408d89cf3a48299dfc65); CI green on a85c46d",
   "12-16T13:08 auto: commit b67fef0 to dev: engine-final task 7: CAPABILITIES.md index (area -> section)",
-  "12-16T13:12 Session start: resumed, task 10 doing"
+  "12-16T13:12 Session start: resumed, task 10 doing",
+  "12-16T13:13 Pinned command; skills checked; UTMOS licence MIT"
  ],
  "notes": [
+  "PINNED COMMAND: 'continue project mcp (check skill)' = project_resume, list_toolbox topic skills (+ dev skills think-first, agent-efficiency, weak-points-guard in cloudflare/skills.ts), follow NEXT, work non-stop",
   "Sajib writes Bangla (also Latin letters); reply short simple Bangla, friendly, honest; never invent",
   "12-16: ONE final project engine-final; plan in FINAL_PLAN.md; Sajib said start. engine-sounds paused (merged)",
-  "No questions: pick the default, write it in decisions. Stop only for money, deleting data, public links, GPU/paid. 'continue project mcp' = go non-stop",
-  "12-16 NEW ship rule: no ship until the work is complete; then ship tested parts; then run slow tests; then ship those",
-  "Order: light work first; HEAVY (renders, long voice) last in ONE batch. Render-touching code OFF by default until its live proof",
+  "No questions: pick the default, write it in decisions. Stop only for money, deleting data, public links, GPU/paid",
+  "12-16 ship rule: no ship until the work is complete; then ship tested parts; then run slow tests; then ship those",
+  "Order: light work first; HEAVY (renders, long voice) last in ONE batch. Render-touching code OFF by default until live proof",
   "No duplicates: repo_search + CAPABILITIES INDEX before a task; never redo committed work",
   "Save tokens: small tool text, one-command pipelines, short replies. No template video builder",
   "Guards: AGENT_CARD.md; preflight; full 32-hex job id; render + checks in ONE command",
   "English voice first, CPU only, free/open only; Bangla voice postponed (do not bring it up); Kaggle/GPU dropped",
-  "Licence: Fish S2 and Breeze TTS 2 non-commercial; Chatterbox MIT; others verify on model cards. window.SFX already plays sfx: do not also pass sfx",
+  "Licence: Fish S2 and Breeze TTS 2 non-commercial; Chatterbox MIT; UTMOS22 strong MIT (SpeechMOS, 12-16 web). window.SFX plays sfx: do not also pass sfx",
   "Ep01 first, Ep02 later. 9:16 safe area: bottom y<=1594, top >=192; captions top 1360",
   "Needs Sajib (not blocking): A/B listening, ship yes, connector refresh, real phone clips, optional Cloudflare API token"
  ],
