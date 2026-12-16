@@ -4,7 +4,7 @@
  "goal": "Make the engine able to build ANY kind of video (story, kids, motivational, comedy, explainer, ad, news, English lessons) from just a script plus Claude's brain, with real emotion so the video does not feel robotic. Limit: no direct AI video generation like Sora/Kling; everything else possible. Claude reads the script, decides mood per line (happy, sad, cry, fear, anger, love, humor, suspense) and adds the small details itself.",
  "status": "active",
  "created": "2026-12-15T13:07:17.916Z",
- "updated": "2026-12-16T03:50:30.306Z",
+ "updated": "2026-12-16T03:50:35.171Z",
  "tasks": [
   {
    "id": 1,
@@ -277,7 +277,6 @@
  "next": "Task 40 script coverage: scripts/script_check.py: every script sentence found in voiceover/captions text + placeholder/debug text (lorem, TODO, undefined, NaN, [object, test) in page text; pure fn + unit test; wire into preview report. py_compile before real run.",
  "last_sha": "0badb4ec6b9b5841f2737a4504f009cc960edbfd",
  "log": [
-  "12-16T03:04 auto: run_command 85df9f4a: npm run build >/dev/null 2>&1; node dist/__tests__/spec.test.js 2>&1 | head -25",
   "12-16T03:05 auto: commit 0cc935c to dev: WEAK_POINTS: fx unit tests were never in the CI test list",
   "12-16T03:05 auto: render_html job 6bdce87d2ff94dfe9e55da32a17ab5b7 (preview)",
   "12-16T03:05 task 34: FX.text3d committed 3a9aa78/77bbade; fx tests now in CI 9f1ca80; preview job 6bdce87d running (examples/text3d-test.html)",
@@ -316,7 +315,8 @@
   "12-16T03:41 layout scan tests ALL PASS; preview a22b1633 verified by eye + report",
   "12-16T03:49 auto: commit ab8b4da to dev: task 40 step 1: scripts/script_check.py (script coverage + placeholder text) + u",
   "12-16T03:50 auto: run_command 91de0514: python -m py_compile scripts/script_check.py && python scripts/test_script_check.py",
-  "12-16T03:50 auto: commit b96053a to dev: task 40 step 2: layout scan also reports placeholder text seen on screen"
+  "12-16T03:50 auto: commit b96053a to dev: task 40 step 2: layout scan also reports placeholder text seen on screen",
+  "12-16T03:50 auto: run_command addfc784: python -m py_compile scripts/layout_scan.py scripts/render_html.py && python scripts/test_layout_sca"
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest, no filler",
