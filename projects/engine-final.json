@@ -4,7 +4,7 @@
  "goal": "ONE final merged project. Finish everything half-done or waiting, with no duplicate work: engine-sounds tasks 6-15, engine-foundation, mcp-gateway, engine-detail-upgrade references, Ep01 remake (english-shorts-style-upgrade), plus the GAPS and WEAK_POINTS fixes. Light work first and shipped early; heavy renders last in ONE batch. The agent works by rules without asking Sajib, spends fewer tokens (ready-made plumbing, small tool text, one-command pipelines) and gets better through thinking-boost skills. Plan and details first (FINAL_PLAN.md); no coding until Sajib says start.",
  "status": "planning",
  "created": "2026-12-16T10:56:13.310Z",
- "updated": "2026-12-16T12:16:09.091Z",
+ "updated": "2026-12-16T12:26:58.817Z",
  "tasks": [
   {
    "id": 1,
@@ -182,7 +182,9 @@
    "status": "todo"
   }
  ],
- "decisions": [],
+ "decisions": [
+  "Start-load design (extends task 3): project_resume also shows AGENT_CARD.md (rules, guards, powers, CAPABILITIES index) + skill names auto-built from SKILLS. Skill bodies and details load on demand. Card <=2600 chars."
+ ],
  "next": "WAIT for Sajib: start/shuru. Then status active and task 1 (Chatterbox job 71f8530e result -> ENGINE_SOUNDS_LOG.md). Read FINAL_PLAN.md '## STAGE 0' only.",
  "last_sha": "4eac472e01dccf017843e128760726e8167da56b",
  "log": [
