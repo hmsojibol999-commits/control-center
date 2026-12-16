@@ -4,7 +4,7 @@
  "goal": "Polish and fully test everything built in engine-emotion-and-range (tasks 1-47) on dev, fix all real bugs, then ship ONCE. Long renders last.",
  "status": "active",
  "created": "2026-12-16T04:30:43.571Z",
- "updated": "2026-12-16T05:22:32.929Z",
+ "updated": "2026-12-16T05:23:20.681Z",
  "tasks": [
   {
    "id": 1,
@@ -100,10 +100,9 @@
  "decisions": [
   "Live connector validates voiceover style enum (old): emotion styles, mood music, new sfx cannot be rendered before ship. Do HTML-side tests first (5-8,10,11,14); ask Sajib about 4/9."
  ],
- "next": "Task 11: job safety (duplicate guard, retry limit, fps/size fallback report). Find where they live, test them.",
+ "next": "Task 11 rest: retry limit + fps/size fallback exist only as skill text (cloudflare/skills.ts 280-281), no code to test. Decide: add GAPS.md line, then move to task 14.",
  "last_sha": "1cf5710d9e11a10faef802b5a3febe0965d1dd4b",
  "log": [
-  "12-16T04:31 auto: run_command d69fe1b7: cd . ; echo \"== package.json test script\"; node -e \"const p=require('./package.json');console.log(p.",
   "12-16T04:32 auto: run_command a7a3f16c: node -e \"",
   "12-16T04:32 auto: run_command 6eaaede5: sed -n 1,24p .github/workflows/ci.yml; git log -3 --format='%h %s' -- .github/workflows/ci.yml",
   "12-16T04:33 auto: commit 921fe80 to dev: GAPS: correct ship/CI note (cause unsure, not docs-only)",
@@ -142,7 +141,8 @@
   "12-16T05:19 auto: run_command 28f595ba: cd scripts",
   "12-16T05:21 Verified: commit 1cf5710 on dev, CI green (Typecheck+test, Python tests). Task 10 in progress.",
   "12-16T05:22 auto: run_command 39eabc29: cd scripts && ls test_*.py | head -50 && for t in test_layout_scan.py test_script_check.py test_asse",
-  "12-16T05:22 Task 10 verified: 4 QC test files print ALL PASS (layout_scan, script_check, asset_manifest, storyboard), run on fresh runner. Only the 4 test files ran; good+bad inputs both covered by test names."
+  "12-16T05:22 Task 10 verified: 4 QC test files print ALL PASS (layout_scan, script_check, asset_manifest, storyboard), run on fresh runner. Only the 4 test files ran; good+bad inputs both covered by test names.",
+  "12-16T05:23 Task 11: duplicate guard has unit tests (src/__tests__/job-guard.test.ts), check test = PASS on dev. Retry limit and fps fallback are prompt text only."
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest",
