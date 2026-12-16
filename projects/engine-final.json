@@ -4,7 +4,7 @@
  "goal": "ONE final merged project. Finish everything half-done or waiting, with no duplicate work: engine-sounds tasks 6-15, engine-foundation, mcp-gateway, engine-detail-upgrade references, Ep01 remake (english-shorts-style-upgrade), plus the GAPS and WEAK_POINTS fixes. Light work first and shipped early; heavy renders last in ONE batch. The agent works by rules without asking Sajib, spends fewer tokens (ready-made plumbing, small tool text, one-command pipelines) and gets better through thinking-boost skills. Plan and details first (FINAL_PLAN.md); no coding until Sajib says start.",
  "status": "active",
  "created": "2026-12-16T10:56:13.310Z",
- "updated": "2026-12-16T15:30:43.827Z",
+ "updated": "2026-12-16T15:31:49.323Z",
  "tasks": [
   {
    "id": 1,
@@ -89,7 +89,7 @@
   {
    "id": 17,
    "title": "S2 Find why live voice lines are longer than the local render; fix or document",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 18,
@@ -134,7 +134,7 @@
   {
    "id": 26,
    "title": "S5 Render duration: show run start/end + step times (actions or small script); GAPS 12-13 and 12-15",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 27,
@@ -227,10 +227,11 @@
   "T39 done 6531e11: TRAPS.md added, POWERS repeats point to AGENT_CARD (card 34 lines, POWERS 2358 chars, check PASS). WHY: one home per fact, no fact deleted, card <=40 lines, POWERS <2600.",
   "T19: trim >=700 chars of tool text before adding the 2 gateway tools, budget stays 20000 (only 12 free). WHY: tool text is paid in every chat.",
   "T21: keep gateway with cf-docs only; no Context7/DeepWiki now. WHY: cf-docs needs no key, reply capped ~1.5k tok vs ~8k raw, tool text is small; no proof others save tokens.",
-  "T23: skills camera-shots + shot-review from video-shotcraft (Apache-2.0) only. WHY: lemo-opuscar docs are CC BY-NC 4.0, so nothing taken from them. Commit 1909f75, check PASS, not shipped."
+  "T23: skills camera-shots + shot-review from video-shotcraft (Apache-2.0) only. WHY: lemo-opuscar docs are CC BY-NC 4.0, so nothing taken from them. Commit 1909f75, check PASS, not shipped.",
+  "T17: fix is flag STABLE_SEED (OFF), 4172301. WHY: seed/pause depended on shard+cache position; default output unchanged. That it explains 'longer' is not verified; add to task 32 workflow env."
  ],
- "next": "T17: find why live voice lines are longer than local render (repo_search 'longer' in *.md, then voice_chatterbox.py / render_stages.py). Code reading only; renders go to HEAVY batch.",
- "last_sha": "9a99b9a30446a6aaa103bb0c278ad910adba54d3",
+ "next": "T26: show run start/end + step times (GAPS.md 12-13, 12-15). READ: those lines, src/ actions tool. Light; no render.",
+ "last_sha": "4172301a0cecefc2a8d855071a67e02d735d7da9",
  "log": [
   "12-16T14:33 auto: gh_commit 6b9695d to video_generator@dev: engine-final H5: ORDER RULE in AGENT_CARD (light tasks first, heavy last)",
   "12-16T14:33 auto: run_command 3ff4b7de: cat >> HANDOFF_DESIGN.md <<'EOF'",
