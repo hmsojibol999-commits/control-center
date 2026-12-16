@@ -2,6 +2,10 @@
 
 This file is the same for every project. Change it only when the user says so.
 
+## Pinned command (Sajib, 12-16)
+
+'continue project mcp' means: project_resume, check skills (list_toolbox skills, read the fitting one), follow NEXT non-stop, checkpoint per chunk. Do not ask him to repeat it.
+
 ## Who
 
 - Name: Sajib (সজীব).

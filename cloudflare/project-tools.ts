@@ -3,12 +3,13 @@
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { ok, fail, ghJson, seg, defRef, headSha, type RepoEnv } from "./repo-tools.js";
+import { SKILLS } from "./skills.js";
 
 const STATE_BRANCH = "claude-state";
 
 export const INSTRUCTIONS = [
   "DocuVideo MCP: video tools plus GitHub repo tools for the video_generator repo. The rules live in files; this text only points to them.",
-  "EVERY new session: call project_resume first (it shows the user's PROFILE, plan, report, session notes, next step, commits, CI). Then in ONE repo_read (ref dev) read PROFILE.md, RULES.md, CAPABILITIES.md, HANDOFF.md, GAPS.md and WAITING.md, WEAK_POINTS.md, and follow RULES.md. Open your first reply with one short line: who the user is, which project, the next step.",
+  "EVERY new session: call project_resume first (it shows the user's PROFILE, AGENT_CARD, plan, report, session notes, next step, commits, CI). Follow the card; read RULES.md, CAPABILITIES.md and other docs only by search or line range, as the task needs. Open your first reply with one short line: who the user is, which project, the next step.",
   "Project = any multi-step job (app, site, video, feature, update), in any repo (gh_create_repo and gh_* tools too). PLAN FIRST: call project_start as soon as planning begins (goal, plan = full what/why/how, tasks, session_notes); it saves stage 'planning'. Update plan by checkpoint. No editing until the user says yes: then checkpoint status active. A 'new repo project' works in a new repo (RULES.md 3a). If the user only says he will do a project later, add its name to WAITING.md and do NOT start it.",
   "Checkpoint with project_checkpoint after each meaningful chunk of work (about 70% of what fits in one go; not after tiny edits, not one huge block at the end), always before a long run or render and when a limit may hit. Send done ids, decision, next, report (REPLACES the old one: done, left, verified, not verified) and session_notes (REPLACES the old ones: user's wishes, decisions, warnings; short lines, never a transcript).",
   "Work on dev, never main. Use repo_outline and repo_search before repo_read, repo_commit edits for small changes, check (typecheck+build+test), ship when CI passes.",
@@ -189,6 +190,18 @@ async function powersText(env: RepoEnv): Promise<string> {
   return "";
 }
 
+// AGENT_CARD.md (short start rules) plus the skill names; skill bodies load on demand.
+async function cardText(env: RepoEnv): Promise<string> {
+  const skills = `Skills (list_toolbox topic 'skill:<name>'): ${Object.keys(SKILLS).join(", ")}\n\n`;
+  for (const ref of ["dev", defRef(env)]) {
+    try {
+      const f = await ghJson<{ content: string }>(env, `/contents/AGENT_CARD.md?ref=${encodeURIComponent(ref)}`);
+      return `${b64dec(f.content).trim().slice(0, 2600)}\n${skills}`;
+    } catch { /* try the next ref */ }
+  }
+  return skills;
+}
+
 export function registerProjectTools(server: McpServer, env: RepoEnv): void {
   server.registerTool("project_start", {
     description: "New project in stage 'planning': name, goal, plan (what/why/how), tasks.",
@@ -273,7 +286,7 @@ export function registerProjectTools(server: McpServer, env: RepoEnv): void {
       commits: z.number().int().min(1).max(15).default(5),
     },
   }, async ({ name, commits }) => {
-    const profile = (await profileText(env)) + (await powersText(env));
+    const profile = (await profileText(env)) + (await cardText(env)) + (await powersText(env));
     try {
       const slug = await resolveSlug(env, name);
       const text = await summary(env, slug, commits);

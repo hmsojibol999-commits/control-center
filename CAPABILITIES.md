@@ -1,5 +1,28 @@
 # CAPABILITIES
 
+## INDEX (find the heading with repo_search, then read only that range)
+
+- Repo, runner, basic tools: A1
+- Assets, Kaggle, Blender, Pages, screenshots: A2
+- Render image, rendering: A3
+- Audio/video analysis: A4
+- Edit engine, effects: A5
+- Media in/out (Drive import, drafts, share): A6
+- CapCut powers: A7
+- Live preview page: A8
+- Engine detail upgrade: A9
+- Characters: A10
+- World: A11
+- Camera: A12
+- Mood music: A13
+- Emotion sfx, ambience: A14
+- Mood grades, slow-mo, hold: A15
+- QC, job safety, sizes: A16
+- Polish round: A17
+- From earlier work, not re-tested: B
+- Cannot or not verified: C
+- Update log: D
+
 What this MCP can and cannot do. A new agent: trust section A, do not re-test it. Re-check only if a call fails or something looks wrong.
 Rule for editing: put a line in A only after a real test (say how and when). Untested or failed things go in C with the error. Never list a guess in A.
 

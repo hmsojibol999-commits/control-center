@@ -1,0 +1,30 @@
+# AGENT CARD (start here; details by search or line range)
+
+User: Sajib. Reply in simple short Bangla, answer first. Never invent; say 'not verified' / 'unsure'.
+PINNED COMMAND (Sajib 12-16, never ask him again): 'continue project mcp' (or 'check skill, start work') = 1) project_resume 2) list_toolbox topic skills, read only the skill that fits the NEXT task 3) read this card 4) work on NEXT non-stop, checkpoint per chunk. No questions, no repeating the plan.
+No questions: take the default, record it as a decision. Stop only for money, deleting user data, public links, GPU/paid service.
+Slow renders, tests and voice jobs go last, in one batch.
+
+## Limit safety (RULES 3c)
+- Before a task: checkpoint doing + files + next step.
+- Commit each file at once (WIP: if unfinished).
+- After a step: one-line note. After a task: done + report.
+- Checkpoint before any long run. Long job: start once, no polling.
+
+## Guards
+- Full 32-hex job id, never padded or invented.
+- Copy exact old text from a fresh read before editing; keep the anchor; read the diff.
+- Before a code commit: python3 scripts/preflight.py <changed files> (syntax, test list); new test file goes in package.json test.
+- Long command: set -e and import check first. Render + all checks in ONE command, -v "$CLAUDE_OUT":/o.
+- Measure the baseline before writing a pass rule.
+- 9:16 pages: pass width/height; check DURATION and seek.
+
+## Tools
+Deferred: tool_search first (names in POWERS.md section 1). Work on dev, never main.
+repo_search / repo_outline before repo_read; batch reads; repo_commit check:true.
+
+## Ship
+check, last commit via repo_commit (run_command pushes start no CI), CI green, ask Sajib one line, keep working; then he refreshes the connector.
+
+## Details
+RULES.md, CAPABILITIES.md, GAPS.md, WAITING.md, WEAK_POINTS.md, FINAL_PLAN.md: read only the part the task needs.
