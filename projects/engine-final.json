@@ -4,7 +4,7 @@
  "goal": "ONE final merged project. Finish everything half-done or waiting, with no duplicate work: engine-sounds tasks 6-15, engine-foundation, mcp-gateway, engine-detail-upgrade references, Ep01 remake (english-shorts-style-upgrade), plus the GAPS and WEAK_POINTS fixes. Light work first and shipped early; heavy renders last in ONE batch. The agent works by rules without asking Sajib, spends fewer tokens (ready-made plumbing, small tool text, one-command pipelines) and gets better through thinking-boost skills. Plan and details first (FINAL_PLAN.md); no coding until Sajib says start.",
  "status": "active",
  "created": "2026-12-16T10:56:13.310Z",
- "updated": "2026-12-16T14:55:35.068Z",
+ "updated": "2026-12-16T14:56:37.555Z",
  "tasks": [
   {
    "id": 1,
@@ -231,7 +231,6 @@
  "next": "T22 pixelfx: READ FINAL_PLAN.md pixelfx lines + source + licence; DO copy only needed effects into toolbox with NOTICE.md; TRAP seek-pure, licence; TEST seek-pure test + check.",
  "last_sha": "915ea90a2eb04d157cee6351d646d14c75a92148",
  "log": [
-  "12-16T14:06 auto: commit d333464 to dev: engine-final task 15: MIX_V2 voice chain (per-line level match, EQ, de-esser), f",
   "12-16T14:07 auto: run_command 3398fa26: set -e",
   "12-16T14:07 auto: run_command d94f60f0: set -e",
   "12-16T14:14 Task 15 code d333464 committed, test not verified; H1-H5 added",
@@ -270,7 +269,8 @@
   "12-16T14:53 auto: commit 915ea90 to dev: engine-final T21: cf-docs tested live (no key); comment updated",
   "12-16T14:54 T21 done, dev 915ea90, check PASS. Live test from GitHub runner only, deployed Worker not tested (not shipped).",
   "12-16T14:55 auto: run_command c838db0f: set -e",
-  "12-16T14:55 auto: run_command 9eb2fd87: git clone -q --depth 1 https://github.com/patch-gg/pixelfx /tmp/px && cd /tmp/px"
+  "12-16T14:55 auto: run_command 9eb2fd87: git clone -q --depth 1 https://github.com/patch-gg/pixelfx /tmp/px && cd /tmp/px",
+  "12-16T14:56 auto: run_command a58b6c62: git clone -q --depth 1 https://github.com/patch-gg/pixelfx /tmp/px && cd /tmp/px && git ls-files | h"
  ],
  "notes": [
   "PINNED: 'continue project mcp' = project_resume, read NEXT task card MUST-READ list, PROOF block, work non-stop, checkpoint per chunk. 12-16: 'New project MCP' in a new chat was read as continue.",
