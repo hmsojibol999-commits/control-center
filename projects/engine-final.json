@@ -4,7 +4,7 @@
  "goal": "ONE final merged project. Finish everything half-done or waiting, with no duplicate work: engine-sounds tasks 6-15, engine-foundation, mcp-gateway, engine-detail-upgrade references, Ep01 remake (english-shorts-style-upgrade), plus the GAPS and WEAK_POINTS fixes. Light work first and shipped early; heavy renders last in ONE batch. The agent works by rules without asking Sajib, spends fewer tokens (ready-made plumbing, small tool text, one-command pipelines) and gets better through thinking-boost skills. Plan and details first (FINAL_PLAN.md); no coding until Sajib says start.",
  "status": "active",
  "created": "2026-12-16T10:56:13.310Z",
- "updated": "2026-12-16T16:46:36.742Z",
+ "updated": "2026-12-16T16:46:39.821Z",
  "tasks": [
   {
    "id": 1,
@@ -239,7 +239,6 @@
  "next": "T30 light: render_html preview:true of examples/en-short-ep01-remake.html, fix real layout warnings only. Then T33 docs (non-voice parts), then voice T15/T16, then ONE heavy batch (T31, T32, Ep01 full render), then T34/T35 ship.",
  "last_sha": "a8f120ec61e9a3d3d485fb81681f59dfc39f3135",
  "log": [
-  "12-16T15:30 auto: commit 4172301 to dev: engine-final T17: line seed and pause wobble depend on shard/cache position; STA",
   "12-16T15:33 T26 start: files src/run-times.ts, src/__tests__/run-times.test.ts, cloudflare/repo-tools.ts, package.json",
   "12-16T15:34 auto: commit 3346335 to dev: engine-final T26: actions tool shows run start/end/total and slow step times (sr",
   "12-16T15:35 auto: commit 7ddd78b to dev: engine-final T26: fix job type for typecheck",
@@ -278,7 +277,8 @@
   "12-16T16:41 T30 preview d7e3cf4d checked",
   "12-16T16:44 auto: commit a8f120e to dev: engine-final T30: lab2 and folRow top 190 -> 205 (inside safe area y192)",
   "12-16T16:45 T30: lab2 + folRow top 190->205 committed (verified in dev)",
-  "12-16T16:46 auto: render_html job 275698fb99b04738b146c3ff01bfd735 (preview)"
+  "12-16T16:46 auto: render_html job 275698fb99b04738b146c3ff01bfd735 (preview)",
+  "12-16T16:46 T30 preview job 275698fb99b04738b146c3ff01bfd735 queued (no top-level rate: fails); check_render, do not restart"
  ],
  "notes": [
   "PINNED: 'continue project mcp' = project_resume, read NEXT must-read list, PROOF block, work non-stop, checkpoint per chunk.",
