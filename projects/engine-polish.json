@@ -4,7 +4,7 @@
  "goal": "Polish and fully test everything built in engine-emotion-and-range (tasks 1-47) on dev, fix all real bugs, then ship ONCE. Long renders last.",
  "status": "active",
  "created": "2026-12-16T04:30:43.571Z",
- "updated": "2026-12-16T05:24:45.270Z",
+ "updated": "2026-12-16T05:27:47.376Z",
  "tasks": [
   {
    "id": 1,
@@ -103,7 +103,6 @@
  "next": "Task 11 rest: retry limit + fps/size fallback exist only as skill text (cloudflare/skills.ts 280-281), no code to test. Decide: add GAPS.md line, then move to task 14.",
  "last_sha": "1cf5710d9e11a10faef802b5a3febe0965d1dd4b",
  "log": [
-  "12-16T04:34 auto: run_command 5a1aae6f: pip install -q pillow numpy 2>&1 | tail -1; for f in scripts/test_capcut.py scripts/test_fill.py; do",
   "12-16T04:34 auto: run_command f77008e9: IMG=ghcr.io/hmsojibol999-commits/docuvideo-render:dev; docker pull -q $IMG >/dev/null 2>&1; for f in",
   "12-16T04:37 auto: commit 721a38d to dev: GAPS: run_command pushes do not start CI (verified), use repo_commit last",
   "12-16T04:40 auto: run_command 8abe1f89: IMG=ghcr.io/hmsojibol999-commits/docuvideo-render:dev; for f in test_overlay test_edit_pipeline test",
@@ -142,7 +141,8 @@
   "12-16T05:24 auto: render_html job ac16f3a1f89643218d36c3af1d3fa251 (preview)",
   "12-16T05:24 auto: render_html job 12fdab75b7d441ed939048bbd2166522 (preview)",
   "12-16T05:24 auto: render_html job 6de53bfb2d5b403bb1947089218db57e (preview)",
-  "12-16T05:24 auto: render_html job 07577975188648de9dc94284f4d8bc58 (preview)"
+  "12-16T05:24 auto: render_html job 07577975188648de9dc94284f4d8bc58 (preview)",
+  "12-16T05:27 auto: render_html job aeb73fd1ba2e46ee954da653bfcd6619 (preview)"
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest",
