@@ -4,7 +4,7 @@
  "goal": "Make the engine able to build ANY kind of video (story, kids, motivational, comedy, explainer, ad, news, English lessons) from just a script plus Claude's brain, with real emotion so the video does not feel robotic. Limit: no direct AI video generation like Sora/Kling; everything else possible. Claude reads the script, decides mood per line (happy, sad, cry, fear, anger, love, humor, suspense) and adds the small details itself.",
  "status": "active",
  "created": "2026-12-15T13:07:17.916Z",
- "updated": "2026-12-16T04:04:10.485Z",
+ "updated": "2026-12-16T04:07:58.990Z",
  "tasks": [
   {
    "id": 1,
@@ -214,12 +214,12 @@
   {
    "id": 42,
    "title": "Job safety: duplicate-job guard, retry limit, clear fallback report when fps/size not possible; check existing flow first",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 43,
    "title": "Security review: untrusted script/HTML/URL/path in render and asset flows (SSRF, path traversal, size/time limits); fix real holes only",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 44,
@@ -243,7 +243,6 @@
   }
  ],
  "decisions": [
-  "Task 12 done: mood music by code (no licence needed), test job a46b1a4a all PASS, CAPABILITIES A13 (2db2a2b).",
   "Task 13 done: 7 code-made sounds, test 58 PASS (job cff7eb3a), check PASS. Ducking already in render_html. Ambience loop not tested.",
   "Task 14 done: preview 6bc9f518 matches maths; looks differ by eye at small size; CAPABILITIES A15 (2ee2e44).",
   "2026-12-15: new agent verified task 15 (3295a32) by check PASS; moving to task 16.",
@@ -272,10 +271,11 @@
   "Task 38 done bbfa35d: scripts/asset_manifest.py is a planning/QC checker (licence, dup, https, fallback, hash); no download or broken-link HEAD check built (offline only). Doc line goes in task 46.",
   "Task 39 done: layout scan (off-screen, cut text, safe area) in preview via scripts/layout_scan.py; black/frozen/blurry/contact sheet already existed. Real preview a22b1633 caught all 3 planted faults, 'Fine text' clean.",
   "Task 40 done ab8b4da+b96053a: scripts/script_check.py (coverage + placeholders, 20 tests PASS); preview reports placeholder text on screen. Coverage is a library/CLI (no new render param; analyze_media still does the post-render script match).",
-  "Task 41 done 688c4ac+6a5fe81: skill make-video (8 stages, progress lines, retry max 2, fallback line) in cloudflare/skills.ts, SKILL_COUNT 23, check PASS. Pure guide, no new tool. Live read waits for ship; whole flow end to end = task 19."
+  "Task 41 done 688c4ac+6a5fe81: skill make-video (8 stages, progress lines, retry max 2, fallback line) in cloudflare/skills.ts, SKILL_COUNT 23, check PASS. Pure guide, no new tool. Live read waits for ship; whole flow end to end = task 19.",
+  "Task 42 done: src/job-guard.ts wired in render_html (best effort, in-memory); report states real size/fps (ec2f1d3), seen in preview a02b20cd. Retry max 2 is in make-video skill; no auto retry in Worker. Guard not added to make_video."
  ],
- "next": "Task 42 job safety: repo_search src/ and cloudflare/ for existing duplicate guard (cache.ts hash, render_html tag at scripts/render_html.py:623), retry limits, fps/size fallback; add only what is missing + unit test; honest fallback report line.",
- "last_sha": "6a5fe817801f6bbc40264945fb527f32ec79f484",
+ "next": "Task 43 security: review scripts/render_html.py asset fetch/redirect/size/route, cloudflare/htmlspec.ts URL rules, workflow inputs, edit_media import; fix real holes only + tests",
+ "last_sha": "ec2f1d310b5abe6f9634325d6f6098c6165dd9a8",
  "log": [
   "12-16T03:17 auto: commit cf2e907 to dev: task 36 step 1: 6 code-made sounds (slide_whistle sad_trombone bonk slap birds t",
   "12-16T03:18 auto: run_command 58e203b0: pip install numpy >/dev/null 2>&1; python scripts/test_sfx_comedy.py 2>&1 | tail -70; python scripts",
