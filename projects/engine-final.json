@@ -4,7 +4,7 @@
  "goal": "ONE final merged project. Finish everything half-done or waiting, with no duplicate work: engine-sounds tasks 6-15, engine-foundation, mcp-gateway, engine-detail-upgrade references, Ep01 remake (english-shorts-style-upgrade), plus the GAPS and WEAK_POINTS fixes. Light work first and shipped early; heavy renders last in ONE batch. The agent works by rules without asking Sajib, spends fewer tokens (ready-made plumbing, small tool text, one-command pipelines) and gets better through thinking-boost skills. Plan and details first (FINAL_PLAN.md); no coding until Sajib says start.",
  "status": "active",
  "created": "2026-12-16T10:56:13.310Z",
- "updated": "2026-12-16T13:55:23.814Z",
+ "updated": "2026-12-16T13:56:11.995Z",
  "tasks": [
   {
    "id": 1,
@@ -64,7 +64,7 @@
   {
    "id": 12,
    "title": "S2 English voice: Chatterbox settings + other CPU-only open candidates; licence from model cards; compare with ears; pick default + fallback (voice-research folded in)",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 13,
@@ -192,12 +192,12 @@
   "Task 10 done: UTMOS22 chosen; MOS cannot judge emotion, emotion2vec does that part.",
   "12-16: Sajib asked to ship the skill work to main; shipped dev head c32425e -> main f0f6867 (render-free parts only: skills, list_toolbox small parts, preflight, card, ear_naturalness).",
   "Skills live verified after connector refresh (12-16): think-first, agent-efficiency, weak-points-guard, debug-verify, script-sound, mcp-tools now in list_toolbox skills.",
-  "Task 11: ear_report stays a run_command script (not in analyze_media: torch too heavy)."
+  "Task 11: ear_report stays a run_command script (not in analyze_media: torch too heavy).",
+  "Task 12: research only; provisional default Chatterbox, fallback Kokoro (Apache, CPU); Qwen3-TTS 0.6B optional A/B; Orpheus speed unsure; Step-Audio-EditX rejected (GPU). Final pick by ear in task 31."
  ],
- "next": "Task 12 English voice: now research only (model-card licence + CPU speed of Kokoro, Orpheus, Qwen3 TTS, Step Audio EditX) into ENGINE_SOUNDS_LOG.md. Chatterbox settings voice jobs wait for heavy batch (S6). No ship.",
- "last_sha": "4c6f5ea65a699b5ecbbb63a44d91c603eac5c69c",
+ "next": "Task 13: Chatterbox fallback/retry in sharded voice stage (retry once, then fallback voice, one report line). Find the voice stage code with repo_search first (render_html.py / chatterbox), unit test with a fake failing synthesizer, preflight, repo_commit check:true. No ship.",
+ "last_sha": "7744631f744063bf7d1b36184ebad1557f45400d",
  "log": [
-  "12-16T12:16 12-16: Sajib asked for skills in the MCP: task 8 content + debug-verify, script-sound, mcp-tools on dev (4eac472, check PASS). Not shipped. Do not redo.",
   "12-16T12:39 auto: run_command 6e7961cf: set -euo pipefail",
   "12-16T12:39 Task 1: old log had no result lines; rerun started, job 6e7961cf932f4a4ebe2c675a2d8ce436 (read with grep SYNTH_SECONDS|EMOTION)",
   "12-16T12:53 auto: commit 3969aa0 to dev: WEAK_POINTS: ran a heavy voice job early",
@@ -236,7 +236,8 @@
   "12-16T13:37 3d551df hub fix; rerun 130d26f8b1614e59b837abb4017afb06",
   "12-16T13:39 auto: commit 4c6f5ea to dev: engine-final task 11: ear report live test, log, weak point + gap lines",
   "12-16T13:41 4c6f5ea task 11 done",
-  "12-16T13:55 auto: commit 7744631 to dev: engine-final task 12: English voice research (licences + CPU) into ENGINE_SOUNDS"
+  "12-16T13:55 auto: commit 7744631 to dev: engine-final task 12: English voice research (licences + CPU) into ENGINE_SOUNDS",
+  "12-16T13:56 ENGINE_SOUNDS_LOG.md commit 7744631; check PASS"
  ],
  "notes": [
   "PINNED COMMAND: 'continue project mcp (check skill)' = project_resume, list_toolbox topic skills (+ dev skills think-first, agent-efficiency, weak-points-guard in cloudflare/skills.ts), follow NEXT, work non-stop",
@@ -254,5 +255,5 @@
   "Needs Sajib (not blocking): A/B listening, ship yes, connector refresh, real phone clips, optional Cloudflare API token"
  ],
  "plan": "Full details: FINAL_PLAN.md on dev. A new agent reads ONLY the stage in NEXT (repo_search '^## STAGE', then repo_read that range), not the whole file.\n\nMODE (Sajib 12-16): no questions. If a choice is open, take the default in FINAL_PLAN.md, write it in decisions, go on. Stop only for: money/credit card, deleting user data, public links, GPU/Kaggle/paid service. 'continue project mcp' = project_resume, follow NEXT, non-stop. Ship is NON-blocking: ask one short line, keep working. No duplicates: before a task repo_search its name and CAPABILITIES A; tested there = skip.\n\nORDER: LIGHT first, HEAVY last. LIGHT = unit tests, check, audio-only run_command, stills/preview of about 2 min or less. HEAVY = sharded render, full videos, long voice jobs (Chatterbox 20+ min): only in stage 6, ONE batch; each video = render + analyze_media + sheet + scan in ONE command. Long job: checkpoint, start once, no polling.\n\nSHIPS: #1 after stage 1; #2 after stage 4 (gateway, skills, pixelfx); #3 at the end. Render-touching code (mix, voice fallback, render report, release check) lands on dev behind an OFF-by-default flag, so #1 and #2 stay safe; proof in stage 6; default flipped and shipped in #3. Last commit before a ship via repo_commit (run_command pushes do not start CI).\n\nSTAGES\nS0 Recover: checkpoint, Chatterbox result (job 71f8530e, log lives about 1 h), verify skills-addition + capcut-upgrade.\nS1 Foundation (render-free): AGENT_CARD.md, preflight.py, Python tests in CI, small list_toolbox parts, CAPABILITIES index, skills batch 1. Ship #1.\nS2 Sounds (engine-sounds 6-15 + foundation 1,2,4; English only, CPU only): naturalness ear, one ear report, English voice pick, Chatterbox fallback, render report + media check, mix chain, styles, voice-length gap, music/sfx. Audio-only tests.\nS3 mcp-gateway: 2 tools, allowlist, trimmed replies, measure token cost; keep only if it saves tokens.\nS4 Detail references + skills batch 2: pixelfx effects (MIT), shot/camera/style skills from video-shotcraft and lemo-opuscar in own words. Ship #2.\nS5 Gaps that hurt the batch: run duration, analyze on drafts, VOICE page test.\nS6 HEAVY batch: Ep01 remake, A/B sound pack, live proof of render-touching code.\nS7 Finish: docs true, check, ship #3, report.\n\nTOKEN ARCHITECTURE: (1) session start = project_resume + AGENT_CARD.md only; other docs by search/range. (2) No new tool unless it replaces 2+ calls; tool text inside budget.test; long text in list_toolbox. (3) Ready-made PLUMBING in the engine (word times, caption safe area, sfx timing, mix, QC, report); creative look stays free (earlier decision: no template builder). (4) One-command pipelines, batch repo_read (10 files), repo_commit check:true, line ranges not whole files. (5) Short tool replies: summary + ids, grep for detail. (6) NEXT names exact file + step.\n\nSKILLS: thinking-boost skills in list_toolbox: think-first, agent-efficiency, weak-points-guard, then voice/sound/video direction. Growth loop: when a task shows a skill would help, add it in that commit (short).\n\nWEAK POINTS become guards: preflight (py_compile, bash -n, test listed in package.json, 32-hex job id), baseline before pass rule, import check first (set -e), exact old text before edit, render + checks in ONE command, canvas size set.\n\nDONE, DO NOT REDO: engine-polish, emotion-and-range (characters, world, camera, mood music, sfx, grades, QC), capcut powers, media-io, live-preview, engine-sounds 1-5. DROPPED: Kaggle GPU rendering. POSTPONED: Bangla voice (do not bring it up), own-voice training.\n\nNEEDS SAJIB (not blocking): listen to A/B, ship yes, connector refresh, real phone clips (capcut pending tests), optional Cloudflare API token.",
- "report": "Done 10/35 (1-8,10,11), dev only; skills shipped to main earlier (f0f6867, verified live). Task 11: scripts/ear_report.py joins level, pitch, pace, jumps, sfx onset, emotion, MOS with trust labels; live run 24 s (job 130d26f8b1614e59b837abb4017afb06); all labels UNSURE honestly. Not verified: --sfx path, Chatterbox lines. Left: 12-35."
+ "report": "Done 11/35 (1-8,10,11,12), dev only. Task 12: research in ENGINE_SOUNDS_LOG.md (7744631): licences from model cards; CPU speeds are third-party, not verified on our runner. Provisional: Chatterbox default, Kokoro fallback. Not verified: any quality, our RTF. Left: 13-35."
 }
