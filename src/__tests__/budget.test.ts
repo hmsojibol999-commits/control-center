@@ -45,6 +45,11 @@ test("server instructions stay short", () => {
   assert.ok(m[1].length <= INSTRUCTIONS_BUDGET, `INSTRUCTIONS is ${m[1].length} chars, budget ${INSTRUCTIONS_BUDGET}.`);
 });
 
+test("AGENT_CARD.md stays small (project_resume shows it)", () => {
+  const card = readFileSync(join(root, "AGENT_CARD.md"), "utf8").trim();
+  assert.ok(card.length <= 2600 && card.split("\n").length <= 40, `AGENT_CARD.md is ${card.length} chars`);
+});
+
 test("no long lists as enums in tool schemas (every value is sent in every chat)", () => {
   for (const { file, text } of sources) {
     assert.ok(!/z\.enum\(\s*[A-Za-z_]/.test(text), `${file}: z.enum(<named list>) is not allowed; validate on the server instead.`);

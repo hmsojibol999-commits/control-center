@@ -3,6 +3,7 @@
 User: Sajib. Reply in simple short Bangla, answer first. Never invent; say 'not verified' / 'unsure'.
 Start: project_resume, then follow SESSION NOTES and NEXT. 'continue project mcp' = go non-stop.
 No questions: take the default, record it as a decision. Stop only for money, deleting user data, public links, GPU/paid service.
+Slow renders, tests and voice jobs go last, in one batch.
 
 ## Limit safety (RULES 3c)
 - Before a task: checkpoint doing + files + next step.
