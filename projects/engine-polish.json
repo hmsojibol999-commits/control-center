@@ -4,7 +4,7 @@
  "goal": "Polish and fully test everything built in engine-emotion-and-range (tasks 1-47) on dev, fix all real bugs, then ship ONCE. Long renders last.",
  "status": "active",
  "created": "2026-12-16T04:30:43.571Z",
- "updated": "2026-12-16T05:00:40.732Z",
+ "updated": "2026-12-16T05:00:48.964Z",
  "tasks": [
   {
    "id": 1,
@@ -122,7 +122,8 @@
   "12-16T04:55 auto: commit 453a8ac to dev: CI: add Python tests job (12 pure test scripts)",
   "12-16T04:56 auto: commit ea7bc7f to dev: TESTING.md: correct docker command, CI python job, polish task 2 results",
   "12-16T04:58 12-16: render_html refused style sad/excited (live schema enum = hook teach example calm cta); confirmed",
-  "12-16T05:00 Sajib said continue 12-16; starting tasks 5-8 preview renders"
+  "12-16T05:00 Sajib said continue 12-16; starting tasks 5-8 preview renders",
+  "12-16T05:00 auto: render_html job a6bf3d7506d341fe8de7769ac17ffb12 (preview)"
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest",
