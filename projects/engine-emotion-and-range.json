@@ -4,7 +4,7 @@
  "goal": "Make the engine able to build ANY kind of video (story, kids, motivational, comedy, explainer, ad, news, English lessons) from just a script plus Claude's brain, with real emotion so the video does not feel robotic. Limit: no direct AI video generation like Sora/Kling; everything else possible. Claude reads the script, decides mood per line (happy, sad, cry, fear, anger, love, humor, suspense) and adds the small details itself.",
  "status": "active",
  "created": "2026-12-15T13:07:17.916Z",
- "updated": "2026-12-16T04:30:31.052Z",
+ "updated": "2026-12-16T05:41:24.433Z",
  "tasks": [
   {
    "id": 1,
@@ -277,7 +277,6 @@
  "next": "Hold ship. New project engine-polish (planning, waits Sajib's yes). Tasks 19 (acceptance render) and 20 (ship) stay open and move to its end.",
  "last_sha": "8b0244565d68618fb44b184b8bdf4c324de2853e",
  "log": [
-  "12-16T03:33 auto: run_command 32d385b8: python scripts/test_layout_scan.py",
   "12-16T03:33 auto: commit c64dfbd to dev: task 39 step 3: fix two wrong expectations in layout test",
   "12-16T03:33 auto: run_command 73fda872: python scripts/test_layout_scan.py | tail -4",
   "12-16T03:34 auto: render_html job db4cadd226764e2ea6007182c7a9ad7a (preview)",
@@ -316,7 +315,8 @@
   "12-16T04:21 auto: run_command e2fd71c0: cat > TESTING.md <<'E'",
   "12-16T04:25 12-16: final check PASS typecheck/build/test; CI dev success; about to ship",
   "12-16T04:25 auto: run_command 50dcdaf7: echo \"- 2026-12-16: ship refused ('No CI result yet for dev') after a docs-only head commit (cbdc59b",
-  "12-16T04:27 12-16: ship refused (no CI on md-only head 8b02445); GAPS line added"
+  "12-16T04:27 12-16: ship refused (no CI on md-only head 8b02445); GAPS line added",
+  "12-16T05:41 auto: run_command 4c72a1cf: tail -8 GAPS.md; echo \"- 2026-12-16: old example pages are portrait-only (1080x1920): in 16:9 they s"
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest, no filler",
