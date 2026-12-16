@@ -4,7 +4,7 @@
  "goal": "ONE final merged project. Finish everything half-done or waiting, with no duplicate work: engine-sounds tasks 6-15, engine-foundation, mcp-gateway, engine-detail-upgrade references, Ep01 remake (english-shorts-style-upgrade), plus the GAPS and WEAK_POINTS fixes. Light work first and shipped early; heavy renders last in ONE batch. The agent works by rules without asking Sajib, spends fewer tokens (ready-made plumbing, small tool text, one-command pipelines) and gets better through thinking-boost skills. Plan and details first (FINAL_PLAN.md); no coding until Sajib says start.",
  "status": "active",
  "created": "2026-12-16T10:56:13.310Z",
- "updated": "2026-12-16T13:10:39.838Z",
+ "updated": "2026-12-16T13:12:05.670Z",
  "tasks": [
   {
    "id": 1,
@@ -189,7 +189,7 @@
   "Task 5: CI Python job already existed; added test_preflight. Task 8 skills were already in 4eac472. Lottie fix per TESTING.md (2c67d2a), not re-run.",
   "Sajib 12-16: NO early ship. After all work: ship #A = parts that passed tests; then run the slow tests left for last; then ship those. Replaces ships #1/#2 (tasks 9, 25)."
  ],
- "next": "Task 10: naturalness ear. Read FINAL_PLAN stage S2 + existing ear scripts, check model-card licence, measure on CPU. No ship.",
+ "next": "Task 10: read FINAL_PLAN stage S2 + ear scripts (repo_search ear/mos/emotion2vec), check MOS model licence, CPU test. No ship.",
  "last_sha": "b67fef0d0d98d776fd149053d11213b5523e0146",
  "log": [
   "12-16T10:57 Plan written: FINAL_PLAN.md (09fed15) + WAITING.md note; engine-sounds paused",
@@ -211,7 +211,8 @@
   "12-16T13:05 auto: run_command f3309c03: set -e",
   "12-16T13:06 auto: run_command 7355dea7: set -e",
   "12-16T13:07 Task 6 size: full guide 19391 chars -> default 2152 (job 7355dea7de86408d89cf3a48299dfc65); CI green on a85c46d",
-  "12-16T13:08 auto: commit b67fef0 to dev: engine-final task 7: CAPABILITIES.md index (area -> section)"
+  "12-16T13:08 auto: commit b67fef0 to dev: engine-final task 7: CAPABILITIES.md index (area -> section)",
+  "12-16T13:12 Session start: resumed, task 10 doing"
  ],
  "notes": [
   "Sajib writes Bangla (also Latin letters); reply short simple Bangla, friendly, honest; never invent",
