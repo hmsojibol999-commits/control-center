@@ -4,7 +4,7 @@
  "goal": "ONE final merged project. Finish everything half-done or waiting, with no duplicate work: engine-sounds tasks 6-15, engine-foundation, mcp-gateway, engine-detail-upgrade references, Ep01 remake (english-shorts-style-upgrade), plus the GAPS and WEAK_POINTS fixes. Light work first and shipped early; heavy renders last in ONE batch. The agent works by rules without asking Sajib, spends fewer tokens (ready-made plumbing, small tool text, one-command pipelines) and gets better through thinking-boost skills. Plan and details first (FINAL_PLAN.md); no coding until Sajib says start.",
  "status": "planning",
  "created": "2026-12-16T10:56:13.310Z",
- "updated": "2026-12-16T10:57:26.069Z",
+ "updated": "2026-12-16T12:15:08.471Z",
  "tasks": [
   {
    "id": 1,
@@ -186,7 +186,8 @@
  "next": "WAIT for Sajib: start/shuru. Then status active and task 1 (Chatterbox job 71f8530e result -> ENGINE_SOUNDS_LOG.md). Read FINAL_PLAN.md '## STAGE 0' only.",
  "last_sha": "09fed15c97828de96bfd4043365f38cba87cbe9d",
  "log": [
-  "12-16T10:57 Plan written: FINAL_PLAN.md (09fed15) + WAITING.md note; engine-sounds paused"
+  "12-16T10:57 Plan written: FINAL_PLAN.md (09fed15) + WAITING.md note; engine-sounds paused",
+  "12-16T12:15 auto: commit 4eac472 to dev: skills: add think-first, agent-efficiency, weak-points-guard, debug-verify, scri"
  ],
  "notes": [
   "Sajib writes Bangla (also Latin letters); reply short simple Bangla, friendly, honest; never invent",
