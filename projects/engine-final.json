@@ -4,7 +4,7 @@
  "goal": "ONE final merged project. Finish everything half-done or waiting, with no duplicate work: engine-sounds tasks 6-15, engine-foundation, mcp-gateway, engine-detail-upgrade references, Ep01 remake (english-shorts-style-upgrade), plus the GAPS and WEAK_POINTS fixes. Light work first and shipped early; heavy renders last in ONE batch. The agent works by rules without asking Sajib, spends fewer tokens (ready-made plumbing, small tool text, one-command pipelines) and gets better through thinking-boost skills. Plan and details first (FINAL_PLAN.md); no coding until Sajib says start.",
  "status": "active",
  "created": "2026-12-16T10:56:13.310Z",
- "updated": "2026-12-16T15:42:47.750Z",
+ "updated": "2026-12-16T15:43:56.149Z",
  "tasks": [
   {
    "id": 1,
@@ -235,7 +235,6 @@
  "next": "T28: screenshot test for pages that need VOICE (stub VOICE for screenshots; GAPS 12-13). READ: GAPS.md 12-13 line, repo_search 'screenshot' in cloudflare/ and scripts/. Light; phone-file path only if cheap, else WAITING.",
  "last_sha": "b64c2579f286e2dfad2ff1977e7e23641977af73",
  "log": [
-  "12-16T14:43 auto: run_command 8368dbee: node -e '",
   "12-16T14:44 T20 started: PROOF done, reading tool text for trim",
   "12-16T14:45 auto: commit 2db2eb8 to dev: engine-final T20 step 1: trim ~650 chars of tool text (no fact lost) to make roo",
   "12-16T14:46 auto: run_command 92860b89: node -e '",
@@ -274,7 +273,8 @@
   "12-16T15:40 auto: commit 3403111 to dev: engine-final T27: raise skill BODY_MAX to 2450 on purpose (video-editing +1 line",
   "12-16T15:41 auto: run_command 8da270ef: npx tsx --test src/__tests__/skills.test.ts 2>&1 | grep -iE \"chars|max|not ok|error\" | head -15",
   "12-16T15:41 auto: commit b64c257 to dev: engine-final T27: shorter 'check a result' line in skill video-editing; BODY_MAX",
-  "12-16T15:42 T27 done b64c257; check PASS; not shipped"
+  "12-16T15:42 T27 done b64c257; check PASS; not shipped",
+  "12-16T15:43 auto: commit daa3f94 to dev: engine-final T28: shot_voice.py (stub VOICE + toolbox for screenshots) + test (W"
  ],
  "notes": [
   "PINNED: 'continue project mcp' = project_resume, read NEXT task card MUST-READ list, PROOF block, work non-stop, checkpoint per chunk. 12-16: 'New project MCP' in a new chat was read as continue.",
