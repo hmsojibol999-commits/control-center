@@ -1,0 +1,208 @@
+{
+ "slug": "engine-final",
+ "name": "engine-final",
+ "goal": "ONE final merged project. Finish everything half-done or waiting, with no duplicate work: engine-sounds tasks 6-15, engine-foundation, mcp-gateway, engine-detail-upgrade references, Ep01 remake (english-shorts-style-upgrade), plus the GAPS and WEAK_POINTS fixes. Light work first and shipped early; heavy renders last in ONE batch. The agent works by rules without asking Sajib, spends fewer tokens (ready-made plumbing, small tool text, one-command pipelines) and gets better through thinking-boost skills. Plan and details first (FINAL_PLAN.md); no coding until Sajib says start.",
+ "status": "planning",
+ "created": "2026-12-16T10:56:13.310Z",
+ "updated": "2026-12-16T10:56:13.310Z",
+ "tasks": [
+  {
+   "id": 1,
+   "title": "S0 Recover: checkpoint WAITING commits; get Chatterbox result (job 71f8530e, log lives ~1 h; else read ENGINE_SOUNDS_LOG.md, rerun once if numbers missing)",
+   "status": "todo"
+  },
+  {
+   "id": 2,
+   "title": "S0 Verify skills-addition + capcut-upgrade with project_resume by name; finish tiny leftovers or mark done; update their STARTED lines in WAITING",
+   "status": "todo"
+  },
+  {
+   "id": 3,
+   "title": "S1 AGENT_CARD.md (<=40 lines): top rules, weak-point guards, tool names, ship rule; RULES/INSTRUCTIONS point to it instead of 7 files; budget.test green",
+   "status": "todo"
+  },
+  {
+   "id": 4,
+   "title": "S1 scripts/preflight.py: py_compile changed .py, bash -n .sh, test file listed in package.json, 32-hex job id; prove on planted faults; run before each commit",
+   "status": "todo"
+  },
+  {
+   "id": 5,
+   "title": "S1 CI: add a Python tests job (numpy-only test_*.py list); fix or label the lottie box test failing on main; CI stays green",
+   "status": "todo"
+  },
+  {
+   "id": 6,
+   "title": "S1 list_toolbox returns small topic parts, not the 19.5k guide (engine-foundation 3); measure tool-text size before/after",
+   "status": "todo"
+  },
+  {
+   "id": 7,
+   "title": "S1 CAPABILITIES.md: add a 25-line INDEX at the top (area -> section); keep every old line; agents read the index by range",
+   "status": "todo"
+  },
+  {
+   "id": 8,
+   "title": "S1 Skills batch 1 in list_toolbox: think-first, agent-efficiency, weak-points-guard (short each); budget + check PASS",
+   "status": "todo"
+  },
+  {
+   "id": 9,
+   "title": "S1 Ship #1 (render-free parts): last commit via repo_commit, CI green, one-line ask to Sajib, tell him to refresh the connector; keep working",
+   "status": "todo"
+  },
+  {
+   "id": 10,
+   "title": "S2 Naturalness ear: open MOS predictor on CPU (model-card licence), measure on the test set, report what it can and cannot say",
+   "status": "todo"
+  },
+  {
+   "id": 11,
+   "title": "S2 Join the ear checks (loudness, pitch, pace, timing, emotion, naturalness) into one report script; decide analyze_media wiring within budget.test",
+   "status": "todo"
+  },
+  {
+   "id": 12,
+   "title": "S2 English voice: Chatterbox settings + other CPU-only open candidates; licence from model cards; compare with ears; pick default + fallback (voice-research folded in)",
+   "status": "todo"
+  },
+  {
+   "id": 13,
+   "title": "S2 Chatterbox fallback/retry in the sharded voice stage: code + unit tests + CPU test; live proof in S6",
+   "status": "todo"
+  },
+  {
+   "id": 14,
+   "title": "S2 Render report gets engine commit + HTML ref (foundation 2); media check before the release is published (foundation 4); warn-only first; flag OFF",
+   "status": "todo"
+  },
+  {
+   "id": 15,
+   "title": "S2 Mix chain in render_html.py: EQ, compressor, de-esser, per-line level match, ducking, -16 LUFS; flag OFF; audio-only before/after numbers",
+   "status": "todo"
+  },
+  {
+   "id": 16,
+   "title": "S2 Voice styles: whisper quieter + breathy, sad vs angry distinct; verify with ear checks (edge styles all read neutral, mix flattens)",
+   "status": "todo"
+  },
+  {
+   "id": 17,
+   "title": "S2 Find why live voice lines are longer than the local render; fix or document",
+   "status": "todo"
+  },
+  {
+   "id": 18,
+   "title": "S2 Music + sfx: CC0 or own code, layering, reverb, onset timing test; sigh/laugh as sfx (Chatterbox has none); ready-made sound presets",
+   "status": "todo"
+  },
+  {
+   "id": 19,
+   "title": "S3 mcp-gateway design: read Worker structure + budget.test; mini-design (2 tools, allowlist, secrets, trim, no OAuth/stdio) into FINAL_PLAN.md",
+   "status": "todo"
+  },
+  {
+   "id": 20,
+   "title": "S3 Build upstream_list + upstream_call with unit tests; tool text inside budget",
+   "status": "todo"
+  },
+  {
+   "id": 21,
+   "title": "S3 Test Cloudflare Docs MCP, measure token cost; add Context7/DeepWiki only if tokens are saved; drop the gateway if cost > benefit (record it)",
+   "status": "todo"
+  },
+  {
+   "id": 22,
+   "title": "S4 pixelfx (MIT): read source, copy only needed effects into the toolbox with NOTICE.md, seek-pure test, one line in the toolbox doc",
+   "status": "todo"
+  },
+  {
+   "id": 23,
+   "title": "S4 Skills from video-shotcraft (Apache-2.0) + lemo-opuscar: camera, shot, style, direction in own words; licence per part; no non-commercial copying",
+   "status": "todo"
+  },
+  {
+   "id": 24,
+   "title": "S4 Skills batch 2: voice-direction, sound-direction, video-direction, english-shorts update; growth loop: add a skill when a task shows the need",
+   "status": "todo"
+  },
+  {
+   "id": 25,
+   "title": "S4 Ship #2 (render-free: gateway, skills, pixelfx): last commit via repo_commit, CI green, ask Sajib, connector refresh; keep working",
+   "status": "todo"
+  },
+  {
+   "id": 26,
+   "title": "S5 Render duration: show run start/end + step times (actions or small script); GAPS 12-13 and 12-15",
+   "status": "todo"
+  },
+  {
+   "id": 27,
+   "title": "S5 analyze_media for private draft clips (local analysis; ai_edge_litert in image or skip sound tags)",
+   "status": "todo"
+  },
+  {
+   "id": 28,
+   "title": "S5 Screenshot test for pages that need VOICE; phone-file path only if cheap (later-upload-and-web-testing)",
+   "status": "todo"
+  },
+  {
+   "id": 29,
+   "title": "S6 HEAVY plan: list every render needed, checkpoint, then ONE batch; each video = render + analyze_media + sheet + scan in ONE command (mount CLAUDE_OUT)",
+   "status": "todo"
+  },
+  {
+   "id": 30,
+   "title": "S6 Ep01 remake: 2 people, red X/green tick bubbles, bolder text, more motion, more attractive people; keep 7 scenes ~54 s, 1080x1920, music 0.2, chatterbox rate -5",
+   "status": "todo"
+  },
+  {
+   "id": 31,
+   "title": "S6 A/B sound pack (same lines, two versions) for Sajib; record his picks in ENGINE_SOUNDS_LOG.md",
+   "status": "todo"
+  },
+  {
+   "id": 32,
+   "title": "S6 Live proof: render report fields, media check before release, Chatterbox fallback, new mix; fix what fails; then flip the flags ON",
+   "status": "todo"
+  },
+  {
+   "id": 33,
+   "title": "S7 Docs true: CAPABILITIES (tested lines only), GAPS, HANDOFF, TESTING, WAITING (remove done lines), WEAK_POINTS",
+   "status": "todo"
+  },
+  {
+   "id": 34,
+   "title": "S7 check, last commit via repo_commit, CI green, Ship #3, tell Sajib to refresh the connector",
+   "status": "todo"
+  },
+  {
+   "id": 35,
+   "title": "S7 Final report; mark engine-final done; leftovers (Ep02, Bangla voice, own-voice training, deterministic frame test, LICENSE file) to WAITING",
+   "status": "todo"
+  }
+ ],
+ "decisions": [],
+ "next": "Agree the plan with the user, then checkpoint status active",
+ "last_sha": "a723c5195d642e78808a9fefd9dc71026db8da91",
+ "log": [],
+ "notes": [
+  "Sajib writes Bangla (also Latin letters); reply short simple Bangla, friendly, honest; never invent",
+  "12-16: ONE final project engine-final merges engine-sounds 6-15, engine-foundation, mcp-gateway, detail references, Ep01 remake, GAPS, WEAK_POINTS. engine-sounds is paused (merged).",
+  "12-16: plan and details FIRST (FINAL_PLAN.md); no coding until Sajib says start/shuru",
+  "No questions: pick the default, write it in decisions, go on. Stop only for money, deleting data, public links, GPU/paid. 'continue project mcp' = project_resume and go non-stop",
+  "Order: light work first, HEAVY (renders, long voice) last in ONE batch. Ship render-free parts early (#1, #2) and tell Sajib to refresh the connector; render-touching code ships OFF by default, flipped in #3",
+  "Ship is non-blocking: ask one short line, keep working. Last commit before ship via repo_commit (run_command pushes do not start CI)",
+  "No duplicates: before a task repo_search it + read CAPABILITIES A; tested = skip. Never redo committed work",
+  "Save tokens: ready-made plumbing in the engine (not the creative look), small tool text, one-command pipelines, short replies, NEXT names file + step. No template video builder (earlier decision)",
+  "Skills: add thinking-boost skills (think-first, agent-efficiency, weak-points-guard, direction skills); growth loop: add a skill when a task shows the need",
+  "Weak points = guards: preflight (py_compile, bash -n, test in package.json, 32-hex id), baseline before pass rule, import check first, exact old text before edit, render + checks in ONE command",
+  "English voice first, CPU only, free/open only; Bangla voice postponed (do not bring it up); Kaggle/GPU dropped",
+  "Licence: Fish S2 and Breeze TTS 2 non-commercial; Chatterbox MIT; others verify on model cards. Page window.SFX already plays sfx: do not also pass sfx in render_html",
+  "Ep01 first, Ep02 later (assumption). Layout safe area 9:16: bottom y<=1594, top >=192; captions top 1360",
+  "run_command: fresh runner; do all in ONE command; avoid commit_message; always pass name engine-final to project_checkpoint (engine-sounds is paused)",
+  "Needs Sajib (not blocking): A/B listening, ship yes, connector refresh, real phone clips (capcut pending), optional Cloudflare API token for neuron usage",
+  "Approval prompts can time out: Sajib approves when he is there"
+ ],
+ "plan": "Full details: FINAL_PLAN.md on dev. A new agent reads ONLY the stage in NEXT (repo_search '^## STAGE', then repo_read that range), not the whole file.\n\nMODE (Sajib 12-16): no questions. If a choice is open, take the default in FINAL_PLAN.md, write it in decisions, go on. Stop only for: money/credit card, deleting user data, public links, GPU/Kaggle/paid service. 'continue project mcp' = project_resume, follow NEXT, non-stop. Ship is NON-blocking: ask one short line, keep working. No duplicates: before a task repo_search its name and CAPABILITIES A; tested there = skip.\n\nORDER: LIGHT first, HEAVY last. LIGHT = unit tests, check, audio-only run_command, stills/preview of about 2 min or less. HEAVY = sharded render, full videos, long voice jobs (Chatterbox 20+ min): only in stage 6, ONE batch; each video = render + analyze_media + sheet + scan in ONE command. Long job: checkpoint, start once, no polling.\n\nSHIPS: #1 after stage 1; #2 after stage 4 (gateway, skills, pixelfx); #3 at the end. Render-touching code (mix, voice fallback, render report, release check) lands on dev behind an OFF-by-default flag, so #1 and #2 stay safe; proof in stage 6; default flipped and shipped in #3. Last commit before a ship via repo_commit (run_command pushes do not start CI).\n\nSTAGES\nS0 Recover: checkpoint, Chatterbox result (job 71f8530e, log lives about 1 h), verify skills-addition + capcut-upgrade.\nS1 Foundation (render-free): AGENT_CARD.md, preflight.py, Python tests in CI, small list_toolbox parts, CAPABILITIES index, skills batch 1. Ship #1.\nS2 Sounds (engine-sounds 6-15 + foundation 1,2,4; English only, CPU only): naturalness ear, one ear report, English voice pick, Chatterbox fallback, render report + media check, mix chain, styles, voice-length gap, music/sfx. Audio-only tests.\nS3 mcp-gateway: 2 tools, allowlist, trimmed replies, measure token cost; keep only if it saves tokens.\nS4 Detail references + skills batch 2: pixelfx effects (MIT), shot/camera/style skills from video-shotcraft and lemo-opuscar in own words. Ship #2.\nS5 Gaps that hurt the batch: run duration, analyze on drafts, VOICE page test.\nS6 HEAVY batch: Ep01 remake, A/B sound pack, live proof of render-touching code.\nS7 Finish: docs true, check, ship #3, report.\n\nTOKEN ARCHITECTURE: (1) session start = project_resume + AGENT_CARD.md only; other docs by search/range. (2) No new tool unless it replaces 2+ calls; tool text inside budget.test; long text in list_toolbox. (3) Ready-made PLUMBING in the engine (word times, caption safe area, sfx timing, mix, QC, report); creative look stays free (earlier decision: no template builder). (4) One-command pipelines, batch repo_read (10 files), repo_commit check:true, line ranges not whole files. (5) Short tool replies: summary + ids, grep for detail. (6) NEXT names exact file + step.\n\nSKILLS: thinking-boost skills in list_toolbox: think-first, agent-efficiency, weak-points-guard, then voice/sound/video direction. Growth loop: when a task shows a skill would help, add it in that commit (short).\n\nWEAK POINTS become guards: preflight (py_compile, bash -n, test listed in package.json, 32-hex job id), baseline before pass rule, import check first (set -e), exact old text before edit, render + checks in ONE command, canvas size set.\n\nDONE, DO NOT REDO: engine-polish, emotion-and-range (characters, world, camera, mood music, sfx, grades, QC), capcut powers, media-io, live-preview, engine-sounds 1-5. DROPPED: Kaggle GPU rendering. POSTPONED: Bangla voice (do not bring it up), own-voice training.\n\nNEEDS SAJIB (not blocking): listen to A/B, ship yes, connector refresh, real phone clips (capcut pending tests), optional Cloudflare API token."
+}
