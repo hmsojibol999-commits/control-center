@@ -4,7 +4,7 @@
  "goal": "Polish and fully test everything built in engine-emotion-and-range (tasks 1-47) on dev, fix all real bugs, then ship ONCE. Long renders last.",
  "status": "active",
  "created": "2026-12-16T04:30:43.571Z",
- "updated": "2026-12-16T04:32:52.498Z",
+ "updated": "2026-12-16T04:33:23.791Z",
  "tasks": [
   {
    "id": 1,
@@ -104,7 +104,8 @@
   "12-16T04:31 Sajib said shuru 12-16; project active",
   "12-16T04:31 auto: run_command d69fe1b7: cd . ; echo \"== package.json test script\"; node -e \"const p=require('./package.json');console.log(p.",
   "12-16T04:32 auto: run_command a7a3f16c: node -e \"",
-  "12-16T04:32 auto: run_command 6eaaede5: sed -n 1,24p .github/workflows/ci.yml; git log -3 --format='%h %s' -- .github/workflows/ci.yml"
+  "12-16T04:32 auto: run_command 6eaaede5: sed -n 1,24p .github/workflows/ci.yml; git log -3 --format='%h %s' -- .github/workflows/ci.yml",
+  "12-16T04:33 auto: commit 921fe80 to dev: GAPS: correct ship/CI note (cause unsure, not docs-only)"
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest",
