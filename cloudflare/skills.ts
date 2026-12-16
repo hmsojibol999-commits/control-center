@@ -2,6 +2,8 @@
 // Helpers, never templates. Written from our own verified docs (toolbox-doc.ts, CAPABILITIES.md, GAPS.md); nothing copied from outside sources.
 // Rules checked by src/__tests__/skills.test.ts: body 2200 chars max, when 140 max, no backticks inside a body.
 // Keep the exact layout of each entry (the test reads it).
+import { DIGESTS } from "./skill-digests.js";
+
 export const SKILLS: Record<string, { when: string; body: string }> = {
   "seek-pure-animation": {
     when: "Writing or debugging seek(t): why the same time must give the same frame, banned APIs, wrapper conflicts.",
@@ -340,16 +342,20 @@ After the change: check, then ship only with the user's yes; he refreshes the co
 
 function index(): string {
   const lines = Object.entries(SKILLS).map(([name, s]) => `- ${name}: ${s.when}`);
-  return `SKILLS (short notes; read one with list_toolbox topic "skill:<name>", only when it fits the task):\n${lines.join("\n")}`;
+  return `SKILLS (read one with list_toolbox topic "skill:<name>" = short digest, or "skill:<name>:full" = full text; only when it fits the task):\n${lines.join("\n")}`;
 }
 
 // undefined = not a skills topic (list_toolbox falls back to its other topics).
 export function skillsText(topic?: string): string | undefined {
   if (topic === "skills") return index();
   if (typeof topic === "string" && topic.startsWith("skill:")) {
-    const name = topic.slice(6).trim();
+    const raw = topic.slice(6).trim();
+    const full = raw.endsWith(":full");
+    const name = full ? raw.slice(0, -5).trim() : raw;
     const s = Object.prototype.hasOwnProperty.call(SKILLS, name) ? SKILLS[name] : undefined;
-    return s ? s.body : `Unknown skill. ${index()}`;
+    if (!s) return `Unknown skill. ${index()}`;
+    if (full) return s.body;
+    return Object.prototype.hasOwnProperty.call(DIGESTS, name) ? DIGESTS[name] : s.body;
   }
   return undefined;
 }
