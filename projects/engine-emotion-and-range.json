@@ -4,7 +4,7 @@
  "goal": "Make the engine able to build ANY kind of video (story, kids, motivational, comedy, explainer, ad, news, English lessons) from just a script plus Claude's brain, with real emotion so the video does not feel robotic. Limit: no direct AI video generation like Sora/Kling; everything else possible. Claude reads the script, decides mood per line (happy, sad, cry, fear, anger, love, humor, suspense) and adds the small details itself.",
  "status": "active",
  "created": "2026-12-15T13:07:17.916Z",
- "updated": "2026-12-16T04:27:05.840Z",
+ "updated": "2026-12-16T04:30:31.052Z",
  "tasks": [
   {
    "id": 1,
@@ -243,7 +243,6 @@
   }
  ],
  "decisions": [
-  "Task 18 done (af2d9a6, check PASS). Order choice: finish skills tasks 23-27 now (cheap, same file), then phase 2 visual parts 28+; task 19/20 stay last.",
   "Task 23 done: skill director (ae19d9b, check PASS, SKILL_COUNT 19). Task 24 next: storyboard JSON schema + validator is code, not a skill; keep it planning/QC only.",
   "Task 24 done: validator + test ALL PASS (fixed wrong test case e019d2f), director skill line 9 (516b9f4), check PASS. Task 25 next.",
   "Task 25 done: one skill genres-explain (documentary, news explainer, data viz, science/tech) b654fd8, SKILL_COUNT 20, check PASS. Pack B and C will be one skill each too (BODY_MAX 2200).",
@@ -272,9 +271,10 @@
   "Task 44 done: local render in dev image, ffprobe: 1920x1080 and 1080x1080 at 30 and 60 fps all exact (2 s clip, silent music none). No fallback needed.",
   "Task 45 done: check PASS; old examples render (the 4 VOICE-based ones need voiceover lines). Python tests: 13 files PASS; test_capcut 18/19 (rembg not in image, on-demand) and toolbox_libs lottie 15/16 also fails on main. Shell and *_live tests not run.",
   "Task 46 done cbdc59b (TESTING.md, CAPABILITIES A16, HANDOFF, GAPS). .env.example needed no change. No ship: task 19 still open.",
-  "Sajib (12-16): render takes time; he will test the render AFTER the whole project is completed. So do task 20 first, task 19 (render test) last. Limit nearly over, he moves to a new session."
+  "Sajib (12-16): render takes time; he will test the render AFTER the whole project is completed. So do task 20 first, task 19 (render test) last. Limit nearly over, he moves to a new session.",
+  "12-16 Sajib: do NOT ship yet. First a polish project (full test, fix, polish); merge to main only after tests pass. Long renders last."
  ],
- "next": "Ship blocked: 'No CI result yet for dev (8b02445)'; CI skips md-only commits, ship ignores require_ci:false and check PASS. Need a non-md commit on dev to trigger CI (ask Sajib), then ship ONCE. Then refresh connector; task 19 only on his word.",
+ "next": "Hold ship. New project engine-polish (planning, waits Sajib's yes). Tasks 19 (acceptance render) and 20 (ship) stay open and move to its end.",
  "last_sha": "8b0244565d68618fb44b184b8bdf4c324de2853e",
  "log": [
   "12-16T03:33 auto: run_command 32d385b8: python scripts/test_layout_scan.py",
@@ -320,16 +320,16 @@
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest, no filler",
-  "Work runs NON-STOP through the task list; decide yourself, note choice in decision. After a limit he says 'continue'; resume from project_resume",
-  "12-16: render test (task 19) comes AFTER the project is completed; do not start it without his word",
-  "SHIP YES given 2026-12-15 22:55: ship to main ONCE when tasks done and check/tests pass. 12-16 order: task 20 before 19",
+  "Work non-stop; after a limit he says 'continue'; resume from project_resume",
+  "12-16 NEW: ship only AFTER full polish/test project passes; old ship yes is on hold",
+  "12-16 NEW: do every test that takes 1-2 min yourself first; long renders (task 19) come LAST, Sajib decides",
+  "12-16 NEW: polish = own project 'engine-polish' (test all, fix bugs, polish)",
   "Stay in this project; do not touch other projects (WAITING.md)",
-  "Work on dev only; english-shorts-style-upgrade PAUSED until this project ends",
-  "Engine must make ANY video from script + Claude brain; no generative video, no photoreal people",
+  "Work on dev only; english-shorts-style-upgrade PAUSED",
   "Check existing FX/parts before building new; GOAL.md = doors and windows, not templates",
   "Limit-safety (RULES 3c): commit each file at once, 'doing' checkpoint with files + next step",
   "Chatterbox: [laugh]/[sigh] do not work; no Bangla voice -> edge voices",
-  "Test pages: render_html preview width 1080 height 1920, engine_ref dev; repo reads need ref dev",
+  "ship refuses when head commit is md-only (no CI run): need a code commit first",
   "Live connector refuses mood music and new sfx names until ship",
   "Skills: BODY_MAX 2200 in cloudflare/skills.ts; SKILL_COUNT in src/__tests__/skills.test.ts"
  ],
