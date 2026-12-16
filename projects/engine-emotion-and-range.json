@@ -4,7 +4,7 @@
  "goal": "Make the engine able to build ANY kind of video (story, kids, motivational, comedy, explainer, ad, news, English lessons) from just a script plus Claude's brain, with real emotion so the video does not feel robotic. Limit: no direct AI video generation like Sora/Kling; everything else possible. Claude reads the script, decides mood per line (happy, sad, cry, fear, anger, love, humor, suspense) and adds the small details itself.",
  "status": "active",
  "created": "2026-12-15T13:07:17.916Z",
- "updated": "2026-12-16T04:12:38.464Z",
+ "updated": "2026-12-16T04:12:41.695Z",
  "tasks": [
   {
    "id": 1,
@@ -277,7 +277,6 @@
  "next": "Task 45: draft-render old examples/*.json via repo: payload in dev image; run python test_*.py and check",
  "last_sha": "a11b095104e0a5a47c91225ed8eb543f22a598fa",
  "log": [
-  "12-16T03:24 auto: run_command 1fc143de: pip install numpy >/dev/null 2>&1; python scripts/test_audio_qc.py 2>&1 | tail -30; git log --onelin",
   "12-16T03:25 d4cba33 verified: test_audio_qc ALL PASS, check PASS",
   "12-16T03:25 auto: render_html job 0a2a720622344aa4be7a315c4d4d3d79",
   "12-16T03:29 task 37 done; 38 doing",
@@ -316,7 +315,8 @@
   "12-16T04:09 auto: run_command 041cde5c: grep -n -B4 -A14 \"gdown\\|def do_import\\|def mode_import\" scripts/edit_job.py | head -80; grep -n -A2",
   "12-16T04:09 auto: commit a11b095 to dev: task 43: https-only redirects for downloads (render, analyze), no input interpol",
   "12-16T04:10 auto: run_command 6e56a5ca: pip install -q numpy playwright pyyaml && python3 scripts/test_download_guard.py && python3 -m py_co",
-  "12-16T04:11 auto: run_command afb19e02: cat > /tmp/m.py <<'E'"
+  "12-16T04:11 auto: run_command afb19e02: cat > /tmp/m.py <<'E'",
+  "12-16T04:12 auto: run_command 42c80c62: ls examples/ | head -60; echo ---; ls scripts/test_*; echo ---; grep -n \"test\" package.json .github/"
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest, no filler",
