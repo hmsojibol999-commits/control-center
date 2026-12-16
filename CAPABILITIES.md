@@ -127,6 +127,13 @@ Rule for editing: put a line in A only after a real test (say how and when). Unt
 
 - `FX.grade(el,t,{look,at,dur,amount})` has 5 new looks: faded sad tense happy romantic (`scripts/toolbox.js` LOOKS). `FX.timewarp(t,segs)` in `scripts/fx-time.js` (`<script src="lib/fx-time.js">`): slow-mo or freeze at emotional beats as a pure function of t; segs `{at,dur,rate,recover}`; `FX.timewarp.rate(t,segs)` gives the speed. Commits fea93aa, 9a4293a, 1a202f8, 4b989d8. Tests: `src/__tests__/fx-time.test.ts` (check PASS on dev) and preview job 6bc9f518 of `examples/grade-test.html` (engine_ref dev, frames 0/1.5/2.5/3.5/5/6.5 s). Measured in the preview: looks ramp 0 at 1 s to full at 2 s; timewarp slow x0.25 at 2-4 s (scene 2.5 at t=4), catches up x2 until 5.5 s, freeze at 6-7 s (scene stays 6.00 at t=6.5), numbers match the maths. Not verified: looks by taste at full size, slow-mo feel in a real video with voice (voice and captions must use real t), a real final render.
 
+### A16. QC, job safety, sizes (project engine-emotion-and-range, tasks 38-45, 2026-12-16)
+- Preview report finds off-screen/cut/unsafe text and placeholder text (seen on planted faults) and states output size and fps.
+- `scripts/asset_manifest.py`, `scripts/script_check.py`, `scripts/design_check.py`: unit tests PASS (planning/QC only).
+- Render at 1920x1080 and 1080x1080, 30 and 60 fps: exact (local run in the dev image, ffprobe).
+- Duplicate-render guard in `render_html`: unit tests only, not tried on the live Worker (needs ship). Best effort, in memory.
+- Downloads never follow a redirect away from https (`scripts/test_download_guard.py`).
+
 ## B. Documented by earlier work, not re-tested on 2026-12-13
 
 - `check_render`, `list_toolbox`, `list_presets`, sharded render workflow with fallback to the single-runner workflow.

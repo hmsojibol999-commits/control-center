@@ -15,6 +15,10 @@ Phone (Claude) -> Cloudflare Worker `video-generator` -> GitHub Actions -> GitHu
 
 The lock is in the tools, not in GitHub itself: the repository owner can still edit `main` on the GitHub website.
 
+## Testing and QC
+
+See `TESTING.md`. Skill `make-video` (list_toolbox) is the single-command flow; it uses `render_html`, no new tool.
+
 ## Videos
 
 - `render_html` (HTML animation, edge-tts). English voices by default, Bangla optional. Templates are in `examples/`.
