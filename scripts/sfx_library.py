@@ -741,6 +741,114 @@ def _():
                   (0, unit(filt(white(3.0, 76), 400, 6000)) * np.linspace(0, 0.8, n) ** 2)])
 
 
+# ---- emotion and ambience (task 13) -----------------------------------------------------------
+@sound("sigh", 0.25)
+def _():
+    env = bell(1.5, 0.22) ** 1.3
+    breath = unit(filt(white(1.5, 101), 350, 2600))
+    return (breath * 0.9 + 0.12 * sweep(240, 150, 1.5, 0, 0.05)) * env
+
+
+@sound("gasp", 0.3)
+def _():
+    env = bell(0.55, 0.18) ** 0.8
+    return (unit(filt(white(0.55, 102), 700, 5500)) + 0.1 * sweep(300, 500, 0.55, 0, 0.02)) * env
+
+
+@sound("sad_sting", 0.4)
+def _():
+    h = ((1, 1), (2, 0.3))
+    return place([(0, hits(440, 1.6, 2.2, h)), (0.45, hits(349.2, 1.6, 2.2, h)),
+                  (0.95, hits(293.7, 2.0, 1.8, h)), (0.95, hits(233, 2.0, 1.8) * 0.5)])
+
+
+@sound("tense_sting", 0.45)
+def _():
+    return mixs(sweep(90, 60, 1.8, 1.5, 0.002) * 0.9, sine(220, 1.8, 2.2) * 0.5, sine(233, 1.8, 2.2) * 0.5,
+                burst(0.3, 2000, 8000, 12, 103) * 0.4)
+
+
+@sound("room_tone", 0.12)
+def _():
+    return (unit(filt(white(3.0, 104), 80, 500)) * 0.8 + 0.25 * sine(50, 3.0)) * bell(3.0, 0.5) ** 0.4
+
+
+@sound("crickets", 0.12)
+def _():
+    parts = [(k * 0.37 + j * 0.035, sine(4300 + 120 * (k % 3), 0.025, 90) * 0.8) for k in range(8) for j in range(3)]
+    parts += [(k * 0.43 + 0.17 + j * 0.04, sine(5100, 0.025, 90) * 0.5) for k in range(6) for j in range(2)]
+    x = place(parts)
+    b = bell(len(x) / SR, 0.5)
+    k = min(len(x), len(b))
+    return x[:k] * b[:k] ** 0.3
+
+
+@sound("crowd_murmur", 0.18)
+def _():
+    n = max(1, int(3.2 * SR))
+    r = np.random.default_rng(105).random(int(3.2 * 10) + 2)
+    am = 0.6 + 0.4 * np.interp(np.linspace(0, len(r) - 1, n), np.arange(len(r)), r)
+    return unit(filt(white(3.2, 105), 180, 2200)) * am * bell(3.2, 0.5) ** 0.5
+
+
+# ---- comedy and city ambience (task 36) ---------------------------------------------------------
+@sound("slide_whistle", 0.3)
+def _():
+    t = _t(0.7)
+    f = 500 + 1700 * (t / 0.7) ** 1.5 + 25 * np.sin(2 * np.pi * 9 * t)
+    return sine(f, 0.7, 1.2, 0.02) * bell(0.7, 0.8) ** 0.5
+
+
+@sound("sad_trombone", 0.4)
+def _():
+    h = ((1, 1.0), (2, 0.6), (3, 0.4), (4, 0.25))
+
+    def note(freq, length):
+        return hits(freq, length, 2.5, h, 0.03) * bell(length, 0.3) ** 0.4
+    t = _t(1.4)
+    f = np.linspace(185, 160, len(t)) + 5 * np.sin(2 * np.pi * 5 * t)
+    last = (sine(f, 1.4, 1.3, 0.04) + 0.5 * sine(f * 2, 1.4, 1.3, 0.04) + 0.3 * sine(f * 3, 1.4, 1.3, 0.04)) * bell(1.4, 0.25) ** 0.4
+    return place([(0, note(233, 0.5)), (0.55, note(220, 0.5)), (1.1, note(208, 0.5)), (1.65, last)])
+
+
+@sound("bonk", 0.4)
+def _():
+    return mixs(sweep(750, 260, 0.25, 14, 0.001, True), burst(0.04, 800, 5000, 90, 111) * 0.5, sine(130, 0.25, 18) * 0.5)
+
+
+@sound("slap", 0.4)
+def _():
+    return mixs(burst(0.18, 1200, 9000, 38, 112), burst(0.03, 3000, 12000, 200, 113) * 0.7, sine(220, 0.12, 40) * 0.3)
+
+
+@sound("birds", 0.12)
+def _():
+    rng = np.random.default_rng(114)
+    parts = []
+    for k in range(7):
+        at = k * 0.4 + float(rng.uniform(0, 0.2))
+        for j in range(int(rng.integers(2, 4))):
+            f0 = float(rng.uniform(2600, 3600))
+            parts.append((at + j * 0.11, sweep(f0, f0 + float(rng.uniform(600, 1400)), 0.09, 18, 0.004) * bell(0.09, 0.4)))
+    x = place(parts)
+    b = bell(len(x) / SR, 0.5)
+    k = min(len(x), len(b))
+    return x[:k] * b[:k] ** 0.3
+
+
+@sound("traffic", 0.14)
+def _():
+    n = max(1, int(3.2 * SR))
+    base = unit(filt(white(3.2, 115), 50, 700))
+    r = np.random.default_rng(116).random(8)
+    am = 0.55 + 0.45 * np.interp(np.linspace(0, 7, n), np.arange(8), r)
+    car = unit(filt(white(1.2, 117), 300, 2500)) * bell(1.2, 0.5) ** 2
+    x = np.zeros(n)
+    i = int(1.0 * SR)
+    x[i:i + len(car)] += car[: n - i]
+    return (base * am * 0.8 + 0.45 * x) * bell(3.2, 0.5) ** 0.5
+
+
 # ---- public API --------------------------------------------------------------------------------
 def _finish(x, peak):
     x = np.nan_to_num(np.asarray(x, dtype=float)).copy()

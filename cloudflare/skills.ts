@@ -18,6 +18,7 @@ If a frame differs between two previews at the same time, something random or ti
     when: "Steps from brief to delivery: preview, final render, render times, analyze_media before delivering.",
     body: `VIDEO WORKFLOW (render_html).
 1. Read list_toolbox once. Write a 4-line brief: mood, colors, fonts, layout and motion.
+1b. Story, people or feeling: read skill:script-direction first (per-line table: emotion, pace, pause, face, music, camera, sfx, colour), then skill:emotion-craft for the peak line and a genre skill (genres-story, genres-info, english-shorts). Build the HTML from the table.
 2. Voice drives timing: use VOICE word times for every animation and sound, never guessed seconds.
 3. Preview: render_html with preview:true and preview_times (6 or fewer). check_render shows a contact sheet and a motion strip. Fix clipped text, overlap, frames that look alike. draft:true is a quick 30 fps check, never the final.
 4. Final render: preview:false. Times seen in tests (one run each, so only a guide): about 115 s for a 6 s voice video when its lines are cached, 250-290 s with a new line, about 540 s for a 17 s 1080p video. For a render of 2-3 minutes or more: start render_html once, do not poll in a loop, give the user the job_id.
@@ -42,6 +43,7 @@ License of Edge voices for videos that are sold: not verified.`,
     body: `VIDEO QA (after the preview and after the final render).
 Look: contact-sheet frames must not look alike (colors, layout); the motion strip shows no overlap, clipped text or jumps; headline 64 px or more on a 1080 px wide video and 2 lines at most; 80 px safe margin; captions in the lower third, not over key content.
 Rules: every visible word is spoken at that moment; every motion has its own FX.sfx at its start; all timing comes from VOICE words.
+Emotion check (videos with feeling): each peak line has voice emotion, face, look, music and camera set from the same tag (skill:emotion-craft); calm lines around it; at most one peak per 10 s; music about 0.2 under voice; slow-mo moves scene time only (voice and captions keep real t). analyze_media gives pitch range and pace per line (little pitch change = flat), but it cannot judge feeling: say so and look at the frames.
 Sound (analyze_media with the full 32-character job_id): script match (every script word heard); loudness and peak (seen in two tests: about -15 to -16 LUFS, true peak about -1.6 to -2.4 dB); speech speed and pauses; the faults list. A static-text video is reported as 'picture does not change': expected.
 Trust: words heard over music, applause or noise are marked UNSURE (Whisper can invent words there). Music detection was not proven live. Laughter detection is weak: do not rely on it. When the tool says unsure, say unsure.
 Fix loop: change one cause at a time, re-preview, then render. Do not call a video good without looking at the frames and reading the report.`,
@@ -160,6 +162,124 @@ FX.bubble(el, t, text, opts): el = absolute box with a width; the bubble sits on
 One element per person and per bubble; never two helpers on one element.
 AI pictures (make_image) do NOT keep the same face between images (2 samples, no seed), so use these for anyone who appears more than once.
 Not verified: Bangla text in bubbles, lip movement at full speed, a full-speed render with people.`,
+  },
+  "world": {
+    when: "Places and weather behind people: FX.world (SVG room, classroom, street, office, park; day, night, sunrise, rain, snow).",
+    body: `WORLD (scripts/fx-world.js, test page examples/world-test.html). Load after toolbox: script src lib/fx-world.js. Pure function of t, vector.
+FX.world(el, t, opts): el = absolute 9:16 box (full screen 1080x1920 or a small one); the scene fills it. opts: place room|classroom|street|office|park (rebuilt only when it changes), time day|night|sunrise|sunset|0..1, at + dur (seconds, default 6) = when sunrise or sunset moves, weather none|rain|storm|snow, weatherAt (fades in over 1 s), cars false (hide the street car), seed.
+Sunrise and sunset move the sun, sky colours, stars, clouds, lit windows and lamps together. Rain and snow fall over everything and turn the sky grey.
+STAND PEOPLE: the floor or ground line is at 68% of the box height (y 1300 of 1920). Put the FX.character boxes later in the DOM, feet on that line.
+CAMERA: script src lib/fx-camera.js, FX.cam(target,t,{moments,hand,breathe,pan,depths}): wrap world + people in ONE element (or an array of layers back to front). Emotional beat = moments:[{at,dur:2.5,to:1.3,x:50,y:40}]; hand 0.3 calm .. 1 nervous; hold:false returns after the beat. Not with FX.camera/push/shake on the same element (examples/camera-test.html).
+Not verified: full size look, 60 fps speed with weather, characters standing on the line, other aspect ratios.`,
+  },
+  "script-direction": {
+    when: "Any video from a plain script: decide emotion, pace, pause, pose, music, camera, sfx and colour for every line BEFORE writing HTML.",
+    body: `SCRIPT-DIRECTION. Turn the raw script into a direction table first, then build the HTML from the table. Decide yourself; do not ask the user.
+STEP 1, read it all: who speaks (voice per person: male, female, child, old), the arc (setup, turn, end) and the 1-2 PEAK lines. Only a peak gets slow-mo, a push-in or a sting.
+STEP 2, one row per spoken line:
+emotion = voiceover style: happy excited sad tender angry scared whisper serious funny tired (or hook teach example calm cta). Intensity as sad:1.2 (0.3-1.5, default 1): quiet lines 0.6-0.8, peak 1.2-1.4.
+pace = voiceover rate percent. Start points: sad or tired -10 to -20, excited or angry +8 to +15, teaching -5 to -10.
+pause = seconds before the next line: normal 0.35, after a sad or peak line 0.8-1.2, before a surprise 0.6, fast comedy 0.15.
+face and pose = FX.character emo:[[start,end,emotion]] with the same tag. Poses: sad think or idle, happy cheer clap jump, angry hips, love hug, scared idle, doubt shrug.
+music = one mood per scene (happy sad tense epic calm funny romantic), change only at a turn, music_volume about 0.2 under voice.
+camera = FX.cam: moments push to 1.3 on the peak line; hand 0.5-0.8 for fear or tension, 0 for calm.
+sfx = sigh, gasp, sad_sting, tense_sting, heartbeat at the line start; room_tone or crickets as ambience.
+colour = FX.grade look: sad or faded for loss and memory, tense, happy, romantic; ramp 1 s before the line, return at the turn.
+slow = FX.timewarp at the peak only: rate 0.25 for 1.5-2 s or a 0.5-1 s freeze; only scene time uses it, voice and captions keep real t.
+STEP 3, write the table as short text lines in your plan, for example: 3 | sad:1.2 | -15 | 1.0 | think + cry | sad music | push 1.3 | sad_sting | sad look. Then build.
+RULES: not every effect on every line; calm lines around a peak make it bigger; at most one peak per 10 s; Chatterbox has no laugh or sigh voice, so use the sigh sfx; Bangla lines use edge voices, where emotion is only rate and pitch.
+Not verified: the start numbers by ear, a full script-to-video run with this table (task 19).`,
+  },
+  "emotion-craft": {
+    when: "Showing a feeling (happy, sad, cry, fear, anger, love, humor, suspense) with voice, face, colour, music, camera and sfx together.",
+    body: `EMOTION-CRAFT. Show a feeling, do not only say it. Use ONE tag in every layer (voice emotion, FX.character emo, FX.grade look, mood music). Only the PEAK line gets the full set; other lines get 1-2 layers. Numbers are start points. Table first: skill:script-direction.
+HAPPY: voice happy or excited, rate +8 to +15, short pauses | face happy, pose cheer, clap or jump | look happy | music happy | camera small push, hand 0 | sfx pop.
+SAD: voice sad 1.0-1.2, rate -10 to -20, pause 0.8-1.2 after | face sad, pose think or idle, keep still | look sad or faded | music sad | camera slow push to 1.2 | sfx sigh or sad_sting.
+CRY: only at the peak, after a sad build-up | voice sad 1.3 or whisper, rate -20, 1 s silence after | face cry | look faded | FX.timewarp rate 0.4 for 1.5 s | music sad, quiet | sfx room_tone.
+FEAR: voice scared or whisper, rate +5, short breaks | face scared | look tense | music tense | camera hand 0.7-1, push 1.3 on the reveal | sfx heartbeat, gasp, tense_sting, crickets under.
+ANGER: voice angry, rate +10, no pause | face angry, pose hips or point | look tense | music tense or epic | camera quick push 1.25, hand 0.5 | sfx impact.
+LOVE: voice tender, rate -10 | face love, pose hug | look romantic | music romantic | camera slow push 1.15, hand 0 | no sfx, let the music carry.
+HUMOR: voice funny, rate +10, pause 0.15, then a 0.5 s beat before the punchline | face surprised or shy, pose shrug or facepalm | look happy | music funny | quick push on the punchline | sfx pop, wrong.
+SUSPENSE: voice whisper or serious, rate -5, pauses 1 s or more | look tense | music tense | hand rising | sfx heartbeat | 0.5-1 s freeze before the reveal, then tense_sting.
+RULES: contrast makes a feeling, so put a calm or silent beat right before the peak. Change one layer at a turn, not all at once. Return to neutral after the peak (grade ramp back, cam hold:false). Chatterbox cannot laugh or sigh: use sfx. Bangla edge voices carry emotion only as rate and pitch, so lean on face, colour and music.
+Not verified: by ear, by eye at full size, a full video with these sets (task 19).`,
+  },
+  "genres-story": {
+    when: "Story genres: kids story, comedy skit, motivational video. Format, arc, voice, characters, colours, sound. Pair with script-direction.",
+    body: `GENRES (story). Decide the genre from the script, then use skill:script-direction for the table and skill:emotion-craft for the peak. Numbers are start points, not verified by ear.
+KIDS STORY: 40-60 s, 5-7 scenes. Arc: meet, problem, try (twice), solve, lesson. Voice happy or tender, rate -5, simple words, repeat the key word. FX.character boy or girl (age child), FX.world park, classroom or room, time day, bright primary colours. Text 70 px or more, few words. Music happy or calm, volume about 0.2. Fear stays mild: tense music short, no sting. Sounds: pop, whoosh. One clear lesson in the last line.
+COMEDY SKIT: 20-40 s, two characters with distinct voices (skill:characters). Arc: setup, expectation, twist, punchline in the last 2 s. Pause 0.15 between lines, then a 0.5 s beat right before the punchline. Faces surprised or shy, poses shrug or facepalm. Hard cuts, one quick camera push on the punchline. Music funny, low, drop it under the punchline. Sounds: pop, wrong. Never explain the joke.
+MOTIVATIONAL: 25-45 s. Voice serious or tender, rate -8, long pauses (0.8-1.2). Key words as FX.kinetic in big type. Dark to light: FX.world time sunrise and FX.grade faded changing to happy at the turn line. Music calm or epic, rising at the turn. Camera slow push 1.15. One person or silhouette is enough. Peak = the turn line; last line = a call to act. Do not attach quotes to real people unless the user gives the source.
+All: one peak per 10 s, calm lines around it, 1080x1920 unless asked.
+Not verified: a full video of each genre (task 19), numbers by ear.`,
+  },
+  "genres-info": {
+    when: "Info genres: explainer or documentary, ad, news. Structure, facts rule, visuals, voice, sound. Pair with script-direction.",
+    body: `GENRES (info). Facts first: numbers, names and claims come from the user or a source you checked; never invent them. Say the source on screen. Use skill:script-direction for the table.
+EXPLAINER or DOCUMENTARY: 40-60 s. Hook as a question in 3 s, then 3-5 points, one idea per scene, summary line at the end. Voice serious or teach, rate -5. Numbers as FX.lineChart, FX.pie, FX.donut or FX.bars; pictures from find_asset (CC0, name the source) or FX.parallax; FX.world for places. Text hierarchy: one big line, one small line. Music calm, volume 0.15. Camera slow pan. FX.transition between topics. No strong emotion effects.
+AD: 15-30 s. Hook with the problem in 2 s, product reveal at about 40 %, 2-3 benefits as big words with icons (find_asset), proof if the user has it, call to action in the last 3 s. Voice excited or serious, rate +5. Music happy or epic. Sounds: whoosh, pop, impact on reveals. Use the user's brand colours and logo only if supplied. No claims the user did not give (no best, no prices, no numbers). Keep text inside the safe area.
+NEWS: 30-60 s. Headline in the first 3 s, lower third with place and date. Voice serious, neutral, rate 0. Music none or calm and very low; no sting, no slow-mo. Chart or map with FX helpers. Generic SVG people only, no real faces, no invented quotes. Mark anything unverified as unverified. Last line = source and date.
+Not verified: a full video of each genre (task 19), numbers by ear.`,
+  },
+  "genres-explain": {
+    when: "Explain pack A: documentary, news explainer, data visualization, science or tech explainer. Adds detail to genres-info.",
+    body: `GENRES (explain, pack A). Adds to skill:genres-info; its facts rule stays: numbers and claims only from the user or a source you checked, source on screen. Numbers are start points, not verified by ear.
+DOCUMENTARY: 45-75 s. Cold open: one striking picture and one line in 3 s. Chapters of 8-12 s, each with a place or period label (lower third). Voice serious, rate -5, pause 0.6 between chapters. Pictures: find_asset CC0 with FX.parallax, FX.world for places. FX.grade faded for the past, warm for now. Music calm, 0.15, one swell. End: what changed or the open question, then the source line.
+NEWS EXPLAINER: 40-60 s. Order: what happened (one line), why it matters, 2-3 facts, what is next or unknown. Date and place in scene 1. Each claim carries its source; say unverified when it is. Timeline with FX.lineChart or FX.bars; a map is a schematic SVG, label it schematic. Voice serious, rate 0, music none or very low. No real faces, no quotes unless supplied.
+DATA VISUALIZATION: one chart, one message. The title states the finding (Sales doubled since 2020), not the topic. Order: title, axes, data draws in, then highlight the key point (accent colour, rest dimmed). Max 5 series, text 48 px or more on 1080 wide. Bars start at zero. Show unit and period. Numbers count up with FX.counter. Hold the final state 1.5 s after the voice line. FX.lineChart = trend, FX.bars = compare, FX.pie or FX.donut only for parts of a whole, up to 5 parts. Never crop or round to change the message.
+SCIENCE or TECH EXPLAINER: 45-60 s. Hook = a surprising question. Then an everyday analogy, then the real mechanism in 2-3 steps, one diagram scene per step (arrows, labels; FX.morph from the analogy shape to the real one). Show scale with one comparison. Voice teach, rate -5. Say how sure it is (scientists think), never invent certainty. One accent colour per concept, kept across scenes. End: one summary sentence and one thing to wonder about.
+All: one idea per scene, text inside the safe area, skill:director for the checklist, skill:video-qa before delivery.
+Not verified: a full video of each genre (task 19); FX names checked in toolbox.js by name only.`,
+  },
+  "genres-promo": {
+    when: "Promo pack B: product ad, tech commercial, movie-trailer montage, reels or shorts. Adds to genres-info AD and motion-design.",
+    body: `GENRES (promo, pack B). Adds to skill:genres-info (AD) and skill:motion-design. Claims, prices, names and logos only if the user gave them. Numbers are start points, not verified by ear.
+PRODUCT AD: 15-30 s. Hook = the problem in 2 s. Reveal at about 40 % with a hit (sfx impact) and a camera push. Then 2-3 benefits, one per scene, one big word plus one icon (find_asset). Proof only if supplied. Last 3 s: call to act, brand colour, logo if supplied. Voice excited, rate +5. Music happy, 0.2. No real faces; use FX.character or the product drawn as simple SVG shapes.
+TECH COMMERCIAL: 20-35 s. Clean look: dark or white background, one accent colour, thin lines, big spare type. The device or screen is a simple SVG or CSS mock; the UI is shown by a cursor, a typed line, a toggle. Features appear one by one with FX.stagger, each 3-4 s. Voice serious, rate 0, music epic or calm. Never invent specs. End on the name and one line.
+TRAILER MONTAGE: 30-45 s. Cold start, then a slow build: short lines of text on black, voice low and slow (rate -10, pauses 1.0). Cuts get faster toward the end (scenes 4 s, 3 s, 2 s, 1 s), then a silent beat 0.8 s, then the title with the biggest hit. FX.grade cold or faded, FX.cam push, riser sfx before each cut group. Music tense then epic. No footage of real films or real actors; graphic, world and character scenes only.
+REELS or SHORTS: 15-45 s, 1080x1920. A hook in the first 1.5 s that is visible AND spoken. A new visual every 2-3 s (zoom, swap, text pop). Captions in big words, 2-4 words at a time (FX.kinetic), inside the safe area (keep the lower 20 % and the top 10 % free). One idea only. Loop idea: last frame matches the first. Voice excited, rate +5. Music 0.15, so the voice stays clear. End with one small call to act, no long outro.
+All: one peak per 10 s, no two scenes with the same layout, then skill:video-qa.
+Not verified: a full video of each genre (task 19); safe-area numbers are rules of thumb.`,
+  },
+  "genres-creative": {
+    when: "Pack C: gaming, anime or fantasy, motivational variants, business or finance, tutorial, kinetic typography. Adds to genres-story.",
+    body: `GENRES (creative, pack C). Adds to skill:genres-story and skill:genres-explain. Claims, prices, names and logos only if the user gave them.
+GAMING, ANIME or FANTASY: 30-45 s. Original characters and worlds only: no real game, anime or film characters, logos or music. Dark background, strong colour, glow. Arc: calm, threat, power-up, clash, win or cliffhanger. FX.character with big poses (cheer, point, hips), FX.world night or sunrise with weather. Voice excited or serious, rate +8, pause 0.2 in action, 1.0 before the reveal. Camera push 1.3 on the power-up, hand 0.6 in the clash. Slow-mo 0.3 s on the hit only. Sounds: whoosh_fast, impact, riser. Music epic or tense. Stats as FX.bars; a HUD is simple HTML boxes.
+MOTIVATIONAL (variants): base is genres-story. Sport or study: one concrete picture per scene, one number as proof, the turn line is the peak. Never a quote without a source.
+BUSINESS or FINANCE: 30-50 s. Calm look: white or deep blue, one accent, thin lines. Hook = the question the viewer has about money or work. 3 points, one chart or icon each (FX.bars, FX.lineChart; bars start at zero). Numbers with unit, period and source. No promises of profit, no prediction as a fact. Last line: general information, not advice. Voice serious, rate 0, music calm 0.12.
+TUTORIAL: 40-90 s. Goal in the first 3 s, 3-6 steps, one step per scene, big step number, one action each. Show it: SVG mock screen with a cursor, or a typed command in a monospace box; accent ring on the target, rest dimmed. Voice teach, rate -5, pause 0.5 after each step. Recap list at the end. Sounds: tick on a new step, pop when done. Music none or 0.1.
+KINETIC TYPOGRAPHY: 20-40 s. Words are the picture: FX.kinetic on VOICE word times, 2-4 words at a time, key word 200 px or more weight 900, the rest smaller. One font pair, two colours, background changes per chapter. Motion follows meaning (falls for down, grows for more). The next word pushes the old one out. Sounds: tick on each hit, impact on the key word. Keep inside the safe area.
+All: one peak per 10 s, then skill:director and skill:video-qa.
+Not verified: a full video of each genre (task 19).`,
+  },
+  "director": {
+    when: "Any video from a plain script: classify the type, plan scenes, assets, transitions and the end as a storyboard checklist BEFORE the HTML.",
+    body: `DIRECTOR. Plain script in, storyboard checklist out, then build. Decide alone; do not ask the user.
+1. TYPE: story (kids, comedy, drama), motivational, explainer or documentary, ad, news, lesson, trailer or montage, tutorial. Read the matching skill: genres-story, genres-info, english-shorts, motion-design (ads, trailers, promos). Mixed script: pick the main type, borrow one idea from the other.
+2. LENGTH: about 2.5-3 spoken words per second plus pauses; DURATION = last line end + 1.8 s. Default 1080x1920 unless asked. One idea per scene, a scene lasts 3-8 s.
+3. STORYBOARD, one row per scene: scene | start-end | on screen | mood tag | assets | camera | transition in | music | sfx | text. Emotion per line: skill:script-direction.
+4. ASSETS: say where each comes from: FX.character, FX.world, charts, find_asset (CC0, note the licence), make_image (one-off pictures only). Name what the engine cannot do (photoreal people, generated video, real footage) and the substitute.
+5. TRANSITIONS by content: same subject = FX.cut push; focus on a detail = FX.cut circle; time jump = FX.grade change or fade; new topic = FX.transition or FX.cut zoom; shock = FX.cut flash or glitch. One FX.cut at a time per element. Never the same transition three times in a row.
+6. OPEN AND END: hook in the first 3 s (question, problem, striking picture). End with one clear line: lesson, summary, call to act or source. Ad needs a call to act, news needs a source line.
+7. VARIETY: no two scenes with the same layout; the palette changes per chapter; one signature idea (skill:creative-craft). Check: python scripts/design_check.py variety|tokens.
+8. Write the checklist as short lines in your plan, build from it, then run skill:video-qa.
+9. Optional: rows as JSON, then run_command python scripts/storyboard_validate.py file.json (order, gaps, overlaps, DURATION). Planning check only.
+Not verified: a full script-to-video run with this list (task 19).`,
+  },
+  "make-video": {
+    when: "One-command flow: plain script to finished video. Ordered stages, progress lines, QC, retry limit 2. Uses render_html only.",
+    body: `MAKE-VIDEO. User gives a script (and maybe a style). Run the stages in order, no questions, print one line per stage: [1/8 understand] done: ...
+1. UNDERSTAND: language (Bangla = edge voice), type, mood arc, length. Skills: director, script-direction.
+2. PLAN: storyboard rows (skill:director). Check the spec: python scripts/storyboard_validate.py file.json (optional).
+3. ASSETS: list each one with source and licence and a fallback (procedural FX first). Check: python scripts/asset_manifest.py manifest.json. No photoreal people, no generated video.
+4. VOICE: per-line emotion, voices per speaker; words feed captions (FX.words). Bangla and English mixed lines: see video-editing notes.
+5. BUILD: one HTML file, committed to dev at once (repo_commit). Palette and safe area: python scripts/design_check.py.
+6. PREVIEW: render_html preview:true, width 1080 height 1920. Read the report: motion scan, layout scan (OFF SCREEN, CUT TEXT, outside safe area), placeholder text. Fix, then preview again.
+7. RENDER: draft:true first; the final render only when the preview is clean. A render of 2-3 min or more: start once, give the job_id, do not poll.
+8. QC: analyze_media with the full 32-hex job_id and the script: words 100 percent, no black, frozen, clipping, jump, long silence. Optional: python scripts/script_check.py script.txt narration.txt.
+RETRY: if a stage fails, fix the cause and rerun that stage only. Maximum 2 retries per stage. Then stop and report: what failed, what was tried, what is left. Never loop.
+FALLBACK: size, fps or a voice not possible = say so in one line and use the nearest (1080x1920 at 30 fps, edge voice). Never claim a result no tool measured.
+Checkpoint after stage 5 and after stage 7. Not verified: the whole flow end to end (task 19).`,
   },
 };
 

@@ -4,8 +4,8 @@
   "main": "cloudflare/worker.ts",
   "compatibility_date": "2026-12-10",
   "ai": { "binding": "AI" },
-  "durable_objects": { "bindings": [{ "name": "IMAGES", "class_name": "ImageStore" }, { "name": "LIVE", "class_name": "LiveHub" }] },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["ImageStore"] }, { "tag": "v2", "new_sqlite_classes": ["LiveHub"] }],
+  "durable_objects": { "bindings": [{ "name": "IMAGES", "class_name": "ImageStore" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["ImageStore"] }, { "tag": "v2", "new_sqlite_classes": ["LiveHub"] }, { "tag": "v3", "deleted_classes": ["LiveHub"] }],
   "vars": {
     "GH_OWNER": "hmsojibol999-commits",
     "GH_REPO": "video_generator",

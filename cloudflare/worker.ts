@@ -2,6 +2,7 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
 import { z } from "zod";
 import { validateSpec } from "../src/spec.js";
+import { findDuplicate, remember, renderKey, type Started } from "../src/job-guard.js";
 import { HTML_VOICES, HtmlSpecShape, packHtmlSpec } from "./htmlspec.js";
 import { ImageStore, IMAGE_ID_RE } from "./images.js";
 import { TOOLBOX_DOC } from "./toolbox-doc.js";
@@ -17,13 +18,11 @@ import { registerAssetTool } from "./asset-tool.js";
 import { registerKaggleTool } from "./kaggle-tool.js";
 import { registerAnalyzeTool } from "./analyze-tool.js";
 import { registerEditTool } from "./edit-tool.js";
-import { LiveHub, handleLive, liveEmitter, liveToken, wrapTools, type LiveEmit, type LiveHubNs } from "./live.js";
 
-export { ImageStore, LiveHub };
+export { ImageStore };
 
 interface Env {
   MCP_API_KEY: string;
-  LIVE?: LiveHubNs;
   GH_TOKEN: string;
   GH_OWNER: string;
   GH_REPO: string;
@@ -107,6 +106,8 @@ async function githubRequest<T>(env: Env, endpoint: string, init: RequestInit = 
   if (!body) return undefined as T;
   return JSON.parse(body) as T;
 }
+
+const STARTED_RENDERS: Started = new Map();
 
 async function dispatchRender(env: Env, jobId: string, specJson: string): Promise<void> {
   const workflow = encodeURIComponent(env.GH_WORKFLOW_FILE || "render-video.yml");
@@ -203,9 +204,8 @@ async function readAsset(env: Env, apiUrl: string): Promise<Uint8Array> {
   return new Uint8Array(await response.arrayBuffer());
 }
 
-function buildServer(env: Env, origin: string, emit?: LiveEmit): McpServer {
+function buildServer(env: Env, origin: string): McpServer {
   const server = new McpServer({ name: "docuvideo-remote", version: "1.6.0" }, { instructions: INSTRUCTIONS });
-  if (emit) wrapTools(server, emit); // live page: every tool call is reported (never blocks the call)
 
   server.registerTool("make_video", {
     description:
@@ -257,8 +257,18 @@ function buildServer(env: Env, origin: string, emit?: LiveEmit): McpServer {
       if (!html) throw new Error("Give html or html_path.");
       const args = { ...rest, html };
       const payload = await packHtmlSpec(args);
+      const key = await renderKey(payload, engine_ref, args.preview === true);
+      const twin = await findDuplicate(STARTED_RENDERS, key, Date.now(), async (id) => (await findRun(env, id))?.status ?? null);
+      if (twin) {
+        return textResult({
+          job_id: twin,
+          status: "duplicate",
+          message: "The same render is already running. Use this job_id (wait_render). Change the HTML or a setting to start a new one.",
+        });
+      }
       const jobId = crypto.randomUUID().replaceAll("-", "");
       await dispatchHtmlRender(env, jobId, payload, args.preview === true, engine_ref);
+      remember(STARTED_RENDERS, key, jobId, Date.now());
       await autoLog(env, `render_html job ${jobId}${args.preview === true ? " (preview)" : ""}`);
       return textResult({
         job_id: jobId,
@@ -441,7 +451,7 @@ function buildServer(env: Env, origin: string, emit?: LiveEmit): McpServer {
 
   registerRepoTools(server, env, (text) => autoLog(env, text), (branch) => runCheck(env, branch, ["typecheck", "build", "test"], 90), async (apiUrl) => toBase64(await readAsset(env, apiUrl)));
   registerDevTools(server, env, (text) => autoLog(env, text));
-  registerProjectTools(server, env, async () => `${origin}/live/${await liveToken(env.MCP_API_KEY)}`);
+  registerProjectTools(server, env);
   registerAssetTool(server);
   registerKaggleTool(server, env);
   registerAnalyzeTool(server, env, (apiUrl) => readAsset(env, apiUrl), toBase64);
@@ -453,7 +463,7 @@ function buildServer(env: Env, origin: string, emit?: LiveEmit): McpServer {
 }
 
 export default {
-  async fetch(request: Request, env: Env, ctx?: { waitUntil(promise: Promise<unknown>): void }): Promise<Response> {
+  async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
     if (url.pathname === "/healthz" && request.method === "GET") {
       return Response.json({ ok: true, service: "docuvideo-mcp", transport: "streamable-http" });
@@ -468,9 +478,6 @@ export default {
         },
       });
     }
-    // Live preview page for the phone: /live/<token>/... (token comes from MCP_API_KEY, see cloudflare/live.ts).
-    const live = await handleLive(request, env, url);
-    if (live) return live;
     // AI images for the render runner. The random 32-character id is the only access control.
     const image = url.pathname.match(/^\/img\/([a-f0-9]+)\.jpg$/);
     if (image && request.method === "GET" && env.IMAGES && IMAGE_ID_RE.test(image[1])) {
@@ -487,7 +494,7 @@ export default {
       return new Response("GitHub integration is not configured", { status: 503 });
     }
 
-    const server = buildServer(env, url.origin, liveEmitter(env.LIVE, (p) => ctx?.waitUntil(p)));
+    const server = buildServer(env, url.origin);
     const transport = new WebStandardStreamableHTTPServerTransport({
       sessionIdGenerator: undefined,
       enableJsonResponse: true,

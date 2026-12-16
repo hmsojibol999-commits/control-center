@@ -15,6 +15,10 @@ Phone (Claude) -> Cloudflare Worker `video-generator` -> GitHub Actions -> GitHu
 
 The lock is in the tools, not in GitHub itself: the repository owner can still edit `main` on the GitHub website.
 
+## Testing and QC
+
+See `TESTING.md`. Skill `make-video` (list_toolbox) is the single-command flow; it uses `render_html`, no new tool.
+
 ## Videos
 
 - `render_html` (HTML animation, edge-tts). English voices by default, Bangla optional. Templates are in `examples/`.
@@ -80,6 +84,7 @@ Read `CAPABILITIES.md` first. Section A lists only what a real test proved, so d
 3. Before each task: checkpoint it as `doing` with the exact files and the next step. After it: checkpoint `done`. Then at most one small step is ever lost.
 4. `autoLog` writes a line for `repo_commit`, `gh_commit`, `ship`, `gh_run_workflow`, `run_command` and `render_html` (with the job_id), so even unsaved work leaves a trail.
 5. Keep tasks small: one verifiable step each.
+6. Limit-safety v2 (task 21, 2026-12-15): `RULES.md` 3c. Commit each file at once (`WIP:` prefix when unfinished), checkpoint `doing` with files + next step before a task, one-line `note` after each step. Look for `WIP:` commits in the repo log on resume.
 
 ## Memory layers (project memory-upgrade, 2026-12-13)
 
@@ -101,6 +106,10 @@ Read `CAPABILITIES.md` first. Section A lists only what a real test proved, so d
 - Skills live in the MCP, not in the Claude app (the user switches accounts). Design and rules: `SKILLS_ARCHITECTURE.md`; code: `cloudflare/skills.ts`; test: `src/__tests__/skills.test.ts`.
 - Read with `list_toolbox({topic:'skills'})` (index) and `list_toolbox({topic:'skill:<name>'})` (one skill). Only read a skill when it fits the task.
 - A skill must hold something Claude cannot know alone about this engine. Measure with and without; drop what does not help.
+
+## Live preview page removed (task 47, 2026-12-16)
+
+- The phone page /live/<token> (LiveHub, live.ts, live-page.ts, live-core.ts) was deleted at Sajib's request. Wrangler migration v3 deletes the LiveHub class (its stored event list goes with it). project_resume no longer prints a LIVE LINK. Page previews stay: render_html preview and screenshot.
 
 ## Secrets
 

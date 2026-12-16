@@ -971,7 +971,7 @@
     g.fillStyle = `rgba(255,255,255,${flick * (0.5 + 0.5 * Math.sin(t * 90)) * rand(Math.floor(t * 24))})`;
     g.fillRect(0, 0, w, h); g.globalAlpha = 1;
   }
-  // Colour grade on a wrapper via CSS filter. look: warm cool noir vintage cinema neon dream. amount 0..1 (animate it).
+  // Colour grade on a wrapper via CSS filter. look: warm cool noir vintage cinema neon dream faded sad tense happy romantic. amount 0..1 (animate it).
   const LOOKS = {
     warm: [["sepia", 0, 0.35, ""], ["saturate", 1, 1.25, ""], ["hue-rotate", 0, -12, "deg"], ["contrast", 1, 1.05, ""]],
     cool: [["saturate", 1, 1.1, ""], ["hue-rotate", 0, 18, "deg"], ["brightness", 1, 0.98, ""], ["contrast", 1, 1.05, ""]],
@@ -980,6 +980,11 @@
     cinema: [["contrast", 1, 1.18, ""], ["saturate", 1, 1.2, ""], ["brightness", 1, 0.96, ""], ["hue-rotate", 0, -6, "deg"]],
     neon: [["saturate", 1, 1.7, ""], ["contrast", 1, 1.2, ""], ["brightness", 1, 1.05, ""], ["hue-rotate", 0, 8, "deg"]],
     dream: [["saturate", 1, 1.3, ""], ["brightness", 1, 1.08, ""], ["contrast", 1, 0.92, ""], ["blur", 0, 0.8, "px"]],
+    faded: [["saturate", 1, 0.55, ""], ["contrast", 1, 0.88, ""], ["brightness", 1, 1.06, ""], ["sepia", 0, 0.12, ""]],
+    sad: [["saturate", 1, 0.5, ""], ["hue-rotate", 0, 12, "deg"], ["brightness", 1, 0.9, ""], ["contrast", 1, 1.05, ""]],
+    tense: [["contrast", 1, 1.3, ""], ["saturate", 1, 0.8, ""], ["brightness", 1, 0.85, ""], ["hue-rotate", 0, -8, "deg"]],
+    happy: [["saturate", 1, 1.35, ""], ["brightness", 1, 1.08, ""], ["contrast", 1, 1.05, ""], ["hue-rotate", 0, -4, "deg"]],
+    romantic: [["sepia", 0, 0.2, ""], ["saturate", 1, 1.15, ""], ["hue-rotate", 0, -18, "deg"], ["brightness", 1, 1.05, ""], ["contrast", 1, 0.95, ""]],
   };
   function grade(el, t, o = {}) {
     const { look = "cinema", at = 0, dur = 0.01, amount = 1, kind = "inOut" } = o;

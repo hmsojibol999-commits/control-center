@@ -101,6 +101,48 @@ Rule for editing: put a line in A only after a real test (say how and when). Unt
 - `gl_join` 'blocked gsap.js' fixed (2e67a9a, crosswarp join of 2 test clips ran with no 'blocked' line).
 - 30 vs 60 fps (one run each, same time, 8 s test page, 1080x1920, no sound, no voice, engine dev; times from the GitHub API): 30 fps whole run 126 s (Timeline job 87 s), 60 fps 149 s (Timeline 108 s), so 60 fps is about 18% slower overall and about 24% slower in the timeline job; file 1.13 MB vs 1.39 MB (+22%). `analyze_media`: h264 30.0 / 60.0 fps, both sheets clean. Not verified: a 54 s voice short (time may scale differently), a second run (variance unknown), smoothness of motion by eye (still frames only). Unsure: the 60 fps sheet at 0.0 s shows a small dark mark above the girl's head, not in the 30 fps sheet (not investigated).
 
+### A10. Character acting (project engine-emotion-and-range, task 7, 2026-12-15)
+
+- `FX.character` has 12 expressions (neutral happy surprised sad angry cry laugh scared love tired proud shy) and 17 poses (idle talk explain point wave cheer hips shrug think walk run sit clap jump hug thumbsup facepalm). Test page `examples/characters-emotions-test.html` (29 figures, 5x6 grid, 1080x1920), `render_html` preview with `engine_ref` dev, job 071288dd: all 29 drawn and in frame, 8 motion frames, no flash. Looked at by eye at small size: the new expressions and poses are drawn and different from each other. Not verified: fine details (tears, hearts, hand shapes) at full size, motion of walk/run/jump as an animation (still sheet only), full render.
+- `FX.character` types and props (task 8, commit 0297e37, 2026-12-15): `age` child/elder, glasses, props phone book bag cup laptop. Test page `examples/characters-types-test.html` (7 figures, 1080x1920), `render_html` preview with `engine_ref` dev, job 8292768b: all figures drawn and in frame, 8 motion frames, scan: no flash, no still. Looked at by eye at small size: child and elder look different from adults, glasses and grey hair drawn, book/bag/laptop clearly seen. UNSURE: phone and cup are very small (look like a dot/ring in the hand). Not verified: full size, props in motion, other poses with props, full render.
+- `FX.character` lip sync, emotion tag, look (task 9, commit 73e57af, 2026-12-15): options `words:[[start,end,text]]` (mouth moves in word times), `emo:[[from,to,emotion]]` (expression from the emotion tag: happy, angry, tender=love, scared, sad seen), `look:'#id'` in keys (eyes toward another element). Test page `examples/characters-sync-test.html` (3 figures, 6 s, 1080x1920), `render_html` preview with `engine_ref` dev, job ff8d5d01, `check` PASS. Looked at by eye at small size: angry brows at 1.0-1.8 s, hearts on the girl 2.7-3.2 s, sweat drop on the man 3.8 s on, sad girl 4.8 s on, no flash. UNSURE: mouth shapes in word times and eye direction are too small to judge in the sheet; the girl's talk pose raises one arm high. Not verified: lip sync against a real voice take, full size, motion.
+
+### A11. World (project engine-emotion-and-range, task 10, 2026-12-15)
+
+- `FX.world(el,t,{place,time,at,dur,weather,weatherAt,cars,seed})` (scripts/fx-world.js, commit 8098009/ac84488; skill `world`): SVG room, classroom, street, office, park; time day/night/sunrise/sunset/0..1; weather rain/storm/snow. Test page `examples/world-test.html` (9 small scenes in a 3x3 grid, 1080x1920), `render_html` preview with `engine_ref` dev, job 2dea15bb, `check` PASS. Looked at by eye at small size (4 sheets + 8 motion frames): all 9 scenes drawn and in frame; sunrise moves from night with moon and stars to a warm horizon sun and a bright day sky; night lights the windows and lamp glow; rain streaks and snow dots fall and grey the sky; street car and dashes move; classroom clock hands turn; motion scan: no flash, no still of 3 s or more. Not verified: full-size look, 60 fps speed with weather, FX.character standing on the 68% floor line, other aspect ratios, a full render.
+
+### A12. Camera (project engine-emotion-and-range, task 11, 2026-12-15)
+
+- `FX.cam(target,t,{moments,hand,breathe,pan,depths})` (scripts/fx-camera.js, commits b978775/9483474; skill `world`): handheld sway, emotional push-in moments (hold or return), pan, breathing, depth layers for parallax. Unit test src/__tests__/fx-camera.test.ts (check PASS). Test page `examples/camera-test.html` (6 cells, 8 s, 1080x1920), `render_html` preview with `engine_ref` dev, job 7316f32f: all 6 cells drawn; looked at by eye at small size: push-in grows the figure at 2.5-5 s and the 'then back' cells return by 7 s, pan moves the scene sideways, layers move at different speeds; motion scan: biggest change 2.0 s, no flash, no still of 3 s or more. UNSURE: a thin edge line at the bottom of the last cell at 7.0 s (not investigated). Not verified: handheld feel by eye in motion (stills only), full size, use with FX.character on the same scene, full render.
+
+### A13. Mood music (project engine-emotion-and-range, task 12, 2026-12-15)
+
+- `scripts/mood_music.py` makes 7 moods by code (numpy only, no licence issue): happy sad tense epic calm funny romantic. `render_html` `music` accepts a mood name (commits bfa3d20, ce3d35c, 7f33e67, cb8f156). Test `scripts/test_mood_music.py` (run_command job a46b1a4a, python + numpy, 2026-12-15): all PASS: 12 s length, peak 0.3-0.55, no NaN, same input = same sound, not silent in the middle, fades in/out, all 7 moods differ, calm softer in highs than funny, lengths 1 / 2.5 / 40 s work, unknown mood refused. Not verified: by ear (taste), a real render with a mood name, ducking under voice (task 13), `analyze_media` music tag on it. UNSURE: 'funny' centroid 5799 Hz is very bright.
+
+### A14. Emotion sfx and ambience (project engine-emotion-and-range, task 13, 2026-12-15)
+
+- 7 new code-made sounds in `scripts/sfx_library.py` (numpy only, no licence issue): sigh gasp sad_sting tense_sting room_tone crickets crowd_murmur; names in `SFX_NAMES` (`cloudflare/htmlspec.ts`) and one line in `list_toolbox` (commits 4e37083, ad40365, d294f83). Test `scripts/test_sfx_emotion.py` (run_command job cff7eb3a, python + numpy): ALL PASS, 58 checks (exists, length, no NaN, peak, same input = same sound, not silent in the middle, starts/ends near zero, centroid range). First run failed on crickets (length off by one with the bell envelope); fixed in eb9b842. Ducking: `render_html.py` already ducks music (sidechaincompress ratio 6) and effects (ratio 3) under voice, read in the code (lines 394-406). Not verified: sounds by ear, ducking measured in a real render, ambience as a seamless loop (they are 3 s clips; looping not tested), a real render with these names, `analyze_media` sound tags on them.
+
+### A15. Mood grades and slow-mo/hold (project engine-emotion-and-range, task 14, 2026-12-15)
+
+- `FX.grade(el,t,{look,at,dur,amount})` has 5 new looks: faded sad tense happy romantic (`scripts/toolbox.js` LOOKS). `FX.timewarp(t,segs)` in `scripts/fx-time.js` (`<script src="lib/fx-time.js">`): slow-mo or freeze at emotional beats as a pure function of t; segs `{at,dur,rate,recover}`; `FX.timewarp.rate(t,segs)` gives the speed. Commits fea93aa, 9a4293a, 1a202f8, 4b989d8. Tests: `src/__tests__/fx-time.test.ts` (check PASS on dev) and preview job 6bc9f518 of `examples/grade-test.html` (engine_ref dev, frames 0/1.5/2.5/3.5/5/6.5 s). Measured in the preview: looks ramp 0 at 1 s to full at 2 s; timewarp slow x0.25 at 2-4 s (scene 2.5 at t=4), catches up x2 until 5.5 s, freeze at 6-7 s (scene stays 6.00 at t=6.5), numbers match the maths. Not verified: looks by taste at full size, slow-mo feel in a real video with voice (voice and captions must use real t), a real final render.
+
+### A16. QC, job safety, sizes (project engine-emotion-and-range, tasks 38-45, 2026-12-16)
+- Preview report finds off-screen/cut/unsafe text and placeholder text (seen on planted faults) and states output size and fps.
+- `scripts/asset_manifest.py`, `scripts/script_check.py`, `scripts/design_check.py`: unit tests PASS (planning/QC only).
+- Render at 1920x1080 and 1080x1080, 30 and 60 fps: exact (local run in the dev image, ffprobe).
+- Duplicate-render guard in `render_html`: unit tests only, not tried on the live Worker (needs ship). Best effort, in memory.
+- Downloads never follow a redirect away from https (`scripts/test_download_guard.py`).
+
+### A17. Polish round (project engine-polish, 2026-12-16)
+
+- QC tests re-run on a fresh runner: `test_layout_scan`, `test_script_check`, `test_asset_manifest`, `test_storyboard` all print ALL PASS. Commit 1cf5710: storyboard refuses NaN/inf and no longer crashes when id/mood/music is a list.
+- Previews on dev (1080x1920, stills + motion scan, no sound; from the project report, not re-run when writing this line): characters-sync, world-test, camera-test, test-video-3 (3D), type, motion, diagram, cut, light, text3d tests all drew; flashes only where planned.
+- Old example `examples/html/test-short.html`, preview at 1920x1080 and 1080x1080 (60 fps): drew, voice timings fine, no flash. The page is portrait-only: in 16:9 it sits in a narrow left column, in 1:1 the bottom is cut; layout scan reported 17 and 15 OFF SCREEN items.
+- A page that reads VOICE needs the voiceover lines in `render_html` previews: without them 3 preview jobs failed, with them it worked (cause inferred, logs not read).
+- Duplicate-render guard: unit tests pass (`src/__tests__/job-guard.test.ts`). Retry limit 2 and the size/fps fallback line are skill text only, no code enforces them.
+- Not verified here: motion feel in playback, mouth shapes and eye direction at full size, 3D scene 2 look, synthwave sun colour, sounds by ear, 30 fps and a render with audio (the old project measured 30/60 fps with ffprobe on a 2 s silent clip).
+
 ## B. Documented by earlier work, not re-tested on 2026-12-13
 
 - `check_render`, `list_toolbox`, `list_presets`, sharded render workflow with fallback to the single-runner workflow.
@@ -147,3 +189,4 @@ Not verified yet (no test done):
 - 2026-12-13: render image and plain runner tested for audio tools; Cloudflare Whisper facts from docs (audio-video-analysis tasks 1 and 10).
 - 2026-12-13: tools-gaps-and-live-tests: wait_seconds, actions progress, image return, sound/compare/fallback live tests, UNSURE words over applause/music (tasks 2-11). Neurons-left not possible; laughter detection weak.
 - 2026-12-13: rule added to server INSTRUCTIONS: after any audio/video render run `analyze_media` before delivering (task 9). Detection, Worker quota fallback and `before` param were live-tested later the same day (see A).
+- 2026-12-16 (engine-polish task 15): added A17 (polish results, tested lines only).

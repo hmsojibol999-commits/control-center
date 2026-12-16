@@ -20,12 +20,22 @@ export const SFX_NAMES = ["whoosh", "swish", "pop", "click", "tick", "ding", "co
   "alarm", "siren", "warning", "hum", "drone", "laser", "laser_charge", "zap", "beam", "engine", "hyperspace", "launch", "hud_on", "data", "countdown", "flatline", "heartbeat", "boing", "magic", "fill", "counter",
   "wind", "rain", "thunder", "waves", "crackle", "drip", "splash", "bubbles", "bubble",
   "knock", "door_close", "footstep", "footsteps", "stomp", "thud", "clap", "snap", "ticktock", "bell", "gong", "coin", "cash", "sparkle", "chime", "harp", "pluck", "page", "write", "stamp", "crumple", "glass", "explosion",
-  "drumroll", "crash", "kick", "snare", "hat", "tom", "applause", "cheer", "air_horn", "buzzer", "whistle", "ball_bounce", "net", "levelup", "fail", "tada", "ding_dong", "swell", "pad", "tension", "riser_long"] as const;
+  "drumroll", "crash", "kick", "snare", "hat", "tom", "applause", "cheer", "air_horn", "buzzer", "whistle", "ball_bounce", "net", "levelup", "fail", "tada", "ding_dong", "swell", "pad", "tension", "riser_long", "sigh", "gasp", "sad_sting", "tense_sting", "room_tone", "crickets", "crowd_murmur",
+  "slide_whistle", "sad_trombone", "bonk", "slap", "birds", "traffic"] as const;
 const SFX_SET: ReadonlySet<string> = new Set(SFX_NAMES);
 const VOICE_SET: ReadonlySet<string> = new Set(HTML_VOICES);
 const voiceName = z.string().refine((v) => VOICE_SET.has(v), { message: `Unknown voice. Use one of: ${HTML_VOICES.join(", ")}` });
 const sfxName = z.string().refine((v) => SFX_SET.has(v), { message: "Unknown sound name. All valid names are listed in list_toolbox." });
 const rate = z.number().int().min(-50).max(50);
+
+const EMOTION_NAMES: ReadonlySet<string> = new Set(["hook", "teach", "example", "calm", "cta", "happy", "excited", "sad", "tender", "angry", "scared", "whisper", "serious", "funny", "tired"]);
+const styleName = z.string().refine((v) => {
+  const [name, power] = v.toLowerCase().split(":");
+  return EMOTION_NAMES.has(name) && (power === undefined || /^\d(\.\d+)?$/.test(power));
+}, { message: "Unknown style. Use: hook teach example calm cta happy excited sad tender angry scared whisper serious funny tired; optional intensity 0.3-1.5 like sad:1.2" });
+
+const SPEAKER_SET: ReadonlySet<string> = new Set(["man", "woman", "boy", "girl", "old_man", "old_woman"]);
+const speakerName = z.string().refine((v) => SPEAKER_SET.has(v), { message: "Unknown speaker. Use: man woman boy girl old_man old_woman" });
 
 export const HtmlSpecShape = {
   html: z.string().min(1).describe("Complete self-contained HTML. Must define DURATION (seconds) and seek(t)."),
@@ -35,29 +45,30 @@ export const HtmlSpecShape = {
     pause: z.number().min(0).max(30).optional(),
     voice: voiceName.optional(),
     rate: rate.optional(),
-    style: z.enum(["hook", "teach", "example", "calm", "cta"]).optional()
-      .describe("Emotion for this line. Leave out: the engine picks it from the text."),
+    style: styleName.optional()
+      .describe("Emotion. Omit: engine picks it."),
+    speaker: speakerName.optional().describe("man woman boy girl old_man old_woman"),
   })).max(100).default([])
     .describe("Spoken lines in order. Omit start to begin `pause` seconds (default 0.35) after the previous line."),
   engine: z.enum(["chatterbox", "edge"]).default("chatterbox")
-    .describe("chatterbox = natural expressive English voice (slower to render). Non-English lines always use edge."),
+    .describe("chatterbox = natural expressive English voice. Non-English lines always use edge."),
   rate: rate.default(0).describe("Speech speed in percent, e.g. -15 for learners"),
   sfx: z.array(z.object({
     at: z.number().min(0).max(600),
     name: sfxName,
     volume: z.number().min(0).max(1).optional(),
-  })).max(200).default([]).describe("Sound effects. Valid names: see list_toolbox."),
-  draft: z.boolean().default(false).describe("true = quick check only: 30 fps, 1x, fast encode. Never for the final video"),
+  })).max(200).default([]).describe("Sound names: see list_toolbox."),
+  draft: z.boolean().default(false).describe("true = quick check only (30 fps). Never for the final video"),
   preview: z.boolean().default(false).describe("true = only a contact sheet of frames, returned by check_render"),
   preview_times: z.array(z.number().min(0).max(600)).max(9).default([]),
-  motion_at: z.number().min(0).max(600).optional().describe("preview only: start second of the motion strip (8 frames, 0.2 s apart). Default: just before the second voice line"),
+  motion_at: z.number().min(0).max(600).optional().describe("preview only: start of the 8-frame motion strip (0.2 s apart). Default: before the 2nd voice line"),
   voice: voiceName.default("en-US-AriaNeural")
     .describe(`Default en-US-AriaNeural. Use a bn-BD voice for Bangla text. All: ${HTML_VOICES.join(", ")}`),
   width: z.number().int().min(240).max(1920).refine(even, "must be even").default(1920),
   height: z.number().int().min(240).max(1920).refine(even, "must be even").default(1080),
   fps: z.number().int().min(10).max(60).default(60),
-  music: z.union([z.enum(["default", "none"]), httpsUrl]).default("default")
-    .describe('"default", "none", or an https URL of an mp3/wav/ogg/m4a file'),
+  music: z.union([z.enum(["default", "none", "happy", "sad", "tense", "epic", "calm", "funny", "romantic"]), httpsUrl]).default("default")
+    .describe('"default", "none", a mood, or an https mp3/wav/ogg/m4a URL'),
   music_volume: z.number().min(0).max(1).default(0.35),
   assets: z.array(z.object({
     name: z.string().regex(/^[A-Za-z0-9_-][A-Za-z0-9._-]{0,79}$/, "plain file name only"),

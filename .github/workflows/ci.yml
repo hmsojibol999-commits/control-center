@@ -27,3 +27,19 @@ jobs:
       - run: npm run build
       - run: npm test
       - run: npx wrangler deploy --dry-run
+
+  python:
+    name: Python tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -q numpy pyyaml pillow playwright
+      - name: Pure python tests (no ffmpeg, no browser)
+        run: |
+          for t in asset_manifest audio_qc design_check download_guard fill layout_scan mood_music script_check sfx_comedy sfx_emotion storyboard voice_helpers; do
+            echo "== $t"; python3 scripts/test_$t.py || exit 1
+          done

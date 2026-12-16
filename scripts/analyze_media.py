@@ -26,6 +26,7 @@ BLACK_MIN, FREEZE_MIN = 0.3, 1.0
 FREEZE_NOISE = 0.0001                   # 0.001 flagged slow motion graphics on a real render as frozen
 CLIP_LEVEL, CLIP_WINDOW, CLIP_HITS = 0.99, 0.1, 10   # samples >= 99% of full scale, hits per 0.1 s window
 AV_MISMATCH = 0.15
+JUMP_DB, JUMP_WINDOW, JUMP_FLOOR = 15.0, 0.5, -45.0   # level change between neighbouring 0.5 s windows; both must be louder than the floor (dBFS)
 SCENE_SCORE = 0.3
 BLUR_RATIO = 0.25                        # detail under a quarter of the video's median
 
@@ -185,6 +186,22 @@ def clipping(samples):
             "spans": [{"start": round(a * CLIP_WINDOW, 2), "end": round(b * CLIP_WINDOW, 2)} for a, b in spans]}
 
 
+def volume_jumps(samples, rate=SR):
+    """Sudden level changes (task 37): RMS of 0.5 s windows; a change of 15 dB or more between two neighbours that are both
+    audible. Sound to silence is not a jump (silence has its own finding). A sound effect on a quiet bed can be the cause: look."""
+    size = int(JUMP_WINDOW * rate)
+    count = samples.size // size
+    if count < 2:
+        return []
+    x = samples[:count * size].astype(np.float64) / 32768
+    db = 20 * np.log10(np.maximum(np.sqrt((x.reshape(count, size) ** 2).mean(axis=1)), 1e-6))
+    out = []
+    for i in range(1, count):
+        if db[i] > JUMP_FLOOR and db[i - 1] > JUMP_FLOOR and abs(db[i] - db[i - 1]) >= JUMP_DB:
+            out.append({"start": round((i - 0.5) * JUMP_WINDOW, 2), "end": round((i + 0.5) * JUMP_WINDOW, 2), "change_db": round(float(db[i] - db[i - 1]), 1)})
+    return out
+
+
 def images(path, outdir, info, frames):
     made = []
     if info["audio"]:
@@ -224,6 +241,9 @@ def findings_of(report):
             found.append({"kind": "long_silence", "start": s["start"], "end": s["end"], "text": f"silence {s['start']}-{s['end']} s ({s['length']} s)"})
     for c in report["clipping"]["spans"]:
         found.append({"kind": "clipping", "start": c["start"], "end": c["end"], "text": f"samples at full scale {c['start']}-{c['end']} s"})
+    for j in report.get("jumps", []):
+        found.append({"kind": "volume_jump", "start": j["start"], "end": j["end"],
+                      "text": f"sudden level change {j['change_db']:+} dB at {j['start']}-{j['end']} s (a sound effect may be the cause)"})
     for b in report["black"]:
         found.append({"kind": "black", "start": b["start"], "end": b["end"], "text": f"black picture {b['start']}-{b['end']} s"})
     for f in report["frozen"]:
@@ -336,6 +356,7 @@ def analyze(path, outdir, frames=12, offset=0.0, zoom=False):
         report["silence"] = silences(path, dur)
         samples = decode(path)
         report["clipping"] = clipping(samples)
+        report["jumps"] = volume_jumps(samples)
         low = decode(path, voice_measures.SR).astype(np.float32) / 32768
         report["voice"] = voice_measures.measure(low, offset)
         try:
@@ -344,6 +365,7 @@ def analyze(path, outdir, frames=12, offset=0.0, zoom=False):
             report["sounds_error"] = f"{type(error).__name__}: {error}"[:200]
     else:
         report["clipping"] = clipping(np.array([], np.int16))
+        report["jumps"] = []
     if info["video"]:
         report["black"] = black_spans(path, dur)
         report["frozen"] = frozen_spans(path, dur)
@@ -355,6 +377,8 @@ def analyze(path, outdir, frames=12, offset=0.0, zoom=False):
         for key in ("silence", "black", "frozen", "blurry"):
             report[key] = [dict(s, start=round(s["start"] + offset, 2), end=round(s["end"] + offset, 2)) for s in report[key]]
         report["clipping"]["spans"] = [dict(s, start=round(s["start"] + offset, 2), end=round(s["end"] + offset, 2)) for s in report["clipping"]["spans"]]
+    if offset:
+        report["jumps"] = [dict(j, start=round(j["start"] + offset, 2), end=round(j["end"] + offset, 2)) for j in report.get("jumps", [])]
     report["images"] = images(path, outdir, info, frames)
     report["findings"] = findings_of(report)
     sheet = problem_sheet(path, outdir, report) if info["video"] else None

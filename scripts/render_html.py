@@ -58,11 +58,20 @@ def load_spec():
     return json.loads(data)
 
 
+class HttpsOnlyRedirect(urllib.request.HTTPRedirectHandler):
+    """Refuse a redirect that leaves https before the request is sent."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if not newurl.startswith("https://"):
+            sys.exit("Download redirected away from https")
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
 def download(url, path):
     if not url.startswith("https://"):
         sys.exit("Only https downloads are allowed")
     request = urllib.request.Request(url, headers={"User-Agent": "docuvideo"})
-    with urllib.request.urlopen(request, timeout=60) as response:
+    with urllib.request.build_opener(HttpsOnlyRedirect).open(request, timeout=60) as response:
         if not response.geturl().startswith("https://"):
             sys.exit("Download redirected away from https")
         data = response.read(MAX_DOWNLOAD + 1)
@@ -103,12 +112,13 @@ def probe(path):
         ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)]))
 
 
-async def tts(text, voice, rate, path):
+async def tts(text, voice, rate, path, pitch=0, volume=0):
     """Save speech to path and return word timings in seconds."""
     import edge_tts
     for attempt in range(3):
         try:
-            speaker = edge_tts.Communicate(text, voice, rate=f"{rate:+d}%", boundary="WordBoundary")
+            speaker = edge_tts.Communicate(text, voice, rate=f"{rate:+d}%", volume=f"{volume:+d}%",
+                                           pitch=f"{pitch:+d}Hz", boundary="WordBoundary")
             words = []
             with open(path, "wb") as out:
                 async for chunk in speaker.stream():
@@ -135,7 +145,7 @@ def chatterbox_voice(lines, voice, rate):
         jobs = []
         for i in picked:
             line = lines[i]
-            role = line.get("style") or cb.pick_role(line["text"], i, len(lines))
+            role = cb.line_role(line, i, len(lines))
             line_rate = line.get("rate")
             jobs.append((line["text"], role, int(rate if line_rate is None else line_rate), OUT / f"voice{i:03d}.wav"))
         words, notes = cb.synthesize(jobs, log=lambda m: print(m, flush=True))
@@ -166,10 +176,21 @@ def make_voice(lines, voice, rate, engine="chatterbox", prepared=None):
         else:
             path = OUT / f"voice{i:03d}.mp3"
             line_rate = line.get("rate")
-            words = asyncio.run(tts(line["text"], line.get("voice") or voice,
-                                    int(rate if line_rate is None else line_rate), path))
+            from voice_edge import edge_settings
+            e_voice, e_rate, e_pitch, e_volume = edge_settings(
+                line, voice, int(rate if line_rate is None else line_rate))
+            words = asyncio.run(tts(line["text"], e_voice, e_rate, path, e_pitch, e_volume))
         length = probe(path)
-        pause = line.get("pause", 0.55 if i in ready else 0.35)
+        default_pause = 0.55 if i in ready else 0.35
+        style = line.get("style")
+        if style:  # an emotion sets its own pause before the line
+            try:
+                import voice_chatterbox as cb
+                if i in ready or cb.split_role(style)[0].partition(":")[0] in cb.EMOTIONS:
+                    default_pause = cb.settings(style)[4]
+            except Exception:
+                pass
+        pause = line.get("pause", default_pause)
         start = line.get("start")
         start = end + pause if start is None else max(start, end)
         tempo = 1.0
@@ -302,6 +323,12 @@ def sfx_track(cues, seconds, path):
             mix = mix * (0.9 / peak)
         write_wav(path, mix)
     return used
+
+
+def mood_music(mood, seconds, path):
+    """Music for a mood (happy sad tense epic calm funny romantic), made by code: see scripts/mood_music.py."""
+    import mood_music as mm
+    write_wav(path, mm.make(mood, seconds))
 
 
 def default_music(seconds, path):
@@ -726,6 +753,12 @@ def main():
                 (OUT / f"p{n:02d}.jpg").write_bytes(shot)
             motion_at = spec.get("motion_at")
             scan_lines, peak_at = motion_scan(frame, total)
+            try:
+                import layout_scan
+                scan_lines += layout_scan.scan(page, lambda at: page.evaluate("t => seek(t)", min(at, duration - 0.001)),
+                                               [total * (i + 0.5) / 12 for i in range(12)])
+            except Exception as error:
+                scan_lines.append(f"layout scan: skipped ({str(error)[:120]})")
             if motion_at is None:
                 motion_at = max(0.0, peak_at - 0.4) if peak_at is not None else (max(0.0, timings[1]["start"] - 0.4) if len(timings) > 1 else 0.0)
             for n in range(8):
@@ -745,6 +778,8 @@ def main():
             render_frames(html, libs, assets, allowed, spec, frames, fps, duration, silent, draft)
 
     report = [f"duration={total:.2f}s"]
+    report.append(f"output: {spec['width']}x{spec['height']} at {fps} fps"
+                  + (f" (draft: asked {spec['fps']} fps)" if fps != spec["fps"] else ""))
     report += [f"voice[{i}] {v['start']:.2f}-{v['end']:.2f}s words={len(v['words'])}" for i, v in enumerate(timings)]
     if preview:
         report.append("frames at: " + ", ".join(f"{t:.2f}" for t in times))
@@ -760,6 +795,9 @@ def main():
     music = None
     if spec["music"] == "default":
         default_music(total, OUT / "music.wav")
+        music = (OUT / "music.wav", "wav")
+    elif spec["music"] in ("happy", "sad", "tense", "epic", "calm", "funny", "romantic"):
+        mood_music(spec["music"], total, OUT / "music.wav")
         music = (OUT / "music.wav", "wav")
     elif spec["music"] != "none":
         suffix = pathlib.Path(spec["music"].split("?")[0]).suffix.lower()

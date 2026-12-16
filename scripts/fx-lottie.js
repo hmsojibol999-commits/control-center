@@ -16,7 +16,7 @@
     const dur = m.frames / m.fr, local = (t - at) * speed;
     const k = loop ? ((local % dur) + dur) % dur : Math.max(0, Math.min(dur, local));
     el.style.visibility = t < at || (!hold && !loop && local > dur) ? "hidden" : "visible";
-    m.anim.goToAndStop(k * m.fr, true);
+    m.anim.goToAndStop(Math.min(k * m.fr, m.frames - 0.01), true); // out-point is exclusive: the very last frame draws nothing
     return k / dur;
   }
   window.FX.lottie = lottieFx;

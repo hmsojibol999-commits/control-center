@@ -87,7 +87,7 @@ def chatterbox_job(cb, spec, i):
     """(text, role, rate) of line i, exactly as it is spoken and cached."""
     lines = spec["voiceover"]
     line = lines[i]
-    role = line.get("style") or cb.pick_role(line["text"], i, len(lines))
+    role = cb.line_role(line, i, len(lines))
     line_rate = line.get("rate")
     return line["text"], role, int(spec.get("rate", 0) if line_rate is None else line_rate)
 
@@ -280,6 +280,9 @@ def stage_final():
     music = None
     if spec["music"] == "default":
         rh.default_music(total, OUT / "music.wav")
+        music = (OUT / "music.wav", "wav")
+    elif spec["music"] in ("happy", "sad", "tense", "epic", "calm", "funny", "romantic"):
+        rh.mood_music(spec["music"], total, OUT / "music.wav")
         music = (OUT / "music.wav", "wav")
     elif spec["music"] != "none":
         suffix = pathlib.Path(spec["music"].split("?")[0]).suffix.lower()

@@ -37,3 +37,12 @@ These lines are sure future projects. Claude's own weaknesses go to `WEAK_POINTS
 - 2026-12-14: no powers briefing: every new chat the agent has to find deferred tools by `tool_search` tries. Hurts: tokens and Sajib's patience (task 2, POWERS.md).
 - 2026-12-14: edit frame sheet samples fixed times, so shake/glitch windows and crosswarp mid-blend can be missed (task 7).
 - 2026-12-15 (engine-detail-upgrade task 6): no tool gives render run duration: `gh_runs` shows only the start minute, `actions` on a finished run shows no step times; the curl-to-API workaround needs `run_command`, which failed 4 times with GitHub 500 (workflow dispatch and release create) while the renders themselves worked. Hurts: the 30 vs 60 fps time could not be measured at first; a later run_command worked and gave the times (see CAPABILITIES A9). Still no tool that shows run duration directly.
+
+## Found during engine-emotion-and-range (2026-12-15)
+
+- 2026-12-15: Chatterbox (free model) has no laugh/sigh/breath (tags [laugh]/[sigh] are read as words or noise) and no Bangla; Bangla stays on edge voices (only rate/pitch/volume). Hurts: no crying/laughing voice, Bangla emotion is weak. Speakers are one voice pitch-shifted (not by ear judged).
+- 2026-12-16: Python tests are not run by CI (only unit tests in node), so a broken script is found late. rembg is not in the render image; lottie box test fails on main.
+- 2026-12-16: ship refused ('No CI result yet for dev') for head cbdc59b and 8b02445: no 'CI dev' run exists for them. VERIFIED 2026-12-16: a commit made with repo_commit (921fe80) started CI; commits pushed by run_command (cbdc59b, 8b02445) did not (likely the runner token does not trigger workflows). Fix for ship: make the last commit with repo_commit. check PASS and require_ci:false did not help; ci.yml has no workflow_dispatch.
+- 2026-12-16: layout scan flags the real word 'Test' (diagram step) as a placeholder word (false positive); safe-area warnings on test labels are noise. Hurts: real findings get lost. Decision 2026-12-16: kept on purpose (a lone 'test' label is often a real leftover); not changed.
+- 2026-12-16: old example pages are portrait-only (1080x1920): in 16:9 they sit in a narrow left column, in 1:1 the bottom is cut (layout scan flags it, test-short.html previews). Not an engine bug; a page must be built for its size.
+- 2026-12-16: retry limit 2 and fps/size fallback line exist only as skill text (cloudflare/skills.ts make-video), no code enforces or tests them. Duplicate guard has unit tests (job-guard.test.ts).
