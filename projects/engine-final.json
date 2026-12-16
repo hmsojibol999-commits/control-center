@@ -4,7 +4,7 @@
  "goal": "ONE final merged project. Finish everything half-done or waiting, with no duplicate work: engine-sounds tasks 6-15, engine-foundation, mcp-gateway, engine-detail-upgrade references, Ep01 remake (english-shorts-style-upgrade), plus the GAPS and WEAK_POINTS fixes. Light work first and shipped early; heavy renders last in ONE batch. The agent works by rules without asking Sajib, spends fewer tokens (ready-made plumbing, small tool text, one-command pipelines) and gets better through thinking-boost skills. Plan and details first (FINAL_PLAN.md); no coding until Sajib says start.",
  "status": "active",
  "created": "2026-12-16T10:56:13.310Z",
- "updated": "2026-12-16T14:37:58.292Z",
+ "updated": "2026-12-16T14:38:56.642Z",
  "tasks": [
   {
    "id": 1,
@@ -229,7 +229,6 @@
  "next": "T19: gateway mini-design into FINAL_PLAN.md. READ: FINAL_PLAN '## STAGE' S3; cloudflare/ outline; budget.test. DO: 2 tools, allowlist, secrets, trim. TRAP: tool-text budget. COMMIT: FINAL_PLAN.md. 15 is in the HEAVY batch.",
  "last_sha": "9f5a5f9ec24cee88efa3f729b88e524e3743d470",
  "log": [
-  "12-16T13:32 auto: run_command 14e16a94: set -e",
   "12-16T13:32 d7ce9c5 WIP ear_report.py + test; run job 14e16a943ebc4042a8832fbc334c4165",
   "12-16T13:34 auto: run_command 4866e5a4: set -e",
   "12-16T13:34 rerun job 4866e5a4c9b8491486c2390a268579e0",
@@ -268,7 +267,8 @@
   "12-16T14:36 H5 verified in HANDOFF_DESIGN.md. Light-first order: now task 19.",
   "12-16T14:36 auto: run_command ecb0c8ca: grep -n -A14 '^## STAGE 3' FINAL_PLAN.md || grep -n '^## ' FINAL_PLAN.md; grep -rn 'gateway' FINAL_P",
   "12-16T14:37 auto: run_command 04367992: node -e 'const fs=require(\"fs\");let t=0,n=0,h=\"\";for(const f of fs.readdirSync(\"cloudflare\").filter(",
-  "12-16T14:37 auto: commit e29b5de to dev: engine-final task 19: mcp-gateway mini-design in FINAL_PLAN.md"
+  "12-16T14:37 auto: commit e29b5de to dev: engine-final task 19: mcp-gateway mini-design in FINAL_PLAN.md",
+  "12-16T14:38 auto: commit c376594 to dev: engine-final: AGENT_CARD back under 2600 chars (test green); tidy task 19 design"
  ],
  "notes": [
   "PINNED: 'continue project mcp' = project_resume, read NEXT task card MUST-READ list, PROOF block, work non-stop, checkpoint per chunk. 12-16: 'New project MCP' in a new chat was read as continue.",
