@@ -20,6 +20,8 @@ Rule for agents: when the user says he will do a project, add its name and one l
 
 - `engine-detail-upgrade` references (added 2026-12-16, user agreed; NOT started). Use: github.com/patch-gg/pixelfx (MIT, see NOTICE.md; copy only needed effects, pixel style); github.com/Vincentwei1021/video-shotcraft (Apache-2.0; ideas for shots and camera moves only, Remotion has its own licence); github.com/lemomo-ai/lemo-opuscar (learn style and directing guides; check licence per part, some non-commercial); librosa (audio checks). Later if needed: ManimCommunity/manim, pmndrs/react-three-rapier (needs React). Skipped: ahujasid/mcp-for-blender. Read from page or search results only (manim, librosa, rapier from memory); source code not read yet.
 
+- `engine-foundation` (added 2026-12-16, user said add; NOT started; from a ChatGPT review, four points checked against dev). 1) Chatterbox fallback/retry in sharded voice stage; 2) write engine commit and HTML ref into the render report; 3) list_toolbox sends small topic parts, not the full 19.5k guide; 4) automatic media check before the release is published. Later: deterministic frame test, persistent job state, private delivery, LICENSE file.
+
 ## Note
 
 - Only these two were found in the repo files (checked 2026-12-13). Other projects the user listed elsewhere are not here yet (not verified): he will tell them and an agent adds them.
