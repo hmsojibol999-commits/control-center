@@ -4,7 +4,7 @@
  "goal": "Make the engine able to build ANY kind of video (story, kids, motivational, comedy, explainer, ad, news, English lessons) from just a script plus Claude's brain, with real emotion so the video does not feel robotic. Limit: no direct AI video generation like Sora/Kling; everything else possible. Claude reads the script, decides mood per line (happy, sad, cry, fear, anger, love, humor, suspense) and adds the small details itself.",
  "status": "active",
  "created": "2026-12-15T13:07:17.916Z",
- "updated": "2026-12-16T02:59:34.578Z",
+ "updated": "2026-12-16T03:00:06.876Z",
  "tasks": [
   {
    "id": 1,
@@ -277,7 +277,6 @@
  "next": "Task 34: repo_search FX.d3, draw3, orbit3, three in scripts/toolbox.js, libs manifest, toolbox-doc; decide extend vs Three.js lib; then stub + test page examples/d3-test.html (width 1080 height 1920, engine_ref dev).",
  "last_sha": "4bd850dc3a9ef7cb5d056e8479c79ffe79831540",
  "log": [
-  "12-15T18:29 auto: commit 8889201 to dev: task 28 step 2: unit test for FX.type",
   "12-15T18:39 Sajib asked: delete live preview, break nothing. Files: live.ts, live-page.ts, live-core.ts, live.test.ts + wiring in worker.ts, project-tools.ts, wrangler.jsonc, package.json.",
   "12-15T18:39 auto: run_command 33b0bb10: set -e",
   "12-15T18:40 auto: run_command b72782d2: set -e",
@@ -316,7 +315,8 @@
   "12-16T02:57 task 33 done 4bd850d; 34 doing",
   "12-16T02:58 auto: commit 3a9aa78 to dev: task 34 step 1: scripts/fx-text3d.js (FX.text3d layered 3D text, CSS 3D, seek-pu",
   "12-16T02:59 auto: commit 77bbade to dev: task 34 step 1b: fix text3d edge colour test (115 = 0x73) and drop a no-op asser",
-  "12-16T02:59 auto: run_command 29f8e8df: npx tsx --test src/__tests__/fx-text3d.test.ts 2>&1 | tail -30 || node --experimental-strip-types --"
+  "12-16T02:59 auto: run_command 29f8e8df: npx tsx --test src/__tests__/fx-text3d.test.ts 2>&1 | tail -30 || node --experimental-strip-types --",
+  "12-16T03:00 auto: run_command 27ecf52b: sed -n 18p package.json | tr ' ' '\\n' | grep -c 'test.js'; sed -n 18p package.json | tr ' ' '\\n' | g"
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest, no filler",
