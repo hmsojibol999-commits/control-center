@@ -4,7 +4,7 @@
  "goal": "ONE final merged project. Finish everything half-done or waiting, with no duplicate work: engine-sounds tasks 6-15, engine-foundation, mcp-gateway, engine-detail-upgrade references, Ep01 remake (english-shorts-style-upgrade), plus the GAPS and WEAK_POINTS fixes. Light work first and shipped early; heavy renders last in ONE batch. The agent works by rules without asking Sajib, spends fewer tokens (ready-made plumbing, small tool text, one-command pipelines) and gets better through thinking-boost skills. Plan and details first (FINAL_PLAN.md); no coding until Sajib says start.",
  "status": "active",
  "created": "2026-12-16T10:56:13.310Z",
- "updated": "2026-12-16T14:16:20.074Z",
+ "updated": "2026-12-16T14:17:26.711Z",
  "tasks": [
   {
    "id": 1,
@@ -226,7 +226,6 @@
  "next": "T37 (H2): shrink L0. READ: HANDOFF_DESIGN.md. DO: rewrite AGENT_CARD.md L0 (<=2500 chars: pointer to task-card format, proof-before-code rule); next checkpoint use plan<=800 chars, notes<=10 lines, report<=600. TRAP: keep every pinned rule. TEST: check. COMMIT: AGENT_CARD.md.",
  "last_sha": "6afc791a68c97f07211b976f6b7e84e284983657",
  "log": [
-  "12-16T13:06 auto: run_command 7355dea7: set -e",
   "12-16T13:07 Task 6 size: full guide 19391 chars -> default 2152 (job 7355dea7de86408d89cf3a48299dfc65); CI green on a85c46d",
   "12-16T13:08 auto: commit b67fef0 to dev: engine-final task 7: CAPABILITIES.md index (area -> section)",
   "12-16T13:12 Session start: resumed, task 10 doing",
@@ -265,7 +264,8 @@
   "12-16T14:14 auto: run_command d38c1664: set -e",
   "12-16T14:15 auto: commit 6afc791 to dev: engine-final H1: measure handoff token cost, HANDOFF_DESIGN.md (layered loading ",
   "12-16T14:16 H1 done: HANDOFF_DESIGN.md 6afc791, check PASS",
-  "12-16T14:16 auto: commit 9d8c2c2 to dev: engine-final H2: AGENT_CARD layered loading, proof-before-code, task-card format"
+  "12-16T14:16 auto: commit 9d8c2c2 to dev: engine-final H2: AGENT_CARD layered loading, proof-before-code, task-card format",
+  "12-16T14:17 auto: commit 4b50ea7 to dev: engine-final H2: keep facts moved out of session notes in HANDOFF_DESIGN.md"
  ],
  "notes": [
   "PINNED COMMAND: 'continue project mcp' = project_resume, read NEXT task card + its mandatory read-list (only the skills it names), work non-stop, checkpoint per chunk",
