@@ -46,7 +46,7 @@ def check_test_list(root):
     command = json.loads(package.read_text()).get("scripts", {}).get("test", "")
     listed = command.split()
     return [
-        f"package.json test does not list {path.stem}.test"
+        f"package.json test does not list {path.stem}"
         for path in sorted(root.glob("src/__tests__/*.test.ts"))
         if not any(word.endswith(f"/{path.stem}.js") or "*" in word for word in listed)
     ]
