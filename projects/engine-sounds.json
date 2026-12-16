@@ -4,7 +4,7 @@
  "goal": "Make the engine's sound professional using only free/open-source tools and our own code: first give Claude a measured 'ear' (emotion, naturalness, timing, level checks with honest accuracy per check), then fix voice, mix, music and sfx, judged by the ear tool and Sajib's A/B listening. Ship once.",
  "status": "active",
  "created": "2026-12-16T08:08:05.149Z",
- "updated": "2026-12-16T08:25:48.932Z",
+ "updated": "2026-12-16T08:26:58.754Z",
  "tasks": [
   {
    "id": 1,
@@ -94,7 +94,8 @@
   "12-16T08:16 auto: run_command 7017e1af: ls scripts/test_*.py; grep -n \"test_\\|pytest\\|pip\" .github/workflows/ci.yml; sed -n 180,230p scripts",
   "12-16T08:17 auto: commit eb1c7a8 to dev: engine-sounds task 3: ear_levels (per-line level/pitch/pace, short-term LUFS jum",
   "12-16T08:17 auto: run_command fea732a2: docker run --rm -v \"$PWD\":/w -v \"$CLAUDE_OUT\":/o -w /w ghcr.io/hmsojibol999-commits/docuvideo-render",
-  "12-16T08:25 auto: run_command 4d05814d: grep -n -i \"lag\\|onset\\|def .*sfx\\|sfx\" scripts/render_html.py | head -60; grep -n \"^def \" scripts/s"
+  "12-16T08:25 auto: run_command 4d05814d: grep -n -i \"lag\\|onset\\|def .*sfx\\|sfx\" scripts/render_html.py | head -60; grep -n \"^def \" scripts/s",
+  "12-16T08:26 auto: commit 133e607 to dev: engine-sounds task 4: ear_onsets (sfx attack/peak delay, onset at cue) + test"
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest",
