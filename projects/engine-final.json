@@ -4,7 +4,7 @@
  "goal": "ONE final merged project. Finish everything half-done or waiting, with no duplicate work: engine-sounds tasks 6-15, engine-foundation, mcp-gateway, engine-detail-upgrade references, Ep01 remake (english-shorts-style-upgrade), plus the GAPS and WEAK_POINTS fixes. Light work first and shipped early; heavy renders last in ONE batch. The agent works by rules without asking Sajib, spends fewer tokens (ready-made plumbing, small tool text, one-command pipelines) and gets better through thinking-boost skills. Plan and details first (FINAL_PLAN.md); no coding until Sajib says start.",
  "status": "active",
  "created": "2026-12-16T10:56:13.310Z",
- "updated": "2026-12-16T13:19:29.545Z",
+ "updated": "2026-12-16T13:19:33.228Z",
  "tasks": [
   {
    "id": 1,
@@ -189,9 +189,10 @@
   "Task 5: CI Python job already existed; added test_preflight. Task 8 skills were already in 4eac472. Lottie fix per TESTING.md (2c67d2a), not re-run.",
   "Sajib 12-16: NO early ship. After all work: ship #A = parts that passed tests; then run the slow tests left for last; then ship those. Replaces ships #1/#2 (tasks 9, 25).",
   "Pinned 'continue project mcp' in AGENT_CARD + PROFILE (eccc8e9). Naturalness ear = UTMOS22 strong (MIT, SpeechMOS torch.hub).",
-  "Task 10 done: UTMOS22 chosen; MOS cannot judge emotion, emotion2vec does that part."
+  "Task 10 done: UTMOS22 chosen; MOS cannot judge emotion, emotion2vec does that part.",
+  "12-16: Sajib asked to ship the skill work to main; shipped dev head c32425e -> main f0f6867 (render-free parts only: skills, list_toolbox small parts, preflight, card, ear_naturalness)."
  ],
- "next": "Task 11: scripts/ear_report.py joins ear_levels + ear_onsets + ear_emotion + ear_naturalness (read their APIs by repo_outline first). Each check prints measured accuracy, UNSURE below 0.9. Unit test numpy-only for the join/format part. Decide analyze_media wiring (budget.test). No ship.",
+ "next": "Verify skills live (list_toolbox skills shows think-first etc. after connector refresh), then Task 11: scripts/ear_report.py joining ear_levels, ear_onsets, ear_emotion, ear_naturalness.",
  "last_sha": "c32425e8cb4bfcfd954181bc21dbd227bfd24cff",
  "log": [
   "12-16T10:57 Plan written: FINAL_PLAN.md (09fed15) + WAITING.md note; engine-sounds paused",
@@ -222,7 +223,8 @@
   "12-16T13:15 123f5b8 WIP ear_naturalness.py + test; run job 2f49606823cf4082ac04039bb760d5e4 started",
   "12-16T13:17 auto: commit c32425e to dev: engine-final task 10: naturalness ear measured (UTMOS22 MOS), log",
   "12-16T13:17 c32425e task 10 done",
-  "12-16T13:19 auto: ship dev -> main f0f6867"
+  "12-16T13:19 auto: ship dev -> main f0f6867",
+  "12-16T13:19 Shipped f0f6867. Next agent: verify skills live via list_toolbox skills."
  ],
  "notes": [
   "PINNED COMMAND: 'continue project mcp (check skill)' = project_resume, list_toolbox topic skills (+ dev skills think-first, agent-efficiency, weak-points-guard in cloudflare/skills.ts), follow NEXT, work non-stop",
