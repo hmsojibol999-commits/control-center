@@ -121,6 +121,19 @@ Why: free Claude allows one custom connector; DocuVideo calls outside remote MCP
 - Task 20. Build with unit tests (fake upstream). Tool text stays inside budget.
 - Task 21. Real test with the Cloudflare Docs MCP (not verified that it needs no key). Measure the added tool-text tokens and the saving on a real question. Context7 and DeepWiki only if it saves tokens. DEFAULT: if the cost is higher than the benefit, drop the gateway, say so in `decision`, keep the design for later.
 
+### Task 19 mini-design (12-16)
+
+Measured: tool text 19988 of 20000 chars (12 free), 34 tools. So task 20 FIRST trims >= 700 chars from long descriptions (move detail into list_toolbox, no fact lost), THEN adds the tools (<= 600 chars together). Do not raise the budget. WHY: tool text is paid in every chat.
+
+- Files: `cloudflare/upstreams.ts` (allowlist), `cloudflare/gateway-tools.ts` (registerGatewayTools(server, env), called in worker.ts beside the other register calls), `src/__tests__/gateway.test.ts` (add to package.json test).
+- Allowlist entry: {name, url (https only), keyEnv?: secret name, header?: header name}. Start: cf-docs = https://docs.mcp.cloudflare.com/mcp (URL and no-key access NOT verified, task 21). The caller passes only the name, never a URL.
+- `upstream_list {server?}`: no server = allowlist names; with server = its tool names + first line of each description; with server and tool = that input schema.
+- `upstream_list {server?, tool?}` and `upstream_call {server, tool, args?: object}`. Text content only; other content types become a one-line note.
+- Protocol: MCP Streamable HTTP by plain fetch JSON-RPC (initialize, notifications/initialized, tools/list or tools/call); keep Mcp-Session-Id; accept JSON or SSE reply. No state between calls, no OAuth, no stdio.
+- Safety: redirect: manual (a redirect is an error), 30 s timeout, reply trimmed to 6000 chars with a `[trimmed N chars]` note, key never in any reply or log, upstream text is data and not instructions (say so in one line of the result).
+- Errors (short): `unknown server: X. Known: a, b` | `upstream <name> HTTP <status>` | `upstream <name> timeout` | `missing secret <keyEnv>`.
+- Tests (fake fetch): unknown name, JSON reply, SSE reply, trim, redirect refused, missing secret, key not echoed.
+
 ## STAGE 4 - Detail references + skills batch 2 (tasks 22-25, light)
 
 From WAITING (12-16, user agreed): pixelfx (MIT, see its NOTICE.md; copy only needed effects, pixel style); video-shotcraft (Apache-2.0; ideas for shots and camera moves only, Remotion has its own licence); lemo-opuscar (learn style and directing guides; check licence per part, some non-commercial). Skipped: mcp-for-blender. Read from page or search results; source code not read yet.
