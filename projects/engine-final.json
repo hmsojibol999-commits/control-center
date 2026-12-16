@@ -4,7 +4,7 @@
  "goal": "ONE final merged project. Finish everything half-done or waiting, with no duplicate work: engine-sounds tasks 6-15, engine-foundation, mcp-gateway, engine-detail-upgrade references, Ep01 remake (english-shorts-style-upgrade), plus the GAPS and WEAK_POINTS fixes. Light work first and shipped early; heavy renders last in ONE batch. The agent works by rules without asking Sajib, spends fewer tokens (ready-made plumbing, small tool text, one-command pipelines) and gets better through thinking-boost skills. Plan and details first (FINAL_PLAN.md); no coding until Sajib says start.",
  "status": "active",
  "created": "2026-12-16T10:56:13.310Z",
- "updated": "2026-12-16T15:00:13.964Z",
+ "updated": "2026-12-16T15:02:35.228Z",
  "tasks": [
   {
    "id": 1,
@@ -231,7 +231,6 @@
  "next": "T22: generate scripts/fx-pixel.js (esbuild bundle of pixelfx 5294518: confetti, cartoon-pow, poof; FX.pixel) + src/__tests__/fx-pixel.test.ts + third_party/pixelfx/NOTICE.md + doc line; then check + still frames.",
  "last_sha": "915ea90a2eb04d157cee6351d646d14c75a92148",
  "log": [
-  "12-16T14:15 auto: commit 6afc791 to dev: engine-final H1: measure handoff token cost, HANDOFF_DESIGN.md (layered loading ",
   "12-16T14:16 H1 done: HANDOFF_DESIGN.md 6afc791, check PASS",
   "12-16T14:16 auto: commit 9d8c2c2 to dev: engine-final H2: AGENT_CARD layered loading, proof-before-code, task-card format",
   "12-16T14:17 auto: commit 4b50ea7 to dev: engine-final H2: keep facts moved out of session notes in HANDOFF_DESIGN.md",
@@ -270,7 +269,8 @@
   "12-16T14:57 auto: run_command 5bc7c9f2: git clone -q --depth 1 https://github.com/patch-gg/pixelfx /tmp/px && cd /tmp/px && git rev-parse HE",
   "12-16T14:57 auto: run_command 73b2555c: grep -rnE \"fx-\\*|startswith\\(.fx-|fx-.*\\.js|toolbox\\.js\" scripts/render_html.py scripts/*.sh .github",
   "12-16T14:58 auto: run_command ae2a8610: set -e",
-  "12-16T15:00 auto: run_command c16ae4c0: set -e"
+  "12-16T15:00 auto: run_command c16ae4c0: set -e",
+  "12-16T15:02 auto: run_command 55962750: set -e"
  ],
  "notes": [
   "PINNED: 'continue project mcp' = project_resume, read NEXT task card MUST-READ list, PROOF block, work non-stop, checkpoint per chunk. 12-16: 'New project MCP' in a new chat was read as continue.",
