@@ -5,6 +5,7 @@
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { WORK_BRANCH, assertWritable, shortBranch } from "../src/guard.js";
+import { runTimes, type JobT } from "../src/run-times.js";
 
 export interface RepoEnv {
   GH_TOKEN: string;
@@ -174,7 +175,7 @@ function patchSummary(files: Array<{ filename: string; status: string; additions
   return parts.join("\n\n");
 }
 
-type Run = { id: number; name?: string; display_title?: string; status: string; conclusion: string | null; html_url: string; created_at: string; head_branch?: string };
+type Run = { id: number; name?: string; display_title?: string; status: string; conclusion: string | null; html_url: string; created_at: string; run_started_at?: string | null; updated_at?: string | null; head_branch?: string };
 
 export async function findExecRun(env: RepoEnv, jobId: string): Promise<Run | null> {
   const data = await ghJson<{ workflow_runs?: Run[] }>(env, `/actions/workflows/${EXEC_WORKFLOW}/runs?event=workflow_dispatch&per_page=50`);
@@ -594,11 +595,12 @@ export function registerRepoTools(server: McpServer, env: RepoEnv, onEvent?: (te
       if (rerun) { await gh(env, `/actions/runs/${id}/rerun-failed-jobs`, { method: "POST" }); return ok(`Re-run requested for ${id}`); }
       const r = await ghJson<Run>(env, `/actions/runs/${id}`);
       if (r.status !== "completed") {
-        const { jobs } = await ghJson<{ jobs: Array<{ name: string; status: string; steps?: Array<{ name: string; status: string; conclusion: string | null }> }> }>(env, `/actions/runs/${id}/jobs?per_page=30`);
+        const { jobs } = await ghJson<{ jobs: Array<JobT & { status: string; steps?: Array<{ name: string; status: string; conclusion: string | null; started_at?: string | null; completed_at?: string | null }> }> }>(env, `/actions/runs/${id}/jobs?per_page=30`);
         const mark = (s: { status: string; conclusion: string | null }) => (s.status === "completed" ? (s.conclusion === "success" ? "done" : s.conclusion ?? "done") : s.status === "in_progress" ? "RUNNING" : "waiting");
-        return ok(`${r.name}: ${r.status} (${r.head_branch ?? ""}) started ${r.created_at.slice(5, 16)}\n${jobs.map((j) => `## ${j.name} ${j.status}\n${(j.steps ?? []).map((s) => `${mark(s)}: ${s.name}`).join("\n")}`).join("\n")}`);
+        return ok(`${r.name}: ${r.status} (${r.head_branch ?? ""}) started ${r.created_at.slice(5, 16)}\n${runTimes(r, jobs)}\n${jobs.map((j) => `## ${j.name} ${j.status}\n${(j.steps ?? []).map((s) => `${mark(s)}: ${s.name}`).join("\n")}`).join("\n")}`);
       }
-      return ok(`${r.name}: ${r.status}/${r.conclusion ?? "-"} (${r.head_branch ?? ""})\n${await jobLogs(env, id, lines)}`);
+      const times = await ghJson<{ jobs: JobT[] }>(env, `/actions/runs/${id}/jobs?per_page=30`).then((d) => runTimes(r, d.jobs), () => "");
+      return ok(`${r.name}: ${r.status}/${r.conclusion ?? "-"} (${r.head_branch ?? ""})\n${times ? `${times}\n` : ""}${await jobLogs(env, id, lines)}`);
     } catch (e) { return fail(e); }
   });
 }
