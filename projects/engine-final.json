@@ -4,12 +4,12 @@
  "goal": "ONE final merged project. Finish everything half-done or waiting, with no duplicate work: engine-sounds tasks 6-15, engine-foundation, mcp-gateway, engine-detail-upgrade references, Ep01 remake (english-shorts-style-upgrade), plus the GAPS and WEAK_POINTS fixes. Light work first and shipped early; heavy renders last in ONE batch. The agent works by rules without asking Sajib, spends fewer tokens (ready-made plumbing, small tool text, one-command pipelines) and gets better through thinking-boost skills. Plan and details first (FINAL_PLAN.md); no coding until Sajib says start.",
  "status": "active",
  "created": "2026-12-16T10:56:13.310Z",
- "updated": "2026-12-16T12:56:58.913Z",
+ "updated": "2026-12-16T12:57:48.739Z",
  "tasks": [
   {
    "id": 1,
    "title": "S0 Recover: checkpoint WAITING commits; get Chatterbox result (job 71f8530e, log lives ~1 h; else read ENGINE_SOUNDS_LOG.md, rerun once if numbers missing)",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 2,
@@ -19,17 +19,17 @@
   {
    "id": 3,
    "title": "S1 AGENT_CARD.md (<=40 lines): top rules, weak-point guards, tool names, ship rule; RULES/INSTRUCTIONS point to it instead of 7 files; budget.test green",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 4,
    "title": "S1 scripts/preflight.py: py_compile changed .py, bash -n .sh, test file listed in package.json, 32-hex job id; prove on planted faults; run before each commit",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": 5,
    "title": "S1 CI: add a Python tests job (numpy-only test_*.py list); fix or label the lottie box test failing on main; CI stays green",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": 6,
@@ -44,7 +44,7 @@
   {
    "id": 8,
    "title": "S1 Skills batch 1 in list_toolbox: think-first, agent-efficiency, weak-points-guard (short each); budget + check PASS",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": 9,
@@ -185,10 +185,11 @@
  "decisions": [
   "Start-load design (extends task 3): project_resume also shows AGENT_CARD.md (rules, guards, powers, CAPABILITIES index) + skill names auto-built from SKILLS. Skill bodies and details load on demand. Card <=2600 chars.",
   "12-16 18:38 (Dhaka): Sajib said start. Work begins at Stage 0.",
-  "12-16 18:52: Sajib repeated: ALL slow renders, tests and voice jobs go last (Stage 6), even inside earlier stages."
+  "12-16 18:52: Sajib repeated: ALL slow renders, tests and voice jobs go last (Stage 6), even inside earlier stages.",
+  "Task 5: CI Python job already existed; added test_preflight. Task 8 skills were already in 4eac472. Lottie fix per TESTING.md (2c67d2a), not re-run."
  ],
- "next": "Light work only: task 3 rest (cloudflare/project-tools.ts). Read job 6e7961cf932f4a4ebe2c675a2d8ce436 if its log is still there; else defer to Stage 6.",
- "last_sha": "3969aa0fec25398bd83209603badc37bc7bc3e53",
+ "next": "Task 6: cloudflare/worker.ts list_toolbox default -> small index + parts; measure size before/after. Then 7 (CAPABILITIES index), 9 (ship #1).",
+ "last_sha": "532a57b41da2fc2bf8635f50146d576fae6f6a57",
  "log": [
   "12-16T10:57 Plan written: FINAL_PLAN.md (09fed15) + WAITING.md note; engine-sounds paused",
   "12-16T12:15 auto: commit 4eac472 to dev: skills: add think-first, agent-efficiency, weak-points-guard, debug-verify, scri",
@@ -223,5 +224,5 @@
   "Approval prompts can time out: Sajib approves when he is there"
  ],
  "plan": "Full details: FINAL_PLAN.md on dev. A new agent reads ONLY the stage in NEXT (repo_search '^## STAGE', then repo_read that range), not the whole file.\n\nMODE (Sajib 12-16): no questions. If a choice is open, take the default in FINAL_PLAN.md, write it in decisions, go on. Stop only for: money/credit card, deleting user data, public links, GPU/Kaggle/paid service. 'continue project mcp' = project_resume, follow NEXT, non-stop. Ship is NON-blocking: ask one short line, keep working. No duplicates: before a task repo_search its name and CAPABILITIES A; tested there = skip.\n\nORDER: LIGHT first, HEAVY last. LIGHT = unit tests, check, audio-only run_command, stills/preview of about 2 min or less. HEAVY = sharded render, full videos, long voice jobs (Chatterbox 20+ min): only in stage 6, ONE batch; each video = render + analyze_media + sheet + scan in ONE command. Long job: checkpoint, start once, no polling.\n\nSHIPS: #1 after stage 1; #2 after stage 4 (gateway, skills, pixelfx); #3 at the end. Render-touching code (mix, voice fallback, render report, release check) lands on dev behind an OFF-by-default flag, so #1 and #2 stay safe; proof in stage 6; default flipped and shipped in #3. Last commit before a ship via repo_commit (run_command pushes do not start CI).\n\nSTAGES\nS0 Recover: checkpoint, Chatterbox result (job 71f8530e, log lives about 1 h), verify skills-addition + capcut-upgrade.\nS1 Foundation (render-free): AGENT_CARD.md, preflight.py, Python tests in CI, small list_toolbox parts, CAPABILITIES index, skills batch 1. Ship #1.\nS2 Sounds (engine-sounds 6-15 + foundation 1,2,4; English only, CPU only): naturalness ear, one ear report, English voice pick, Chatterbox fallback, render report + media check, mix chain, styles, voice-length gap, music/sfx. Audio-only tests.\nS3 mcp-gateway: 2 tools, allowlist, trimmed replies, measure token cost; keep only if it saves tokens.\nS4 Detail references + skills batch 2: pixelfx effects (MIT), shot/camera/style skills from video-shotcraft and lemo-opuscar in own words. Ship #2.\nS5 Gaps that hurt the batch: run duration, analyze on drafts, VOICE page test.\nS6 HEAVY batch: Ep01 remake, A/B sound pack, live proof of render-touching code.\nS7 Finish: docs true, check, ship #3, report.\n\nTOKEN ARCHITECTURE: (1) session start = project_resume + AGENT_CARD.md only; other docs by search/range. (2) No new tool unless it replaces 2+ calls; tool text inside budget.test; long text in list_toolbox. (3) Ready-made PLUMBING in the engine (word times, caption safe area, sfx timing, mix, QC, report); creative look stays free (earlier decision: no template builder). (4) One-command pipelines, batch repo_read (10 files), repo_commit check:true, line ranges not whole files. (5) Short tool replies: summary + ids, grep for detail. (6) NEXT names exact file + step.\n\nSKILLS: thinking-boost skills in list_toolbox: think-first, agent-efficiency, weak-points-guard, then voice/sound/video direction. Growth loop: when a task shows a skill would help, add it in that commit (short).\n\nWEAK POINTS become guards: preflight (py_compile, bash -n, test listed in package.json, 32-hex job id), baseline before pass rule, import check first (set -e), exact old text before edit, render + checks in ONE command, canvas size set.\n\nDONE, DO NOT REDO: engine-polish, emotion-and-range (characters, world, camera, mood music, sfx, grades, QC), capcut powers, media-io, live-preview, engine-sounds 1-5. DROPPED: Kaggle GPU rendering. POSTPONED: Bangla voice (do not bring it up), own-voice training.\n\nNEEDS SAJIB (not blocking): listen to A/B, ship yes, connector refresh, real phone clips (capcut pending tests), optional Cloudflare API token.",
- "report": "Done: status active; task 2 (skills-addition 10/12; capcut no state file, docs say 19/19, phone tests pending); AGENT_CARD.md + RULES pointer + WAITING notes (55372b3, docs only). Running: task 1 Chatterbox job 6e7961cf932f4a4ebe2c675a2d8ce436. Left: task 3 INSTRUCTIONS/resume code, tasks 4-35. Seen: skills.ts already has think-first, weak-points-guard (commit 4eac472): check task 8 before redoing. Not verified: CI of 55372b3, job result."
+ "report": "Done 6/35 (tasks 1,2,3,4,5,8), dev only, not shipped. check PASS on 532a57b locally; preflight test PASS (job 0f4e41e9). Chatterbox: 27 lines, 26 neutral + 1 sad per emotion2vec (not judged by ear). Not verified: CI result of 532a57b; new resume/INSTRUCTIONS live (needs ship + refresh). Left: 6,7,9-35."
 }
