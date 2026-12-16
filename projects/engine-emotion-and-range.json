@@ -4,7 +4,7 @@
  "goal": "Make the engine able to build ANY kind of video (story, kids, motivational, comedy, explainer, ad, news, English lessons) from just a script plus Claude's brain, with real emotion so the video does not feel robotic. Limit: no direct AI video generation like Sora/Kling; everything else possible. Claude reads the script, decides mood per line (happy, sad, cry, fear, anger, love, humor, suspense) and adds the small details itself.",
  "status": "active",
  "created": "2026-12-15T13:07:17.916Z",
- "updated": "2026-12-16T03:30:43.456Z",
+ "updated": "2026-12-16T03:31:13.871Z",
  "tasks": [
   {
    "id": 1,
@@ -194,12 +194,12 @@
   {
    "id": 38,
    "title": "Asset manifest: per-scene needs, source, licence, attribution, hash, duplicate/broken check, procedural fallback; reuse existing providers",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 39,
    "title": "Video QC: black/frozen frames, text overflow, safe-area, missing assets, contact sheet + QC report (extend render scan + analyze_media)",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 40,
@@ -243,7 +243,6 @@
   }
  ],
  "decisions": [
-  "2026-12-15: Sajib wants non-stop work, no questions; new agent continues after limit. Only ship and final render need his yes.",
   "Task 22 audit (60779fc PROMPT_MAP.md): toolbox.js already has ~60 FX (effects, 3D draw3, charts, camera) and ~125 sfx. So tasks 31, 34, 36 = test existing + fill gaps only, NOT rebuild.",
   "Task 10 done: FX.world (8098009, ac84488), skill 'world' (SKILL_COUNT now 14), CAPABILITIES A11 (5c4c671), preview 2dea15bb by eye small size.",
   "Task 11 done: FX.cam preview 7316f32f by eye small size; thin bottom edge line at 7.0 s unsure, noted in A12.",
@@ -272,12 +271,12 @@
   "Task 35 done: FX.words (scripts/fx-words.js, 5 unit tests, 121 tests pass) verified with a real Chatterbox take (preview cca5d4ea: caption + NEVER flash at word start 0.97 s). Sync with audio by ear not verified. Doc be245bd.",
   "Task 36 done: 6 new code-made sounds (slide_whistle sad_trombone bonk slap birds traffic) in sfx_library.py, SFX_NAMES, doc line, test_sfx_comedy.py ALL PASS (properties only, by ear NOT verified), cf2e907. Existing set already had whoosh pop click riser impact success fail.",
   "Task 37: no new music-over-voice or A/V sync code; existing sound tags + UNSURE words cover music over words; A/V sync not measurable, not verified.",
-  "Task 37 done d4cba33: volume_jump added; clipping/silence/lufs existed; music-over-voice = existing UNSURE words line; A/V sync not built (no reference)."
+  "Task 37 done d4cba33: volume_jump added; clipping/silence/lufs existed; music-over-voice = existing UNSURE words line; A/V sync not built (no reference).",
+  "Task 38 done bbfa35d: scripts/asset_manifest.py is a planning/QC checker (licence, dup, https, fallback, hash); no download or broken-link HEAD check built (offline only). Doc line goes in task 46."
  ],
- "next": "Task 38 asset manifest: repo_search for existing asset providers (find_asset, cloudflare/asset-tool.ts, render_html assets) first; add a small scripts/asset_manifest.py (source, licence, hash, dup/broken check, procedural fallback) + unit test; commit each file at once.",
- "last_sha": "d4cba33f72808e04a01b1651496797fc378e3bd3",
+ "next": "Task 39 video QC: repo_search ref dev in scripts/render_html.py and analyze_media.py for black/frozen/blurry/contact sheet (they exist: black, frozen, blurry in analyze_media); add only text overflow + safe-area check + QC report; unit test.",
+ "last_sha": "bbfa35d385e04ca59369af9f65d09734460837c2",
  "log": [
-  "12-15T19:22 task 32 done ea23883",
   "12-16T02:55 task 33 doing: no existing checker found (searched); fonts per Dockerfile",
   "12-16T02:55 auto: commit a9781e0 to dev: task 33 step 1: scripts/design_check.py (tokens, contrast, safe area, variety) +",
   "12-16T02:56 auto: run_command 2cf743f2: python scripts/test_design_check.py 2>&1 | grep -v '^PASS' ; python scripts/design_check.py contrast",
@@ -316,7 +315,8 @@
   "12-16T03:25 auto: render_html job 0a2a720622344aa4be7a315c4d4d3d79",
   "12-16T03:29 task 37 done; 38 doing",
   "12-16T03:30 auto: commit bbfa35d to dev: task 38 step 1: scripts/asset_manifest.py (licence/dup/https/fallback/hash check",
-  "12-16T03:30 auto: run_command c9745cff: python scripts/test_asset_manifest.py"
+  "12-16T03:30 auto: run_command c9745cff: python scripts/test_asset_manifest.py",
+  "12-16T03:31 test_asset_manifest ALL PASS (16 checks)"
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest, no filler",
