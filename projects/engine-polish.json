@@ -4,7 +4,7 @@
  "goal": "Polish and fully test everything built in engine-emotion-and-range (tasks 1-47) on dev, fix all real bugs, then ship ONCE. Long renders last.",
  "status": "active",
  "created": "2026-12-16T04:30:43.571Z",
- "updated": "2026-12-16T05:21:04.700Z",
+ "updated": "2026-12-16T05:22:12.400Z",
  "tasks": [
   {
    "id": 1,
@@ -141,7 +141,8 @@
   "12-16T05:18 auto: run_command 6c47d8c3: cd scripts",
   "12-16T05:19 auto: commit 1cf5710 to dev: QC tools: storyboard refuses NaN/inf and no longer crashes on list id/mood/music",
   "12-16T05:19 auto: run_command 28f595ba: cd scripts",
-  "12-16T05:21 Verified: commit 1cf5710 on dev, CI green (Typecheck+test, Python tests). Task 10 in progress."
+  "12-16T05:21 Verified: commit 1cf5710 on dev, CI green (Typecheck+test, Python tests). Task 10 in progress.",
+  "12-16T05:22 auto: run_command 39eabc29: cd scripts && ls test_*.py | head -50 && for t in test_layout_scan.py test_script_check.py test_asse"
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest",
