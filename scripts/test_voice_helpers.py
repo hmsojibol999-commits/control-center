@@ -53,4 +53,35 @@ assert cb.tempo_filters(0.84) == "atempo=0.8400"
 assert cb.tempo_filters(0.3).count("atempo") == 2 and cb.tempo_filters(3.0).count("atempo") == 2
 sad = cb.settings("sad")
 assert sad[2] < 1.0 < cb.settings("excited")[2]
+calls = []
+logs = []
+
+
+def flaky(jobs, log=print):
+    calls.append(1)
+    if len(calls) < 2:
+        raise RuntimeError("boom")
+    return [["w"]], ["ok"]
+
+
+def broken(jobs, log=print):
+    raise ValueError("dead")
+
+
+def fine(jobs, log=print):
+    calls.append(2)
+    return [["x"]], []
+
+
+one = [("t", "hook", 0, "p.wav")]
+w, n, e = cb.synthesize_safe(one, log=logs.append, synth=flaky)
+assert e is None and w == [["w"]] and n == ["ok"] and len(calls) == 2 and "try 1 of 2" in logs[0], (w, n, e, calls, logs)
+calls.clear()
+w, n, e = cb.synthesize_safe(one, log=logs.append, synth=fine)
+assert e is None and w == [["x"]] and calls == [2]
+logs.clear()
+w, n, e = cb.synthesize_safe(one, log=logs.append, synth=broken)
+assert w is None and n == [] and isinstance(e, ValueError) and len(logs) == 2, (w, n, e, logs)
+note = cb.fallback_note(e, 3)
+assert note.startswith("FALLBACK") and "ValueError" in note and "3 line" in note and "edge" in note
 print("voice helpers OK", sorted(values))

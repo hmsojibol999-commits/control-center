@@ -121,9 +121,12 @@ def stage_voice(k):
         jobs = []
         for i in cb_lines:
             jobs.append((*chatterbox_job(cb, spec, i), folder / "voice" / f"voice{i:03d}.wav"))
-        words, notes = cb.synthesize(jobs, log=lambda m: print(m, flush=True))
-        for i, job, w in zip(cb_lines, jobs, words):
-            meta[str(i)] = {"kind": "cb", "path": f"voice/voice{i:03d}.wav", "words": w}
+        words, notes, error = cb.synthesize_safe(jobs, log=lambda m: print(m, flush=True))
+        if error is not None:  # these lines stay out of meta: the edge loop below speaks them
+            notes = [cb.fallback_note(error, len(cb_lines))]
+        else:
+            for i, job, w in zip(cb_lines, jobs, words):
+                meta[str(i)] = {"kind": "cb", "path": f"voice/voice{i:03d}.wav", "words": w}
         fresh = folder / "vcache_new"  # lines made in this run, merged into the shared cache by the timeline job
         fresh.mkdir(exist_ok=True)
         for p in cache.iterdir():

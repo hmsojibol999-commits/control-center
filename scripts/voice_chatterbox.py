@@ -530,3 +530,23 @@ def synthesize(jobs, log=print):
             shutil.copyfile(path, cache / f"{key}.wav")
             (cache / f"{key}.json").write_text(json.dumps({"words": words}), encoding="utf-8")
     return results, notes
+
+
+def synthesize_safe(jobs, log=print, synth=None):
+    """synthesize() with one retry. Returns (words, notes, error). On success error is None.
+    After two failures it returns (None, [], last error) so the caller can use another voice."""
+    synth = synth or synthesize
+    error = None
+    for attempt in (1, 2):
+        try:
+            words, notes = synth(jobs, log=log)
+            return words, notes, None
+        except Exception as e:
+            error = e
+            log(f"Chatterbox failed (try {attempt} of 2): {type(e).__name__}: {str(e)[:200]}")
+    return None, [], error
+
+
+def fallback_note(error, count):
+    """The one visible report line when Chatterbox failed twice."""
+    return f"FALLBACK: Chatterbox failed twice ({type(error).__name__}); {count} line(s) spoken with the edge voice instead"
