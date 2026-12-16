@@ -1,0 +1,113 @@
+{
+ "slug": "engine-polish",
+ "name": "engine-polish",
+ "goal": "Polish and fully test everything built in engine-emotion-and-range (tasks 1-47) on dev, fix all real bugs, then ship ONCE. Long renders last.",
+ "status": "planning",
+ "created": "2026-12-16T04:30:43.571Z",
+ "updated": "2026-12-16T04:30:43.571Z",
+ "tasks": [
+  {
+   "id": 1,
+   "title": "Audit tests: list all test files, confirm each is in package.json test, count before/after",
+   "status": "todo"
+  },
+  {
+   "id": 2,
+   "title": "Run all python tests and shell tests; fix failures (test_capcut rembg, lottie box, others)",
+   "status": "todo"
+  },
+  {
+   "id": 3,
+   "title": "Add python tests to CI if cheap",
+   "status": "todo"
+  },
+  {
+   "id": 4,
+   "title": "Short render: voice emotion lines + analyze_media (flatness, pitch, pace)",
+   "status": "todo"
+  },
+  {
+   "id": 5,
+   "title": "Short render: characters, expressions, lip sync + frame check",
+   "status": "todo"
+  },
+  {
+   "id": 6,
+   "title": "Short render: world/environments, weather, camera moves + motion scan",
+   "status": "todo"
+  },
+  {
+   "id": 7,
+   "title": "Short render: typography, motion, diagram, effects, transitions parts",
+   "status": "todo"
+  },
+  {
+   "id": 8,
+   "title": "Short render: Three.js 3D part",
+   "status": "todo"
+  },
+  {
+   "id": 9,
+   "title": "Short render: music, ducking, ambience, sfx + audio QC (clipping, silence, jumps)",
+   "status": "todo"
+  },
+  {
+   "id": 10,
+   "title": "Test QC tools: layout_scan, script_check, asset_manifest, storyboard validator on good and bad inputs",
+   "status": "todo"
+  },
+  {
+   "id": 11,
+   "title": "Test job safety: duplicate guard, retry limit, fps/size fallback report",
+   "status": "todo"
+  },
+  {
+   "id": 12,
+   "title": "Fix all real bugs found, one commit each, with tests",
+   "status": "todo"
+  },
+  {
+   "id": 13,
+   "title": "Polish rough parts found (visual, audio, docs wording)",
+   "status": "todo"
+  },
+  {
+   "id": 14,
+   "title": "Backward compat: old examples render; 16:9 and 1:1 at 30/60 fps again",
+   "status": "todo"
+  },
+  {
+   "id": 15,
+   "title": "Docs: CAPABILITIES (tested lines only), GAPS, HANDOFF, TESTING.md",
+   "status": "todo"
+  },
+  {
+   "id": 16,
+   "title": "Final: check, code commit so CI runs, ask Sajib, ship ONCE",
+   "status": "todo"
+  },
+  {
+   "id": 17,
+   "title": "Old task 19: acceptance render 30 s emotional story + one other genre (only with Sajib's yes, LAST)",
+   "status": "todo"
+  },
+  {
+   "id": 18,
+   "title": "Old task 20: refresh connector, verify mood music/new sfx in real render after ship",
+   "status": "todo"
+  }
+ ],
+ "decisions": [],
+ "next": "Agree the plan with the user, then checkpoint status active",
+ "last_sha": "8b0244565d68618fb44b184b8bdf4c324de2853e",
+ "log": [],
+ "notes": [
+  "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest",
+  "Sajib: big project, so test well, polish, fix bugs, THEN merge to main",
+  "Do every 1-2 min test yourself; long renders last, with his yes",
+  "Starts from engine-emotion-and-range (45/47 done, tasks 19+20 moved here)",
+  "Work on dev only; ship once; ship needs a CI run (md-only commit gives none)",
+  "Wait for Sajib's yes before editing (plan stage)"
+ ],
+ "plan": "WHAT: test and polish the whole emotion/range upgrade before main. WHY: big project, 'ship' auto-deploys; many parts are NOT verified (sounds, A/V sync, lip sync, mood music, new sfx, duplicate guard, shell and *_live tests, python tests not run by CI). HOW: (1) Audit: list every test file, make sure package.json test lists all (WEAK_POINTS 12-16), run all python/shell tests, fix failures. (2) Short real renders (1-2 min each, run by me): one per new part (voice emotion, characters, world, camera, mood music, ducking, sfx, 3D, QC scans), then analyze_media on each; report only what is measured. (3) Fix bugs found, polish rough parts, one commit each, tests added. (4) Backward compat: old examples still render. (5) Docs true: CAPABILITIES (only tested lines), GAPS, HANDOFF. (6) Make CI cover python tests if cheap. (7) check + code commit so CI runs, then ship ONCE with Sajib's yes. (8) LAST: long renders (acceptance 30 s emotional story = old task 19, other genre) only when Sajib says. Rules: dev only, checkpoint per chunk, not verified stays not verified."
+}
