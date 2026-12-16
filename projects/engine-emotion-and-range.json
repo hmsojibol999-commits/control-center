@@ -4,7 +4,7 @@
  "goal": "Make the engine able to build ANY kind of video (story, kids, motivational, comedy, explainer, ad, news, English lessons) from just a script plus Claude's brain, with real emotion so the video does not feel robotic. Limit: no direct AI video generation like Sora/Kling; everything else possible. Claude reads the script, decides mood per line (happy, sad, cry, fear, anger, love, humor, suspense) and adds the small details itself.",
  "status": "active",
  "created": "2026-12-15T13:07:17.916Z",
- "updated": "2026-12-16T02:55:05.017Z",
+ "updated": "2026-12-16T02:55:52.183Z",
  "tasks": [
   {
    "id": 1,
@@ -277,7 +277,6 @@
  "next": "Task 33 files: scripts/design_check.py (tokens, contrast, safe, variety CLI+functions), scripts/test_design_check.py, doc line in toolbox-doc.ts, skill director line 7 pointer. Step 1 commit script+test, then doc, then check, mark done.",
  "last_sha": "ea23883cb901f377308a5af55838ab05b163ec23",
  "log": [
-  "12-15T18:17 auto: run_command 14874048: python - <<'EOF'",
   "12-15T18:17 auto: run_command 2b4b2bd4: python - <<'EOF'",
   "12-15T18:21 auto: run_command 3ca714b4: python - <<'EOF'",
   "12-15T18:22 auto: run_command 28df322d: python - <<'EOF'",
@@ -316,7 +315,8 @@
   "12-15T19:15 auto: commit 77f957f to dev: task 32 step 3: fx-cut header note (one cut at a time per element)",
   "12-15T19:21 auto: commit ea23883 to dev: task 32 step 4: director skill transitions line names FX.cut kinds (chooser)",
   "12-15T19:22 task 32 done ea23883",
-  "12-16T02:55 task 33 doing: no existing checker found (searched); fonts per Dockerfile"
+  "12-16T02:55 task 33 doing: no existing checker found (searched); fonts per Dockerfile",
+  "12-16T02:55 auto: commit a9781e0 to dev: task 33 step 1: scripts/design_check.py (tokens, contrast, safe area, variety) +"
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest, no filler",
