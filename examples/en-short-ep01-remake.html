@@ -95,7 +95,7 @@ sf(chipT, 'slide', 0.22); sf(chipT + 0.2, 'pop', 0.2);
 /* ================= SCENE 2: THE MISTAKE ================= */
 const s2 = mkScene(tS[1], tS[2]);
 const tFor = fw(3, 'for').start, tMany = fw(3, 'many').start, tLets = fw(3, "Let's").start, tAbout = fw(3, 'about').start, tInc = fw(4, 'incorrect').start;
-const lab2 = mk('div', 'position:absolute;left:0;top:190px;width:1080px;text-align:center', s2.cam);
+const lab2 = mk('div', 'position:absolute;left:0;top:205px;width:1080px;text-align:center', s2.cam);
 row(lab2, [['FOR', tFor], ['EXAMPLE', fw(3, 'example').start]], 'font:700 64px/1 ' + FS + ';letter-spacing:12px;color:' + C.amber);
 const pe = mk('div', FULL, s2.cam);
 const boyEl = mk('div', 'position:absolute;left:10px;top:800px;width:500px;height:760px', pe);
@@ -231,7 +231,7 @@ sf(tWe, 'slide', 0.22); sf(tMeet + 0.1, 'success', 0.2); sf(tPat, 'slide', 0.22)
 /* ================= SCENE 7: FOLLOW ================= */
 const s7 = mkScene(tS[6], tS[7]);
 const tFol = fw(14, 'follow').start, tFix = fw(14, 'fix').start, tToday = fw(14, 'today').start;
-const folRow = mk('div', 'position:absolute;left:0;top:190px;width:1080px;display:flex;justify-content:center;align-items:center;gap:28px', s7.cam);
+const folRow = mk('div', 'position:absolute;left:0;top:205px;width:1080px;display:flex;justify-content:center;align-items:center;gap:28px', s7.cam);
 const bell = mk('div', 'flex:none', folRow, FX.icon('bell', { size: 170, color: C.amber, stroke: 2.2 }));
 const folTx = mk('div', 'font:900 170px/1 ' + FS + ';color:' + C.amber + ';letter-spacing:-3px', folRow); wordSpan(folTx, 'FOLLOW', tFol, '');
 const moreRow = mk('div', 'position:absolute;left:0;top:420px;width:1080px;text-align:center', s7.cam);
