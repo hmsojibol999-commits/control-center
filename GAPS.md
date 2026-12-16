@@ -42,3 +42,4 @@ These lines are sure future projects. Claude's own weaknesses go to `WEAK_POINTS
 
 - 2026-12-15: Chatterbox (free model) has no laugh/sigh/breath (tags [laugh]/[sigh] are read as words or noise) and no Bangla; Bangla stays on edge voices (only rate/pitch/volume). Hurts: no crying/laughing voice, Bangla emotion is weak. Speakers are one voice pitch-shifted (not by ear judged).
 - 2026-12-16: Python tests are not run by CI (only unit tests in node), so a broken script is found late. rembg is not in the render image; lottie box test fails on main.
+- 2026-12-16: ship refused ('No CI result yet for dev') after a docs-only head commit (cbdc59b) because CI did not run on it; check PASS did not count and ci.yml has no workflow_dispatch. Hurts: needs an extra commit just to trigger CI before ship.
