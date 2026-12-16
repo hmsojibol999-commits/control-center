@@ -4,7 +4,7 @@
  "goal": "ONE final merged project. Finish everything half-done or waiting, with no duplicate work: engine-sounds tasks 6-15, engine-foundation, mcp-gateway, engine-detail-upgrade references, Ep01 remake (english-shorts-style-upgrade), plus the GAPS and WEAK_POINTS fixes. Light work first and shipped early; heavy renders last in ONE batch. The agent works by rules without asking Sajib, spends fewer tokens (ready-made plumbing, small tool text, one-command pipelines) and gets better through thinking-boost skills. Plan and details first (FINAL_PLAN.md); no coding until Sajib says start.",
  "status": "active",
  "created": "2026-12-16T10:56:13.310Z",
- "updated": "2026-12-16T17:00:24.981Z",
+ "updated": "2026-12-16T17:00:38.388Z",
  "tasks": [
   {
    "id": 1,
@@ -239,7 +239,6 @@
  "next": "T30 light: render_html preview:true of examples/en-short-ep01-remake.html, fix real layout warnings only. Then T33 docs (non-voice parts), then voice T15/T16, then ONE heavy batch (T31, T32, Ep01 full render), then T34/T35 ship.",
  "last_sha": "a8f120ec61e9a3d3d485fb81681f59dfc39f3135",
  "log": [
-  "12-16T15:35 auto: commit 7ddd78b to dev: engine-final T26: fix job type for typecheck",
   "12-16T15:36 auto: commit 0fffe12 to dev: engine-final T26: GAPS 12-13 and 12-15 marked done (not shipped)",
   "12-16T15:36 T26 done 7ddd78b, GAPS 0fffe12",
   "12-16T15:39 auto: commit 12fbb13 to dev: engine-final T27: option B, drafts are checked by the render's own summary+frame",
@@ -278,7 +277,8 @@
   "12-16T16:46 auto: render_html job 275698fb99b04738b146c3ff01bfd735 (preview)",
   "12-16T16:46 T30 preview job 275698fb99b04738b146c3ff01bfd735 queued (no top-level rate: fails); check_render, do not restart",
   "12-16T16:52 auto: render_html job afd370801b454ff988df1697bfc5be19 (preview)",
-  "12-16T17:00 auto: commit 0919770 to dev: engine-final T30: captions and titles inside 9:16 safe area; correction card app"
+  "12-16T17:00 auto: commit 0919770 to dev: engine-final T30: captions and titles inside 9:16 safe area; correction card app",
+  "12-16T17:00 auto: render_html job 67c0841350f04b228251d7cc890b58df (preview)"
  ],
  "notes": [
   "PINNED: 'continue project mcp' = project_resume, read NEXT must-read list, PROOF block, work non-stop, checkpoint per chunk.",
