@@ -6,6 +6,7 @@ Rule for agents: when you notice your OWN weakness during work (you guessed, for
 
 ## Lines
 
+- 2026-12-16: started a 20+ minute Chatterbox job without testing the script's imports on that runner (playwright missing). Next time: run a quick import check as the first step of a long command and stop on failure (set -e).
 - 2026-12-14: queried command_result with a made-up all-zero job id (returned a meaningless 'queued'). Next time: wait for run_command to return the real id before calling command_result.
 - 2026-12-13: wrote the old text of a tool description from memory in an edit; it did not match and the edit failed (nothing broke). Next time: copy exact old text from a fresh read before editing.
 - 2026-12-13: checkpointed after every tiny step; the user wants medium chunks (about 70% of one go), not tiny steps and not one huge block. Next time: checkpoint per meaningful chunk, and before long runs or when a limit may hit.

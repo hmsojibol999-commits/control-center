@@ -28,6 +28,10 @@ Mix is in scripts/render_html.py mux(): compressor + dynamic loudnorm over the w
   RAVDESS: https://zenodo.org/api/records/1188976/files/Audio_Speech_Actors_01-24.zip/content (send a user agent;
   CC BY-NC-SA, measuring only). About 7 minutes.
 
+## Task 11 step 1: Chatterbox
+- Job 480f8f882adb4e2cba5fe08adab9e912 FAILED: ModuleNotFoundError playwright (ear_testset imports render_html).
+  Fix: pip install playwright too. Rerun started after this note; its job id is in the project note.
+
 ## Plan from here (Sajib agreed 2026-12-16)
 1. Measure Chatterbox English lines. 2. Orpheus and Qwen3-TTS (licences to verify on model cards; Kaggle: ask).
 3. Sajib picks by ear. 4. Put the winner in, fix the mix. No more time on edge emotion settings.
