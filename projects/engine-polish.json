@@ -4,7 +4,7 @@
  "goal": "Polish and fully test everything built in engine-emotion-and-range (tasks 1-47) on dev, fix all real bugs, then ship ONCE. Long renders last.",
  "status": "active",
  "created": "2026-12-16T04:30:43.571Z",
- "updated": "2026-12-16T06:45:06.825Z",
+ "updated": "2026-12-16T06:49:29.114Z",
  "tasks": [
   {
    "id": 1,
@@ -107,7 +107,6 @@
  "next": "17b: full skit render via docker HTML_PAYLOAD=repo:examples/skit-test.json (Sajib yes first), then analyze, then 13, 16",
  "last_sha": "3d05ec76078eb1d5bd923aadff5fc200bf90a17a",
  "log": [
-  "12-16T05:24 auto: render_html job 12fdab75b7d441ed939048bbd2166522 (preview)",
   "12-16T05:24 auto: render_html job 6de53bfb2d5b403bb1947089218db57e (preview)",
   "12-16T05:24 auto: render_html job 07577975188648de9dc94284f4d8bc58 (preview)",
   "12-16T05:27 auto: render_html job aeb73fd1ba2e46ee954da653bfcd6619 (preview)",
@@ -146,7 +145,8 @@
   "12-16T06:40 17b skit preview OK (job 6d96a9b3), full render waits for Sajib yes",
   "12-16T06:42 Sajib: sounds work only after all other work is done",
   "12-16T06:44 Sajib yes: running 17b skit full render via run_command docker (out/video.mp4 on runner)",
-  "12-16T06:45 auto: run_command c0313279: set -x"
+  "12-16T06:45 auto: run_command c0313279: set -x",
+  "12-16T06:49 auto: run_command dbd2805f: IMG=ghcr.io/hmsojibol999-commits/docuvideo-render:dev"
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest",
