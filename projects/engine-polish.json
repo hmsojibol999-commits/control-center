@@ -4,7 +4,7 @@
  "goal": "Polish and fully test everything built in engine-emotion-and-range (tasks 1-47) on dev, fix all real bugs, then ship ONCE. Long renders last.",
  "status": "active",
  "created": "2026-12-16T04:30:43.571Z",
- "updated": "2026-12-16T07:11:23.406Z",
+ "updated": "2026-12-16T07:11:29.344Z",
  "tasks": [
   {
    "id": 1,
@@ -89,7 +89,7 @@
   {
    "id": 17,
    "title": "Old task 19: acceptance render 30 s emotional story + one other genre (only with Sajib's yes, LAST)",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 18,
@@ -104,10 +104,9 @@
   "Task 13 cannot be finished by me alone: what is left needs eyes and ears. Move on to render tasks 4 and 9.",
   "Sounds work is PAUSED by Sajib (whisper not quieter, sad vs angry pitch, by-ear checks, music level). Finish all other tasks first."
  ],
- "next": "17b: full skit render via docker HTML_PAYLOAD=repo:examples/skit-test.json (Sajib yes first), then analyze, then 13, 16",
- "last_sha": "3d05ec76078eb1d5bd923aadff5fc200bf90a17a",
+ "next": "Task 13 polish (non-sound), then 16 (check, CI, ask Sajib, ship once), 18, then SOUNDS last",
+ "last_sha": "49d643dcf62189a2c2292ea51bcbbe5de7ed1288",
  "log": [
-  "12-16T05:24 auto: render_html job 07577975188648de9dc94284f4d8bc58 (preview)",
   "12-16T05:27 auto: render_html job aeb73fd1ba2e46ee954da653bfcd6619 (preview)",
   "12-16T05:30 auto: render_html job fb002f2694b64154a1762d328b39cbe5 (preview)",
   "12-16T05:34 auto: render_html job b8b0aab7e83f493b881811b87edca5f8 (preview)",
@@ -146,7 +145,8 @@
   "12-16T06:44 Sajib yes: running 17b skit full render via run_command docker (out/video.mp4 on runner)",
   "12-16T06:45 auto: run_command c0313279: set -x",
   "12-16T06:49 auto: run_command dbd2805f: IMG=ghcr.io/hmsojibol999-commits/docuvideo-render:dev",
-  "12-16T07:11 auto: commit 49d643d to dev: remove accidentally committed render output (out/) from 879c3ca"
+  "12-16T07:11 auto: commit 49d643d to dev: remove accidentally committed render output (out/) from 879c3ca",
+  "12-16T07:11 17b skit full render done and measured; out/ files removed from dev (49d643d)"
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest",
@@ -161,5 +161,5 @@
   "17b skit preview done (job 6d96a9b3); full render waits for Sajib yes"
  ],
  "plan": "WHAT: test and polish the whole emotion/range upgrade before main. WHY: big project, 'ship' auto-deploys; many parts are NOT verified (sounds, A/V sync, lip sync, mood music, new sfx, duplicate guard, shell and *_live tests, python tests not run by CI). HOW: (1) Audit: list every test file, make sure package.json test lists all (WEAK_POINTS 12-16), run all python/shell tests, fix failures. (2) Short real renders (1-2 min each, run by me): one per new part (voice emotion, characters, world, camera, mood music, ducking, sfx, 3D, QC scans), then analyze_media on each; report only what is measured. (3) Fix bugs found, polish rough parts, one commit each, tests added. (4) Backward compat: old examples still render. (5) Docs true: CAPABILITIES (only tested lines), GAPS, HANDOFF. (6) Make CI cover python tests if cheap. (7) check + code commit so CI runs, then ship ONCE with Sajib's yes. (8) LAST: long renders (acceptance 30 s emotional story = old task 19, other genre) only when Sajib says. Rules: dev only, checkpoint per chunk, not verified stays not verified.",
- "report": "DONE 1-12,14,15 (4 and 9 with caveats). 17a story rendered local (job 2d9917c7): 30.00 s, 1080x1920, 30fps, -16.6 LUFS, TP -1.5, no freeze. 17b skit: preview job 6d96a9b3 (dev, no emotion styles/music, live enum limit): 26.00 s, 8 voice lines 0.80-23.49 s, 1080x1920 30fps, layout clean, no flash, no still>=3 s, camera push 21.6 s, fade 25.6 s (planned). By eye small stills: both characters, closet door tilt, word captions ok. NOT VERIFIED: full render, emotion voice, mood music funny, by ear, A/V sync, lip sync, door shake as motion, no punctuation in captions. LEFT: 17b full render, 13, 16, 18."
+ "report": "DONE 1-12,14,15,17 (4 and 9 with caveats). 17a story: 30.00 s, 1080x1920, 30fps, -16.6 LUFS, TP -1.5. 17b skit 'The closet' (examples/skit-test.*, local docker render, edge voice, music funny): 26.00 s, 780 frames, 1080x1920 30fps, -16.2 LUFS, LRA 3.7, TP -1.5, no freeze, black only 25.87-25.97 (planned fade). analyze_media tool WORKED on raw github url: 0 findings, 0 silences, whisper heard the script (misheard 'cleaned' as 'clean'), speed 125 wpm, music tags 13-14 s, 19-20 s, 22-25.9 s. Frame sheet by eye (small): both characters, closet door tilt, word captions in speaker colours, camera push, fade. NOT VERIFIED: by ear, A/V sync, lip sync vs voice, door shake as motion, no punctuation in captions, emotion styles audible. Mistake: run_command commit_message pushed out/ (879c3ca), removed in 49d643d. LEFT: 13, 16, 18, then sounds."
 }
