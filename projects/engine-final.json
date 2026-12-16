@@ -4,7 +4,7 @@
  "goal": "ONE final merged project. Finish everything half-done or waiting, with no duplicate work: engine-sounds tasks 6-15, engine-foundation, mcp-gateway, engine-detail-upgrade references, Ep01 remake (english-shorts-style-upgrade), plus the GAPS and WEAK_POINTS fixes. Light work first and shipped early; heavy renders last in ONE batch. The agent works by rules without asking Sajib, spends fewer tokens (ready-made plumbing, small tool text, one-command pipelines) and gets better through thinking-boost skills. Plan and details first (FINAL_PLAN.md); no coding until Sajib says start.",
  "status": "active",
  "created": "2026-12-16T10:56:13.310Z",
- "updated": "2026-12-16T16:44:14.245Z",
+ "updated": "2026-12-16T16:45:07.101Z",
  "tasks": [
   {
    "id": 1,
@@ -235,10 +235,9 @@
   "T18: sound_presets.py is standalone (presets, reverb, layer, onsets), not wired into render_html. WHY: render-touching code stays off until the heavy batch; numpy onsets keep CI numpy-only.",
   "T29: audio-only runs first, Ep01 full video last. WHY: audio tests are short and cheap; the long render starts once at the end so a limit cannot waste it."
  ],
- "next": "T30: read examples/en-short-ep01-remake.html (repo_search 'QUICK|EXAMPLE|FOLLOW|Let') to see if layout warnings at 2.3,6.9-11.5,11.5,16.0,43.5,52.7s are mid-animation (ok) or real y<192/y>1594; fix only real ones, commit, then preview again. TEST: render_html preview:true",
- "last_sha": "f731ea36f4713b36d895c59fa4ff002bbd9135ea",
+ "next": "T30: run render_html preview:true on examples/en-short-ep01-remake.html, re-check layout scan (8 warnings before: Are 2.3, EXAMPLE/FOR 6.9-11.5, But 11.5, Let's 16.0, QUICK 43.5, FOLLOW 52.7). Fix only real ones. Then heavy batch.",
+ "last_sha": "a8f120ec61e9a3d3d485fb81681f59dfc39f3135",
  "log": [
-  "12-16T15:29 auto: commit 9a99b9a to dev: engine-final T24: skills voice-direction, sound-direction, video-direction; engl",
   "12-16T15:30 T24 done 9a99b9a: 3 skills, check PASS, not shipped",
   "12-16T15:30 auto: commit 4172301 to dev: engine-final T17: line seed and pause wobble depend on shard/cache position; STA",
   "12-16T15:33 T26 start: files src/run-times.ts, src/__tests__/run-times.test.ts, cloudflare/repo-tools.ts, package.json",
@@ -277,18 +276,17 @@
   "12-16T16:34 auto: commit f731ea3 to dev: engine-final T30: move STOP! and QUICK TEST down into the safe area",
   "12-16T16:34 auto: render_html job d7e3cf4d39014739ac7ce8a1c2ba1ef9 (preview)",
   "12-16T16:41 T30 preview d7e3cf4d checked",
-  "12-16T16:44 auto: commit a8f120e to dev: engine-final T30: lab2 and folRow top 190 -> 205 (inside safe area y192)"
+  "12-16T16:44 auto: commit a8f120e to dev: engine-final T30: lab2 and folRow top 190 -> 205 (inside safe area y192)",
+  "12-16T16:45 T30: lab2 + folRow top 190->205 committed (verified in dev)"
  ],
  "notes": [
-  "PINNED: 'continue project mcp' = project_resume, read NEXT task card MUST-READ list, PROOF block, work non-stop, checkpoint per chunk. 12-16: 'New project MCP' in a new chat was read as continue.",
-  "Sajib: Bangla, short, simple, friendly, honest; never invent; 'not verified'/'unsure'. QUALITY never lower; keep Sonnet; no fact deleted, only loaded later",
-  "H1-H5 done; HANDOFF_DESIGN.md holds facts moved out of notes (licences, safe area, order, ship rule)",
-  "Limit can end any time: checkpoint before each task, commit each file at once, NEXT = exact file+step",
-  "Task 15 MIX_V2 committed d333464 (flag OFF); audio test job d94f60f0e1d04c97a21bffdc8129960d interrupted, NOT verified; rerun test only, do not redo code",
-  "No questions: take default, record decision. Stop only for money, deleting user data, public links, GPU/paid",
-  "Ship: none until all work complete (tasks 9/25 blocked); Bangla voice postponed (do not bring up)",
-  "T28 done: screenshot stub voice wired; not shipped; phone-file path stays in project later-upload-and-web-testing",
-  "T17 STABLE_SEED flag must go into task 32 workflow env"
+  "PINNED: 'continue project mcp' = project_resume, read NEXT must-read list, PROOF block, work non-stop, checkpoint per chunk.",
+  "Sajib: Bangla, short, simple, friendly, honest; never invent; 'not verified'/'unsure'. QUALITY never lower; no fact deleted.",
+  "12-16: Sajib asked about Kitten TTS as Chatterbox alternative. Answer: KittenTTS 2 is 1.7B with non-open weights license; keep Chatterbox; offer Kitten/Kokoro in T31 A/B only if Sajib says yes (not decided).",
+  "Task 15 MIX_V2 d333464 flag OFF; audio test job d94f60f0e1d04c97a21bffdc8129960d interrupted, NOT verified; rerun test only.",
+  "No questions: take default, record decision. Stop only for money, deleting user data, public links, GPU/paid.",
+  "Ship: none until all work complete (tasks 9/25 blocked); Bangla voice postponed.",
+  "T17 STABLE_SEED flag must go into task 32 workflow env."
  ],
  "plan": "engine-final: ONE final merged project (engine-sounds 6-15, foundation, mcp-gateway, detail refs, Ep01 remake, GAPS/WEAK_POINTS fixes). Full plan: FINAL_PLAN.md on dev; read ONLY the stage in NEXT (repo_search '^## STAGE'). Handoff design: HANDOFF_DESIGN.md (layers, proof-before-code, task card, facts moved from notes). Order: light first, HEAVY renders last in ONE batch; render-touching code OFF by default. Now: H1-H5 handoff/token work BEFORE engine code (tasks 36-40), then 15-35. Quality never lowered (Sajib).",
  "report": "Done 30/40. T30 preview d7e3cf4d (1080x1920, 54.98s, 15 voice lines) rendered. Seen in sheet: STOP/X bubble, 2 people, green tick, QUICK TEST layout look OK; STOP! now inside safe area. Layout scan: 35 findings, 8 listed 'outside safe area' (Are 2.3, EXAMPLE/FOR 6.9-11.5, But 11.5, Let's 16.0, QUICK 43.5, FOLLOW 52.7). NOT verified if real or mid-animation. 'TEST!' placeholder warning is probably word-by-word reveal (unsure). Flashes at 6.23, 31.89, 45.09, 50.22s. T15 audio, T16 ear, T18 live NOT verified. Ship tasks 9/25 blocked."
