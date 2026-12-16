@@ -4,7 +4,7 @@
  "goal": "Polish and fully test everything built in engine-emotion-and-range (tasks 1-47) on dev, fix all real bugs, then ship ONCE. Long renders last.",
  "status": "active",
  "created": "2026-12-16T04:30:43.571Z",
- "updated": "2026-12-16T04:48:39.763Z",
+ "updated": "2026-12-16T04:55:32.732Z",
  "tasks": [
   {
    "id": 1,
@@ -14,12 +14,12 @@
   {
    "id": 2,
    "title": "Run all python tests and shell tests; fix failures (test_capcut rembg, lottie box, others)",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 3,
    "title": "Add python tests to CI if cheap",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 4,
@@ -98,8 +98,8 @@
   }
  ],
  "decisions": [],
- "next": "Task 2: read result of run_command f77008e925844505bb875f223c25e582 (capcut, toolbox_libs, shell tests in render image); fix failures. Also fix GAPS line: CI skips run_command-pushed commits (repo_commit 921fe80 triggered CI, verified).",
- "last_sha": "921fe80bf3c270af4305e933bfe2360c18863aa8",
+ "next": "Task 3: add python-tests job to .github/workflows/ci.yml via repo_commit (pure tests: asset_manifest audio_qc design_check download_guard fill layout_scan mood_music script_check sfx_comedy sfx_emotion storyboard voice_helpers); watch CI. Then TESTING.md fix (-v /tmp/out:/out). Then task 4 renders.",
+ "last_sha": "2c67d2a67f1579cdaf189793953ba9be5a4fd54f",
  "log": [
   "12-16T04:31 Sajib said shuru 12-16; project active",
   "12-16T04:31 auto: run_command d69fe1b7: cd . ; echo \"== package.json test script\"; node -e \"const p=require('./package.json');console.log(p.",
@@ -120,12 +120,13 @@
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest",
-  "Sajib: big project, so test well, polish, fix bugs, THEN merge to main",
+  "Sajib: big project, test well, polish, fix bugs, THEN merge to main (no ship before polish done)",
   "Do every 1-2 min test yourself; long renders last, with his yes",
-  "Starts from engine-emotion-and-range (45/47 done, tasks 19+20 moved here)",
-  "Work on dev only; ship once; ship needs a CI run (md-only commit gives none)",
-  "Wait for Sajib's yes before editing (plan stage)"
+  "Project active (Sajib said shuru 12-16). Tasks 19+20 of engine-emotion-and-range moved to the end here",
+  "Work on dev only; ship once; make the LAST commit with repo_commit (run_command pushes do not start CI, ship needs a CI run)",
+  "Shell tests in render image need -v /tmp/out:/out (scripts write /out)",
+  "rembg test: pip install rembg[cpu] first (docstring of test_capcut.py)"
  ],
  "plan": "WHAT: test and polish the whole emotion/range upgrade before main. WHY: big project, 'ship' auto-deploys; many parts are NOT verified (sounds, A/V sync, lip sync, mood music, new sfx, duplicate guard, shell and *_live tests, python tests not run by CI). HOW: (1) Audit: list every test file, make sure package.json test lists all (WEAK_POINTS 12-16), run all python/shell tests, fix failures. (2) Short real renders (1-2 min each, run by me): one per new part (voice emotion, characters, world, camera, mood music, ducking, sfx, 3D, QC scans), then analyze_media on each; report only what is measured. (3) Fix bugs found, polish rough parts, one commit each, tests added. (4) Backward compat: old examples still render. (5) Docs true: CAPABILITIES (only tested lines), GAPS, HANDOFF. (6) Make CI cover python tests if cheap. (7) check + code commit so CI runs, then ship ONCE with Sajib's yes. (8) LAST: long renders (acceptance 30 s emotional story = old task 19, other genre) only when Sajib says. Rules: dev only, checkpoint per chunk, not verified stays not verified.",
- "report": "Task 1 done: all 25 node test files are in package.json test list (25/25). Python tests on bare runner: 14 PASS; capcut/fill need PIL, ffmpeg (render image); fill PASS with pillow. CI VERIFIED: commit via repo_commit (921fe80) triggered CI (success); commits pushed via run_command (cbdc59b, 8b02445) got no CI. NOT VERIFIED yet: shell tests, capcut, toolbox_libs, live tests."
+ "report": "Task 2 DONE and verified: node 25/25 listed; python 14 pass on bare runner; capcut 19/19 (with rembg installed, docstring way); toolbox_libs lottie now PASS after fx-lottie fix 2c67d2a (real bug: hold at end drew blank); 8 shell tests PASS in render image with /out mounted; test_words.sh stale call fixed 48ce88d. CI verified: repo_commit starts CI, run_command push does not. NOT VERIFIED: *_live.py tests, sounds/A-V/lip sync by ear."
 }
