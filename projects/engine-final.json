@@ -4,7 +4,7 @@
  "goal": "ONE final merged project. Finish everything half-done or waiting, with no duplicate work: engine-sounds tasks 6-15, engine-foundation, mcp-gateway, engine-detail-upgrade references, Ep01 remake (english-shorts-style-upgrade), plus the GAPS and WEAK_POINTS fixes. Light work first and shipped early; heavy renders last in ONE batch. The agent works by rules without asking Sajib, spends fewer tokens (ready-made plumbing, small tool text, one-command pipelines) and gets better through thinking-boost skills. Plan and details first (FINAL_PLAN.md); no coding until Sajib says start.",
  "status": "active",
  "created": "2026-12-16T10:56:13.310Z",
- "updated": "2026-12-16T14:29:34.179Z",
+ "updated": "2026-12-16T14:31:04.530Z",
  "tasks": [
   {
    "id": 1,
@@ -199,12 +199,12 @@
   {
    "id": 39,
    "title": "H4 Dedupe POWERS/CAPABILITIES/AGENT_CARD (no fact lost); decisions carry WHY; add TRAPS.md",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": 40,
    "title": "H5 Cold-start test in fresh chat: only 'continue project mcp'; agent must state files/skills read + NEXT before code; measure tokens",
-   "status": "todo"
+   "status": "doing"
   }
  ],
  "decisions": [
@@ -223,10 +223,11 @@
   "Task 14: flags REPORT_V2 / MEDIA_CHECK (env =1), OFF default. Check runs in final step (report.txt = release notes). Workflow env NOT wired yet: add to render-html-sharded.yml in task 32.",
   "Sajib 12-16: keep Sonnet, NO quality cut. Method: layered loading (L0 card, L1 task card with mandatory read-list, L2 full docs), skill digest+full, WHY in decisions, TRAPS.md, proof-before-code, cold-start test. Do H1-H5 before more engine code.",
   "Sajib 12-16 20:19: shipped dev 4b50ea7 -> main 10bc13b (CI passed, ship tool checked). Includes tasks 12-14 code, Task 15 MIX_V2 (flag OFF, identical output when OFF; audio before/after NOT verified), AGENT_CARD, HANDOFF_DESIGN. Skills-only Worker change not in this ship.",
-  "T38: digests in cloudflare/skill-digests.ts (23 long skills; 6 short served whole). skill:<n>=digest, :full=body. WHY: layered loading, no fact deleted; digest names what only :full holds. Not shipped: needs ship + connector refresh."
+  "T38: digests in cloudflare/skill-digests.ts (23 long skills; 6 short served whole). skill:<n>=digest, :full=body. WHY: layered loading, no fact deleted; digest names what only :full holds. Not shipped: needs ship + connector refresh.",
+  "T39 done 6531e11: TRAPS.md added, POWERS repeats point to AGENT_CARD (card 34 lines, POWERS 2358 chars, check PASS). WHY: one home per fact, no fact deleted, card <=40 lines, POWERS <2600."
  ],
- "next": "T39 (H4): dedupe POWERS/CAPABILITIES/AGENT_CARD, no fact lost. READ: AGENT_CARD, POWERS, CAPABILITIES INDEX, HANDOFF_DESIGN. DO: repeats to one home + pointer; decisions carry WHY; add TRAPS.md. TRAP: delete no fact; card <=40 lines; budget.test green. TEST: check. COMMIT: each file at once.",
- "last_sha": "08c5723a7ee1a3403d67a75242a543b84626f5ec",
+ "next": "T40 (H5): this chat = cold-start test (read AGENT_CARD, POWERS, TRAPS, skill:agent-efficiency; tokens NOT measured). DO: record in HANDOFF_DESIGN.md, mark done. Then task 15: rerun audio test only. TRAP: no MIX_V2 code redo. COMMIT: HANDOFF_DESIGN.md.",
+ "last_sha": "6531e11e25e1488806082d4905ddacf698bcc686",
  "log": [
   "12-16T13:17 auto: commit c32425e to dev: engine-final task 10: naturalness ear measured (UTMOS22 MOS), log",
   "12-16T13:17 c32425e task 10 done",
@@ -281,5 +282,5 @@
   "Ship: none until all work complete (tasks 9/25 blocked); Bangla voice postponed (do not bring up)"
  ],
  "plan": "engine-final: ONE final merged project (engine-sounds 6-15, foundation, mcp-gateway, detail refs, Ep01 remake, GAPS/WEAK_POINTS fixes). Full plan: FINAL_PLAN.md on dev; read ONLY the stage in NEXT (repo_search '^## STAGE'). Handoff design: HANDOFF_DESIGN.md (layers, proof-before-code, task card, facts moved from notes). Order: light first, HEAVY renders last in ONE batch; render-touching code OFF by default. Now: H1-H5 handoff/token work BEFORE engine code (tasks 36-40), then 15-35. Quality never lowered (Sajib).",
- "report": "Done 16/40 (1-8,10-14,H1,H2,H3), dev 08c5723. H3: 23 skill digests in cloudflare/skill-digests.ts; list_toolbox skill:<name> = digest, :full = full text; test added; check PASS. Full text unchanged. NOT live: needs ship + connector refresh (Sajib yes). Task 15 audio test NOT verified (rerun test only). Left: H4, H5, 15 verify, 16-35. No ship yet."
+ "report": "Done 17/40 (1-8,10-14,H1-H4), dev 6531e11, CI green. H4: TRAPS.md + POWERS pointers; card 34 lines; check PASS. H5 in progress (this chat is the cold-start test; tokens not measured). Task 15 audio test NOT verified (rerun test only). Left: H5, 15 verify, 16-35. No ship yet (9/25 blocked)."
 }
