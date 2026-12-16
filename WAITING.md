@@ -22,6 +22,8 @@ Rule for agents: when the user says he will do a project, add its name and one l
 
 - `engine-foundation` (added 2026-12-16, user said add; NOT started; from a ChatGPT review, four points checked against dev). 1) Chatterbox fallback/retry in sharded voice stage; 2) write engine commit and HTML ref into the render report; 3) list_toolbox sends small topic parts, not the full 19.5k guide; 4) automatic media check before the release is published. Later: deterministic frame test, persistent job state, private delivery, LICENSE file.
 
+- `engine-final` (added 2026-12-16): ONE merged project that now holds engine-sounds 6-15, engine-foundation, mcp-gateway, engine-detail-upgrade references, english-shorts-style-upgrade (Ep01), and the GAPS/WEAK_POINTS fixes. Plan: FINAL_PLAN.md; project_start done (stage planning). The lines above that it holds are NOT started separately. Waiting for Sajib's start/shuru.
+
 ## Note
 
 - Only these two were found in the repo files (checked 2026-12-13). Other projects the user listed elsewhere are not here yet (not verified): he will tell them and an agent adds them.
