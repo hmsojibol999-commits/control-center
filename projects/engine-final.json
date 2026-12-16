@@ -4,7 +4,7 @@
  "goal": "ONE final merged project. Finish everything half-done or waiting, with no duplicate work: engine-sounds tasks 6-15, engine-foundation, mcp-gateway, engine-detail-upgrade references, Ep01 remake (english-shorts-style-upgrade), plus the GAPS and WEAK_POINTS fixes. Light work first and shipped early; heavy renders last in ONE batch. The agent works by rules without asking Sajib, spends fewer tokens (ready-made plumbing, small tool text, one-command pipelines) and gets better through thinking-boost skills. Plan and details first (FINAL_PLAN.md); no coding until Sajib says start.",
  "status": "active",
  "created": "2026-12-16T10:56:13.310Z",
- "updated": "2026-12-16T15:18:57.024Z",
+ "updated": "2026-12-16T15:23:46.370Z",
  "tasks": [
   {
    "id": 1,
@@ -119,7 +119,7 @@
   {
    "id": 23,
    "title": "S4 Skills from video-shotcraft (Apache-2.0) + lemo-opuscar: camera, shot, style, direction in own words; licence per part; no non-commercial copying",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 24,
@@ -231,7 +231,6 @@
  "next": "T23: skills from video-shotcraft + lemo-opuscar (camera, shot, style, direction) in own words; read each licence first; no non-commercial copying. TRAP: copying text. TEST: check.",
  "last_sha": "07251007bc4fef2a039c35a8afa8ef771864bf26",
  "log": [
-  "12-16T14:18 H2 done: AGENT_CARD 9d8c2c2, facts moved 4b50ea7",
   "12-16T14:19 auto: ship dev -> main 10bc13b",
   "12-16T14:19 Shipped dev 4b50ea7 to main 10bc13b",
   "12-16T14:21 T38: plan = cloudflare/skill-digests.ts (digest per skill), skillsText skill:<n>=digest, :full=body; test added. No code yet.",
@@ -270,7 +269,8 @@
   "12-16T15:02 auto: run_command 55962750: set -e",
   "12-16T15:15 auto: render_html job a91722616d3049dab5f4799abd85c0ec (preview)",
   "12-16T15:18 T22 0725100: check dev PASS; preview job a91722616d3049dab5f4799abd85c0ec still running, frames not seen",
-  "12-16T15:18 T22 verified: check PASS, preview a91722616d3049dab5f4799abd85c0ec shows pow, poof, confetti"
+  "12-16T15:18 T22 verified: check PASS, preview a91722616d3049dab5f4799abd85c0ec shows pow, poof, confetti",
+  "12-16T15:23 T23 start: find sources + licences for video-shotcraft, lemo-opuscar; then write skill in own words"
  ],
  "notes": [
   "PINNED: 'continue project mcp' = project_resume, read NEXT task card MUST-READ list, PROOF block, work non-stop, checkpoint per chunk. 12-16: 'New project MCP' in a new chat was read as continue.",
