@@ -4,7 +4,7 @@
  "goal": "ONE final merged project. Finish everything half-done or waiting, with no duplicate work: engine-sounds tasks 6-15, engine-foundation, mcp-gateway, engine-detail-upgrade references, Ep01 remake (english-shorts-style-upgrade), plus the GAPS and WEAK_POINTS fixes. Light work first and shipped early; heavy renders last in ONE batch. The agent works by rules without asking Sajib, spends fewer tokens (ready-made plumbing, small tool text, one-command pipelines) and gets better through thinking-boost skills. Plan and details first (FINAL_PLAN.md); no coding until Sajib says start.",
  "status": "active",
  "created": "2026-12-16T10:56:13.310Z",
- "updated": "2026-12-16T12:39:29.775Z",
+ "updated": "2026-12-16T12:39:35.971Z",
  "tasks": [
   {
    "id": 1,
@@ -14,7 +14,7 @@
   {
    "id": 2,
    "title": "S0 Verify skills-addition + capcut-upgrade with project_resume by name; finish tiny leftovers or mark done; update their STARTED lines in WAITING",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 3,
@@ -186,13 +186,14 @@
   "Start-load design (extends task 3): project_resume also shows AGENT_CARD.md (rules, guards, powers, CAPABILITIES index) + skill names auto-built from SKILLS. Skill bodies and details load on demand. Card <=2600 chars.",
   "12-16 18:38 (Dhaka): Sajib said start. Work begins at Stage 0."
  ],
- "next": "Task 1: read job 71f8530e result, record in ENGINE_SOUNDS_LOG.md",
+ "next": "Task 2 now; then command_result 6e7961cf932f4a4ebe2c675a2d8ce436 -> ENGINE_SOUNDS_LOG.md",
  "last_sha": "4eac472e01dccf017843e128760726e8167da56b",
  "log": [
   "12-16T10:57 Plan written: FINAL_PLAN.md (09fed15) + WAITING.md note; engine-sounds paused",
   "12-16T12:15 auto: commit 4eac472 to dev: skills: add think-first, agent-efficiency, weak-points-guard, debug-verify, scri",
   "12-16T12:16 12-16: Sajib asked for skills in the MCP: task 8 content + debug-verify, script-sound, mcp-tools on dev (4eac472, check PASS). Not shipped. Do not redo.",
-  "12-16T12:39 auto: run_command 6e7961cf: set -euo pipefail"
+  "12-16T12:39 auto: run_command 6e7961cf: set -euo pipefail",
+  "12-16T12:39 Task 1: old log had no result lines; rerun started, job 6e7961cf932f4a4ebe2c675a2d8ce436 (read with grep SYNTH_SECONDS|EMOTION)"
  ],
  "notes": [
   "Sajib writes Bangla (also Latin letters); reply short simple Bangla, friendly, honest; never invent",
