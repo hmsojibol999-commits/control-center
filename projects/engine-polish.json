@@ -4,7 +4,7 @@
  "goal": "Polish and fully test everything built in engine-emotion-and-range (tasks 1-47) on dev, fix all real bugs, then ship ONCE. Long renders last.",
  "status": "active",
  "created": "2026-12-16T04:30:43.571Z",
- "updated": "2026-12-16T04:56:00.074Z",
+ "updated": "2026-12-16T04:57:11.282Z",
  "tasks": [
   {
    "id": 1,
@@ -19,12 +19,12 @@
   {
    "id": 3,
    "title": "Add python tests to CI if cheap",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 4,
    "title": "Short render: voice emotion lines + analyze_media (flatness, pitch, pace)",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 5,
@@ -98,8 +98,8 @@
   }
  ],
  "decisions": [],
- "next": "Task 3: add python-tests job to .github/workflows/ci.yml via repo_commit (pure tests: asset_manifest audio_qc design_check download_guard fill layout_scan mood_music script_check sfx_comedy sfx_emotion storyboard voice_helpers); watch CI. Then TESTING.md fix (-v /tmp/out:/out). Then task 4 renders.",
- "last_sha": "2c67d2a67f1579cdaf189793953ba9be5a4fd54f",
+ "next": "Task 4: voice emotion render. Live Worker only knows styles hook/teach/example/calm/cta until ship: check htmlspec.ts + render_html.py; if refused, test locally in render image via run_command + analyze_media.py (baseline vs emotional).",
+ "last_sha": "ea7bc7f5d96497b7fd06beb4298ac7ed14951579",
  "log": [
   "12-16T04:31 Sajib said shuru 12-16; project active",
   "12-16T04:31 auto: run_command d69fe1b7: cd . ; echo \"== package.json test script\"; node -e \"const p=require('./package.json');console.log(p.",
@@ -130,5 +130,5 @@
   "rembg test: pip install rembg[cpu] first (docstring of test_capcut.py)"
  ],
  "plan": "WHAT: test and polish the whole emotion/range upgrade before main. WHY: big project, 'ship' auto-deploys; many parts are NOT verified (sounds, A/V sync, lip sync, mood music, new sfx, duplicate guard, shell and *_live tests, python tests not run by CI). HOW: (1) Audit: list every test file, make sure package.json test lists all (WEAK_POINTS 12-16), run all python/shell tests, fix failures. (2) Short real renders (1-2 min each, run by me): one per new part (voice emotion, characters, world, camera, mood music, ducking, sfx, 3D, QC scans), then analyze_media on each; report only what is measured. (3) Fix bugs found, polish rough parts, one commit each, tests added. (4) Backward compat: old examples still render. (5) Docs true: CAPABILITIES (only tested lines), GAPS, HANDOFF. (6) Make CI cover python tests if cheap. (7) check + code commit so CI runs, then ship ONCE with Sajib's yes. (8) LAST: long renders (acceptance 30 s emotional story = old task 19, other genre) only when Sajib says. Rules: dev only, checkpoint per chunk, not verified stays not verified.",
- "report": "Task 2 DONE and verified: node 25/25 listed; python 14 pass on bare runner; capcut 19/19 (with rembg installed, docstring way); toolbox_libs lottie now PASS after fx-lottie fix 2c67d2a (real bug: hold at end drew blank); 8 shell tests PASS in render image with /out mounted; test_words.sh stale call fixed 48ce88d. CI verified: repo_commit starts CI, run_command push does not. NOT VERIFIED: *_live.py tests, sounds/A-V/lip sync by ear."
+ "report": "Tasks 1-3 DONE. CI has a 'Python tests' job (12 pure scripts); runs 49722165453 and 49722204595 both success. TESTING.md corrected (ea7bc7f). Fixes: fx-lottie last frame 2c67d2a, test_words.sh 48ce88d, GAPS CI cause 721a38d. NOT VERIFIED: *_live.py; sounds/A-V/lip sync by ear; mood music + new sfx in a real render (live Worker refuses until ship)."
 }
