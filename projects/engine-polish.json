@@ -4,7 +4,7 @@
  "goal": "Polish and fully test everything built in engine-emotion-and-range (tasks 1-47) on dev, fix all real bugs, then ship ONCE. Long renders last.",
  "status": "active",
  "created": "2026-12-16T04:30:43.571Z",
- "updated": "2026-12-16T06:04:20.952Z",
+ "updated": "2026-12-16T06:05:57.818Z",
  "tasks": [
   {
    "id": 1,
@@ -103,10 +103,9 @@
   "Order set by Sajib: finish all non-render tasks first, then the render test tasks (4, 9, 17), then ship once.",
   "Task 13 cannot be finished by me alone: what is left needs eyes and ears. Move on to render tasks 4 and 9."
  ],
- "next": "Read run_command e5dd00b5236842639ea71e4fb92cdd2d: local render in dev render image (not live Worker): emotion styles, music tense, sfx sigh/gasp. Report only what analyze_media measured.",
+ "next": "Tasks 4 and 9: per-line check (pitch/pace per emotion line, music over voice, A/V sync) not done yet; then Sajib listens. Then 17, 16 ship with yes, 18.",
  "last_sha": "8ce66f9e8dc3aff6ff1280cdc0a26b879ad79c7d",
  "log": [
-  "12-16T05:00 auto: render_html job 9786505fb57c428fa6270608e6ac6e0f (preview)",
   "12-16T05:00 auto: render_html job 297e97f183894191b0cffc89bd14c1e1 (preview)",
   "12-16T05:04 auto: render_html job 9d47de4f2e4f46a98042da02de314fae (preview)",
   "12-16T05:04 auto: render_html job bc1208193b3843a482062df7f8a25ab6 (preview)",
@@ -145,7 +144,8 @@
   "12-16T05:59 auto: render_html job 71f810dbc2d74c1e9f0ee3c7358016f9 (preview)",
   "12-16T06:03 Camera-test re-checked at 6.8/7.0 s (job 71f810dbc2d74c1e9f0ee3c7358016f9): the thin edge line at the last cell is still UNSURE at this size; layout scan only flags test labels (safe area).",
   "12-16T06:04 auto: run_command e5dd00b5: set -x",
-  "12-16T06:04 Tasks 4+9 before ship: render_html.py branch hook HTML_PAYLOAD=repo:examples/..json run in docker on the runner. Spec is temporary, not committed."
+  "12-16T06:04 Tasks 4+9 before ship: render_html.py branch hook HTML_PAYLOAD=repo:examples/..json run in docker on the runner. Spec is temporary, not committed.",
+  "12-16T06:05 Local dev-image render OK (job e5dd00b5): 15.1 s, 30 fps, -16.7 LUFS, TP -1.5, 0 silences. Emotion lines, music tense, sfx sigh/gasp ran."
  ],
  "notes": [
   "Sajib writes Bangla (also Latin); reply short simple Bangla, friendly, honest",
@@ -158,5 +158,5 @@
   "Old project engine-emotion-and-range: 45/47, tasks 19 and 20 moved to the end of this project"
  ],
  "plan": "WHAT: test and polish the whole emotion/range upgrade before main. WHY: big project, 'ship' auto-deploys; many parts are NOT verified (sounds, A/V sync, lip sync, mood music, new sfx, duplicate guard, shell and *_live tests, python tests not run by CI). HOW: (1) Audit: list every test file, make sure package.json test lists all (WEAK_POINTS 12-16), run all python/shell tests, fix failures. (2) Short real renders (1-2 min each, run by me): one per new part (voice emotion, characters, world, camera, mood music, ducking, sfx, 3D, QC scans), then analyze_media on each; report only what is measured. (3) Fix bugs found, polish rough parts, one commit each, tests added. (4) Backward compat: old examples still render. (5) Docs true: CAPABILITIES (only tested lines), GAPS, HANDOFF. (6) Make CI cover python tests if cheap. (7) check + code commit so CI runs, then ship ONCE with Sajib's yes. (8) LAST: long renders (acceptance 30 s emotional story = old task 19, other genre) only when Sajib says. Rules: dev only, checkpoint per chunk, not verified stays not verified.",
- "report": "DONE 1,2,3,5,6,7,8,10,11,12,14,15. Docs: CAPABILITIES A17 + TESTING note (8ce66f9), GAPS (4171c23, 9e729c9). NOT VERIFIED: motion feel, mouth shapes, 3D scene 2 look, synthwave sun colour, sounds by ear, 30 fps + audio render here. LEFT: 4, 9 (need Sajib: ship first or manual render), 13 (eyes/ears), 16 (final check, ship only with yes), 17 (acceptance render, last, with yes), 18 (after ship)."
+ "report": "DONE 1,2,3,5,6,7,8,10,11,12,14,15. 4+9 PARTLY: a 15 s render with emotion styles happy/sad/angry/whisper, music tense, sfx sigh+gasp works in the dev image (not the live Worker): -16.7 LUFS, true peak -1.5, no clipping, no silence, pitch 74-264 Hz (22 semitones overall). NOT MEASURED: per-line pitch/pace, music vs voice level, A/V sync, sounds by ear (analyze_media sound tags need ai_edge_litert, missing in image). Odd: level jumps +15/-15 dB at 0.25-1.25 s and -17 dB at 13.75 s (voice start/end? unsure). Picture still 5.5-6.5 s (page design). Earlier NOT VERIFIED items still stand. LEFT: 13, 16, 17, 18."
 }
