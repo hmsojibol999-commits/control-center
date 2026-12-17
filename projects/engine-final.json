@@ -2,9 +2,9 @@
  "slug": "engine-final",
  "name": "engine-final",
  "goal": "ONE final merged project. Finish everything half-done or waiting, with no duplicate work: engine-sounds tasks 6-15, engine-foundation, mcp-gateway, engine-detail-upgrade references, Ep01 remake (english-shorts-style-upgrade), plus the GAPS and WEAK_POINTS fixes. Light work first and shipped early; heavy renders last in ONE batch. The agent works by rules without asking Sajib, spends fewer tokens (ready-made plumbing, small tool text, one-command pipelines) and gets better through thinking-boost skills. Plan and details first (FINAL_PLAN.md); no coding until Sajib says start.",
- "status": "active",
+ "status": "done",
  "created": "2026-12-16T10:56:13.310Z",
- "updated": "2026-12-17T05:44:39.029Z",
+ "updated": "2026-12-17T05:45:03.840Z",
  "tasks": [
   {
    "id": 1,
@@ -179,7 +179,7 @@
   {
    "id": 35,
    "title": "S7 Final report; mark engine-final done; leftovers (Ep02, Bangla voice, own-voice training, deterministic frame test, LICENSE file) to WAITING",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 36,
@@ -239,8 +239,8 @@
   "T32 verified: job 853164cc53ad41f2bf5f12fb749863dc (dev b4645bc) report shows engine, html and CHECK OK lines. Only the short one-runner path tested. MIX_V2/STABLE_SEED/SOUND_PRESET stay off.",
   "Sajib approved ship 12-17 ('Korun'); shipped dev into main: 0d2b906."
  ],
- "next": "T35: check main deploy run, WAITING cleanup (held lines + leftovers), final report, status done.",
- "last_sha": "8b68865af501d24127d6dc8a1b0562ba7f043391",
+ "next": "Nothing left in engine-final. Sajib to refresh the connector. Next project: he picks from WAITING.md.",
+ "last_sha": "7e873dc6d7e4e2458c58bc710127e9a54653fc9d",
  "log": [
   "12-17T03:01 auto: commit c4e261c to dev: engine-final T30: reveal the second \"the\" (fw nth=1) in correction card and quiz",
   "12-17T03:02 auto: render_html job 3152703b83bc4d30a36c3321bae9cc5c (preview)",
@@ -295,5 +295,5 @@
   "T30 render args: lines = HTML header comment; rate -5 per line; pause 0.55, line13 2.3, line14 1.4; 1080x1920; music_volume 0.2; chatterbox. Matches cache (checked 12-17)."
  ],
  "plan": "engine-final: ONE final merged project (engine-sounds 6-15, foundation, mcp-gateway, detail refs, Ep01 remake, GAPS/WEAK_POINTS fixes). Full plan: FINAL_PLAN.md on dev; read ONLY the stage in NEXT (repo_search '^## STAGE'). Handoff design: HANDOFF_DESIGN.md (layers, proof-before-code, task card, facts moved from notes). Order: light first, HEAVY renders last in ONE batch; render-touching code OFF by default. Now: H1-H5 handoff/token work BEFORE engine code (tasks 36-40), then 15-35. Quality never lowered (Sajib).",
- "report": "Done 35/40. T32: REPORT_V2 + MEDIA_CHECK on in sharded workflow, live proof job 853164cc53ad41f2bf5f12fb749863dc (CHECK OK). T33 docs updated (8b68865). check PASS, CI success. Left: T34 ship (needs Sajib's yes), T35. Not verified: multi-runner path for the new report lines; MIX_V2/STABLE_SEED/SOUND_PRESET off. Ep01 look: Sajib's view pending."
+ "report": "engine-final done 40/40, shipped 12-17 (main 0d2b906). WAITING cleaned (7e873dc, dev only, docs). Not verified: Cloudflare deploy live, gateway through deployed Worker, new report lines on multi-runner renders; MIX_V2/STABLE_SEED/SOUND_PRESET off; fx/character looks not re-judged. Sajib said Ep01 remake is good."
 }
