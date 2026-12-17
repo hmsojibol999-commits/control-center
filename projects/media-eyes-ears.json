@@ -4,7 +4,7 @@
  "goal": "Give Claude better 'eyes and ears' for finished videos: analyze_media should also report voice emotion/naturalness/levels (ear_report), video smoothness (duplicate frames, judder), dense frames around transitions, and the script-compare 404 must work.",
  "status": "active",
  "created": "2026-12-17T13:16:32.244Z",
- "updated": "2026-12-17T16:16:26.307Z",
+ "updated": "2026-12-17T16:16:31.747Z",
  "tasks": [
   {
    "id": 1,
@@ -91,7 +91,8 @@
   "12-17T16:14 auto: commit b436e31 to dev: analyze_media: ear option (T4): voice levels/pitch/pace/jumps via follow-up run ",
   "12-17T16:15 auto: run_command a841d297: set -e",
   "12-17T16:16 T4 committed b436e31, CI check green",
-  "12-17T16:16 auto: gh_run_workflow analyze-media.yml on video_generator@dev"
+  "12-17T16:16 auto: gh_run_workflow analyze-media.yml on video_generator@dev",
+  "12-17T16:16 auto: run_command 1a7ca76f: set -e"
  ],
  "notes": [
   "Sajib approved 12-17: wire existing (ear_report) and build missing (smoothness, dense frames); fix script 404",
