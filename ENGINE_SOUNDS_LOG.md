@@ -78,3 +78,9 @@ Task 6 (naturalness score) is still open. Task 12 (Bangla) is postponed.
 - MIX_V2=1: -15.1 / -15.5 / -14.6, spread 0.9; -15.8 LUFS, peak -1.5, LRA 4.0.
 - WARNING for T16: per-line level match removes an intended whisper (quiet line ends 0.4 dB under normal). Keep the flag OFF until whisper lines are exempt.
 - Not checked: by ear, with music/sfx, Chatterbox lines, de-esser/EQ effect alone.
+
+## T16 MIX_V2 without voice loudnorm (2026-12-17, render image :dev, edge en-US-AriaNeural, same sentence per style)
+- Static per-line gain + alimiter, +2 dB makeup (ac31ba7, check PASS). Job b69bce78: normal/whisper/angry/sad -15.5 / -20.6 / -14.8 / -16.6 dB RMS; -16.6 LUFS, peak -1.5. Whisper 5.1 dB under normal (old mix 2.3, job 1aefffdf).
+- Sine music at 0.2: -15.5 / -20.5 / -14.8 / -16.5; -16.5 LUFS.
+- Sad vs angry (job af6ba0c4, raw clips): pitch 186 vs 200 Hz (normal 204), spoken 3.04 vs 2.36 s.
+- Not checked: by ear, real music/sfx, Chatterbox lines.
