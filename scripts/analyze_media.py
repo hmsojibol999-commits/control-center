@@ -33,6 +33,8 @@ DUP_RUN_MIN = 0.25                       # a repeat this long (s) is listed; fre
 LATE_RATIO, HITCH_RATIO = 1.5, 3.0       # frame gap vs the usual gap: late frame / a hitch worth a finding
 SMOOTH_SIZE = (160, 90)
 BLUR_RATIO = 0.25                        # detail under a quarter of the video's median
+TRANS_WINDOW, TRANS_GAP, TRANS_SPAN = 0.4, 0.8, 0.4   # s: window that is averaged, minimum distance between two picks, sheet shows this much before/after
+TRANS_MIN, TRANS_COUNT = 0.5, 4          # mean gray change per frame in the window under this = no real transition; at most this many are shown
 
 
 def ffprobe(path):
@@ -203,10 +205,12 @@ def frame_times(path):
     return times
 
 
-def smoothness(path, fps):
+def smoothness(path, fps, diffs=None):
     """How smooth the picture moves: repeated frames and uneven frame times. Measured, not judged."""
     try:
-        return {"repeat": repeat_stats(frame_diffs(path), fps), "timing": jitter_stats(frame_times(path))}
+        if diffs is None:
+            diffs = frame_diffs(path)
+        return {"repeat": repeat_stats(diffs, fps), "timing": jitter_stats(frame_times(path))}
     except Exception as error:  # reported as not run, never as 'smooth'
         return {"error": f"{type(error).__name__}: {error}"[:200]}
 
@@ -222,6 +226,51 @@ def shift_smooth(smooth, off):
     if out.get("timing"):
         out["timing"] = dict(out["timing"], hitches=[round(t + off, 2) for t in out["timing"]["hitches"]])
     return out
+
+
+def transition_peaks(diffs, fps, count=TRANS_COUNT):
+    """Pure: where the picture changes most (hard cuts AND crossfades). diffs[i] = how much frame i+1 differs from frame i.
+    Averages the change over TRANS_WINDOW, takes the biggest windows at least TRANS_GAP apart, refines each to its biggest frame step."""
+    d = np.asarray(diffs, dtype=np.float64)
+    if fps <= 0 or d.size < 2:
+        return []
+    w = max(1, int(round(TRANS_WINDOW * fps)))
+    if d.size < w:
+        return []
+    s = np.convolve(d, np.ones(w), mode="valid") / w          # s[j] = mean of d[j:j+w]
+    floor = max(TRANS_MIN, 3 * float(np.median(s)))
+    gap = max(1, int(round(TRANS_GAP * fps)))
+    picks = []
+    for _ in range(count):
+        j = int(np.argmax(s))
+        if s[j] < floor:
+            break
+        k = j + int(np.argmax(d[j:j + w]))
+        picks.append({"t": round((k + 1) / fps, 2), "score": round(float(s[j]), 2)})
+        s[max(0, j - gap):j + gap + 1] = -1.0
+    return sorted(picks, key=lambda x: x["t"])
+
+
+def transition_sheet(path, outdir, transitions, off):
+    """One row per transition: 5 pictures 0.2 s apart, from TRANS_SPAN before to TRANS_SPAN after. Times in transitions are seconds in the whole file."""
+    rows = []
+    for i, tr in enumerate(transitions[:TRANS_COUNT]):
+        start = max(0.0, tr["t"] - off - TRANS_SPAN)
+        row = outdir / f"t_{i}.jpg"
+        label = f"drawtext=text='from {start + off:.2f} s, 0.2 s steps':x=6:y=6:fontsize=18:fontcolor=white:box=1:boxcolor=black@0.6,"
+        for extra in (label, ""):
+            subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", f"{start:.2f}", "-i", str(path), "-t", f"{2 * TRANS_SPAN + 0.01:.2f}",
+                            "-vf", f"fps=5,scale=256:-2,{extra}tile=5x1:padding=4:color=white", "-frames:v", "1", str(row)])
+            if row.exists():
+                rows.append(row)
+                break
+    if not rows:
+        return None
+    sheet = outdir / "transitions.jpg"
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(outdir / "t_%d.jpg"), "-vf", f"tile=1x{len(rows)}:padding=4:color=white", "-frames:v", "1", str(sheet)])
+    for row in rows:
+        row.unlink()
+    return sheet.name if sheet.exists() else None
 
 
 def sound_bounds(silence, start, end):
@@ -440,6 +489,8 @@ def text_of(report):
             off = report.get("offset", 0.0)
             heard = sound_bounds(report["silence"], off, off + info["duration"])
             lines.append(f"sound {heard[0]}-{heard[1]} s, picture {off:.2f}-{off + info['video']['duration']:.2f} s" if heard else "sound: silent all through")
+    if report.get("transitions"):
+        lines.append("biggest picture changes (cuts and fades) at " + ", ".join(f"{t['t']}" for t in report["transitions"]) + " s: see transitions.jpg (5 pictures per row, 0.2 s apart)")
     smooth = report.get("smooth")
     if smooth and smooth.get("error"):
         lines.append(f"smoothness: not checked ({smooth['error']})")
@@ -491,7 +542,12 @@ def analyze(path, outdir, frames=12, offset=0.0, zoom=False):
         report["frozen"] = frozen_spans(path, dur)
         report["blurry"] = blurry_spans(path)
         report["scenes"] = scene_changes(path)
-        report["smooth"] = smoothness(path, info["video"]["fps"])
+        try:
+            diffs = frame_diffs(path)
+        except Exception:                     # smoothness() tries again and reports the error
+            diffs = None
+        report["smooth"] = smoothness(path, info["video"]["fps"], diffs)
+        report["transitions"] = [dict(t, t=round(t["t"] + offset, 2)) for t in transition_peaks(diffs, info["video"]["fps"])] if diffs is not None else []
     report["offset"], report["zoom"] = offset, zoom
     if offset:                                # a cut part: show every time as seconds in the whole file
         report["scenes"] = [round(t + offset, 2) for t in report["scenes"]]
@@ -507,6 +563,10 @@ def analyze(path, outdir, frames=12, offset=0.0, zoom=False):
     sheet = problem_sheet(path, outdir, report) if info["video"] else None
     if sheet:
         report["images"].append(sheet)
+    if info["video"] and report.get("transitions"):
+        tsheet = transition_sheet(path, outdir, report["transitions"], offset)
+        if tsheet:
+            report["images"].append(tsheet)
     report["timeline"] = timeline_of(report)
     (outdir / "report.json").write_text(json.dumps(report, indent=1))
     text = text_of(report)

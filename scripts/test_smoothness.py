@@ -52,6 +52,27 @@ check("unsorted times work", A.jitter_stats(steady[::-1])["late"] == 0)
 check("under 3 frames: None", A.jitter_stats([0.0, 0.1]) is None)
 check("all equal times: None, no crash", A.jitter_stats([1.0, 1.0, 1.0, 1.0]) is None)
 
+# T3: transition_peaks
+base = np.full(299, 0.05)                        # 300 frames at 60 fps, almost still
+cut = base.copy(); cut[149] = 40.0               # hard cut between frame 149 and 150
+r = A.transition_peaks(cut, 60)
+check("hard cut found at its exact time", len(r) == 1 and abs(r[0]["t"] - 150 / 60) < 0.02, r)
+fade = base.copy(); fade[100:136] = 2.0          # 36 frame crossfade
+r = A.transition_peaks(fade, 60)
+check("crossfade found inside its span", len(r) == 1 and 100 / 60 <= r[0]["t"] <= 136 / 60, r)
+both = cut.copy(); both[240:270] = 2.0
+r = A.transition_peaks(both, 60)
+check("two events: both found, sorted by time", len(r) == 2 and r[0]["t"] < r[1]["t"] and abs(r[0]["t"] - 2.5) < 0.02, r)
+close = base.copy(); close[100] = 40.0; close[110] = 40.0
+check("two cuts 10 frames apart are one pick", len(A.transition_peaks(close, 60)) == 1)
+check("still picture: no transition", A.transition_peaks(base, 60) == [])
+check("constant motion: no transition", A.transition_peaks(np.full(299, 3.0), 60) == [])
+check("transition_peaks short or fps 0: empty, no crash", A.transition_peaks([1.0], 60) == [] and A.transition_peaks(cut, 0) == [] and A.transition_peaks([], 60) == [])
+many = base.copy()
+for k in range(20, 290, 40):
+    many[k] = 40.0
+check("never more than 4 picks", len(A.transition_peaks(many, 60)) == 4, A.transition_peaks(many, 60))
+
 # findings_of and text_of carry it through
 report = {"probe": {"duration": 5.0, "audio": None, "video": {"duration": 5.0}}, "loudness": None, "silence": [],
           "clipping": {"spans": [], "peak_dbfs": -3, "clipped_samples": 0}, "black": [], "frozen": [], "blurry": [], "offset": 0.0,
