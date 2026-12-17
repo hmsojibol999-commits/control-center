@@ -4,7 +4,7 @@
  "goal": "Professional ~60 s nature film with own script, using the engine's full power and fitting skills. 1920x1080, 60 fps, English chatterbox voice, AI pictures, motion, particles, sfx, music.",
  "status": "active",
  "created": "2026-12-17T06:00:09.144Z",
- "updated": "2026-12-17T06:19:20.284Z",
+ "updated": "2026-12-17T06:19:23.011Z",
  "tasks": [
   {
    "id": 1,
@@ -41,7 +41,8 @@
   "12-17T06:00 Script: water older than mountain > cloud > rain > seed > roots/leaf > breath > stream/river > sea/sun > hold out your hand",
   "12-17T06:02 auto: commit b0530cf to dev: nature-raindrop: video page",
   "12-17T06:02 auto: render_html job 2c12d428b3b4432b89ffefb1f719e3e7 (preview)",
-  "12-17T06:19 auto: commit 41fa34d to dev: nature-raindrop: load fx-light, show more palm"
+  "12-17T06:19 auto: commit 41fa34d to dev: nature-raindrop: load fx-light, show more palm",
+  "12-17T06:19 auto: render_html job 7f7addfb87574cb2b2aa0a2850cdaaf6 (preview)"
  ],
  "notes": [
   "User 2026-12-17: nature video, own script, full engine power, as a project",
