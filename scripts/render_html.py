@@ -30,6 +30,7 @@ AUDIO_FORMATS = {".mp3": "mp3", ".wav": "wav", ".ogg": "ogg", ".m4a": "mov"}
 # music_volume 0.35 (the old default) means "music at MUSIC_LUFS"; other values scale from there.
 VOICE_LUFS = -16
 MUSIC_LUFS = -26
+V2_MAKEUP_DB = 2.0  # MIX_V2 has no final loudnorm: raise the lines so the whole mix lands near VOICE_LUFS
 MUSIC_BASE_VOLUME = 0.35
 
 
@@ -438,7 +439,7 @@ def mux(silent, final, total, clips, music, music_volume, effects):
         cmd += ["-i", str(path)]
         gain = 0.0
         if mix_v2_on():  # line target = VOICE_LUFS plus what the style asks for
-            gain = line_gain_db(path, VOICE_LUFS + (LINE_GAINS[n] if n < len(LINE_GAINS) else 0.0))
+            gain = line_gain_db(path, VOICE_LUFS + V2_MAKEUP_DB + (LINE_GAINS[n] if n < len(LINE_GAINS) else 0.0))
         graph.append(voice_line_filter(index, n, tempo, start, mix_v2_on(), gain))
         voices.append(f"[v{n}]")
         index += 1
