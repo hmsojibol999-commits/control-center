@@ -38,6 +38,14 @@ These lines are sure future projects. Claude's own weaknesses go to `WEAK_POINTS
 - 2026-12-14: edit frame sheet samples fixed times, so shake/glitch windows and crosswarp mid-blend can be missed (task 7).
 - 2026-12-15 (engine-detail-upgrade task 6): no tool gives render run duration: `gh_runs` shows only the start minute, `actions` on a finished run shows no step times; the curl-to-API workaround needs `run_command`, which failed 4 times with GitHub 500 (workflow dispatch and release create) while the renders themselves worked. Hurts: the 30 vs 60 fps time could not be measured at first; a later run_command worked and gave the times (see CAPABILITIES A9). Still no tool that shows run duration directly. DONE 2026-12-16 (T26, 7ddd78b, not shipped): see the line above.
 
+## Status notes (2026-12-17, engine-final; old lines kept)
+
+- 'Python tests are not run by CI' (12-16): CI now has a 'Python tests' job (success on c4e261c). rembg / lottie parts of that line not re-checked.
+- Render job times (12-13, 12-15): helper added on dev, not shipped.
+- `screenshot` of a VOICE page (12-13): stub added on dev (unit test only), not shipped.
+- `analyze_media` on private draft edits (12-14): no code by decision; the render keeps its own summary and frames.
+- 2026-12-17: Ep01 remake voiceover lines and render args are not saved in a repo file; a preview needs them rebuilt from the HTML header comment.
+
 ## Found during engine-emotion-and-range (2026-12-15)
 
 - 2026-12-15: Chatterbox (free model) has no laugh/sigh/breath (tags [laugh]/[sigh] are read as words or noise) and no Bangla; Bangla stays on edge voices (only rate/pitch/volume). Hurts: no crying/laughing voice, Bangla emotion is weak. Speakers are one voice pitch-shifted (not by ear judged).
