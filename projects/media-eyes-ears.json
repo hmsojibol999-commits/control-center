@@ -4,7 +4,7 @@
  "goal": "Give Claude better 'eyes and ears' for finished videos: analyze_media should also report voice emotion/naturalness/levels (ear_report), video smoothness (duplicate frames, judder), dense frames around transitions, and the script-compare 404 must work.",
  "status": "active",
  "created": "2026-12-17T13:16:32.244Z",
- "updated": "2026-12-17T13:31:04.062Z",
+ "updated": "2026-12-17T14:19:39.593Z",
  "tasks": [
   {
    "id": 1,
@@ -39,7 +39,8 @@
  "last_sha": "be73fe9fefd6ca74a4aad08a1362e390c0ac230c",
  "log": [
   "12-17T13:22 T1: read analyze-flow.ts, analyze-tool.ts, worker.ts readAsset; 404 text comes only from worker.ts:205 readAsset. Next: reproduce with script+job_id and see which asset 404s.",
-  "12-17T13:31 T1: 404 reproduced (id 0b627d5abbc4442e9b565c6ed3c40d2e) after 'second model check'. Asset unknown. run_command probe timed out on approval."
+  "12-17T13:31 T1: 404 reproduced (id 0b627d5abbc4442e9b565c6ed3c40d2e) after 'second model check'. Asset unknown. run_command probe timed out on approval.",
+  "12-17T14:19 auto: run_command 6634aae9: for t in $(gh release list --limit 20 --json tagName --jq '.[].tagName' | grep '^analyze-'); do echo"
  ],
  "notes": [
   "Sajib approved 12-17: wire existing (ear_report) and build missing (smoothness, dense frames); fix script 404",
