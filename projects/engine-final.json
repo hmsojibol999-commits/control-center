@@ -4,7 +4,7 @@
  "goal": "ONE final merged project. Finish everything half-done or waiting, with no duplicate work: engine-sounds tasks 6-15, engine-foundation, mcp-gateway, engine-detail-upgrade references, Ep01 remake (english-shorts-style-upgrade), plus the GAPS and WEAK_POINTS fixes. Light work first and shipped early; heavy renders last in ONE batch. The agent works by rules without asking Sajib, spends fewer tokens (ready-made plumbing, small tool text, one-command pipelines) and gets better through thinking-boost skills. Plan and details first (FINAL_PLAN.md); no coding until Sajib says start.",
  "status": "active",
  "created": "2026-12-16T10:56:13.310Z",
- "updated": "2026-12-17T05:31:56.336Z",
+ "updated": "2026-12-17T05:37:37.638Z",
  "tasks": [
   {
    "id": 1,
@@ -242,7 +242,6 @@
  "next": "T32: wire REPORT_V2/MEDIA_CHECK env in render workflow on dev, short test render with engine_ref dev. Then T33 docs, T34 ship (ask), T35. fix-analyze ship not yet approved.",
  "last_sha": "dd5356d97036caed8c775e579857b2636717bb6b",
  "log": [
-  "12-16T17:07 auto: run_command b567ffbc: f=$(git show --name-only --format= 0919770 c75b660 | grep '\\.html$' | head -1); echo \"$f\"; wc -lc \"$",
   "12-16T17:07 auto: run_command 5cee3e42: f=$(git grep -lE \"INCORRECT\" -- '*.html' | head -1); echo \"$f\"; wc -lc \"$f\"; cut -c1-700 \"$f\"",
   "12-16T17:08 auto: run_command c9a40b22: for f in $(git grep -l \"FX.character\" -- 'examples/*.html' | grep -i ep01); do echo \"== $f\"; grep -n",
   "12-16T17:08 auto: run_command 2c7577f3: f=examples/en-short-ep01-remake.html; grep -nE \"boyEl|girlEl|top:1[0-9]{3}px;width:960|who: .boy|xb2",
@@ -281,7 +280,8 @@
   "12-17T05:25 auto: commit e2dac9c to fix-analyze: fix analyze_media: remove committed out/ chunk that broke Publish; ignore out/; ",
   "12-17T05:25 auto: gh_run_workflow analyze-media.yml on video_generator@fix-analyze",
   "12-17T05:28 auto: run_command 236a3138: printf '\\n- 2026-12-17: analyze_media answers \"measuring\" forever when the Analyze workflow fails (n",
-  "12-17T05:29 auto: commit dd5356d to dev: fix analyze_media: remove committed out/ chunk; ignore out/; publish files only"
+  "12-17T05:29 auto: commit dd5356d to dev: fix analyze_media: remove committed out/ chunk; ignore out/; publish files only",
+  "12-17T05:37 T32: add REPORT_V2/MEDIA_CHECK to env of .github/workflows/render-html-sharded.yml (code already calls release_notes), then 4 s test render engine_ref dev"
  ],
  "notes": [
   "PINNED: 'continue project mcp' = project_resume, read NEXT must-read list, PROOF block, work non-stop, checkpoint per chunk.",
