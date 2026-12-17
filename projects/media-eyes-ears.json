@@ -2,14 +2,14 @@
  "slug": "media-eyes-ears",
  "name": "media-eyes-ears",
  "goal": "Give Claude better 'eyes and ears' for finished videos: analyze_media should also report voice emotion/naturalness/levels (ear_report), video smoothness (duplicate frames, judder), dense frames around transitions, and the script-compare 404 must work.",
- "status": "planning",
+ "status": "active",
  "created": "2026-12-17T13:16:32.244Z",
- "updated": "2026-12-17T13:16:32.244Z",
+ "updated": "2026-12-17T13:16:37.201Z",
  "tasks": [
   {
    "id": 1,
    "title": "T1 Fix analyze_media 404 with script + job_id",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 2,
@@ -32,8 +32,10 @@
    "status": "todo"
   }
  ],
- "decisions": [],
- "next": "Agree the plan with the user, then checkpoint status active",
+ "decisions": [
+  "User said yes 12-17 (wire existing, build missing). Work on dev, no ship until he agrees."
+ ],
+ "next": "T1: read cloudflare/analyze-tool.ts + src/analyze-flow.ts + scripts/analyze_compare.py; find why script+job_id gives 404 'Could not download the preview'; fix; test.",
  "last_sha": "be73fe9fefd6ca74a4aad08a1362e390c0ac230c",
  "log": [],
  "notes": [
