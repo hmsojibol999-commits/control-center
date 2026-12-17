@@ -4,7 +4,7 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#05080d}
 .layer{position:absolute;inset:0;overflow:hidden;opacity:0}
 .layer img{width:100%;height:100%;object-fit:cover;display:block;will-change:transform}
 #shade{position:absolute;left:0;right:0;bottom:0;height:46%;z-index:5;background:linear-gradient(transparent,rgba(3,8,14,.82))}
-.cap{position:absolute;left:170px;right:170px;bottom:84px;z-index:10;text-align:center;font-family:'Sora','Inter',sans-serif;font-size:56px;font-weight:600;line-height:1.35;color:#fff;text-shadow:0 3px 18px rgba(0,0,0,.85);opacity:0}
+.cap{position:absolute;left:170px;right:170px;bottom:128px;z-index:10;text-align:center;font-family:'Sora','Inter',sans-serif;font-size:56px;font-weight:600;line-height:1.35;color:#fff;text-shadow:0 3px 18px rgba(0,0,0,.85);opacity:0}
 .cap span{display:inline-block;margin:0 9px}
 #black{position:absolute;inset:0;background:#000;z-index:20}
 </style></head><body>
@@ -54,7 +54,7 @@ function seek(t){
   var sp=[[1,'255,235,200'],[3,'255,214,140'],[4,'200,255,170'],[7,'255,225,150'],[9,'210,240,255']];
   clear(cSpark);var any=false;sp.forEach(function(x){var i=x[0];if(t>=S[i]&&t<E[i]){any=fadeCanvas(cSpark,t,S[i],E[i]);FX.sparkle(cSpark,t,{at:S[i],end:E[i],x:160,y:120,w:1600,h:700,count:46,size:11,color:x[1],seed:i+3});}});if(!any)show(cSpark,false);
   clear(cMist);var mi=(t>=S[5]&&t<E[5])?5:(t>=S[7]&&t<E[7])?7:-1;
-  if(mi>0&&fadeCanvas(cMist,t,S[mi],E[mi]))FX.smoke(cMist,t,{at:S[mi],end:E[mi],x:960,y:mi===5?620:700,width:1100,height:520,count:46,size:150,color:'220,235,240'});else show(cMist,false);
+  if(mi>0&&fadeCanvas(cMist,t,S[mi],E[mi]))FX.smoke(cMist,t,{at:S[mi],end:E[mi],x:960,y:mi===5?620:700,width:1100,height:520,count:26,size:120,color:'220,235,240'});else show(cMist,false);
   clear(cVig);FX.vignette(cVig,t,{at:0,end:DURATION,strength:0.55});
   clear(cGrain);FX.grain(cGrain,t,{at:0,end:DURATION,amount:0.05});
   document.getElementById('black').style.opacity=Math.max(1-ease(t/0.8),ease((t-(DURATION-1.3))/1.2));
