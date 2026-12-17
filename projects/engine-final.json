@@ -4,7 +4,7 @@
  "goal": "ONE final merged project. Finish everything half-done or waiting, with no duplicate work: engine-sounds tasks 6-15, engine-foundation, mcp-gateway, engine-detail-upgrade references, Ep01 remake (english-shorts-style-upgrade), plus the GAPS and WEAK_POINTS fixes. Light work first and shipped early; heavy renders last in ONE batch. The agent works by rules without asking Sajib, spends fewer tokens (ready-made plumbing, small tool text, one-command pipelines) and gets better through thinking-boost skills. Plan and details first (FINAL_PLAN.md); no coding until Sajib says start.",
  "status": "active",
  "created": "2026-12-16T10:56:13.310Z",
- "updated": "2026-12-17T05:40:34.649Z",
+ "updated": "2026-12-17T05:41:24.030Z",
  "tasks": [
   {
    "id": 1,
@@ -169,12 +169,12 @@
   {
    "id": 33,
    "title": "S7 Docs true: CAPABILITIES (tested lines only), GAPS, HANDOFF, TESTING, WAITING (remove done lines), WEAK_POINTS",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 34,
    "title": "S7 check, last commit via repo_commit, CI green, Ship #3, tell Sajib to refresh the connector",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 35,
@@ -239,8 +239,8 @@
   "Sajib 12-17: no more voice work. T31 dropped; T32 only REPORT_V2 + MEDIA_CHECK; MIX_V2, STABLE_SEED, SOUND_PRESET stay OFF, unproven. WHY: his words.",
   "T32 verified: job 853164cc53ad41f2bf5f12fb749863dc (dev b4645bc) report shows engine, html and CHECK OK lines. Only the short one-runner path tested. MIX_V2/STABLE_SEED/SOUND_PRESET stay off."
  ],
- "next": "T33: make docs true (TRAPS line 20, CAPABILITIES tested lines, GAPS, HANDOFF, TESTING, WAITING, WEAK_POINTS), commit on dev. Then T34 check+ship (ask Sajib), T35.",
- "last_sha": "b4645bcbb8ec84d56c875bec0f895859afe58dab",
+ "next": "T34: dev 8b68865, check PASS, CI run 49985578712 success. Asked Sajib to approve ship (12-17). On yes: ship, tell him to refresh the connector, then T35 final report + WAITING cleanup.",
+ "last_sha": "8b68865af501d24127d6dc8a1b0562ba7f043391",
  "log": [
   "12-16T17:09 auto: run_command 5327d1e8: set -e; f=examples/en-short-ep01-remake.html",
   "12-16T17:10 auto: render_html job 35965fef20fb4914bcc8af1916c70865 (preview)",
@@ -295,5 +295,5 @@
   "T30 render args: lines = HTML header comment; rate -5 per line; pause 0.55, line13 2.3, line14 1.4; 1080x1920; music_volume 0.2; chatterbox. Matches cache (checked 12-17)."
  ],
  "plan": "engine-final: ONE final merged project (engine-sounds 6-15, foundation, mcp-gateway, detail refs, Ep01 remake, GAPS/WEAK_POINTS fixes). Full plan: FINAL_PLAN.md on dev; read ONLY the stage in NEXT (repo_search '^## STAGE'). Handoff design: HANDOFF_DESIGN.md (layers, proof-before-code, task card, facts moved from notes). Order: light first, HEAVY renders last in ONE batch; render-touching code OFF by default. Now: H1-H5 handoff/token work BEFORE engine code (tasks 36-40), then 15-35. Quality never lowered (Sajib).",
- "report": "Done 32/40. T30: Ep01 rendered (cc288df6089c4a0f8566a0fefec0a1ac), analyzed via fix-analyze: -16.1 LUFS, TP -1.5, script 110/114, 0 faults, 4 unsure; Sajib's view of looks pending. Analyze tool fix tested on fix-analyze, NOT shipped to main yet. Left: T31, T32, rest of T33, T34-35."
+ "report": "Done 35/40. T32: REPORT_V2 + MEDIA_CHECK on in sharded workflow, live proof job 853164cc53ad41f2bf5f12fb749863dc (CHECK OK). T33 docs updated (8b68865). check PASS, CI success. Left: T34 ship (needs Sajib's yes), T35. Not verified: multi-runner path for the new report lines; MIX_V2/STABLE_SEED/SOUND_PRESET off. Ep01 look: Sajib's view pending."
 }
