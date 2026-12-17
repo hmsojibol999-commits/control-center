@@ -4,7 +4,7 @@
  "goal": "Original anime-style story Short, English, 1080x1920, about 55 s, mix of AI anime pictures, motion, particles, captions, sfx, music.",
  "status": "active",
  "created": "2026-12-17T08:18:39.826Z",
- "updated": "2026-12-17T08:20:05.740Z",
+ "updated": "2026-12-17T08:46:27.795Z",
  "tasks": [
   {
    "id": 1,
@@ -32,7 +32,8 @@
  "last_sha": "478778d65613fa83123f12fa2b976bc6216076d8",
  "log": [
   "12-17T08:20 auto: commit 478778d to dev: anime-last-lantern: video page",
-  "12-17T08:20 auto: render_html job d5189dd582144edd87067232a975fbe5 (preview)"
+  "12-17T08:20 auto: render_html job d5189dd582144edd87067232a975fbe5 (preview)",
+  "12-17T08:46 auto: run_command ffa4843e: set -e"
  ],
  "notes": [
   "User answers 2026-12-17: original anime-style story, English, YouTube Shorts 1080x1920, style mix (agent decides)"
