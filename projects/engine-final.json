@@ -4,7 +4,7 @@
  "goal": "ONE final merged project. Finish everything half-done or waiting, with no duplicate work: engine-sounds tasks 6-15, engine-foundation, mcp-gateway, engine-detail-upgrade references, Ep01 remake (english-shorts-style-upgrade), plus the GAPS and WEAK_POINTS fixes. Light work first and shipped early; heavy renders last in ONE batch. The agent works by rules without asking Sajib, spends fewer tokens (ready-made plumbing, small tool text, one-command pipelines) and gets better through thinking-boost skills. Plan and details first (FINAL_PLAN.md); no coding until Sajib says start.",
  "status": "active",
  "created": "2026-12-16T10:56:13.310Z",
- "updated": "2026-12-17T03:11:19.477Z",
+ "updated": "2026-12-17T03:12:34.928Z",
  "tasks": [
   {
    "id": 1,
@@ -239,7 +239,6 @@
  "next": "T15: audio-only before/after test of MIX_V2 (render_html.py ~line 369); then T16; then heavy batch (T30 final render args in notes).",
  "last_sha": "2715f227fbbc3c2ea1d93cc93d4cee306a7b14e0",
  "log": [
-  "12-16T16:09 auto: commit c128f60 to dev: engine-final T29: heavy batch list written into FINAL_PLAN stage 6",
   "12-16T16:10 auto: commit 2827e9e to dev: engine-final T18b: SOUND_PRESET flag (OFF) in render_html: music_volume, sfx gai",
   "12-16T16:11 auto: run_command 10ec88a0: set -e",
   "12-16T16:12 T18b 2827e9e SOUND_PRESET flag OFF in render_html + test_sound_preset_wire.py; CI green (Typecheck, Python tests). Now T30 part 1: Ep01 remake HTML.",
@@ -278,7 +277,8 @@
   "12-17T03:09 auto: commit 2715f22 to dev: engine-final T33 (part): CAPABILITIES A18 + not-verified list, GAPS status notes",
   "12-17T03:10 T33 part done (2715f22, check PASS); rest after T32. Starting T15 audio-only test.",
   "12-17T03:10 auto: run_command a4aa77c1: grep -nE 'MIX_V2|mix_v2|def (mix|voice_chain|line_level|apply_preset|synth|tts|make_audio|build_audi",
-  "12-17T03:11 auto: run_command 4eee3479: set -e"
+  "12-17T03:11 auto: run_command 4eee3479: set -e",
+  "12-17T03:12 auto: run_command 18a18a8d: printf '\\n## T15 MIX_V2 audio A/B (2026-12-17, job 4eee3479, render image :dev, edge en-US-AriaNeura"
  ],
  "notes": [
   "PINNED: 'continue project mcp' = project_resume, read NEXT must-read list, PROOF block, work non-stop, checkpoint per chunk.",
