@@ -21,7 +21,7 @@ canvas{position:absolute;left:0;top:0;width:1080px;height:1920px}
 .dg{position:absolute;font:700 44px 'JetBrains Mono',monospace;letter-spacing:3px;text-align:center;white-space:nowrap;width:420px;margin-left:-210px}
 .eq{position:absolute;left:0;width:1080px;top:900px;text-align:center;font:600 84px 'IBM Plex Serif','Noto Sans',serif;color:#f2f6ff;white-space:nowrap}
 .tk{display:inline-block;margin:0 10px}
-.cap{position:absolute;left:70px;width:940px;top:1590px;text-align:center;font:700 56px/1.28 Manrope,Inter,sans-serif;color:#fff;text-shadow:0 4px 22px #000,0 0 7px #000}
+.cap{position:absolute;left:70px;width:940px;top:1500px;text-align:center;font:700 48px/1.24 Manrope,Inter,sans-serif;color:#fff;text-shadow:0 4px 22px #000,0 0 7px #000}
 </style></head><body>
 <div id="camA"><div id="camB"><canvas id="c" width="1080" height="1920"></canvas></div></div>
 <div id="ui"></div>
@@ -267,7 +267,7 @@ eqs.style.opacity=sm(P(t,tEq+1.6,.6))*lp(.5,1,f.e);
 FX.reveal(lbTD,t,{at:WT(4,/delayed/),by:'char',stagger:.04,dur:.4,from:'left'});FX.reveal(lbRS,t,{at:WT(4,/redder/),by:'char',stagger:.025,dur:.4,from:'right'});
 FX.reveal(eh6,t,{at:WT(5,/event/),by:'word',stagger:.2,dur:.8,from:'blur'});FX.reveal(nr6,t,{at:WT(5,/no/),by:'word',stagger:.25,dur:.8,from:'zoom'});
 FX.reveal(ttl1,t,{at:tD7,by:'word',stagger:.2,dur:.8,from:'blur'});FX.reveal(ttl2,t,{at:tG7,by:'word',stagger:.18,dur:.8,from:'blur'});
-caps.forEach((d,i)=>{const on=t>=V[i].start-.1&&t<=V[i].end+.6;d.style.display=on?'':'none';if(on)FX.captions(d,t,i,{color:'#ffc36b'})});
+caps.forEach((d,i)=>{const on=t>=V[i].start-.1&&t<=V[i].end+.15;d.style.display=on?'':'none';if(on)FX.captions(d,t,i,{color:'#ffc36b'})});
 let q=false;for(const k of QK){if(t>=k[0]&&t<k[0]+k[1]){FX.quake(camB,t,{at:k[0],dur:k[1],power:k[2]});q=true;break}}if(!q)camB.style.transform='';
 if(t>=tR1&&t<T[1]+.4)FX.push(camA,t,{at:tR1,dur:T[1]-tR1,from:1,to:1.07});else camA.style.transform='';
 FX.finish(fin,t,{grain:.06,vignette:.55})}
