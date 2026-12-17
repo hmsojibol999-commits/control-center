@@ -4,7 +4,7 @@
  "goal": "ONE final merged project. Finish everything half-done or waiting, with no duplicate work: engine-sounds tasks 6-15, engine-foundation, mcp-gateway, engine-detail-upgrade references, Ep01 remake (english-shorts-style-upgrade), plus the GAPS and WEAK_POINTS fixes. Light work first and shipped early; heavy renders last in ONE batch. The agent works by rules without asking Sajib, spends fewer tokens (ready-made plumbing, small tool text, one-command pipelines) and gets better through thinking-boost skills. Plan and details first (FINAL_PLAN.md); no coding until Sajib says start.",
  "status": "active",
  "created": "2026-12-16T10:56:13.310Z",
- "updated": "2026-12-17T03:08:53.562Z",
+ "updated": "2026-12-17T03:09:17.279Z",
  "tasks": [
   {
    "id": 1,
@@ -239,7 +239,6 @@
  "next": "T33 docs (only tested lines), then voice T15 (rerun audio test only)/T16, then heavy batch with final T30 render (args in session notes) + analyze_media, then T34/35.",
  "last_sha": "c4e261c90c7ec199fb4e59ab308af507848f7346",
  "log": [
-  "12-16T16:06 auto: run_command 2f892675: set -e",
   "12-16T16:06 auto: commit 770b56a to dev: engine-final T18: fix reverb tail check in test (WIP)",
   "12-16T16:06 auto: run_command 00fe6e34: pip install numpy -q 2>&1 | tail -1",
   "12-16T16:07 auto: run_command cc05cc16: grep -n -i \"test_shot_voice\\|test_.*\\.py\" .github/workflows/ci.yml | head -20",
@@ -278,7 +277,8 @@
   "12-17T03:08 auto: run_command 02109543: wc -l CAPABILITIES.md GAPS.md HANDOFF.md TESTING.md; echo ---INDEX; head -40 CAPABILITIES.md; echo -",
   "12-17T03:08 T33 started: reading CAPABILITIES/GAPS/TESTING/HANDOFF (job 02109543)",
   "12-17T03:08 auto: run_command 528f4518: sed -n '/^## C\\./,$p' CAPABILITIES.md | cut -c1-200; echo ---A17; sed -n '/^### A17/,/^## B/p' CAPAB",
-  "12-17T03:08 auto: run_command 80b59dc1: grep -nE 'test_' .github/workflows/*.yml | cut -c1-600; grep -oE '(upstream|run-times|screenshot)[a-"
+  "12-17T03:08 auto: run_command 80b59dc1: grep -nE 'test_' .github/workflows/*.yml | cut -c1-600; grep -oE '(upstream|run-times|screenshot)[a-",
+  "12-17T03:09 auto: run_command 0a83abfd: sed -n 30,50p .github/workflows/ci.yml; node -e 'console.log(require(\"./package.json\").scripts.test)"
  ],
  "notes": [
   "PINNED: 'continue project mcp' = project_resume, read NEXT must-read list, PROOF block, work non-stop, checkpoint per chunk.",
