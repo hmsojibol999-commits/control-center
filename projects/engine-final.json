@@ -4,7 +4,7 @@
  "goal": "ONE final merged project. Finish everything half-done or waiting, with no duplicate work: engine-sounds tasks 6-15, engine-foundation, mcp-gateway, engine-detail-upgrade references, Ep01 remake (english-shorts-style-upgrade), plus the GAPS and WEAK_POINTS fixes. Light work first and shipped early; heavy renders last in ONE batch. The agent works by rules without asking Sajib, spends fewer tokens (ready-made plumbing, small tool text, one-command pipelines) and gets better through thinking-boost skills. Plan and details first (FINAL_PLAN.md); no coding until Sajib says start.",
  "status": "active",
  "created": "2026-12-16T10:56:13.310Z",
- "updated": "2026-12-17T03:49:53.811Z",
+ "updated": "2026-12-17T04:25:02.377Z",
  "tasks": [
   {
    "id": 1,
@@ -242,7 +242,6 @@
  "next": "T30: render job cc288df6089c4a0f8566a0fefec0a1ac (started 12-17): check_render, then analyze_media with that id; do NOT re-render. Then T31 (A/B pack), T32.",
  "last_sha": "9fd702e83f1abef29d9383a8604dbaa7c742c74a",
  "log": [
-  "12-16T16:46 T30 preview job 275698fb99b04738b146c3ff01bfd735 queued (no top-level rate: fails); check_render, do not restart",
   "12-16T16:52 auto: render_html job afd370801b454ff988df1697bfc5be19 (preview)",
   "12-16T17:00 auto: commit 0919770 to dev: engine-final T30: captions and titles inside 9:16 safe area; correction card app",
   "12-16T17:00 auto: render_html job 67c0841350f04b228251d7cc890b58df (preview)",
@@ -281,7 +280,8 @@
   "12-17T03:48 auto: run_command af6ba0c4: set -e",
   "12-17T03:49 auto: commit 9fd702e to dev: engine-final T16: MIX_V2 whisper/angry/sad numbers in ENGINE_SOUNDS_LOG",
   "12-17T03:49 auto: render_html job cc288df6089c4a0f8566a0fefec0a1ac",
-  "12-17T03:49 Ep01 final render running: cc288df6089c4a0f8566a0fefec0a1ac"
+  "12-17T03:49 Ep01 final render running: cc288df6089c4a0f8566a0fefec0a1ac",
+  "12-17T04:25 auto: run_command 7d1127c3: sleep 240"
  ],
  "notes": [
   "PINNED: 'continue project mcp' = project_resume, read NEXT must-read list, PROOF block, work non-stop, checkpoint per chunk.",
