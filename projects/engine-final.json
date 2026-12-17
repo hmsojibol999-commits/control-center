@@ -4,7 +4,7 @@
  "goal": "ONE final merged project. Finish everything half-done or waiting, with no duplicate work: engine-sounds tasks 6-15, engine-foundation, mcp-gateway, engine-detail-upgrade references, Ep01 remake (english-shorts-style-upgrade), plus the GAPS and WEAK_POINTS fixes. Light work first and shipped early; heavy renders last in ONE batch. The agent works by rules without asking Sajib, spends fewer tokens (ready-made plumbing, small tool text, one-command pipelines) and gets better through thinking-boost skills. Plan and details first (FINAL_PLAN.md); no coding until Sajib says start.",
  "status": "active",
  "created": "2026-12-16T10:56:13.310Z",
- "updated": "2026-12-17T03:30:02.115Z",
+ "updated": "2026-12-17T03:31:03.475Z",
  "tasks": [
   {
    "id": 1,
@@ -240,7 +240,6 @@
  "next": "T16: keep whisper quiet under MIX_V2 (voice_line_filter in render_html.py ~l.395; clips carry no style yet), test with the A/B in ENGINE_SOUNDS_LOG; sad vs angry distinct; then heavy batch (T30 render args in notes).",
  "last_sha": "0a133bd81bf4895a0dac97ef78e176d21f6d7533",
  "log": [
-  "12-16T16:13 auto: run_command ebd7c18d: set -e",
   "12-16T16:15 T30: c75b660 HTML verified by reading; starting preview render (1080x1920) of examples/en-short-ep01-remake.html",
   "12-16T16:16 auto: render_html job 1d6d58aa8d0d4d97998bb5a85180d18a (preview)",
   "12-16T16:19 T30 preview job 1d6d58aa8d0d4d97998bb5a85180d18a running: check_render, don't restart. rate -5 per line (top-level fails), pause 2.3 L13 / 1.4 L14, music 0.2",
@@ -279,7 +278,8 @@
   "12-17T03:12 auto: run_command 18a18a8d: printf '\\n## T15 MIX_V2 audio A/B (2026-12-17, job 4eee3479, render image :dev, edge en-US-AriaNeura",
   "12-17T03:28 auto: run_command 31f4bf79: grep -nE \"clips|style|whisper|'volume'|\\\"volume\\\"|get\\(.volume|def tts|def voice|def make_voice|def ",
   "12-17T03:29 auto: run_command 5b4b8f4c: cat scripts/voice_edge.py | head -60; echo ---; grep -nE \"whisper|def settings|def split_role\" -A4 s",
-  "12-17T03:30 auto: commit e789853 to dev: engine-final T16: MIX_V2 per-line level match keeps the style level (whisper sta"
+  "12-17T03:30 auto: commit e789853 to dev: engine-final T16: MIX_V2 per-line level match keeps the style level (whisper sta",
+  "12-17T03:31 auto: run_command 95e69b2a: set -e"
  ],
  "notes": [
   "PINNED: 'continue project mcp' = project_resume, read NEXT must-read list, PROOF block, work non-stop, checkpoint per chunk.",
