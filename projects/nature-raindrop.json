@@ -4,7 +4,7 @@
  "goal": "Professional ~60 s nature film with own script, using the engine's full power and fitting skills. 1920x1080, 60 fps, English chatterbox voice, AI pictures, motion, particles, sfx, music.",
  "status": "active",
  "created": "2026-12-17T06:00:09.144Z",
- "updated": "2026-12-17T06:00:22.378Z",
+ "updated": "2026-12-17T06:02:09.866Z",
  "tasks": [
   {
    "id": 1,
@@ -38,7 +38,8 @@
  "next": "Generate 9 pictures, write videos/nature-raindrop.html on dev, preview, render",
  "last_sha": "7e873dc6d7e4e2458c58bc710127e9a54653fc9d",
  "log": [
-  "12-17T06:00 Script: water older than mountain > cloud > rain > seed > roots/leaf > breath > stream/river > sea/sun > hold out your hand"
+  "12-17T06:00 Script: water older than mountain > cloud > rain > seed > roots/leaf > breath > stream/river > sea/sun > hold out your hand",
+  "12-17T06:02 auto: commit b0530cf to dev: nature-raindrop: video page"
  ],
  "notes": [
   "User asked 2026-12-17: nature video, own script, all engine power and skills, as a project, start it (taken as yes to make it)",
