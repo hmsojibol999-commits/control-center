@@ -4,7 +4,7 @@
  "goal": "Give Claude better 'eyes and ears' for finished videos: analyze_media should also report voice emotion/naturalness/levels (ear_report), video smoothness (duplicate frames, judder), dense frames around transitions, and the script-compare 404 must work.",
  "status": "active",
  "created": "2026-12-17T13:16:32.244Z",
- "updated": "2026-12-17T13:22:25.634Z",
+ "updated": "2026-12-17T13:31:04.062Z",
  "tasks": [
   {
    "id": 1,
@@ -35,10 +35,11 @@
  "decisions": [
   "User said yes 12-17 (wire existing, build missing). Work on dev, no ship until he agrees."
  ],
- "next": "T1: reproduce analyze_media(job_id 473f3f61bccf4ddebfb78d1d4e812c02 + script) and find which asset read gives 404 (cf.json/second.json/chunks); then fix in cloudflare/analyze-tool.ts or src/analyze-flow.ts; add test.",
+ "next": "T1: find which asset read 404s after second model run. Get approval for run_command probe of analyze-<id> releases, or name the failing file in the read() error in analyze-tool.ts; then fix + test.",
  "last_sha": "be73fe9fefd6ca74a4aad08a1362e390c0ac230c",
  "log": [
-  "12-17T13:22 T1: read analyze-flow.ts, analyze-tool.ts, worker.ts readAsset; 404 text comes only from worker.ts:205 readAsset. Next: reproduce with script+job_id and see which asset 404s."
+  "12-17T13:22 T1: read analyze-flow.ts, analyze-tool.ts, worker.ts readAsset; 404 text comes only from worker.ts:205 readAsset. Next: reproduce with script+job_id and see which asset 404s.",
+  "12-17T13:31 T1: 404 reproduced (id 0b627d5abbc4442e9b565c6ed3c40d2e) after 'second model check'. Asset unknown. run_command probe timed out on approval."
  ],
  "notes": [
   "Sajib approved 12-17: wire existing (ear_report) and build missing (smoothness, dense frames); fix script 404",
