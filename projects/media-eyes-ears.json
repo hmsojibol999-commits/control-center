@@ -4,7 +4,7 @@
  "goal": "Give Claude better 'eyes and ears' for finished videos: analyze_media should also report voice emotion/naturalness/levels (ear_report), video smoothness (duplicate frames, judder), dense frames around transitions, and the script-compare 404 must work.",
  "status": "active",
  "created": "2026-12-17T13:16:32.244Z",
- "updated": "2026-12-17T14:42:33.709Z",
+ "updated": "2026-12-17T14:45:24.958Z",
  "tasks": [
   {
    "id": 1,
@@ -58,7 +58,8 @@
   "12-17T14:40 auto: commit d222138 to dev: gh_releases: read-only release/file viewer tool in the Worker (path B); claude-e",
   "12-17T14:41 auto: commit 0bba746 to dev: gh_releases: fix type error, shorten tool text; budget 20_400 (read-only release",
   "12-17T14:42 A+B committed on dev, check PASS (0bba746)",
-  "12-17T14:42 auto: run_command c40cf4bd: set +e"
+  "12-17T14:42 auto: run_command c40cf4bd: set +e",
+  "12-17T14:45 auto: ship dev -> main cd4b5ee"
  ],
  "notes": [
   "Sajib approved 12-17: wire existing (ear_report) and build missing (smoothness, dense frames); fix script 404",
