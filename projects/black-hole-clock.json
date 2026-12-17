@@ -2,9 +2,9 @@
  "slug": "black-hole-clock",
  "name": "black-hole-clock",
  "goal": "Cinematic science documentary Short 'THE UNIVERSE'S MOST EXTREME CLOCK' (gravitational time dilation), English, 1080x1920, ~68 s, 7 scenes, real preview + final MP4 + analyze_media report.",
- "status": "active",
+ "status": "done",
  "created": "2026-12-17T11:23:08.457Z",
- "updated": "2026-12-17T12:01:33.488Z",
+ "updated": "2026-12-17T12:32:30.109Z",
  "tasks": [
   {
    "id": 1,
@@ -34,16 +34,16 @@
   {
    "id": 6,
    "title": "Final render chatterbox",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 7,
    "title": "analyze_media and report",
-   "status": "todo"
+   "status": "done"
   }
  ],
  "decisions": [],
- "next": "Final render job 473f3f61bccf4ddebfb78d1d4e812c02 (chatterbox, 1080x1920, tense music) started. When done: check_render, then analyze_media with the full job_id, then report measured only.",
+ "next": "Delivered to Sajib. Waiting for his feedback (optional fixes: disk banding, 15s wipe, 30s crossfade ghosting).",
  "last_sha": "4ce5443cd58c2650040395175929bce572db8d39",
  "log": [
   "12-17T11:34 auto: gh_commit 6ef73fe to video_generator@dev: black-hole-clock: first full page (7 scenes, canvas + dom)",
@@ -62,5 +62,5 @@
   "Old project anime-last-lantern is waiting on Sajib: do not touch"
  ],
  "plan": "WHAT: 7-scene black hole documentary from Sajib's brief (hook, monster, two clocks, time dilation, distant observer, event horizon, revelation). WHY: engine quality test; must not look like slides. HOW: 1) read toolbox api/sounds/v4/design (done). 2) Build videos/black-hole-clock.html with Canvas (stars, accretion disk, lensing, grid, pulses), SVG clocks, GSAP-free pure seek(t), FX.push/quake/focus/splitScreen/kinetic/captions. Every timing from VOICE word starts. 3) One scene at a time: screenshot check frame fit. 4) preview:true (edge voice), fix, then final render with chatterbox voice (en-US), music tense/epic, ducked. 5) analyze_media, report measured only. RULE CONFLICT: toolbox hard rule 1 says show only spoken text; brief asks for extra labels/equation. Decision: follow brief (user wish), keep labels short, mark as known deviation in report.",
- "report": "Page done (commit 4ce5443 on dev). Preview 2 (edge, 59.6s): captions fit and no overlap, no flashes, no console errors, 'outside safe area' warnings only (not off screen). Final chatterbox render running: 473f3f61bccf4ddebfb78d1d4e812c02. Not verified: final video, audio, analyze_media. Known: disk rings slightly banded; scene 6 to 7 crossfade overlaps briefly at ~50s."
+ "report": "DONE. Final video job 473f3f61bccf4ddebfb78d1d4e812c02: 60.29s, 1080x1920, 60fps, h264+aac, 153.7MB. analyze_media measured: loudness -16.1 LUFS, true peak -1.5 dBTP, no silences >=0.5s, no clipping. Whisper transcript matches script. Script-compare call failed (404 preview download), so no automatic diff. Not verified by ear: music balance, voice quality. Known: disk rings slightly banded; ghosting in crossfades ~15s and ~30s; 60s not planned 68s; extra labels deviate from toolbox rule (per brief)."
 }
