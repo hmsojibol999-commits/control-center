@@ -46,6 +46,8 @@ These lines are sure future projects. Claude's own weaknesses go to `WEAK_POINTS
 - `analyze_media` on private draft edits (12-14): no code by decision; the render keeps its own summary and frames.
 - 2026-12-17: Ep01 remake voiceover lines and render args are not saved in a repo file; a preview needs them rebuilt from the HTML header comment.
 
+- Render report engine/HTML lines and media check: on dev, live-tested 2026-12-17 (short render), not shipped.
+
 ## Found during engine-emotion-and-range (2026-12-15)
 
 - 2026-12-15: Chatterbox (free model) has no laugh/sigh/breath (tags [laugh]/[sigh] are read as words or noise) and no Bangla; Bangla stays on edge voices (only rate/pitch/volume). Hurts: no crying/laughing voice, Bangla emotion is weak. Speakers are one voice pitch-shifted (not by ear judged).

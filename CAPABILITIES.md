@@ -178,6 +178,8 @@ Unit/CI level only, not shipped to main:
 - Pixel effects (fx-pixel.test in `npm test`).
 - `ear_naturalness` and `ear_report` logic (their tests in CI; this says nothing about how well they judge voices).
 
+Live render on dev (2026-12-17, job 853164cc53ad41f2bf5f12fb749863dc, commit b4645bc, 4 s, 360x640, 30 fps, one runner, not on main yet): the render report shows `engine <sha> (<branch>)`, `html <ref>` and `CHECK OK: video+audio, ...` lines (REPORT_V2, MEDIA_CHECK). Not tested: the multi-runner path and a CHECK WARN case on a real render.
+
 ## B. Documented by earlier work, not re-tested on 2026-12-13
 
 - `check_render`, `list_toolbox`, `list_presets`, sharded render workflow with fallback to the single-runner workflow.

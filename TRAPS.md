@@ -17,7 +17,7 @@
 - main is locked: work on dev only.
 
 ## Render and voice
-- Render-touching code (flags REPORT_V2, MEDIA_CHECK, MIX_V2, env =1) stays OFF by default until live proof (task 32). The flags are NOT wired in render-html-sharded.yml yet.
+- Render-touching code (new env flags) stays OFF until a live render proves it. REPORT_V2 and MEDIA_CHECK are set to 1 in render-html-sharded.yml (proved 2026-12-17); MIX_V2 stays OFF. Preview/single-runner render-html.yml does not set them.
 - The runner is fresh for every run_command: render + checks + frame sheet in ONE command, mount -v "$CLAUDE_OUT":/o; save REPO=$PWD before any cd.
 - 9:16 pages: pass width 1080 and height 1920; the page needs DURATION and seek (else false OFF SCREEN findings).
 - Long job: import check with set -e first; heavy work goes last, in one batch.
