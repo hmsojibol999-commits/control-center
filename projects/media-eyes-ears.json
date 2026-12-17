@@ -4,7 +4,7 @@
  "goal": "Give Claude better 'eyes and ears' for finished videos: analyze_media should also report voice emotion/naturalness/levels (ear_report), video smoothness (duplicate frames, judder), dense frames around transitions, and the script-compare 404 must work.",
  "status": "active",
  "created": "2026-12-17T13:16:32.244Z",
- "updated": "2026-12-17T14:45:31.959Z",
+ "updated": "2026-12-17T14:45:59.598Z",
  "tasks": [
   {
    "id": 1,
@@ -60,7 +60,8 @@
   "12-17T14:42 A+B committed on dev, check PASS (0bba746)",
   "12-17T14:42 auto: run_command c40cf4bd: set +e",
   "12-17T14:45 auto: ship dev -> main cd4b5ee",
-  "12-17T14:45 auto: run_command 81dbef4a: set +e"
+  "12-17T14:45 auto: run_command 81dbef4a: set +e",
+  "12-17T14:45 auto: run_command b79aa6b2: set +e"
  ],
  "notes": [
   "Sajib approved 12-17: wire existing (ear_report) and build missing (smoothness, dense frames); fix script 404",
