@@ -4,7 +4,7 @@
  "goal": "Give Claude better 'eyes and ears' for finished videos: analyze_media should also report voice emotion/naturalness/levels (ear_report), video smoothness (duplicate frames, judder), dense frames around transitions, and the script-compare 404 must work.",
  "status": "active",
  "created": "2026-12-17T13:16:32.244Z",
- "updated": "2026-12-17T15:53:30.434Z",
+ "updated": "2026-12-17T15:53:49.452Z",
  "tasks": [
   {
    "id": 1,
@@ -80,7 +80,8 @@
   "12-17T15:46 auto: run_command 2b8ab2f0: set +e",
   "12-17T15:47 auto: run_command fd682c31: set +e",
   "12-17T15:52 auto: run_command 2cef47f9: set -e",
-  "12-17T15:53 auto: run_command 5af341fd: grep -rnE \"test_[a-z_]+\\.py|sheet\\.jpg|zoom\\.jpg|transitions|\\.jpg\" package.json .github/workflows c"
+  "12-17T15:53 auto: run_command 5af341fd: grep -rnE \"test_[a-z_]+\\.py|sheet\\.jpg|zoom\\.jpg|transitions|\\.jpg\" package.json .github/workflows c",
+  "12-17T15:53 auto: run_command e1a590c7: ls .github/workflows/ | grep -i -E \"analy|ci|check|test\"; grep -nE \"out/|sheet|\\.png|FILES|upload|te"
  ],
  "notes": [
   "Sajib approved 12-17: wire existing (ear_report) and build missing (smoothness, dense frames); fix script 404",
