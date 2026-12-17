@@ -19,6 +19,7 @@
 - Mood grades, slow-mo, hold: A15
 - QC, job safety, sizes: A16
 - Polish round: A17
+- engine-final (unit/CI tested, not shipped): A18
 - From earlier work, not re-tested: B
 - Cannot or not verified: C
 - Update log: D
@@ -166,6 +167,19 @@ Rule for editing: put a line in A only after a real test (say how and when). Unt
 - Duplicate-render guard: unit tests pass (`src/__tests__/job-guard.test.ts`). Retry limit 2 and the size/fps fallback line are skill text only, no code enforces them.
 - Not verified here: motion feel in playback, mouth shapes and eye direction at full size, 3D scene 2 look, synthwave sun colour, sounds by ear, 30 fps and a render with audio (the old project measured 30/60 fps with ffprobe on a 2 s silent clip).
 
+### A18. engine-final on dev (checked 2026-12-17: CI on c4e261c, 'Python tests' and 'Typecheck and test' = success)
+
+Unit/CI level only, not shipped to main:
+- `scripts/preflight.py` (test_preflight in CI).
+- `upstream_list`/`upstream_call` gateway code (gateway.test in `npm test`).
+- Render run times helper (run-times.test in `npm test`).
+- Screenshot VOICE stub for repo video pages (test_shot_voice in CI).
+- Sound presets module (test_sound_presets in CI).
+- Pixel effects (fx-pixel.test in `npm test`).
+- `ear_naturalness` and `ear_report` logic (their tests in CI; this says nothing about how well they judge voices).
+
+Live render on dev (2026-12-17, job 853164cc53ad41f2bf5f12fb749863dc, commit b4645bc, 4 s, 360x640, 30 fps, one runner, not on main yet): the render report shows `engine <sha> (<branch>)`, `html <ref>` and `CHECK OK: video+audio, ...` lines (REPORT_V2, MEDIA_CHECK). Not tested: the multi-runner path and a CHECK WARN case on a real render.
+
 ## B. Documented by earlier work, not re-tested on 2026-12-13
 
 - `check_render`, `list_toolbox`, `list_presets`, sharded render workflow with fallback to the single-runner workflow.
@@ -206,6 +220,11 @@ Not verified yet (no test done):
 - Context7 free terms; Workers AI free quota.
 
 
+engine-final, not verified (2026-12-17):
+- Flags `MIX_V2`, `SOUND_PRESET` (off by default), `STABLE_SEED`: no live render proof.
+- Gateway through the deployed Worker: not shipped, not tried live.
+- `test_ear_levels`, `test_ear_onsets`, `test_sound_preset_wire` are not in the CI Python list; not run today.
+
 ## D. Update log
 
 - 2026-12-13: first version (workbench-upgrade tasks 1-2).
@@ -213,3 +232,4 @@ Not verified yet (no test done):
 - 2026-12-13: tools-gaps-and-live-tests: wait_seconds, actions progress, image return, sound/compare/fallback live tests, UNSURE words over applause/music (tasks 2-11). Neurons-left not possible; laughter detection weak.
 - 2026-12-13: rule added to server INSTRUCTIONS: after any audio/video render run `analyze_media` before delivering (task 9). Detection, Worker quota fallback and `before` param were live-tested later the same day (see A).
 - 2026-12-16 (engine-polish task 15): added A17 (polish results, tested lines only).
+- 2026-12-17: engine-final T33 (part): added A18 and the engine-final not-verified list.

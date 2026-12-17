@@ -101,6 +101,64 @@ def settings(role):
             round(min(2.0, max(0.2, g)), 3), round(min(2.0, max(0.2, w)), 3))
 
 
+def style_fx_on():
+    """STYLE_FX=1: whisper becomes breathy and quieter; sad/tired quieter, angry louder. Off by default."""
+    return os.environ.get("STYLE_FX") == "1"
+
+
+# style -> level change in dB at intensity 1.0 (scaled by the intensity). Starting values, NOT judged by ear.
+STYLE_GAIN_DB = {"whisper": -6.0, "tired": -2.0, "sad": -1.5, "angry": 1.0}
+
+
+def whisperize(samples, rate, seed=7, n_fft=512):
+    """Breathy voice: keep the loudness shape of every frequency band, throw the pitch away (STFT magnitude with
+    random phase, fixed seed). Length and overall loudness (RMS) stay the same. Silence stays silent."""
+    x = np.asarray(samples, dtype=np.float32)
+    hop = n_fft // 4
+    if len(x) < n_fft * 2:
+        return x
+    win = np.hanning(n_fft).astype(np.float32)
+    xp = np.pad(x, (n_fft, n_fft))
+    frames = 1 + (len(xp) - n_fft) // hop
+    idx = np.arange(n_fft)[None, :] + hop * np.arange(frames)[:, None]
+    spec = np.fft.rfft(xp[idx] * win, axis=1)
+    phase = np.random.default_rng(seed).uniform(0, 2 * np.pi, spec.shape)
+    pieces = np.fft.irfft(np.abs(spec) * np.exp(1j * phase), n=n_fft, axis=1) * win
+    out = np.zeros(len(xp), dtype=np.float64)
+    weight = np.zeros(len(xp), dtype=np.float64)
+    for i in range(frames):
+        out[i * hop: i * hop + n_fft] += pieces[i]
+        weight[i * hop: i * hop + n_fft] += win * win
+    out = (out / np.maximum(weight, 1e-6))[n_fft: n_fft + len(x)].astype(np.float32)
+    before, after = float(np.sqrt(np.mean(x * x))), float(np.sqrt(np.mean(out * out)))
+    return out * (before / after) if after > 0 else out
+
+
+def style_gain_db(role):
+    """Level change in dB that a style asks for (0 for other styles). The MIX_V2 level match keeps this difference."""
+    name, _, power = str(role or "").lower().partition("@")[0].partition(":")
+    try:
+        k = min(1.5, max(0.3, float(power))) if power else 1.0
+    except ValueError:
+        k = 1.0
+    return STYLE_GAIN_DB.get(name, 0.0) * k
+
+
+def apply_style(samples, rate, role):
+    """Style colour on a finished line (flag STYLE_FX). Off or an unlisted style: the samples come back unchanged."""
+    if not style_fx_on():
+        return samples
+    name, _, power = str(role).lower().partition("@")[0].partition(":")
+    if name not in STYLE_GAIN_DB:
+        return samples
+    try:
+        k = min(1.5, max(0.3, float(power))) if power else 1.0
+    except ValueError:
+        k = 1.0
+    out = whisperize(samples, rate) if name == "whisper" else np.asarray(samples, dtype=np.float32)
+    return np.clip(out * (10 ** (STYLE_GAIN_DB[name] * k / 20)), -1.0, 1.0).astype(np.float32)
+
+
 def estimate_pitch(samples, rate, low=70, high=400):
     """Median pitch (Hz) of the voiced, louder frames, by autocorrelation; None if too little voiced sound."""
     x = np.asarray(samples, dtype=np.float32)
@@ -158,6 +216,20 @@ def gap_after(sentence, base, n, m):
         k = 1.0
     wobble = 1 + ((n * 37 + m * 91) % 7 - 3) / 30
     return round(min(2.0, max(0.15, base * k * wobble)), 3)
+
+
+def stable_seed_on():
+    """STABLE_SEED=1: take seeds and pause wobble come from the line itself. Off by default."""
+    return os.environ.get("STABLE_SEED") == "1"
+
+
+def seed_index(n, text, role, rate):
+    """Number that seeds a line's takes and pauses. Off: n, the position among the lines being synthesized,
+    which changes with the shard layout and the cache, so one line can get a different take and length."""
+    if not stable_seed_on():
+        return n
+    blob = json.dumps([text, str(role).lower(), rate])
+    return int(hashlib.sha256(blob.encode()).hexdigest()[:6], 16)
 
 
 def sentence_tempo(m, count):
@@ -399,11 +471,12 @@ def _synthesize_uncached(jobs, log=print):
             notes.append(f"unknown style or speaker '{role}' in line {n}: that part was ignored (neutral voice)")
         pieces, words, offset = [], [], 0.0
         sentences = split_sentences(text)
+        key_n = seed_index(n, text, role, rate)
         for m, sentence in enumerate(sentences):
             best = None
             spent["sentences"] += 1
             for take in range(TAKES):
-                torch.manual_seed(1234 + n * 101 + m * 11 + take)
+                torch.manual_seed(1234 + key_n * 101 + m * 11 + take)
                 began = time.time()
                 wav = model.generate(sentence, language_id="en", exaggeration=exaggeration, cfg_weight=cfg)
                 spent["gen"] += time.time() - began
@@ -473,11 +546,11 @@ def _synthesize_uncached(jobs, log=print):
                 ramp = np.linspace(0, 1, fade, dtype=np.float32)
                 samples[:fade] *= ramp
                 samples[-fade:] *= ramp[::-1]
-            pause = gap_after(sentence, gap_s, n, m)
+            pause = gap_after(sentence, gap_s, key_n, m)
             gap = np.zeros(int(pause * model.sr), dtype=np.float32)
             pieces += [samples, gap]
             offset += length + pause
-        save_wav(path, np.concatenate(pieces[:-1]), model.sr)
+        save_wav(path, apply_style(np.concatenate(pieces[:-1]), model.sr, role), model.sr)
         results.append(words)
         log(f"Voice line {n + 1}/{len(jobs)} ({role}) done")
     notes.insert(0, f"voice time: generate {spent['gen']:.0f}s, listen {spent['listen']:.0f}s, "
@@ -495,8 +568,12 @@ def _cache_dir():
 
 
 def _cache_key(text, role, rate):
-    blob = json.dumps([CACHE_VERSION, WHISPER_MODEL, TAKES, GOOD_SCORE, PACE, SENTENCE_GAP, settings(role), str(role).lower(), rate, text],
-                      sort_keys=True)
+    parts = [CACHE_VERSION, WHISPER_MODEL, TAKES, GOOD_SCORE, PACE, SENTENCE_GAP, settings(role), str(role).lower(), rate, text]
+    if stable_seed_on():  # stable takes are cached apart; keys are unchanged while the flag is off
+        parts.append("stable-seed")
+    if style_fx_on():  # styled lines are cached apart; keys are unchanged while the flag is off
+        parts.append("style-fx-1")
+    blob = json.dumps(parts, sort_keys=True)
     return hashlib.sha256(blob.encode()).hexdigest()[:32]
 
 

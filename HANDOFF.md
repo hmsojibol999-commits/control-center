@@ -32,6 +32,7 @@ See `TESTING.md`. Skill `make-video` (list_toolbox) is the single-command flow; 
 - The plan job runs without the render container.
 - One voice shard: the timeline job speaks the lines. One frame shard (up to 10 s): it also renders and joins.
 - `render_stages.py cached K` installs the voice stack only when a line is not in the cache.
+- The workflow sets `REPORT_V2=1` and `MEDIA_CHECK=1`: `scripts/release_notes.py` adds engine, HTML ref and a warn-only CHECK line to the release notes.
 - Kaggle GPU rendering (tasks 7-8) is paused; nothing uses the GPU.
 
 ## Workbench (2026-12-13)

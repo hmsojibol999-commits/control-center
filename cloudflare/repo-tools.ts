@@ -5,6 +5,7 @@
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { WORK_BRANCH, assertWritable, shortBranch } from "../src/guard.js";
+import { runTimes, type JobT } from "../src/run-times.js";
 
 export interface RepoEnv {
   GH_TOKEN: string;
@@ -174,7 +175,7 @@ function patchSummary(files: Array<{ filename: string; status: string; additions
   return parts.join("\n\n");
 }
 
-type Run = { id: number; name?: string; display_title?: string; status: string; conclusion: string | null; html_url: string; created_at: string; head_branch?: string };
+type Run = { id: number; name?: string; display_title?: string; status: string; conclusion: string | null; html_url: string; created_at: string; run_started_at?: string | null; updated_at?: string | null; head_branch?: string };
 
 export async function findExecRun(env: RepoEnv, jobId: string): Promise<Run | null> {
   const data = await ghJson<{ workflow_runs?: Run[] }>(env, `/actions/workflows/${EXEC_WORKFLOW}/runs?event=workflow_dispatch&per_page=50`);
@@ -245,7 +246,7 @@ export function registerRepoTools(server: McpServer, env: RepoEnv, onEvent?: (te
   });
 
   server.registerTool("repo_read", {
-    description: "Read up to 10 files (or line ranges) in one call. Use start/end to read only the part you need. Set numbers:true to prefix line numbers.",
+    description: "Read up to 10 files in one call; start/end for line ranges; numbers:true adds line numbers.",
     inputSchema: {
       files: z.array(z.object({
         path: z.string().min(1).max(300),
@@ -319,11 +320,11 @@ export function registerRepoTools(server: McpServer, env: RepoEnv, onEvent?: (te
 
   server.registerTool("repo_commit", {
     description:
-      "Change files and commit them in ONE commit. Per file use exactly one of: content (full text), edits (find/replace: old must match once, or all:true), base64 (binary), delete:true, rename_to. Prefer edits for small changes. Fails safely (nothing committed) if any edit does not match.",
+      "Change files in ONE commit. Per file use one of: content, edits (old must match once, or all:true), base64, delete, rename_to. Prefer edits. Nothing is committed if an edit fails.",
     inputSchema: {
       message: z.string().min(1).max(500),
       branch: z.string().max(200).optional().describe("Default dev. main is locked."),
-      create_branch_from: z.string().max(200).optional().describe("Create branch from this ref first if it does not exist"),
+      create_branch_from: z.string().max(200).optional().describe("Create the branch from this ref if missing"),
       changes: z.array(z.object({
         path: z.string().min(1).max(300),
         content: z.string().optional(),
@@ -333,7 +334,7 @@ export function registerRepoTools(server: McpServer, env: RepoEnv, onEvent?: (te
         rename_to: z.string().max(300).optional(),
         executable: z.boolean().optional(),
       })).min(1).max(40),
-      check: z.boolean().optional().describe("true = after committing also run typecheck+build+test and return the result (saves a call)"),
+      check: z.boolean().optional().describe("true = also run check after committing"),
     },
   }, async ({ message, branch, create_branch_from, changes, check }) => {
     try {
@@ -408,7 +409,7 @@ export function registerRepoTools(server: McpServer, env: RepoEnv, onEvent?: (te
 
   server.registerTool("repo_git", {
     description:
-      "Git operations. action: branches | create_branch(name, from) | delete_branch(name) | log(ref, path, n) | show(sha) | diff(base, head) | restore(to, branch: new commit making branch equal to an older commit) | merge(head into base).",
+      "Git: branches | create_branch(name, from) | delete_branch(name) | log(ref, path, n) | show(sha) | diff(base, head) | restore(to, branch: make branch equal to commit to) | merge(head into base).",
     inputSchema: {
       action: z.enum(["branches", "create_branch", "delete_branch", "log", "show", "diff", "restore", "merge"]),
       name: z.string().max(200).optional(),
@@ -492,10 +493,10 @@ export function registerRepoTools(server: McpServer, env: RepoEnv, onEvent?: (te
 
   server.registerTool("run_command", {
     description:
-      "Run bash on a fresh GitHub Ubuntu runner with the repo checked out. setup picks Node 22 and/or Python 3.12. commit_message commits and pushes file changes. Returns job_id; then command_result (wait_seconds).",
+      "Run bash on a fresh GitHub runner with the repo checked out. setup: Node 22 and/or Python 3.12. commit_message commits and pushes changes. Returns job_id for command_result.",
     inputSchema: {
       command: z.string().min(1).max(8000),
-      ref: z.string().max(200).optional().describe("Branch to check out. Default dev. Commits to main are refused."),
+      ref: z.string().max(200).optional().describe("Default dev; commits to main refused."),
       setup: z.enum(["node", "python", "both", "none"]).default("node"),
       commit_message: z.string().max(300).optional(),
       timeout_minutes: z.number().int().min(1).max(60).default(15),
@@ -594,11 +595,12 @@ export function registerRepoTools(server: McpServer, env: RepoEnv, onEvent?: (te
       if (rerun) { await gh(env, `/actions/runs/${id}/rerun-failed-jobs`, { method: "POST" }); return ok(`Re-run requested for ${id}`); }
       const r = await ghJson<Run>(env, `/actions/runs/${id}`);
       if (r.status !== "completed") {
-        const { jobs } = await ghJson<{ jobs: Array<{ name: string; status: string; steps?: Array<{ name: string; status: string; conclusion: string | null }> }> }>(env, `/actions/runs/${id}/jobs?per_page=30`);
+        const { jobs } = await ghJson<{ jobs: Array<{ name: string; status: string; started_at?: string | null; completed_at?: string | null; steps?: Array<{ name: string; status: string; conclusion: string | null; started_at?: string | null; completed_at?: string | null }> }> }>(env, `/actions/runs/${id}/jobs?per_page=30`);
         const mark = (s: { status: string; conclusion: string | null }) => (s.status === "completed" ? (s.conclusion === "success" ? "done" : s.conclusion ?? "done") : s.status === "in_progress" ? "RUNNING" : "waiting");
-        return ok(`${r.name}: ${r.status} (${r.head_branch ?? ""}) started ${r.created_at.slice(5, 16)}\n${jobs.map((j) => `## ${j.name} ${j.status}\n${(j.steps ?? []).map((s) => `${mark(s)}: ${s.name}`).join("\n")}`).join("\n")}`);
+        return ok(`${r.name}: ${r.status} (${r.head_branch ?? ""}) started ${r.created_at.slice(5, 16)}\n${runTimes(r, jobs)}\n${jobs.map((j) => `## ${j.name} ${j.status}\n${(j.steps ?? []).map((s) => `${mark(s)}: ${s.name}`).join("\n")}`).join("\n")}`);
       }
-      return ok(`${r.name}: ${r.status}/${r.conclusion ?? "-"} (${r.head_branch ?? ""})\n${await jobLogs(env, id, lines)}`);
+      const times = await ghJson<{ jobs: JobT[] }>(env, `/actions/runs/${id}/jobs?per_page=30`).then((d) => runTimes(r, d.jobs), () => "");
+      return ok(`${r.name}: ${r.status}/${r.conclusion ?? "-"} (${r.head_branch ?? ""})\n${times ? `${times}\n` : ""}${await jobLogs(env, id, lines)}`);
     } catch (e) { return fail(e); }
   });
 }

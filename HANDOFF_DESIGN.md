@@ -55,3 +55,14 @@ One short block: files + skills read, NEXT in own words, the trap it will avoid.
 - No questions: take the default and record it as a decision. Stop only for money, deleting user data, public links, GPU/paid.
 - Needs Sajib (not blocking): A/B listening, ship yes, connector refresh, real phone clips (capcut pending tests).
 - Sajib has about 10 Gmail accounts and switches chats when a limit ends; sessions can end after 1-2 minutes. Checkpoint before each task and after each chunk.
+
+## H5 cold-start result (12-16)
+- Chat started with only 'continue project mcp'. Agent did project_resume, read AGENT_CARD, POWERS, TRAPS, skill:agent-efficiency, stated proof (files, NEXT, trap) before any code, verified H4 by check (PASS), checkpointed. Pinned command works.
+- Token count: NOT measured (unsure).
+- Miss: it did not know repo_read/check names until tool_search; POWERS section 1 covers it.
+
+## Task order (Sajib 12-16: light first, heavy last)
+WHY: light tasks need no long test, the agent verifies alone (check, unit test, reading), so they cost fewer tokens and can be shipped early.
+LIGHT (do first, in this order): 19 gateway design, 23 skills from shotcraft, 24 skills batch 2, 20 gateway build + unit tests, 22 pixelfx, 26 render duration script, 21 gateway cost test, 33 docs true, 27, 28.
+HEAVY (last, ONE batch): 15 audio verify, 16 voice styles, 17 live voice length, 18 music+sfx, 29-32 renders and live proof, then 34 ship, 35 final.
+Blocked tasks 9 and 25 (ship) stay until all work is complete (Sajib).

@@ -2,6 +2,8 @@
 // Helpers, never templates. Written from our own verified docs (toolbox-doc.ts, CAPABILITIES.md, GAPS.md); nothing copied from outside sources.
 // Rules checked by src/__tests__/skills.test.ts: body 2200 chars max, when 140 max, no backticks inside a body.
 // Keep the exact layout of each entry (the test reads it).
+import { DIGESTS } from "./skill-digests.js";
+
 export const SKILLS: Record<string, { when: string; body: string }> = {
   "seek-pure-animation": {
     when: "Writing or debugging seek(t): why the same time must give the same frame, banned APIs, wrapper conflicts.",
@@ -127,6 +129,7 @@ Long reference: analyze all of it, but agree on the length to build with the use
 4. EDIT: mode render, payload {pre, plan, preview true, name edit1}. Preview is half size: check frames and summary, change only what was asked. Final: preview false.
 PLAN: v 1, size [1080,1920], fps 30, media {key: file}, clips [{src,in,out,speed .25-4,zoom [1,1.2],focus [x,y],fit cover|contain,vol,mute,trans {type,dur}}] (photo: dur, motion kenburns), trans, grade {brightness,contrast,saturation,gamma}, texts [{at,dur,text,pos bottom|center|top,size,color,bg}], subs {lines [{src,s,e,text}]}, music {src,vol,duck}, fx [{type punch|shake|glitch,at,dur,power: punch .01-.5 zoom (.12), shake 1-80 px (18), glitch 1-40 px}], overlays [{src,at}]. in/out/s/e are SOURCE seconds; at/dur OUTPUT seconds. trans: fade dissolve wipeleft wiperight slideleft slideright circleopen circleclose fadeblack pixelize radial smoothleft smoothright.
 PRE (optional, in order, each makes a new file): {type parallax,photo,out .mp4,dur,size,focus '0.5,0.4'}; {type edit,out,plan}; {type join,a,b,out,name crosswarp,dur} (same size and fps); {type words,out .json,plan without overlays,transcript result-<job>-transcript.json,src}; {type overlay,out .webm,size,html,words}: transparent seek(t) page with lib/toolbox.js and window.DURATION; captions: const W=__WORDS__; FX.kinetic(el,t,W,{per:3}).
+CHECK A RESULT: analyze_media takes no private draft. A render stores <name>-<kind>-summary.txt + frames (loudness, silence, cuts): read via edit_media result. No sound tags, no words.
 5. DELIVER: final mp4 stays in the private draft. Ask the user, then mode share, payload {file:'result-<job>-<name>.mp4'}; result gives a PUBLIC tap link. Remove: action delete, media_id share-...
 Not verified: real phone footage, files over 100 MB.`,
   },
@@ -148,6 +151,7 @@ COLOURS used: ink #0d0f14, paper #f3efe6, red #ff4d5e = mistake, green #2fe08a /
 TEXT SIZES used (px): STOP 280 weight 900; hook bubble words 170; example sentence 80; correct card 96; pills 80; labels 54-68 with letter-spacing 6-12; chip 58.
 TIMING: scene starts = voice line starts. Every word appears at its own VOICE word time (find the word in the line by text; fallback: line start + 0.3 s per word): 0.3 s, back ease, rise 40 px, scale .9 to 1. Never guess seconds.
 SOUNDS used in Ep01: whoosh, whoosh_fast, slide, swoosh_up, pop, riser (0.45 s before STOP), impact, wrong, strike, highlight; volumes 0.14-0.4.
+VOICE AND SOUND per line: skill:voice-direction and skill:sound-direction. Start: hook hook, mistake serious, correction happy:0.8, quiz teach, answer excited, outro cta (not verified by ear).
 BACKGROUNDS: one FX.canvas per scene (aurora, grid, paper, bokeh); the correction scene is light on purpose.
 PEOPLE: use skill:characters (SVG people and speech bubbles) instead of the old square AI picture.
 Check: preview 6 frames per scene change, look at clipped text and bubbles. Not verified: a full remake with characters (project english-shorts-style-upgrade).`,
@@ -292,6 +296,29 @@ Checkpoint after stage 5 and after stage 7. Not verified: the whole flow end to 
 6. Free and open only. Money, deleting data, public links, GPU or ship: ask first.
 Act in small steps. Stay inside what was asked; report other problems, do not fix them unasked.`,
   },
+  "camera-shots": {
+    when: "Planning shots and camera moves for a video: which move says what, and how long to hold.",
+    body: `CAMERA AND SHOTS. Pick the move by what the viewer should feel. Numbers are starting points.
+- Slow push in: please look. 3 s or more.
+- Snap zoom (about 0.2 s, ease in, small overshoot or short shake): THIS one. Show the wide view first, then hold to read.
+- Depth slide: 3 layers moving at different speeds (far blurred, middle sharp, near fast). End on the subject and lift it.
+- Freeze and orbit: stop the content, keep the camera moving. For the one peak number.
+- Pull back while the rest dims: ending, only this matters.
+RULES: one move per shot; one trick is the star only once per video; keep dense information facing front, tilt only for mood; no handheld shake by default; full screen beat hits 3 at most; opening has one hero and one complete arc; speed comes from easing and stagger, never linear motion.
+Hold at least 1 s after key text or a logo lands.
+Ideas from video-shotcraft (Apache-2.0), rewritten.`,
+  },
+  "shot-review": {
+    when: "Directing and reviewing before delivery: feature coverage, phone readability, rework habits.",
+    body: `SHOT REVIEW.
+PLAN: list what must be shown and give each a shot. Cut shots that repeat information. From a reference, list its techniques first, then choose what fits this video.
+READABILITY (short side 1080 px): narration text letter height 56 px or more, other text to be read 32 px or more. Text in zoomed shots must stay sharp: make the source large and scale down.
+HONEST SCREENS: a real product page is shown from a real screenshot; mock content is full and believable, with no private data.
+SOUND: lock the picture first, then place effects on frames; any timing change means placing them again.
+CHECK: look at rendered frames yourself for layout, shake, blur and overlap before the user sees them.
+FEEDBACK: if it is unclear which part is meant, ask first; undo a wrong change instead of patching over it.
+Ideas from video-shotcraft (Apache-2.0), rewritten.`,
+  },
   "agent-efficiency": {
     when: "Saving tokens and surviving the usage limit during long work.",
     body: `AGENT EFFICIENCY.
@@ -326,6 +353,43 @@ Voice: decide emotion, pace and pause per line first. Spell out numbers and name
 Sound: the voice is the clock; keep music 8 to 15 dB under it. Align a sound effect by its peak. About -14 LUFS social, -16 long talk, true peak under -1 dBTP, measured on the final file. CC0 or own sound; note the licence.
 analyze_media checks words and levels, not emotion: ask the user to listen.`,
   },
+  "voice-direction": {
+    when: "Setting voiceover fields: engine, style and intensity, speaker, rate, pause. Which line sounds how.",
+    body: `VOICE DIRECTION (render_html voiceover fields). Choose the feeling with skill:script-direction, then set it here.
+ENGINE: chatterbox (default) is English only; other languages always use edge (set voice).
+STYLE per line: happy excited sad tender angry scared whisper serious funny tired, or hook teach example calm cta. Intensity sad:0.5 to sad:1.5. Omit and the engine picks.
+SPEAKER: man woman boy girl old_man old_woman. Chatterbox has one voice; a speaker is that voice pitch-shifted, so check two speakers sound different.
+PACE: rate in percent (learners -5 to -15). pause = seconds before the line (default 0.35). Omit start.
+KNOWN LIMITS (measured): the ear model heard 26 of 27 Chatterbox style lines as neutral, and all 18 edge lines as neutral. The mix narrows level gaps (whisper -4.8 dB raw, -2.5 mixed). So never rely on voice alone for a feeling: add face, colour, music, sfx.
+Ask the user to listen; analyze_media cannot judge emotion.`,
+  },
+  "sound-direction": {
+    when: "Planning music, sound effects and levels for a whole video: what plays where and how loud.",
+    body: `SOUND DIRECTION (render_html music, music_volume, sfx). General loudness advice: skill:script-sound.
+ENGINE MIX: voice is set to -16 LUFS; music_volume 0.35 puts music about 10 LU under it, 0.2 about 15 LU under; music and effects duck under speech.
+MUSIC: one track per video: happy sad tense epic calm funny romantic, default, none or an https URL.
+CUE MAP before building, one row per moment: time, event, sfx, volume. One-shots 0.15-0.4, ambience 0.08-0.2 repeated about every 2.6 s, at most 3 sounds at once, short silence before a big hit.
+JOBS: transition = whoosh or slide; word or icon lands = pop; wrong = wrong or strike; right = correct or ding; build-up = riser then impact; feeling = sigh, gasp, sad_sting, heartbeat.
+TIMING: time cues from VOICE words. A sound peaks after its start (whoosh peaks 0.18 s in), so start it that much early.
+Sound names: list_toolbox. Unknown names are skipped and listed in the render report.
+Not verified: the mix by ear.`,
+  },
+  "video-direction": {
+    when: "Before a video with voice: which skills to read in what order, and the whole-video check across picture, voice and sound.",
+    body: `VIDEO DIRECTION (the order; details live in the named skills).
+1. skill:director = type, length, storyboard rows.
+2. skill:script-direction = per line emotion, pace, pause.
+3. skill:voice-direction, then skill:sound-direction.
+4. skill:camera-shots for moves.
+WHOLE-VIDEO CHECK on the storyboard, before HTML:
+- One main idea; the viewer can say it in one line.
+- One peak, in the last third unless the hook is the point.
+- Picture, voice and sound say the same thing at the same word.
+- Contrast: a quiet beat before the loud one; scene lengths vary.
+- Same character, colour and font meaning from start to end.
+AFTER preview: skill:shot-review and skill:video-qa.
+Read only the skills the video needs; a silent or motion-only video skips the voice ones.`,
+  },
   "mcp-tools": {
     when: "Adding or changing a tool of this MCP server.",
     body: `MCP TOOLS.
@@ -340,16 +404,20 @@ After the change: check, then ship only with the user's yes; he refreshes the co
 
 function index(): string {
   const lines = Object.entries(SKILLS).map(([name, s]) => `- ${name}: ${s.when}`);
-  return `SKILLS (short notes; read one with list_toolbox topic "skill:<name>", only when it fits the task):\n${lines.join("\n")}`;
+  return `SKILLS (read one with list_toolbox topic "skill:<name>" = short digest, or "skill:<name>:full" = full text; only when it fits the task):\n${lines.join("\n")}`;
 }
 
 // undefined = not a skills topic (list_toolbox falls back to its other topics).
 export function skillsText(topic?: string): string | undefined {
   if (topic === "skills") return index();
   if (typeof topic === "string" && topic.startsWith("skill:")) {
-    const name = topic.slice(6).trim();
+    const raw = topic.slice(6).trim();
+    const full = raw.endsWith(":full");
+    const name = full ? raw.slice(0, -5).trim() : raw;
     const s = Object.prototype.hasOwnProperty.call(SKILLS, name) ? SKILLS[name] : undefined;
-    return s ? s.body : `Unknown skill. ${index()}`;
+    if (!s) return `Unknown skill. ${index()}`;
+    if (full) return s.body;
+    return Object.prototype.hasOwnProperty.call(DIGESTS, name) ? DIGESTS[name] : s.body;
   }
   return undefined;
 }

@@ -30,6 +30,7 @@ AUDIO_FORMATS = {".mp3": "mp3", ".wav": "wav", ".ogg": "ogg", ".m4a": "mov"}
 # music_volume 0.35 (the old default) means "music at MUSIC_LUFS"; other values scale from there.
 VOICE_LUFS = -16
 MUSIC_LUFS = -26
+V2_MAKEUP_DB = 2.0  # MIX_V2 has no final loudnorm: raise the lines so the whole mix lands near VOICE_LUFS
 MUSIC_BASE_VOLUME = 0.35
 
 
@@ -158,12 +159,16 @@ def chatterbox_voice(lines, voice, rate):
     return {i: (job[3], w) for i, job, w in zip(picked, jobs, words)}
 
 
+LINE_GAINS = []  # style level in dB per voice clip, filled by make_voice and used by MIX_V2
+
+
 def make_voice(lines, voice, rate, engine="chatterbox", prepared=None):
     """Return clips [(path, start, tempo)], timings for the page and the time the last line ends.
 
     A line without "start" begins "pause" seconds after the previous one. Lines never overlap.
     """
     clips, timings, end = [], [], 0.0
+    LINE_GAINS.clear()
     if prepared is not None:  # sharded run: every line was already spoken, {i: (path, words, kind)}
         ready = {i: (pathlib.Path(p), w) for i, (p, w, kind) in prepared.items() if kind == "cb"}
     else:
@@ -206,6 +211,8 @@ def make_voice(lines, voice, rate, engine="chatterbox", prepared=None):
                        "end": round(start + w["end"] / tempo, 3)} for w in words],
         })
         clips.append((path, start, tempo))
+        from voice_chatterbox import style_gain_db
+        LINE_GAINS.append(style_gain_db(style))
     return clips, timings, end
 
 
@@ -318,6 +325,10 @@ def sfx_track(cues, seconds, path):
         mix[i:i + len(seg)] += seg * min(1.0, max(0.0, volume))
         used += 1
     if used:
+        if PRESET:  # SOUND_PRESET=1: sfx gain and reverb tail from the preset (duck is not wired yet)
+            import sound_presets
+            n = len(mix)
+            mix = sound_presets.reverb(mix * PRESET["sfx_gain"], PRESET["reverb_mix"], PRESET["reverb_decay"])[:n]
         peak = float(np.max(np.abs(mix)))
         if peak > 0.9:  # stacked effects must not hard-clip before the mix chain
             mix = mix * (0.9 / peak)
@@ -366,9 +377,39 @@ def mix_v2_on():
     return os.environ.get("MIX_V2") == "1"
 
 
-def voice_line_filter(index, n, tempo, start, v2):
+PRESET = None  # set by apply_preset when SOUND_PRESET=1 and the spec names a sound_preset
+
+
+def sound_preset_on():
+    """SOUND_PRESET=1 lets spec['sound_preset'] (clean, punchy, cinematic, calm) set music level, sfx gain and sfx reverb. Off by default."""
+    return os.environ.get("SOUND_PRESET") == "1"
+
+
+def apply_preset(spec):
+    """Flag off or no sound_preset in the spec: change nothing and return None. Otherwise set music_volume and PRESET."""
+    global PRESET
+    PRESET = None
+    if not sound_preset_on() or not spec.get("sound_preset"):
+        return None
+    import sound_presets
+    PRESET = sound_presets.preset(str(spec["sound_preset"]))
+    spec["music_volume"] = PRESET["music_volume"]
+    return PRESET
+
+
+def line_gain_db(path, target):
+    """Static gain in dB that brings one voice file to `target` LUFS (0 if it cannot be measured)."""
+    run = subprocess.run(["ffmpeg", "-nostats", "-i", str(path), "-af", "ebur128", "-f", "null", "-"],
+                         capture_output=True, text=True)
+    found = re.findall(r"I:\s+(-?[\d.]+) LUFS", run.stderr)
+    if not found or float(found[-1]) < -50:
+        return 0.0
+    return target - float(found[-1])
+
+
+def voice_line_filter(index, n, tempo, start, v2, gain_db=0.0):
     """Filter text for one voice line. v2 adds a per-line level match so quiet and loud lines sit together."""
-    level = f"loudnorm=I=-18:TP=-2:LRA=7," if v2 else ""
+    level = f"volume={gain_db:.2f}dB,alimiter=limit=0.84:level=false," if v2 else ""
     return (f"[{index}:a]atempo={tempo:.3f},{level}adelay={int(start * 1000)}:all=1,"
             f"aresample={SR}[v{n}]")
 
@@ -396,15 +437,20 @@ def mux(silent, final, total, clips, music, music_volume, effects):
     voices = []
     for n, (path, start, tempo) in enumerate(clips):
         cmd += ["-i", str(path)]
-        graph.append(voice_line_filter(index, n, tempo, start, mix_v2_on()))
+        gain = 0.0
+        if mix_v2_on():  # line target = VOICE_LUFS plus what the style asks for
+            gain = line_gain_db(path, VOICE_LUFS + V2_MAKEUP_DB + (LINE_GAINS[n] if n < len(LINE_GAINS) else 0.0))
+        graph.append(voice_line_filter(index, n, tempo, start, mix_v2_on(), gain))
         voices.append(f"[v{n}]")
         index += 1
     keys = int(bool(music)) + int(bool(effects)) if voices else 0
     if voices:
+        dynamics = ("alimiter=limit=0.84:level=false" if mix_v2_on() else
+                    "acompressor=threshold=0.125:ratio=3:attack=8:release=120:makeup=1.5,"
+                    f"loudnorm=I={VOICE_LUFS}:TP=-2:LRA=7")
         chain = (f"{''.join(voices)}amix=inputs={len(voices)}:duration=longest:normalize=0,apad,"
                  f"atrim=0:{total:.3f},highpass=f=80,{voice_eq_filter(mix_v2_on())}"
-                 "acompressor=threshold=0.125:ratio=3:attack=8:release=120:makeup=1.5,"
-                 f"loudnorm=I={VOICE_LUFS}:TP=-2:LRA=7,aresample={SR}")
+                 f"{dynamics},aresample={SR}")
         if keys:
             chain += f",asplit={1 + keys}[vo]" + "".join(f"[k{j}]" for j in range(keys))
         else:
@@ -436,9 +482,11 @@ def mux(silent, final, total, clips, music, music_volume, effects):
             mix.append("[s2]")
         else:
             mix.append("[s]")
+    # v2 with voice: levels are already set, only limit peaks, so quiet lines are not lifted again
+    final_level = ("alimiter=limit=0.84:level=false" if mix_v2_on() and voices else
+                   f"alimiter=limit=0.95:level=false,loudnorm=I={VOICE_LUFS}:TP=-1.5:LRA=11")
     graph.append(f"{''.join(mix)}amix=inputs={len(mix)}:duration=longest:normalize=0,"
-                 "alimiter=limit=0.95:level=false,"
-                 f"loudnorm=I={VOICE_LUFS}:TP=-1.5:LRA=11,aresample=48000,apad[a]")
+                 f"{final_level},aresample=48000,apad[a]")
     cmd += ["-filter_complex", ";".join(graph), "-map", "0:v", "-map", "[a]", "-c:v", "copy",
             "-c:a", "aac", "-b:a", "192k", "-t", f"{total:.3f}", str(final)]
     subprocess.run(cmd, check=True)
@@ -689,6 +737,7 @@ def render_frames(html, libs, assets_dir, allowed, spec, frames, fps, duration, 
 
 def main():
     spec = load_spec()
+    apply_preset(spec)
     OUT.mkdir(exist_ok=True)
     assets = OUT / "assets"
     assets.mkdir(exist_ok=True)

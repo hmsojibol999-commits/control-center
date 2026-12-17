@@ -84,4 +84,14 @@ w, n, e = cb.synthesize_safe(one, log=logs.append, synth=broken)
 assert w is None and n == [] and isinstance(e, ValueError) and len(logs) == 2, (w, n, e, logs)
 note = cb.fallback_note(e, 3)
 assert note.startswith("FALLBACK") and "ValueError" in note and "3 line" in note and "edge" in note
+import os
+os.environ.pop("STABLE_SEED", None)
+assert cb.seed_index(3, "Hi.", "sad", 0) == 3
+off_key = cb._cache_key("Hi.", "sad", 0)
+os.environ["STABLE_SEED"] = "1"
+assert cb.seed_index(0, "Hi.", "sad", 0) == cb.seed_index(7, "Hi.", "sad", 0)
+assert cb.seed_index(0, "Hi.", "sad", 0) != cb.seed_index(0, "Bye.", "sad", 0)
+assert cb._cache_key("Hi.", "sad", 0) != off_key
+os.environ.pop("STABLE_SEED")
+assert cb._cache_key("Hi.", "sad", 0) == off_key
 print("voice helpers OK", sorted(values))

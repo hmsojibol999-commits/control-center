@@ -239,7 +239,7 @@ export function registerProjectTools(server: McpServer, env: RepoEnv): void {
       decision: z.string().max(300).optional(),
       next: z.string().max(300).optional(),
       note: z.string().max(200).optional(),
-      session_notes: z.array(z.string().min(1).max(300)).max(25).optional().describe("Full current list of important chat points; REPLACES the old notes (drop outdated, keep valid, add new)"),
+      session_notes: z.array(z.string().min(1).max(300)).max(25).optional().describe("Full list; REPLACES old notes (drop outdated, keep valid, add new)"),
       report: z.string().max(1500).optional().describe("Progress report; replaces the old one"),
       status: z.enum(["planning", "active", "paused", "done"]).optional(),
       plan: z.string().min(1).max(6000).optional().describe("Replaces the plan"),

@@ -66,3 +66,21 @@ Task 6 (naturalness score) is still open. Task 12 (Bangla) is postponed.
   - Step-Audio-EditX 3B: Apache-2.0, but needs an NVIDIA GPU (12-16 GB, tested on L40S). REJECTED (GPU only, no Kaggle).
 - Provisional pick: default = Chatterbox (MIT, emotion levers); fallback = Kokoro (Apache, CPU, fast, already installed). Qwen3-TTS 0.6B = optional third candidate for the S6 A/B. Final pick by Sajib's ear (task 31).
 - Not verified: any quality claim; RTF on our runner; Chatterbox RTF.
+
+## engine-final task 17: why line lengths differ (2026-12-16, code reading only, nothing rendered)
+- Found: torch seed and pause wobble used n = position among the lines being synthesized (only uncached ones, per shard). Sharded, unsharded and part-cached runs can give one line a different take and length.
+- Fix: STABLE_SEED=1 seeds from text + style + rate. OFF by default, not wired in the workflows (task 32).
+- Not verified: that this explains why live lines were LONGER (it explains different, not the direction). Same pinned torch 2.6.0 and chatterbox-tts 0.1.7 in both workflows. Proof needs per-line durations from two real runs (heavy batch).
+
+## T15 MIX_V2 audio A/B (2026-12-17, job 4eee3479, render image :dev, edge en-US-AriaNeural, 3 lines, no music/sfx)
+- Raw line RMS dB: normal -19.5, quiet (volume -60) -28.2, loud (+40) -15.6 (spread 12.6).
+- MIX_V2=0: -15.1 / -17.1 / -12.7, spread 4.4; -15.8 LUFS, peak -1.5, LRA 5.8.
+- MIX_V2=1: -15.1 / -15.5 / -14.6, spread 0.9; -15.8 LUFS, peak -1.5, LRA 4.0.
+- WARNING for T16: per-line level match removes an intended whisper (quiet line ends 0.4 dB under normal). Keep the flag OFF until whisper lines are exempt.
+- Not checked: by ear, with music/sfx, Chatterbox lines, de-esser/EQ effect alone.
+
+## T16 MIX_V2 without voice loudnorm (2026-12-17, render image :dev, edge en-US-AriaNeural, same sentence per style)
+- Static per-line gain + alimiter, +2 dB makeup (ac31ba7, check PASS). Job b69bce78: normal/whisper/angry/sad -15.5 / -20.6 / -14.8 / -16.6 dB RMS; -16.6 LUFS, peak -1.5. Whisper 5.1 dB under normal (old mix 2.3, job 1aefffdf).
+- Sine music at 0.2: -15.5 / -20.5 / -14.8 / -16.5; -16.5 LUFS.
+- Sad vs angry (job af6ba0c4, raw clips): pitch 186 vs 200 Hz (normal 204), spoken 3.04 vs 2.36 s.
+- Not checked: by ear, real music/sfx, Chatterbox lines.

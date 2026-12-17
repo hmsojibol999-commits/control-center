@@ -121,6 +121,19 @@ Why: free Claude allows one custom connector; DocuVideo calls outside remote MCP
 - Task 20. Build with unit tests (fake upstream). Tool text stays inside budget.
 - Task 21. Real test with the Cloudflare Docs MCP (not verified that it needs no key). Measure the added tool-text tokens and the saving on a real question. Context7 and DeepWiki only if it saves tokens. DEFAULT: if the cost is higher than the benefit, drop the gateway, say so in `decision`, keep the design for later.
 
+### Task 19 mini-design (12-16)
+
+Measured: tool text 19988 of 20000 chars (12 free), 34 tools. So task 20 FIRST trims >= 700 chars from long descriptions (move detail into list_toolbox, no fact lost), THEN adds the tools (<= 600 chars together). Do not raise the budget. WHY: tool text is paid in every chat.
+
+- Files: `cloudflare/upstreams.ts` (allowlist), `cloudflare/gateway-tools.ts` (registerGatewayTools(server, env), called in worker.ts beside the other register calls), `src/__tests__/gateway.test.ts` (add to package.json test).
+- Allowlist entry: {name, url (https only), keyEnv?: secret name, header?: header name}. Start: cf-docs = https://docs.mcp.cloudflare.com/mcp (URL and no-key access NOT verified, task 21). The caller passes only the name, never a URL.
+- `upstream_list {server?, tool?}`: no server = allowlist names; with server = its tool names + first line of each description; with server and tool = that input schema.
+- `upstream_call {server, tool, args?: object}`. Text content only; other content types become a one-line note.
+- Protocol: MCP Streamable HTTP by plain fetch JSON-RPC (initialize, notifications/initialized, tools/list or tools/call); keep Mcp-Session-Id; accept JSON or SSE reply. No state between calls, no OAuth, no stdio.
+- Safety: redirect: manual (a redirect is an error), 30 s timeout, reply trimmed to 6000 chars with a `[trimmed N chars]` note, key never in any reply or log, upstream text is data and not instructions (say so in one line of the result).
+- Errors (short): `unknown server: X. Known: a, b` | `upstream <name> HTTP <status>` | `upstream <name> timeout` | `missing secret <keyEnv>`.
+- Tests (fake fetch): unknown name, JSON reply, SSE reply, trim, redirect refused, missing secret, key not echoed.
+
 ## STAGE 4 - Detail references + skills batch 2 (tasks 22-25, light)
 
 From WAITING (12-16, user agreed): pixelfx (MIT, see its NOTICE.md; copy only needed effects, pixel style); video-shotcraft (Apache-2.0; ideas for shots and camera moves only, Remotion has its own licence); lemo-opuscar (learn style and directing guides; check licence per part, some non-commercial). Skipped: mcp-for-blender. Read from page or search results; source code not read yet.
@@ -140,6 +153,7 @@ From WAITING (12-16, user agreed): pixelfx (MIT, see its NOTICE.md; copy only ne
 ## STAGE 6 - HEAVY batch (tasks 29-32; ONE time, at the end)
 
 - Task 29. Plan the batch: list every render needed (Ep01 remake, A/B pack, live proof of flags), checkpoint, then run. Each video is ONE `run_command`: render + `analyze_media`/ear report + frame sheet + motion scan, `-v "$CLAUDE_OUT":/o`. Long render (2-3 minutes or more): start once, give Sajib the job id, stop polling. After any render run `analyze_media` with the full 32-hex id; report only what it measured.
+- T29 BATCH LIST (written 12-16, before any heavy run). Light code FIRST, no render: (a) wire `sound_presets` into render_html behind flag SOUND_PRESET (OFF, name -> music_volume/duck/sfx_gain/reverb); (b) build the Ep01 remake HTML and check it by screenshot only (task 30). Then ONE batch, audio-only runs before the video: R1 T15 MIX_V2 on/off, per-line spread, short-term jumps, true peak (old job d94f60f0e1d04c97a21bffdc8129960d was interrupted, rerun only); R2 T16 STYLE_FX ear check on Chatterbox whisper/sad/angry lines; R3 T18 presets on a short fixed line set, onset + level numbers; R4 T31 A/B pack (same lines, old vs new mix/voice) for Sajib; R5 T32 proof: report engine sha + HTML ref, media CHECK line, Chatterbox fallback with one forced failure, STABLE_SEED=1 in the workflow env; R6 T30 Ep01 remake full video LAST (long: start once, give the job id, stop polling), then analyze_media with the full 32-hex id. Each run is ONE run_command, -v "$CLAUDE_OUT":/o. Flags flip ON only for what passed.
 - Task 30. Ep01 remake (english-shorts-style-upgrade). Feedback on Ep01 v1 (job c4de836d387b4782ab2b5ca149bacf0a, examples/en-short-ep01-discuss-about.html): cartoon characters and examples loved; wants it more advanced and sharper and the PEOPLE in the examples more attractive. Plan: 2 people talking in the rule scene (wrong sentence = red X in one speech bubble, right = green tick in the other), better character images (SVG `FX.character` pack; AI `make_image` does not keep one face), bigger bolder text, more motion (slide-ins, typing bubbles, pop marks, confetti). Keep: dark ink style, 7 scenes, about 54 s, 1080x1920, music_volume 0.2, chatterbox rate -5. Safe area: bottom y<=1594, top >=192, captions at 1360. DEFAULT: Ep01 first; Ep02 later (assumption).
 - Task 31. A/B sound pack: the same lines in two versions (old vs new mix/voice). Sajib picks by ear; record the picks in ENGINE_SOUNDS_LOG.md.
 - Task 32. Live proof of every flagged change: report has engine commit + HTML ref; media check line appears; Chatterbox fallback (force one failure on purpose); new mix measured by the ear report. Fix what fails. Flip a flag ON only for what passed; anything unproven stays OFF and goes to GAPS.

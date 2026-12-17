@@ -8,11 +8,11 @@ These lines are sure future projects. Claude's own weaknesses go to `WEAK_POINTS
 
 - Cloudflare Workers AI has no tool to show the neurons left today. The 10,000/day free pool is shared by `make_image` and any Whisper use; running out would fail with an error and no warning. Not possible now: the Worker only holds `GH_TOKEN` and `MCP_API_KEY`; reading usage needs a Cloudflare API token with Account Analytics: Read plus the account id as new secrets (user's step; exact GraphQL dataset not verified).
 - Cloudflare docs give no maximum request size for whisper-large-v3-turbo (tutorial only chunks audio). The real limit has to be found by a test.
-- 2026-12-13: `screenshot` of a video HTML that needs VOICE (e.g. voice-sample.html) fails, because only the render engine injects VOICE; so such pages cannot be checked by screenshot.
+- 2026-12-13: `screenshot` of a video HTML that needs VOICE (e.g. voice-sample.html) fails, because only the render engine injects VOICE; so such pages cannot be checked by screenshot. DONE 2026-12-16 (engine-final T28, 4486dfd, not shipped): screenshot.py injects a STUB voice + toolbox for repo video pages (made-up timings, noted in the report); real speech timing is still only checked in a render.
 - Hugging Face downloads run without a token (warning seen on the runner); heavy use may hit rate limits.
 - 2026-12-13: `run_command` cannot push `.github/workflows/` changes (commit fails without the reason shown).
 - 2026-12-13: no tool to cancel a queued Kaggle kernel.
-- 2026-12-13: render job times need a hand-written curl to the GitHub API; `actions` on a finished run does not show step times.
+- 2026-12-13: render job times need a hand-written curl to the GitHub API; `actions` on a finished run does not show step times. DONE 2026-12-16 (engine-final T26, 7ddd78b, not shipped): `actions` with a run id now shows start/end/total and slow steps; live check after ship is not verified.
 - 2026-12-13: untested idea: `render_html.py` launches Chromium with default flags; in a small probe the egl/vulkan flags were about 2x faster than swiftshader flags. Compare with the default flags.
 - A file on the user's phone cannot reach the MCP (already planned: project `later-upload-and-web-testing`).
 - 2026-12-13: after `ship` there is no tool to see when the Cloudflare deploy is live. `project_resume` right after ship (2 tries, about 1 min) still lacked the new PROFILE block, so it could not be verified in the same chat. Hurts: an agent cannot prove a shipped change works.
@@ -21,7 +21,7 @@ These lines are sure future projects. Claude's own weaknesses go to `WEAK_POINTS
 - 2026-12-14: no helper maps transcript word times (SOURCE seconds) to OUTPUT seconds through the edit cuts for `FX.kinetic`; today the agent must compute it by hand (`edit_run.py` only does it for `subs`). DONE 2026-12-14 (task 22): `edit_run.py --words ... --words-only`.
 - 2026-12-14: photo parallax leaves a soft ghost of the subject in the blurred background (no inpainting of the hole behind the cutout). A free inpaint step (for example OpenCV `inpaint` on the cutout mask) would fix it. DONE 2026-12-14 (task 23): smooth fill in `photo_parallax.py`; no texture is rebuilt. rembg is not in the render image: every parallax run installs it (about 40 s).
 - 2026-12-14: `gl_join.py` prints `blocked: http://render.local/lib/gsap.js` on every join (transition still rendered, 24 frames); cause not checked. Hurts: noise, and unclear whether a lib is missing.
-- 2026-12-14: `analyze_media` tool cannot check an edit result that stays in the private draft (needs a render job_id or public url); local `analyze_media.py` in the render image lacks `ai_edge_litert`, so no sound tags. Hurts: edit results get only measurements, no sound-event check.
+- 2026-12-14: `analyze_media` tool cannot check an edit result that stays in the private draft (needs a render job_id or public url); local `analyze_media.py` in the render image lacks `ai_edge_litert`, so no sound tags. Hurts: edit results get only measurements, no sound-event check. DONE 2026-12-16 (task 27, option B): no code change. A render already stores `<name>-<kind>-summary.txt` + frames of the result in the private draft (same media_probe as probe), so loudness/silence/cuts are measured locally; sound tags are skipped (no ai_edge_litert) and the result's own words are not transcribed (transcribe reads only source files). analyze_media still takes only job_id/url, by design: public logs and tool text budget. Skill video-editing says so.
 - 2026-12-14: run_command fails at 'Publish output' (HTTP 400 Bad Content-Length) when the command prints nothing, although the commit is pushed. Looks like a failed run but is not.
 - 2026-12-14: subtitle (subs) font has no Latin glyphs: a line with English words showed boxes, only the Bangla part drew (real clip test t3). Hurts: mixed Bangla+English captions. Texts (drawtext) Bangla drew fine. STOPGAP 2026-12-14 (task 8, 6608184): mixed lines use FreeSans (English draws, Bengali plainer); clean fix = draw the two scripts as separate runs. DONE 2026-12-14 (task 8b, 08fd5f1): Chromium draws mixed lines (font per script); FreeSans stays only as fallback.
 - 2026-12-14: skill:video-editing lists fx power without per-type ranges (punch 0.01-0.5, shake 1-80, glitch 1-40); two plan errors came from it. Hurts: wasted jobs.
@@ -36,7 +36,17 @@ These lines are sure future projects. Claude's own weaknesses go to `WEAK_POINTS
 - 2026-12-14: `edit_media` result has no wait: Sajib must type 'dekho' after each job (task 7).
 - 2026-12-14: no powers briefing: every new chat the agent has to find deferred tools by `tool_search` tries. Hurts: tokens and Sajib's patience (task 2, POWERS.md).
 - 2026-12-14: edit frame sheet samples fixed times, so shake/glitch windows and crosswarp mid-blend can be missed (task 7).
-- 2026-12-15 (engine-detail-upgrade task 6): no tool gives render run duration: `gh_runs` shows only the start minute, `actions` on a finished run shows no step times; the curl-to-API workaround needs `run_command`, which failed 4 times with GitHub 500 (workflow dispatch and release create) while the renders themselves worked. Hurts: the 30 vs 60 fps time could not be measured at first; a later run_command worked and gave the times (see CAPABILITIES A9). Still no tool that shows run duration directly.
+- 2026-12-15 (engine-detail-upgrade task 6): no tool gives render run duration: `gh_runs` shows only the start minute, `actions` on a finished run shows no step times; the curl-to-API workaround needs `run_command`, which failed 4 times with GitHub 500 (workflow dispatch and release create) while the renders themselves worked. Hurts: the 30 vs 60 fps time could not be measured at first; a later run_command worked and gave the times (see CAPABILITIES A9). Still no tool that shows run duration directly. DONE 2026-12-16 (T26, 7ddd78b, not shipped): see the line above.
+
+## Status notes (2026-12-17, engine-final; old lines kept)
+
+- 'Python tests are not run by CI' (12-16): CI now has a 'Python tests' job (success on c4e261c). rembg / lottie parts of that line not re-checked.
+- Render job times (12-13, 12-15): helper added on dev, not shipped.
+- `screenshot` of a VOICE page (12-13): stub added on dev (unit test only), not shipped.
+- `analyze_media` on private draft edits (12-14): no code by decision; the render keeps its own summary and frames.
+- 2026-12-17: Ep01 remake voiceover lines and render args are not saved in a repo file; a preview needs them rebuilt from the HTML header comment.
+
+- Render report engine/HTML lines and media check: on dev, live-tested 2026-12-17 (short render), not shipped.
 
 ## Found during engine-emotion-and-range (2026-12-15)
 
@@ -48,3 +58,5 @@ These lines are sure future projects. Claude's own weaknesses go to `WEAK_POINTS
 - 2026-12-16: retry limit 2 and fps/size fallback line exist only as skill text (cloudflare/skills.ts make-video), no code enforces or tests them. Duplicate guard has unit tests (job-guard.test.ts).
 - 2026-12-16: torch.hub.load (tarepan/SpeechMOS) failed once with KeyError 'Authorization': the runner hit the GitHub API rate limit during the fork check; command_result also returned GitHub's rate-limit HTML page once. Fixed with skip_validation=True; log reads can still be rate limited (retry later).
 - 2026-12-16: no 'ear' tool for emotion and naturalness: analyze_media measures loudness, pitch, pace, pauses, words, sound tags, but cannot say if a voice line sounds sad/angry/natural; laughter tags weak (1 of 5 clips). Idea (not built, not verified): per-line emotion check with an open model (emotion2vec), naturalness score (MOS predictor), onset check of sfx vs scene events, short-term loudness jumps; calibrate on a small labelled set and report accuracy per check. Hurts: sound quality can only be judged by Sajib's ears.
+
+- 2026-12-17: analyze_media answers "measuring" forever when the Analyze workflow fails (no release is made); it should report the failed run. Seen with run 49974244697.
