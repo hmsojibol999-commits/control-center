@@ -4,7 +4,7 @@
  "goal": "ONE final merged project. Finish everything half-done or waiting, with no duplicate work: engine-sounds tasks 6-15, engine-foundation, mcp-gateway, engine-detail-upgrade references, Ep01 remake (english-shorts-style-upgrade), plus the GAPS and WEAK_POINTS fixes. Light work first and shipped early; heavy renders last in ONE batch. The agent works by rules without asking Sajib, spends fewer tokens (ready-made plumbing, small tool text, one-command pipelines) and gets better through thinking-boost skills. Plan and details first (FINAL_PLAN.md); no coding until Sajib says start.",
  "status": "active",
  "created": "2026-12-16T10:56:13.310Z",
- "updated": "2026-12-17T05:40:20.489Z",
+ "updated": "2026-12-17T05:40:34.649Z",
  "tasks": [
   {
    "id": 1,
@@ -242,7 +242,6 @@
  "next": "T33: make docs true (TRAPS line 20, CAPABILITIES tested lines, GAPS, HANDOFF, TESTING, WAITING, WEAK_POINTS), commit on dev. Then T34 check+ship (ask Sajib), T35.",
  "last_sha": "b4645bcbb8ec84d56c875bec0f895859afe58dab",
  "log": [
-  "12-16T17:08 auto: run_command 2c7577f3: f=examples/en-short-ep01-remake.html; grep -nE \"boyEl|girlEl|top:1[0-9]{3}px;width:960|who: .boy|xb2",
   "12-16T17:09 auto: run_command 5327d1e8: set -e; f=examples/en-short-ep01-remake.html",
   "12-16T17:10 auto: render_html job 35965fef20fb4914bcc8af1916c70865 (preview)",
   "12-17T03:01 auto: run_command fabcd51c: f=examples/en-short-ep01-remake.html; wc -lc $f; grep -nE \"CORRECT|correct|'the'|\\\"the\\\"|>the<|VOICE",
@@ -281,7 +280,8 @@
   "12-17T05:29 auto: commit dd5356d to dev: fix analyze_media: remove committed out/ chunk; ignore out/; publish files only",
   "12-17T05:37 T32: add REPORT_V2/MEDIA_CHECK to env of .github/workflows/render-html-sharded.yml (code already calls release_notes), then 4 s test render engine_ref dev",
   "12-17T05:37 auto: commit b4645bc to dev: engine-final T32: turn on REPORT_V2 and MEDIA_CHECK in the sharded render workfl",
-  "12-17T05:38 auto: render_html job 853164cc53ad41f2bf5f12fb749863dc"
+  "12-17T05:38 auto: render_html job 853164cc53ad41f2bf5f12fb749863dc",
+  "12-17T05:40 auto: commit 8b68865 to dev: engine-final T33: docs true after T32 live render check"
  ],
  "notes": [
   "PINNED: 'continue project mcp' = project_resume, read NEXT must-read list, PROOF block, work non-stop, checkpoint per chunk.",
