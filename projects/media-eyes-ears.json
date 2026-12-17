@@ -4,7 +4,7 @@
  "goal": "Give Claude better 'eyes and ears' for finished videos: analyze_media should also report voice emotion/naturalness/levels (ear_report), video smoothness (duplicate frames, judder), dense frames around transitions, and the script-compare 404 must work.",
  "status": "active",
  "created": "2026-12-17T13:16:32.244Z",
- "updated": "2026-12-17T15:38:59.649Z",
+ "updated": "2026-12-17T15:39:31.232Z",
  "tasks": [
   {
    "id": 1,
@@ -69,7 +69,8 @@
   "12-17T15:27 auto: commit aaf39a6 to dev: analyze_media: smoothness check (repeated frames, frame-time jitter) + pure test",
   "12-17T15:28 auto: run_command ef602338: set +e",
   "12-17T15:28 auto: run_command 4944e47c: set +e",
-  "12-17T15:38 auto: run_command 2f5d2b4c: set +e; cd scripts; python3 test_smoothness.py 2>&1 | tail -40; echo \"---\"; grep -n \"test_smoothness"
+  "12-17T15:38 auto: run_command 2f5d2b4c: set +e; cd scripts; python3 test_smoothness.py 2>&1 | tail -40; echo \"---\"; grep -n \"test_smoothness",
+  "12-17T15:39 auto: run_command bf43b18d: set +e; pip install -q numpy pyyaml pillow 2>&1 | tail -2; python3 scripts/test_smoothness.py 2>&1 |"
  ],
  "notes": [
   "Sajib approved 12-17: wire existing (ear_report) and build missing (smoothness, dense frames); fix script 404",
