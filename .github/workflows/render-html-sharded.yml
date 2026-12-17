@@ -25,6 +25,9 @@ permissions:
 
 env:
   HTML_PAYLOAD_VALUE: ${{ inputs.payload }}
+  # Extra release-note lines (scripts/release_notes.py): warn only, never block a release.
+  REPORT_V2: "1"
+  MEDIA_CHECK: "1"
 
 jobs:
   # Is the prebuilt render image available? If not, every job installs its tools the slow way (as before).
