@@ -4,7 +4,7 @@
  "goal": "ONE final merged project. Finish everything half-done or waiting, with no duplicate work: engine-sounds tasks 6-15, engine-foundation, mcp-gateway, engine-detail-upgrade references, Ep01 remake (english-shorts-style-upgrade), plus the GAPS and WEAK_POINTS fixes. Light work first and shipped early; heavy renders last in ONE batch. The agent works by rules without asking Sajib, spends fewer tokens (ready-made plumbing, small tool text, one-command pipelines) and gets better through thinking-boost skills. Plan and details first (FINAL_PLAN.md); no coding until Sajib says start.",
  "status": "active",
  "created": "2026-12-16T10:56:13.310Z",
- "updated": "2026-12-17T05:41:24.030Z",
+ "updated": "2026-12-17T05:43:50.914Z",
  "tasks": [
   {
    "id": 1,
@@ -154,7 +154,7 @@
   {
    "id": 30,
    "title": "S6 Ep01 remake: 2 people, red X/green tick bubbles, bolder text, more motion, more attractive people; keep 7 scenes ~54 s, 1080x1920, music 0.2, chatterbox rate -5",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 31,
@@ -242,7 +242,6 @@
  "next": "T34: dev 8b68865, check PASS, CI run 49985578712 success. Asked Sajib to approve ship (12-17). On yes: ship, tell him to refresh the connector, then T35 final report + WAITING cleanup.",
  "last_sha": "8b68865af501d24127d6dc8a1b0562ba7f043391",
  "log": [
-  "12-16T17:09 auto: run_command 5327d1e8: set -e; f=examples/en-short-ep01-remake.html",
   "12-16T17:10 auto: render_html job 35965fef20fb4914bcc8af1916c70865 (preview)",
   "12-17T03:01 auto: run_command fabcd51c: f=examples/en-short-ep01-remake.html; wc -lc $f; grep -nE \"CORRECT|correct|'the'|\\\"the\\\"|>the<|VOICE",
   "12-17T03:01 auto: commit c4e261c to dev: engine-final T30: reveal the second \"the\" (fw nth=1) in correction card and quiz",
@@ -281,7 +280,8 @@
   "12-17T05:37 T32: add REPORT_V2/MEDIA_CHECK to env of .github/workflows/render-html-sharded.yml (code already calls release_notes), then 4 s test render engine_ref dev",
   "12-17T05:37 auto: commit b4645bc to dev: engine-final T32: turn on REPORT_V2 and MEDIA_CHECK in the sharded render workfl",
   "12-17T05:38 auto: render_html job 853164cc53ad41f2bf5f12fb749863dc",
-  "12-17T05:40 auto: commit 8b68865 to dev: engine-final T33: docs true after T32 live render check"
+  "12-17T05:40 auto: commit 8b68865 to dev: engine-final T33: docs true after T32 live render check",
+  "12-17T05:43 Sajib 12-17: Ep01 remake video was good. Ship still awaits his yes."
  ],
  "notes": [
   "PINNED: 'continue project mcp' = project_resume, read NEXT must-read list, PROOF block, work non-stop, checkpoint per chunk.",
