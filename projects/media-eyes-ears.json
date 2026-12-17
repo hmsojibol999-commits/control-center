@@ -4,7 +4,7 @@
  "goal": "Give Claude better 'eyes and ears' for finished videos: analyze_media should also report voice emotion/naturalness/levels (ear_report), video smoothness (duplicate frames, judder), dense frames around transitions, and the script-compare 404 must work.",
  "status": "active",
  "created": "2026-12-17T13:16:32.244Z",
- "updated": "2026-12-17T16:19:48.272Z",
+ "updated": "2026-12-17T16:19:55.520Z",
  "tasks": [
   {
    "id": 1,
@@ -53,7 +53,6 @@
  "next": "T5: runner-side ear test on black-hole-clock job 473f3f61bccf4ddebfb78d1d4e812c02 (workflow analyze-media.yml, dev, payload mode ear with lines from a measure run); full Worker path needs ship (ask Sajib one line). Then T1a: gh release list test.",
  "last_sha": "b436e31e7a57171c7395857e95752424332c2274",
  "log": [
-  "12-17T13:31 T1: 404 reproduced (id 0b627d5abbc4442e9b565c6ed3c40d2e) after 'second model check'. Asset unknown. run_command probe timed out on approval.",
   "12-17T14:19 auto: run_command 6634aae9: for t in $(gh release list --limit 20 --json tagName --jq '.[].tagName' | grep '^analyze-'); do echo",
   "12-17T14:20 auto: commit 9f407ec to dev: analyze_media: name the file and release when a download fails (T1 diagnosis)",
   "12-17T14:20 T1: commit 9f407ec on dev names file+release in read() 404 error; check PASS. Live Worker deploys only from main, so not yet testable.",
@@ -92,7 +91,8 @@
   "12-17T16:16 T4 committed b436e31, CI check green",
   "12-17T16:16 auto: gh_run_workflow analyze-media.yml on video_generator@dev",
   "12-17T16:16 auto: run_command 1a7ca76f: set -e",
-  "12-17T16:19 auto: gh_run_workflow analyze-media.yml on video_generator@dev"
+  "12-17T16:19 auto: gh_run_workflow analyze-media.yml on video_generator@dev",
+  "12-17T16:19 auto: run_command 1463a49b: set -e"
  ],
  "notes": [
   "Sajib approved 12-17: wire existing (ear_report) and build missing (smoothness, dense frames); fix script 404",
