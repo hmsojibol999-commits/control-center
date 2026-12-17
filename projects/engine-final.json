@@ -4,7 +4,7 @@
  "goal": "ONE final merged project. Finish everything half-done or waiting, with no duplicate work: engine-sounds tasks 6-15, engine-foundation, mcp-gateway, engine-detail-upgrade references, Ep01 remake (english-shorts-style-upgrade), plus the GAPS and WEAK_POINTS fixes. Light work first and shipped early; heavy renders last in ONE batch. The agent works by rules without asking Sajib, spends fewer tokens (ready-made plumbing, small tool text, one-command pipelines) and gets better through thinking-boost skills. Plan and details first (FINAL_PLAN.md); no coding until Sajib says start.",
  "status": "active",
  "created": "2026-12-16T10:56:13.310Z",
- "updated": "2026-12-17T05:25:56.126Z",
+ "updated": "2026-12-17T05:28:53.153Z",
  "tasks": [
   {
    "id": 1,
@@ -242,7 +242,6 @@
  "next": "T30: video done (cc288df6089c4a0f8566a0fefec0a1ac, 55.72 s). analyze_media still 'measuring': call with job_id + id 55538254a8de4389b58cfd2e300b9320, add frame check; do NOT re-render. Then T31, T32.",
  "last_sha": "9fd702e83f1abef29d9383a8604dbaa7c742c74a",
  "log": [
-  "12-16T17:06 auto: run_command 9c76e5d1: f=$(git show --name-only --format= 0919770 | grep -m1 html); echo \"$f\"; wc -lc \"$f\"; grep -nE \"stamp",
   "12-16T17:06 auto: run_command ad072d19: f=$(git log -15 --name-only --format= | grep -m1 '\\.html$'); echo \"$f\"; wc -c \"$f\"; cat \"$f\"",
   "12-16T17:07 auto: run_command b567ffbc: f=$(git show --name-only --format= 0919770 c75b660 | grep '\\.html$' | head -1); echo \"$f\"; wc -lc \"$",
   "12-16T17:07 auto: run_command 5cee3e42: f=$(git grep -lE \"INCORRECT\" -- '*.html' | head -1); echo \"$f\"; wc -lc \"$f\"; cut -c1-700 \"$f\"",
@@ -281,7 +280,8 @@
   "12-17T04:28 Ep01 render done; audio analysis pending (55538254a8de4389b58cfd2e300b9320)",
   "12-17T05:24 auto: run_command bbbbbfd8: set -e",
   "12-17T05:25 auto: commit e2dac9c to fix-analyze: fix analyze_media: remove committed out/ chunk that broke Publish; ignore out/; ",
-  "12-17T05:25 auto: gh_run_workflow analyze-media.yml on video_generator@fix-analyze"
+  "12-17T05:25 auto: gh_run_workflow analyze-media.yml on video_generator@fix-analyze",
+  "12-17T05:28 auto: run_command 236a3138: printf '\\n- 2026-12-17: analyze_media answers \"measuring\" forever when the Analyze workflow fails (n"
  ],
  "notes": [
   "PINNED: 'continue project mcp' = project_resume, read NEXT must-read list, PROOF block, work non-stop, checkpoint per chunk.",
