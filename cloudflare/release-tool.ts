@@ -1,22 +1,21 @@
 // gh_releases: READ-ONLY view of the repository's releases and their files (no write, no delete).
 // Made to see temp releases (analyze-<id>, exec-<id>) without a token on the runner.
+// Use: no args = newest 20; prefix=analyze- filters; tag=<tag> lists its files (size, STATE=open means still uploading);
+// tag + file=<name> reads a small text file (json/txt/md/log/csv, 12000 chars); body=true adds release notes.
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { ok, fail, gh, ghJson, type RepoEnv } from "./repo-tools.js";
-import { formatReleases, TEXT_ASSET, type RelInfo } from "../src/release-view.js";
+import { formatReleases, TEXT_ASSET, type RelAsset, type RelInfo } from "../src/release-view.js";
 
-type Release = RelInfo & { assets: Array<RelInfo["assets"][number] & { url: string }> };
+type Release = Omit<RelInfo, "assets"> & { assets: Array<RelAsset & { url: string }> };
 const MAX_TEXT = 12_000;
 
 export function registerReleaseTool(server: McpServer, env: RepoEnv, readAsset: (apiUrl: string) => Promise<Uint8Array>): void {
   server.registerTool("gh_releases", {
-    description: "Read-only: list releases and their files (name, size, state), or read one small text file. tag = one release; prefix = filter (analyze-, exec-). Never writes.",
+    description: "Read-only releases: list, or one tag's files, or a small text file.",
     inputSchema: {
-      tag: z.string().max(200).optional().describe("Exact release tag, e.g. analyze-<32 hex>"),
-      prefix: z.string().max(100).optional().describe("Only tags starting with this"),
-      limit: z.number().int().min(1).max(50).optional().describe("Newest N (default 20)"),
-      file: z.string().max(200).optional().describe("With tag: read this text file (json/txt/md/log/csv) up to 12000 chars"),
-      body: z.boolean().optional().describe("Also show release notes (cut to 600 chars)"),
+      tag: z.string().max(200).optional(), prefix: z.string().max(100).optional(),
+      limit: z.number().int().min(1).max(50).optional(), file: z.string().max(200).optional(), body: z.boolean().optional(),
     },
   }, async ({ tag, prefix, limit, file, body }) => {
     try {
