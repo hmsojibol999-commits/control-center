@@ -134,6 +134,16 @@ def whisperize(samples, rate, seed=7, n_fft=512):
     return out * (before / after) if after > 0 else out
 
 
+def style_gain_db(role):
+    """Level change in dB that a style asks for (0 for other styles). The MIX_V2 level match keeps this difference."""
+    name, _, power = str(role or "").lower().partition("@")[0].partition(":")
+    try:
+        k = min(1.5, max(0.3, float(power))) if power else 1.0
+    except ValueError:
+        k = 1.0
+    return STYLE_GAIN_DB.get(name, 0.0) * k
+
+
 def apply_style(samples, rate, role):
     """Style colour on a finished line (flag STYLE_FX). Off or an unlisted style: the samples come back unchanged."""
     if not style_fx_on():

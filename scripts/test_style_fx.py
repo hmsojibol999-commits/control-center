@@ -50,4 +50,8 @@ os.environ.pop("STYLE_FX")
 key_off = cb._cache_key("Hi there.", "whisper", 0)
 assert key_on != key_off
 
+# the mix keeps the style level
+assert cb.style_gain_db("whisper") == -6.0 and cb.style_gain_db("sad:1.5@boy") == -2.25
+assert cb.style_gain_db(None) == 0 and cb.style_gain_db("hook") == 0 and cb.style_gain_db("angry:abc") == 1.0
+
 print("style_fx tests ok")

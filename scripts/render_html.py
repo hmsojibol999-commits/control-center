@@ -158,12 +158,16 @@ def chatterbox_voice(lines, voice, rate):
     return {i: (job[3], w) for i, job, w in zip(picked, jobs, words)}
 
 
+LINE_GAINS = []  # style level in dB per voice clip, filled by make_voice and used by MIX_V2
+
+
 def make_voice(lines, voice, rate, engine="chatterbox", prepared=None):
     """Return clips [(path, start, tempo)], timings for the page and the time the last line ends.
 
     A line without "start" begins "pause" seconds after the previous one. Lines never overlap.
     """
     clips, timings, end = [], [], 0.0
+    LINE_GAINS.clear()
     if prepared is not None:  # sharded run: every line was already spoken, {i: (path, words, kind)}
         ready = {i: (pathlib.Path(p), w) for i, (p, w, kind) in prepared.items() if kind == "cb"}
     else:
@@ -206,6 +210,8 @@ def make_voice(lines, voice, rate, engine="chatterbox", prepared=None):
                        "end": round(start + w["end"] / tempo, 3)} for w in words],
         })
         clips.append((path, start, tempo))
+        from voice_chatterbox import style_gain_db
+        LINE_GAINS.append(style_gain_db(style))
     return clips, timings, end
 
 
@@ -390,9 +396,9 @@ def apply_preset(spec):
     return PRESET
 
 
-def voice_line_filter(index, n, tempo, start, v2):
+def voice_line_filter(index, n, tempo, start, v2, gain_db=0.0):
     """Filter text for one voice line. v2 adds a per-line level match so quiet and loud lines sit together."""
-    level = f"loudnorm=I=-18:TP=-2:LRA=7," if v2 else ""
+    level = f"loudnorm=I={-18 + gain_db:.1f}:TP=-2:LRA=7," if v2 else ""
     return (f"[{index}:a]atempo={tempo:.3f},{level}adelay={int(start * 1000)}:all=1,"
             f"aresample={SR}[v{n}]")
 
@@ -420,7 +426,8 @@ def mux(silent, final, total, clips, music, music_volume, effects):
     voices = []
     for n, (path, start, tempo) in enumerate(clips):
         cmd += ["-i", str(path)]
-        graph.append(voice_line_filter(index, n, tempo, start, mix_v2_on()))
+        gain = LINE_GAINS[n] if n < len(LINE_GAINS) else 0.0
+        graph.append(voice_line_filter(index, n, tempo, start, mix_v2_on(), gain))
         voices.append(f"[v{n}]")
         index += 1
     keys = int(bool(music)) + int(bool(effects)) if voices else 0
