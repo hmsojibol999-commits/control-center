@@ -1,0 +1,38 @@
+{
+ "slug": "anime-last-lantern",
+ "name": "anime-last-lantern",
+ "goal": "Original anime-style story Short, English, 1080x1920, about 55 s, mix of AI anime pictures, motion, particles, captions, sfx, music.",
+ "status": "planning",
+ "created": "2026-12-17T08:18:39.826Z",
+ "updated": "2026-12-17T08:18:39.826Z",
+ "tasks": [
+  {
+   "id": 1,
+   "title": "Pictures",
+   "status": "todo"
+  },
+  {
+   "id": 2,
+   "title": "HTML",
+   "status": "todo"
+  },
+  {
+   "id": 3,
+   "title": "Preview and fix",
+   "status": "todo"
+  },
+  {
+   "id": 4,
+   "title": "Final render and check",
+   "status": "todo"
+  }
+ ],
+ "decisions": [],
+ "next": "Agree the plan with the user, then checkpoint status active",
+ "last_sha": "5d0ec5905c1fa91e0a6877087b8f7b3dc6c82a7d",
+ "log": [],
+ "notes": [
+  "User answers 2026-12-17: original anime-style story, English, YouTube Shorts 1080x1920, style mix (agent decides)"
+ ],
+ "plan": "Script by agent: Hana lights a lantern, wind blows it out, a light fox leads her through bamboo and stone steps to lost lights, meets grandpa, lights two lanterns. make_image scenes (same character description), videos/anime-last-lantern.html, preview with edge, final chatterbox, analyze_media."
+}
