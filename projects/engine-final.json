@@ -4,7 +4,7 @@
  "goal": "ONE final merged project. Finish everything half-done or waiting, with no duplicate work: engine-sounds tasks 6-15, engine-foundation, mcp-gateway, engine-detail-upgrade references, Ep01 remake (english-shorts-style-upgrade), plus the GAPS and WEAK_POINTS fixes. Light work first and shipped early; heavy renders last in ONE batch. The agent works by rules without asking Sajib, spends fewer tokens (ready-made plumbing, small tool text, one-command pipelines) and gets better through thinking-boost skills. Plan and details first (FINAL_PLAN.md); no coding until Sajib says start.",
  "status": "active",
  "created": "2026-12-16T10:56:13.310Z",
- "updated": "2026-12-17T03:05:45.087Z",
+ "updated": "2026-12-17T03:06:56.973Z",
  "tasks": [
   {
    "id": 1,
@@ -236,7 +236,7 @@
   "T29: audio-only runs first, Ep01 full video last. WHY: audio tests are short and cheap; the long render starts once at the end so a limit cannot waste it.",
   "12-16 Sajib: voice/audio tasks (15,16,31 + live voice parts of 32) and heavy renders go LAST; do light non-voice work first. WHY: limit can end any time."
  ],
- "next": "T30: check_render 3152703b83bc4d30a36c3321bae9cc5c (don't restart); confirm 'the' hidden at 14.4 and 46.4 and timings match 54.94s; then final T30 render + analyze_media; then T33, T15/16.",
+ "next": "T33 docs (only tested lines), then voice T15 (rerun audio test only)/T16, then heavy batch with final T30 render (args in session notes) + analyze_media, then T34/35.",
  "last_sha": "c4e261c90c7ec199fb4e59ab308af507848f7346",
  "log": [
   "12-16T15:58 auto: commit 79d5f38 to dev: engine-final T28: GAPS 12-13 voice screenshot marked done (not shipped)",
@@ -288,8 +288,9 @@
   "Task 15 MIX_V2 d333464 flag OFF; audio test job d94f60f0e1d04c97a21bffdc8129960d interrupted, NOT verified; rerun test only.",
   "No questions: take default, record decision. Stop only for money, deleting user data, public links, GPU/paid.",
   "Ship: none until all work complete (tasks 9/25 blocked); Bangla voice postponed.",
-  "T17 STABLE_SEED flag must go into task 32 workflow env."
+  "T17 STABLE_SEED flag must go into task 32 workflow env.",
+  "T30 render args: lines = HTML header comment; rate -5 per line; pause 0.55, line13 2.3, line14 1.4; 1080x1920; music_volume 0.2; chatterbox. Matches cache (checked 12-17)."
  ],
  "plan": "engine-final: ONE final merged project (engine-sounds 6-15, foundation, mcp-gateway, detail refs, Ep01 remake, GAPS/WEAK_POINTS fixes). Full plan: FINAL_PLAN.md on dev; read ONLY the stage in NEXT (repo_search '^## STAGE'). Handoff design: HANDOFF_DESIGN.md (layers, proof-before-code, task card, facts moved from notes). Order: light first, HEAVY renders last in ONE batch; render-touching code OFF by default. Now: H1-H5 handoff/token work BEFORE engine code (tasks 36-40), then 15-35. Quality never lowered (Sajib).",
- "report": "Done 30/40. T30 preview d7e3cf4d (1080x1920, 54.98s, 15 voice lines) rendered. Seen in sheet: STOP/X bubble, 2 people, green tick, QUICK TEST layout look OK; STOP! now inside safe area. Layout scan: 35 findings, 8 listed 'outside safe area' (Are 2.3, EXAMPLE/FOR 6.9-11.5, But 11.5, Let's 16.0, QUICK 43.5, FOLLOW 52.7). NOT verified if real or mid-animation. 'TEST!' placeholder warning is probably word-by-word reveal (unsure). Flashes at 6.23, 31.89, 45.09, 50.22s. T15 audio, T16 ear, T18 live NOT verified. Ship tasks 9/25 blocked."
+ "report": "Done 30/40. T30: early \"the\" reveal fixed (c4e261c, typecheck/build/test PASS). Preview 3152703b: frames confirm correction card fix and full answer line; voice timings same, 54.94s. 6.9s STOP! 'off screen' falls on a full-red transition frame (likely harmless, unsure). T30 final MP4 NOT rendered (kept for heavy batch); sound NOT analysed. T15, T16, T18 live NOT verified. Ship tasks 9/25 blocked."
 }
