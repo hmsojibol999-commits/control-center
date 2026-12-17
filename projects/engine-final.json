@@ -4,7 +4,7 @@
  "goal": "ONE final merged project. Finish everything half-done or waiting, with no duplicate work: engine-sounds tasks 6-15, engine-foundation, mcp-gateway, engine-detail-upgrade references, Ep01 remake (english-shorts-style-upgrade), plus the GAPS and WEAK_POINTS fixes. Light work first and shipped early; heavy renders last in ONE batch. The agent works by rules without asking Sajib, spends fewer tokens (ready-made plumbing, small tool text, one-command pipelines) and gets better through thinking-boost skills. Plan and details first (FINAL_PLAN.md); no coding until Sajib says start.",
  "status": "active",
  "created": "2026-12-16T10:56:13.310Z",
- "updated": "2026-12-17T05:38:33.244Z",
+ "updated": "2026-12-17T05:40:20.489Z",
  "tasks": [
   {
    "id": 1,
@@ -164,7 +164,7 @@
   {
    "id": 32,
    "title": "S6 Live proof: render report fields, media check before release, Chatterbox fallback, new mix; fix what fails; then flip the flags ON",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 33,
@@ -208,7 +208,6 @@
   }
  ],
  "decisions": [
-  "12-16 18:52: Sajib repeated: ALL slow renders, tests and voice jobs go last (Stage 6), even inside earlier stages.",
   "Task 5: CI Python job already existed; added test_preflight. Task 8 skills were already in 4eac472. Lottie fix per TESTING.md (2c67d2a), not re-run.",
   "Sajib 12-16: NO early ship. After all work: ship #A = parts that passed tests; then run the slow tests left for last; then ship those. Replaces ships #1/#2 (tasks 9, 25).",
   "Pinned 'continue project mcp' in AGENT_CARD + PROFILE (eccc8e9). Naturalness ear = UTMOS22 strong (MIT, SpeechMOS torch.hub).",
@@ -237,10 +236,11 @@
   "T16 e789853: MIX_V2 keeps style gain per line (flag OFF). Measured job 95e69b2a: whisper only 1.4 dB under normal (old mix 1.5). WHY not enough (inference, not proven): the later single-pass loudnorm stages raise quiet parts.",
   "T16: MIX_V2 = static per-line gain + 2 dB makeup + alimiter, no voice loudnorm. WHY: dynamic loudnorm lifted whisper (measured 2.3 dB under vs 5.1 now). Flag stays OFF until task 32.",
   "analyze_media hang cause: committed out/chunks mp4 broke the Publish step. Fixed on dev (dd5356d) and fix-analyze (e2dac9c, from main, fix only). WHY a branch: main can get just this fix without unshipped work.",
-  "Sajib 12-17: no more voice work. T31 dropped; T32 only REPORT_V2 + MEDIA_CHECK; MIX_V2, STABLE_SEED, SOUND_PRESET stay OFF, unproven. WHY: his words."
+  "Sajib 12-17: no more voice work. T31 dropped; T32 only REPORT_V2 + MEDIA_CHECK; MIX_V2, STABLE_SEED, SOUND_PRESET stay OFF, unproven. WHY: his words.",
+  "T32 verified: job 853164cc53ad41f2bf5f12fb749863dc (dev b4645bc) report shows engine, html and CHECK OK lines. Only the short one-runner path tested. MIX_V2/STABLE_SEED/SOUND_PRESET stay off."
  ],
- "next": "T32: wire REPORT_V2/MEDIA_CHECK env in render workflow on dev, short test render with engine_ref dev. Then T33 docs, T34 ship (ask), T35. fix-analyze ship not yet approved.",
- "last_sha": "dd5356d97036caed8c775e579857b2636717bb6b",
+ "next": "T33: make docs true (TRAPS line 20, CAPABILITIES tested lines, GAPS, HANDOFF, TESTING, WAITING, WEAK_POINTS), commit on dev. Then T34 check+ship (ask Sajib), T35.",
+ "last_sha": "b4645bcbb8ec84d56c875bec0f895859afe58dab",
  "log": [
   "12-16T17:08 auto: run_command 2c7577f3: f=examples/en-short-ep01-remake.html; grep -nE \"boyEl|girlEl|top:1[0-9]{3}px;width:960|who: .boy|xb2",
   "12-16T17:09 auto: run_command 5327d1e8: set -e; f=examples/en-short-ep01-remake.html",
