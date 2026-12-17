@@ -1,0 +1,46 @@
+{
+ "slug": "media-eyes-ears",
+ "name": "media-eyes-ears",
+ "goal": "Give Claude better 'eyes and ears' for finished videos: analyze_media should also report voice emotion/naturalness/levels (ear_report), video smoothness (duplicate frames, judder), dense frames around transitions, and the script-compare 404 must work.",
+ "status": "planning",
+ "created": "2026-12-17T13:16:32.244Z",
+ "updated": "2026-12-17T13:16:32.244Z",
+ "tasks": [
+  {
+   "id": 1,
+   "title": "T1 Fix analyze_media 404 with script + job_id",
+   "status": "todo"
+  },
+  {
+   "id": 2,
+   "title": "T2 Smoothness check (duplicate frames, judder) in analyze_media.py",
+   "status": "todo"
+  },
+  {
+   "id": 3,
+   "title": "T3 Dense frames around transitions (reuse start/end zoom if enough)",
+   "status": "todo"
+  },
+  {
+   "id": 4,
+   "title": "T4 Wire ear_report.py into analyze_media (ear option)",
+   "status": "todo"
+  },
+  {
+   "id": 5,
+   "title": "T5 Heavy test on black-hole-clock and report measured results",
+   "status": "todo"
+  }
+ ],
+ "decisions": [],
+ "next": "Agree the plan with the user, then checkpoint status active",
+ "last_sha": "be73fe9fefd6ca74a4aad08a1362e390c0ac230c",
+ "log": [],
+ "notes": [
+  "Sajib approved 12-17: wire existing (ear_report) and build missing (smoothness, dense frames); fix script 404",
+  "Sajib's ears still decide voice/music quality; tools only give numbers, label UNSURE",
+  "black-hole-clock video is done; job 473f3f61bccf4ddebfb78d1d4e812c02 is the test subject",
+  "scene changes counts hard cuts only (score>0.3): crossfades give 0, not a bug"
+ ],
+ "plan": "WHAT: 4 upgrades to analyze_media (user said yes 12-17: wire what exists, build what is missing). WHY: Claude cannot hear or watch motion; measurements are its only senses. Found on black-hole-clock: script+job_id gives 404; scene changes counts hard cuts only; no smoothness check; scripts/ear_report.py exists but is not wired.\nHOW (order: light first, heavy last):\nT1 Find and fix the 404 when analyze_media gets script + job_id (read cloudflare/analyze-tool.ts, scripts/analyze_compare.py, analyze-media.yml).\nT2 Smoothness check in scripts/analyze_media.py: duplicate-frame ratio, longest repeated run, frame-time jitter (ffprobe pts); one report line, tested on make_fixtures clips.\nT3 Dense transition frames: sheet of frames around biggest changes / given start,end (check what start/end zoom already gives first; reuse, do not duplicate).\nT4 Wire scripts/ear_report.py into analyze_media (option ear:true; lines from the transcript/voice report; --models only when asked; keep its accuracy + UNSURE labels). Add torch/funasr only in that path.\nT5 Heavy last: run on black-hole-clock job 473f3f61bccf4ddebfb78d1d4e812c02 and report measured only.\nRULES: dev branch only, repo_commit check:true, preflight.py before code commits, new python test goes in CI list; no ship until Sajib agrees; weak spots stay labelled UNSURE."
+}
