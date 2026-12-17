@@ -4,7 +4,7 @@
  "goal": "Give Claude better 'eyes and ears' for finished videos: analyze_media should also report voice emotion/naturalness/levels (ear_report), video smoothness (duplicate frames, judder), dense frames around transitions, and the script-compare 404 must work.",
  "status": "active",
  "created": "2026-12-17T13:16:32.244Z",
- "updated": "2026-12-17T16:13:02.210Z",
+ "updated": "2026-12-17T16:14:19.091Z",
  "tasks": [
   {
    "id": 1,
@@ -86,7 +86,8 @@
   "12-17T15:54 auto: run_command c59fde97: set -e",
   "12-17T15:59 auto: commit 482a9eb to dev: GAPS: T3 transition sheet can miss a soft crossfade next to strong motion (measu",
   "12-17T16:08 T3 verified on real clip (a36952f, d0e0fe0); CI dev green on 482a9eb. Starting T4.",
-  "12-17T16:13 T4 read done, starting edits"
+  "12-17T16:13 T4 read done, starting edits",
+  "12-17T16:14 auto: commit b436e31 to dev: analyze_media: ear option (T4): voice levels/pitch/pace/jumps via follow-up run "
  ],
  "notes": [
   "Sajib approved 12-17: wire existing (ear_report) and build missing (smoothness, dense frames); fix script 404",
