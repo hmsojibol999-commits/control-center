@@ -4,7 +4,7 @@
  "goal": "Give Claude better 'eyes and ears' for finished videos: analyze_media should also report voice emotion/naturalness/levels (ear_report), video smoothness (duplicate frames, judder), dense frames around transitions, and the script-compare 404 must work.",
  "status": "active",
  "created": "2026-12-17T13:16:32.244Z",
- "updated": "2026-12-17T14:38:41.824Z",
+ "updated": "2026-12-17T14:40:19.675Z",
  "tasks": [
   {
    "id": 1,
@@ -43,7 +43,8 @@
   "12-17T14:19 auto: run_command 6634aae9: for t in $(gh release list --limit 20 --json tagName --jq '.[].tagName' | grep '^analyze-'); do echo",
   "12-17T14:20 auto: commit 9f407ec to dev: analyze_media: name the file and release when a download fails (T1 diagnosis)",
   "12-17T14:20 T1: commit 9f407ec on dev names file+release in read() 404 error; check PASS. Live Worker deploys only from main, so not yet testable.",
-  "12-17T14:38 T1: static read done; 404 = asset listed but download fails (worker.ts:205), after second model step. Cause not verified."
+  "12-17T14:38 T1: static read done; 404 = asset listed but download fails (worker.ts:205), after second model step. Cause not verified.",
+  "12-17T14:40 auto: commit d222138 to dev: gh_releases: read-only release/file viewer tool in the Worker (path B); claude-e"
  ],
  "notes": [
   "Sajib approved 12-17: wire existing (ear_report) and build missing (smoothness, dense frames); fix script 404",
