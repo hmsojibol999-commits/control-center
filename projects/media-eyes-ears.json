@@ -4,7 +4,7 @@
  "goal": "Give Claude better 'eyes and ears' for finished videos: analyze_media should also report voice emotion/naturalness/levels (ear_report), video smoothness (duplicate frames, judder), dense frames around transitions, and the script-compare 404 must work.",
  "status": "active",
  "created": "2026-12-17T13:16:32.244Z",
- "updated": "2026-12-17T16:08:57.510Z",
+ "updated": "2026-12-17T16:13:02.210Z",
  "tasks": [
   {
    "id": 1,
@@ -46,9 +46,10 @@
   "User said yes 12-17 (wire existing, build missing). Work on dev, no ship until he agrees.",
   "Sajib 12-17 asked for BOTH paths (A runner token, B gh_releases). Budget raised 20000->20400 with dated comment, tool text shortened first.",
   "T1: 404 not reproducible on live main (analyze with script+job_id completed). Likely race: file listed but still uploading or release replaced. Fix 4df2724 on dev: read() retries 4x with fresh listing, waits for state uploaded. Reason: cheap, safe, no behaviour change when OK.",
-  "T2 CI fail was a test bug (frozen span is also a finding), not a code bug; fixed in cff631f."
+  "T2 CI fail was a test bug (frozen span is also a finding), not a code bug; fixed in cff631f.",
+  "T4 design: words -> ear lines in Worker (pause>0.6s or 12s max), follow-up run mode 'ear' (sibling 3) writes ear.txt via ear_report.run(); tool arg ear: basic|models; models install torch+funasr only there."
  ],
- "next": "T4: read scripts/ear_report.py CLI + analyze-media.yml + analyze-tool.ts inputs; add ear option. TRAP: torch/funasr only in ear path; keep UNSURE labels.",
+ "next": "T4 files: scripts/ear_report.py (run()), scripts/analyze_job.py (mode ear), .github/workflows/analyze-media.yml (NEEDS), src/analyze-flow.ts (earLines, followUp 3, cleanup), cloudflare/analyze-tool.ts (arg ear), tests. Check budget.test.ts.",
  "last_sha": "482a9eb29218c3af2e556669809879d0acecccc4",
  "log": [
   "12-17T13:22 T1: read analyze-flow.ts, analyze-tool.ts, worker.ts readAsset; 404 text comes only from worker.ts:205 readAsset. Next: reproduce with script+job_id and see which asset 404s.",
@@ -84,7 +85,8 @@
   "12-17T15:53 auto: run_command e1a590c7: ls .github/workflows/ | grep -i -E \"analy|ci|check|test\"; grep -nE \"out/|sheet|\\.png|FILES|upload|te",
   "12-17T15:54 auto: run_command c59fde97: set -e",
   "12-17T15:59 auto: commit 482a9eb to dev: GAPS: T3 transition sheet can miss a soft crossfade next to strong motion (measu",
-  "12-17T16:08 T3 verified on real clip (a36952f, d0e0fe0); CI dev green on 482a9eb. Starting T4."
+  "12-17T16:08 T3 verified on real clip (a36952f, d0e0fe0); CI dev green on 482a9eb. Starting T4.",
+  "12-17T16:13 T4 read done, starting edits"
  ],
  "notes": [
   "Sajib approved 12-17: wire existing (ear_report) and build missing (smoothness, dense frames); fix script 404",
