@@ -4,7 +4,7 @@
  "goal": "ONE final merged project. Finish everything half-done or waiting, with no duplicate work: engine-sounds tasks 6-15, engine-foundation, mcp-gateway, engine-detail-upgrade references, Ep01 remake (english-shorts-style-upgrade), plus the GAPS and WEAK_POINTS fixes. Light work first and shipped early; heavy renders last in ONE batch. The agent works by rules without asking Sajib, spends fewer tokens (ready-made plumbing, small tool text, one-command pipelines) and gets better through thinking-boost skills. Plan and details first (FINAL_PLAN.md); no coding until Sajib says start.",
  "status": "active",
  "created": "2026-12-16T10:56:13.310Z",
- "updated": "2026-12-17T03:12:34.928Z",
+ "updated": "2026-12-17T03:13:07.881Z",
  "tasks": [
   {
    "id": 1,
@@ -79,7 +79,7 @@
   {
    "id": 15,
    "title": "S2 Mix chain in render_html.py: EQ, compressor, de-esser, per-line level match, ducking, -16 LUFS; flag OFF; audio-only before/after numbers",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 16,
@@ -234,10 +234,11 @@
   "T28: stub VOICE injected only for repo-path video pages (is_video_page); WHY: real timing needs a render, screenshot only checks layout/motion; normal sites unchanged.",
   "T18: sound_presets.py is standalone (presets, reverb, layer, onsets), not wired into render_html. WHY: render-touching code stays off until the heavy batch; numpy onsets keep CI numpy-only.",
   "T29: audio-only runs first, Ep01 full video last. WHY: audio tests are short and cheap; the long render starts once at the end so a limit cannot waste it.",
-  "12-16 Sajib: voice/audio tasks (15,16,31 + live voice parts of 32) and heavy renders go LAST; do light non-voice work first. WHY: limit can end any time."
+  "12-16 Sajib: voice/audio tasks (15,16,31 + live voice parts of 32) and heavy renders go LAST; do light non-voice work first. WHY: limit can end any time.",
+  "T15: keep MIX_V2 OFF. WHY: A/B job 4eee3479 shows the per-line level match cuts spread 4.4→0.9 dB but also raises a whisper to normal level; exempt whisper lines in T16 before enabling."
  ],
- "next": "T15: audio-only before/after test of MIX_V2 (render_html.py ~line 369); then T16; then heavy batch (T30 final render args in notes).",
- "last_sha": "2715f227fbbc3c2ea1d93cc93d4cee306a7b14e0",
+ "next": "T16: keep whisper quiet under MIX_V2 (voice_line_filter in render_html.py ~l.395; clips carry no style yet), test with the A/B in ENGINE_SOUNDS_LOG; sad vs angry distinct; then heavy batch (T30 render args in notes).",
+ "last_sha": "0a133bd81bf4895a0dac97ef78e176d21f6d7533",
  "log": [
   "12-16T16:10 auto: commit 2827e9e to dev: engine-final T18b: SOUND_PRESET flag (OFF) in render_html: music_volume, sfx gai",
   "12-16T16:11 auto: run_command 10ec88a0: set -e",
@@ -292,5 +293,5 @@
   "T30 render args: lines = HTML header comment; rate -5 per line; pause 0.55, line13 2.3, line14 1.4; 1080x1920; music_volume 0.2; chatterbox. Matches cache (checked 12-17)."
  ],
  "plan": "engine-final: ONE final merged project (engine-sounds 6-15, foundation, mcp-gateway, detail refs, Ep01 remake, GAPS/WEAK_POINTS fixes). Full plan: FINAL_PLAN.md on dev; read ONLY the stage in NEXT (repo_search '^## STAGE'). Handoff design: HANDOFF_DESIGN.md (layers, proof-before-code, task card, facts moved from notes). Order: light first, HEAVY renders last in ONE batch; render-touching code OFF by default. Now: H1-H5 handoff/token work BEFORE engine code (tasks 36-40), then 15-35. Quality never lowered (Sajib).",
- "report": "Done 30/40. T30: early \"the\" reveal fixed (c4e261c, typecheck/build/test PASS). Preview 3152703b: frames confirm correction card fix and full answer line; voice timings same, 54.94s. 6.9s STOP! 'off screen' falls on a full-red transition frame (likely harmless, unsure). T30 final MP4 NOT rendered (kept for heavy batch); sound NOT analysed. T15, T16, T18 live NOT verified. Ship tasks 9/25 blocked."
+ "report": "Done 31/40. T15 done: audio A/B measured (spread 4.4→0.9 dB, -15.8 LUFS, peak -1.5 both); not checked by ear or with music/Chatterbox. T33 partly done (CAPABILITIES A18 + GAPS notes, 2715f22, check PASS); rest after T32. T30: 'the' bug fixed, final MP4 not rendered. T16, T31, T32 open. Ship tasks 9/25 blocked."
 }
