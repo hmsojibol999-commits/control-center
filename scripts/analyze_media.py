@@ -28,6 +28,10 @@ CLIP_LEVEL, CLIP_WINDOW, CLIP_HITS = 0.99, 0.1, 10   # samples >= 99% of full sc
 AV_MISMATCH = 0.15
 JUMP_DB, JUMP_WINDOW, JUMP_FLOOR = 15.0, 0.5, -45.0   # level change between neighbouring 0.5 s windows; both must be louder than the floor (dBFS)
 SCENE_SCORE = 0.3
+DUP_DIFF = 0.15                          # mean gray difference (0-255, 160x90) under this = the same picture as the frame before
+DUP_RUN_MIN = 0.25                       # a repeat this long (s) is listed; freezes of 1 s or more are reported as 'frozen' instead
+LATE_RATIO, HITCH_RATIO = 1.5, 3.0       # frame gap vs the usual gap: late frame / a hitch worth a finding
+SMOOTH_SIZE = (160, 90)
 BLUR_RATIO = 0.25                        # detail under a quarter of the video's median
 
 
@@ -122,6 +126,102 @@ def blurry_spans(path):
                 spans.append({"start": begin / 2, "end": i / 2})
             begin = None
     return spans
+
+
+def repeat_stats(diffs, fps):
+    """diffs[i] = how much frame i+1 differs from frame i. Pure: runs of frames that look the same."""
+    d = np.asarray(diffs, dtype=np.float64)
+    if d.size < 2 or fps <= 0:
+        return None
+    same = d < DUP_DIFF
+    runs, begin = [], None
+    for i, is_same in enumerate(list(same) + [False]):
+        if is_same and begin is None:
+            begin = i
+        if not is_same and begin is not None:
+            runs.append({"start": round(begin / fps, 3), "end": round((i + 1) / fps, 3), "frames": i - begin})
+            begin = None
+    longest = max(runs, key=lambda r: r["frames"]) if runs else None
+    return {"frames": int(d.size + 1), "repeat_ratio": round(float(same.mean()), 4),
+            "longest_s": round(longest["end"] - longest["start"], 2) if longest else 0.0,
+            "longest_at": longest["start"] if longest else None,
+            "runs": [r for r in runs if r["end"] - r["start"] >= DUP_RUN_MIN]}
+
+
+def jitter_stats(times):
+    """Pure: spread of the time between frames (ms) and the frames that came late."""
+    t = np.sort(np.asarray(times, dtype=np.float64))
+    if t.size < 3:
+        return None
+    gaps = np.diff(t)
+    median = float(np.median(gaps))
+    if median <= 0:
+        return None
+    return {"median_ms": round(median * 1000, 2), "jitter_ms": round(float(gaps.std()) * 1000, 2),
+            "max_ms": round(float(gaps.max()) * 1000, 1), "late": int((gaps > LATE_RATIO * median).sum()),
+            "hitches": [round(float(x), 2) for x in t[1:][gaps > HITCH_RATIO * median][:10]]}
+
+
+def frame_diffs(path):
+    """Difference between neighbouring frames, every frame (no frame is added or dropped), read in chunks."""
+    w, h = SMOOTH_SIZE
+    size = w * h
+    proc = subprocess.Popen(["ffmpeg", "-v", "error", "-i", str(path), "-an", "-fps_mode", "passthrough", "-vf", f"scale={w}:{h},format=gray",
+                             "-f", "rawvideo", "-"], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+    out, prev, buf = [], None, b""
+    try:
+        while True:
+            chunk = proc.stdout.read(size * 300)
+            if not chunk:
+                break
+            buf += chunk
+            n = len(buf) // size
+            if not n:
+                continue
+            frames = np.frombuffer(buf[:n * size], np.uint8).reshape(n, h, w).astype(np.float32)
+            buf = buf[n * size:]
+            if prev is not None:
+                frames = np.concatenate([prev[None], frames])
+            if len(frames) > 1:
+                out.append(np.abs(np.diff(frames, axis=0)).mean(axis=(1, 2)))
+            prev = frames[-1]
+    finally:
+        proc.stdout.close()
+        proc.wait()
+    return np.concatenate(out) if out else np.array([])
+
+
+def frame_times(path):
+    done = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "frame=best_effort_timestamp_time",
+                           "-of", "csv=p=0", str(path)], capture_output=True, text=True)
+    times = []
+    for line in done.stdout.split():
+        try:
+            times.append(float(line.strip(",")))
+        except ValueError:
+            pass
+    return times
+
+
+def smoothness(path, fps):
+    """How smooth the picture moves: repeated frames and uneven frame times. Measured, not judged."""
+    try:
+        return {"repeat": repeat_stats(frame_diffs(path), fps), "timing": jitter_stats(frame_times(path))}
+    except Exception as error:  # reported as not run, never as 'smooth'
+        return {"error": f"{type(error).__name__}: {error}"[:200]}
+
+
+def shift_smooth(smooth, off):
+    out = dict(smooth)
+    if out.get("repeat"):
+        rep = dict(out["repeat"])
+        rep["runs"] = [dict(r, start=round(r["start"] + off, 2), end=round(r["end"] + off, 2)) for r in rep["runs"]]
+        if rep.get("longest_at") is not None:
+            rep["longest_at"] = round(rep["longest_at"] + off, 2)
+        out["repeat"] = rep
+    if out.get("timing"):
+        out["timing"] = dict(out["timing"], hitches=[round(t + off, 2) for t in out["timing"]["hitches"]])
+    return out
 
 
 def sound_bounds(silence, start, end):
@@ -252,6 +352,16 @@ def findings_of(report):
         found.append({"kind": "frozen", "start": f["start"], "end": f["end"], "text": f"picture does not change {f['start']}-{f['end']} s"})
     for b in report.get("blurry", []):
         found.append({"kind": "blurry", "start": b["start"], "end": b["end"], "text": f"picture may be blurry or plain {b['start']}-{b['end']} s (UNSURE: far less detail than the rest)"})
+    smooth = report.get("smooth") or {}
+    for r in (smooth.get("repeat") or {}).get("runs", []):
+        if any(r["start"] >= f["start"] - 0.1 and r["end"] <= f["end"] + 0.1 for f in report["frozen"] + report["black"]):
+            continue                      # already reported as frozen or black
+        found.append({"kind": "repeated_frames", "start": r["start"], "end": r["end"],
+                      "text": f"same picture for {r['frames']} frames in a row {r['start']}-{r['end']} s (UNSURE: a slow animation looks like this too)"})
+    timing = smooth.get("timing")
+    if timing and timing["hitches"]:
+        found.append({"kind": "frame_hitch", "start": timing["hitches"][0], "end": timing["hitches"][-1],
+                      "text": f"frame timing hitch at {', '.join(str(t) for t in timing['hitches'][:5])} s (longest gap {timing['max_ms']} ms, usual {timing['median_ms']} ms)"})
     for b in report["black"]:
         heard = sound_bounds(report["silence"], off, off + dur) if info["audio"] else None
         if heard and min(b["end"], heard[1]) - max(b["start"], heard[0]) >= BLACK_MIN:
@@ -330,6 +440,16 @@ def text_of(report):
             off = report.get("offset", 0.0)
             heard = sound_bounds(report["silence"], off, off + info["duration"])
             lines.append(f"sound {heard[0]}-{heard[1]} s, picture {off:.2f}-{off + info['video']['duration']:.2f} s" if heard else "sound: silent all through")
+    smooth = report.get("smooth")
+    if smooth and smooth.get("error"):
+        lines.append(f"smoothness: not checked ({smooth['error']})")
+    elif smooth:
+        rep, tim = smooth.get("repeat"), smooth.get("timing")
+        if rep:
+            lines.append(f"smoothness: {rep['repeat_ratio'] * 100:.1f}% of {rep['frames']} frames repeat the one before; longest repeat {rep['longest_s']} s"
+                         + (f" at {rep['longest_at']} s" if rep["longest_at"] is not None else ""))
+        if tim:
+            lines.append(f"frame timing: usual {tim['median_ms']} ms, jitter {tim['jitter_ms']} ms, longest gap {tim['max_ms']} ms, {tim['late']} late frames")
     if report.get("voice"):
         lines.append(voice_measures.text_of(report["voice"]))
     if "sounds" in report:
@@ -371,6 +491,7 @@ def analyze(path, outdir, frames=12, offset=0.0, zoom=False):
         report["frozen"] = frozen_spans(path, dur)
         report["blurry"] = blurry_spans(path)
         report["scenes"] = scene_changes(path)
+        report["smooth"] = smoothness(path, info["video"]["fps"])
     report["offset"], report["zoom"] = offset, zoom
     if offset:                                # a cut part: show every time as seconds in the whole file
         report["scenes"] = [round(t + offset, 2) for t in report["scenes"]]
@@ -379,6 +500,8 @@ def analyze(path, outdir, frames=12, offset=0.0, zoom=False):
         report["clipping"]["spans"] = [dict(s, start=round(s["start"] + offset, 2), end=round(s["end"] + offset, 2)) for s in report["clipping"]["spans"]]
     if offset:
         report["jumps"] = [dict(j, start=round(j["start"] + offset, 2), end=round(j["end"] + offset, 2)) for j in report.get("jumps", [])]
+    if offset and report.get("smooth"):
+        report["smooth"] = shift_smooth(report["smooth"], offset)
     report["images"] = images(path, outdir, info, frames)
     report["findings"] = findings_of(report)
     sheet = problem_sheet(path, outdir, report) if info["video"] else None
