@@ -127,7 +127,7 @@ const bdgTx = mk('div', '', bdgIn); wordSpan(bdgTx, 'CORRECT ', fw(5, 'correct')
 const card3 = mk('div', 'position:absolute;left:70px;top:340px;width:940px;height:470px;box-sizing:border-box;border:9px solid ' + C.gDark + ';border-radius:64px;background:#fff;box-shadow:0 30px 80px rgba(20,20,30,.18);display:flex;flex-direction:column;justify-content:center;padding:0 52px;font:700 96px/1.12 ' + FS + ';color:' + C.ink, s3.cam);
 const c3r1 = mk('div', '', card3), c3r2 = mk('div', '', card3);
 wordSpan(c3r1, "Let's ", tL, ''); const dSp = wordSpan(c3r1, 'discuss', tDi, 'color:' + C.gDark);
-const pw = mk('span', 'display:inline-block', c3r2); wordSpan(pw, 'the ', fw(5, 'the').start, ''); wordSpan(pw, 'problem.', fw(5, 'problem').start, 'color:' + C.blue);
+const pw = mk('span', 'display:inline-block', c3r2); wordSpan(pw, 'the ', fw(5, 'the', 1).start, ''); wordSpan(pw, 'problem.', fw(5, 'problem').start, 'color:' + C.blue);
 const chk3 = mk('div', 'position:absolute;left:840px;top:740px;width:150px;height:150px;border-radius:50%;background:#fff;box-shadow:0 10px 30px rgba(20,20,30,.2)', s3.cam, FX.icon('circle-check', { size: 150, color: C.gDark, stroke: 2.2 }));
 const chkNodes = icoNodes(chk3);
 /* rule board */
@@ -154,7 +154,7 @@ const dots = mk('div', 'position:absolute;left:0;right:0;top:50%;margin-top:-18p
 const dotEls = [0, 1, 2].map(() => mk('div', 'width:36px;height:36px;border-radius:50%;background:' + C.gDark, dots));
 sf(tCard, 'slide', 0.18);
 sf(tS[2] - 0.2, 'whoosh_fast', 0.25); sf(fw(5, 'correct').start, 'slide', 0.22); sf(fw(5, 'correct').start + 0.25, 'correct', 0.28);
-sf(tL, 'pop', 0.16); sf(tDi, 'pop', 0.16); sf(fw(5, 'the').start, 'pop', 0.14); sf(fw(5, 'problem').start, 'pop', 0.16); sf(fw(5, 'problem').start + 0.25, 'success', 0.2);
+sf(tL, 'pop', 0.16); sf(tDi, 'pop', 0.16); sf(fw(5, 'the', 1).start, 'pop', 0.14); sf(fw(5, 'problem').start, 'pop', 0.16); sf(fw(5, 'problem').start + 0.25, 'success', 0.2);
 sf(fw(6, 'the').start, 'slide', 0.2); sf(tVerb, 'pop', 0.18); sf(tDisc6, 'pop', 0.22); sf(tTakes, 'tick', 0.2); sf(tDir, 'pop', 0.18); sf(tObj, 'pop', 0.22);
 sf(tVerb + 0.05, 'highlight', 0.2); sf(tObj + 0.05, 'highlight', 0.2);
 sf(tAb7 - 0.12, 'swoosh_down', 0.25); sf(tAb7, 'wrong', 0.3); sf(tAb7 + 0.4, 'strike', 0.28); sf(tAf7, 'whoosh', 0.22); sf(glowT, 'correct', 0.25);
@@ -223,7 +223,7 @@ const girl6 = mk('div', 'position:absolute;left:550px;top:0;width:500px;height:7
 const ans = mk('div', 'position:absolute;left:70px;top:790px;width:940px;height:300px;box-sizing:border-box;padding:0 40px;display:flex;align-items:center;gap:36px;border:8px solid ' + C.green + ';border-radius:56px;background:rgba(47,224,138,.14)', s6.cam);
 const ansB = mk('div', 'flex:none;width:170px;height:170px;border-radius:50%;background:' + C.green + ';color:' + C.ink + ';display:flex;align-items:center;justify-content:center;font:800 118px/1 ' + FS, ans); wordSpan(ansB, 'B', tBb, '');
 const ansTx = mk('div', 'font:700 70px/1.1 ' + FS + ';color:' + C.paper, ans);
-row(ansTx, [['WE', tWe], ['DISCUSSED', fw(13, 'discussed').start]]); row(ansTx, [['THE', fw(13, 'the').start], ['MEETING.', tMeet]]);
+row(ansTx, [['WE', tWe], ['DISCUSSED', fw(13, 'discussed').start]]); row(ansTx, [['THE', fw(13, 'the', 1).start], ['MEETING.', tMeet]]);
 const ansChk = mk('div', 'position:absolute;left:840px;top:720px;width:140px;height:140px;border-radius:50%;background:' + C.ink + '', s6.cam, FX.icon('circle-check', { size: 140, color: C.green, stroke: 2.2 }));
 const ansNodes = icoNodes(ansChk);
 const tPat = tMeet + 0.35;
