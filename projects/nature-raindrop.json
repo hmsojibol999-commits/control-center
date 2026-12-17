@@ -2,9 +2,9 @@
  "slug": "nature-raindrop",
  "name": "nature-raindrop",
  "goal": "Professional ~60 s nature film with own script, using the engine's full power and fitting skills. 1920x1080, 60 fps, English chatterbox voice, AI pictures, motion, particles, sfx, music.",
- "status": "active",
+ "status": "done",
  "created": "2026-12-17T06:00:09.144Z",
- "updated": "2026-12-17T06:23:14.601Z",
+ "updated": "2026-12-17T06:48:51.324Z",
  "tasks": [
   {
    "id": 1,
@@ -29,13 +29,13 @@
   {
    "id": 5,
    "title": "Final render and analyze_media",
-   "status": "doing"
+   "status": "done"
   }
  ],
  "decisions": [
   "16:9 1920x1080, English chatterbox, calm music, 'Journey of a Raindrop'; why: best voice quality and nature framing"
  ],
- "next": "check_render a30d4e065b944e32bbe47fe9ab826d89, analyze_media with script, deliver video_url",
+ "next": "Wait for user's feedback on the video",
  "last_sha": "4172b568320c85325d38c193f797a54a089a7b29",
  "log": [
   "12-17T06:00 Script: water older than mountain > cloud > rain > seed > roots/leaf > breath > stream/river > sea/sun > hold out your hand",
@@ -55,5 +55,5 @@
   "sea f9b3b38ed8284cfdb78113089bb8b938, hand a006408b666c4b8cb9a4643aee713124 (all /img/<id>.jpg on video-generator.hmsojibol999.workers.dev)"
  ],
  "plan": "WHAT: 'The Journey of a Raindrop' (cloud, rain, seed, roots, leaf, river, sea, sun, hand). WHY: user asked for a nature video with own script and full engine power. HOW: script + per-line direction; make_image backgrounds in one consistent painted-cinematic style; render_html with seek(t), parallax/camera, canvas particles, spoken-word captions only, sfx on every visible motion, calm music; preview frames -> fix -> final render -> analyze_media.",
- "report": "Done: preview checked (edge), page fixed, 4172b56 on dev. Final chatterbox render a30d4e065b944e32bbe47fe9ab826d89 running. Not verified: final video, voice, sound."
+ "report": "Done: final https://github.com/hmsojibol999-commits/video_generator/releases/download/docuvideo-a30d4e065b944e32bbe47fe9ab826d89/video.mp4 (42.8 s, 1080p60). Measured: 107/107 words, -15.8 LUFS, -1.5 dBTP. Not verified: voice naturalness, feel (needs user's eyes and ears). Page on dev 4172b56, not shipped."
 }
