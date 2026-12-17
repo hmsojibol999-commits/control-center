@@ -4,7 +4,7 @@
  "goal": "ONE final merged project. Finish everything half-done or waiting, with no duplicate work: engine-sounds tasks 6-15, engine-foundation, mcp-gateway, engine-detail-upgrade references, Ep01 remake (english-shorts-style-upgrade), plus the GAPS and WEAK_POINTS fixes. Light work first and shipped early; heavy renders last in ONE batch. The agent works by rules without asking Sajib, spends fewer tokens (ready-made plumbing, small tool text, one-command pipelines) and gets better through thinking-boost skills. Plan and details first (FINAL_PLAN.md); no coding until Sajib says start.",
  "status": "active",
  "created": "2026-12-16T10:56:13.310Z",
- "updated": "2026-12-17T03:08:04.709Z",
+ "updated": "2026-12-17T03:08:07.515Z",
  "tasks": [
   {
    "id": 1,
@@ -169,7 +169,7 @@
   {
    "id": 33,
    "title": "S7 Docs true: CAPABILITIES (tested lines only), GAPS, HANDOFF, TESTING, WAITING (remove done lines), WEAK_POINTS",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 34,
@@ -239,7 +239,6 @@
  "next": "T33 docs (only tested lines), then voice T15 (rerun audio test only)/T16, then heavy batch with final T30 render (args in session notes) + analyze_media, then T34/35.",
  "last_sha": "c4e261c90c7ec199fb4e59ab308af507848f7346",
  "log": [
-  "12-16T16:00 auto: commit 081fce2 to dev: engine-final T16: STYLE_FX (flag OFF): breathy whisper + style levels, test, CI ",
   "12-16T16:05 New session: resumed, read FINAL_PLAN S2/S6 + task order. T16 code 081fce2 (STYLE_FX OFF) CI green; ear check NOT verified (heavy).",
   "12-16T16:06 auto: commit 3d84b35 to dev: engine-final T18: sound_presets.py (presets, reverb, layer, onsets; not wired, W",
   "12-16T16:06 auto: run_command 2f892675: set -e",
@@ -278,7 +277,8 @@
   "12-17T03:01 auto: commit c4e261c to dev: engine-final T30: reveal the second \"the\" (fw nth=1) in correction card and quiz",
   "12-17T03:02 auto: render_html job 3152703b83bc4d30a36c3321bae9cc5c (preview)",
   "12-17T03:05 T30: fixed early \"the\" reveal (c4e261c, check PASS); preview 3152703b running",
-  "12-17T03:08 auto: run_command 02109543: wc -l CAPABILITIES.md GAPS.md HANDOFF.md TESTING.md; echo ---INDEX; head -40 CAPABILITIES.md; echo -"
+  "12-17T03:08 auto: run_command 02109543: wc -l CAPABILITIES.md GAPS.md HANDOFF.md TESTING.md; echo ---INDEX; head -40 CAPABILITIES.md; echo -",
+  "12-17T03:08 T33 started: reading CAPABILITIES/GAPS/TESTING/HANDOFF (job 02109543)"
  ],
  "notes": [
   "PINNED: 'continue project mcp' = project_resume, read NEXT must-read list, PROOF block, work non-stop, checkpoint per chunk.",
