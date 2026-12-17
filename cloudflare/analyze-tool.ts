@@ -43,7 +43,8 @@ export function registerAnalyzeTool(
         read: async (id, name) => {
           const asset = await assetOf(id, name);
           if (!asset) throw new Error(`Missing analysis file ${name}.`);
-          return readAsset(asset.url);
+          try { return await readAsset(asset.url); }
+          catch (error) { throw new Error(`${(error as Error).message} File ${name} of analyze-${id}.`); }
         },
         write: async (id, name, text) => {
           const old = await assetOf(id, name);

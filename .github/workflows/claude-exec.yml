@@ -68,6 +68,8 @@ jobs:
           CMD: ${{ inputs.command }}
           TMO: ${{ inputs.timeout }}
           CLAUDE_OUT: ${{ runner.temp }}/claude-out
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
           set +e
           mkdir -p "$CLAUDE_OUT"
