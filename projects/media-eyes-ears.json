@@ -4,7 +4,7 @@
  "goal": "Give Claude better 'eyes and ears' for finished videos: analyze_media should also report voice emotion/naturalness/levels (ear_report), video smoothness (duplicate frames, judder), dense frames around transitions, and the script-compare 404 must work.",
  "status": "active",
  "created": "2026-12-17T13:16:32.244Z",
- "updated": "2026-12-17T15:59:27.602Z",
+ "updated": "2026-12-17T16:08:57.510Z",
  "tasks": [
   {
    "id": 1,
@@ -19,12 +19,12 @@
   {
    "id": 3,
    "title": "T3 Dense frames around transitions (reuse start/end zoom if enough)",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 4,
    "title": "T4 Wire ear_report.py into analyze_media (ear option)",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 5,
@@ -48,8 +48,8 @@
   "T1: 404 not reproducible on live main (analyze with script+job_id completed). Likely race: file listed but still uploading or release replaced. Fix 4df2724 on dev: read() retries 4x with fresh listing, waits for state uploaded. Reason: cheap, safe, no behaviour change when OK.",
   "T2 CI fail was a test bug (frozen span is also a finding), not a code bug; fixed in cff631f."
  ],
- "next": "T3: read analyze_media.py zoom start/end + frames code first (reuse); then dense transition frames. Check CI on cff631f is green. Ask Sajib OK to ship 4df2724 + T2.",
- "last_sha": "cff631fc3b49ba3e6fa3f8480b4137e2319657d9",
+ "next": "T4: read scripts/ear_report.py CLI + analyze-media.yml + analyze-tool.ts inputs; add ear option. TRAP: torch/funasr only in ear path; keep UNSURE labels.",
+ "last_sha": "482a9eb29218c3af2e556669809879d0acecccc4",
  "log": [
   "12-17T13:22 T1: read analyze-flow.ts, analyze-tool.ts, worker.ts readAsset; 404 text comes only from worker.ts:205 readAsset. Next: reproduce with script+job_id and see which asset 404s.",
   "12-17T13:31 T1: 404 reproduced (id 0b627d5abbc4442e9b565c6ed3c40d2e) after 'second model check'. Asset unknown. run_command probe timed out on approval.",
@@ -83,7 +83,8 @@
   "12-17T15:53 auto: run_command 5af341fd: grep -rnE \"test_[a-z_]+\\.py|sheet\\.jpg|zoom\\.jpg|transitions|\\.jpg\" package.json .github/workflows c",
   "12-17T15:53 auto: run_command e1a590c7: ls .github/workflows/ | grep -i -E \"analy|ci|check|test\"; grep -nE \"out/|sheet|\\.png|FILES|upload|te",
   "12-17T15:54 auto: run_command c59fde97: set -e",
-  "12-17T15:59 auto: commit 482a9eb to dev: GAPS: T3 transition sheet can miss a soft crossfade next to strong motion (measu"
+  "12-17T15:59 auto: commit 482a9eb to dev: GAPS: T3 transition sheet can miss a soft crossfade next to strong motion (measu",
+  "12-17T16:08 T3 verified on real clip (a36952f, d0e0fe0); CI dev green on 482a9eb. Starting T4."
  ],
  "notes": [
   "Sajib approved 12-17: wire existing (ear_report) and build missing (smoothness, dense frames); fix script 404",
@@ -94,5 +95,5 @@
   "404 text = worker.ts:205 readAsset: asset is listed but download fails, after 'second model check'. Which file: not verified. Suspect second.json/report.json; check asset STATE (open = still uploading)."
  ],
  "plan": "WHAT: 4 upgrades to analyze_media (user said yes 12-17: wire what exists, build what is missing). WHY: Claude cannot hear or watch motion; measurements are its only senses. Found on black-hole-clock: script+job_id gives 404; scene changes counts hard cuts only; no smoothness check; scripts/ear_report.py exists but is not wired.\nHOW (order: light first, heavy last):\nT1 Find and fix the 404 when analyze_media gets script + job_id (read cloudflare/analyze-tool.ts, scripts/analyze_compare.py, analyze-media.yml).\nT2 Smoothness check in scripts/analyze_media.py: duplicate-frame ratio, longest repeated run, frame-time jitter (ffprobe pts); one report line, tested on make_fixtures clips.\nT3 Dense transition frames: sheet of frames around biggest changes / given start,end (check what start/end zoom already gives first; reuse, do not duplicate).\nT4 Wire scripts/ear_report.py into analyze_media (option ear:true; lines from the transcript/voice report; --models only when asked; keep its accuracy + UNSURE labels). Add torch/funasr only in that path.\nT5 Heavy last: run on black-hole-clock job 473f3f61bccf4ddebfb78d1d4e812c02 and report measured only.\nRULES: dev branch only, repo_commit check:true, preflight.py before code commits, new python test goes in CI list; no ship until Sajib agrees; weak spots stay labelled UNSURE.",
- "report": "Done: T1 fix 4df2724 (shipped 3f6bd2a). T2 smoothness (repeat frames + jitter) aaf39a6; test fix cff631f, test_smoothness ALL PASS on runner, preflight OK. Not verified: CI green on cff631f, T2 on real/fixture clip (pure test only), T2 not shipped. Left: T3-T5, T1a test."
+ "report": "Done: T1 (shipped 3f6bd2a). T2 aaf39a6 + T3 a36952f: pure tests ALL PASS, CI dev green on 482a9eb; real fixture clip: repeats/jitter reported, cut at 5.0 s found, 1 s crossfade next to strong motion MISSED (in GAPS). T2/T3 not shipped. `check` tool failed twice with no output (runs 50095284112, 50095480312). Left: T4, T5, T1a test."
 }
