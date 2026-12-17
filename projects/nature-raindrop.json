@@ -4,27 +4,27 @@
  "goal": "Professional ~60 s nature film with own script, using the engine's full power and fitting skills. 1920x1080, 60 fps, English chatterbox voice, AI pictures, motion, particles, sfx, music.",
  "status": "active",
  "created": "2026-12-17T06:00:09.144Z",
- "updated": "2026-12-17T06:02:25.399Z",
+ "updated": "2026-12-17T06:09:40.255Z",
  "tasks": [
   {
    "id": 1,
    "title": "Script and line direction",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 2,
    "title": "Generate pictures",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 3,
    "title": "Write HTML animation",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": 4,
    "title": "Preview and fix frames",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 5,
@@ -35,16 +35,21 @@
  "decisions": [
   "16:9 1920x1080, English chatterbox, calm music, 'Journey of a Raindrop'; why: best voice quality and nature framing"
  ],
- "next": "Generate 9 pictures, write videos/nature-raindrop.html on dev, preview, render",
- "last_sha": "7e873dc6d7e4e2458c58bc710127e9a54653fc9d",
+ "next": "check_render job 2c12d428b3b4432b89ffefb1f719e3e7 (preview), fix frames, final render, analyze_media",
+ "last_sha": "b0530cf2a7435b08b31f28ae58d05604eb03efe8",
  "log": [
   "12-17T06:00 Script: water older than mountain > cloud > rain > seed > roots/leaf > breath > stream/river > sea/sun > hold out your hand",
   "12-17T06:02 auto: commit b0530cf to dev: nature-raindrop: video page",
   "12-17T06:02 auto: render_html job 2c12d428b3b4432b89ffefb1f719e3e7 (preview)"
  ],
  "notes": [
-  "User asked 2026-12-17: nature video, own script, all engine power and skills, as a project, start it (taken as yes to make it)",
-  "English voice chosen for natural chatterbox quality"
+  "User 2026-12-17: nature video, own script, full engine power, as a project",
+  "Preview job 2c12d428b3b4432b89ffefb1f719e3e7; render: music calm, rate -8 per line, 1920x1080, chatterbox",
+  "10 lines start 'The water in this raindrop is older than the mountain...'; pauses 0.6-0.9",
+  "Assets = make_image urls (7 days): drop a66e9fd0455b431ea2ceb68cd7fffb7a, cloud 612f59538c3c494bb0c114529dac3019, earth 8823acd9cb52471c908e9929457e6314",
+  "seed 80cbbf30a8b24af39cd205a98574547c, tree d5408b315c094825aeedb95ef1ac9efd, river 78c965e1d5f24f01afd9092ce5041971",
+  "sea f9b3b38ed8284cfdb78113089bb8b938, hand a006408b666c4b8cb9a4643aee713124 (all /img/<id>.jpg on video-generator.hmsojibol999.workers.dev)"
  ],
- "plan": "WHAT: 'The Journey of a Raindrop' (cloud, rain, seed, roots, leaf, river, sea, sun, hand). WHY: user asked for a nature video with own script and full engine power. HOW: script + per-line direction; make_image backgrounds in one consistent painted-cinematic style; render_html with seek(t), parallax/camera, canvas particles, spoken-word captions only, sfx on every visible motion, calm music; preview frames -> fix -> final render -> analyze_media."
+ "plan": "WHAT: 'The Journey of a Raindrop' (cloud, rain, seed, roots, leaf, river, sea, sun, hand). WHY: user asked for a nature video with own script and full engine power. HOW: script + per-line direction; make_image backgrounds in one consistent painted-cinematic style; render_html with seek(t), parallax/camera, canvas particles, spoken-word captions only, sfx on every visible motion, calm music; preview frames -> fix -> final render -> analyze_media.",
+ "report": "Done: script, 8 pictures, videos/nature-raindrop.html on dev (b0530cf). Preview still running. Not verified: frames, voice, sound. Final not rendered."
 }
