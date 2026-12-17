@@ -4,7 +4,7 @@
  "goal": "Original anime-style story Short, English, 1080x1920, about 55 s, mix of AI anime pictures, motion, particles, captions, sfx, music.",
  "status": "active",
  "created": "2026-12-17T08:18:39.826Z",
- "updated": "2026-12-17T08:46:56.679Z",
+ "updated": "2026-12-17T08:50:10.158Z",
  "tasks": [
   {
    "id": 1,
@@ -28,16 +28,18 @@
   }
  ],
  "decisions": [],
- "next": "check_render the preview, fix, final chatterbox render 1080x1920 (same voiceover/assets as videos/anime-last-lantern.html preview), analyze_media",
+ "next": "Wait for Sajib: keep still-picture anime style and finish, or try real movement (image-to-video, GPU, not verified, needs his yes).",
  "last_sha": "478778d65613fa83123f12fa2b976bc6216076d8",
  "log": [
   "12-17T08:20 auto: commit 478778d to dev: anime-last-lantern: video page",
   "12-17T08:20 auto: render_html job d5189dd582144edd87067232a975fbe5 (preview)",
   "12-17T08:46 auto: run_command ffa4843e: set -e",
-  "12-17T08:46 auto: run_command 6a73bad7: gh run view 50008989849 --log > /tmp/l 2>&1; echo \"rc=$?\"; head -c 400 /tmp/l; echo; grep -c HTML_PA"
+  "12-17T08:46 auto: run_command 6a73bad7: gh run view 50008989849 --log > /tmp/l 2>&1; echo \"rc=$?\"; head -c 400 /tmp/l; echo; grep -c HTML_PA",
+  "12-17T08:50 4 new images made; waiting for Sajib on movement style"
  ],
  "notes": [
   "User answers 2026-12-17: original anime-style story, English, YouTube Shorts 1080x1920, style mix (agent decides)"
  ],
- "plan": "Script by agent: Hana lights a lantern, wind blows it out, a light fox leads her through bamboo and stone steps to lost lights, meets grandpa, lights two lanterns. make_image scenes (same character description), videos/anime-last-lantern.html, preview with edge, final chatterbox, analyze_media."
+ "plan": "Script by agent: Hana lights a lantern, wind blows it out, a light fox leads her through bamboo and stone steps to lost lights, meets grandpa, lights two lanterns. make_image scenes (same character description), videos/anime-last-lantern.html, preview with edge, final chatterbox, analyze_media.",
+ "report": "Done: old preview checked (34 s). Old voiceover + image URLs were not saved, not recoverable from logs. 4 new images (https://video-generator.hmsojibol999.workers.dev/img/<id>.jpg): porch e98e08dfe5da48a89ccde82ee7fa45c6, out 56f593c1c31042f986ce88bf03847fd8, fox 001ca5c4f173442a80441d4aa18afe18, bamboo 8b08bc9b32a44fae84c204c3dfc15432. Left: 5 images, voiceover (save it in repo), final render."
 }
