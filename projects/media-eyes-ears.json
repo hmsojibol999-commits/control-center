@@ -4,7 +4,7 @@
  "goal": "Give Claude better 'eyes and ears' for finished videos: analyze_media should also report voice emotion/naturalness/levels (ear_report), video smoothness (duplicate frames, judder), dense frames around transitions, and the script-compare 404 must work.",
  "status": "active",
  "created": "2026-12-17T13:16:32.244Z",
- "updated": "2026-12-17T17:07:16.889Z",
+ "updated": "2026-12-17T17:07:54.044Z",
  "tasks": [
   {
    "id": 1,
@@ -29,12 +29,12 @@
   {
    "id": 5,
    "title": "T5 Heavy test on black-hole-clock and report measured results",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 6,
    "title": "T1a Path A: GH_TOKEN in claude-exec.yml run step (done d222138, test with gh release list)",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": 7,
@@ -50,10 +50,9 @@
   "T4 design: words -> ear lines in Worker (pause>0.6s or 12s max), follow-up run mode 'ear' (sibling 3) writes ear.txt via ear_report.run(); tool arg ear: basic|models; models install torch+funasr only there.",
   "T4 done b436e31: ear option = enum basic|models; ear run is follow-up #3 (mode ear, ear.txt); models install torch+torchaudio+funasr only for ear+models."
  ],
- "next": "T5: runner-side ear test on black-hole-clock job 473f3f61bccf4ddebfb78d1d4e812c02 (workflow analyze-media.yml, dev, payload mode ear with lines from a measure run); full Worker path needs ship (ask Sajib one line). Then T1a: gh release list test.",
+ "next": "T1b needs ship to go live (ask Sajib one line). Then optional: ear:models test (torch/funasr install on runner, not verified).",
  "last_sha": "b436e31e7a57171c7395857e95752424332c2274",
  "log": [
-  "12-17T14:38 T1: static read done; 404 = asset listed but download fails (worker.ts:205), after second model step. Cause not verified.",
   "12-17T14:40 auto: commit d222138 to dev: gh_releases: read-only release/file viewer tool in the Worker (path B); claude-e",
   "12-17T14:41 auto: commit 0bba746 to dev: gh_releases: fix type error, shorten tool text; budget 20_400 (read-only release",
   "12-17T14:42 A+B committed on dev, check PASS (0bba746)",
@@ -92,7 +91,8 @@
   "12-17T16:19 auto: run_command 1463a49b: set -e",
   "12-17T16:21 auto: run_command 83318ef1: set -e",
   "12-17T16:46 auto: gh_run_workflow analyze-media.yml on video_generator@dev",
-  "12-17T17:07 auto: run_command 21b73bcc: set -e"
+  "12-17T17:07 auto: run_command 21b73bcc: set -e",
+  "12-17T17:07 T5 + T1a done; ear.txt read from release analyze-e5a17c0b9d2f4e6a8b31c7d04f9a2b61"
  ],
  "notes": [
   "Sajib approved 12-17: wire existing (ear_report) and build missing (smoothness, dense frames); fix script 404",
@@ -103,5 +103,5 @@
   "404 text = worker.ts:205 readAsset: asset is listed but download fails, after 'second model check'. Which file: not verified. Suspect second.json/report.json; check asset STATE (open = still uploading)."
  ],
  "plan": "WHAT: 4 upgrades to analyze_media (user said yes 12-17: wire what exists, build what is missing). WHY: Claude cannot hear or watch motion; measurements are its only senses. Found on black-hole-clock: script+job_id gives 404; scene changes counts hard cuts only; no smoothness check; scripts/ear_report.py exists but is not wired.\nHOW (order: light first, heavy last):\nT1 Find and fix the 404 when analyze_media gets script + job_id (read cloudflare/analyze-tool.ts, scripts/analyze_compare.py, analyze-media.yml).\nT2 Smoothness check in scripts/analyze_media.py: duplicate-frame ratio, longest repeated run, frame-time jitter (ffprobe pts); one report line, tested on make_fixtures clips.\nT3 Dense transition frames: sheet of frames around biggest changes / given start,end (check what start/end zoom already gives first; reuse, do not duplicate).\nT4 Wire scripts/ear_report.py into analyze_media (option ear:true; lines from the transcript/voice report; --models only when asked; keep its accuracy + UNSURE labels). Add torch/funasr only in that path.\nT5 Heavy last: run on black-hole-clock job 473f3f61bccf4ddebfb78d1d4e812c02 and report measured only.\nRULES: dev branch only, repo_commit check:true, preflight.py before code commits, new python test goes in CI list; no ship until Sajib agrees; weak spots stay labelled UNSURE.",
- "report": "Done: T1 shipped 3f6bd2a; T2 aaf39a6, T3 a36952f (soft crossfade next to motion missed, in GAPS); T4 b436e31: analyze_media ear:basic|models, earLines(), mode ear in analyze_job.py, ear_report.run(). check PASS (typecheck, build, test), preflight OK, test_ear_report PASS. NOT verified: real runner run of mode ear on audio, --models install (torch/funasr/UTMOS on runner), tool-text budget (check passed so budget ok). Not shipped. Left: T5 heavy run, T1a test."
+ "report": "Done: T1 3f6bd2a shipped; T2 aaf39a6; T3 a36952f; T4 b436e31. T5 measured on dev: runner ear (basic) on black-hole-clock gave ear.txt, 13 lines, level -19.6..-22.4 dB, pitch 110-195 Hz, pace 2.15-3.16 w/s, loudness jump 57.3s -10.1 LU. All labelled UNSURE (not heard by ear). T1a verified: gh release view/download works in run_command. NOT verified: ear:models (torch/funasr install), full Worker path (needs ship), T1b live. Not shipped."
 }
