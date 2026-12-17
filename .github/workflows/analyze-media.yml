@@ -104,5 +104,5 @@ jobs:
           mkdir -p out
           if [ -f out/error.txt ]; then NOTES=out/error.txt; elif [ -f out/report.txt ]; then NOTES=out/report.txt; else echo "analysis $RESULT" > out/notes.txt; NOTES=out/notes.txt; fi
           gh release list --limit 100 --json tagName,createdAt --jq '.[] | select(.tagName | startswith("analyze-")) | select(.createdAt < (now - 3600 | todate)) | .tagName' | xargs -r -n1 gh release delete --cleanup-tag -y
-          FILES=(); for f in out/*; do [ "$f" = "$NOTES" ] || FILES+=("$f"); done
+          FILES=(); for f in out/*; do [ -f "$f" ] && [ "$f" != "$NOTES" ] && FILES+=("$f"); done
           gh release create "analyze-$JOB_ID" "${FILES[@]}" --prerelease --title "Analyze $JOB_ID" --notes-file "$NOTES" --target "$GITHUB_SHA"
