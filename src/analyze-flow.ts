@@ -17,7 +17,7 @@ export interface AnalyzeIO {
   sleep(ms: number): Promise<void>;
   now(): number;
 }
-export interface AnalyzeArgs { job_id?: string; url?: string; script?: string; id?: string; start?: number; end?: number; before?: string }
+export interface AnalyzeArgs { job_id?: string; url?: string; script?: string; id?: string; start?: number; end?: number; before?: string; ear?: "basic" | "models" }
 export type AnalyzeResult =
   | { status: "running"; id: string; step: string }
   | { status: "done"; text: string; images: { name: string; bytes: Uint8Array }[] };
@@ -117,6 +117,25 @@ export function wordsOverSounds(words: HeardWord[], sounds: SoundEv[]): string |
   return `UNSURE words: ${hit.length} of ${words.length} heard at ${hit[0].start.toFixed(1)}-${hit[hit.length - 1].end.toFixed(1)} s while the sound check found ${tags}; Whisper may invent words there`;
 }
 
+/** Speech lines for the ear check: a new line after a pause over 0.6 s or when one runs past 12 s; at most 60. */
+export function earLines(words: HeardWord[], pause = 0.6, longest = 12, cap = 60): { start: number; length: number; text: string }[] {
+  const lines: { start: number; length: number; text: string }[] = [];
+  let cur: HeardWord[] = [];
+  const flush = () => {
+    if (!cur.length) return;
+    const start = cur[0].start, end = cur[cur.length - 1].end;
+    if (end - start >= 0.5) lines.push({ start: +start.toFixed(2), length: +(end - start).toFixed(2), text: cur.map((w) => w.text.trim()).join(" ").slice(0, 200) });
+    cur = [];
+  };
+  for (const w of words) {
+    const last = cur[cur.length - 1];
+    if (last && (w.start - last.end > pause || w.end - cur[0].start > longest)) flush();
+    cur.push(w);
+  }
+  flush();
+  return lines.slice(0, cap);
+}
+
 function diffLine(d: Diff): string {
   const what = d.type === "missing" ? `missing '${d.scriptWord}'` : d.type === "extra" ? `extra '${d.heardWord}'` : `'${d.scriptWord}' heard as '${d.heardWord}'`;
   const second = d.second === "agrees" ? " (2nd model agrees)" : "";
@@ -137,6 +156,7 @@ export async function runAnalyze(io: AnalyzeIO, args: AnalyzeArgs): Promise<Anal
     : args.before.startsWith("https://") ? { url: args.before } : null;
   if (before === null) throw new Error("before must be a job_id or https url.");
   if (before && (args.script || args.start !== undefined || args.end !== undefined)) throw new Error("Compare takes no script, start or end.");
+  if (before && args.ear) throw new Error("Compare takes no ear option.");
   const deadline = io.now() + WAIT_MS;
   let id = args.id;
   if (!id) {
@@ -205,6 +225,17 @@ export async function runAnalyze(io: AnalyzeIO, args: AnalyzeArgs): Promise<Anal
         ].join("\n") + note);
       }
     }
+    if (args.ear) {
+      const lines = words ? earLines(words) : [];
+      if (!lines.length) out.push("EAR REPORT: skipped, no spoken words were heard.");
+      else {
+        const ear = await followUp(io, rel, id, 3, { source, mode: "ear", lines, models: args.ear === "models" }, deadline);
+        if (!ear) return running("ear check");
+        out.push(ear.assets.includes("ear.txt")
+          ? `EAR REPORT (numbers only, judge the voice by ear):\n${new TextDecoder().decode(await io.read(sibling(id, 3), "ear.txt")).trim()}`
+          : `EAR REPORT: not available. ${ear.body.slice(0, 200)}`);
+      }
+    }
   } else out.push("TRANSCRIPT: the file has no sound.");
 
   try {
@@ -216,8 +247,8 @@ export async function runAnalyze(io: AnalyzeIO, args: AnalyzeArgs): Promise<Anal
   for (const name of ["spectrogram.jpg", "frames.jpg", "problems.jpg"]) {
     if (rel.assets.includes(name)) images.push({ name, bytes: await io.read(id, name) });
   }
-  for (const each of [id, sibling(id, 1), sibling(id, 2)]) {
-    if (each === id || rel.assets.includes(`started_${each === sibling(id, 1) ? 1 : 2}.txt`)) await io.remove(each);
+  for (const n of [0, 1, 2, 3]) {
+    if (n === 0 || rel.assets.includes(`started_${n}.txt`)) await io.remove(n === 0 ? id : sibling(id, n));
   }
   return { status: "done", text: out.join("\n\n"), images };
 }

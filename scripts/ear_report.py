@@ -82,6 +82,16 @@ def render(levels, onsets=None, models=None):
     return "\n".join(out)
 
 
+def run(path, lines, models=False):
+    """Text report for the analyze_media ear option: levels, pitch, pace, jumps; emotion + naturalness only with models=True."""
+    import ear_levels
+    levels = ear_levels.report(path, lines)
+    for row, src in zip(levels["lines"], lines):
+        if src.get("style"):
+            row["style"] = src["style"]
+    return render(levels, None, model_rows(path, lines) if models else None)
+
+
 def main():
     import ear_levels
     import ear_onsets
