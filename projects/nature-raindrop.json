@@ -4,7 +4,7 @@
  "goal": "Professional ~60 s nature film with own script, using the engine's full power and fitting skills. 1920x1080, 60 fps, English chatterbox voice, AI pictures, motion, particles, sfx, music.",
  "status": "active",
  "created": "2026-12-17T06:00:09.144Z",
- "updated": "2026-12-17T06:23:10.951Z",
+ "updated": "2026-12-17T06:23:14.601Z",
  "tasks": [
   {
    "id": 1,
@@ -24,19 +24,19 @@
   {
    "id": 4,
    "title": "Preview and fix frames",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 5,
    "title": "Final render and analyze_media",
-   "status": "todo"
+   "status": "doing"
   }
  ],
  "decisions": [
   "16:9 1920x1080, English chatterbox, calm music, 'Journey of a Raindrop'; why: best voice quality and nature framing"
  ],
- "next": "check_render job 2c12d428b3b4432b89ffefb1f719e3e7 (preview), fix frames, final render, analyze_media",
- "last_sha": "b0530cf2a7435b08b31f28ae58d05604eb03efe8",
+ "next": "check_render a30d4e065b944e32bbe47fe9ab826d89, analyze_media with script, deliver video_url",
+ "last_sha": "4172b568320c85325d38c193f797a54a089a7b29",
  "log": [
   "12-17T06:00 Script: water older than mountain > cloud > rain > seed > roots/leaf > breath > stream/river > sea/sun > hold out your hand",
   "12-17T06:02 auto: commit b0530cf to dev: nature-raindrop: video page",
@@ -55,5 +55,5 @@
   "sea f9b3b38ed8284cfdb78113089bb8b938, hand a006408b666c4b8cb9a4643aee713124 (all /img/<id>.jpg on video-generator.hmsojibol999.workers.dev)"
  ],
  "plan": "WHAT: 'The Journey of a Raindrop' (cloud, rain, seed, roots, leaf, river, sea, sun, hand). WHY: user asked for a nature video with own script and full engine power. HOW: script + per-line direction; make_image backgrounds in one consistent painted-cinematic style; render_html with seek(t), parallax/camera, canvas particles, spoken-word captions only, sfx on every visible motion, calm music; preview frames -> fix -> final render -> analyze_media.",
- "report": "Done: script, 8 pictures, videos/nature-raindrop.html on dev (b0530cf). Preview still running. Not verified: frames, voice, sound. Final not rendered."
+ "report": "Done: preview checked (edge), page fixed, 4172b56 on dev. Final chatterbox render a30d4e065b944e32bbe47fe9ab826d89 running. Not verified: final video, voice, sound."
 }
