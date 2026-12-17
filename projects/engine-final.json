@@ -4,7 +4,7 @@
  "goal": "ONE final merged project. Finish everything half-done or waiting, with no duplicate work: engine-sounds tasks 6-15, engine-foundation, mcp-gateway, engine-detail-upgrade references, Ep01 remake (english-shorts-style-upgrade), plus the GAPS and WEAK_POINTS fixes. Light work first and shipped early; heavy renders last in ONE batch. The agent works by rules without asking Sajib, spends fewer tokens (ready-made plumbing, small tool text, one-command pipelines) and gets better through thinking-boost skills. Plan and details first (FINAL_PLAN.md); no coding until Sajib says start.",
  "status": "active",
  "created": "2026-12-16T10:56:13.310Z",
- "updated": "2026-12-17T05:44:22.502Z",
+ "updated": "2026-12-17T05:44:26.709Z",
  "tasks": [
   {
    "id": 1,
@@ -49,7 +49,7 @@
   {
    "id": 9,
    "title": "S1 Ship #1 (render-free parts): last commit via repo_commit, CI green, one-line ask to Sajib, tell him to refresh the connector; keep working",
-   "status": "blocked"
+   "status": "done"
   },
   {
    "id": 10,
@@ -129,7 +129,7 @@
   {
    "id": 25,
    "title": "S4 Ship #2 (render-free: gateway, skills, pixelfx): last commit via repo_commit, CI green, ask Sajib, connector refresh; keep working",
-   "status": "blocked"
+   "status": "done"
   },
   {
    "id": 26,
@@ -174,12 +174,12 @@
   {
    "id": 34,
    "title": "S7 check, last commit via repo_commit, CI green, Ship #3, tell Sajib to refresh the connector",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 35,
    "title": "S7 Final report; mark engine-final done; leftovers (Ep02, Bangla voice, own-voice training, deterministic frame test, LICENSE file) to WAITING",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 36,
@@ -208,7 +208,6 @@
   }
  ],
  "decisions": [
-  "Task 5: CI Python job already existed; added test_preflight. Task 8 skills were already in 4eac472. Lottie fix per TESTING.md (2c67d2a), not re-run.",
   "Sajib 12-16: NO early ship. After all work: ship #A = parts that passed tests; then run the slow tests left for last; then ship those. Replaces ships #1/#2 (tasks 9, 25).",
   "Pinned 'continue project mcp' in AGENT_CARD + PROFILE (eccc8e9). Naturalness ear = UTMOS22 strong (MIT, SpeechMOS torch.hub).",
   "Task 10 done: UTMOS22 chosen; MOS cannot judge emotion, emotion2vec does that part.",
@@ -237,9 +236,10 @@
   "T16: MIX_V2 = static per-line gain + 2 dB makeup + alimiter, no voice loudnorm. WHY: dynamic loudnorm lifted whisper (measured 2.3 dB under vs 5.1 now). Flag stays OFF until task 32.",
   "analyze_media hang cause: committed out/chunks mp4 broke the Publish step. Fixed on dev (dd5356d) and fix-analyze (e2dac9c, from main, fix only). WHY a branch: main can get just this fix without unshipped work.",
   "Sajib 12-17: no more voice work. T31 dropped; T32 only REPORT_V2 + MEDIA_CHECK; MIX_V2, STABLE_SEED, SOUND_PRESET stay OFF, unproven. WHY: his words.",
-  "T32 verified: job 853164cc53ad41f2bf5f12fb749863dc (dev b4645bc) report shows engine, html and CHECK OK lines. Only the short one-runner path tested. MIX_V2/STABLE_SEED/SOUND_PRESET stay off."
+  "T32 verified: job 853164cc53ad41f2bf5f12fb749863dc (dev b4645bc) report shows engine, html and CHECK OK lines. Only the short one-runner path tested. MIX_V2/STABLE_SEED/SOUND_PRESET stay off.",
+  "Sajib approved ship 12-17 ('Korun'); shipped dev into main: 0d2b906."
  ],
- "next": "T34: dev 8b68865, check PASS, CI run 49985578712 success. Asked Sajib to approve ship (12-17). On yes: ship, tell him to refresh the connector, then T35 final report + WAITING cleanup.",
+ "next": "T35: check main deploy run, WAITING cleanup (held lines + leftovers), final report, status done.",
  "last_sha": "8b68865af501d24127d6dc8a1b0562ba7f043391",
  "log": [
   "12-17T03:01 auto: run_command fabcd51c: f=examples/en-short-ep01-remake.html; wc -lc $f; grep -nE \"CORRECT|correct|'the'|\\\"the\\\"|>the<|VOICE",
