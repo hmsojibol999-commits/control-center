@@ -4,17 +4,17 @@
  "goal": "Give Claude better 'eyes and ears' for finished videos: analyze_media should also report voice emotion/naturalness/levels (ear_report), video smoothness (duplicate frames, judder), dense frames around transitions, and the script-compare 404 must work.",
  "status": "active",
  "created": "2026-12-17T13:16:32.244Z",
- "updated": "2026-12-17T14:56:33.784Z",
+ "updated": "2026-12-17T14:57:21.410Z",
  "tasks": [
   {
    "id": 1,
    "title": "T1 Fix analyze_media 404 with script + job_id",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 2,
    "title": "T2 Smoothness check (duplicate frames, judder) in analyze_media.py",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 3,
@@ -44,10 +44,11 @@
  ],
  "decisions": [
   "User said yes 12-17 (wire existing, build missing). Work on dev, no ship until he agrees.",
-  "Sajib 12-17 asked for BOTH paths (A runner token, B gh_releases). Budget raised 20000->20400 with dated comment, tool text shortened first."
+  "Sajib 12-17 asked for BOTH paths (A runner token, B gh_releases). Budget raised 20000->20400 with dated comment, tool text shortened first.",
+  "T1: 404 not reproducible on live main (analyze with script+job_id completed). Likely race: file listed but still uploading or release replaced. Fix 4df2724 on dev: read() retries 4x with fresh listing, waits for state uploaded. Reason: cheap, safe, no behaviour change when OK."
  ],
- "next": "Test path A: run_command 'gh release list --limit 5' on dev. Then ask Sajib OK to ship (B + 9f407ec) so live Worker gets gh_releases; then read the failing analyze-<id> file and fix T1.",
- "last_sha": "0bba746311622311e65c3e698e6ccc919fc25865",
+ "next": "Ask Sajib OK to ship 4df2724. Then T2 smoothness check in scripts/analyze_media.py (read GAPS.md + make_fixtures first). Path A test: run_command gh release list.",
+ "last_sha": "4df272474e7573a6b2801337dfdb841723ae11ca",
  "log": [
   "12-17T13:22 T1: read analyze-flow.ts, analyze-tool.ts, worker.ts readAsset; 404 text comes only from worker.ts:205 readAsset. Next: reproduce with script+job_id and see which asset 404s.",
   "12-17T13:31 T1: 404 reproduced (id 0b627d5abbc4442e9b565c6ed3c40d2e) after 'second model check'. Asset unknown. run_command probe timed out on approval.",
@@ -73,5 +74,6 @@
   "12-17: Sajib wants BOTH: A (GH_TOKEN on runner, dev) and B (gh_releases read-only Worker tool, needs ship). Both committed.",
   "404 text = worker.ts:205 readAsset: asset is listed but download fails, after 'second model check'. Which file: not verified. Suspect second.json/report.json; check asset STATE (open = still uploading)."
  ],
- "plan": "WHAT: 4 upgrades to analyze_media (user said yes 12-17: wire what exists, build what is missing). WHY: Claude cannot hear or watch motion; measurements are its only senses. Found on black-hole-clock: script+job_id gives 404; scene changes counts hard cuts only; no smoothness check; scripts/ear_report.py exists but is not wired.\nHOW (order: light first, heavy last):\nT1 Find and fix the 404 when analyze_media gets script + job_id (read cloudflare/analyze-tool.ts, scripts/analyze_compare.py, analyze-media.yml).\nT2 Smoothness check in scripts/analyze_media.py: duplicate-frame ratio, longest repeated run, frame-time jitter (ffprobe pts); one report line, tested on make_fixtures clips.\nT3 Dense transition frames: sheet of frames around biggest changes / given start,end (check what start/end zoom already gives first; reuse, do not duplicate).\nT4 Wire scripts/ear_report.py into analyze_media (option ear:true; lines from the transcript/voice report; --models only when asked; keep its accuracy + UNSURE labels). Add torch/funasr only in that path.\nT5 Heavy last: run on black-hole-clock job 473f3f61bccf4ddebfb78d1d4e812c02 and report measured only.\nRULES: dev branch only, repo_commit check:true, preflight.py before code commits, new python test goes in CI list; no ship until Sajib agrees; weak spots stay labelled UNSURE."
+ "plan": "WHAT: 4 upgrades to analyze_media (user said yes 12-17: wire what exists, build what is missing). WHY: Claude cannot hear or watch motion; measurements are its only senses. Found on black-hole-clock: script+job_id gives 404; scene changes counts hard cuts only; no smoothness check; scripts/ear_report.py exists but is not wired.\nHOW (order: light first, heavy last):\nT1 Find and fix the 404 when analyze_media gets script + job_id (read cloudflare/analyze-tool.ts, scripts/analyze_compare.py, analyze-media.yml).\nT2 Smoothness check in scripts/analyze_media.py: duplicate-frame ratio, longest repeated run, frame-time jitter (ffprobe pts); one report line, tested on make_fixtures clips.\nT3 Dense transition frames: sheet of frames around biggest changes / given start,end (check what start/end zoom already gives first; reuse, do not duplicate).\nT4 Wire scripts/ear_report.py into analyze_media (option ear:true; lines from the transcript/voice report; --models only when asked; keep its accuracy + UNSURE labels). Add torch/funasr only in that path.\nT5 Heavy last: run on black-hole-clock job 473f3f61bccf4ddebfb78d1d4e812c02 and report measured only.\nRULES: dev branch only, repo_commit check:true, preflight.py before code commits, new python test goes in CI list; no ship until Sajib agrees; weak spots stay labelled UNSURE.",
+ "report": "Done: T1 fix 4df2724 on dev, check PASS (typecheck, build, test). Live main run of analyze_media script+job_id on black-hole-clock worked, no 404 (not reproduced). Not verified: fix on live (not shipped), path A gh release list. Left: T2-T5, T1a test."
 }
