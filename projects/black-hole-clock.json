@@ -4,7 +4,7 @@
  "goal": "Cinematic science documentary Short 'THE UNIVERSE'S MOST EXTREME CLOCK' (gravitational time dilation), English, 1080x1920, ~68 s, 7 scenes, real preview + final MP4 + analyze_media report.",
  "status": "active",
  "created": "2026-12-17T11:23:08.457Z",
- "updated": "2026-12-17T11:45:38.240Z",
+ "updated": "2026-12-17T11:45:44.347Z",
  "tasks": [
   {
    "id": 1,
@@ -47,7 +47,8 @@
  "last_sha": "6ef73fe1529c502c4480a4c28717cdbb11a81887",
  "log": [
   "12-17T11:34 auto: gh_commit 6ef73fe to video_generator@dev: black-hole-clock: first full page (7 scenes, canvas + dom)",
-  "12-17T11:45 resume: page exists (275 lines); screenshot t=9 ok, no console errors; starting preview render"
+  "12-17T11:45 resume: page exists (275 lines); screenshot t=9 ok, no console errors; starting preview render",
+  "12-17T11:45 auto: render_html job 8093f1337a764b52b61c72735d84c4a0 (preview)"
  ],
  "notes": [
   "User gave full brief (English, 9:16, 68s, cinematic) so no extra questions needed",
