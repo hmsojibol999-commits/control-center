@@ -4,7 +4,7 @@ import { z } from "zod";
 import { runAnalyze, type AnalyzeIO } from "../src/analyze-flow.js";
 import { ok, fail, gh, ghJson, defRef, type RepoEnv } from "./repo-tools.js";
 
-type Release = { id: number; body?: string; upload_url: string; assets: { id: number; name: string; url: string }[] };
+type Release = { id: number; body?: string; upload_url: string; assets: { id: number; name: string; url: string; state?: string }[] };
 type Ai = { run(model: string, input: Record<string, unknown>): Promise<any> };
 
 const MODEL = "@cf/openai/whisper-large-v3-turbo";
@@ -41,10 +41,17 @@ export function registerAnalyzeTool(
           await gh(env, "/actions/workflows/analyze-media.yml/dispatches", { method: "POST", body: JSON.stringify({ ref: defRef(env), inputs }) });
         },
         read: async (id, name) => {
-          const asset = await assetOf(id, name);
-          if (!asset) throw new Error(`Missing analysis file ${name}.`);
-          try { return await readAsset(asset.url); }
-          catch (error) { throw new Error(`${(error as Error).message} File ${name} of analyze-${id}.`); }
+          // A listed file can still 404 while the runner uploads it (state open) or after it was replaced: retry with a fresh listing.
+          let last = `Missing analysis file ${name}.`;
+          for (let attempt = 0; attempt < 4; attempt++) {
+            if (attempt > 0) { await new Promise((resolve) => setTimeout(resolve, 1500)); known.delete(id); }
+            const asset = await assetOf(id, name);
+            if (!asset) { last = `Missing analysis file ${name}.`; continue; }
+            if (asset.state && asset.state !== "uploaded") { last = `File ${name} is still uploading (${asset.state}).`; continue; }
+            try { return await readAsset(asset.url); }
+            catch (error) { last = `${(error as Error).message} File ${name} of analyze-${id}.`; }
+          }
+          throw new Error(last);
         },
         write: async (id, name, text) => {
           const old = await assetOf(id, name);
