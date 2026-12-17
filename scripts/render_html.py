@@ -396,9 +396,19 @@ def apply_preset(spec):
     return PRESET
 
 
+def line_gain_db(path, target):
+    """Static gain in dB that brings one voice file to `target` LUFS (0 if it cannot be measured)."""
+    run = subprocess.run(["ffmpeg", "-nostats", "-i", str(path), "-af", "ebur128", "-f", "null", "-"],
+                         capture_output=True, text=True)
+    found = re.findall(r"I:\s+(-?[\d.]+) LUFS", run.stderr)
+    if not found or float(found[-1]) < -50:
+        return 0.0
+    return target - float(found[-1])
+
+
 def voice_line_filter(index, n, tempo, start, v2, gain_db=0.0):
     """Filter text for one voice line. v2 adds a per-line level match so quiet and loud lines sit together."""
-    level = f"loudnorm=I={-18 + gain_db:.1f}:TP=-2:LRA=7," if v2 else ""
+    level = f"volume={gain_db:.2f}dB,alimiter=limit=0.84:level=false," if v2 else ""
     return (f"[{index}:a]atempo={tempo:.3f},{level}adelay={int(start * 1000)}:all=1,"
             f"aresample={SR}[v{n}]")
 
@@ -426,16 +436,20 @@ def mux(silent, final, total, clips, music, music_volume, effects):
     voices = []
     for n, (path, start, tempo) in enumerate(clips):
         cmd += ["-i", str(path)]
-        gain = LINE_GAINS[n] if n < len(LINE_GAINS) else 0.0
+        gain = 0.0
+        if mix_v2_on():  # line target = VOICE_LUFS plus what the style asks for
+            gain = line_gain_db(path, VOICE_LUFS + (LINE_GAINS[n] if n < len(LINE_GAINS) else 0.0))
         graph.append(voice_line_filter(index, n, tempo, start, mix_v2_on(), gain))
         voices.append(f"[v{n}]")
         index += 1
     keys = int(bool(music)) + int(bool(effects)) if voices else 0
     if voices:
+        dynamics = ("alimiter=limit=0.84:level=false" if mix_v2_on() else
+                    "acompressor=threshold=0.125:ratio=3:attack=8:release=120:makeup=1.5,"
+                    f"loudnorm=I={VOICE_LUFS}:TP=-2:LRA=7")
         chain = (f"{''.join(voices)}amix=inputs={len(voices)}:duration=longest:normalize=0,apad,"
                  f"atrim=0:{total:.3f},highpass=f=80,{voice_eq_filter(mix_v2_on())}"
-                 "acompressor=threshold=0.125:ratio=3:attack=8:release=120:makeup=1.5,"
-                 f"loudnorm=I={VOICE_LUFS}:TP=-2:LRA=7,aresample={SR}")
+                 f"{dynamics},aresample={SR}")
         if keys:
             chain += f",asplit={1 + keys}[vo]" + "".join(f"[k{j}]" for j in range(keys))
         else:
@@ -467,9 +481,11 @@ def mux(silent, final, total, clips, music, music_volume, effects):
             mix.append("[s2]")
         else:
             mix.append("[s]")
+    # v2 with voice: levels are already set, only limit peaks, so quiet lines are not lifted again
+    final_level = ("alimiter=limit=0.84:level=false" if mix_v2_on() and voices else
+                   f"alimiter=limit=0.95:level=false,loudnorm=I={VOICE_LUFS}:TP=-1.5:LRA=11")
     graph.append(f"{''.join(mix)}amix=inputs={len(mix)}:duration=longest:normalize=0,"
-                 "alimiter=limit=0.95:level=false,"
-                 f"loudnorm=I={VOICE_LUFS}:TP=-1.5:LRA=11,aresample=48000,apad[a]")
+                 f"{final_level},aresample=48000,apad[a]")
     cmd += ["-filter_complex", ";".join(graph), "-map", "0:v", "-map", "[a]", "-c:v", "copy",
             "-c:a", "aac", "-b:a", "192k", "-t", f"{total:.3f}", str(final)]
     subprocess.run(cmd, check=True)
