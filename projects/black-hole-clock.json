@@ -4,7 +4,7 @@
  "goal": "Cinematic science documentary Short 'THE UNIVERSE'S MOST EXTREME CLOCK' (gravitational time dilation), English, 1080x1920, ~68 s, 7 scenes, real preview + final MP4 + analyze_media report.",
  "status": "active",
  "created": "2026-12-17T11:23:08.457Z",
- "updated": "2026-12-17T11:53:36.603Z",
+ "updated": "2026-12-17T11:53:41.115Z",
  "tasks": [
   {
    "id": 1,
@@ -14,12 +14,12 @@
   {
    "id": 2,
    "title": "Write HTML scenes 1-3",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 3,
    "title": "Write HTML scenes 4-7",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": 4,
@@ -43,20 +43,22 @@
   }
  ],
  "decisions": [],
- "next": "Preview render (edge) of videos/black-hole-clock.html, check contact sheet per scene, fix disk banding (rings look striped at scene 1), then final chatterbox render.",
- "last_sha": "6ef73fe1529c502c4480a4c28717cdbb11a81887",
+ "next": "Check preview job 67a529b5049b4c7983f55313eab5e2c7 (caption fix 4ce5443). If captions fit and no overlap: final chatterbox render (music tense), then analyze_media, report.",
+ "last_sha": "4ce5443cd58c2650040395175929bce572db8d39",
  "log": [
   "12-17T11:34 auto: gh_commit 6ef73fe to video_generator@dev: black-hole-clock: first full page (7 scenes, canvas + dom)",
   "12-17T11:45 resume: page exists (275 lines); screenshot t=9 ok, no console errors; starting preview render",
   "12-17T11:45 auto: render_html job 8093f1337a764b52b61c72735d84c4a0 (preview)",
   "12-17T11:45 preview render job_id 8093f1337a764b52b61c72735d84c4a0 (edge, preview contact sheet) started; check with check_render/wait_render",
   "12-17T11:53 auto: commit 4ce5443 to dev: black-hole-clock: captions smaller and higher (no off-screen), no caption overla",
-  "12-17T11:53 auto: render_html job 67a529b5049b4c7983f55313eab5e2c7 (preview)"
+  "12-17T11:53 auto: render_html job 67a529b5049b4c7983f55313eab5e2c7 (preview)",
+  "12-17T11:53 preview2 job 67a529b5049b4c7983f55313eab5e2c7"
  ],
  "notes": [
   "User gave full brief (English, 9:16, 68s, cinematic) so no extra questions needed",
   "Engine rule: show only spoken text vs brief labels: followed brief",
   "Old project anime-last-lantern is waiting on Sajib: do not touch"
  ],
- "plan": "WHAT: 7-scene black hole documentary from Sajib's brief (hook, monster, two clocks, time dilation, distant observer, event horizon, revelation). WHY: engine quality test; must not look like slides. HOW: 1) read toolbox api/sounds/v4/design (done). 2) Build videos/black-hole-clock.html with Canvas (stars, accretion disk, lensing, grid, pulses), SVG clocks, GSAP-free pure seek(t), FX.push/quake/focus/splitScreen/kinetic/captions. Every timing from VOICE word starts. 3) One scene at a time: screenshot check frame fit. 4) preview:true (edge voice), fix, then final render with chatterbox voice (en-US), music tense/epic, ducked. 5) analyze_media, report measured only. RULE CONFLICT: toolbox hard rule 1 says show only spoken text; brief asks for extra labels/equation. Decision: follow brief (user wish), keep labels short, mark as known deviation in report."
+ "plan": "WHAT: 7-scene black hole documentary from Sajib's brief (hook, monster, two clocks, time dilation, distant observer, event horizon, revelation). WHY: engine quality test; must not look like slides. HOW: 1) read toolbox api/sounds/v4/design (done). 2) Build videos/black-hole-clock.html with Canvas (stars, accretion disk, lensing, grid, pulses), SVG clocks, GSAP-free pure seek(t), FX.push/quake/focus/splitScreen/kinetic/captions. Every timing from VOICE word starts. 3) One scene at a time: screenshot check frame fit. 4) preview:true (edge voice), fix, then final render with chatterbox voice (en-US), music tense/epic, ducked. 5) analyze_media, report measured only. RULE CONFLICT: toolbox hard rule 1 says show only spoken text; brief asks for extra labels/equation. Decision: follow brief (user wish), keep labels short, mark as known deviation in report.",
+ "report": "Page done (7 scenes, commit 6ef73fe). Preview 1 (edge, 59.6s): no console errors, no flashes. Found: captions off screen, caption overlap at 50s. Fixed in 4ce5443 (font 48px, top 1500, end+.15). Preview 2 running. Not verified: final render, audio. Known: disk rings look slightly banded."
 }
