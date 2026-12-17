@@ -18,6 +18,7 @@ import { registerShotTool } from "./shot-tool.js";
 import { registerAssetTool } from "./asset-tool.js";
 import { registerKaggleTool } from "./kaggle-tool.js";
 import { registerAnalyzeTool } from "./analyze-tool.js";
+import { registerReleaseTool } from "./release-tool.js";
 import { registerEditTool } from "./edit-tool.js";
 import { registerGatewayTools } from "./gateway-tools.js";
 
@@ -457,6 +458,7 @@ function buildServer(env: Env, origin: string): McpServer {
   registerAssetTool(server);
   registerKaggleTool(server, env);
   registerAnalyzeTool(server, env, (apiUrl) => readAsset(env, apiUrl), toBase64);
+  registerReleaseTool(server, env, (apiUrl) => readAsset(env, apiUrl));
   registerEditTool(server, env, (apiUrl) => readAsset(env, apiUrl), toBase64);
   registerShotTool(server, env, async (apiUrl) => toBase64(await readAsset(env, apiUrl)));
   registerAccountTools(server, env, (text) => autoLog(env, text));
