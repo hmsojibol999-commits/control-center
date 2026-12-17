@@ -4,7 +4,7 @@
  "goal": "ONE final merged project. Finish everything half-done or waiting, with no duplicate work: engine-sounds tasks 6-15, engine-foundation, mcp-gateway, engine-detail-upgrade references, Ep01 remake (english-shorts-style-upgrade), plus the GAPS and WEAK_POINTS fixes. Light work first and shipped early; heavy renders last in ONE batch. The agent works by rules without asking Sajib, spends fewer tokens (ready-made plumbing, small tool text, one-command pipelines) and gets better through thinking-boost skills. Plan and details first (FINAL_PLAN.md); no coding until Sajib says start.",
  "status": "active",
  "created": "2026-12-16T10:56:13.310Z",
- "updated": "2026-12-17T03:45:16.452Z",
+ "updated": "2026-12-17T03:45:26.547Z",
  "tasks": [
   {
    "id": 1,
@@ -241,7 +241,6 @@
  "next": "T16: scripts/render_html.py MIX_V2: static per-line gain + alimiter instead of loudnorm; commit, then measure MIX_V2=0/1 in render image (normal/whisper/angry).",
  "last_sha": "e789853b4e0a83e15bbf0127a8573ee5fc904214",
  "log": [
-  "12-16T16:19 T30 preview job 1d6d58aa8d0d4d97998bb5a85180d18a running: check_render, don't restart. rate -5 per line (top-level fails), pause 2.3 L13 / 1.4 L14, music 0.2",
   "12-16T16:34 auto: commit f731ea3 to dev: engine-final T30: move STOP! and QUICK TEST down into the safe area",
   "12-16T16:34 auto: render_html job d7e3cf4d39014739ac7ce8a1c2ba1ef9 (preview)",
   "12-16T16:41 T30 preview d7e3cf4d checked",
@@ -280,7 +279,8 @@
   "12-17T03:30 auto: commit e789853 to dev: engine-final T16: MIX_V2 per-line level match keeps the style level (whisper sta",
   "12-17T03:31 auto: run_command 95e69b2a: set -e",
   "12-17T03:45 T16 started: editing mux() v2 path only (flag OFF)",
-  "12-17T03:45 auto: commit df46392 to dev: WIP: engine-final T16: MIX_V2 uses static per-line gain + alimiter, no dynamic l"
+  "12-17T03:45 auto: commit df46392 to dev: WIP: engine-final T16: MIX_V2 uses static per-line gain + alimiter, no dynamic l",
+  "12-17T03:45 auto: run_command 1aefffdf: set -e"
  ],
  "notes": [
   "PINNED: 'continue project mcp' = project_resume, read NEXT must-read list, PROOF block, work non-stop, checkpoint per chunk.",
