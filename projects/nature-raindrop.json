@@ -2,19 +2,19 @@
  "slug": "nature-raindrop",
  "name": "nature-raindrop",
  "goal": "Professional ~60 s nature film with own script, using the engine's full power and fitting skills. 1920x1080, 60 fps, English chatterbox voice, AI pictures, motion, particles, sfx, music.",
- "status": "planning",
+ "status": "active",
  "created": "2026-12-17T06:00:09.144Z",
- "updated": "2026-12-17T06:00:09.144Z",
+ "updated": "2026-12-17T06:00:22.378Z",
  "tasks": [
   {
    "id": 1,
    "title": "Script and line direction",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 2,
    "title": "Generate pictures",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 3,
@@ -32,10 +32,14 @@
    "status": "todo"
   }
  ],
- "decisions": [],
- "next": "Agree the plan with the user, then checkpoint status active",
+ "decisions": [
+  "16:9 1920x1080, English chatterbox, calm music, 'Journey of a Raindrop'; why: best voice quality and nature framing"
+ ],
+ "next": "Generate 9 pictures, write videos/nature-raindrop.html on dev, preview, render",
  "last_sha": "7e873dc6d7e4e2458c58bc710127e9a54653fc9d",
- "log": [],
+ "log": [
+  "12-17T06:00 Script: water older than mountain > cloud > rain > seed > roots/leaf > breath > stream/river > sea/sun > hold out your hand"
+ ],
  "notes": [
   "User asked 2026-12-17: nature video, own script, all engine power and skills, as a project, start it (taken as yes to make it)",
   "English voice chosen for natural chatterbox quality"
