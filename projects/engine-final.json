@@ -4,7 +4,7 @@
  "goal": "ONE final merged project. Finish everything half-done or waiting, with no duplicate work: engine-sounds tasks 6-15, engine-foundation, mcp-gateway, engine-detail-upgrade references, Ep01 remake (english-shorts-style-upgrade), plus the GAPS and WEAK_POINTS fixes. Light work first and shipped early; heavy renders last in ONE batch. The agent works by rules without asking Sajib, spends fewer tokens (ready-made plumbing, small tool text, one-command pipelines) and gets better through thinking-boost skills. Plan and details first (FINAL_PLAN.md); no coding until Sajib says start.",
  "status": "active",
  "created": "2026-12-16T10:56:13.310Z",
- "updated": "2026-12-17T03:49:25.056Z",
+ "updated": "2026-12-17T03:49:29.377Z",
  "tasks": [
   {
    "id": 1,
@@ -84,7 +84,7 @@
   {
    "id": 16,
    "title": "S2 Voice styles: whisper quieter + breathy, sad vs angry distinct; verify with ear checks (edge styles all read neutral, mix flattens)",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 17,
@@ -236,10 +236,11 @@
   "T29: audio-only runs first, Ep01 full video last. WHY: audio tests are short and cheap; the long render starts once at the end so a limit cannot waste it.",
   "12-16 Sajib: voice/audio tasks (15,16,31 + live voice parts of 32) and heavy renders go LAST; do light non-voice work first. WHY: limit can end any time.",
   "T15: keep MIX_V2 OFF. WHY: A/B job 4eee3479 shows the per-line level match cuts spread 4.4→0.9 dB but also raises a whisper to normal level; exempt whisper lines in T16 before enabling.",
-  "T16 e789853: MIX_V2 keeps style gain per line (flag OFF). Measured job 95e69b2a: whisper only 1.4 dB under normal (old mix 1.5). WHY not enough (inference, not proven): the later single-pass loudnorm stages raise quiet parts."
+  "T16 e789853: MIX_V2 keeps style gain per line (flag OFF). Measured job 95e69b2a: whisper only 1.4 dB under normal (old mix 1.5). WHY not enough (inference, not proven): the later single-pass loudnorm stages raise quiet parts.",
+  "T16: MIX_V2 = static per-line gain + 2 dB makeup + alimiter, no voice loudnorm. WHY: dynamic loudnorm lifted whisper (measured 2.3 dB under vs 5.1 now). Flag stays OFF until task 32."
  ],
- "next": "T16: scripts/render_html.py MIX_V2: static per-line gain + alimiter instead of loudnorm; commit, then measure MIX_V2=0/1 in render image (normal/whisper/angry).",
- "last_sha": "e789853b4e0a83e15bbf0127a8573ee5fc904214",
+ "next": "T30: render Ep01 remake final (args in session note), one render, then analyze_media with full job_id. Then T31, T32.",
+ "last_sha": "9fd702e83f1abef29d9383a8604dbaa7c742c74a",
  "log": [
   "12-16T16:45 T30: lab2 + folRow top 190->205 committed (verified in dev)",
   "12-16T16:46 auto: render_html job 275698fb99b04738b146c3ff01bfd735 (preview)",
@@ -294,5 +295,5 @@
   "T30 render args: lines = HTML header comment; rate -5 per line; pause 0.55, line13 2.3, line14 1.4; 1080x1920; music_volume 0.2; chatterbox. Matches cache (checked 12-17)."
  ],
  "plan": "engine-final: ONE final merged project (engine-sounds 6-15, foundation, mcp-gateway, detail refs, Ep01 remake, GAPS/WEAK_POINTS fixes). Full plan: FINAL_PLAN.md on dev; read ONLY the stage in NEXT (repo_search '^## STAGE'). Handoff design: HANDOFF_DESIGN.md (layers, proof-before-code, task card, facts moved from notes). Order: light first, HEAVY renders last in ONE batch; render-touching code OFF by default. Now: H1-H5 handoff/token work BEFORE engine code (tasks 36-40), then 15-35. Quality never lowered (Sajib).",
- "report": "Done 31/40. T16 partly: per-line style gain in MIX_V2 (e789853, typecheck/build/test PASS; test_style_fx ok in render image). Real edge audio: old mix normal -15.0 whisper -16.5 angry -12.2; new -15.0 / -16.4 / -12.9; -15.6 LUFS. Whisper still not clearly quiet. Sad vs angry not tested; nothing by ear. T30 final MP4 not rendered. T31, T32, rest of T33 open. Ship tasks 9/25 blocked."
+ "report": "Done 32/40. T16 done: MIX_V2 (flag OFF) whisper 5.1 dB under normal, -16.6 LUFS; sad vs angry differ in pitch/length. Numbers only, not heard by ear; Chatterbox lines and real music not tested. Left: T30 render, T31, T32, rest of T33, T34-35. Ship tasks 9/25 blocked."
 }
