@@ -63,7 +63,7 @@ kinds = [x["kind"] for x in f]
 check("findings_of lists repeated_frames and frame_hitch", kinds == ["repeated_frames", "frame_hitch"] and "UNSURE" in f[0]["text"], f)
 
 report["frozen"] = [{"start": 0.9, "end": 1.4}]
-check("a repeat inside a frozen span is not reported twice", [x["kind"] for x in A.findings_of(report)] == ["frame_hitch"])
+check("a repeat inside a frozen span is not reported twice", [x["kind"] for x in A.findings_of(report)] == ["frozen", "frame_hitch"])   # frozen reports the span once; repeated_frames is dropped
 
 shifted = A.shift_smooth(report["smooth"], 10.0)
 check("zoom offset shifts runs, longest_at and hitches", shifted["repeat"]["runs"][0]["start"] == 11.0 and shifted["repeat"]["longest_at"] == 11.0 and shifted["timing"]["hitches"] == [13.0], shifted)
