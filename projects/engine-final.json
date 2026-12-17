@@ -4,7 +4,7 @@
  "goal": "ONE final merged project. Finish everything half-done or waiting, with no duplicate work: engine-sounds tasks 6-15, engine-foundation, mcp-gateway, engine-detail-upgrade references, Ep01 remake (english-shorts-style-upgrade), plus the GAPS and WEAK_POINTS fixes. Light work first and shipped early; heavy renders last in ONE batch. The agent works by rules without asking Sajib, spends fewer tokens (ready-made plumbing, small tool text, one-command pipelines) and gets better through thinking-boost skills. Plan and details first (FINAL_PLAN.md); no coding until Sajib says start.",
  "status": "active",
  "created": "2026-12-16T10:56:13.310Z",
- "updated": "2026-12-17T03:48:26.806Z",
+ "updated": "2026-12-17T03:49:25.056Z",
  "tasks": [
   {
    "id": 1,
@@ -241,7 +241,6 @@
  "next": "T16: scripts/render_html.py MIX_V2: static per-line gain + alimiter instead of loudnorm; commit, then measure MIX_V2=0/1 in render image (normal/whisper/angry).",
  "last_sha": "e789853b4e0a83e15bbf0127a8573ee5fc904214",
  "log": [
-  "12-16T16:44 auto: commit a8f120e to dev: engine-final T30: lab2 and folRow top 190 -> 205 (inside safe area y192)",
   "12-16T16:45 T30: lab2 + folRow top 190->205 committed (verified in dev)",
   "12-16T16:46 auto: render_html job 275698fb99b04738b146c3ff01bfd735 (preview)",
   "12-16T16:46 T30 preview job 275698fb99b04738b146c3ff01bfd735 queued (no top-level rate: fails); check_render, do not restart",
@@ -280,7 +279,8 @@
   "12-17T03:45 auto: run_command 1aefffdf: set -e",
   "12-17T03:46 auto: commit ac31ba7 to dev: engine-final T16: MIX_V2 +2 dB line makeup so the mix lands near -16 LUFS (flag ",
   "12-17T03:47 auto: run_command b69bce78: set -e",
-  "12-17T03:48 auto: run_command af6ba0c4: set -e"
+  "12-17T03:48 auto: run_command af6ba0c4: set -e",
+  "12-17T03:49 auto: commit 9fd702e to dev: engine-final T16: MIX_V2 whisper/angry/sad numbers in ENGINE_SOUNDS_LOG"
  ],
  "notes": [
   "PINNED: 'continue project mcp' = project_resume, read NEXT must-read list, PROOF block, work non-stop, checkpoint per chunk.",
