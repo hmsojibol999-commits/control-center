@@ -68,8 +68,8 @@ check("two cuts 10 frames apart are one pick", len(A.transition_peaks(close, 60)
 check("still picture: no transition", A.transition_peaks(base, 60) == [])
 check("constant motion: no transition", A.transition_peaks(np.full(299, 3.0), 60) == [])
 check("transition_peaks short or fps 0: empty, no crash", A.transition_peaks([1.0], 60) == [] and A.transition_peaks(cut, 0) == [] and A.transition_peaks([], 60) == [])
-many = base.copy()
-for k in range(20, 290, 40):
+many = np.full(899, 0.05)                        # 900 frames, a cut every 100 frames
+for k in range(20, 890, 100):
     many[k] = 40.0
 check("never more than 4 picks", len(A.transition_peaks(many, 60)) == 4, A.transition_peaks(many, 60))
 
