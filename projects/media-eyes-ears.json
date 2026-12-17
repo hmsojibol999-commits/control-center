@@ -4,7 +4,7 @@
  "goal": "Give Claude better 'eyes and ears' for finished videos: analyze_media should also report voice emotion/naturalness/levels (ear_report), video smoothness (duplicate frames, judder), dense frames around transitions, and the script-compare 404 must work.",
  "status": "active",
  "created": "2026-12-17T13:16:32.244Z",
- "updated": "2026-12-17T14:20:05.266Z",
+ "updated": "2026-12-17T14:20:54.405Z",
  "tasks": [
   {
    "id": 1,
@@ -35,13 +35,14 @@
  "decisions": [
   "User said yes 12-17 (wire existing, build missing). Work on dev, no ship until he agrees."
  ],
- "next": "T1: find which asset read 404s after second model run. Get approval for run_command probe of analyze-<id> releases, or name the failing file in the read() error in analyze-tool.ts; then fix + test.",
- "last_sha": "be73fe9fefd6ca74a4aad08a1362e390c0ac230c",
+ "next": "T1: need Sajib OK to ship 9f407ec (tiny, error-text only) so the live Worker names the failing file; then rerun analyze_media with script+job_id, read the file name, fix.",
+ "last_sha": "9f407ec87480bca06aa18bfa6a14a215e9ed6b18",
  "log": [
   "12-17T13:22 T1: read analyze-flow.ts, analyze-tool.ts, worker.ts readAsset; 404 text comes only from worker.ts:205 readAsset. Next: reproduce with script+job_id and see which asset 404s.",
   "12-17T13:31 T1: 404 reproduced (id 0b627d5abbc4442e9b565c6ed3c40d2e) after 'second model check'. Asset unknown. run_command probe timed out on approval.",
   "12-17T14:19 auto: run_command 6634aae9: for t in $(gh release list --limit 20 --json tagName --jq '.[].tagName' | grep '^analyze-'); do echo",
-  "12-17T14:20 auto: commit 9f407ec to dev: analyze_media: name the file and release when a download fails (T1 diagnosis)"
+  "12-17T14:20 auto: commit 9f407ec to dev: analyze_media: name the file and release when a download fails (T1 diagnosis)",
+  "12-17T14:20 T1: commit 9f407ec on dev names file+release in read() 404 error; check PASS. Live Worker deploys only from main, so not yet testable."
  ],
  "notes": [
   "Sajib approved 12-17: wire existing (ear_report) and build missing (smoothness, dense frames); fix script 404",
