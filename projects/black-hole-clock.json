@@ -1,0 +1,55 @@
+{
+ "slug": "black-hole-clock",
+ "name": "black-hole-clock",
+ "goal": "Cinematic science documentary Short 'THE UNIVERSE'S MOST EXTREME CLOCK' (gravitational time dilation), English, 1080x1920, ~68 s, 7 scenes, real preview + final MP4 + analyze_media report.",
+ "status": "planning",
+ "created": "2026-12-17T11:23:08.457Z",
+ "updated": "2026-12-17T11:23:08.457Z",
+ "tasks": [
+  {
+   "id": 1,
+   "title": "Read toolbox api sounds v4 design",
+   "status": "todo"
+  },
+  {
+   "id": 2,
+   "title": "Write HTML scenes 1-3",
+   "status": "todo"
+  },
+  {
+   "id": 3,
+   "title": "Write HTML scenes 4-7",
+   "status": "todo"
+  },
+  {
+   "id": 4,
+   "title": "Screenshot check each scene",
+   "status": "todo"
+  },
+  {
+   "id": 5,
+   "title": "Preview render and fix",
+   "status": "todo"
+  },
+  {
+   "id": 6,
+   "title": "Final render chatterbox",
+   "status": "todo"
+  },
+  {
+   "id": 7,
+   "title": "analyze_media and report",
+   "status": "todo"
+  }
+ ],
+ "decisions": [],
+ "next": "Agree the plan with the user, then checkpoint status active",
+ "last_sha": "e50145e2604d7b6d3840ffe818070c8ed73fa4f0",
+ "log": [],
+ "notes": [
+  "User gave full brief (English, 9:16, 68s, cinematic) so no extra questions needed",
+  "Engine rule: show only spoken text vs brief labels: followed brief",
+  "Old project anime-last-lantern is waiting on Sajib: do not touch"
+ ],
+ "plan": "WHAT: 7-scene black hole documentary from Sajib's brief (hook, monster, two clocks, time dilation, distant observer, event horizon, revelation). WHY: engine quality test; must not look like slides. HOW: 1) read toolbox api/sounds/v4/design (done). 2) Build videos/black-hole-clock.html with Canvas (stars, accretion disk, lensing, grid, pulses), SVG clocks, GSAP-free pure seek(t), FX.push/quake/focus/splitScreen/kinetic/captions. Every timing from VOICE word starts. 3) One scene at a time: screenshot check frame fit. 4) preview:true (edge voice), fix, then final render with chatterbox voice (en-US), music tense/epic, ducked. 5) analyze_media, report measured only. RULE CONFLICT: toolbox hard rule 1 says show only spoken text; brief asks for extra labels/equation. Decision: follow brief (user wish), keep labels short, mark as known deviation in report."
+}
