@@ -414,6 +414,62 @@ Safety: never return or log secrets; keep main locked and destructive actions ex
 This server uses @modelcontextprotocol/sdk v1: do not migrate unasked.
 After the change: check, then ship only with the user's yes; he refreshes the connector.`,
   },
+  "multi-format": {
+    when: "One video wanted in 9:16, 16:9 and 1:1 (YouTube, Reels, post): sizes, layout, safe areas, one render per ratio.",
+    body: `MULTI-FORMAT (one story, several ratios).
+SIZES: 1080x1920 (Reels, Shorts), 1920x1080 (YouTube), 1080x1080 (posts). render_html draws all three exactly (checked in the dev image); width and height must be even, 240-1920.
+Never crop or stretch one render. Make one page per ratio from the same script and the same voice settings; only the layout changes.
+TRAP: a page built for portrait only sits in a narrow left column in 16:9 and loses its bottom in 1:1 (seen on test-short.html). Size the layout from the viewport, not from fixed 1080x1920 numbers.
+PER RATIO: 16:9 = text on one side, picture on the other, headline still 64 px or more. 1:1 = headline in the top half, captions in the middle third. 9:16 = captions clear of the bottom strip.
+CHECK each ratio: scripts/design_check.py safe W H boxes.json (boxes outside the safe area, small text, low contrast), then skill:shot-review.
+Each ratio costs its own render: do portrait first, the others when the user asks.
+Not verified: platform UI strip heights; trust the design_check numbers.`,
+  },
+  "thumbnail-cover": {
+    when: "A cover image or thumbnail for a finished video: one idea, short bold title, contrast and small-size check.",
+    body: `COVER OR THUMBNAIL.
+One idea: the one thing the viewer gets, as one picture plus at most 4 words. No sentence, no small print.
+Frame: the hook or the biggest moment, not a title card. A face or one strong object fills about half the frame; keep empty space for the title.
+Title: 3-4 words, bold, 2 colours at most. Check with scripts/design_check.py contrast FG BG large (aim for 4.5 or more, 3 at the very least for big type).
+Small-size test: look at it about 160 px wide. If the title or the subject cannot be read, cut words or enlarge.
+Match the video: same palette and font. For a series use the same layout every time (skill:series-plan).
+Sizes: 1280x720 for YouTube, 1080x1920 for reels or shorts. Keep the title off the edges (safe area).
+Text must be written in the page exactly as drawn; Bangla uses Noto Sans Bengali (skill:bangla-video).
+Not verified: a still from a seek(t) page at a chosen time. Test it once before promising it to the user.`,
+  },
+  "accessible-video": {
+    when: "Making a video readable for everyone: muted viewing, caption size and contrast, flashes, colour-only meaning, key facts.",
+    body: `ACCESSIBLE VIDEO (quick checks, not extra work for every video).
+MUTED: many people watch without sound. Every spoken line also shows as captions (FX.words) or big text, so the point survives with sound off.
+CONTRAST: normal text 4.5 to 1 or better, large text 3 to 1 (WCAG 2.1 AA). Check with scripts/design_check.py contrast FG BG [large]. Captions on a busy picture need a dark band or an outline.
+SIZE: headline 64 px or more on 1080 wide (skill:video-qa); captions 2-4 words at a time, held long enough to read.
+FLASHES: at most 3 flashes in any one second (WCAG 2.3.1). FX.cut flash and glitch, strobe light and fast white cuts all count: use one, short, never in a row.
+COLOUR ONLY: never mark right or wrong by colour alone; add a tick, a cross, an icon or a word (FX.bubble has X and tick).
+SOUND: speech clearly above music (music about 0.2 under voice). Put key facts in words or captions, never in sfx only.
+Report only what was measured; an eye check of frames is not a full audit.`,
+  },
+  "brand-kit": {
+    when: "User wants one consistent brand or channel look across videos: palette, fonts, logo spot, intro and outro, voice.",
+    body: `BRAND KIT (only when the user wants one look across videos).
+It overrides 'every video gets its own look' from the design brief, for that user and that brand only. Otherwise keep the fresh look.
+Fix it ONCE with the user's OK and save it in the project repo as BRAND.md (under 40 lines, never secrets): name; 3-4 hex colours (main, accent, warning, background); one font pair (Bangla: Noto Sans Bengali); logo and where it sits (corner, size, inside the safe area); intro and outro length (intro 2 s or less); voice engine, speaker, rate and style; music mood; words to use and to avoid.
+First draft: scripts/design_check.py tokens gives palettes and font pairs. Pick, then lock.
+Every new video: read BRAND.md first, say in one line what stays fixed (colours, font, logo, voice) and what may change (scene look, camera, story).
+Logos and pictures: only the user's own, or find_asset with a free licence. Never copy another brand.
+Ad claims: no invented numbers, awards or quotes; proof only if the user supplied it.
+CHECK on the preview: colours, font, logo place and voice match BRAND.md.`,
+  },
+  "series-plan": {
+    when: "Planning several videos as a series or launch: goal, audience, episode list, repeat format, calendar, what to measure.",
+    body: `SERIES PLAN (before episode 1).
+Ask only what is missing, in one short message: goal (views, followers, sales, learning), audience (who, language), length and ratio, how often, how many episodes.
+Save a short plan file in the repo with: one-line promise of the series; ONE repeating format (same structure, hook style, colours, voice, end card) so episode 2 is cheap; 4-8 episodes, each with one idea, one hook line and one call to action; order (easy win first, strongest idea second, the rest by interest); a calendar with the render day before the post day.
+Make episode 1 first and show it. Then reuse its format: change the content, not the look. Brand: skill:brand-kit. Covers: skill:thumbnail-cover. Other ratios: skill:multi-format, one at a time.
+Each episode is one project step: checkpoint after it, with the job_id.
+For the strongest episode write 2 hook lines and let the user pick.
+Measure only what the platform shows (watched to the end, shares, follows). Never promise results or numbers.
+Not verified: how any platform ranks videos.`,
+  },
 };
 
 function index(): string {
