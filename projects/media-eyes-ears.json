@@ -4,7 +4,7 @@
  "goal": "Give Claude better 'eyes and ears' for finished videos: analyze_media should also report voice emotion/naturalness/levels (ear_report), video smoothness (duplicate frames, judder), dense frames around transitions, and the script-compare 404 must work.",
  "status": "active",
  "created": "2026-12-17T13:16:32.244Z",
- "updated": "2026-12-18T03:58:54.146Z",
+ "updated": "2026-12-18T04:00:48.171Z",
  "tasks": [
   {
    "id": 1,
@@ -50,10 +50,9 @@
   "T4 design: words -> ear lines in Worker (pause>0.6s or 12s max), follow-up run mode 'ear' (sibling 3) writes ear.txt via ear_report.run(); tool arg ear: basic|models; models install torch+funasr only there.",
   "T4 done b436e31: ear option = enum basic|models; ear run is follow-up #3 (mode ear, ear.txt); models install torch+torchaudio+funasr only for ear+models."
  ],
- "next": "Optional: ear:models live test (torch/funasr). Note: no pauses in this video so live ear gives only 7 long lines.",
+ "next": "Nothing blocking. Optional: ear on a video with emotional lines/pauses to check emotion model; Sajib listens to confirm.",
  "last_sha": "b436e31e7a57171c7395857e95752424332c2274",
  "log": [
-  "12-17T14:46 auto: run_command 380efbf8: set +e",
   "12-17T14:56 auto: commit 4df2724 to dev: analyze_media: retry download with a fresh release listing (fixes 404 on script ",
   "12-17T14:58 auto: ship dev -> main 3f6bd2a",
   "12-17T15:27 auto: commit aaf39a6 to dev: analyze_media: smoothness check (repeated frames, frame-time jitter) + pure test",
@@ -92,7 +91,8 @@
   "12-18T03:51 auto: run_command 12150dca: sleep 45; echo waited",
   "12-18T03:53 Live ear works with ear:basic. Not a bug. Live splits into 7 lines (no pauses), my manual run used 13.",
   "12-18T03:55 auto: run_command 835d2448: sleep 90; echo waited",
-  "12-18T03:58 auto: run_command 9cd1bbed: sleep 150; echo waited"
+  "12-18T03:58 auto: run_command 9cd1bbed: sleep 150; echo waited",
+  "12-18T04:00 ear:models live OK, took about 5 min."
  ],
  "notes": [
   "Sajib approved 12-17: wire existing (ear_report) and build missing (smoothness, dense frames); fix script 404",
@@ -103,5 +103,5 @@
   "404 text = worker.ts:205 readAsset: asset is listed but download fails, after 'second model check'. Which file: not verified. Suspect second.json/report.json; check asset STATE (open = still uploading)."
  ],
  "plan": "WHAT: 4 upgrades to analyze_media (user said yes 12-17: wire what exists, build what is missing). WHY: Claude cannot hear or watch motion; measurements are its only senses. Found on black-hole-clock: script+job_id gives 404; scene changes counts hard cuts only; no smoothness check; scripts/ear_report.py exists but is not wired.\nHOW (order: light first, heavy last):\nT1 Find and fix the 404 when analyze_media gets script + job_id (read cloudflare/analyze-tool.ts, scripts/analyze_compare.py, analyze-media.yml).\nT2 Smoothness check in scripts/analyze_media.py: duplicate-frame ratio, longest repeated run, frame-time jitter (ffprobe pts); one report line, tested on make_fixtures clips.\nT3 Dense transition frames: sheet of frames around biggest changes / given start,end (check what start/end zoom already gives first; reuse, do not duplicate).\nT4 Wire scripts/ear_report.py into analyze_media (option ear:true; lines from the transcript/voice report; --models only when asked; keep its accuracy + UNSURE labels). Add torch/funasr only in that path.\nT5 Heavy last: run on black-hole-clock job 473f3f61bccf4ddebfb78d1d4e812c02 and report measured only.\nRULES: dev branch only, repo_commit check:true, preflight.py before code commits, new python test goes in CI list; no ship until Sajib agrees; weak spots stay labelled UNSURE.",
- "report": "Done: T1-T7 shipped 2c965e5. Verified live: analyze_media with ear:basic on 473f3f61... returns EAR REPORT (7 lines, level -21.5..-18.2 dB, pitch 102-166 Hz, pace 2.54-4.08 w/s, jump 57.3s -10.1 LU), all UNSURE. gh_releases live OK. Earlier 'missing ear' was my mistake: ear is a param, I did not pass it. Not verified: ear:models, by ear."
+ "report": "Done: T1-T7 shipped 2c965e5. Verified live: analyze_media ear:models on 473f3f61... runs (torch+funasr on runner) and gives heard= emotion and MOS per line: all 7 neutral, MOS 3.53-4.19 (lowest line 5, pace 4.08 w/s). Trust lines say UNSURE: emotion 0.93 on acted RAVDESS (TTS accuracy not verified), naturalness 1.00 on n=18 edge voice only. Not verified: by human ear, emotion on emotional lines."
 }
