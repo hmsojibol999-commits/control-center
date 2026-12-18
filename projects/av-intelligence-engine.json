@@ -4,7 +4,7 @@
  "goal": "Give the engine GPT-level understanding of ANY picture, audio, video (what happens, where, when, why) using only GitHub runner CPU + code Claude writes + optional hosted AI. Also make Claude BUILD videos from a script with very fine detail (exact timing of voice, sfx, music, motion). Any video type, not one genre.",
  "status": "planning",
  "created": "2026-12-18T07:41:32.801Z",
- "updated": "2026-12-18T07:41:32.801Z",
+ "updated": "2026-12-18T12:24:52.721Z",
  "tasks": [
   {
    "id": 1,
@@ -60,7 +60,9 @@
  "decisions": [],
  "next": "Agree the plan with the user, then checkpoint status active",
  "last_sha": "84293ba6d1894a87e5e45835840f8b6c9c1dba27",
- "log": [],
+ "log": [
+  "12-18T12:24 auto: commit eef3a39 to dev: skills: add multi-format, thumbnail-cover, accessible-video, brand-kit, series-p"
+ ],
  "notes": [
   "Sajib: wants engine to UNDERSTAND pic/audio/video deeply (what, where, when), not just describe.",
   "Sajib: limits = no big model/GPU on GitHub; runner CPU only; Claude writes code/libs.",
