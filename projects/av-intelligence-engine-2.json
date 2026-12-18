@@ -4,7 +4,7 @@
  "goal": "Make the engine understand pictures, audio and video deeply (what, where, when) on GitHub runner CPU, and build videos from a script with exact timing. Part 1 shipped to main (fdab427, 2026-12-18); this project holds what is still missing.",
  "status": "active",
  "created": "2026-12-18T13:30:23.127Z",
- "updated": "2026-12-18T17:46:50.253Z",
+ "updated": "2026-12-18T17:46:54.773Z",
  "tasks": [
   {
    "id": 1,
@@ -67,7 +67,8 @@
   "12-18T17:45 auto: run_command cb46907a: set -e",
   "12-18T17:46 auto: commit 936c9ad to dev: T2: GAPS + CAPABILITIES: timeline.json now a release asset (verified job 9646ee4",
   "12-18T17:46 T2 done 936c9ad",
-  "12-18T17:46 auto: run_command 62389ee1: set +e"
+  "12-18T17:46 auto: run_command 62389ee1: set +e",
+  "12-18T17:46 T3 test run_command 62389ee1ce2d4871baba7b38b3bdb264 (CLIP ViT-B/32 on runner)"
  ],
  "notes": [
   "Omni/Gemini (A5, T9) is OUT. Do not build or ask again.",
