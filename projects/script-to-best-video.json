@@ -2,14 +2,14 @@
  "slug": "script-to-best-video",
  "name": "script-to-best-video",
  "goal": "User gives a script (or Claude writes one) and says only 'make the video'. Claude then builds the BEST video on its own: reads and applies the right skills without being told, and uses HTML/FX graphics, pictures, charts, icons, video clips in any mix, whatever serves each scene. No reminders needed from the user.",
- "status": "planning",
+ "status": "active",
  "created": "2026-12-18T05:42:50.216Z",
- "updated": "2026-12-18T05:42:50.216Z",
+ "updated": "2026-12-18T05:44:21.567Z",
  "tasks": [
   {
    "id": 1,
    "title": "T1 Read make-video:full, video-direction, director full text and list gaps",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 2,
@@ -37,8 +37,10 @@
    "status": "todo"
   }
  ],
- "decisions": [],
- "next": "Agree the plan with the user, then checkpoint status active",
+ "decisions": [
+  "Sajib said yes 12-18. Order: T1 read, T4 picture rule, T3 skill, T2 entry rule, then test."
+ ],
+ "next": "T1 Read make-video:full, video-direction, director full text and list gaps",
  "last_sha": "b631d3fa9ca1e3406925bc23932ed960a62dd097",
  "log": [],
  "notes": [
