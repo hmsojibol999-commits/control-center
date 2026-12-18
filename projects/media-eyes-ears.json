@@ -4,7 +4,7 @@
  "goal": "Give Claude better 'eyes and ears' for finished videos: analyze_media should also report voice emotion/naturalness/levels (ear_report), video smoothness (duplicate frames, judder), dense frames around transitions, and the script-compare 404 must work.",
  "status": "active",
  "created": "2026-12-17T13:16:32.244Z",
- "updated": "2026-12-18T04:28:03.134Z",
+ "updated": "2026-12-18T04:32:04.671Z",
  "tasks": [
   {
    "id": 1,
@@ -68,7 +68,6 @@
  "next": "Poll script test id 2b3d879fa30d40f8bcee444a188ae8d6 (job_id 473f3f61..., with script). Then docs commit via repo_commit (last commit), ship.",
  "last_sha": "62fe19b7aac5f9070e2d01dacd35938bd37610ec",
  "log": [
-  "12-17T14:58 auto: ship dev -> main 3f6bd2a",
   "12-17T15:27 auto: commit aaf39a6 to dev: analyze_media: smoothness check (repeated frames, frame-time jitter) + pure test",
   "12-17T15:28 auto: run_command ef602338: set +e",
   "12-17T15:28 auto: run_command 4944e47c: set +e",
@@ -107,7 +106,8 @@
   "12-18T03:55 auto: run_command 835d2448: sleep 90; echo waited",
   "12-18T03:58 auto: run_command 9cd1bbed: sleep 150; echo waited",
   "12-18T04:00 ear:models live OK, took about 5 min.",
-  "12-18T04:25 auto: commit 62fe19b to dev: analyze_media: report a failed Analyze run instead of 'measuring' forever (+2 te"
+  "12-18T04:25 auto: commit 62fe19b to dev: analyze_media: report a failed Analyze run instead of 'measuring' forever (+2 te",
+  "12-18T04:32 auto: run_command 831ad589: sleep 120; echo waited"
  ],
  "notes": [
   "Sajib approved 12-17: wire existing (ear_report) and build missing (smoothness, dense frames); fix script 404",
