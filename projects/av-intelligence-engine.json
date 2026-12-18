@@ -4,7 +4,7 @@
  "goal": "Give the engine GPT-level understanding of ANY picture, audio, video (what happens, where, when, why) using only GitHub runner CPU + code Claude writes + optional hosted AI. Also make Claude BUILD videos from a script with very fine detail (exact timing of voice, sfx, music, motion). Any video type, not one genre.",
  "status": "active",
  "created": "2026-12-18T07:41:32.801Z",
- "updated": "2026-12-18T12:46:31.985Z",
+ "updated": "2026-12-18T12:47:01.640Z",
  "tasks": [
   {
    "id": 1,
@@ -79,7 +79,8 @@
   "12-18T12:41 auto: commit a452271 to dev: evidence.py: fuse analyze report, sensors, frames, timeline into one time-sorted",
   "12-18T12:41 auto: run_command d2761505: python3 scripts/preflight.py scripts/evidence.py scripts/test_evidence.py; python3 scripts/test_evid",
   "12-18T12:42 auto: commit 87773f4 to dev: manifest_check.py: plan vs real (voice, total, anchored words, sfx moves) with t",
-  "12-18T12:46 auto: run_command d118008a: set -e; pip install -q numpy >/dev/null 2>&1 || true; python3 scripts/test_manifest_check.py 2>&1 | "
+  "12-18T12:46 auto: run_command d118008a: set -e; pip install -q numpy >/dev/null 2>&1 || true; python3 scripts/test_manifest_check.py 2>&1 | ",
+  "12-18T12:47 auto: run_command 49d05aa5: set -e; sed -i 's/{\"what\": \"push\", \"at\": 1.5, \"anchor\"/{\"what\": \"push\", \"at\": 1.0, \"anchor\"/' script"
  ],
  "notes": [
   "Sajib: wants engine to UNDERSTAND pic/audio/video deeply (what, where, when), not just describe.",
