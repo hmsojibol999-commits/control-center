@@ -2,14 +2,14 @@
  "slug": "av-intelligence-engine",
  "name": "av-intelligence-engine",
  "goal": "Give the engine GPT-level understanding of ANY picture, audio, video (what happens, where, when, why) using only GitHub runner CPU + code Claude writes + optional hosted AI. Also make Claude BUILD videos from a script with very fine detail (exact timing of voice, sfx, music, motion). Any video type, not one genre.",
- "status": "planning",
+ "status": "active",
  "created": "2026-12-18T07:41:32.801Z",
- "updated": "2026-12-18T12:30:32.239Z",
+ "updated": "2026-12-18T12:36:25.715Z",
  "tasks": [
   {
    "id": 1,
    "title": "A1 Inventory of analyze_media: done/partial/missing",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 2,
@@ -57,12 +57,15 @@
    "status": "todo"
   }
  ],
- "decisions": [],
- "next": "Agree the plan with the user, then checkpoint status active",
- "last_sha": "84293ba6d1894a87e5e45835840f8b6c9c1dba27",
+ "decisions": [
+  "Sajib said 'Project continue' = yes to the plan; start A1 (read-only inventory), light tasks first. WHY: pinned command says follow NEXT non-stop."
+ ],
+ "next": "T1 (A1): inventory of analyze_media (done/partial/missing) from scripts/analyze_media.py, src/analyze-flow.ts, CAPABILITIES.md; write to a short file; no code.",
+ "last_sha": "eef3a39df1f3f9bad32a427958b398eb31eb50d0",
  "log": [
   "12-18T12:24 auto: commit eef3a39 to dev: skills: add multi-format, thumbnail-cover, accessible-video, brand-kit, series-p",
-  "12-18T12:30 auto: ship dev -> main 63206ae"
+  "12-18T12:30 auto: ship dev -> main 63206ae",
+  "12-18T12:36 Skills pack (5 new) shipped to main 63206ae before this."
  ],
  "notes": [
   "Sajib: wants engine to UNDERSTAND pic/audio/video deeply (what, where, when), not just describe.",
