@@ -4,7 +4,7 @@
  "goal": "Give Claude better 'eyes and ears' for finished videos: analyze_media should also report voice emotion/naturalness/levels (ear_report), video smoothness (duplicate frames, judder), dense frames around transitions, and the script-compare 404 must work.",
  "status": "active",
  "created": "2026-12-17T13:16:32.244Z",
- "updated": "2026-12-18T04:00:48.171Z",
+ "updated": "2026-12-18T04:25:57.057Z",
  "tasks": [
   {
    "id": 1,
@@ -53,7 +53,6 @@
  "next": "Nothing blocking. Optional: ear on a video with emotional lines/pauses to check emotion model; Sajib listens to confirm.",
  "last_sha": "b436e31e7a57171c7395857e95752424332c2274",
  "log": [
-  "12-17T14:56 auto: commit 4df2724 to dev: analyze_media: retry download with a fresh release listing (fixes 404 on script ",
   "12-17T14:58 auto: ship dev -> main 3f6bd2a",
   "12-17T15:27 auto: commit aaf39a6 to dev: analyze_media: smoothness check (repeated frames, frame-time jitter) + pure test",
   "12-17T15:28 auto: run_command ef602338: set +e",
@@ -92,7 +91,8 @@
   "12-18T03:53 Live ear works with ear:basic. Not a bug. Live splits into 7 lines (no pauses), my manual run used 13.",
   "12-18T03:55 auto: run_command 835d2448: sleep 90; echo waited",
   "12-18T03:58 auto: run_command 9cd1bbed: sleep 150; echo waited",
-  "12-18T04:00 ear:models live OK, took about 5 min."
+  "12-18T04:00 ear:models live OK, took about 5 min.",
+  "12-18T04:25 auto: commit 62fe19b to dev: analyze_media: report a failed Analyze run instead of 'measuring' forever (+2 te"
  ],
  "notes": [
   "Sajib approved 12-17: wire existing (ear_report) and build missing (smoothness, dense frames); fix script 404",
