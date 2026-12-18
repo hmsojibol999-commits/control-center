@@ -4,7 +4,7 @@
  "goal": "Make the engine understand pictures, audio and video deeply (what, where, when) on GitHub runner CPU, and build videos from a script with exact timing. Part 1 shipped to main (fdab427, 2026-12-18); this project holds what is still missing.",
  "status": "active",
  "created": "2026-12-18T13:30:23.127Z",
- "updated": "2026-12-18T15:12:47.157Z",
+ "updated": "2026-12-18T15:14:31.546Z",
  "tasks": [
   {
    "id": 1,
@@ -43,7 +43,7 @@
   }
  ],
  "decisions": [],
- "next": "T1: Sajib sends real video (1-5 min, spoken, text, scenes, not engine-made, <100MB) as Drive 'Anyone with link'. Download via run_command (not verified). Run frame_picker, sensors --picks, evidence. manifest_check: test on an engine render separately.",
+ "next": "T1: check why frame_picker stops at 23.88s of 47.7s (cap? read scripts/frame_picker.py). Then manifest_check on an engine render separately. GAPS lines: runner has no ffmpeg/tesseract/gdown by default.",
  "last_sha": "7aa9049b805414bde0a12cc6a879f2316cfcc7ff",
  "log": [
   "12-18T15:07 Sajib stopped (limit low). No code in part 2 yet. CLIs: frame_picker VIDEO OUTDIR; sensors VIDEO OUTDIR --picks OUT/picks.json; evidence DIR",
@@ -57,8 +57,10 @@
   "Part 1 shipped: main fdab427, CI 50302330007 success.",
   "Claude sees images, cannot watch video or hear audio. Engine gives frames + numbers.",
   "Not tested = 'not verified'. Light tasks first, heavy last.",
-  "New session tomorrow. Sajib writes Banglish (Bangla in Latin letters); reply the same, short."
+  "Sajib writes Banglish; reply the same, short.",
+  "Test video: Drive id 1yQI3FenIpaU7BErCBv7j9TMCFBZ7ABHC (47.7s anime clip). Download: pip install gdown; gdown <id> -O test.mp4; sudo apt-get install ffmpeg first.",
+  "12-18 T1 result: frame_picker/sensors/evidence run OK on real video; frames stop at 23.88s (unsure why); no tesseract."
  ],
  "plan": "WHY: Part 1 (project av-intelligence-engine) shipped evidence.py, manifest_check.py, frame_picker.py, sensors.py, skill timing-pass. All only unit-tested. Real understanding is not there yet: no CLIP, no object detector, no run on a real long video. Sajib said: leave out Omni/Gemini (A5/T9).\n\nHOW (order: light first, heavy last):\n1. Real test: run frame_picker, sensors, manifest_check on a real render/video via run_command (BIGGEST risk: only unit-tested so far). Record results in CAPABILITIES A19.\n2. timeline.json: make a tool/path so manifest_check can read it after a render (see GAPS.md line about report.txt fallback).\n3. CLIP text-image match on CPU: test a small model download on the runner (size, speed). Only add if it fits runner (4 CPU, 16GB).\n4. Small object/face detector on CPU: same test. Add only if measured OK.\n5. footage_query test with more scenes and odd topics (heavy, last).\n6. Check find_asset URLs load inside a render.\n7. Confirm Cloudflare deploy of fdab427 finished; update CAPABILITIES + GAPS; check; CI; ship.\nNo code until Sajib says yes. Work on dev.",
- "report": "Done: none in part 2 (0/7). T1 prepared, waiting for Sajib's video link. Verified: part 1 shipped main fdab427. Not verified: Drive download from runner, Cloudflare deploy."
+ "report": "T1 partial. Sajib's video (Drive, 12.7MB, 47.7s, 1014x576, 24fps, anime AI clip, TikTok mark) downloaded on runner via gdown <file id> (works; --fuzzy not in new gdown; runner has no ffmpeg: apt install ffmpeg needed; gdown needs pip install). frame_picker 3.9s OK, 16 frames all in 1-24s. sensors 2.3s OK: colours, brightness, motion numbers work; motion mostly UNSURE (weak match); text not read (no tesseract). evidence OK. NOT verified: why no frames after 23.9s (16-frame cap or no cuts), manifest_check, accuracy of motion numbers (9.58s says -41% shift = suspect)."
 }
