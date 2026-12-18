@@ -4,7 +4,7 @@
  "goal": "Make the engine understand pictures, audio and video deeply (what, where, when) on GitHub runner CPU, and build videos from a script with exact timing. Part 1 shipped to main (fdab427, 2026-12-18); this project holds what is still missing.",
  "status": "active",
  "created": "2026-12-18T13:30:23.127Z",
- "updated": "2026-12-18T16:20:13.154Z",
+ "updated": "2026-12-18T17:41:52.810Z",
  "tasks": [
   {
    "id": 1,
@@ -42,8 +42,10 @@
    "status": "todo"
   }
  ],
- "decisions": [],
- "next": "T2: make timeline.json readable after a render so manifest_check checks word anchors (read GAPS.md timeline line, render_html report code; src dir via repo_search 'timeline.json'). No code before Sajib says yes.",
+ "decisions": [
+  "T2: add timeline.json to html-video artifact + release asset (Sajib yes 12-18). WHY: manifest_check needs it for word anchors."
+ ],
+ "next": "T2: edit render-html-sharded.yml (lines ~213, ~282, publish ~311) and render-html.yml (~70, ~88, ~101); check; draft render; manifest_check on release timeline.json.",
  "last_sha": "bb70142fb73c13b5c4b80862e2a4c1788d985cb8",
  "log": [
   "12-18T15:07 Sajib stopped (limit low). No code in part 2 yet. CLIs: frame_picker VIDEO OUTDIR; sensors VIDEO OUTDIR --picks OUT/picks.json; evidence DIR",
@@ -56,7 +58,8 @@
   "12-18T16:17 auto: render_html job 7e56dc06500b4d289f68e295be2b0ff6",
   "12-18T16:18 auto: run_command ce80d3ef: cat > /tmp/report.txt <<'EOF'",
   "12-18T16:19 auto: run_command 192a7965: python3 - <<'EOF'",
-  "12-18T16:20 T1 done bb70142"
+  "12-18T16:20 T1 done bb70142",
+  "12-18T17:41 T2 start: files render-html-sharded.yml, render-html.yml"
  ],
  "notes": [
   "Omni/Gemini (A5, T9) is OUT. Do not build or ask again.",
