@@ -22,7 +22,9 @@ A short English note (2000 chars max) on something Claude cannot know alone abou
 
 ## Current skills
 
-seek-pure-animation, video-workflow, bangla-video, video-qa, creative-craft.
+seek-pure-animation, video-workflow, bangla-video, video-qa, creative-craft, plus the later packs (see list_toolbox topic skills).
+
+Added 2026-12-18 (ideas from uploaded Apache-2.0 plugin zips, rewritten for this engine, nothing copied): multi-format, thumbnail-cover, accessible-video, brand-kit, series-plan. Skipped on purpose: NVIDIA/Zoom/finance/sales/legal skills (not for a free video engine); three identical knowledge-work zips counted once.
 
 ## Known overlap (honest note)
 
