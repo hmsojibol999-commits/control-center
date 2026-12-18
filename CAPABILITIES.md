@@ -246,3 +246,4 @@ engine-final, not verified (2026-12-17):
 - 2026-12-18: media-eyes-ears shipped (ear in analyze_media, gh_releases, failed-run report; the failed-run report is unit-tested only).
 - 2026-12-18: project script-to-best-video, on dev: new skill `best-video`, make-video step 0 (read skills first), picture rule changed to mix per scene (toolbox-doc.ts), server INSTRUCTIONS line for video requests. NOT verified: that a fresh chat follows it without a reminder, and that videos get better (A/B test is task 5).
 - 2026-12-18: A19 added (av-intelligence-engine tasks 1-8: evidence, manifest_check, timing-pass skill, asset source checks)
+- 2026-12-18: av-intelligence-engine T8b footage test noted in A19; local check PASS on dev; CI run on head requested before ship.
