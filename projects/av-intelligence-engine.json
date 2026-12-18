@@ -4,7 +4,7 @@
  "goal": "Give the engine GPT-level understanding of ANY picture, audio, video (what happens, where, when, why) using only GitHub runner CPU + code Claude writes + optional hosted AI. Also make Claude BUILD videos from a script with very fine detail (exact timing of voice, sfx, music, motion). Any video type, not one genre.",
  "status": "active",
  "created": "2026-12-18T07:41:32.801Z",
- "updated": "2026-12-18T12:39:05.678Z",
+ "updated": "2026-12-18T12:39:12.321Z",
  "tasks": [
   {
    "id": 1,
@@ -70,7 +70,8 @@
   "12-18T12:36 auto: commit ffaabbf to dev: AV_INVENTORY.md: task A1 inventory of analyze_media (read from code, not re-run)",
   "12-18T12:36 T1 done; skills pack on main 63206ae.",
   "12-18T12:38 auto: commit dc7418a to dev: VIDEO_MANIFEST.md: task B1 schema design (plan vs real; builds on timeline.json ",
-  "12-18T12:39 auto: commit f2fe332 to dev: frame_picker.py: smart frame picker (line start/end, sfx, motion, cut, even) wit"
+  "12-18T12:39 auto: commit f2fe332 to dev: frame_picker.py: smart frame picker (line start/end, sfx, motion, cut, even) wit",
+  "12-18T12:39 auto: run_command e3346cba: pip install -q numpy >/dev/null 2>&1; python3 scripts/preflight.py scripts/frame_picker.py scripts/t"
  ],
  "notes": [
   "Sajib: wants engine to UNDERSTAND pic/audio/video deeply (what, where, when), not just describe.",
