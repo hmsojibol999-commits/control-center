@@ -4,7 +4,7 @@
  "goal": "Give the engine GPT-level understanding of ANY picture, audio, video (what happens, where, when, why) using only GitHub runner CPU + code Claude writes + optional hosted AI. Also make Claude BUILD videos from a script with very fine detail (exact timing of voice, sfx, music, motion). Any video type, not one genre.",
  "status": "active",
  "created": "2026-12-18T07:41:32.801Z",
- "updated": "2026-12-18T12:53:31.747Z",
+ "updated": "2026-12-18T12:54:08.963Z",
  "tasks": [
   {
    "id": 1,
@@ -44,7 +44,7 @@
   {
    "id": 8,
    "title": "B4 Test asset sources (sfx, music, find_asset, footage_query)",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 9,
@@ -55,6 +55,11 @@
    "id": 10,
    "title": "Update CAPABILITIES.md, GAPS.md; check; ship last",
    "status": "todo"
+  },
+  {
+   "id": 11,
+   "title": "T8b (heavy, final batch): test footage_query quality with a short make_video render",
+   "status": "todo"
   }
  ],
  "decisions": [
@@ -62,7 +67,7 @@
   "Manifest is not sent to render_html; checker reads it with timeline.json. WHY: keep tool token budget and one render spec.",
   "CLIP and object detector deferred to GAPS.md (need big model downloads on CPU); colour, motion, OCR first. WHY: lean, verifiable on runner."
  ],
- "next": "T8 (B4): test asset sources: find_asset (icon/photo/sfx?), list_toolbox sfx/music names, footage_query quality; light checks first. Then add skill name timing-pass to AGENT_CARD skills list.",
+ "next": "T9 needs Sajib ok (Clef-omni/Gemini test on a 30-60 s clip, free APIs: no confidential video). If no ok: do T10 light part (CAPABILITIES.md, GAPS.md lines for B4 results), then heavy batch (T8b, real render test of timing-pass + manifest_check), then ship.",
  "last_sha": "500b8e1625bf3a68c22ac99929697487222d63d0",
  "log": [
   "12-18T12:24 auto: commit eef3a39 to dev: skills: add multi-format, thumbnail-cover, accessible-video, brand-kit, series-p",
@@ -85,7 +90,8 @@
   "12-18T12:51 auto: run_command 9256b09c: set -e; tail -3 GAPS.md; echo \"- timeline.json is not returned by any tool: short videos upload only",
   "12-18T12:51 T6 done; GAPS line added e47eec9",
   "12-18T12:52 auto: run_command db401348: set -e",
-  "12-18T12:53 T7 done 500b8e1"
+  "12-18T12:53 T7 done 500b8e1",
+  "12-18T12:54 T8 light checks done, no code changed"
  ],
  "notes": [
   "Sajib: wants engine to UNDERSTAND pic/audio/video deeply (what, where, when), not just describe.",
@@ -97,5 +103,5 @@
   "Sajib said: plan a bit more, then start work; he said start the project (stage planning)."
  ],
  "plan": "WHY: Claude cannot watch video or hear audio, only read text and look at images. So the engine must give Claude eyes (frames) and ears (numbers+transcript) and a way to build with exact timing. Limits: no GPU, no big model on GitHub; runner = 4 CPU, 16GB. Claude can write code/libs/tools.\n\nPART A - UNDERSTAND (analysis)\nA1 Capability inventory of existing analyze_media (what is done / partial / missing). No duplicate analyzer.\nA2 Smart frame picker: frames at scene cuts, word starts/ends, sfx onsets, motion peaks, with timestamps -> contact sheets Claude can SEE (Claude reads images natively).\nA3 CPU sensors: OCR (Tesseract), optical flow, colour/contrast, blur, CLIP/SigLIP text-image match, small object/face detector, YAMNet/CLAP sound events, faster-whisper words.\nA4 Evidence Fusion: one timestamp report; each finding has source, confidence, MEASURED vs GUESSED. Unmeasured stays 'unsure'.\nA5 Optional vision_provider adapter: none | cloudflare clef-omni | gemini. Default none. Never send confidential video to free APIs. NOT verified: model names/limits from the 2 research docs; test 30-60s clip first (Phase 0).\n\nPART B - BUILD (creation detail)\nB1 Video Build Manifest (video_manifest.json): per scene start/end, narration, intended visual, on-screen text, motion events, music, sfx times. Compare plan vs real render.\nB2 Two-pass timing: draft render -> read word timestamps -> move animation/sfx cues to exact words -> final render.\nB3 Loop: build -> look at cue-point frames -> fix -> re-render, with retry limit.\nB4 Asset sources: sfx library, music, pictures/clips (test find_asset, footage_query quality).\nB5 Honest limits: no photoreal people/cinematic AI video; TTS emotion limited; Claude cannot hear; taste judged from frames only.\n\nORDER (Sajib: light first, heavy last): A1 -> B1 -> A2 -> A3 -> A4 -> B2/B3 -> A5 test -> ship.\nNo code until Sajib says yes. Work on dev. Related older project: script-to-best-video (T5 test still open).",
- "report": "Done T1-T7. T7: skill timing-pass added in cloudflare/skills.ts (500b8e1), SKILL_COUNT 41; npm test 160/160 PASS on runner. Left: T8-T10. Not verified: GitHub CI after latest commits; timing-pass loop and manifest_check on a real render; skill not shipped to the live connector (no ship until all done)."
+ "report": "Done T1-T8 (light part). T8: find_asset works for icon, photo, texture, model, hdri (each gave 3 results, licences shown); sfx (about 200 names) and mood music are code-made, no licence issue. Left: T9 (needs Sajib ok), T10, T8b footage_query test (heavy render). Not verified: that found asset URLs load inside a real render; footage_query quality; GitHub CI after latest commits."
 }
