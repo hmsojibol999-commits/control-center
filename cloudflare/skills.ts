@@ -271,7 +271,7 @@ Not verified: a full video of each genre (task 19).`,
 Not verified: a full script-to-video run with this list (task 19).`,
   },
   "best-video": {
-    when: "ANY video from a script, always: the quality bar. Read it first, without being asked; it names the other skills to read and how much detail each scene needs.",
+    when: "ANY video from a script: read this FIRST, unasked. Quality bar; it names the other skills to read.",
     body: `BEST-VIDEO. The quality bar for any video from a script. The user does not repeat it; apply it every time.
 0. READ FIRST, no asking: skill:make-video:full, video-direction, director, script-direction, the matching genre skill (genres-story, genres-info, genres-explain, genres-promo, genres-creative, english-shorts, motion-design), voice-direction, sound-direction, camera-shots, creative-craft. Skip only what the video truly lacks (a silent video skips the voice ones). Say in one line which you read.
 1. EVERY scene gets a visual decision: HTML/FX graphic, chart, icon, picture (make_image or find_asset), user clip, or a mix inside the scene. Pictures and HTML can be combined in one video and in one scene with no limit. Write the choice and the reason in the storyboard row.
