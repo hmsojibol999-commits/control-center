@@ -4,7 +4,7 @@
  "goal": "Give the engine GPT-level understanding of ANY picture, audio, video (what happens, where, when, why) using only GitHub runner CPU + code Claude writes + optional hosted AI. Also make Claude BUILD videos from a script with very fine detail (exact timing of voice, sfx, music, motion). Any video type, not one genre.",
  "status": "active",
  "created": "2026-12-18T07:41:32.801Z",
- "updated": "2026-12-18T12:47:31.550Z",
+ "updated": "2026-12-18T12:51:24.433Z",
  "tasks": [
   {
    "id": 1,
@@ -81,7 +81,8 @@
   "12-18T12:42 auto: commit 87773f4 to dev: manifest_check.py: plan vs real (voice, total, anchored words, sfx moves) with t",
   "12-18T12:46 auto: run_command d118008a: set -e; pip install -q numpy >/dev/null 2>&1 || true; python3 scripts/test_manifest_check.py 2>&1 | ",
   "12-18T12:47 auto: run_command 49d05aa5: set -e; sed -i 's/{\"what\": \"push\", \"at\": 1.5, \"anchor\"/{\"what\": \"push\", \"at\": 1.0, \"anchor\"/' script",
-  "12-18T12:47 fixed test_manifest_check motion test data"
+  "12-18T12:47 fixed test_manifest_check motion test data",
+  "12-18T12:51 auto: run_command 9256b09c: set -e; tail -3 GAPS.md; echo \"- timeline.json is not returned by any tool: short videos upload only"
  ],
  "notes": [
   "Sajib: wants engine to UNDERSTAND pic/audio/video deeply (what, where, when), not just describe.",
