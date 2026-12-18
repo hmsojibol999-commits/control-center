@@ -16,6 +16,8 @@ export interface AnalyzeIO {
   whisper?: (audio: Uint8Array) => Promise<unknown>;
   sleep(ms: number): Promise<void>;
   now(): number;
+  /** Optional: why the run for this id failed (null = no failed run known). Checked once, when the wait ends with no release. */
+  failure?(id: string): Promise<string | null>;
 }
 export interface AnalyzeArgs { job_id?: string; url?: string; script?: string; id?: string; start?: number; end?: number; before?: string; ear?: "basic" | "models" }
 export type AnalyzeResult =
@@ -37,7 +39,12 @@ const json = async <T>(io: AnalyzeIO, id: string, name: string): Promise<T> => J
 async function waitFor(io: AnalyzeIO, id: string, deadline: number): Promise<Rel | null> {
   for (;;) {
     const rel = await io.release(id);
-    if (rel || io.now() + POLL_MS > deadline) return rel;
+    if (rel) return rel;
+    if (io.now() + POLL_MS > deadline) {
+      const failed = await io.failure?.(id);
+      if (failed) throw new Error(`Analysis run failed: ${failed}`);
+      return null;
+    }
     await io.sleep(POLL_MS);
   }
 }

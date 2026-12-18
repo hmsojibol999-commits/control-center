@@ -77,6 +77,13 @@ export function registerAnalyzeTool(
           : env.AI
             ? (audio) => env.AI!.run(MODEL, { audio: toBase64(audio), language: "en", condition_on_previous_text: false })
             : undefined,
+        failure: async (id) => {
+          // The run is named "Analyze <id>" (run-name in analyze-media.yml). A failed run makes no release, so without this the tool says "measuring" forever.
+          const runs = await ghJson<{ workflow_runs: { id: number; display_title: string; status: string; conclusion: string | null }[] }>(env, "/actions/workflows/analyze-media.yml/runs?per_page=30").catch(() => null);
+          const run = runs?.workflow_runs.find((r) => r.display_title === `Analyze ${id}`);
+          if (!run || run.status !== "completed" || run.conclusion === "success") return null;
+          return `run ${run.id} ended ${run.conclusion ?? "unknown"}. Open it with gh_runs.`;
+        },
         sleep: (ms) => new Promise<void>((resolve) => setTimeout(resolve, ms)),
         now: () => Date.now(),
       };
