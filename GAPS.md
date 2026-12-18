@@ -71,3 +71,9 @@ These lines are sure future projects. Claude's own weaknesses go to `WEAK_POINTS
 - 2026-12-18: `script` + `job_id` 404 NOT reproduced: the same job with a script worked (29/29 script words matched, second model ran). Cause of the 12-17 404 unknown.
 - 2026-12-18: approval prompts: run_command and project_checkpoint asked for approval and timed out once, although Sajib says all tools are always-approved in the connector. Cause not verified. Hurts: work stops when he is away from the phone.
 - Still open, not re-checked on 12-18: soft crossfades missed by transitions.jpg (12-17); `ship` refusing when the last commit came from run_command (12-16); Chatterbox has no laugh/sigh and no Bangla (12-15).
+
+## Status notes (2026-12-18, av-intelligence-engine)
+
+- 2026-12-18: no CPU sensor says what a picture MEANS (no CLIP/SigLIP text-image match, no object or face detector). Both need a model download (hundreds of MB) and slow CPU runs; not built. scripts/sensors.py measures colour, brightness, whole-picture shift and OCR only. Meaning comes from Claude looking at the picked frames (scripts/frame_picker.py) or from the optional vision provider (task A5, needs Sajib's OK).
+- 2026-12-18: sensors.py zoom and rotation are not measured (a zoom reads as still or UNSURE). OCR on Bangla (ben language file) not verified.
+- timeline.json is not returned by any tool: short videos upload only video.mp4 + report.txt (render-html-sharded.yml), long ones keep it 1 day in the 'timeline' artifact. Workaround: manifest_check.py --lines report.txt (voice + total only; sfx/motion moves need cues). Fix idea: also upload out/timeline.json in html-video. (task T6)

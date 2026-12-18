@@ -181,6 +181,15 @@ Unit/CI level only, not shipped to main:
 
 Live render on dev (2026-12-17, job 853164cc53ad41f2bf5f12fb749863dc, commit b4645bc, 4 s, 360x640, 30 fps, one runner, not on main yet): the render report shows `engine <sha> (<branch>)`, `html <ref>` and `CHECK OK: video+audio, ...` lines (REPORT_V2, MEDIA_CHECK). Not tested: the multi-runner path and a CHECK WARN case on a real render.
 
+### A19. AV intelligence engine (project av-intelligence-engine, tasks 1-8, 2026-12-18, dev)
+
+- `scripts/evidence.py` (18 checks) and `scripts/manifest_check.py` (19 checks): unit tests PASS on a runner. `frame_picker.py` and `sensors.py` were committed with pure tests; their results were not re-read when writing this. None of the four was run on real render files.
+- Skill `timing-pass` (commit 500b8e1): `npm test` 160/160 PASS. Not shipped to the live connector.
+- `find_asset`: icon, photo, texture, model and hdri each returned 3 results with licence (2026-12-18). Not tested: that these URLs load inside a render. `footage_query` (make_video) not tested.
+- `make_video` footage test (job e5bb4ca8, 2 scenes, 9:16, minimal-light, 7.19 s, spec needs an id per scene): footage for 'mountain lake' and 'city street night' matched the words in the frames I looked at (a mountain lake, a lit city street at night); captions followed the words. Gap of 1.89 s of silence between the scenes. 2 scenes only: quality over many scenes or odd topics not tested. credits.txt is produced.
+- Sound: about 200 sfx names and 7 mood musics, all code-made (see list_toolbox topic sounds). No recorded music or sfx library.
+- `timeline.json` is not returned by any tool; `manifest_check.py --lines report.txt` checks voice and total only (see GAPS.md).
+
 ## B. Documented by earlier work, not re-tested on 2026-12-13
 
 - `check_render`, `list_toolbox`, `list_presets`, sharded render workflow with fallback to the single-runner workflow.
@@ -236,3 +245,5 @@ engine-final, not verified (2026-12-17):
 - 2026-12-17: engine-final T33 (part): added A18 and the engine-final not-verified list.
 - 2026-12-18: media-eyes-ears shipped (ear in analyze_media, gh_releases, failed-run report; the failed-run report is unit-tested only).
 - 2026-12-18: project script-to-best-video, on dev: new skill `best-video`, make-video step 0 (read skills first), picture rule changed to mix per scene (toolbox-doc.ts), server INSTRUCTIONS line for video requests. NOT verified: that a fresh chat follows it without a reminder, and that videos get better (A/B test is task 5).
+- 2026-12-18: A19 added (av-intelligence-engine tasks 1-8: evidence, manifest_check, timing-pass skill, asset source checks)
+- 2026-12-18: av-intelligence-engine T8b footage test noted in A19; local check PASS on dev; CI run on head requested before ship.
