@@ -214,6 +214,7 @@ jobs:
           path: |
             out/video.mp4
             out/report.txt
+            out/timeline.json
           retention-days: 1
 
   frames:
@@ -283,6 +284,7 @@ jobs:
           path: |
             out/video.mp4
             out/report.txt
+            out/timeline.json
           retention-days: 1
 
   publish:
@@ -307,7 +309,9 @@ jobs:
           set -euo pipefail
           if [ -z "$JOB_ID" ]; then JOB_ID=$(printf '%032x' "$GITHUB_RUN_ID"); fi
           [[ "$JOB_ID" =~ ^[a-f0-9]{32}$ ]] || { echo "Invalid job ID"; exit 1; }
-          gh release create "docuvideo-${JOB_ID}" video.mp4 \
+          FILES=(video.mp4)
+          if [ -f timeline.json ]; then FILES+=(timeline.json); fi
+          gh release create "docuvideo-${JOB_ID}" "${FILES[@]}" \
             --title "DocuVideo render ${JOB_ID}" \
             --notes-file report.txt \
             --target "$GITHUB_SHA"
