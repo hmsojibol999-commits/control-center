@@ -4,7 +4,7 @@
  "goal": "Give the engine GPT-level understanding of ANY picture, audio, video (what happens, where, when, why) using only GitHub runner CPU + code Claude writes + optional hosted AI. Also make Claude BUILD videos from a script with very fine detail (exact timing of voice, sfx, music, motion). Any video type, not one genre.",
  "status": "active",
  "created": "2026-12-18T07:41:32.801Z",
- "updated": "2026-12-18T13:00:12.347Z",
+ "updated": "2026-12-18T13:00:56.762Z",
  "tasks": [
   {
    "id": 1,
@@ -68,7 +68,7 @@
   "CLIP and object detector deferred to GAPS.md (need big model downloads on CPU); colour, motion, OCR first. WHY: lean, verifiable on runner.",
   "T9 (Clef-omni/Gemini) skipped for now: needs outside API and Sajib ok; engine works without it. WHY: avoid sending video to free APIs unasked."
  ],
- "next": "T8b: short make_video test of footage_query (heavy, start once, no polling loop). Then check on dev, confirm GitHub CI (push-based: a repo_commit is needed to start it), CAPABILITIES A19 line for the real render test, ship only with Sajib's one-line ok.",
+ "next": "T8b: read result of job e5bb4ca8b4ac4520bb1c368e099b2add (wait_render once), analyze_media with full job id; note footage quality in CAPABILITIES A19. Then CI confirm via repo_commit, ship needs Sajib ok.",
  "last_sha": "9b6c12b239ce879e463e81c57236d1946357cc6d",
  "log": [
   "12-18T12:24 auto: commit eef3a39 to dev: skills: add multi-format, thumbnail-cover, accessible-video, brand-kit, series-p",
@@ -98,7 +98,8 @@
   "12-18T12:57 auto: render_html job 9d65ddc2343244b1a716a450f23fa705",
   "12-18T12:58 auto: run_command f65cf661: set -e",
   "12-18T12:59 auto: run_command d2d910ab: set -e",
-  "12-18T13:00 real render test done; manifest_check fixed 9b6c12b"
+  "12-18T13:00 real render test done; manifest_check fixed 9b6c12b",
+  "12-18T13:00 footage test render job e5bb4ca8b4ac4520bb1c368e099b2add started (make_video, 2 scenes)"
  ],
  "notes": [
   "Sajib: wants engine to UNDERSTAND pic/audio/video deeply (what, where, when), not just describe.",
