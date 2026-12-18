@@ -4,7 +4,7 @@
  "goal": "Give Claude better 'eyes and ears' for finished videos: analyze_media should also report voice emotion/naturalness/levels (ear_report), video smoothness (duplicate frames, judder), dense frames around transitions, and the script-compare 404 must work.",
  "status": "active",
  "created": "2026-12-17T13:16:32.244Z",
- "updated": "2026-12-18T03:47:21.703Z",
+ "updated": "2026-12-18T03:51:36.088Z",
  "tasks": [
   {
    "id": 1,
@@ -53,7 +53,6 @@
  "next": "Find how Worker analyze_media triggers ear (default output had no ear block) - read worker analyze tool code/CAPABILITIES via repo_search. Optional ear:models test.",
  "last_sha": "b436e31e7a57171c7395857e95752424332c2274",
  "log": [
-  "12-17T14:42 auto: run_command c40cf4bd: set +e",
   "12-17T14:45 auto: ship dev -> main cd4b5ee",
   "12-17T14:45 auto: run_command 81dbef4a: set +e",
   "12-17T14:45 auto: run_command b79aa6b2: set +e",
@@ -92,7 +91,8 @@
   "12-17T17:07 T5 + T1a done; ear.txt read from release analyze-e5a17c0b9d2f4e6a8b31c7d04f9a2b61",
   "12-18T03:40 auto: ship dev -> main 2c965e5",
   "12-18T03:40 Shipped 2c965e5. Next: refresh connector then live test.",
-  "12-18T03:47 Connector refreshed by user. gh_releases live OK. Live analyze_media gave no ear section: investigate trigger."
+  "12-18T03:47 Connector refreshed by user. gh_releases live OK. Live analyze_media gave no ear section: investigate trigger.",
+  "12-18T03:51 auto: run_command 12150dca: sleep 45; echo waited"
  ],
  "notes": [
   "Sajib approved 12-17: wire existing (ear_report) and build missing (smoothness, dense frames); fix script 404",
