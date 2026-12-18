@@ -4,7 +4,7 @@
  "goal": "Make the engine understand pictures, audio and video deeply (what, where, when) on GitHub runner CPU, and build videos from a script with exact timing. Part 1 shipped to main (fdab427, 2026-12-18); this project holds what is still missing.",
  "status": "active",
  "created": "2026-12-18T13:30:23.127Z",
- "updated": "2026-12-18T17:46:22.974Z",
+ "updated": "2026-12-18T17:46:31.507Z",
  "tasks": [
   {
    "id": 1,
@@ -14,12 +14,12 @@
   {
    "id": 2,
    "title": "T2: Make timeline.json readable after a render so manifest_check checks exact timing (GAPS.md)",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 3,
    "title": "T3: Test small CLIP model on runner (download size, speed, accuracy); add only if it fits",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 4,
@@ -45,8 +45,8 @@
  "decisions": [
   "T2: add timeline.json to html-video artifact + release asset (Sajib yes 12-18). WHY: manifest_check needs it for word anchors."
  ],
- "next": "T2 test: short render_html (draft), then check release has timeline.json, then manifest_check with it. Then mark T2 done, update GAPS.md line 79 + CAPABILITIES line 192.",
- "last_sha": "67764658c875c017a0c9d7ef3a052e046ee32211",
+ "next": "T3: test small CLIP model on runner (download size, speed, accuracy) via run_command; add only if it fits 4 CPU/16GB. Light tests first. No code in engine before result is known.",
+ "last_sha": "936c9adfa764ca6e9385a5b156838ab6424a94f8",
  "log": [
   "12-18T15:07 Sajib stopped (limit low). No code in part 2 yet. CLIs: frame_picker VIDEO OUTDIR; sensors VIDEO OUTDIR --picks OUT/picks.json; evidence DIR",
   "12-18T15:11 auto: run_command 13b0eb6a: set -e",
@@ -65,7 +65,8 @@
   "12-18T17:43 auto: render_html job 9646ee46942547dc9be16cb04a745616",
   "12-18T17:44 T2 test render job 9646ee46942547dc9be16cb04a745616 (engine_ref dev, draft, edge)",
   "12-18T17:45 auto: run_command cb46907a: set -e",
-  "12-18T17:46 auto: commit 936c9ad to dev: T2: GAPS + CAPABILITIES: timeline.json now a release asset (verified job 9646ee4"
+  "12-18T17:46 auto: commit 936c9ad to dev: T2: GAPS + CAPABILITIES: timeline.json now a release asset (verified job 9646ee4",
+  "12-18T17:46 T2 done 936c9ad"
  ],
  "notes": [
   "Omni/Gemini (A5, T9) is OUT. Do not build or ask again.",
@@ -75,9 +76,9 @@
   "Not tested = 'not verified'. Light tasks first, heavy last.",
   "Sajib writes Banglish; reply the same, short.",
   "Test video: Drive id 1yQI3FenIpaU7BErCBv7j9TMCFBZ7ABHC (47.7s anime clip). Runner: sudo apt-get update; install ffmpeg; pip install gdown; gdown <id>.",
-  "12-18 T1 DONE: picker cap 16 hides 2nd half of long video (--limit 32 fixes; GAP idea: auto limit). Report lines of render give voice/total/sfx; word anchors need timeline.json.",
-  "T2 next: no code until Sajib says yes."
+  "T1 DONE: picker cap 16 hides 2nd half of long video (--limit 32 fixes; GAP idea: auto limit).",
+  "T2 DONE 12-18: timeline.json = release asset (6776465). Use engine_ref dev for render_html until ship. Sajib said yes: continue code non-stop."
  ],
  "plan": "WHY: Part 1 (project av-intelligence-engine) shipped evidence.py, manifest_check.py, frame_picker.py, sensors.py, skill timing-pass. All only unit-tested. Real understanding is not there yet: no CLIP, no object detector, no run on a real long video. Sajib said: leave out Omni/Gemini (A5/T9).\n\nHOW (order: light first, heavy last):\n1. Real test: run frame_picker, sensors, manifest_check on a real render/video via run_command (BIGGEST risk: only unit-tested so far). Record results in CAPABILITIES A19.\n2. timeline.json: make a tool/path so manifest_check can read it after a render (see GAPS.md line about report.txt fallback).\n3. CLIP text-image match on CPU: test a small model download on the runner (size, speed). Only add if it fits runner (4 CPU, 16GB).\n4. Small object/face detector on CPU: same test. Add only if measured OK.\n5. footage_query test with more scenes and odd topics (heavy, last).\n6. Check find_asset URLs load inside a render.\n7. Confirm Cloudflare deploy of fdab427 finished; update CAPABILITIES + GAPS; check; CI; ship.\nNo code until Sajib says yes. Work on dev.",
- "report": "T1 done. T2 code committed 6776465 (render-html-sharded.yml: timeline.json in html-video artifact x2 + release assets). check PASS. NOT verified: real render shows timeline.json in release; manifest_check on it; render-html.yml (old, non-sharded) not changed: render_html.py does not write timeline.json; which workflow render_html tool starts = unsure."
+ "report": "T1, T2 DONE. T2: 6776465 (workflow) + 936c9ad (docs) on dev. Verified: draft render job 9646ee46 (engine_ref dev) release has timeline.json; word times read; manifest_check ran, flagged missing sfx cue correctly. Not verified: old render-html.yml (no timeline), main engine until ship, CI run on dev head. Left: T3 CLIP, T4 detector, T5 footage_query, T6 find_asset in render, T7 deploy check + ship."
 }
