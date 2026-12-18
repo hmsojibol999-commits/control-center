@@ -4,7 +4,7 @@
  "goal": "Give Claude better 'eyes and ears' for finished videos: analyze_media should also report voice emotion/naturalness/levels (ear_report), video smoothness (duplicate frames, judder), dense frames around transitions, and the script-compare 404 must work.",
  "status": "active",
  "created": "2026-12-17T13:16:32.244Z",
- "updated": "2026-12-18T04:25:57.057Z",
+ "updated": "2026-12-18T04:28:03.134Z",
  "tasks": [
   {
    "id": 1,
@@ -40,6 +40,21 @@
    "id": 7,
    "title": "T1b Path B: gh_releases read-only tool (done d222138+0bba746, needs ship to be live)",
    "status": "done"
+  },
+  {
+   "id": 8,
+   "title": "T8 fix analyze_media 'measuring forever' on failed run (62fe19b dev, check PASS, not shipped)",
+   "status": "todo"
+  },
+  {
+   "id": 9,
+   "title": "T9 verify script+job_id 404",
+   "status": "todo"
+  },
+  {
+   "id": 10,
+   "title": "T10 update GAPS.md and WEAK_POINTS.md, then ship",
+   "status": "todo"
   }
  ],
  "decisions": [
@@ -50,8 +65,8 @@
   "T4 design: words -> ear lines in Worker (pause>0.6s or 12s max), follow-up run mode 'ear' (sibling 3) writes ear.txt via ear_report.run(); tool arg ear: basic|models; models install torch+funasr only there.",
   "T4 done b436e31: ear option = enum basic|models; ear run is follow-up #3 (mode ear, ear.txt); models install torch+torchaudio+funasr only for ear+models."
  ],
- "next": "Nothing blocking. Optional: ear on a video with emotional lines/pauses to check emotion model; Sajib listens to confirm.",
- "last_sha": "b436e31e7a57171c7395857e95752424332c2274",
+ "next": "Poll script test id 2b3d879fa30d40f8bcee444a188ae8d6 (job_id 473f3f61..., with script). Then docs commit via repo_commit (last commit), ship.",
+ "last_sha": "62fe19b7aac5f9070e2d01dacd35938bd37610ec",
  "log": [
   "12-17T14:58 auto: ship dev -> main 3f6bd2a",
   "12-17T15:27 auto: commit aaf39a6 to dev: analyze_media: smoothness check (repeated frames, frame-time jitter) + pure test",
@@ -103,5 +118,5 @@
   "404 text = worker.ts:205 readAsset: asset is listed but download fails, after 'second model check'. Which file: not verified. Suspect second.json/report.json; check asset STATE (open = still uploading)."
  ],
  "plan": "WHAT: 4 upgrades to analyze_media (user said yes 12-17: wire what exists, build what is missing). WHY: Claude cannot hear or watch motion; measurements are its only senses. Found on black-hole-clock: script+job_id gives 404; scene changes counts hard cuts only; no smoothness check; scripts/ear_report.py exists but is not wired.\nHOW (order: light first, heavy last):\nT1 Find and fix the 404 when analyze_media gets script + job_id (read cloudflare/analyze-tool.ts, scripts/analyze_compare.py, analyze-media.yml).\nT2 Smoothness check in scripts/analyze_media.py: duplicate-frame ratio, longest repeated run, frame-time jitter (ffprobe pts); one report line, tested on make_fixtures clips.\nT3 Dense transition frames: sheet of frames around biggest changes / given start,end (check what start/end zoom already gives first; reuse, do not duplicate).\nT4 Wire scripts/ear_report.py into analyze_media (option ear:true; lines from the transcript/voice report; --models only when asked; keep its accuracy + UNSURE labels). Add torch/funasr only in that path.\nT5 Heavy last: run on black-hole-clock job 473f3f61bccf4ddebfb78d1d4e812c02 and report measured only.\nRULES: dev branch only, repo_commit check:true, preflight.py before code commits, new python test goes in CI list; no ship until Sajib agrees; weak spots stay labelled UNSURE.",
- "report": "Done: T1-T7 shipped 2c965e5. Verified live: analyze_media ear:models on 473f3f61... runs (torch+funasr on runner) and gives heard= emotion and MOS per line: all 7 neutral, MOS 3.53-4.19 (lowest line 5, pace 4.08 w/s). Trust lines say UNSURE: emotion 0.93 on acted RAVDESS (TTS accuracy not verified), naturalness 1.00 on n=18 edge voice only. Not verified: by human ear, emotion on emotional lines."
+ "report": "T8 code done on dev 62fe19b (unit tests 2 new, PASS typecheck/build/test), NOT live-tested (needs ship), not shipped. T9 script test started, id 2b3d879f..."
 }
