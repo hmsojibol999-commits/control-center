@@ -4,7 +4,7 @@
  "goal": "User gives a script (or Claude writes one) and says only 'make the video'. Claude then builds the BEST video on its own: reads and applies the right skills without being told, and uses HTML/FX graphics, pictures, charts, icons, video clips in any mix, whatever serves each scene. No reminders needed from the user.",
  "status": "active",
  "created": "2026-12-18T05:42:50.216Z",
- "updated": "2026-12-18T06:00:51.381Z",
+ "updated": "2026-12-18T06:21:34.453Z",
  "tasks": [
   {
    "id": 1,
@@ -49,7 +49,8 @@
   "12-18T05:47 auto: commit 5b70cf7 to dev: server instructions: a video request reads skill:best-video first, no asking, no",
   "12-18T05:48 auto: commit 84293ba to dev: CAPABILITIES: ear report, Drive url form, script-to-best-video (not verified)",
   "12-18T05:48 auto: ship dev -> main e19fd7a",
-  "12-18T06:00 auto: render_html job e08a9e80a14c416dac4a499913ff6915 (preview)"
+  "12-18T06:00 auto: render_html job e08a9e80a14c416dac4a499913ff6915 (preview)",
+  "12-18T06:21 auto: render_html job 2d8541c2e5eb4007b8d6b7c42c9edd67"
  ],
  "notes": [
   "Sajib: script given, Claude does not build seriously; he must name skills each time and details are few.",
