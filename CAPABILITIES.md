@@ -186,6 +186,7 @@ Live render on dev (2026-12-17, job 853164cc53ad41f2bf5f12fb749863dc, commit b46
 - `scripts/evidence.py` (18 checks) and `scripts/manifest_check.py` (19 checks): unit tests PASS on a runner. `frame_picker.py` and `sensors.py` were committed with pure tests; their results were not re-read when writing this. None of the four was run on real render files.
 - Skill `timing-pass` (commit 500b8e1): `npm test` 160/160 PASS. Not shipped to the live connector.
 - `find_asset`: icon, photo, texture, model and hdri each returned 3 results with licence (2026-12-18). Not tested: that these URLs load inside a render. `footage_query` (make_video) not tested.
+- `make_video` footage test (job e5bb4ca8, 2 scenes, 9:16, minimal-light, 7.19 s, spec needs an id per scene): footage for 'mountain lake' and 'city street night' matched the words in the frames I looked at (a mountain lake, a lit city street at night); captions followed the words. Gap of 1.89 s of silence between the scenes. 2 scenes only: quality over many scenes or odd topics not tested. credits.txt is produced.
 - Sound: about 200 sfx names and 7 mood musics, all code-made (see list_toolbox topic sounds). No recorded music or sfx library.
 - `timeline.json` is not returned by any tool; `manifest_check.py --lines report.txt` checks voice and total only (see GAPS.md).
 
