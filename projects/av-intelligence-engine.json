@@ -4,7 +4,7 @@
  "goal": "Give the engine GPT-level understanding of ANY picture, audio, video (what happens, where, when, why) using only GitHub runner CPU + code Claude writes + optional hosted AI. Also make Claude BUILD videos from a script with very fine detail (exact timing of voice, sfx, music, motion). Any video type, not one genre.",
  "status": "active",
  "created": "2026-12-18T07:41:32.801Z",
- "updated": "2026-12-18T13:11:40.672Z",
+ "updated": "2026-12-18T13:12:41.376Z",
  "tasks": [
   {
    "id": 1,
@@ -102,7 +102,8 @@
   "12-18T13:00 footage test render job e5bb4ca8b4ac4520bb1c368e099b2add started (make_video, 2 scenes)",
   "12-18T13:06 auto: run_command 52761e9d: set -e",
   "12-18T13:10 T8b verified: CAPABILITIES A19 lines 184-192 hold footage result; check on dev PASS",
-  "12-18T13:11 auto: commit 7aa9049 to dev: CAPABILITIES: D log line for av-intelligence-engine (T8b, CI run before ship)"
+  "12-18T13:11 auto: commit 7aa9049 to dev: CAPABILITIES: D log line for av-intelligence-engine (T8b, CI run before ship)",
+  "12-18T13:12 auto: ship dev -> main fdab427"
  ],
  "notes": [
   "Sajib: wants engine to UNDERSTAND pic/audio/video deeply (what, where, when), not just describe.",
