@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { runAnalyze, sibling, type AnalyzeIO, type Rel } from "../analyze-flow.js";
+import { earLines, runAnalyze, sibling, type AnalyzeIO, type Rel } from "../analyze-flow.js";
 
 const ID = "a".repeat(32);
 
@@ -9,6 +9,7 @@ function fake(options: { whisper?: AnalyzeIO["whisper"]; chunks?: number; heard?
   const files = new Map<string, Map<string, string>>();
   const bodies = new Map<string, string>();
   const dispatched: string[] = [];
+  const sent: any[] = [];
   const words = (text: string) => text.split(" ").map((w, i) => ({ text: w, start: i, end: i + 0.5 }));
   const io: AnalyzeIO = {
     newId: () => ID,
@@ -19,6 +20,9 @@ function fake(options: { whisper?: AnalyzeIO["whisper"]; chunks?: number; heard?
         const chunks = Array.from({ length: options.chunks ?? 1 }, (_, i) => ({ file: `c${i}.mp3`, start: i * 60, end: i * 60 + 60 }));
         files.set(id, new Map([["report.json", "{}"], ["chunks.json", JSON.stringify(chunks)], ...chunks.map((c) => [c.file, "x"] as [string, string])]));
         bodies.set(id, "file: m | 3 s\nFINDINGS: none\nimages: ");
+      } else if (payload.mode === "ear") {
+        sent.push(payload);
+        files.set(id, new Map([["ear.txt", "line 0: level -20 dB"]]));
       } else {
         const name = payload.mode === "fallback" ? "transcript.json" : "second.json";
         files.set(id, new Map([[name, JSON.stringify({ words: words(options.heard ?? "one two three") })]]));
@@ -31,7 +35,7 @@ function fake(options: { whisper?: AnalyzeIO["whisper"]; chunks?: number; heard?
     sleep: async () => undefined,
     now: () => 0,
   };
-  return { io, files, dispatched };
+  return { io, files, dispatched, sent };
 }
 
 const answer = (text: string) => async () => ({ words: text.split(" ").map((w, i) => ({ word: w, start: i, end: i + 0.5 })) });
@@ -69,6 +73,34 @@ test("long files are transcribed over several calls", async () => {
   assert.equal(second.status, "done");
   assert.equal(calls, 14);
   assert.deepEqual(f.dispatched, ["measure"]);
+});
+
+test("ear option: lines from the heard words go to an ear run and its report is added", async () => {
+  const f = fake({ whisper: answer("one two three") });
+  const result = await runAnalyze(f.io, { url: "https://x/a.mp3", ear: "basic" });
+  assert.match((result as { text: string }).text, /EAR REPORT[\s\S]*line 0: level -20 dB/);
+  assert.deepEqual(f.dispatched, ["measure", "ear"]);
+  assert.equal(f.sent[0].models, false);
+  assert.equal(f.sent[0].lines.length, 1);
+  assert.equal(f.files.size, 0);
+  const again = fake({ whisper: answer("one two") });
+  await runAnalyze(again.io, { url: "https://x/a.mp3", ear: "models" });
+  assert.equal(again.sent[0].models, true);
+});
+
+test("earLines splits at pauses and long runs", () => {
+  const w = (text: string, start: number, end: number) => ({ text, start, end });
+  const two = earLines([w("a", 0, 0.4), w("b", 0.5, 0.9), w("c", 2.0, 2.6)]);
+  assert.deepEqual(two.map((l) => [l.start, l.text]), [[0, "a b"], [2, "c"]]);
+  const run = Array.from({ length: 60 }, (_, i) => w(`w${i}`, i * 0.5, i * 0.5 + 0.5));
+  const parts = earLines(run);
+  assert.ok(parts.length >= 3 && parts.every((l) => l.length <= 12.01));
+  assert.equal(earLines([w("x", 0, 0.2)]).length, 0);
+});
+
+test("compare refuses the ear option", async () => {
+  const f = fake({});
+  await assert.rejects(runAnalyze(f.io, { url: "https://x/a.mp3", before: "https://x/b.mp3", ear: "basic" }), /ear/);
 });
 
 test("bad input is refused", async () => {

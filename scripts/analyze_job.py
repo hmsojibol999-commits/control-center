@@ -1,10 +1,11 @@
 """Runner side of the analyze_media tool (task 7a). Runs inside the render image.
 
-Reads ANALYZE_PAYLOAD (JSON): {source: {job_id | url | fixture}, mode: measure | fallback | second | compare, before?, start?, end?}
+Reads ANALYZE_PAYLOAD (JSON): {source: {job_id | url | fixture}, mode: measure | fallback | second | compare | ear, before?, start?, end?}
 Writes to out/:
   measure : report.json, report.txt, spectrogram.jpg, wave.jpg, frames.jpg, chunks.json + chunk_NNN.mp3 (16 kHz mono, for Cloudflare Whisper)
   fallback: transcript.json (faster-whisper)
   second  : second.json (wav2vec2, a different model family)
+  ear     : ear.txt (scripts/ear_report.py; payload lines [{start,length,text}], models true = emotion + naturalness)
 Nothing here guesses: a failed step writes its error to out/error.txt and exits 1.
 """
 import json
@@ -129,6 +130,12 @@ def main():
     elif mode == "second":
         import transcribe_check
         (OUT / "second.json").write_text(json.dumps(transcribe_check.transcribe(media, start, end)))
+    elif mode == "ear":
+        import ear_report
+        lines = payload.get("lines") or []
+        if not lines:
+            fail("ear check needs speech lines")
+        (OUT / "ear.txt").write_text(ear_report.run(media, lines[:60], bool(payload.get("models"))))
     else:
         fail(f"unknown mode {mode}")
 

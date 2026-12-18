@@ -20,4 +20,5 @@ full = er.render(levels, [{"name": "pop", "at": 1.0, "onset_delay": 0.0, "peak_d
                  [{"emotion": "neutral", "mos": 4.4}, {"emotion": "sad", "mos": 4.1}])
 assert "heard=neutral" in full and "MOS 4.1" in full and "pop@1.0s" in full and "naturalness:" in full
 assert er.render({"lines": [], "jumps": []}).count("loudness jumps: none") == 1
+assert callable(er.run)  # analyze_media ear option calls run(path, lines, models)
 print("PASS test_ear_report")
