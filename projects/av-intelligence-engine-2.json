@@ -1,0 +1,58 @@
+{
+ "slug": "av-intelligence-engine-2",
+ "name": "av-intelligence-engine-2",
+ "goal": "Make the engine understand pictures, audio and video deeply (what, where, when) on GitHub runner CPU, and build videos from a script with exact timing. Part 1 shipped to main (fdab427, 2026-12-18); this project holds what is still missing.",
+ "status": "planning",
+ "created": "2026-12-18T13:30:23.127Z",
+ "updated": "2026-12-18T13:30:23.127Z",
+ "tasks": [
+  {
+   "id": 1,
+   "title": "T1: Run frame_picker, sensors, manifest_check on a real render/video (run_command); note results in CAPABILITIES A19",
+   "status": "todo"
+  },
+  {
+   "id": 2,
+   "title": "T2: Make timeline.json readable after a render so manifest_check checks exact timing (GAPS.md)",
+   "status": "todo"
+  },
+  {
+   "id": 3,
+   "title": "T3: Test small CLIP model on runner (download size, speed, accuracy); add only if it fits",
+   "status": "todo"
+  },
+  {
+   "id": 4,
+   "title": "T4: Test small CPU object/face detector on runner; add only if measured OK",
+   "status": "todo"
+  },
+  {
+   "id": 5,
+   "title": "T5: footage_query test with many scenes and odd topics (heavy, last)",
+   "status": "todo"
+  },
+  {
+   "id": 6,
+   "title": "T6: Check find_asset URLs load inside a render",
+   "status": "todo"
+  },
+  {
+   "id": 7,
+   "title": "T7: Confirm Cloudflare deploy of fdab427; update CAPABILITIES + GAPS; check; CI green; ship",
+   "status": "todo"
+  }
+ ],
+ "decisions": [],
+ "next": "Agree the plan with the user, then checkpoint status active",
+ "last_sha": "7aa9049b805414bde0a12cc6a879f2316cfcc7ff",
+ "log": [],
+ "notes": [
+  "Sajib 12-18: Omni/Gemini (A5, T9) is OUT of this project. Do not build or ask again.",
+  "Sajib 12-18: if all tests pass, ship. CI on dev head must be green first (ship refuses without it; push a commit to dev to start CI).",
+  "Part 1 shipped: main fdab427, CI 50302330007 success. Part 1 tasks 1-8, 10, 11 done.",
+  "Claude can see images, cannot watch video or hear audio. Engine gives frames + numbers.",
+  "Honest rule: not tested = 'not verified'. Part 1 modules were never run on a real long video.",
+  "Light tasks first, heavy (render, long test) last in one batch."
+ ],
+ "plan": "WHY: Part 1 (project av-intelligence-engine) shipped evidence.py, manifest_check.py, frame_picker.py, sensors.py, skill timing-pass. All only unit-tested. Real understanding is not there yet: no CLIP, no object detector, no run on a real long video. Sajib said: leave out Omni/Gemini (A5/T9).\n\nHOW (order: light first, heavy last):\n1. Real test: run frame_picker, sensors, manifest_check on a real render/video via run_command (BIGGEST risk: only unit-tested so far). Record results in CAPABILITIES A19.\n2. timeline.json: make a tool/path so manifest_check can read it after a render (see GAPS.md line about report.txt fallback).\n3. CLIP text-image match on CPU: test a small model download on the runner (size, speed). Only add if it fits runner (4 CPU, 16GB).\n4. Small object/face detector on CPU: same test. Add only if measured OK.\n5. footage_query test with more scenes and odd topics (heavy, last).\n6. Check find_asset URLs load inside a render.\n7. Confirm Cloudflare deploy of fdab427 finished; update CAPABILITIES + GAPS; check; CI; ship.\nNo code until Sajib says yes. Work on dev."
+}
