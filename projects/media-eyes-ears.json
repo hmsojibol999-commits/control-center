@@ -4,7 +4,7 @@
  "goal": "Give Claude better 'eyes and ears' for finished videos: analyze_media should also report voice emotion/naturalness/levels (ear_report), video smoothness (duplicate frames, judder), dense frames around transitions, and the script-compare 404 must work.",
  "status": "active",
  "created": "2026-12-17T13:16:32.244Z",
- "updated": "2026-12-18T04:35:43.092Z",
+ "updated": "2026-12-18T04:35:47.235Z",
  "tasks": [
   {
    "id": 1,
@@ -44,17 +44,17 @@
   {
    "id": 8,
    "title": "T8 fix analyze_media 'measuring forever' on failed run (62fe19b dev, check PASS, not shipped)",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": 9,
    "title": "T9 verify script+job_id 404",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": 10,
    "title": "T10 update GAPS.md and WEAK_POINTS.md, then ship",
-   "status": "todo"
+   "status": "done"
   }
  ],
  "decisions": [
@@ -65,10 +65,9 @@
   "T4 design: words -> ear lines in Worker (pause>0.6s or 12s max), follow-up run mode 'ear' (sibling 3) writes ear.txt via ear_report.run(); tool arg ear: basic|models; models install torch+funasr only there.",
   "T4 done b436e31: ear option = enum basic|models; ear run is follow-up #3 (mode ear, ear.txt); models install torch+torchaudio+funasr only for ear+models."
  ],
- "next": "Poll script test id 2b3d879fa30d40f8bcee444a188ae8d6 (job_id 473f3f61..., with script). Then docs commit via repo_commit (last commit), ship.",
- "last_sha": "62fe19b7aac5f9070e2d01dacd35938bd37610ec",
+ "next": "Live-test T8 failure report: needs a way to make an Analyze run fail on purpose (e.g. analyze_media with an https url that 404s). Then done.",
+ "last_sha": "b631d3fa9ca1e3406925bc23932ed960a62dd097",
  "log": [
-  "12-17T15:28 auto: run_command 4944e47c: set +e",
   "12-17T15:38 auto: run_command 2f5d2b4c: set +e; cd scripts; python3 test_smoothness.py 2>&1 | tail -40; echo \"---\"; grep -n \"test_smoothness",
   "12-17T15:39 auto: run_command bf43b18d: set +e; pip install -q numpy pyyaml pillow 2>&1 | tail -2; python3 scripts/test_smoothness.py 2>&1 |",
   "12-17T15:40 auto: run_command 41128e4a: set -e",
@@ -107,7 +106,8 @@
   "12-18T04:25 auto: commit 62fe19b to dev: analyze_media: report a failed Analyze run instead of 'measuring' forever (+2 te",
   "12-18T04:32 auto: run_command 831ad589: sleep 120; echo waited",
   "12-18T04:34 auto: commit b631d3f to dev: docs: GAPS status notes and WEAK_POINTS lines (2026-12-18, media-eyes-ears)",
-  "12-18T04:35 auto: ship dev -> main 3efa846"
+  "12-18T04:35 auto: ship dev -> main 3efa846",
+  "12-18T04:35 ship 3efa846 done. Next: live test T8 with a bad url."
  ],
  "notes": [
   "Sajib approved 12-17: wire existing (ear_report) and build missing (smoothness, dense frames); fix script 404",
@@ -118,5 +118,5 @@
   "404 text = worker.ts:205 readAsset: asset is listed but download fails, after 'second model check'. Which file: not verified. Suspect second.json/report.json; check asset STATE (open = still uploading)."
  ],
  "plan": "WHAT: 4 upgrades to analyze_media (user said yes 12-17: wire what exists, build what is missing). WHY: Claude cannot hear or watch motion; measurements are its only senses. Found on black-hole-clock: script+job_id gives 404; scene changes counts hard cuts only; no smoothness check; scripts/ear_report.py exists but is not wired.\nHOW (order: light first, heavy last):\nT1 Find and fix the 404 when analyze_media gets script + job_id (read cloudflare/analyze-tool.ts, scripts/analyze_compare.py, analyze-media.yml).\nT2 Smoothness check in scripts/analyze_media.py: duplicate-frame ratio, longest repeated run, frame-time jitter (ffprobe pts); one report line, tested on make_fixtures clips.\nT3 Dense transition frames: sheet of frames around biggest changes / given start,end (check what start/end zoom already gives first; reuse, do not duplicate).\nT4 Wire scripts/ear_report.py into analyze_media (option ear:true; lines from the transcript/voice report; --models only when asked; keep its accuracy + UNSURE labels). Add torch/funasr only in that path.\nT5 Heavy last: run on black-hole-clock job 473f3f61bccf4ddebfb78d1d4e812c02 and report measured only.\nRULES: dev branch only, repo_commit check:true, preflight.py before code commits, new python test goes in CI list; no ship until Sajib agrees; weak spots stay labelled UNSURE.",
- "report": "T8 code done on dev 62fe19b (unit tests 2 new, PASS typecheck/build/test), NOT live-tested (needs ship), not shipped. T9 script test started, id 2b3d879f..."
+ "report": "Shipped 3efa846 (62fe19b analyze failure report + b631d3f docs). check PASS. T8 fix: unit tests only, NOT live-tested. T9: script+job_id worked live (29/29), earlier 404 not reproduced. T10: GAPS.md status notes and 3 WEAK_POINTS lines written. Open and not re-checked: soft crossfade miss, ship CI after run_command commits, Chatterbox laugh/Bangla, approval prompt cause."
 }
