@@ -4,7 +4,7 @@
  "goal": "Give the engine GPT-level understanding of ANY picture, audio, video (what happens, where, when, why) using only GitHub runner CPU + code Claude writes + optional hosted AI. Also make Claude BUILD videos from a script with very fine detail (exact timing of voice, sfx, music, motion). Any video type, not one genre.",
  "status": "active",
  "created": "2026-12-18T07:41:32.801Z",
- "updated": "2026-12-18T12:36:54.303Z",
+ "updated": "2026-12-18T12:38:13.004Z",
  "tasks": [
   {
    "id": 1,
@@ -67,7 +67,8 @@
   "12-18T12:30 auto: ship dev -> main 63206ae",
   "12-18T12:36 Skills pack (5 new) shipped to main 63206ae before this.",
   "12-18T12:36 auto: commit ffaabbf to dev: AV_INVENTORY.md: task A1 inventory of analyze_media (read from code, not re-run)",
-  "12-18T12:36 T1 done; skills pack on main 63206ae."
+  "12-18T12:36 T1 done; skills pack on main 63206ae.",
+  "12-18T12:38 auto: commit dc7418a to dev: VIDEO_MANIFEST.md: task B1 schema design (plan vs real; builds on timeline.json "
  ],
  "notes": [
   "Sajib: wants engine to UNDERSTAND pic/audio/video deeply (what, where, when), not just describe.",
