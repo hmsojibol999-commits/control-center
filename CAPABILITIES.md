@@ -76,6 +76,7 @@ Rule for editing: put a line in A only after a real test (say how and when). Unt
 - Compare mode `before` (live 2026-12-13 via Worker): same file against itself gave 0 differences; two different files gave length -1.26 s, loudness +1.1 LUFS and 1 word difference marked UNSURE.
 - Cloudflare fallback (live 2026-12-13, job e15f3393, url ending `#nocf`): transcript came from faster-whisper small.en on GitHub and the report names the source and the reason.
 - 'UNSURE words' line (live 2026-12-13, job 82774d9b, applause clip with `#nocf`): the one word heard at 4.7 s, inside an applause span, was marked UNSURE. A word outside the sound spans (Cloudflare run, 'Thank you.' at 0.0 s) got no line, as intended.
+- Ear report (live 2026-12-18, black-hole-clock job 473f3f61..., 60 s): `analyze_media` with `ear: basic` gives per line level, pitch, pace and loudness jumps (7 lines, about 2-3 min); `ear: models` adds `heard=` emotion and MOS per line (about 5 min). All numbers carry UNSURE labels: emotion not verified on TTS voices, MOS tested on 18 edge lines, not judged by a human ear. `gh_releases` reads `ear.txt` from an analyze tag. A big Google Drive file works as url `https://drive.usercontent.google.com/download?id=<ID>&export=download&confirm=t` (the plain uc?export=download link gave an HTML page).
 
 ### A5. Edit engine and effects
 
@@ -233,3 +234,5 @@ engine-final, not verified (2026-12-17):
 - 2026-12-13: rule added to server INSTRUCTIONS: after any audio/video render run `analyze_media` before delivering (task 9). Detection, Worker quota fallback and `before` param were live-tested later the same day (see A).
 - 2026-12-16 (engine-polish task 15): added A17 (polish results, tested lines only).
 - 2026-12-17: engine-final T33 (part): added A18 and the engine-final not-verified list.
+- 2026-12-18: media-eyes-ears shipped (ear in analyze_media, gh_releases, failed-run report; the failed-run report is unit-tested only).
+- 2026-12-18: project script-to-best-video, on dev: new skill `best-video`, make-video step 0 (read skills first), picture rule changed to mix per scene (toolbox-doc.ts), server INSTRUCTIONS line for video requests. NOT verified: that a fresh chat follows it without a reminder, and that videos get better (A/B test is task 5).

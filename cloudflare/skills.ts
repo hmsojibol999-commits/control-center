@@ -262,7 +262,7 @@ Not verified: a full video of each genre (task 19).`,
 1. TYPE: story (kids, comedy, drama), motivational, explainer or documentary, ad, news, lesson, trailer or montage, tutorial. Read the matching skill: genres-story, genres-info, english-shorts, motion-design (ads, trailers, promos). Mixed script: pick the main type, borrow one idea from the other.
 2. LENGTH: about 2.5-3 spoken words per second plus pauses; DURATION = last line end + 1.8 s. Default 1080x1920 unless asked. One idea per scene, a scene lasts 3-8 s.
 3. STORYBOARD, one row per scene: scene | start-end | on screen | mood tag | assets | camera | transition in | music | sfx | text. Emotion per line: skill:script-direction.
-4. ASSETS: say where each comes from: FX.character, FX.world, charts, find_asset (CC0, note the licence), make_image (one-off pictures only). Name what the engine cannot do (photoreal people, generated video, real footage) and the substitute.
+4. ASSETS: say where each comes from: FX.character, FX.world, charts, find_asset (CC0, note the licence), make_image (as many as the scenes need; mix with HTML/FX graphics per scene, see skill:best-video). Name what the engine cannot do (photoreal people, generated video, real footage) and the substitute.
 5. TRANSITIONS by content: same subject = FX.cut push; focus on a detail = FX.cut circle; time jump = FX.grade change or fade; new topic = FX.transition or FX.cut zoom; shock = FX.cut flash or glitch. One FX.cut at a time per element. Never the same transition three times in a row.
 6. OPEN AND END: hook in the first 3 s (question, problem, striking picture). End with one clear line: lesson, summary, call to act or source. Ad needs a call to act, news needs a source line.
 7. VARIETY: no two scenes with the same layout; the palette changes per chapter; one signature idea (skill:creative-craft). Check: python scripts/design_check.py variety|tokens.
@@ -270,12 +270,26 @@ Not verified: a full video of each genre (task 19).`,
 9. Optional: rows as JSON, then run_command python scripts/storyboard_validate.py file.json (order, gaps, overlaps, DURATION). Planning check only.
 Not verified: a full script-to-video run with this list (task 19).`,
   },
+  "best-video": {
+    when: "ANY video from a script: read this FIRST, unasked. Quality bar; it names the other skills to read.",
+    body: `BEST-VIDEO. The quality bar for any video from a script. The user does not repeat it; apply it every time.
+0. READ FIRST, no asking: skill:make-video:full, video-direction, director, script-direction, the matching genre skill (genres-story, genres-info, genres-explain, genres-promo, genres-creative, english-shorts, motion-design), voice-direction, sound-direction, camera-shots, creative-craft. Skip only what the video truly lacks (a silent video skips the voice ones). Say in one line which you read.
+1. EVERY scene gets a visual decision: HTML/FX graphic, chart, icon, picture (make_image or find_asset), user clip, or a mix inside the scene. Pictures and HTML can be combined in one video and in one scene with no limit. Write the choice and the reason in the storyboard row.
+2. DETAIL per 10 s (starting numbers, not verified by eye): at least 2 visual events (entrance, move, reveal, camera push, transition); at least 1 layered detail (label, particle, grain, shadow, secondary motion); every motion gets an FX.sfx; music mood follows the arc; every line has an emotion from skill:script-direction.
+3. No static hold longer than 2 s unless it is a planned quiet beat before a loud one.
+4. Hook in 3 s, one peak in the last third, one clear end line.
+5. BEFORE the preview, check each scene: is this the best I can do for this line? Upgrade the 2 weakest scenes and say what you changed.
+6. AFTER the render: analyze_media with the full job_id and ear:basic (ear:models if voice emotion matters). Report only what was measured; unsure stays unsure. The user's eye and ear decide quality.
+7. Do not ask the user for detail, style or permission: decide. Ask only if the script itself is missing.
+Not verified: the numbers in 2, and that a fresh chat follows this without a reminder (task 5 of project script-to-best-video).`,
+  },
   "make-video": {
     when: "One-command flow: plain script to finished video. Ordered stages, progress lines, QC, retry limit 2. Uses render_html only.",
     body: `MAKE-VIDEO. User gives a script (and maybe a style). Run the stages in order, no questions, print one line per stage: [1/8 understand] done: ...
+0. FIRST, before any stage and without asking the user: read skill:best-video:full and every skill it names. The user never has to name skills.
 1. UNDERSTAND: language (Bangla = edge voice), type, mood arc, length. Skills: director, script-direction.
 2. PLAN: storyboard rows (skill:director). Check the spec: python scripts/storyboard_validate.py file.json (optional).
-3. ASSETS: list each one with source and licence and a fallback (procedural FX first). Check: python scripts/asset_manifest.py manifest.json. No photoreal people, no generated video.
+3. ASSETS: list each one with source, licence and a fallback. Mix is the default: HTML/FX graphics, charts, icons, pictures (make_image, find_asset) and user clips, together in one video or one scene as each line needs; procedural FX is the fallback if a picture fails. Check: python scripts/asset_manifest.py manifest.json. No photoreal people, no generated video.
 4. VOICE: per-line emotion, voices per speaker; words feed captions (FX.words). Bangla and English mixed lines: see video-editing notes.
 5. BUILD: one HTML file, committed to dev at once (repo_commit). Palette and safe area: python scripts/design_check.py.
 6. PREVIEW: render_html preview:true, width 1080 height 1920. Read the report: motion scan, layout scan (OFF SCREEN, CUT TEXT, outside safe area), placeholder text. Fix, then preview again.
