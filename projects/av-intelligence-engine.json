@@ -4,7 +4,7 @@
  "goal": "Give the engine GPT-level understanding of ANY picture, audio, video (what happens, where, when, why) using only GitHub runner CPU + code Claude writes + optional hosted AI. Also make Claude BUILD videos from a script with very fine detail (exact timing of voice, sfx, music, motion). Any video type, not one genre.",
  "status": "active",
  "created": "2026-12-18T07:41:32.801Z",
- "updated": "2026-12-18T12:41:13.079Z",
+ "updated": "2026-12-18T12:41:49.286Z",
  "tasks": [
   {
    "id": 1,
@@ -75,7 +75,8 @@
   "12-18T12:39 auto: run_command e3346cba: pip install -q numpy >/dev/null 2>&1; python3 scripts/preflight.py scripts/frame_picker.py scripts/t",
   "12-18T12:40 auto: commit 8d73933 to dev: sensors.py: CPU sensors (palette, luma, global motion, OCR via tesseract) with p",
   "12-18T12:40 auto: run_command 38dc6a33: pip install -q numpy >/dev/null 2>&1; python3 scripts/preflight.py scripts/sensors.py scripts/test_s",
-  "12-18T12:41 auto: commit d08b4c8 to dev: GAPS: no CLIP/detector sensors (deferred), sensor limits (task A3)"
+  "12-18T12:41 auto: commit d08b4c8 to dev: GAPS: no CLIP/detector sensors (deferred), sensor limits (task A3)",
+  "12-18T12:41 auto: commit a452271 to dev: evidence.py: fuse analyze report, sensors, frames, timeline into one time-sorted"
  ],
  "notes": [
   "Sajib: wants engine to UNDERSTAND pic/audio/video deeply (what, where, when), not just describe.",
