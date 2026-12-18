@@ -4,7 +4,7 @@
  "goal": "Make the engine understand pictures, audio and video deeply (what, where, when) on GitHub runner CPU, and build videos from a script with exact timing. Part 1 shipped to main (fdab427, 2026-12-18); this project holds what is still missing.",
  "status": "active",
  "created": "2026-12-18T13:30:23.127Z",
- "updated": "2026-12-18T17:43:59.277Z",
+ "updated": "2026-12-18T17:44:04.316Z",
  "tasks": [
   {
    "id": 1,
@@ -62,7 +62,8 @@
   "12-18T17:41 T2 start: files render-html-sharded.yml, render-html.yml",
   "12-18T17:42 auto: commit 6776465 to dev: T2: render-html-sharded: timeline.json in html-video artifact and release assets",
   "12-18T17:43 T2 code 6776465 dev, check PASS (typecheck/build/test)",
-  "12-18T17:43 auto: render_html job 9646ee46942547dc9be16cb04a745616"
+  "12-18T17:43 auto: render_html job 9646ee46942547dc9be16cb04a745616",
+  "12-18T17:44 T2 test render job 9646ee46942547dc9be16cb04a745616 (engine_ref dev, draft, edge)"
  ],
  "notes": [
   "Omni/Gemini (A5, T9) is OUT. Do not build or ask again.",
