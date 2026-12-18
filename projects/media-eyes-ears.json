@@ -4,7 +4,7 @@
  "goal": "Give Claude better 'eyes and ears' for finished videos: analyze_media should also report voice emotion/naturalness/levels (ear_report), video smoothness (duplicate frames, judder), dense frames around transitions, and the script-compare 404 must work.",
  "status": "active",
  "created": "2026-12-17T13:16:32.244Z",
- "updated": "2026-12-18T03:55:47.886Z",
+ "updated": "2026-12-18T03:58:54.146Z",
  "tasks": [
   {
    "id": 1,
@@ -53,7 +53,6 @@
  "next": "Optional: ear:models live test (torch/funasr). Note: no pauses in this video so live ear gives only 7 long lines.",
  "last_sha": "b436e31e7a57171c7395857e95752424332c2274",
  "log": [
-  "12-17T14:45 auto: run_command b79aa6b2: set +e",
   "12-17T14:46 auto: run_command 380efbf8: set +e",
   "12-17T14:56 auto: commit 4df2724 to dev: analyze_media: retry download with a fresh release listing (fixes 404 on script ",
   "12-17T14:58 auto: ship dev -> main 3f6bd2a",
@@ -92,7 +91,8 @@
   "12-18T03:47 Connector refreshed by user. gh_releases live OK. Live analyze_media gave no ear section: investigate trigger.",
   "12-18T03:51 auto: run_command 12150dca: sleep 45; echo waited",
   "12-18T03:53 Live ear works with ear:basic. Not a bug. Live splits into 7 lines (no pauses), my manual run used 13.",
-  "12-18T03:55 auto: run_command 835d2448: sleep 90; echo waited"
+  "12-18T03:55 auto: run_command 835d2448: sleep 90; echo waited",
+  "12-18T03:58 auto: run_command 9cd1bbed: sleep 150; echo waited"
  ],
  "notes": [
   "Sajib approved 12-17: wire existing (ear_report) and build missing (smoothness, dense frames); fix script 404",
