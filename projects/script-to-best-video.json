@@ -1,0 +1,52 @@
+{
+ "slug": "script-to-best-video",
+ "name": "script-to-best-video",
+ "goal": "User gives a script (or Claude writes one) and says only 'make the video'. Claude then builds the BEST video on its own: reads and applies the right skills without being told, and uses HTML/FX graphics, pictures, charts, icons, video clips in any mix, whatever serves each scene. No reminders needed from the user.",
+ "status": "planning",
+ "created": "2026-12-18T05:42:50.216Z",
+ "updated": "2026-12-18T05:42:50.216Z",
+ "tasks": [
+  {
+   "id": 1,
+   "title": "T1 Read make-video:full, video-direction, director full text and list gaps",
+   "status": "todo"
+  },
+  {
+   "id": 2,
+   "title": "T2 Add entry rule to server instructions + render_html description",
+   "status": "todo"
+  },
+  {
+   "id": 3,
+   "title": "T3 New skill best-video (quality bar, per-scene mix)",
+   "status": "todo"
+  },
+  {
+   "id": 4,
+   "title": "T4 Rewrite picture rule in toolbox-doc.ts (mix by default)",
+   "status": "todo"
+  },
+  {
+   "id": 5,
+   "title": "T5 Fresh-chat A/B test: same script before and after",
+   "status": "todo"
+  },
+  {
+   "id": 6,
+   "title": "T6 Update CAPABILITIES.md and GAPS.md, check, ship",
+   "status": "todo"
+  }
+ ],
+ "decisions": [],
+ "next": "Agree the plan with the user, then checkpoint status active",
+ "last_sha": "b631d3fa9ca1e3406925bc23932ed960a62dd097",
+ "log": [],
+ "notes": [
+  "Sajib: script given, Claude does not build seriously; he must name skills each time and details are few.",
+  "Sajib: videos come out all HTML or all pictures; he said 'no limit', mix pictures and HTML freely, use anything per scene.",
+  "Sajib wants one request: script in, best video out.",
+  "Plan waits for Sajib's yes before any edit.",
+  "Root cause files: cloudflare/toolbox-doc.ts line 54 (picture rule), cloudflare/project-tools.ts (server instructions), cloudflare/skills.ts."
+ ],
+ "plan": "WHY IT FAILS TODAY (found 12-18 by reading the repo, main):\n1. NO ROUTING. Skills make-video, director, script-direction, video-direction, genres-*, voice-direction, sound-direction exist, but nothing tells a fresh Claude 'a script arrived: read them first'. list_toolbox says 'read a skill only when it fits'. So Claude skips them and builds a thin video; the user must name each skill by hand.\n2. DIGEST ONLY. make-video digest is ~10 lines; the real rules are in ':full'. A Claude that reads only the digest builds with few details.\n3. PICTURE RULE IS EITHER/OR. cloudflare/toolbox-doc.ts line 54: 'picture video -> pictures through the WHOLE video; text video -> none; if unsure, use none'. That is why videos come out either all-HTML or all-pictures and the default is no pictures. The user's wish: no limit, mix freely.\n4. NO QUALITY BAR. Nothing says how much detail a 'serious' video needs (per-scene visuals, motion, sfx, voice emotion, transitions), so detail is low unless the user asks.\n\nPLAN (nothing edited yet; waits for the user's yes):\nA. ONE ENTRY RULE in the server instructions (cloudflare/project-tools.ts) and the render_html tool description: 'When a script is given or a video is asked: do not ask which skills. First read skill:make-video:full, skill:video-direction, skill:director, skill:script-direction, the genre skill that matches, voice-direction and sound-direction. Then follow make-video stages.' A short list of when each is needed.\nB. NEW SKILL 'best-video' (cloudflare/skills.ts + digest): the quality bar. Per scene: what is on screen (HTML graphic / picture / chart / icon / clip), why, motion, sfx, voice emotion, transition. Minimum detail targets per 10 s. Self-check before render: 'is every scene as good as I can make it?'. No asking the user for detail.\nC. REWRITE THE PICTURE RULE in toolbox-doc.ts: remove 'never half pictures, half text' and 'if unsure use none'. New rule: MIX is the default. Choose per scene: pure HTML/FX motion graphics, make_image pictures, find_asset CC0 pictures, charts, icons, user video clips, or a combination in one scene. Keep: draw text in HTML, look at every picture, match spoken line, user's explicit words still win.\nD. TEST: same plain script in a FRESH chat before and after. Compare: skills read (visible in tool calls), number of scenes with picture + HTML mix, analyze_media + ear report numbers, and the user's own ear/eye on 2 videos. Report what is measured and what is not.\nE. Update CAPABILITIES.md, GAPS.md. Ship via repo_commit last, check PASS first.\n\nNOT VERIFIED YET: whether Claude in a fresh chat actually follows server instructions (this is the main risk; the test D proves it or not). Quality cannot be judged by numbers alone: the user's eye decides.\nLIMITS: skills are text; no code can force Claude to read them. Best we can do is strong entry text + test."
+}
