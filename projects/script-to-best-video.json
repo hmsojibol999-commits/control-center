@@ -4,7 +4,7 @@
  "goal": "User gives a script (or Claude writes one) and says only 'make the video'. Claude then builds the BEST video on its own: reads and applies the right skills without being told, and uses HTML/FX graphics, pictures, charts, icons, video clips in any mix, whatever serves each scene. No reminders needed from the user.",
  "status": "active",
  "created": "2026-12-18T05:42:50.216Z",
- "updated": "2026-12-18T05:44:21.567Z",
+ "updated": "2026-12-18T05:44:38.638Z",
  "tasks": [
   {
    "id": 1,
@@ -42,7 +42,9 @@
  ],
  "next": "T1 Read make-video:full, video-direction, director full text and list gaps",
  "last_sha": "b631d3fa9ca1e3406925bc23932ed960a62dd097",
- "log": [],
+ "log": [
+  "12-18T05:44 auto: commit edcfd3a to dev: picture rule: mix pictures and HTML per scene by default (was all-or-none, 'if u"
+ ],
  "notes": [
   "Sajib: script given, Claude does not build seriously; he must name skills each time and details are few.",
   "Sajib: videos come out all HTML or all pictures; he said 'no limit', mix pictures and HTML freely, use anything per scene.",
