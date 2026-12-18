@@ -189,7 +189,7 @@ Live render on dev (2026-12-17, job 853164cc53ad41f2bf5f12fb749863dc, commit b46
 - `find_asset`: icon, photo, texture, model and hdri each returned 3 results with licence (2026-12-18). Not tested: that these URLs load inside a render. `footage_query` (make_video) not tested.
 - `make_video` footage test (job e5bb4ca8, 2 scenes, 9:16, minimal-light, 7.19 s, spec needs an id per scene): footage for 'mountain lake' and 'city street night' matched the words in the frames I looked at (a mountain lake, a lit city street at night); captions followed the words. Gap of 1.89 s of silence between the scenes. 2 scenes only: quality over many scenes or odd topics not tested. credits.txt is produced.
 - Sound: about 200 sfx names and 7 mood musics, all code-made (see list_toolbox topic sounds). No recorded music or sfx library.
-- `timeline.json` is not returned by any tool; `manifest_check.py --lines report.txt` checks voice and total only (see GAPS.md).
+- `timeline.json` (T2, 6776465 on dev, verified job 9646ee46): a release asset next to video.mp4: https://github.com/hmsojibol999-commits/video_generator/releases/download/docuvideo-<job_id>/timeline.json. Then `manifest_check.py video_manifest.json timeline.json` reads word times (words, cues). Needs engine_ref dev until shipped to main. `--lines report.txt` stays the fallback (voice and total only).
 
 ## B. Documented by earlier work, not re-tested on 2026-12-13
 
