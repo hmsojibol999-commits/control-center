@@ -35,8 +35,8 @@ def resolve(anchor, timings):
 
 
 def parse_report_lines(text):
-    """Pure. Read 'duration=42.10s' and 'voice[2] 3.10-5.40s words=7' lines of a render report into a minimal timeline (no word times)."""
-    timings, total = {}, None
+    """Pure. Read 'duration=42.10s', 'voice[2] 3.10-5.40s words=7' and 'sfx pop start 0.40s' lines of a render report into a minimal timeline (no word times)."""
+    timings, total, cues = {}, None, []
     for line in text.splitlines():
         m = re.search(r"duration=([\d.]+)s", line)
         if m:
@@ -44,7 +44,10 @@ def parse_report_lines(text):
         m = re.search(r"voice\[(\d+)\]\s+([\d.]+)-([\d.]+)s", line)
         if m:
             timings[int(m.group(1))] = {"start": float(m.group(2)), "end": float(m.group(3)), "words": []}
-    return {"timings": [timings[i] for i in sorted(timings)], "total": total, "cues": None}
+        m = re.match(r"\s*sfx\s+(\S+)\s+start\s+([\d.]+)s", line)
+        if m:
+            cues.append({"name": m.group(1), "at": float(m.group(2))})
+    return {"timings": [timings[i] for i in sorted(timings)], "total": total, "cues": cues or None}
 
 
 def check(manifest, timeline):
@@ -75,6 +78,8 @@ def check(manifest, timeline):
                 what = it.get("text") or it.get("what") or kind
                 if t is None:
                     res["problems"].append(f"{sid} {kind} '{what}': {note}")
+                elif note and it["anchor"].get("word", 0) != 0:
+                    res["problems"].append(f"{sid} {kind} '{what}': {note}; word time unknown, UNSURE")
                 elif abs(it.get("at", t) - t) > ANCHOR_TOL:
                     res["anchored"].append(f"{sid} {kind} '{what}': planned at {it['at']:.2f} s, its word starts at {t:.2f} s ({t - it['at']:+.2f})")
         for it in sc.get("sfx", []):
@@ -84,6 +89,9 @@ def check(manifest, timeline):
             t, note = resolve(it["anchor"], timings)
             if t is None:
                 res["problems"].append(f"{sid} sfx {name}: {note}")
+                continue
+            if note and it["anchor"].get("word", 0) != 0:
+                res["problems"].append(f"{sid} sfx {name}: {note}; word time unknown, UNSURE")
                 continue
             target = round(max(0.0, t - float(it.get("lead", 0.0))), 2)
             if cues is None:

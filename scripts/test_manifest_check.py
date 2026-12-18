@@ -53,5 +53,13 @@ check_("without cues the target is given and 'now' unknown", all(m["now"] is Non
 agree = {"planned_total": 3.0, "voice": [{"i": 0, "expect_start": 0.35}]}
 check_("agreeing plan says so", "agree" in text_of(check(agree, {"timings": timings, "total": 3.1, "cues": []})))
 
+real = "duration=2.73s\nvoice[0] 0.35-1.74s words=3\n--- sound sync ---\nsfx pop       start   0.40s  loudest   0.42s  lag 0.02s\nsfx pop       start   0.82s  loudest   0.84s  lag 0.02s\nsfx whoosh    start   1.21s  loudest   1.40s  lag 0.19s\nworst lag 0.19s"
+rep2 = parse_report_lines(real)
+check_("sfx lines of the report become cues", rep2["cues"] == [{"name": "pop", "at": 0.4}, {"name": "pop", "at": 0.82}, {"name": "whoosh", "at": 1.21}])
+res3 = check({"scenes": [{"id": "s1", "sfx": [{"name": "whoosh", "anchor": {"voice": 0, "word": 2}}], "motion": [{"what": "push", "at": 1.0, "anchor": {"voice": 0, "word": 2}}]}]}, rep2)
+check_("word anchor without word times is UNSURE, not moved", not res3["sfx_moves"] and not res3["anchored"] and sum("UNSURE" in q for q in res3["problems"]) == 2)
+res4 = check({"scenes": [{"id": "s1", "sfx": [{"name": "pop", "anchor": {"voice": 0, "word": 0}}]}]}, rep2)
+check_("word 0 with a cue near the line start is not moved", not res4["sfx_moves"] and not res4["problems"])
+
 print("FAILS:", fails)
 sys.exit(1 if fails else 0)
