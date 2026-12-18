@@ -103,6 +103,30 @@ test("compare refuses the ear option", async () => {
   await assert.rejects(runAnalyze(f.io, { url: "https://x/a.mp3", before: "https://x/b.mp3", ear: "basic" }), /ear/);
 });
 
+/** A runner that never makes a release, with a clock that moves when the flow sleeps. */
+function silent(failure?: AnalyzeIO["failure"]) {
+  const f = fake({});
+  let t = 0;
+  f.io.dispatch = async () => undefined;
+  f.io.now = () => t;
+  f.io.sleep = async (ms) => { t += ms; };
+  f.io.failure = failure;
+  return f;
+}
+
+test("a failed run is reported, not 'measuring' forever", async () => {
+  const f = silent(async () => "run 7 ended failure.");
+  await assert.rejects(runAnalyze(f.io, { url: "https://x/a.mp3" }), /Analysis run failed: run 7 ended failure/);
+});
+
+test("no failed run known: still reported as running", async () => {
+  const f = silent(async () => null);
+  const result = await runAnalyze(f.io, { url: "https://x/a.mp3" });
+  assert.deepEqual(result, { status: "running", id: ID, step: "measuring" });
+  const g = silent(undefined);
+  assert.equal((await runAnalyze(g.io, { url: "https://x/a.mp3" })).status, "running");
+});
+
 test("bad input is refused", async () => {
   const f = fake({});
   await assert.rejects(runAnalyze(f.io, {}), /job_id or url/);
