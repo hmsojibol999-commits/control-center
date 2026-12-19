@@ -4,7 +4,7 @@
  "goal": "Make the engine understand pictures, audio and video deeply (what, where, when) on GitHub runner CPU, and build videos from a script with exact timing. Part 1 shipped to main (fdab427, 2026-12-18); this project holds what is still missing.",
  "status": "paused",
  "created": "2026-12-18T13:30:23.127Z",
- "updated": "2026-12-19T04:37:58.194Z",
+ "updated": "2026-12-19T04:38:06.235Z",
  "tasks": [
   {
    "id": 1,
@@ -48,9 +48,10 @@
   "T3 DECISION (Sajib 12-19): CLIP skipped, not added to engine. WHY: weak on anime (2 right/3 partial/1 wrong of 6), +1.8GB, +1 min per render.",
   "T4 (default, no question): detector tested, NOT added to engine. WHY: 6-frame sample only, wrong labels on anime objects (3 false of 6 frames); only person+face boxes looked useful. Later option: YOLOv8n person + yunet face. Sajib can ask for it.",
   "T6 (default): no retry code built. WHY: loaded OK on 2nd try, 429 was one-off; GAPS rule says note, do not build. Sajib can ask for retry.",
-  "PAUSE (Sajib 12-19): project paused after T6. T3 CLIP skipped, T4 detector not added, T6 no retry built. Nothing shipped from this project yet."
+  "PAUSE (Sajib 12-19): project paused after T6. T3 CLIP skipped, T4 detector not added, T6 no retry built. Nothing shipped from this project yet.",
+  "SHIP (Sajib 12-19: 'jegula done ship koro'): dev merged into main 5bc93a7 after CI green on dev head. Shipped: T2 workflow (timeline.json release asset) + docs/GAPS (T1,T2,T4,T6 notes). Not shipped: nothing built for T3/T4/T6 (decided no)."
  ],
- "next": "PAUSED by Sajib 12-19. On resume: T5 (heavy: footage_query test via make_video, many scenes, odd topics), then T7 (deploy check of fdab427, CAPABILITIES+GAPS, check, CI green, ask Sajib one line, ship). Ask Sajib before starting.",
+ "next": "PAUSED. On resume: verify Cloudflare deploy of 5bc93a7 (T7 part), then T5 (heavy footage_query test) and finish T7. Ask Sajib before starting. After ship, main engine default has timeline.json (no engine_ref dev needed).",
  "last_sha": "09c47ebb328603b5cb82098ddb881d6659a7ca8c",
  "log": [
   "12-18T15:07 Sajib stopped (limit low). No code in part 2 yet. CLIs: frame_picker VIDEO OUTDIR; sensors VIDEO OUTDIR --picks OUT/picks.json; evidence DIR",
@@ -91,7 +92,8 @@
   "12-19T04:35 auto: commit 09c47eb to dev: T6: GAPS: find_asset loads in render; one 429 failure, no retry in download()",
   "12-19T04:35 T6 done, GAPS 09c47eb. Jobs 1f69d370 (429 fail), f87a31d0 (ok, icon+photo).",
   "12-19T04:37 Paused 12-19. Dev head 09c47eb (GAPS only). No uncommitted work, no job running.",
-  "12-19T04:37 auto: ship dev -> main 5bc93a7"
+  "12-19T04:37 auto: ship dev -> main 5bc93a7",
+  "12-19T04:38 Shipped main 5bc93a7. Deploy not verified."
  ],
  "notes": [
   "Omni/Gemini (A5, T9) is OUT. Do not build or ask again.",
@@ -106,5 +108,5 @@
   "T3 DONE: CLIP skipped by Sajib 12-19. Do not add it."
  ],
  "plan": "WHY: Part 1 (project av-intelligence-engine) shipped evidence.py, manifest_check.py, frame_picker.py, sensors.py, skill timing-pass. All only unit-tested. Real understanding is not there yet: no CLIP, no object detector, no run on a real long video. Sajib said: leave out Omni/Gemini (A5/T9).\n\nHOW (order: light first, heavy last):\n1. Real test: run frame_picker, sensors, manifest_check on a real render/video via run_command (BIGGEST risk: only unit-tested so far). Record results in CAPABILITIES A19.\n2. timeline.json: make a tool/path so manifest_check can read it after a render (see GAPS.md line about report.txt fallback).\n3. CLIP text-image match on CPU: test a small model download on the runner (size, speed). Only add if it fits runner (4 CPU, 16GB).\n4. Small object/face detector on CPU: same test. Add only if measured OK.\n5. footage_query test with more scenes and odd topics (heavy, last).\n6. Check find_asset URLs load inside a render.\n7. Confirm Cloudflare deploy of fdab427 finished; update CAPABILITIES + GAPS; check; CI; ship.\nNo code until Sajib says yes. Work on dev.",
- "report": "T1, T2, T3(CLIP skipped), T4(not added), T6 done. T6: find_asset icon + photo both load in a render (job f87a31d0). One render failed with HTTP 429 on an asset download (job 1f69d370); no retry in download(); noted in GAPS 09c47eb, not built. Not verified: other asset types (model, texture, hdri), big files, which URL gave 429. Left: T5 (heavy), T7."
+ "report": "Shipped main 5bc93a7 (CI on dev head green, run 50444095677). Contains T2 timeline.json release asset + notes for T1,T2,T4,T6. Verified before: draft render 9646ee46 on dev engine (timeline.json in release). Not verified: Cloudflare deploy of 5bc93a7 / fdab427, a render on main after ship, old render-html.yml. Left: T5, T7 rest. Project paused."
 }
