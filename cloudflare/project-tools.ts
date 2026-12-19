@@ -191,6 +191,18 @@ async function powersText(env: RepoEnv): Promise<string> {
   return "";
 }
 
+// registry/repos.json 'active' = which repo we work in now; shown at the very top of project_resume.
+async function activeRepoText(env: RepoEnv): Promise<string> {
+  for (const ref of ["dev", defRef(env)]) {
+    try {
+      const f = await ghJson<{ content: string }>(env, `/contents/registry/repos.json?ref=${encodeURIComponent(ref)}`);
+      const a = (JSON.parse(b64dec(f.content)) as { active?: { repo?: string; phase?: string } }).active;
+      if (a?.repo) return `## ACTIVE REPO: ${a.repo}${a.phase ? ` | phase: ${a.phase}` : ""}\n(First reply line shows repo + branch.)\n\n`;
+    } catch { /* try the next ref */ }
+  }
+  return "";
+}
+
 // AGENT_CARD.md (short start rules) plus the skill names; skill bodies load on demand.
 async function cardText(env: RepoEnv): Promise<string> {
   const skills = `Skills (list_toolbox topic 'skill:<name>'): ${Object.keys(SKILLS).filter((n) => skillType(n) === "core").join(", ")}. Other types: topic 'skills:video' (${Object.keys(SKILLS).filter((n) => skillType(n) !== "core").length} skills).}\n\n`;
@@ -287,7 +299,7 @@ export function registerProjectTools(server: McpServer, env: RepoEnv): void {
       commits: z.number().int().min(1).max(15).default(5),
     },
   }, async ({ name, commits }) => {
-    const profile = (await profileText(env)) + (await cardText(env)) + (await powersText(env));
+    const profile = (await activeRepoText(env)) + (await profileText(env)) + (await cardText(env)) + (await powersText(env));
     try {
       const slug = await resolveSlug(env, name);
       const text = await summary(env, slug, commits);
