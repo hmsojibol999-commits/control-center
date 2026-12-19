@@ -4,7 +4,7 @@
  "goal": "Make the DocuVideo MCP engine (repo video_generator) work on ALL repos of owner hmsojibol999-commits like it works on video_generator: repo_*, run_command, check, ship, project tools. First real target: Syrvexa-Core (private FastAPI/Mongo/Telegram SaaS) - bug fix, polish, new features.",
  "status": "active",
  "created": "2026-12-19T05:28:19.955Z",
- "updated": "2026-12-19T18:05:00.353Z",
+ "updated": "2026-12-19T18:05:47.660Z",
  "tasks": [
   {
    "id": 1,
@@ -195,7 +195,6 @@
  "next": "ACTIVE REPO: control-center (dev). T34 security.md (OWASP cheat sheets: secrets, sessions, password/OTP, logging; read app/core/security.py, crypto.py, secret_manager.py). Then show Sajib all 5, ask ship.",
  "last_sha": "ae03d114a6500390328c7ce1226a626b7ce6a42f",
  "log": [
-  "12-19T08:49 9bff39e shipped and live: skills index shows core only.",
   "12-19T09:33 auto: commit 538f77a to dev: repo argument for run_command, command_result and check",
   "12-19T09:34 538f77a on dev: repo arg on run_command, command_result, check; check PASS.",
   "12-19T10:31 auto: ship dev -> main e198474",
@@ -234,7 +233,8 @@
   "12-19T18:03 072795e dev: skills/app/telegram-bot.md; 2 searches + callback_validator read; check PASS; not shipped; some rules (answerCallbackQuery, 403, HTML escape) from own knowledge",
   "12-19T18:03 auto: commit ae03d11 to dev: skills/app/testing-pytest-ci.md: researched testing skill (TestClient, overrides",
   "12-19T18:04 ae03d11 dev: skills/app/testing-pytest-ci.md; 1 search + ci.yml/test_otp read; check PASS; not shipped; pytest-asyncio strict-mode rule from own knowledge",
-  "12-19T18:05 auto: commit 1f2c8d6 to dev: skills/app/security.md: researched security skill (OWASP cheat sheets + Syrvexa "
+  "12-19T18:05 auto: commit 1f2c8d6 to dev: skills/app/security.md: researched security skill (OWASP cheat sheets + Syrvexa ",
+  "12-19T18:05 auto: commit 9d350b3 to dev: skills/app/NOTES.md: index of the 5 researched app skills"
  ],
  "notes": [
   "User Sajib; Bengali/Banglish, dictates; reply in Bengali script, short, phone. 'Continue' or 'Koro' = yes. Ship needs his explicit yes.",
