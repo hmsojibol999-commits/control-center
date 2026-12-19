@@ -4,7 +4,7 @@
  "goal": "Make the engine understand pictures, audio and video deeply (what, where, when) on GitHub runner CPU, and build videos from a script with exact timing. Part 1 shipped to main (fdab427, 2026-12-18); this project holds what is still missing.",
  "status": "active",
  "created": "2026-12-18T13:30:23.127Z",
- "updated": "2026-12-19T04:05:59.997Z",
+ "updated": "2026-12-19T04:27:48.735Z",
  "tasks": [
   {
    "id": 1,
@@ -34,7 +34,7 @@
   {
    "id": 6,
    "title": "T6: Check find_asset URLs load inside a render",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 7,
@@ -48,7 +48,7 @@
   "T3 DECISION (Sajib 12-19): CLIP skipped, not added to engine. WHY: weak on anime (2 right/3 partial/1 wrong of 6), +1.8GB, +1 min per render.",
   "T4 (default, no question): detector tested, NOT added to engine. WHY: 6-frame sample only, wrong labels on anime objects (3 false of 6 frames); only person+face boxes looked useful. Later option: YOLOv8n person + yunet face. Sajib can ask for it."
  ],
- "next": "T6 (light): check find_asset URLs load inside a render (small draft render with find_asset image). Then T5 heavy last, then T7 deploy check + ship.",
+ "next": "T6: find_asset (icon + photo) -> render_html with assets[{name,url}] draft -> check the frame shows them. Light first.",
  "last_sha": "7f75aad05e8d46c948cc9d89dfad82608dc91f1f",
  "log": [
   "12-18T15:07 Sajib stopped (limit low). No code in part 2 yet. CLIs: frame_picker VIDEO OUTDIR; sensors VIDEO OUTDIR --picks OUT/picks.json; evidence DIR",
@@ -78,7 +78,8 @@
   "12-19T04:04 auto: run_command 9ffea604: set +e",
   "12-19T04:04 T4 first run 510d3dfd crashed (cv2 no CascadeClassifier); rerun 9ffea604c18947d28c48c0c72cd80e5b with try/except. YOLOv8n weights 6.5MB, install ~41s.",
   "12-19T04:05 auto: commit 7f75aad to dev: T4: GAPS: detector test result (YOLOv8n + yunet), not added",
-  "12-19T04:05 T4 done: GAPS 7f75aad. job 9ffea604."
+  "12-19T04:05 T4 done: GAPS 7f75aad. job 9ffea604.",
+  "12-19T04:27 T6 start. Files: none changed yet."
  ],
  "notes": [
   "Omni/Gemini (A5, T9) is OUT. Do not build or ask again.",
