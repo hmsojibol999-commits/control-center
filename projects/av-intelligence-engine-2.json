@@ -4,7 +4,7 @@
  "goal": "Make the engine understand pictures, audio and video deeply (what, where, when) on GitHub runner CPU, and build videos from a script with exact timing. Part 1 shipped to main (fdab427, 2026-12-18); this project holds what is still missing.",
  "status": "active",
  "created": "2026-12-18T13:30:23.127Z",
- "updated": "2026-12-19T04:31:47.133Z",
+ "updated": "2026-12-19T04:35:19.345Z",
  "tasks": [
   {
    "id": 1,
@@ -85,7 +85,8 @@
   "12-19T04:31 auto: run_command b45c688c: set +e",
   "12-19T04:31 T6: render 1f69d370 failed, HTTP 429 in download() (render_html.py:74, UA 'docuvideo'). Curl test b45c688c running. No code changed.",
   "12-19T04:31 auto: render_html job f87a31d0e567474a874d7c3717265d00 (preview)",
-  "12-19T04:31 T6: curl b45c688c all 200 (UA docuvideo ok). 429 not reproduced; retry render f87a31d0e567474a874d7c3717265d00."
+  "12-19T04:31 T6: curl b45c688c all 200 (UA docuvideo ok). 429 not reproduced; retry render f87a31d0e567474a874d7c3717265d00.",
+  "12-19T04:35 auto: commit 09c47eb to dev: T6: GAPS: find_asset loads in render; one 429 failure, no retry in download()"
  ],
  "notes": [
   "Omni/Gemini (A5, T9) is OUT. Do not build or ask again.",
