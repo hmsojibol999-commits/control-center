@@ -4,7 +4,7 @@
  "goal": "Make the DocuVideo MCP engine (repo video_generator) work on ALL repos of owner hmsojibol999-commits like it works on video_generator: repo_*, run_command, check, ship, project tools. First real target: Syrvexa-Core (private FastAPI/Mongo/Telegram SaaS) - bug fix, polish, new features.",
  "status": "active",
  "created": "2026-12-19T05:28:19.955Z",
- "updated": "2026-12-19T16:24:56.601Z",
+ "updated": "2026-12-19T16:24:59.981Z",
  "tasks": [
   {
    "id": 1,
@@ -163,12 +163,12 @@
   "GitHub dispatch 404 when claude-exec.yml exists only on dev: workflow must be on default branch (main) of that repo. Needs Sajib's yes (Render autodeploys main).",
   "Sajib 12-19: Syrvexa-Core on Render is fully OFF (old). No hosting anywhere. He runs it only via our engine to test, then stops. So main push risk = none from Render; still ask before main.",
   "Sajib 12-19: ORDER CHANGED. First finish control-center setup (skills per repo type, onboard all repos, outside skills check). Then Syrvexa-Core fixes, then other repos one by one. Every checkpoint says ACTIVE REPO.",
-  "Sajib 12-19: onboarding done for all 15 repos (claude-exec.yml on main + dev branch). Registry classified from file names only (not verified). Render OFF, no hosting anywhere."
+  "Sajib 12-19: onboarding done for all 15 repos (claude-exec.yml on main + dev branch). Registry classified from file names only (not verified). Render OFF, no hosting anywhere.",
+  "Sajib 12-19: ship yes. dev 60478cd merged to main as 02a69f7."
  ],
- "next": "ACTIVE REPO: control-center. 1) Sajib yes -> ship dev 60478cd (has 22df3cc) to main. 2) He says 'refresh hoyeche'; project_resume must show ACTIVE REPO on top. 3) Ask re outside skills. 4) THEN Syrvexa-Core: pytest, 47 fixture errors, short-secret test.",
+ "next": "ACTIVE REPO: control-center. 1) Sajib says 'refresh hoyeche'; then project_resume must show ACTIVE REPO on top. 2) Ask re outside skills. 3) THEN Syrvexa-Core: pytest, 47 fixture errors, short-secret test.",
  "last_sha": "60478cd5c7de9b726d6d9979aecb540f057f0dba",
  "log": [
-  "12-19T06:38 Staging idea saved as task; tunnel approach not verified.",
   "12-19T08:15 auto: commit aabe9b5 to dev: Rename repo to control-center: update GH_REPO, URLs, docs",
   "12-19T08:16 Rename done by Sajib; GH_REPO and URLs fixed on dev aabe9b5, check passed.",
   "12-19T08:25 auto: ship dev -> main ec06d2b",
@@ -207,7 +207,8 @@
   "12-19T16:20 22df3cc on control-center dev: registry 15 repos, skills/app+game NOTES.md; check PASS. NovaArena run_command verified. NOT shipped.",
   "12-19T16:23 auto: commit 60478cd to dev: project_resume shows ACTIVE REPO + phase on top (reads registry/repos.json)",
   "12-19T16:23 60478cd dev: activeRepoText in cloudflare/project-tools.ts; check PASS; not shipped",
-  "12-19T16:24 auto: ship dev -> main 02a69f7"
+  "12-19T16:24 auto: ship dev -> main 02a69f7",
+  "12-19T16:24 Shipped 02a69f7 to main (incl. 22df3cc, 60478cd)"
  ],
  "notes": [
   "User Sajib; Bengali/Banglish, dictates; reply in Bengali script, short, phone. 'Continue' or 'Koro' = yes. Ship needs his explicit yes.",
