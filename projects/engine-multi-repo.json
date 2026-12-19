@@ -4,7 +4,7 @@
  "goal": "Make the DocuVideo MCP engine (repo video_generator) work on ALL repos of owner hmsojibol999-commits like it works on video_generator: repo_*, run_command, check, ship, project tools. First real target: Syrvexa-Core (private FastAPI/Mongo/Telegram SaaS) - bug fix, polish, new features.",
  "status": "active",
  "created": "2026-12-19T05:28:19.955Z",
- "updated": "2026-12-19T06:13:19.848Z",
+ "updated": "2026-12-19T06:27:23.815Z",
  "tasks": [
   {
    "id": 1,
@@ -115,13 +115,34 @@
    "id": 22,
    "title": "RULES: repo switch flow + first reply line shows repo and branch",
    "status": "todo"
+  },
+  {
+   "id": 23,
+   "title": "WEAK_POINTS.md: one line - planned architecture before reading skills (think-first, agent-efficiency, mcp-tools)",
+   "status": "todo"
+  },
+  {
+   "id": 24,
+   "title": "Test layer per repo type in registry: web/API = run on runner + Playwright/curl + screenshot; static site/game = Pages preview (ask before public); video = render + analyze_media",
+   "status": "todo"
+  },
+  {
+   "id": 25,
+   "title": "Check Pages URL after rename (was .../video_generator/<name>/) and fix pages.yml/links if broken",
+   "status": "todo"
+  },
+  {
+   "id": 26,
+   "title": "mcp-tools rule: new tools must replace 2+ calls, keep budget.test.ts green",
+   "status": "todo"
   }
  ],
  "decisions": [
   "Sajib said yes (suru korun); project active. repo arg already shipped to main 26d46d8.",
   "Sajib wants to restructure: this repo becomes control-center; video code moves to a new repo. Planning first, he approves, then I update plan and continue.",
   "Sajib 12-19: all state lives in MCP, chat is temporary. Skills: I write project-rule ones, outside ones are shortened and saved in control-center skills/ folders.",
-  "Sajib approved 12-19: names control-center + video-engine, skill layout core/app/game/video. Project active."
+  "Sajib approved 12-19: names control-center + video-engine, skill layout core/app/game/video. Project active.",
+  "Sajib 12-19: skills were read only AFTER first plan (agent-efficiency, think-first, mcp-tools); plan now checked against them. Test layer added per project type."
  ],
  "next": "Sajib renames repo to control-center in GitHub Settings. Then verify deploy, connector URL, CI (first task after rename).",
  "last_sha": "f8539f10b08d33acc5c3a1c47ea784030c38f401",
@@ -134,7 +155,8 @@
   "12-19T05:48 Paused for restructure planning. Syrvexa-Core dev has rename fix 30f179b + CI 9efbeae; CI run shows 142 pass, 47 errors, 1 fail.",
   "12-19T06:02 Limit near end; saved restructure DRAFT in session notes.",
   "12-19T06:12 Saved restructure draft + MCP-only rule; no code changed.",
-  "12-19T06:13 Plan replaced, project active, 10 tasks added."
+  "12-19T06:13 Plan replaced, project active, 10 tasks added.",
+  "12-19T06:27 Added test-layer tasks; skills read late (weak point)."
  ],
  "notes": [
   "User is Sajib; writes Bengali/Banglish; reply in Bengali script, short, mobile screen.",
