@@ -67,6 +67,15 @@ export async function rawFile(env: RepoEnv, path: string, ref: string): Promise<
 
 export const defRef = (env: RepoEnv, ref?: string) => ref || env.GH_REF || "main";
 
+// Optional `repo` argument: another repository of the same owner (same token). Default is the engine repo.
+const REPO_NAME_RE = /^[A-Za-z0-9._-]{1,100}$/;
+export const REPO_ARG = z.string().regex(REPO_NAME_RE).optional().describe("Other repo of the same owner; default this one");
+export function repoEnv(env: RepoEnv, repo?: string): RepoEnv {
+  if (!repo || repo === env.GH_REPO) return env;
+  if (!REPO_NAME_RE.test(repo) || /^\.+$/.test(repo)) throw new Error("Bad repo name.");
+  return { ...env, GH_REPO: repo };
+}
+
 export async function headSha(env: RepoEnv, branch: string): Promise<string> {
   const ref = await ghJson<{ object: { sha: string } }>(env, `/git/ref/heads/${seg(branch)}`);
   return ref.object.sha;
@@ -223,8 +232,9 @@ function pickLines(text: string, grep?: string, tail?: number, head?: number): s
   return `${lines.length} lines in the full log\n${out.join("\n")}`;
 }
 
-export function registerRepoTools(server: McpServer, env: RepoEnv, onEvent?: (text: string) => Promise<void>, afterCommit?: (branch: string) => Promise<string>, readImage?: (apiUrl: string) => Promise<string>): void {
-  const where = `${env.GH_OWNER}/${env.GH_REPO}`;
+export function registerRepoTools(server: McpServer, baseEnv: RepoEnv, onEvent?: (text: string) => Promise<void>, afterCommit?: (branch: string) => Promise<string>, readImage?: (apiUrl: string) => Promise<string>): void {
+  const where = `${baseEnv.GH_OWNER}/${baseEnv.GH_REPO}`;
+  const env = baseEnv; // run_command, command_result stay on the engine repo; other tools shadow env per call
 
   server.registerTool("repo_tree", {
     description: `List files in ${where} (path + size). Filter with path (folder) and glob (e.g. "*.ts", "src/**/*.tsx").`,
@@ -233,9 +243,11 @@ export function registerRepoTools(server: McpServer, env: RepoEnv, onEvent?: (te
       glob: z.string().max(200).optional(),
       ref: z.string().max(200).optional().describe("Branch, tag or sha. Default main."),
       limit: z.number().int().min(1).max(2000).default(400),
+      repo: REPO_ARG,
     },
-  }, async ({ path, glob, ref, limit }) => {
+  }, async ({ path, glob, ref, limit, repo }) => {
     try {
+      const env = repoEnv(baseEnv, repo);
       const data = await ghJson<{ tree: Array<{ path: string; type: string; size?: number }>; truncated: boolean }>(
         env, `/git/trees/${encodeURIComponent(defRef(env, ref))}?recursive=1`);
       const keep = pathFilter(path, glob);
@@ -255,9 +267,11 @@ export function registerRepoTools(server: McpServer, env: RepoEnv, onEvent?: (te
       })).min(1).max(10),
       ref: z.string().max(200).optional(),
       numbers: z.boolean().default(false),
+      repo: REPO_ARG,
     },
-  }, async ({ files, ref, numbers }) => {
+  }, async ({ files, ref, numbers, repo }) => {
     try {
+      const env = repoEnv(baseEnv, repo);
       const r = defRef(env, ref);
       const texts = await Promise.all(files.map(async (f) => {
         try {
@@ -288,9 +302,11 @@ export function registerRepoTools(server: McpServer, env: RepoEnv, onEvent?: (te
       max_results: z.number().int().min(1).max(300).default(60),
       ref: z.string().max(200).optional(),
       files_only: z.boolean().default(false).describe("Only list matching file paths"),
+      repo: REPO_ARG,
     },
-  }, async ({ pattern, fixed, ignore_case, path, glob, context, max_results, ref, files_only }) => {
+  }, async ({ pattern, fixed, ignore_case, path, glob, context, max_results, ref, files_only, repo }) => {
     try {
+      const env = repoEnv(baseEnv, repo);
       const re = new RegExp(fixed ? escapeRe(pattern) : pattern, ignore_case ? "i" : "");
       const keep = pathFilter(path, glob);
       const dec = new TextDecoder();
@@ -335,17 +351,20 @@ export function registerRepoTools(server: McpServer, env: RepoEnv, onEvent?: (te
         executable: z.boolean().optional(),
       })).min(1).max(40),
       check: z.boolean().optional().describe("true = also run check after committing"),
+      repo: REPO_ARG,
     },
-  }, async ({ message, branch, create_branch_from, changes, check }) => {
+  }, async ({ message, branch, create_branch_from, changes, check, repo }) => {
     try {
+      const env = repoEnv(baseEnv, repo);
       const b = shortBranch(branch || WORK_BRANCH);
       assertWritable(b, defRef(env));
       let parent: string;
       try {
         parent = await headSha(env, b);
       } catch (error) {
-        if (!create_branch_from) throw error;
-        parent = await resolveSha(env, create_branch_from);
+        const from = create_branch_from ?? (repo ? defRef(env) : undefined);
+        if (!from) throw error;
+        parent = await resolveSha(env, from);
         await ghJson(env, "/git/refs", { method: "POST", body: JSON.stringify({ ref: `refs/heads/${b}`, sha: parent }) });
       }
       const baseTree = (await ghJson<{ tree: { sha: string } }>(env, `/git/commits/${parent}`)).tree.sha;
@@ -399,7 +418,7 @@ export function registerRepoTools(server: McpServer, env: RepoEnv, onEvent?: (te
       }
       await onEvent?.(`commit ${commit.sha.slice(0, 7)} to ${b}: ${message.slice(0, 80)}`);
       let verdict = "";
-      if (check && afterCommit) {
+      if (check && afterCommit && !repo) {
         try { verdict = `\n--- check ---\n${await afterCommit(b)}`; }
         catch (error) { verdict = `\n--- check could not run: ${error instanceof Error ? error.message : error}`; }
       }
@@ -424,9 +443,11 @@ export function registerRepoTools(server: McpServer, env: RepoEnv, onEvent?: (te
       branch: z.string().max(200).optional(),
       patch: z.boolean().default(true).describe("Include patch text for show/diff"),
       max_patch_chars: z.number().int().min(0).max(50_000).default(12_000),
+      repo: REPO_ARG,
     },
   }, async (a) => {
     try {
+      const env = repoEnv(baseEnv, a.repo);
       const main = defRef(env);
       switch (a.action) {
         case "branches": {
@@ -581,9 +602,11 @@ export function registerRepoTools(server: McpServer, env: RepoEnv, onEvent?: (te
       rerun: z.boolean().default(false),
       cancel: z.boolean().default(false),
       n: z.number().int().min(1).max(30).default(10),
+      repo: REPO_ARG,
     },
-  }, async ({ run, lines, rerun, cancel, n }) => {
+  }, async ({ run, lines, rerun, cancel, n, repo }) => {
     try {
+      const env = repoEnv(baseEnv, repo);
       if (!run) {
         const data = await ghJson<{ workflow_runs: Run[] }>(env, `/actions/runs?per_page=${n}`);
         return ok(data.workflow_runs.map((r) =>

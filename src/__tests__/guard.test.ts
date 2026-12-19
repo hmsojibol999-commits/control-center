@@ -19,4 +19,6 @@ test("only a successful CI job allows ship", () => {
   assert.equal(ciPassed([run("Run command", "success")]), false);
   assert.equal(ciPassed([run(CI_CHECK, "skipped")]), false);
   assert.equal(ciPassed([]), false);
+  assert.equal(ciPassed([run("Python tests", "success")], "Python tests"), true);
+  assert.equal(ciPassed([run("Python tests", "success")]), false);
 });
