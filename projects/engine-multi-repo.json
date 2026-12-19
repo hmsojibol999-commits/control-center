@@ -4,7 +4,7 @@
  "goal": "Make the DocuVideo MCP engine (repo video_generator) work on ALL repos of owner hmsojibol999-commits like it works on video_generator: repo_*, run_command, check, ship, project tools. First real target: Syrvexa-Core (private FastAPI/Mongo/Telegram SaaS) - bug fix, polish, new features.",
  "status": "active",
  "created": "2026-12-19T05:28:19.955Z",
- "updated": "2026-12-19T16:20:29.961Z",
+ "updated": "2026-12-19T16:23:05.353Z",
  "tasks": [
   {
    "id": 1,
@@ -168,7 +168,6 @@
  "next": "ACTIVE REPO: control-center (setup, NOT Syrvexa-Core yet). 1) Ask Sajib yes: ship dev 22df3cc -> main. 2) Build: project_resume shows ACTIVE REPO on top (read registry/repos.json 'active'). 3) Ask re outside skills. 4) THEN Syrvexa-Core: pytest, 47 fixture errors, 1 short-secret test.",
  "last_sha": "22df3ccfd1d7f468a7b3390be622d46e8dd88701",
  "log": [
-  "12-19T06:12 Saved restructure draft + MCP-only rule; no code changed.",
   "12-19T06:13 Plan replaced, project active, 10 tasks added.",
   "12-19T06:27 Added test-layer tasks; skills read late (weak point).",
   "12-19T06:38 Staging idea saved as task; tunnel approach not verified.",
@@ -207,7 +206,8 @@
   "12-19T16:16 auto: gh_commit 3de429e to Syrvexa-Movie-series-Downloader-Bot@main: ci: add claude-exec.yml (run_command workflow)",
   "12-19T16:17 auto: gh_commit 22df3cc to control-center@dev: registry: classify all 15 repos, active repo pointer; skills/app and skills/game",
   "12-19T16:18 auto: run_command f7203e89: set -e; ls; ls .github/workflows; python scripts/verify_project.py | tail -n 15",
-  "12-19T16:20 22df3cc on control-center dev: registry 15 repos, skills/app+game NOTES.md; check PASS. NovaArena run_command verified. NOT shipped."
+  "12-19T16:20 22df3cc on control-center dev: registry 15 repos, skills/app+game NOTES.md; check PASS. NovaArena run_command verified. NOT shipped.",
+  "12-19T16:23 auto: commit 60478cd to dev: project_resume shows ACTIVE REPO + phase on top (reads registry/repos.json)"
  ],
  "notes": [
   "User Sajib; Bengali/Banglish, dictates; reply in Bengali script, short, phone. 'Continue' or 'Koro' = yes. Ship needs his explicit yes.",
