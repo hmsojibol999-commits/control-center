@@ -3,7 +3,7 @@
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { ciPassed, shortBranch } from "../src/guard.js";
-import { ok, fail, gh, ghJson, rawFile, resolveSha, defRef, EXEC_WORKFLOW, findExecRun, type RepoEnv } from "./repo-tools.js";
+import { ok, fail, gh, ghJson, rawFile, resolveSha, defRef, repoEnv, REPO_ARG, EXEC_WORKFLOW, findExecRun, type RepoEnv } from "./repo-tools.js";
 
 const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 const SKIP = new Set(["if", "for", "while", "switch", "catch", "return", "function", "else", "do", "try", "with", "await", "super"]);
@@ -89,16 +89,18 @@ export async function runCheck(env: RepoEnv, ref: string, steps: string[], waitS
   return JSON.stringify({ job_id: jobId, status: "running", hint: "call command_result with this job_id in about 30 s" });
 }
 
-export function registerDevTools(server: McpServer, env: RepoEnv, onEvent?: (text: string) => Promise<void>): void {
+export function registerDevTools(server: McpServer, baseEnv: RepoEnv, onEvent?: (text: string) => Promise<void>): void {
   server.registerTool("repo_outline", {
     description:
       "Cheap file overview: line numbers of functions, classes, types, exports, tool names, markdown headings. Use before repo_read.",
     inputSchema: {
       paths: z.array(z.string().min(1).max(300)).min(1).max(10),
+      repo: REPO_ARG,
       ref: z.string().max(200).optional(),
     },
-  }, async ({ paths, ref }) => {
+  }, async ({ paths, ref, repo }) => {
     try {
+      const env = repoEnv(baseEnv, repo);
       const r = defRef(env, ref);
       const parts = await Promise.all(paths.map(async (p) => {
         try { return outline(p, await rawFile(env, p, r)); } catch (e) { return `=== ${p}\n(error: ${e instanceof Error ? e.message : e})`; }
@@ -116,7 +118,7 @@ export function registerDevTools(server: McpServer, env: RepoEnv, onEvent?: (tex
       wait_seconds: z.number().int().min(0).max(120).default(60),
     },
   }, async ({ ref, steps, wait_seconds }) => {
-    try { return ok(await runCheck(env, ref, steps, wait_seconds)); } catch (e) { return fail(e); }
+    try { return ok(await runCheck(baseEnv, ref, steps, wait_seconds)); } catch (e) { return fail(e); }
   });
 
   server.registerTool("ship", {
@@ -126,9 +128,12 @@ export function registerDevTools(server: McpServer, env: RepoEnv, onEvent?: (tex
       head: z.string().max(200).default("dev"),
       base: z.string().max(200).optional(),
       require_ci: z.boolean().default(true),
+      repo: REPO_ARG,
+      ci_check: z.string().max(100).optional().describe("CI job name; default this repo's"),
     },
-  }, async ({ head, base, require_ci }) => {
+  }, async ({ head, base, require_ci, repo, ci_check }) => {
     try {
+      const env = repoEnv(baseEnv, repo);
       const target = shortBranch(base || defRef(env));
       const live = target === defRef(env);
       const sha = await resolveSha(env, head);
@@ -141,7 +146,7 @@ export function registerDevTools(server: McpServer, env: RepoEnv, onEvent?: (tex
         if (pending.length) return ok(`CI still running on ${head}: ${pending.map((r) => r.name).join(", ")}. Try again in ~1 min. Nothing merged.`);
         const bad = runs.filter((r) => !["success", "skipped", "neutral"].includes(r.conclusion ?? ""));
         if (bad.length) return fail(`CI failed on ${head}: ${bad.map((r) => `${r.name}=${r.conclusion}`).join(", ")}. Nothing merged. Run check for details.`);
-        if (!ciPassed(runs)) return fail(`The CI job has not passed on ${head} (${sha.slice(0, 7)}). Nothing merged.`);
+        if (!ciPassed(runs, ci_check)) return fail(`The CI job has not passed on ${head} (${sha.slice(0, 7)}). Nothing merged.`);
       }
       const res = await gh(env, "/merges", {
         method: "POST",
@@ -150,7 +155,7 @@ export function registerDevTools(server: McpServer, env: RepoEnv, onEvent?: (tex
       if (res.status === 204) return ok(`Nothing to merge: ${target} already contains ${head}.`);
       const m = (await res.json()) as { sha: string };
       await onEvent?.(`ship ${head} -> ${target} ${m.sha.slice(0, 7)}`);
-      return ok(`Merged ${head} into ${target}: ${m.sha.slice(0, 7)}${target === defRef(env) ? ". Cloudflare will deploy it; refresh the connector if tools changed." : ""}`);
+      return ok(`Merged ${head} into ${target}: ${m.sha.slice(0, 7)}${target === defRef(env) && !repo ? ". Cloudflare will deploy it; refresh the connector if tools changed." : ""}`);
     } catch (e) { return fail(e); }
   });
 }

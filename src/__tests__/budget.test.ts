@@ -30,7 +30,8 @@ function toolTextSize(): number {
 // 19_500 since 2026-12-13: room for the screenshot and find_asset tools.
 // 20_000 since 2026-12-14: the edit_media tool (video-editor-engine), already shortened; its usage lives in skill:video-editing.
 // 20_400 since 2026-12-17: the read-only gh_releases tool (Sajib asked), already shortened; usage is in cloudflare/release-tool.ts.
-const TOOL_TEXT_BUDGET = 20_400;
+// 20_800 since 2026-12-19: optional repo arg on repo_*, actions and ship, so one connector works on every repo of the owner (Sajib asked).
+const TOOL_TEXT_BUDGET = 20_800;
 // 3_700 since 2026-12-13: the first-steps rule that points new agents to RULES.md.
 // 3_900 since 2026-12-13: the analyze_media-before-delivery rule (audio-video-analysis task 9).
 const INSTRUCTIONS_BUDGET = 3_900;
