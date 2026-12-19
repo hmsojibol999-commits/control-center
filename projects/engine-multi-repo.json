@@ -4,7 +4,7 @@
  "goal": "Make the DocuVideo MCP engine (repo video_generator) work on ALL repos of owner hmsojibol999-commits like it works on video_generator: repo_*, run_command, check, ship, project tools. First real target: Syrvexa-Core (private FastAPI/Mongo/Telegram SaaS) - bug fix, polish, new features.",
  "status": "active",
  "created": "2026-12-19T05:28:19.955Z",
- "updated": "2026-12-19T18:32:15.702Z",
+ "updated": "2026-12-19T18:32:56.260Z",
  "tasks": [
   {
    "id": 1,
@@ -202,7 +202,6 @@
  "next": "Ask Sajib yes for: video-engine public/private, and the move list. Then: create repo, copy files (not delete), add VIDEO_REPO env to Worker dispatch, run a render test on video-engine, only then delete from control-center. TRAP: Worker token may not cover the new repo; ghcr image and Pages links.",
  "last_sha": "b0da50f4a90b6f3639b7d12cceca63c1bc012d01",
  "log": [
-  "12-19T17:58 auto: commit 685a2e7 to dev: skills/app/backend-api.md: researched FastAPI skill (async, webhooks, OWASP API,",
   "12-19T17:59 685a2e7 dev: skills/app/backend-api.md written after 4 searches + webhooks.py read; check PASS; not shipped; not run live",
   "12-19T18:00 auto: commit a003482 to dev: skills/app/database-mongo.md: researched Mongo/Motor skill (atomic writes, upser",
   "12-19T18:01 a003482 dev: skills/app/database-mongo.md after 2 searches + database.py read; check PASS; not shipped; not run live",
@@ -241,7 +240,8 @@
   "12-19T18:27 task 20 inventory; waiting Sajib yes",
   "12-19T18:31 auto: run_command 5db3c4ba: echo \"== cloudflare imports of ../src or scripts ==\"; grep -nE \"from ['\\\"]\\.\\./(src|scripts|examples",
   "12-19T18:31 auto: run_command 8e0cc8c2: cat > /tmp/g.mjs <<'EOF'",
-  "12-19T18:32 auto: run_command a543b50c: echo \"== tests referencing non-src paths ==\"; grep -nE \"scripts/|examples/|presets|docker/|third_par"
+  "12-19T18:32 auto: run_command a543b50c: echo \"== tests referencing non-src paths ==\"; grep -nE \"scripts/|examples/|presets|docker/|third_par",
+  "12-19T18:32 auto: run_command 4ddc6e19: STAY=\"analyze-flow analyze-timeline compare edit-flow gateway guard job-guard release-view run-times"
  ],
  "notes": [
   "User Sajib; Bengali/Banglish, dictates; reply in Bengali script, short, phone. 'Continue' or 'Koro' = yes. Ship needs his explicit yes.",
