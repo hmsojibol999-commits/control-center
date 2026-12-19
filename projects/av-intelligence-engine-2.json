@@ -4,7 +4,7 @@
  "goal": "Make the engine understand pictures, audio and video deeply (what, where, when) on GitHub runner CPU, and build videos from a script with exact timing. Part 1 shipped to main (fdab427, 2026-12-18); this project holds what is still missing.",
  "status": "active",
  "created": "2026-12-18T13:30:23.127Z",
- "updated": "2026-12-19T04:04:24.642Z",
+ "updated": "2026-12-19T04:05:52.021Z",
  "tasks": [
   {
    "id": 1,
@@ -75,7 +75,8 @@
   "12-19T04:02 auto: run_command 510d3dfd: set +e",
   "12-19T04:03 T4 test job 510d3dfdb4244284869befaa139e3c10 (no engine code touched)",
   "12-19T04:04 auto: run_command 9ffea604: set +e",
-  "12-19T04:04 T4 first run 510d3dfd crashed (cv2 no CascadeClassifier); rerun 9ffea604c18947d28c48c0c72cd80e5b with try/except. YOLOv8n weights 6.5MB, install ~41s."
+  "12-19T04:04 T4 first run 510d3dfd crashed (cv2 no CascadeClassifier); rerun 9ffea604c18947d28c48c0c72cd80e5b with try/except. YOLOv8n weights 6.5MB, install ~41s.",
+  "12-19T04:05 auto: commit 7f75aad to dev: T4: GAPS: detector test result (YOLOv8n + yunet), not added"
  ],
  "notes": [
   "Omni/Gemini (A5, T9) is OUT. Do not build or ask again.",
