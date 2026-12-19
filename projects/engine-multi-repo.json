@@ -4,12 +4,12 @@
  "goal": "Make the DocuVideo MCP engine (repo video_generator) work on ALL repos of owner hmsojibol999-commits like it works on video_generator: repo_*, run_command, check, ship, project tools. First real target: Syrvexa-Core (private FastAPI/Mongo/Telegram SaaS) - bug fix, polish, new features.",
  "status": "active",
  "created": "2026-12-19T05:28:19.955Z",
- "updated": "2026-12-19T05:28:32.703Z",
+ "updated": "2026-12-19T05:28:41.265Z",
  "tasks": [
   {
    "id": 1,
    "title": "Verify repo arg on Syrvexa-Core: create dev, read, commit",
-   "status": "doing"
+   "status": "blocked"
   },
   {
    "id": 2,
@@ -55,9 +55,11 @@
  "decisions": [
   "Sajib said yes (suru korun); project active. repo arg already shipped to main 26d46d8."
  ],
- "next": "Task 1: check whether repo_git/repo_commit now accept repo (connector refresh may be needed); create dev in Syrvexa-Core.",
+ "next": "After Sajib refreshes the connector: repo_git create_branch dev in Syrvexa-Core with repo arg, then tasks 2-3.",
  "last_sha": "f8539f10b08d33acc5c3a1c47ea784030c38f401",
- "log": [],
+ "log": [
+  "12-19T05:28 Tool schemas in this chat still old (no repo arg); connector refresh needed."
+ ],
  "notes": [
   "User is Sajib; writes Bengali/Banglish; reply in Bengali script, short, mobile screen.",
   "User wants all repos controllable like video_generator (read, commit, test, ship).",
@@ -65,8 +67,9 @@
   "Syrvexa-Core: private, Render autoDeploy on main, so never push main directly.",
   "Syrvexa-Core needs bug fix, polish, new features; first bug fix: _init_.py names and ragistry.py.",
   "Update checkpoint after each chunk of work (his request).",
-  "No dev branch or CI existed in Syrvexa-Core at start (found 2026-12-19)."
+  "No dev branch or CI existed in Syrvexa-Core at start (found 2026-12-19).",
+  "New tool schemas need connector refresh (Settings > Connectors) and a new chat."
  ],
  "plan": "WHAT: one connector, every repo of the owner, same powers as video_generator.\nWHY: Sajib wants to build and fix all his repos (first Syrvexa-Core) from the phone with dev -> tests -> ship to main.\n\nDONE already (shipped to main 26d46d8): optional `repo` arg on repo_tree/read/search/commit/git/outline, actions, ship (+ci_check). repo_commit auto-creates dev from main on other repos.\n\nHOW (next):\n1. Verify the new repo arg on Syrvexa-Core (create dev, read, commit).\n2. Test whether workflow_dispatch works on a non-default branch (dev) so no main edit is needed for workflow files. If not, commit the workflow files to main once per repo.\n3. Add .github/workflows/claude-exec.yml + ci.yml (pytest) to Syrvexa-Core.\n4. Engine: add `repo` arg to run_command, command_result, check (dispatch that repo's own claude-exec.yml; check picks steps by stack: node vs python). Keep tool text under budget.\n5. Engine: make project tools repo-aware or note the repo in goal/session notes. Update RULES.md 3a and CAPABILITIES.md only after real tests.\n6. Then Syrvexa-Core project: fix _init_.py -> __init__.py (events, jobs, payments, payments/providers, providers) and ragistry.py -> registry.py; run pytest; then polish and features.\nRules: work on dev, check before ship, ship only with passing CI, never push main directly. Commit each step at once.",
- "report": "Done: repo arg on 8 tools, typecheck/build/test pass, CI pass, shipped main 26d46d8. Left: tasks 1-9. Verified: typecheck, build, unit tests on dev. Not verified: repo arg on a real other repo (needs Cloudflare deploy + connector refresh)."
+ "report": "Done: repo arg on 8 tools, typecheck/build/test pass, CI pass, shipped main 26d46d8. Blocked: task 1 until connector refresh (this chat still sees old schemas, no repo field). Left: tasks 2-9. Not verified: repo arg on a real other repo."
 }
