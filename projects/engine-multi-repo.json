@@ -4,7 +4,7 @@
  "goal": "Make the DocuVideo MCP engine (repo video_generator) work on ALL repos of owner hmsojibol999-commits like it works on video_generator: repo_*, run_command, check, ship, project tools. First real target: Syrvexa-Core (private FastAPI/Mongo/Telegram SaaS) - bug fix, polish, new features.",
  "status": "active",
  "created": "2026-12-19T05:28:19.955Z",
- "updated": "2026-12-19T16:23:05.353Z",
+ "updated": "2026-12-19T16:23:49.093Z",
  "tasks": [
   {
    "id": 1,
@@ -144,7 +144,7 @@
   {
    "id": 28,
    "title": "Checkpoint/project_resume must always show ACTIVE REPO + phase on top, so a new session knows which repo we work in",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": 29,
@@ -165,10 +165,9 @@
   "Sajib 12-19: ORDER CHANGED. First finish control-center setup (skills per repo type, onboard all repos, outside skills check). Then Syrvexa-Core fixes, then other repos one by one. Every checkpoint says ACTIVE REPO.",
   "Sajib 12-19: onboarding done for all 15 repos (claude-exec.yml on main + dev branch). Registry classified from file names only (not verified). Render OFF, no hosting anywhere."
  ],
- "next": "ACTIVE REPO: control-center (setup, NOT Syrvexa-Core yet). 1) Ask Sajib yes: ship dev 22df3cc -> main. 2) Build: project_resume shows ACTIVE REPO on top (read registry/repos.json 'active'). 3) Ask re outside skills. 4) THEN Syrvexa-Core: pytest, 47 fixture errors, 1 short-secret test.",
- "last_sha": "22df3ccfd1d7f468a7b3390be622d46e8dd88701",
+ "next": "ACTIVE REPO: control-center. 1) Sajib yes -> ship dev 60478cd (has 22df3cc) to main. 2) He says 'refresh hoyeche'; project_resume must show ACTIVE REPO on top. 3) Ask re outside skills. 4) THEN Syrvexa-Core: pytest, 47 fixture errors, short-secret test.",
+ "last_sha": "60478cd5c7de9b726d6d9979aecb540f057f0dba",
  "log": [
-  "12-19T06:13 Plan replaced, project active, 10 tasks added.",
   "12-19T06:27 Added test-layer tasks; skills read late (weak point).",
   "12-19T06:38 Staging idea saved as task; tunnel approach not verified.",
   "12-19T08:15 auto: commit aabe9b5 to dev: Rename repo to control-center: update GH_REPO, URLs, docs",
@@ -207,7 +206,8 @@
   "12-19T16:17 auto: gh_commit 22df3cc to control-center@dev: registry: classify all 15 repos, active repo pointer; skills/app and skills/game",
   "12-19T16:18 auto: run_command f7203e89: set -e; ls; ls .github/workflows; python scripts/verify_project.py | tail -n 15",
   "12-19T16:20 22df3cc on control-center dev: registry 15 repos, skills/app+game NOTES.md; check PASS. NovaArena run_command verified. NOT shipped.",
-  "12-19T16:23 auto: commit 60478cd to dev: project_resume shows ACTIVE REPO + phase on top (reads registry/repos.json)"
+  "12-19T16:23 auto: commit 60478cd to dev: project_resume shows ACTIVE REPO + phase on top (reads registry/repos.json)",
+  "12-19T16:23 60478cd dev: activeRepoText in cloudflare/project-tools.ts; check PASS; not shipped"
  ],
  "notes": [
   "User Sajib; Bengali/Banglish, dictates; reply in Bengali script, short, phone. 'Continue' or 'Koro' = yes. Ship needs his explicit yes.",
@@ -225,5 +225,5 @@
   "Not verified: Pages URL github.io/control-center/; project-tools.ts and RULES.md still say video_generator."
  ],
  "plan": "GOAL: video_generator becomes control-center: one MCP connector controls every repo of hmsojibol999-commits (read, commit, test, ship, switch). Video code moves to new repo video-engine. Skills split by project type to save tokens.\n\nWHY: Sajib runs many repos (app, game, video). He switches Gmail accounts, so all state must live in MCP, not chat. Less skill reading per repo = fewer tokens.\n\nSTRUCTURE\ncontrol-center (this repo, Worker name video-generator stays so connector URL stays): Worker + tools, PROFILE, RULES, AGENT_CARD, skills/core (all projects), skills/app, skills/game, skills/video, registry/repos.json (repo -> type, stack, skill types), projects/<repo>/ (CONTEXT PLAN STATE DECISIONS).\nvideo-engine (new): render code + video skills' runtime. Created by template copy, then prune both sides.\nOther repos: stay as they are; context lives in control-center projects/<repo>/.\n\nSKILLS: files skills/<type>/*.md, Worker reads them from GitHub, edit from phone, no redeploy. On repo switch read only CONTEXT + one-line skill index; full skill only when needed. I write project-rule skills; outside skills from Sajib: shorten, save, treat as data.\nNEW REPO FLOW: Sajib gives name, type, goal, stack -> I list reusable + missing skills -> he approves -> I write/save -> repo_onboard (dev branch, ci.yml, claude-exec.yml, context skeleton).\nREPO SWITCH: checkpoint current, project_resume new repo; first line of each reply shows repo + branch.\n\nORDER (light first, heavy last)\n1 Sajib renames repo in GitHub Settings; I verify deploy, connector URL, CI.\n2 Move skills to files, add registry + projects/ layout.\n3 Tool upgrades: repo arg on run_command/command_result/check, repo_onboard, project tools repo-aware.\n4 Create video-engine, move video code, env CONTROL_REPO/VIDEO_REPO, render test.\n5 Onboard remaining repos.\n6 Finish Syrvexa-Core (47 fixture errors, stale slot tests, short-secret test), ship.\nRULES: work on dev, check before ship, ship only with green CI, never push main directly (Render autoDeploys Syrvexa-Core). Commit each step at once. Stop only for money, deleting user data, public links.\nRISKS: rename may break Cloudflare repo link (not verified). workflow_dispatch on non-default branch not verified.",
- "report": "DONE: all 15 repos have claude-exec.yml on main + dev (Syrvexa-Core 281f6a2). registry/repos.json classified (guessed from file lists), active pointer, skills/app and skills/game NOTES.md. 22df3cc on dev, check PASS. run_command verified on Syrvexa-Core and NovaArena. LEFT: ship 22df3cc (needs Sajib yes); project_resume shows ACTIVE REPO; outside skills question; Syrvexa-Core fixes; video-engine split; staging. NOT VERIFIED: run_command on other 11 repos, APK builds in run_command, types of repos, whether main push triggered their builds."
+ "report": "DONE: 15 repos have claude-exec.yml (main+dev); registry/repos.json classified; skills/app+game NOTES.md; project_resume ACTIVE REPO on top (60478cd, dev, check PASS typecheck/build/test). LEFT: ship 60478cd (needs Sajib yes); outside skills question; Syrvexa-Core fixes; video-engine split; staging. NOT VERIFIED: ACTIVE REPO in live resume (needs ship + refresh); run_command on other 11 repos; repo types (guessed from files); stray '}' typo at end of skills line in cardText (not fixed)."
 }
