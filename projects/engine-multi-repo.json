@@ -4,7 +4,7 @@
  "goal": "Make the DocuVideo MCP engine (repo video_generator) work on ALL repos of owner hmsojibol999-commits like it works on video_generator: repo_*, run_command, check, ship, project tools. First real target: Syrvexa-Core (private FastAPI/Mongo/Telegram SaaS) - bug fix, polish, new features.",
  "status": "active",
  "created": "2026-12-19T05:28:19.955Z",
- "updated": "2026-12-19T17:58:10.594Z",
+ "updated": "2026-12-19T17:58:59.518Z",
  "tasks": [
   {
    "id": 1,
@@ -195,7 +195,6 @@
  "next": "ACTIVE REPO: control-center (dev). T30-T34 one skill per chunk: read skills/app/NOTES.md + think-first, web_search 5+ sources, read Syrvexa-Core code for real traps, write skills/app/<name>.md (sources+traps), repo_commit check:true, checkpoint.",
  "last_sha": "60478cd5c7de9b726d6d9979aecb540f057f0dba",
  "log": [
-  "12-19T08:15 auto: commit aabe9b5 to dev: Rename repo to control-center: update GH_REPO, URLs, docs",
   "12-19T08:16 Rename done by Sajib; GH_REPO and URLs fixed on dev aabe9b5, check passed.",
   "12-19T08:25 auto: ship dev -> main ec06d2b",
   "12-19T08:26 Shipped aabe9b5 to main as ec06d2b (rename fix).",
@@ -234,7 +233,8 @@
   "12-19T16:23 auto: commit 60478cd to dev: project_resume shows ACTIVE REPO + phase on top (reads registry/repos.json)",
   "12-19T16:23 60478cd dev: activeRepoText in cloudflare/project-tools.ts; check PASS; not shipped",
   "12-19T16:24 auto: ship dev -> main 02a69f7",
-  "12-19T16:24 Shipped 02a69f7 to main (incl. 22df3cc, 60478cd)"
+  "12-19T16:24 Shipped 02a69f7 to main (incl. 22df3cc, 60478cd)",
+  "12-19T17:58 auto: commit 685a2e7 to dev: skills/app/backend-api.md: researched FastAPI skill (async, webhooks, OWASP API,"
  ],
  "notes": [
   "User Sajib; Bengali/Banglish, dictates; reply in Bengali script, short, phone. 'Continue' or 'Koro' = yes. Ship needs his explicit yes.",
