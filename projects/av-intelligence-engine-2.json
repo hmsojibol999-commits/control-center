@@ -4,7 +4,7 @@
  "goal": "Make the engine understand pictures, audio and video deeply (what, where, when) on GitHub runner CPU, and build videos from a script with exact timing. Part 1 shipped to main (fdab427, 2026-12-18); this project holds what is still missing.",
  "status": "active",
  "created": "2026-12-18T13:30:23.127Z",
- "updated": "2026-12-19T04:05:52.021Z",
+ "updated": "2026-12-19T04:05:59.997Z",
  "tasks": [
   {
    "id": 1,
@@ -24,7 +24,7 @@
   {
    "id": 4,
    "title": "T4: Test small CPU object/face detector on runner; add only if measured OK",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 5,
@@ -45,10 +45,11 @@
  "decisions": [
   "T2: add timeline.json to html-video artifact + release asset (Sajib yes 12-18). WHY: manifest_check needs it for word anchors.",
   "T3: CLIP ViT-B/32 fits runner (4 CPU/15GB). Use as ranking vs query text, not fixed-label classifier. Do not add to engine without Sajib ok on 1.8GB cache / extra install time.",
-  "T3 DECISION (Sajib 12-19): CLIP skipped, not added to engine. WHY: weak on anime (2 right/3 partial/1 wrong of 6), +1.8GB, +1 min per render."
+  "T3 DECISION (Sajib 12-19): CLIP skipped, not added to engine. WHY: weak on anime (2 right/3 partial/1 wrong of 6), +1.8GB, +1 min per render.",
+  "T4 (default, no question): detector tested, NOT added to engine. WHY: 6-frame sample only, wrong labels on anime objects (3 false of 6 frames); only person+face boxes looked useful. Later option: YOLOv8n person + yunet face. Sajib can ask for it."
  ],
- "next": "T4: read run_command 9ffea604c18947d28c48c0c72cd80e5b (rerun; first job 510d3dfd crashed at cv2.CascadeClassifier missing, no result). Tile order by time: 03,12,21,30,38,45. Then decide add/skip.",
- "last_sha": "936c9adfa764ca6e9385a5b156838ab6424a94f8",
+ "next": "T6 (light): check find_asset URLs load inside a render (small draft render with find_asset image). Then T5 heavy last, then T7 deploy check + ship.",
+ "last_sha": "7f75aad05e8d46c948cc9d89dfad82608dc91f1f",
  "log": [
   "12-18T15:07 Sajib stopped (limit low). No code in part 2 yet. CLIs: frame_picker VIDEO OUTDIR; sensors VIDEO OUTDIR --picks OUT/picks.json; evidence DIR",
   "12-18T15:11 auto: run_command 13b0eb6a: set -e",
@@ -76,7 +77,8 @@
   "12-19T04:03 T4 test job 510d3dfdb4244284869befaa139e3c10 (no engine code touched)",
   "12-19T04:04 auto: run_command 9ffea604: set +e",
   "12-19T04:04 T4 first run 510d3dfd crashed (cv2 no CascadeClassifier); rerun 9ffea604c18947d28c48c0c72cd80e5b with try/except. YOLOv8n weights 6.5MB, install ~41s.",
-  "12-19T04:05 auto: commit 7f75aad to dev: T4: GAPS: detector test result (YOLOv8n + yunet), not added"
+  "12-19T04:05 auto: commit 7f75aad to dev: T4: GAPS: detector test result (YOLOv8n + yunet), not added",
+  "12-19T04:05 T4 done: GAPS 7f75aad. job 9ffea604."
  ],
  "notes": [
   "Omni/Gemini (A5, T9) is OUT. Do not build or ask again.",
@@ -91,5 +93,5 @@
   "T3 DONE: CLIP skipped by Sajib 12-19. Do not add it."
  ],
  "plan": "WHY: Part 1 (project av-intelligence-engine) shipped evidence.py, manifest_check.py, frame_picker.py, sensors.py, skill timing-pass. All only unit-tested. Real understanding is not there yet: no CLIP, no object detector, no run on a real long video. Sajib said: leave out Omni/Gemini (A5/T9).\n\nHOW (order: light first, heavy last):\n1. Real test: run frame_picker, sensors, manifest_check on a real render/video via run_command (BIGGEST risk: only unit-tested so far). Record results in CAPABILITIES A19.\n2. timeline.json: make a tool/path so manifest_check can read it after a render (see GAPS.md line about report.txt fallback).\n3. CLIP text-image match on CPU: test a small model download on the runner (size, speed). Only add if it fits runner (4 CPU, 16GB).\n4. Small object/face detector on CPU: same test. Add only if measured OK.\n5. footage_query test with more scenes and odd topics (heavy, last).\n6. Check find_asset URLs load inside a render.\n7. Confirm Cloudflare deploy of fdab427 finished; update CAPABILITIES + GAPS; check; CI; ship.\nNo code until Sajib says yes. Work on dev.",
- "report": "T1, T2 DONE. T3 tested, not built. CLIP fits the runner: 0.1 s/image, model load 8s. Accuracy on 6 anime frames with a generic label list: 2 right, 3 partial, 1 wrong (my eyeball check, small sample). Not verified: other clip types, long video batch, real footage_query ranking. Left: T3 decision, T4, T5, T6, T7."
+ "report": "T1, T2, T3, T4 done. T3 CLIP skipped by Sajib. T4: YOLOv8n person 2 right, 1 person missed, 3 wrong object labels on anime; yunet faces 2 of 3 anime faces. Not added, noted in GAPS 7f75aad. Not verified: other videos, real-photo footage, anime cascade (OpenCV 5.1 lacks it). Left: T5, T6, T7."
 }
