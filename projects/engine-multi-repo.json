@@ -4,7 +4,7 @@
  "goal": "Make the DocuVideo MCP engine (repo video_generator) work on ALL repos of owner hmsojibol999-commits like it works on video_generator: repo_*, run_command, check, ship, project tools. First real target: Syrvexa-Core (private FastAPI/Mongo/Telegram SaaS) - bug fix, polish, new features.",
  "status": "active",
  "created": "2026-12-19T05:28:19.955Z",
- "updated": "2026-12-19T08:26:04.415Z",
+ "updated": "2026-12-19T08:31:29.436Z",
  "tasks": [
   {
    "id": 1,
@@ -148,9 +148,10 @@
   "Sajib 12-19: all state lives in MCP, chat is temporary. Skills: I write project-rule ones, outside ones are shortened and saved in control-center skills/ folders.",
   "Sajib approved 12-19: names control-center + video-engine, skill layout core/app/game/video. Project active.",
   "Sajib 12-19: skills were read only AFTER first plan (agent-efficiency, think-first, mcp-tools); plan now checked against them. Test layer added per project type.",
-  "Sajib 12-19: wants staging host in engine, behaves like real hosting, solo testing. Plan: temp runner + tunnel (not permanent). Real hosting stays Render."
+  "Sajib 12-19: wants staging host in engine, behaves like real hosting, solo testing. Plan: temp runner + tunnel (not permanent). Real hosting stays Render.",
+  "Step 2 changed to lean: skills stay in cloudflare/skills.ts (41, tested, lazy already). Add type tags + registry/repos.json; project_resume and skills index show only core + the repo's types. New app/game skills = skills/<type>/*.md read from GitHub at runtime."
  ],
- "next": "Step 2: read skills.ts and docs, split skills into skills/core|app|game|video *.md on dev, add registry/repos.json and projects/<repo>/ layout. Verify Cloudflare deploy by a tool call that uses GH_REPO.",
+ "next": "Step 2 build on dev: new skill-types.ts (core: think-first, agent-efficiency, weak-points-guard, debug-verify, mcp-tools; rest = video), registry/repos.json, filter in skills.ts index() and project-tools.ts line 196; keep skills.test.ts and budget.test.ts green; check; ship only with Sajib yes.",
  "last_sha": "aabe9b5c3b679775ad6be86876f052a9a74162c6",
  "log": [
   "12-19T05:28 Tool schemas in this chat still old (no repo arg); connector refresh needed.",
@@ -167,7 +168,8 @@
   "12-19T08:15 auto: commit aabe9b5 to dev: Rename repo to control-center: update GH_REPO, URLs, docs",
   "12-19T08:16 Rename done by Sajib; GH_REPO and URLs fixed on dev aabe9b5, check passed.",
   "12-19T08:25 auto: ship dev -> main ec06d2b",
-  "12-19T08:26 Shipped aabe9b5 to main as ec06d2b (rename fix)."
+  "12-19T08:26 Shipped aabe9b5 to main as ec06d2b (rename fix).",
+  "12-19T08:31 Found 41 skills, bodies lazy; waste = name list + index shown for all types."
  ],
  "notes": [
   "User is Sajib; writes Bengali/Banglish; reply in Bengali script, short, mobile screen.",
