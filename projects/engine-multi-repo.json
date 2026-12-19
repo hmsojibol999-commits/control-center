@@ -4,7 +4,7 @@
  "goal": "Make the DocuVideo MCP engine (repo video_generator) work on ALL repos of owner hmsojibol999-commits like it works on video_generator: repo_*, run_command, check, ship, project tools. First real target: Syrvexa-Core (private FastAPI/Mongo/Telegram SaaS) - bug fix, polish, new features.",
  "status": "active",
  "created": "2026-12-19T05:28:19.955Z",
- "updated": "2026-12-19T09:34:33.470Z",
+ "updated": "2026-12-19T10:31:51.299Z",
  "tasks": [
   {
    "id": 1,
@@ -176,7 +176,8 @@
   "12-19T08:48 auto: run_command f3011e50: for p in check-runs status; do echo \"== $p\"; curl -s \"https://api.github.com/repos/hmsojibol999-comm",
   "12-19T08:49 9bff39e shipped and live: skills index shows core only.",
   "12-19T09:33 auto: commit 538f77a to dev: repo argument for run_command, command_result and check",
-  "12-19T09:34 538f77a on dev: repo arg on run_command, command_result, check; check PASS."
+  "12-19T09:34 538f77a on dev: repo arg on run_command, command_result, check; check PASS.",
+  "12-19T10:31 auto: ship dev -> main e198474"
  ],
  "notes": [
   "User is Sajib; writes Bengali/Banglish; reply in Bengali script, short, mobile screen.",
