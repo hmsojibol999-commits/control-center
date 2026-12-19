@@ -23,7 +23,7 @@ import tempfile
 import time
 from pathlib import Path
 
-REPO = os.environ.get("GITHUB_REPOSITORY", "hmsojibol999-commits/video_generator")
+REPO = os.environ.get("GITHUB_REPOSITORY", "hmsojibol999-commits/control-center")
 TOKEN = os.environ.get("GH_TOKEN", "")
 API = "https://api.github.com"
 
