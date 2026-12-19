@@ -4,7 +4,7 @@
 # It prints MEDIA_ID=media-... : tell Claude that id. Draft release assets are not visible to anonymous users.
 # Token: GH_TOKEN or GITHUB_TOKEN, else the one in ~/.git-credentials. Needs only curl.
 set -eu
-REPO="${MEDIA_REPO:-hmsojibol999-commits/video_generator}"
+REPO="${MEDIA_REPO:-hmsojibol999-commits/control-center}"
 token="${GH_TOKEN:-${GITHUB_TOKEN:-}}"
 if [ -z "$token" ] && [ -f "$HOME/.git-credentials" ]; then
   token=$(sed -n 's#^https://[^:]*:\([^@]*\)@github.com.*#\1#p' "$HOME/.git-credentials" | head -n 1)

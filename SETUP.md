@@ -10,7 +10,7 @@ Stock footage uses **Pixabay only**. Pexels is no longer used and no Pexels key 
 
 Open:
 
-<https://github.com/hmsojibol999-commits/video_generator/settings/secrets/actions>
+<https://github.com/hmsojibol999-commits/control-center/settings/secrets/actions>
 
 Choose **New repository secret**:
 
@@ -35,7 +35,7 @@ Add these as **Secrets** (not plain text variables):
 The Worker also needs these plain variables, already present in `wrangler.jsonc`:
 
 - `GH_OWNER=hmsojibol999-commits`
-- `GH_REPO=video_generator`
+- `GH_REPO=control-center`
 - `GH_WORKFLOW_FILE=render-video.yml`
 - `GH_REF=main`
 
@@ -74,7 +74,7 @@ The Worker returns a job ID. GitHub Actions then installs dependencies, FFmpeg, 
 
 ## GitHub Pages (one time)
 
-Repository **Settings → Pages → Source: GitHub Actions** (done 2026-12-13). Sites: `https://hmsojibol999-commits.github.io/video_generator/<name>/`.
+Repository **Settings → Pages → Source: GitHub Actions** (done 2026-12-13). Sites: `https://hmsojibol999-commits.github.io/control-center/<name>/`.
 
 ## 6. Android / Termux update workflow
 

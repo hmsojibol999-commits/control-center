@@ -37,7 +37,7 @@ Rule for editing: put a line in A only after a real test (say how and when). Unt
 - `run_command` + `command_result`: runs bash on a fresh GitHub runner and returns the output. The first poll can still say in_progress; poll again.
 - Runner facts (ubuntu-24.04): 4 CPU, ~16 GB RAM, ~85 GB free disk. Node 22.23, npm 10.9, Python 3.12.3, git, curl and Docker 28 are installed. `ffmpeg` and `blender` are NOT installed (apt has blender 4.0.2).
 - Runner network is open: api.github.com, api.iconify.design, api.polyhaven.com, api.openverse.org and context7.com answered HTTP 200. kaggle.com and ghcr.io are reachable (404/401 on unauthenticated probes, which is expected).
-- Repo `video_generator` is public: Actions and Pages are free for it. The Worker token is account-wide (it also sees private repos).
+- Repo `control-center` (was video_generator) is public: Actions and Pages are free for it. The Worker token is account-wide (it also sees private repos).
 - Project memory: `project_start`, `project_checkpoint`, `project_resume`.
 - `command_result` shows trimmed output (first 60 + last 200 lines) by default; `grep`, `tail` and `head` search the full log, kept about an hour (test 2026-12-13: grep found a line in the middle of 1202 lines). The image tag :latest builds on main.
 - `command_result` `wait_seconds` (live test 2026-12-13, job 4925f0ad, 75 s sleep): a 30 s wait returned in_progress with run_id, a later 50 s wait returned the finished result. Max 50 s per call.
@@ -50,7 +50,7 @@ Rule for editing: put a line in A only after a real test (say how and when). Unt
 - Background removal: in `run_command` (setup python) `pip install "rembg[cpu]"`, then `python scripts/remove_bg.py <file|https url> <out.png>` (about 1 min; `commit_message` saves it). Test 2026-12-13 on a dog photo: clean edges.
 - Asset search (`find_asset` code): Iconify icons (license per icon set), Openverse cc0/pdm photos, Poly Haven CC0 models/textures/hdri (say they come from Poly Haven). Tested live from a runner and by the `find_asset` tool 2026-12-13 (icon, CC0 photo, Poly Haven model returned urls; urls not downloaded). Openverse anonymous rate limit unknown.
 - Blender 4.0.2, CPU only: in `run_command` (setup none) run `sudo apt-get update && sudo apt-get install -y --no-install-recommends blender python3-numpy` (~30 s), then `blender -b --factory-startup --python-exit-code 1 -P scripts/blender_demo.py -- <outdir>` (glb + Cycles preview, 8 s for a small model). `commit_message` saves the files. Not in the render image on purpose.
-- GitHub Pages is on: commit to `projects/<name>/` on dev, then `ship`; `pages.yml` publishes to https://hmsojibol999-commits.github.io/video_generator/<name>/ (public). Test 2026-12-13: run 49014075242, /hello/ loads.
+- GitHub Pages is on: commit to `projects/<name>/` on dev, then `ship`; `pages.yml` publishes to https://hmsojibol999-commits.github.io/control-center/<name>/ (public). Test 2026-12-13: run 49014075242, /hello/ loads.
 - Screenshot workflow (`screenshot.yml`): headless Chromium with software WebGL renders a Three.js scene to jpg in about 1 min (test 2026-12-13, run 49012764122). The `screenshot` MCP tool works (live 2026-12-13): a Pages url (390 px, 200, no console errors) and a repo HTML file (`examples/three-test.html`).
 
 ### A3. Render image and rendering
@@ -189,7 +189,7 @@ Live render on dev (2026-12-17, job 853164cc53ad41f2bf5f12fb749863dc, commit b46
 - `find_asset`: icon, photo, texture, model and hdri each returned 3 results with licence (2026-12-18). Not tested: that these URLs load inside a render. `footage_query` (make_video) not tested.
 - `make_video` footage test (job e5bb4ca8, 2 scenes, 9:16, minimal-light, 7.19 s, spec needs an id per scene): footage for 'mountain lake' and 'city street night' matched the words in the frames I looked at (a mountain lake, a lit city street at night); captions followed the words. Gap of 1.89 s of silence between the scenes. 2 scenes only: quality over many scenes or odd topics not tested. credits.txt is produced.
 - Sound: about 200 sfx names and 7 mood musics, all code-made (see list_toolbox topic sounds). No recorded music or sfx library.
-- `timeline.json` (T2, 6776465 on dev, verified job 9646ee46): a release asset next to video.mp4: https://github.com/hmsojibol999-commits/video_generator/releases/download/docuvideo-<job_id>/timeline.json. Then `manifest_check.py video_manifest.json timeline.json` reads word times (words, cues). Needs engine_ref dev until shipped to main. `--lines report.txt` stays the fallback (voice and total only).
+- `timeline.json` (T2, 6776465 on dev, verified job 9646ee46): a release asset next to video.mp4: https://github.com/hmsojibol999-commits/control-center/releases/download/docuvideo-<job_id>/timeline.json. Then `manifest_check.py video_manifest.json timeline.json` reads word times (words, cues). Needs engine_ref dev until shipped to main. `--lines report.txt` stays the fallback (voice and total only).
 
 ## B. Documented by earlier work, not re-tested on 2026-12-13
 

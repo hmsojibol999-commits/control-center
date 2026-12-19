@@ -8,7 +8,7 @@
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["ImageStore"] }, { "tag": "v2", "new_sqlite_classes": ["LiveHub"] }, { "tag": "v3", "deleted_classes": ["LiveHub"] }],
   "vars": {
     "GH_OWNER": "hmsojibol999-commits",
-    "GH_REPO": "video_generator",
+    "GH_REPO": "control-center",
     "GH_WORKFLOW_FILE": "render-video.yml",
     "GH_REF": "main"
   }

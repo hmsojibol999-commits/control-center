@@ -3,7 +3,7 @@ import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { ok, fail } from "./repo-tools.js";
 
-const AGENT = "docuvideo-mcp-worker (https://github.com/hmsojibol999-commits/video_generator)";
+const AGENT = "docuvideo-mcp-worker (https://github.com/hmsojibol999-commits/control-center)";
 
 async function getJson<T>(url: string): Promise<T> {
   const response = await fetch(url, { headers: { "User-Agent": AGENT, Accept: "application/json" } });
