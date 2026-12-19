@@ -2,9 +2,9 @@
  "slug": "av-intelligence-engine-2",
  "name": "av-intelligence-engine-2",
  "goal": "Make the engine understand pictures, audio and video deeply (what, where, when) on GitHub runner CPU, and build videos from a script with exact timing. Part 1 shipped to main (fdab427, 2026-12-18); this project holds what is still missing.",
- "status": "active",
+ "status": "paused",
  "created": "2026-12-18T13:30:23.127Z",
- "updated": "2026-12-19T04:35:26.028Z",
+ "updated": "2026-12-19T04:37:14.624Z",
  "tasks": [
   {
    "id": 1,
@@ -47,9 +47,10 @@
   "T3: CLIP ViT-B/32 fits runner (4 CPU/15GB). Use as ranking vs query text, not fixed-label classifier. Do not add to engine without Sajib ok on 1.8GB cache / extra install time.",
   "T3 DECISION (Sajib 12-19): CLIP skipped, not added to engine. WHY: weak on anime (2 right/3 partial/1 wrong of 6), +1.8GB, +1 min per render.",
   "T4 (default, no question): detector tested, NOT added to engine. WHY: 6-frame sample only, wrong labels on anime objects (3 false of 6 frames); only person+face boxes looked useful. Later option: YOLOv8n person + yunet face. Sajib can ask for it.",
-  "T6 (default): no retry code built. WHY: loaded OK on 2nd try, 429 was one-off; GAPS rule says note, do not build. Sajib can ask for retry."
+  "T6 (default): no retry code built. WHY: loaded OK on 2nd try, 429 was one-off; GAPS rule says note, do not build. Sajib can ask for retry.",
+  "PAUSE (Sajib 12-19): project paused after T6. T3 CLIP skipped, T4 detector not added, T6 no retry built. Nothing shipped from this project yet."
  ],
- "next": "T5 (heavy): footage_query test, many scenes and odd topics, via make_video. Then T7: deploy check, CAPABILITIES+GAPS, check, CI green, ask Sajib one line, ship.",
+ "next": "PAUSED by Sajib 12-19. On resume: T5 (heavy: footage_query test via make_video, many scenes, odd topics), then T7 (deploy check of fdab427, CAPABILITIES+GAPS, check, CI green, ask Sajib one line, ship). Ask Sajib before starting.",
  "last_sha": "09c47ebb328603b5cb82098ddb881d6659a7ca8c",
  "log": [
   "12-18T15:07 Sajib stopped (limit low). No code in part 2 yet. CLIs: frame_picker VIDEO OUTDIR; sensors VIDEO OUTDIR --picks OUT/picks.json; evidence DIR",
@@ -88,7 +89,8 @@
   "12-19T04:31 auto: render_html job f87a31d0e567474a874d7c3717265d00 (preview)",
   "12-19T04:31 T6: curl b45c688c all 200 (UA docuvideo ok). 429 not reproduced; retry render f87a31d0e567474a874d7c3717265d00.",
   "12-19T04:35 auto: commit 09c47eb to dev: T6: GAPS: find_asset loads in render; one 429 failure, no retry in download()",
-  "12-19T04:35 T6 done, GAPS 09c47eb. Jobs 1f69d370 (429 fail), f87a31d0 (ok, icon+photo)."
+  "12-19T04:35 T6 done, GAPS 09c47eb. Jobs 1f69d370 (429 fail), f87a31d0 (ok, icon+photo).",
+  "12-19T04:37 Paused 12-19. Dev head 09c47eb (GAPS only). No uncommitted work, no job running."
  ],
  "notes": [
   "Omni/Gemini (A5, T9) is OUT. Do not build or ask again.",
