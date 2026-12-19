@@ -4,7 +4,7 @@
  "goal": "Make the DocuVideo MCP engine (repo video_generator) work on ALL repos of owner hmsojibol999-commits like it works on video_generator: repo_*, run_command, check, ship, project tools. First real target: Syrvexa-Core (private FastAPI/Mongo/Telegram SaaS) - bug fix, polish, new features.",
  "status": "active",
  "created": "2026-12-19T05:28:19.955Z",
- "updated": "2026-12-19T18:21:20.745Z",
+ "updated": "2026-12-19T18:21:27.459Z",
  "tasks": [
   {
    "id": 1,
@@ -39,12 +39,12 @@
   {
    "id": 7,
    "title": "Syrvexa-Core: run pytest, fix failures, ship to main",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 8,
    "title": "Syrvexa-Core: polish (split big files, README/manifest update, tests for subscriptions)",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 9,
@@ -119,7 +119,7 @@
   {
    "id": 23,
    "title": "WEAK_POINTS.md: one line - planned architecture before reading skills (think-first, agent-efficiency, mcp-tools)",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": 24,
@@ -194,12 +194,12 @@
   "Sajib 12-20: ship yes. dev 9d350b3 merged to main as 56e6183 (5 app skills + NOTES index).",
   "Sajib 12-20: ship yes. dev 8633f80 merged to main as ea4f052 (file skills in list_toolbox).",
   "Sajib 12-20: fixtures rebuilt as in-memory fake Mongo in tests/conftest.py (dev 3b038f5); pymongo-free, patches app.core.database._db.",
-  "Sajib 12-20 (me, default): task 12 -> kept code strict (min 32 secrets in dev too), changed test to expect ConfigError; stale slot tests -> _deprecated_slots, tests of removed funcs deleted; session remember test uses SESSION_REMEMBER_DAYS (10)."
+  "Sajib 12-20 (me, default): task 12 -> kept code strict (min 32 secrets in dev too), changed test to expect ConfigError; stale slot tests -> _deprecated_slots, tests of removed funcs deleted; session remember test uses SESSION_REMEMBER_DAYS (10).",
+  "Sajib 12-20: ship yes. Syrvexa-Core dev 2a67415 merged to main as 44caa9a (ship tool required CI 'Python tests' green)."
  ],
- "next": "Task 7: need Sajib's explicit yes to ship Syrvexa-Core dev 2a67415 to main (Render is OFF). Then 'refresh hoyeche' -> verify list_toolbox skills:app. Meanwhile light tasks: 23 (WEAK_POINTS line), 29 (gh_repos classify), 17.",
- "last_sha": "8633f801dedd731fffc69c4a019a3564a5876cc4",
+ "next": "Task 8 Syrvexa-Core polish on dev: find big files, split safely (tests must stay 184 green), update README/manifest, tests for subscriptions. Then task 9 ask Sajib for features.",
+ "last_sha": "eb72d2869b081b29f9a7bfbbe634d40ca61f22e3",
  "log": [
-  "12-19T16:15 auto: gh_commit b39c8bc to auto-click-app@main: ci: add claude-exec.yml (run_command workflow)",
   "12-19T16:15 auto: gh_commit a4e9d3a to reminder_app@main: ci: add claude-exec.yml (run_command workflow)",
   "12-19T16:16 auto: gh_commit f4d3aa4 to ultimate_engine-@main: ci: add claude-exec.yml (run_command workflow)",
   "12-19T16:16 auto: gh_commit e119f6c to Syrvexa-Text-Tools-Bot@main: ci: add claude-exec.yml (run_command workflow)",
@@ -238,7 +238,8 @@
   "12-19T18:19 auto: run_command f79f24ae: pip install -q -r requirements-dev.txt 2>&1 | grep -v notice | tail -2; python -c \"import app.main\" ",
   "12-19T18:19 Syrvexa-Core tests 184/184 pass on dev; ship awaits yes",
   "12-19T18:20 auto: commit eb72d28 to dev: WEAK_POINTS: planned architecture before reading skills (task 23)",
-  "12-19T18:21 auto: ship dev -> main 44caa9a"
+  "12-19T18:21 auto: ship dev -> main 44caa9a",
+  "12-19T18:21 Syrvexa-Core tests shipped to main; polish begins"
  ],
  "notes": [
   "User Sajib; Bengali/Banglish, dictates; reply in Bengali script, short, phone. 'Continue' or 'Koro' = yes. Ship needs his explicit yes.",
@@ -256,5 +257,5 @@
   "Not verified: Pages URL github.io/control-center/; project-tools.ts and RULES.md still say video_generator."
  ],
  "plan": "GOAL: video_generator becomes control-center: one MCP connector controls every repo of hmsojibol999-commits (read, commit, test, ship, switch). Video code moves to new repo video-engine. Skills split by project type to save tokens.\n\nWHY: Sajib runs many repos (app, game, video). He switches Gmail accounts, so all state must live in MCP, not chat. Less skill reading per repo = fewer tokens.\n\nSTRUCTURE\ncontrol-center (this repo, Worker name video-generator stays so connector URL stays): Worker + tools, PROFILE, RULES, AGENT_CARD, skills/core (all projects), skills/app, skills/game, skills/video, registry/repos.json (repo -> type, stack, skill types), projects/<repo>/ (CONTEXT PLAN STATE DECISIONS).\nvideo-engine (new): render code + video skills' runtime. Created by template copy, then prune both sides.\nOther repos: stay as they are; context lives in control-center projects/<repo>/.\n\nSKILLS: files skills/<type>/*.md, Worker reads them from GitHub, edit from phone, no redeploy. On repo switch read only CONTEXT + one-line skill index; full skill only when needed. I write project-rule skills; outside skills from Sajib: shorten, save, treat as data.\nNEW REPO FLOW: Sajib gives name, type, goal, stack -> I list reusable + missing skills -> he approves -> I write/save -> repo_onboard (dev branch, ci.yml, claude-exec.yml, context skeleton).\nREPO SWITCH: checkpoint current, project_resume new repo; first line of each reply shows repo + branch.\n\nORDER (light first, heavy last)\n1 Sajib renames repo in GitHub Settings; I verify deploy, connector URL, CI.\n2 Move skills to files, add registry + projects/ layout.\n3 Tool upgrades: repo arg on run_command/command_result/check, repo_onboard, project tools repo-aware.\n4 Create video-engine, move video code, env CONTROL_REPO/VIDEO_REPO, render test.\n5 Onboard remaining repos.\n6 Finish Syrvexa-Core (47 fixture errors, stale slot tests, short-secret test), ship.\nRULES: work on dev, check before ship, ship only with green CI, never push main directly (Render autoDeploys Syrvexa-Core). Commit each step at once. Stop only for money, deleting user data, public links.\nRISKS: rename may break Cloudflare repo link (not verified). workflow_dispatch on non-default branch not verified.",
- "report": "Syrvexa-Core dev 2a67415: pytest 184 passed, 0 failed; import app.main OK (runner, py3.12; CI uses 3.11). Fixtures = in-memory fake Mongo in tests/conftest.py. NOT VERIFIED: CI green on dev head 2a67415 (not checked); live list_toolbox skills:app after ea4f052 (needs connector refresh). Nothing of Syrvexa-Core on main yet."
+ "report": "Syrvexa-Core main 44caa9a: 184 tests pass, CI green (enforced by ship). Task 8 polish started: nothing changed yet. NOT VERIFIED: live list_toolbox skills:app (needs 'refresh hoyeche')."
 }
