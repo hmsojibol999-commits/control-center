@@ -4,7 +4,7 @@
  "goal": "Make the DocuVideo MCP engine (repo video_generator) work on ALL repos of owner hmsojibol999-commits like it works on video_generator: repo_*, run_command, check, ship, project tools. First real target: Syrvexa-Core (private FastAPI/Mongo/Telegram SaaS) - bug fix, polish, new features.",
  "status": "active",
  "created": "2026-12-19T05:28:19.955Z",
- "updated": "2026-12-19T18:15:44.654Z",
+ "updated": "2026-12-19T18:17:07.249Z",
  "tasks": [
   {
    "id": 1,
@@ -197,7 +197,6 @@
  "next": "1) Sajib says 'refresh hoyeche' -> re-run list_toolbox skills:app, skill:backend-api. 2) Meanwhile Syrvexa-Core on dev: task 10 (conftest fixtures patch_database/patch_telegram), 11, 12, 7.",
  "last_sha": "8633f801dedd731fffc69c4a019a3564a5876cc4",
  "log": [
-  "12-19T16:09 281f6a2 Syrvexa-Core main: claude-exec.yml. run_command repo=Syrvexa-Core ref=dev VERIFIED (job ff1f5b96, py3.12, ci.yml exists on dev).",
   "12-19T16:11 Syrvexa-Core fixes postponed until control-center setup is done (Sajib's order).",
   "12-19T16:13 auto: gh_commit 836c153 to NovaArena@main: ci: add claude-exec.yml (run_command workflow)",
   "12-19T16:13 auto: gh_commit b5253a8 to lockdot@main: ci: add claude-exec.yml (run_command workflow)",
@@ -236,7 +235,8 @@
   "12-19T18:10 8633f80 dev: cloudflare/file-skills.ts, worker.ts list_toolbox calls fileSkillsText, cardText stray } fixed, test in skills.test.ts; check PASS; not shipped; not live-verified (reads default ref main)",
   "12-19T18:15 auto: ship dev -> main ea4f052",
   "12-19T18:15 ship ea4f052; live check pending refresh",
-  "12-19T18:15 auto: run_command 2048d9c2: git fetch --unshallow 2>&1 | tail -2; git log --oneline | wc -l; git log --oneline -S\"def patch_data"
+  "12-19T18:15 auto: run_command 2048d9c2: git fetch --unshallow 2>&1 | tail -2; git log --oneline | wc -l; git log --oneline -S\"def patch_data",
+  "12-19T18:17 auto: commit 3b038f5 to dev: tests: restore patch_database and patch_telegram fixtures (in-memory fake Mongo,"
  ],
  "notes": [
   "User Sajib; Bengali/Banglish, dictates; reply in Bengali script, short, phone. 'Continue' or 'Koro' = yes. Ship needs his explicit yes.",
