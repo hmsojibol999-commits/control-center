@@ -4,7 +4,7 @@
  "goal": "Make the engine understand pictures, audio and video deeply (what, where, when) on GitHub runner CPU, and build videos from a script with exact timing. Part 1 shipped to main (fdab427, 2026-12-18); this project holds what is still missing.",
  "status": "active",
  "created": "2026-12-18T13:30:23.127Z",
- "updated": "2026-12-19T03:40:58.292Z",
+ "updated": "2026-12-19T04:02:28.596Z",
  "tasks": [
   {
    "id": 1,
@@ -19,7 +19,7 @@
   {
    "id": 3,
    "title": "T3: Test small CLIP model on runner (download size, speed, accuracy); add only if it fits",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 4,
@@ -44,9 +44,10 @@
  ],
  "decisions": [
   "T2: add timeline.json to html-video artifact + release asset (Sajib yes 12-18). WHY: manifest_check needs it for word anchors.",
-  "T3: CLIP ViT-B/32 fits runner (4 CPU/15GB). Use as ranking vs query text, not fixed-label classifier. Do not add to engine without Sajib ok on 1.8GB cache / extra install time."
+  "T3: CLIP ViT-B/32 fits runner (4 CPU/15GB). Use as ranking vs query text, not fixed-label classifier. Do not add to engine without Sajib ok on 1.8GB cache / extra install time.",
+  "T3 DECISION (Sajib 12-19): CLIP skipped, not added to engine. WHY: weak on anime (2 right/3 partial/1 wrong of 6), +1.8GB, +1 min per render."
  ],
- "next": "T3 decision from Sajib (add CLIP or skip), else T4 detector test (light, run_command only).",
+ "next": "T4: read plan for T4 (project_resume), do light test first.",
  "last_sha": "936c9adfa764ca6e9385a5b156838ab6424a94f8",
  "log": [
   "12-18T15:07 Sajib stopped (limit low). No code in part 2 yet. CLIs: frame_picker VIDEO OUTDIR; sensors VIDEO OUTDIR --picks OUT/picks.json; evidence DIR",
@@ -78,10 +79,11 @@
   "Part 1 shipped: main fdab427.",
   "Claude sees images, cannot watch video or hear audio. Engine gives frames + numbers.",
   "Not tested = 'not verified'. Light tasks first, heavy last.",
-  "Sajib writes Banglish; reply the same, short.",
+  "Sajib writes Banglish/Bangla; reply the same, short, simple words (he got confused by jargon).",
   "Test video: Drive id 1yQI3FenIpaU7BErCBv7j9TMCFBZ7ABHC (47.7s anime clip). Runner: sudo apt-get update; install ffmpeg; pip install gdown; gdown <id>.",
   "T1 DONE: picker cap 16 hides 2nd half of long video (--limit 32 fixes; GAP idea: auto limit).",
-  "T2 DONE 12-18: timeline.json = release asset (6776465). Use engine_ref dev for render_html until ship. Sajib said yes: continue code non-stop."
+  "T2 DONE 12-18: timeline.json = release asset (6776465). Use engine_ref dev for render_html until ship.",
+  "T3 DONE: CLIP skipped by Sajib 12-19. Do not add it."
  ],
  "plan": "WHY: Part 1 (project av-intelligence-engine) shipped evidence.py, manifest_check.py, frame_picker.py, sensors.py, skill timing-pass. All only unit-tested. Real understanding is not there yet: no CLIP, no object detector, no run on a real long video. Sajib said: leave out Omni/Gemini (A5/T9).\n\nHOW (order: light first, heavy last):\n1. Real test: run frame_picker, sensors, manifest_check on a real render/video via run_command (BIGGEST risk: only unit-tested so far). Record results in CAPABILITIES A19.\n2. timeline.json: make a tool/path so manifest_check can read it after a render (see GAPS.md line about report.txt fallback).\n3. CLIP text-image match on CPU: test a small model download on the runner (size, speed). Only add if it fits runner (4 CPU, 16GB).\n4. Small object/face detector on CPU: same test. Add only if measured OK.\n5. footage_query test with more scenes and odd topics (heavy, last).\n6. Check find_asset URLs load inside a render.\n7. Confirm Cloudflare deploy of fdab427 finished; update CAPABILITIES + GAPS; check; CI; ship.\nNo code until Sajib says yes. Work on dev.",
  "report": "T1, T2 DONE. T3 tested, not built. CLIP fits the runner: 0.1 s/image, model load 8s. Accuracy on 6 anime frames with a generic label list: 2 right, 3 partial, 1 wrong (my eyeball check, small sample). Not verified: other clip types, long video batch, real footage_query ranking. Left: T3 decision, T4, T5, T6, T7."
