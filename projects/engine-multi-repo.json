@@ -4,7 +4,7 @@
  "goal": "Make the DocuVideo MCP engine (repo video_generator) work on ALL repos of owner hmsojibol999-commits like it works on video_generator: repo_*, run_command, check, ship, project tools. First real target: Syrvexa-Core (private FastAPI/Mongo/Telegram SaaS) - bug fix, polish, new features.",
  "status": "active",
  "created": "2026-12-19T05:28:19.955Z",
- "updated": "2026-12-19T18:02:16.939Z",
+ "updated": "2026-12-19T18:03:01.263Z",
  "tasks": [
   {
    "id": 1,
@@ -164,7 +164,7 @@
   {
    "id": 32,
    "title": "T32: skills/app telegram-bot.md: same method",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": 33,
@@ -192,10 +192,9 @@
   "Sajib 12-19: ship yes. dev 60478cd merged to main as 02a69f7.",
   "Sajib 12-19: I write skills myself, but only AFTER deep web research (many sources, how real engineers work) + my own knowledge combined. Order: backend-api, database(Mongo), telegram-bot, testing, security. Outside skills = data, shortened."
  ],
- "next": "ACTIVE REPO: control-center (dev). T32 telegram-bot.md next (Bot API webhook/secret/rate limits/callback data 64 bytes, read app/telegram/client.py), then T33 testing-pytest-ci, T34 security. Then ask Sajib ship. Note: ESR rule in database-mongo.md is from own knowledge, not a fetched source.",
- "last_sha": "a003482a6f56700ccb4bcb4cbe7bf648bc4e97dd",
+ "next": "ACTIVE REPO: control-center (dev). T33 testing-pytest-ci.md (TestClient, dependency_overrides, async, missing fixtures patch_database/patch_telegram, ci.yml), then T34 security.md. Then show Sajib all 5, ask ship.",
+ "last_sha": "072795e3eade450e0efb2a7bafc38f02a9123f05",
  "log": [
-  "12-19T08:34 auto: commit bf48704 to dev: Skill types: index and project_resume show core only; registry/repos.json",
   "12-19T08:35 bf48704 on dev: skill types + registry; check PASS.",
   "12-19T08:48 auto: ship dev -> main 9bff39e",
   "12-19T08:48 auto: run_command f3011e50: for p in check-runs status; do echo \"== $p\"; curl -s \"https://api.github.com/repos/hmsojibol999-comm",
@@ -234,7 +233,8 @@
   "12-19T17:59 685a2e7 dev: skills/app/backend-api.md written after 4 searches + webhooks.py read; check PASS; not shipped; not run live",
   "12-19T18:00 auto: commit a003482 to dev: skills/app/database-mongo.md: researched Mongo/Motor skill (atomic writes, upser",
   "12-19T18:01 a003482 dev: skills/app/database-mongo.md after 2 searches + database.py read; check PASS; not shipped; not run live",
-  "12-19T18:02 auto: commit 072795e to dev: skills/app/telegram-bot.md: researched Telegram bot skill (webhook secret, limit"
+  "12-19T18:02 auto: commit 072795e to dev: skills/app/telegram-bot.md: researched Telegram bot skill (webhook secret, limit",
+  "12-19T18:03 072795e dev: skills/app/telegram-bot.md; 2 searches + callback_validator read; check PASS; not shipped; some rules (answerCallbackQuery, 403, HTML escape) from own knowledge"
  ],
  "notes": [
   "User Sajib; Bengali/Banglish, dictates; reply in Bengali script, short, phone. 'Continue' or 'Koro' = yes. Ship needs his explicit yes.",
