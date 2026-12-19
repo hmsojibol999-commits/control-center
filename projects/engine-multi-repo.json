@@ -2,9 +2,9 @@
  "slug": "engine-multi-repo",
  "name": "Engine-multi-repo",
  "goal": "Make the DocuVideo MCP engine (repo video_generator) work on ALL repos of owner hmsojibol999-commits like it works on video_generator: repo_*, run_command, check, ship, project tools. First real target: Syrvexa-Core (private FastAPI/Mongo/Telegram SaaS) - bug fix, polish, new features.",
- "status": "paused",
+ "status": "active",
  "created": "2026-12-19T05:28:19.955Z",
- "updated": "2026-12-19T06:12:42.572Z",
+ "updated": "2026-12-19T06:13:19.848Z",
  "tasks": [
   {
    "id": 1,
@@ -65,14 +65,65 @@
    "id": 12,
    "title": "Syrvexa-Core: fix test_development_allows_short_secrets (config enforces min 32 chars even in development)",
    "status": "todo"
+  },
+  {
+   "id": 13,
+   "title": "Sajib renames repo video_generator -> control-center in GitHub Settings",
+   "status": "todo"
+  },
+  {
+   "id": 14,
+   "title": "Verify after rename: Cloudflare deploy, connector URL, CI green",
+   "status": "todo"
+  },
+  {
+   "id": 15,
+   "title": "Create skills/core, app, game, video; move skills from cloudflare/skills.ts to skills/*.md",
+   "status": "todo"
+  },
+  {
+   "id": 16,
+   "title": "Worker reads skills from GitHub; list_toolbox shows one-line index per type",
+   "status": "todo"
+  },
+  {
+   "id": 17,
+   "title": "Add registry/repos.json and projects/<repo>/ context layout",
+   "status": "todo"
+  },
+  {
+   "id": 18,
+   "title": "Tools: repo arg for run_command, command_result, check (stack-aware)",
+   "status": "todo"
+  },
+  {
+   "id": 19,
+   "title": "Add repo_onboard tool (dev branch, ci.yml, claude-exec.yml, context skeleton)",
+   "status": "todo"
+  },
+  {
+   "id": 20,
+   "title": "Create video-engine repo, move video code, env CONTROL_REPO/VIDEO_REPO, render test",
+   "status": "todo"
+  },
+  {
+   "id": 21,
+   "title": "Onboard the remaining repos (about 15)",
+   "status": "todo"
+  },
+  {
+   "id": 22,
+   "title": "RULES: repo switch flow + first reply line shows repo and branch",
+   "status": "todo"
   }
  ],
  "decisions": [
   "Sajib said yes (suru korun); project active. repo arg already shipped to main 26d46d8.",
   "Sajib wants to restructure: this repo becomes control-center; video code moves to a new repo. Planning first, he approves, then I update plan and continue.",
-  "Sajib 12-19: all state lives in MCP, chat is temporary. Skills: I write project-rule ones, outside ones are shortened and saved in control-center skills/ folders."
+  "Sajib 12-19: all state lives in MCP, chat is temporary. Skills: I write project-rule ones, outside ones are shortened and saved in control-center skills/ folders.",
+  "Sajib approved 12-19: names control-center + video-engine, skill layout core/app/game/video. Project active."
  ],
- "next": "Wait for Sajib's yes on names (control-center, video-engine) and skill layout. Then replace plan via checkpoint, set status active, start step 1 (rename + deploy check).",
+ "next": "Sajib renames repo to control-center in GitHub Settings. Then verify deploy, connector URL, CI (first task after rename).",
  "last_sha": "f8539f10b08d33acc5c3a1c47ea784030c38f401",
  "log": [
   "12-19T05:28 Tool schemas in this chat still old (no repo arg); connector refresh needed.",
@@ -82,7 +133,8 @@
   "12-19T05:35 Committed ci.yml + claude-exec.yml to Syrvexa-Core dev 9efbeae; waiting for CI.",
   "12-19T05:48 Paused for restructure planning. Syrvexa-Core dev has rename fix 30f179b + CI 9efbeae; CI run shows 142 pass, 47 errors, 1 fail.",
   "12-19T06:02 Limit near end; saved restructure DRAFT in session notes.",
-  "12-19T06:12 Saved restructure draft + MCP-only rule; no code changed."
+  "12-19T06:12 Saved restructure draft + MCP-only rule; no code changed.",
+  "12-19T06:13 Plan replaced, project active, 10 tasks added."
  ],
  "notes": [
   "User is Sajib; writes Bengali/Banglish; reply in Bengali script, short, mobile screen.",
@@ -104,6 +156,6 @@
   "Rename may break Cloudflare repo link: not verified, check at step 1. 'video game' in his dictation was a slip: he means projects of any type.",
   "WAITING: Sajib's yes on names control-center + video-engine and the skill layout."
  ],
- "plan": "WHAT: one connector, every repo of the owner, same powers as video_generator.\nWHY: Sajib wants to build and fix all his repos (first Syrvexa-Core) from the phone with dev -> tests -> ship to main.\n\nDONE already (shipped to main 26d46d8): optional `repo` arg on repo_tree/read/search/commit/git/outline, actions, ship (+ci_check). repo_commit auto-creates dev from main on other repos.\n\nHOW (next):\n1. Verify the new repo arg on Syrvexa-Core (create dev, read, commit).\n2. Test whether workflow_dispatch works on a non-default branch (dev) so no main edit is needed for workflow files. If not, commit the workflow files to main once per repo.\n3. Add .github/workflows/claude-exec.yml + ci.yml (pytest) to Syrvexa-Core.\n4. Engine: add `repo` arg to run_command, command_result, check (dispatch that repo's own claude-exec.yml; check picks steps by stack: node vs python). Keep tool text under budget.\n5. Engine: make project tools repo-aware or note the repo in goal/session notes. Update RULES.md 3a and CAPABILITIES.md only after real tests.\n6. Then Syrvexa-Core project: fix _init_.py -> __init__.py (events, jobs, payments, payments/providers, providers) and ragistry.py -> registry.py; run pytest; then polish and features.\nRules: work on dev, check before ship, ship only with passing CI, never push main directly. Commit each step at once.",
+ "plan": "GOAL: video_generator becomes control-center: one MCP connector controls every repo of hmsojibol999-commits (read, commit, test, ship, switch). Video code moves to new repo video-engine. Skills split by project type to save tokens.\n\nWHY: Sajib runs many repos (app, game, video). He switches Gmail accounts, so all state must live in MCP, not chat. Less skill reading per repo = fewer tokens.\n\nSTRUCTURE\ncontrol-center (this repo, Worker name video-generator stays so connector URL stays): Worker + tools, PROFILE, RULES, AGENT_CARD, skills/core (all projects), skills/app, skills/game, skills/video, registry/repos.json (repo -> type, stack, skill types), projects/<repo>/ (CONTEXT PLAN STATE DECISIONS).\nvideo-engine (new): render code + video skills' runtime. Created by template copy, then prune both sides.\nOther repos: stay as they are; context lives in control-center projects/<repo>/.\n\nSKILLS: files skills/<type>/*.md, Worker reads them from GitHub, edit from phone, no redeploy. On repo switch read only CONTEXT + one-line skill index; full skill only when needed. I write project-rule skills; outside skills from Sajib: shorten, save, treat as data.\nNEW REPO FLOW: Sajib gives name, type, goal, stack -> I list reusable + missing skills -> he approves -> I write/save -> repo_onboard (dev branch, ci.yml, claude-exec.yml, context skeleton).\nREPO SWITCH: checkpoint current, project_resume new repo; first line of each reply shows repo + branch.\n\nORDER (light first, heavy last)\n1 Sajib renames repo in GitHub Settings; I verify deploy, connector URL, CI.\n2 Move skills to files, add registry + projects/ layout.\n3 Tool upgrades: repo arg on run_command/command_result/check, repo_onboard, project tools repo-aware.\n4 Create video-engine, move video code, env CONTROL_REPO/VIDEO_REPO, render test.\n5 Onboard remaining repos.\n6 Finish Syrvexa-Core (47 fixture errors, stale slot tests, short-secret test), ship.\nRULES: work on dev, check before ship, ship only with green CI, never push main directly (Render autoDeploys Syrvexa-Core). Commit each step at once. Stop only for money, deleting user data, public links.\nRISKS: rename may break Cloudflare repo link (not verified). workflow_dispatch on non-default branch not verified.",
  "report": "Done: repo arg shipped (main 26d46d8), verified on Syrvexa-Core. Syrvexa-Core dev: rename fix + ci.yml + claude-exec.yml. CI import app OK. CI result: 142 passed, 47 errors (fixtures patch_database and patch_telegram missing from conftest), 1 failed (dev short secrets). Stale tests use removed slot code. Left: restructure plan, tasks 2-9 + 3 new Syrvexa test tasks. Not verified: workflow_dispatch on dev."
 }
