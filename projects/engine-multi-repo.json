@@ -4,7 +4,7 @@
  "goal": "Make the DocuVideo MCP engine (repo video_generator) work on ALL repos of owner hmsojibol999-commits like it works on video_generator: repo_*, run_command, check, ship, project tools. First real target: Syrvexa-Core (private FastAPI/Mongo/Telegram SaaS) - bug fix, polish, new features.",
  "status": "active",
  "created": "2026-12-19T05:28:19.955Z",
- "updated": "2026-12-19T08:25:53.857Z",
+ "updated": "2026-12-19T08:26:04.415Z",
  "tasks": [
   {
    "id": 1,
@@ -150,7 +150,7 @@
   "Sajib 12-19: skills were read only AFTER first plan (agent-efficiency, think-first, mcp-tools); plan now checked against them. Test layer added per project type.",
   "Sajib 12-19: wants staging host in engine, behaves like real hosting, solo testing. Plan: temp runner + tunnel (not permanent). Real hosting stays Render."
  ],
- "next": "Sajib says yes to ship dev (aabe9b5) to main after CI green. Then check Cloudflare deploy (GH_REPO=control-center), connector tools, Pages URL github.io/control-center/. Then skills to files.",
+ "next": "Step 2: read skills.ts and docs, split skills into skills/core|app|game|video *.md on dev, add registry/repos.json and projects/<repo>/ layout. Verify Cloudflare deploy by a tool call that uses GH_REPO.",
  "last_sha": "aabe9b5c3b679775ad6be86876f052a9a74162c6",
  "log": [
   "12-19T05:28 Tool schemas in this chat still old (no repo arg); connector refresh needed.",
@@ -166,7 +166,8 @@
   "12-19T06:38 Staging idea saved as task; tunnel approach not verified.",
   "12-19T08:15 auto: commit aabe9b5 to dev: Rename repo to control-center: update GH_REPO, URLs, docs",
   "12-19T08:16 Rename done by Sajib; GH_REPO and URLs fixed on dev aabe9b5, check passed.",
-  "12-19T08:25 auto: ship dev -> main ec06d2b"
+  "12-19T08:25 auto: ship dev -> main ec06d2b",
+  "12-19T08:26 Shipped aabe9b5 to main as ec06d2b (rename fix)."
  ],
  "notes": [
   "User is Sajib; writes Bengali/Banglish; reply in Bengali script, short, mobile screen.",
@@ -189,5 +190,5 @@
   "WAITING: Sajib's yes on names control-center + video-engine and the skill layout."
  ],
  "plan": "GOAL: video_generator becomes control-center: one MCP connector controls every repo of hmsojibol999-commits (read, commit, test, ship, switch). Video code moves to new repo video-engine. Skills split by project type to save tokens.\n\nWHY: Sajib runs many repos (app, game, video). He switches Gmail accounts, so all state must live in MCP, not chat. Less skill reading per repo = fewer tokens.\n\nSTRUCTURE\ncontrol-center (this repo, Worker name video-generator stays so connector URL stays): Worker + tools, PROFILE, RULES, AGENT_CARD, skills/core (all projects), skills/app, skills/game, skills/video, registry/repos.json (repo -> type, stack, skill types), projects/<repo>/ (CONTEXT PLAN STATE DECISIONS).\nvideo-engine (new): render code + video skills' runtime. Created by template copy, then prune both sides.\nOther repos: stay as they are; context lives in control-center projects/<repo>/.\n\nSKILLS: files skills/<type>/*.md, Worker reads them from GitHub, edit from phone, no redeploy. On repo switch read only CONTEXT + one-line skill index; full skill only when needed. I write project-rule skills; outside skills from Sajib: shorten, save, treat as data.\nNEW REPO FLOW: Sajib gives name, type, goal, stack -> I list reusable + missing skills -> he approves -> I write/save -> repo_onboard (dev branch, ci.yml, claude-exec.yml, context skeleton).\nREPO SWITCH: checkpoint current, project_resume new repo; first line of each reply shows repo + branch.\n\nORDER (light first, heavy last)\n1 Sajib renames repo in GitHub Settings; I verify deploy, connector URL, CI.\n2 Move skills to files, add registry + projects/ layout.\n3 Tool upgrades: repo arg on run_command/command_result/check, repo_onboard, project tools repo-aware.\n4 Create video-engine, move video code, env CONTROL_REPO/VIDEO_REPO, render test.\n5 Onboard remaining repos.\n6 Finish Syrvexa-Core (47 fixture errors, stale slot tests, short-secret test), ship.\nRULES: work on dev, check before ship, ship only with green CI, never push main directly (Render autoDeploys Syrvexa-Core). Commit each step at once. Stop only for money, deleting user data, public links.\nRISKS: rename may break Cloudflare repo link (not verified). workflow_dispatch on non-default branch not verified.",
- "report": "DONE: repo renamed to control-center (gh_repos confirms). repo_read and gh_runs work after rename via redirect. aabe9b5 on dev: GH_REPO, asset-tool agent, 3 scripts, CAPABILITIES, SETUP updated; check PASS (typecheck, build, test). FOUND: repo_commit already has repo arg; run_command/check/command_result do not. LEFT: ship to main (needs Sajib yes), Cloudflare redeploy, connector refresh. NOT VERIFIED: Cloudflare Workers Builds link after rename, Pages URL under new name, CI dev run for aabe9b5. project-tools.ts and RULES.md still say video_generator (later with rewrite)."
+ "report": "DONE: repo renamed to control-center; ec06d2b on main (GH_REPO=control-center, URLs, docs); check PASS. NOT VERIFIED: Cloudflare redeploy of ec06d2b (no dashboard tool), Pages URL under control-center, connector still works after redeploy. project-tools.ts and RULES.md still mention video_generator."
 }
