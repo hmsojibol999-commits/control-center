@@ -4,7 +4,7 @@
  "goal": "Make the DocuVideo MCP engine (repo video_generator) work on ALL repos of owner hmsojibol999-commits like it works on video_generator: repo_*, run_command, check, ship, project tools. First real target: Syrvexa-Core (private FastAPI/Mongo/Telegram SaaS) - bug fix, polish, new features.",
  "status": "active",
  "created": "2026-12-19T05:28:19.955Z",
- "updated": "2026-12-19T05:28:41.265Z",
+ "updated": "2026-12-19T05:34:35.609Z",
  "tasks": [
   {
    "id": 1,
@@ -58,7 +58,8 @@
  "next": "After Sajib refreshes the connector: repo_git create_branch dev in Syrvexa-Core with repo arg, then tasks 2-3.",
  "last_sha": "f8539f10b08d33acc5c3a1c47ea784030c38f401",
  "log": [
-  "12-19T05:28 Tool schemas in this chat still old (no repo arg); connector refresh needed."
+  "12-19T05:28 Tool schemas in this chat still old (no repo arg); connector refresh needed.",
+  "12-19T05:34 auto: commit 30f179b to dev: fix: rename _init_.py to __init__.py (5 packages) and ragistry.py to registry.py"
  ],
  "notes": [
   "User is Sajib; writes Bengali/Banglish; reply in Bengali script, short, mobile screen.",
