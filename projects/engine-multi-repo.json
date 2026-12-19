@@ -4,7 +4,7 @@
  "goal": "Make the DocuVideo MCP engine (repo video_generator) work on ALL repos of owner hmsojibol999-commits like it works on video_generator: repo_*, run_command, check, ship, project tools. First real target: Syrvexa-Core (private FastAPI/Mongo/Telegram SaaS) - bug fix, polish, new features.",
  "status": "active",
  "created": "2026-12-19T05:28:19.955Z",
- "updated": "2026-12-19T16:15:26.002Z",
+ "updated": "2026-12-19T16:15:42.764Z",
  "tasks": [
   {
    "id": 1,
@@ -167,7 +167,6 @@
  "next": "ACTIVE REPO: control-center (setup phase, NOT Syrvexa-Core yet). Do: classify 13 repos in registry, write app/game skills, onboard (claude-exec.yml on main + dev, ask yes), ask about outside skills. THEN Syrvexa-Core fixes.",
  "last_sha": "538f77a0e736ab68c8736eb83c7a3f789e110dc8",
  "log": [
-  "12-19T05:28 Tool schemas in this chat still old (no repo arg); connector refresh needed.",
   "12-19T05:34 auto: commit 30f179b to dev: fix: rename _init_.py to __init__.py (5 packages) and ragistry.py to registry.py",
   "12-19T05:34 Syrvexa-Core dev created; rename fix committed 30f179b.",
   "12-19T05:35 auto: commit 9efbeae to dev: ci: add Python CI (compile, import, pytest) and claude-exec workflow",
@@ -206,7 +205,8 @@
   "12-19T16:14 auto: gh_commit f538a5f to e_commerce_website@main: ci: add claude-exec.yml (run_command workflow)",
   "12-19T16:14 auto: gh_commit 678c3df to english_short_video_maker@main: ci: add claude-exec.yml (run_command workflow)",
   "12-19T16:15 auto: gh_commit f858cba to my_music_player@main: ci: add claude-exec.yml (run_command workflow)",
-  "12-19T16:15 auto: gh_commit b39c8bc to auto-click-app@main: ci: add claude-exec.yml (run_command workflow)"
+  "12-19T16:15 auto: gh_commit b39c8bc to auto-click-app@main: ci: add claude-exec.yml (run_command workflow)",
+  "12-19T16:15 auto: gh_commit a4e9d3a to reminder_app@main: ci: add claude-exec.yml (run_command workflow)"
  ],
  "notes": [
   "User Sajib; Bengali/Banglish, dictates; reply in Bengali script, short, phone. 'Continue' or 'Koro' = yes. Ship needs his explicit yes.",
