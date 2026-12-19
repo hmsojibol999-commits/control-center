@@ -4,7 +4,7 @@
  "goal": "Make the DocuVideo MCP engine (repo video_generator) work on ALL repos of owner hmsojibol999-commits like it works on video_generator: repo_*, run_command, check, ship, project tools. First real target: Syrvexa-Core (private FastAPI/Mongo/Telegram SaaS) - bug fix, polish, new features.",
  "status": "active",
  "created": "2026-12-19T05:28:19.955Z",
- "updated": "2026-12-19T18:19:58.509Z",
+ "updated": "2026-12-19T18:20:07.634Z",
  "tasks": [
   {
    "id": 1,
@@ -199,7 +199,6 @@
  "next": "Task 7: need Sajib's explicit yes to ship Syrvexa-Core dev 2a67415 to main (Render is OFF). Then 'refresh hoyeche' -> verify list_toolbox skills:app. Meanwhile light tasks: 23 (WEAK_POINTS line), 29 (gh_repos classify), 17.",
  "last_sha": "8633f801dedd731fffc69c4a019a3564a5876cc4",
  "log": [
-  "12-19T16:14 auto: gh_commit 678c3df to english_short_video_maker@main: ci: add claude-exec.yml (run_command workflow)",
   "12-19T16:15 auto: gh_commit f858cba to my_music_player@main: ci: add claude-exec.yml (run_command workflow)",
   "12-19T16:15 auto: gh_commit b39c8bc to auto-click-app@main: ci: add claude-exec.yml (run_command workflow)",
   "12-19T16:15 auto: gh_commit a4e9d3a to reminder_app@main: ci: add claude-exec.yml (run_command workflow)",
@@ -238,7 +237,8 @@
   "12-19T18:18 auto: run_command ddce9bd9: pip install -q -r requirements-dev.txt 2>&1 | grep -v notice | tail -2; python -m compileall -q app ",
   "12-19T18:19 auto: commit 2a67415 to dev: tests: approve test must ask for return_document=AFTER (Mongo default is BEFORE)",
   "12-19T18:19 auto: run_command f79f24ae: pip install -q -r requirements-dev.txt 2>&1 | grep -v notice | tail -2; python -c \"import app.main\" ",
-  "12-19T18:19 Syrvexa-Core tests 184/184 pass on dev; ship awaits yes"
+  "12-19T18:19 Syrvexa-Core tests 184/184 pass on dev; ship awaits yes",
+  "12-19T18:20 auto: commit eb72d28 to dev: WEAK_POINTS: planned architecture before reading skills (task 23)"
  ],
  "notes": [
   "User Sajib; Bengali/Banglish, dictates; reply in Bengali script, short, phone. 'Continue' or 'Koro' = yes. Ship needs his explicit yes.",
