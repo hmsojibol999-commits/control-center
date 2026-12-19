@@ -4,7 +4,7 @@
  "goal": "Make the DocuVideo MCP engine (repo video_generator) work on ALL repos of owner hmsojibol999-commits like it works on video_generator: repo_*, run_command, check, ship, project tools. First real target: Syrvexa-Core (private FastAPI/Mongo/Telegram SaaS) - bug fix, polish, new features.",
  "status": "active",
  "created": "2026-12-19T05:28:19.955Z",
- "updated": "2026-12-19T18:03:01.263Z",
+ "updated": "2026-12-19T18:03:32.922Z",
  "tasks": [
   {
    "id": 1,
@@ -195,7 +195,6 @@
  "next": "ACTIVE REPO: control-center (dev). T33 testing-pytest-ci.md (TestClient, dependency_overrides, async, missing fixtures patch_database/patch_telegram, ci.yml), then T34 security.md. Then show Sajib all 5, ask ship.",
  "last_sha": "072795e3eade450e0efb2a7bafc38f02a9123f05",
  "log": [
-  "12-19T08:35 bf48704 on dev: skill types + registry; check PASS.",
   "12-19T08:48 auto: ship dev -> main 9bff39e",
   "12-19T08:48 auto: run_command f3011e50: for p in check-runs status; do echo \"== $p\"; curl -s \"https://api.github.com/repos/hmsojibol999-comm",
   "12-19T08:49 9bff39e shipped and live: skills index shows core only.",
@@ -234,7 +233,8 @@
   "12-19T18:00 auto: commit a003482 to dev: skills/app/database-mongo.md: researched Mongo/Motor skill (atomic writes, upser",
   "12-19T18:01 a003482 dev: skills/app/database-mongo.md after 2 searches + database.py read; check PASS; not shipped; not run live",
   "12-19T18:02 auto: commit 072795e to dev: skills/app/telegram-bot.md: researched Telegram bot skill (webhook secret, limit",
-  "12-19T18:03 072795e dev: skills/app/telegram-bot.md; 2 searches + callback_validator read; check PASS; not shipped; some rules (answerCallbackQuery, 403, HTML escape) from own knowledge"
+  "12-19T18:03 072795e dev: skills/app/telegram-bot.md; 2 searches + callback_validator read; check PASS; not shipped; some rules (answerCallbackQuery, 403, HTML escape) from own knowledge",
+  "12-19T18:03 auto: commit ae03d11 to dev: skills/app/testing-pytest-ci.md: researched testing skill (TestClient, overrides"
  ],
  "notes": [
   "User Sajib; Bengali/Banglish, dictates; reply in Bengali script, short, phone. 'Continue' or 'Koro' = yes. Ship needs his explicit yes.",
