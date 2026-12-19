@@ -4,7 +4,7 @@
  "goal": "Make the engine understand pictures, audio and video deeply (what, where, when) on GitHub runner CPU, and build videos from a script with exact timing. Part 1 shipped to main (fdab427, 2026-12-18); this project holds what is still missing.",
  "status": "active",
  "created": "2026-12-18T13:30:23.127Z",
- "updated": "2026-12-19T04:35:19.345Z",
+ "updated": "2026-12-19T04:35:26.028Z",
  "tasks": [
   {
    "id": 1,
@@ -34,7 +34,7 @@
   {
    "id": 6,
    "title": "T6: Check find_asset URLs load inside a render",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 7,
@@ -46,10 +46,11 @@
   "T2: add timeline.json to html-video artifact + release asset (Sajib yes 12-18). WHY: manifest_check needs it for word anchors.",
   "T3: CLIP ViT-B/32 fits runner (4 CPU/15GB). Use as ranking vs query text, not fixed-label classifier. Do not add to engine without Sajib ok on 1.8GB cache / extra install time.",
   "T3 DECISION (Sajib 12-19): CLIP skipped, not added to engine. WHY: weak on anime (2 right/3 partial/1 wrong of 6), +1.8GB, +1 min per render.",
-  "T4 (default, no question): detector tested, NOT added to engine. WHY: 6-frame sample only, wrong labels on anime objects (3 false of 6 frames); only person+face boxes looked useful. Later option: YOLOv8n person + yunet face. Sajib can ask for it."
+  "T4 (default, no question): detector tested, NOT added to engine. WHY: 6-frame sample only, wrong labels on anime objects (3 false of 6 frames); only person+face boxes looked useful. Later option: YOLOv8n person + yunet face. Sajib can ask for it.",
+  "T6 (default): no retry code built. WHY: loaded OK on 2nd try, 429 was one-off; GAPS rule says note, do not build. Sajib can ask for retry."
  ],
- "next": "T6: read render f87a31d0e567474a874d7c3717265d00 (retry, same assets). If fails with 429 again, add retry (3 tries, wait 2-4s) in render_html.py download() on dev. If OK, T6 done.",
- "last_sha": "7f75aad05e8d46c948cc9d89dfad82608dc91f1f",
+ "next": "T5 (heavy): footage_query test, many scenes and odd topics, via make_video. Then T7: deploy check, CAPABILITIES+GAPS, check, CI green, ask Sajib one line, ship.",
+ "last_sha": "09c47ebb328603b5cb82098ddb881d6659a7ca8c",
  "log": [
   "12-18T15:07 Sajib stopped (limit low). No code in part 2 yet. CLIs: frame_picker VIDEO OUTDIR; sensors VIDEO OUTDIR --picks OUT/picks.json; evidence DIR",
   "12-18T15:11 auto: run_command 13b0eb6a: set -e",
@@ -86,7 +87,8 @@
   "12-19T04:31 T6: render 1f69d370 failed, HTTP 429 in download() (render_html.py:74, UA 'docuvideo'). Curl test b45c688c running. No code changed.",
   "12-19T04:31 auto: render_html job f87a31d0e567474a874d7c3717265d00 (preview)",
   "12-19T04:31 T6: curl b45c688c all 200 (UA docuvideo ok). 429 not reproduced; retry render f87a31d0e567474a874d7c3717265d00.",
-  "12-19T04:35 auto: commit 09c47eb to dev: T6: GAPS: find_asset loads in render; one 429 failure, no retry in download()"
+  "12-19T04:35 auto: commit 09c47eb to dev: T6: GAPS: find_asset loads in render; one 429 failure, no retry in download()",
+  "12-19T04:35 T6 done, GAPS 09c47eb. Jobs 1f69d370 (429 fail), f87a31d0 (ok, icon+photo)."
  ],
  "notes": [
   "Omni/Gemini (A5, T9) is OUT. Do not build or ask again.",
@@ -101,5 +103,5 @@
   "T3 DONE: CLIP skipped by Sajib 12-19. Do not add it."
  ],
  "plan": "WHY: Part 1 (project av-intelligence-engine) shipped evidence.py, manifest_check.py, frame_picker.py, sensors.py, skill timing-pass. All only unit-tested. Real understanding is not there yet: no CLIP, no object detector, no run on a real long video. Sajib said: leave out Omni/Gemini (A5/T9).\n\nHOW (order: light first, heavy last):\n1. Real test: run frame_picker, sensors, manifest_check on a real render/video via run_command (BIGGEST risk: only unit-tested so far). Record results in CAPABILITIES A19.\n2. timeline.json: make a tool/path so manifest_check can read it after a render (see GAPS.md line about report.txt fallback).\n3. CLIP text-image match on CPU: test a small model download on the runner (size, speed). Only add if it fits runner (4 CPU, 16GB).\n4. Small object/face detector on CPU: same test. Add only if measured OK.\n5. footage_query test with more scenes and odd topics (heavy, last).\n6. Check find_asset URLs load inside a render.\n7. Confirm Cloudflare deploy of fdab427 finished; update CAPABILITIES + GAPS; check; CI; ship.\nNo code until Sajib says yes. Work on dev.",
- "report": "T1, T2, T3, T4 done. T3 CLIP skipped by Sajib. T4: YOLOv8n person 2 right, 1 person missed, 3 wrong object labels on anime; yunet faces 2 of 3 anime faces. Not added, noted in GAPS 7f75aad. Not verified: other videos, real-photo footage, anime cascade (OpenCV 5.1 lacks it). Left: T5, T6, T7."
+ "report": "T1, T2, T3(CLIP skipped), T4(not added), T6 done. T6: find_asset icon + photo both load in a render (job f87a31d0). One render failed with HTTP 429 on an asset download (job 1f69d370); no retry in download(); noted in GAPS 09c47eb, not built. Not verified: other asset types (model, texture, hdri), big files, which URL gave 429. Left: T5 (heavy), T7."
 }
