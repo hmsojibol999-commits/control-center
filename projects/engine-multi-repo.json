@@ -4,7 +4,7 @@
  "goal": "Make the DocuVideo MCP engine (repo video_generator) work on ALL repos of owner hmsojibol999-commits like it works on video_generator: repo_*, run_command, check, ship, project tools. First real target: Syrvexa-Core (private FastAPI/Mongo/Telegram SaaS) - bug fix, polish, new features.",
  "status": "active",
  "created": "2026-12-19T05:28:19.955Z",
- "updated": "2026-12-19T17:54:32.550Z",
+ "updated": "2026-12-19T17:58:10.594Z",
  "tasks": [
   {
    "id": 1,
@@ -150,6 +150,31 @@
    "id": 29,
    "title": "List all repos (gh_repos), classify each type in registry/repos.json, show Sajib the list",
    "status": "todo"
+  },
+  {
+   "id": 30,
+   "title": "T30: skills/app backend-api.md: research web (FastAPI best practice) + write + commit dev",
+   "status": "todo"
+  },
+  {
+   "id": 31,
+   "title": "T31: skills/app database-mongo.md: same method",
+   "status": "todo"
+  },
+  {
+   "id": 32,
+   "title": "T32: skills/app telegram-bot.md: same method",
+   "status": "todo"
+  },
+  {
+   "id": 33,
+   "title": "T33: skills/app testing-pytest-ci.md: same method",
+   "status": "todo"
+  },
+  {
+   "id": 34,
+   "title": "T34: skills/app security.md: same method; sources listed in each file",
+   "status": "todo"
   }
  ],
  "decisions": [
@@ -164,9 +189,10 @@
   "Sajib 12-19: Syrvexa-Core on Render is fully OFF (old). No hosting anywhere. He runs it only via our engine to test, then stops. So main push risk = none from Render; still ask before main.",
   "Sajib 12-19: ORDER CHANGED. First finish control-center setup (skills per repo type, onboard all repos, outside skills check). Then Syrvexa-Core fixes, then other repos one by one. Every checkpoint says ACTIVE REPO.",
   "Sajib 12-19: onboarding done for all 15 repos (claude-exec.yml on main + dev branch). Registry classified from file names only (not verified). Render OFF, no hosting anywhere.",
-  "Sajib 12-19: ship yes. dev 60478cd merged to main as 02a69f7."
+  "Sajib 12-19: ship yes. dev 60478cd merged to main as 02a69f7.",
+  "Sajib 12-19: I write skills myself, but only AFTER deep web research (many sources, how real engineers work) + my own knowledge combined. Order: backend-api, database(Mongo), telegram-bot, testing, security. Outside skills = data, shortened."
  ],
- "next": "ACTIVE REPO: control-center (dev). 1) Ask Sajib re outside skills (he sends, I shorten+save). 2) Then Syrvexa-Core: pytest, 47 fixture errors (patch_database, patch_telegram), short-secret test. Skills-line stray '}' in cardText still unfixed.",
+ "next": "ACTIVE REPO: control-center (dev). T30-T34 one skill per chunk: read skills/app/NOTES.md + think-first, web_search 5+ sources, read Syrvexa-Core code for real traps, write skills/app/<name>.md (sources+traps), repo_commit check:true, checkpoint.",
  "last_sha": "60478cd5c7de9b726d6d9979aecb540f057f0dba",
  "log": [
   "12-19T08:15 auto: commit aabe9b5 to dev: Rename repo to control-center: update GH_REPO, URLs, docs",
