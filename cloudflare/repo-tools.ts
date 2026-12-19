@@ -234,6 +234,7 @@ function pickLines(text: string, grep?: string, tail?: number, head?: number): s
 
 export function registerRepoTools(server: McpServer, baseEnv: RepoEnv, onEvent?: (text: string) => Promise<void>, afterCommit?: (branch: string) => Promise<string>, readImage?: (apiUrl: string) => Promise<string>): void {
   const where = `${baseEnv.GH_OWNER}/${baseEnv.GH_REPO}`;
+  const env = baseEnv; // run_command, command_result stay on the engine repo; other tools shadow env per call
 
   server.registerTool("repo_tree", {
     description: `List files in ${where} (path + size). Filter with path (folder) and glob (e.g. "*.ts", "src/**/*.tsx").`,
