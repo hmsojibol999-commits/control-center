@@ -4,7 +4,7 @@
  "goal": "Make the DocuVideo MCP engine (repo video_generator) work on ALL repos of owner hmsojibol999-commits like it works on video_generator: repo_*, run_command, check, ship, project tools. First real target: Syrvexa-Core (private FastAPI/Mongo/Telegram SaaS) - bug fix, polish, new features.",
  "status": "active",
  "created": "2026-12-19T05:28:19.955Z",
- "updated": "2026-12-19T16:05:38.470Z",
+ "updated": "2026-12-19T16:07:53.430Z",
  "tasks": [
   {
    "id": 1,
@@ -150,7 +150,8 @@
   "Sajib 12-19: skills were read only AFTER first plan (agent-efficiency, think-first, mcp-tools); plan now checked against them. Test layer added per project type.",
   "Sajib 12-19: wants staging host in engine, behaves like real hosting, solo testing. Plan: temp runner + tunnel (not permanent). Real hosting stays Render.",
   "Step 2 changed to lean: skills stay in cloudflare/skills.ts (41, tested, lazy already). Add type tags + registry/repos.json; project_resume and skills index show only core + the repo's types. New app/game skills = skills/<type>/*.md read from GitHub at runtime.",
-  "GitHub dispatch 404 when claude-exec.yml exists only on dev: workflow must be on default branch (main) of that repo. Needs Sajib's yes (Render autodeploys main)."
+  "GitHub dispatch 404 when claude-exec.yml exists only on dev: workflow must be on default branch (main) of that repo. Needs Sajib's yes (Render autodeploys main).",
+  "Sajib 12-19: Syrvexa-Core on Render is fully OFF (old). No hosting anywhere. He runs it only via our engine to test, then stops. So main push risk = none from Render; still ask before main."
  ],
  "next": "Ask Sajib: ship claude-exec.yml (only file) to Syrvexa-Core main? If yes, re-test run_command repo=Syrvexa-Core ref=dev. Then task 7/10/11/12.",
  "last_sha": "538f77a0e736ab68c8736eb83c7a3f789e110dc8",
