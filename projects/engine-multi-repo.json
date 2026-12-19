@@ -4,7 +4,7 @@
  "goal": "Make the DocuVideo MCP engine (repo video_generator) work on ALL repos of owner hmsojibol999-commits like it works on video_generator: repo_*, run_command, check, ship, project tools. First real target: Syrvexa-Core (private FastAPI/Mongo/Telegram SaaS) - bug fix, polish, new features.",
  "status": "active",
  "created": "2026-12-19T05:28:19.955Z",
- "updated": "2026-12-19T18:10:37.544Z",
+ "updated": "2026-12-19T18:15:14.480Z",
  "tasks": [
   {
    "id": 1,
@@ -196,7 +196,6 @@
  "next": "ACTIVE REPO: control-center (dev). 1) Sajib yes -> ship dev 8633f80 (file skills in list_toolbox); he says 'refresh hoyeche'; verify list_toolbox skills:app and skill:backend-api work live. 2) Then Syrvexa-Core tasks 10, 11, 12, 7.",
  "last_sha": "8633f801dedd731fffc69c4a019a3564a5876cc4",
  "log": [
-  "12-19T16:05 8f04c9d Syrvexa-Core dev: claude-exec.yml added. run_command repo=Syrvexa-Core ref=dev still 404 on dispatch.",
   "12-19T16:09 auto: gh_commit 281f6a2 to Syrvexa-Core@main: ci: add claude-exec.yml (run_command workflow)",
   "12-19T16:09 auto: run_command ff1f5b96: set -e; python --version; ls; ls .github/workflows; git branch --show-current",
   "12-19T16:09 281f6a2 Syrvexa-Core main: claude-exec.yml. run_command repo=Syrvexa-Core ref=dev VERIFIED (job ff1f5b96, py3.12, ci.yml exists on dev).",
@@ -235,7 +234,8 @@
   "12-19T18:07 auto: ship dev -> main 56e6183",
   "12-19T18:07 Shipped 56e6183 to main (5 app skills + NOTES index)",
   "12-19T18:09 auto: commit 8633f80 to dev: list_toolbox reads skills/<type>/*.md from GitHub (file skills), fix stray brace",
-  "12-19T18:10 8633f80 dev: cloudflare/file-skills.ts, worker.ts list_toolbox calls fileSkillsText, cardText stray } fixed, test in skills.test.ts; check PASS; not shipped; not live-verified (reads default ref main)"
+  "12-19T18:10 8633f80 dev: cloudflare/file-skills.ts, worker.ts list_toolbox calls fileSkillsText, cardText stray } fixed, test in skills.test.ts; check PASS; not shipped; not live-verified (reads default ref main)",
+  "12-19T18:15 auto: ship dev -> main ea4f052"
  ],
  "notes": [
   "User Sajib; Bengali/Banglish, dictates; reply in Bengali script, short, phone. 'Continue' or 'Koro' = yes. Ship needs his explicit yes.",
