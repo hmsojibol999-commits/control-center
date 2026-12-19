@@ -116,9 +116,10 @@ export function registerDevTools(server: McpServer, baseEnv: RepoEnv, onEvent?: 
       ref: z.string().max(200).default("dev"),
       steps: z.array(z.enum(["typecheck", "build", "test"])).min(1).default(["typecheck", "build", "test"]),
       wait_seconds: z.number().int().min(0).max(120).default(60),
+      repo: REPO_ARG,
     },
-  }, async ({ ref, steps, wait_seconds }) => {
-    try { return ok(await runCheck(baseEnv, ref, steps, wait_seconds)); } catch (e) { return fail(e); }
+  }, async ({ ref, steps, wait_seconds, repo }) => {
+    try { return ok(await runCheck(repoEnv(baseEnv, repo), ref, steps, wait_seconds)); } catch (e) { return fail(e); }
   });
 
   server.registerTool("ship", {

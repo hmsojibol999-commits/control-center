@@ -234,7 +234,7 @@ function pickLines(text: string, grep?: string, tail?: number, head?: number): s
 
 export function registerRepoTools(server: McpServer, baseEnv: RepoEnv, onEvent?: (text: string) => Promise<void>, afterCommit?: (branch: string) => Promise<string>, readImage?: (apiUrl: string) => Promise<string>): void {
   const where = `${baseEnv.GH_OWNER}/${baseEnv.GH_REPO}`;
-  const env = baseEnv; // run_command, command_result stay on the engine repo; other tools shadow env per call
+  const env = baseEnv; // every tool takes an optional repo and shadows env per call
 
   server.registerTool("repo_tree", {
     description: `List files in ${where} (path + size). Filter with path (folder) and glob (e.g. "*.ts", "src/**/*.tsx").`,
@@ -521,9 +521,11 @@ export function registerRepoTools(server: McpServer, baseEnv: RepoEnv, onEvent?:
       setup: z.enum(["node", "python", "both", "none"]).default("node"),
       commit_message: z.string().max(300).optional(),
       timeout_minutes: z.number().int().min(1).max(60).default(15),
+      repo: REPO_ARG,
     },
-  }, async ({ command, ref, setup, commit_message, timeout_minutes }) => {
+  }, async ({ command, ref, setup, commit_message, timeout_minutes, repo }) => {
     try {
+      const env = repoEnv(baseEnv, repo);
       const target = shortBranch(ref || WORK_BRANCH);
       if (commit_message) assertWritable(target, defRef(env));
       const jobId = crypto.randomUUID().replaceAll("-", "");
@@ -550,9 +552,11 @@ export function registerRepoTools(server: McpServer, baseEnv: RepoEnv, onEvent?:
       grep: z.string().max(200).optional().describe("Regex; matching lines (+2 context) from the full log"),
       tail: z.number().int().min(1).max(2000).optional().describe("Last N lines of the full log"),
       head: z.number().int().min(1).max(2000).optional().describe("First N lines of the full log"),
+      repo: REPO_ARG,
     },
-  }, async ({ job_id, wait_seconds, grep, tail, head }) => {
+  }, async ({ job_id, wait_seconds, grep, tail, head, repo }) => {
     try {
+      const env = repoEnv(baseEnv, repo);
       let run = await findExecRun(env, job_id);
       const until = Date.now() + (wait_seconds ?? 0) * 1000;
       while ((!run || run.status !== "completed") && Date.now() + 6000 < until) {
