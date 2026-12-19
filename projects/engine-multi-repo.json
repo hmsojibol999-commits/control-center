@@ -4,7 +4,7 @@
  "goal": "Make the DocuVideo MCP engine (repo video_generator) work on ALL repos of owner hmsojibol999-commits like it works on video_generator: repo_*, run_command, check, ship, project tools. First real target: Syrvexa-Core (private FastAPI/Mongo/Telegram SaaS) - bug fix, polish, new features.",
  "status": "active",
  "created": "2026-12-19T05:28:19.955Z",
- "updated": "2026-12-19T18:26:37.209Z",
+ "updated": "2026-12-19T18:27:02.102Z",
  "tasks": [
   {
    "id": 1,
@@ -201,7 +201,6 @@
  "next": "Task 8 on dev: 1) tests for subscription transitions (read subscription_service 345-1120 first). 2) README/manifest update vs code. 3) splits only for files with tests. Then ask Sajib to ship; task 9 ask features. Also 'refresh hoyeche' -> verify list_toolbox skills:app.",
  "last_sha": "eb72d2869b081b29f9a7bfbbe634d40ca61f22e3",
  "log": [
-  "12-19T16:20 22df3cc on control-center dev: registry 15 repos, skills/app+game NOTES.md; check PASS. NovaArena run_command verified. NOT shipped.",
   "12-19T16:23 auto: commit 60478cd to dev: project_resume shows ACTIVE REPO + phase on top (reads registry/repos.json)",
   "12-19T16:23 60478cd dev: activeRepoText in cloudflare/project-tools.ts; check PASS; not shipped",
   "12-19T16:24 auto: ship dev -> main 02a69f7",
@@ -240,7 +239,8 @@
   "12-19T18:22 auto: run_command dba4caf1: pip install -q -r requirements-dev.txt 2>&1 | grep -v notice | tail -2; pytest -q --no-header -p no:",
   "12-19T18:23 subscription tests part 1: 207 pass",
   "12-19T18:25 auto: commit b0da50f to dev: WEAK_POINTS: followed NEXT line instead of the newer ORDER decision",
-  "12-19T18:26 auto: run_command 4839662b: echo \"== top level ==\"; git ls-files | awk -F/ '{print $1}' | sort | uniq -c | sort -rn; echo \"== se"
+  "12-19T18:26 auto: run_command 4839662b: echo \"== top level ==\"; git ls-files | awk -F/ '{print $1}' | sort | uniq -c | sort -rn; echo \"== se",
+  "12-19T18:27 auto: run_command d11fe73f: echo \"== cloudflare ==\"; git ls-files cloudflare | sed 's#cloudflare/##' | tr '\\n' ' '; echo; echo \""
  ],
  "notes": [
   "User Sajib; Bengali/Banglish, dictates; reply in Bengali script, short, phone. 'Continue' or 'Koro' = yes. Ship needs his explicit yes.",
