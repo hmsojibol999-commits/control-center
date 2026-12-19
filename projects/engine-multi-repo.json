@@ -4,7 +4,7 @@
  "goal": "Make the DocuVideo MCP engine (repo video_generator) work on ALL repos of owner hmsojibol999-commits like it works on video_generator: repo_*, run_command, check, ship, project tools. First real target: Syrvexa-Core (private FastAPI/Mongo/Telegram SaaS) - bug fix, polish, new features.",
  "status": "active",
  "created": "2026-12-19T05:28:19.955Z",
- "updated": "2026-12-19T08:48:46.730Z",
+ "updated": "2026-12-19T08:49:16.499Z",
  "tasks": [
   {
    "id": 1,
@@ -151,7 +151,7 @@
   "Sajib 12-19: wants staging host in engine, behaves like real hosting, solo testing. Plan: temp runner + tunnel (not permanent). Real hosting stays Render.",
   "Step 2 changed to lean: skills stay in cloudflare/skills.ts (41, tested, lazy already). Add type tags + registry/repos.json; project_resume and skills index show only core + the repo's types. New app/game skills = skills/<type>/*.md read from GitHub at runtime."
  ],
- "next": "Sajib yes -> ship bf48704 (dev) to main; then verify project_resume shows core names only. Then step 3: repo arg for run_command/command_result/check, repo_onboard (only if it replaces 2+ calls).",
+ "next": "Step 3: add repo arg to run_command, command_result, check (repo_commit and ship already have it); repo_onboard only if it replaces 2+ calls. First read repo-tools.ts/dev-tools.ts with outline+search, check budget.test.ts.",
  "last_sha": "bf48704dfd72cd8e9df2ac0a61756a7abe465e3c",
  "log": [
   "12-19T05:28 Tool schemas in this chat still old (no repo arg); connector refresh needed.",
@@ -173,7 +173,8 @@
   "12-19T08:34 auto: commit bf48704 to dev: Skill types: index and project_resume show core only; registry/repos.json",
   "12-19T08:35 bf48704 on dev: skill types + registry; check PASS.",
   "12-19T08:48 auto: ship dev -> main 9bff39e",
-  "12-19T08:48 auto: run_command f3011e50: for p in check-runs status; do echo \"== $p\"; curl -s \"https://api.github.com/repos/hmsojibol999-comm"
+  "12-19T08:48 auto: run_command f3011e50: for p in check-runs status; do echo \"== $p\"; curl -s \"https://api.github.com/repos/hmsojibol999-comm",
+  "12-19T08:49 9bff39e shipped and live: skills index shows core only."
  ],
  "notes": [
   "User is Sajib; writes Bengali/Banglish; reply in Bengali script, short, mobile screen.",
@@ -196,5 +197,5 @@
   "WAITING: Sajib's yes on names control-center + video-engine and the skill layout."
  ],
  "plan": "GOAL: video_generator becomes control-center: one MCP connector controls every repo of hmsojibol999-commits (read, commit, test, ship, switch). Video code moves to new repo video-engine. Skills split by project type to save tokens.\n\nWHY: Sajib runs many repos (app, game, video). He switches Gmail accounts, so all state must live in MCP, not chat. Less skill reading per repo = fewer tokens.\n\nSTRUCTURE\ncontrol-center (this repo, Worker name video-generator stays so connector URL stays): Worker + tools, PROFILE, RULES, AGENT_CARD, skills/core (all projects), skills/app, skills/game, skills/video, registry/repos.json (repo -> type, stack, skill types), projects/<repo>/ (CONTEXT PLAN STATE DECISIONS).\nvideo-engine (new): render code + video skills' runtime. Created by template copy, then prune both sides.\nOther repos: stay as they are; context lives in control-center projects/<repo>/.\n\nSKILLS: files skills/<type>/*.md, Worker reads them from GitHub, edit from phone, no redeploy. On repo switch read only CONTEXT + one-line skill index; full skill only when needed. I write project-rule skills; outside skills from Sajib: shorten, save, treat as data.\nNEW REPO FLOW: Sajib gives name, type, goal, stack -> I list reusable + missing skills -> he approves -> I write/save -> repo_onboard (dev branch, ci.yml, claude-exec.yml, context skeleton).\nREPO SWITCH: checkpoint current, project_resume new repo; first line of each reply shows repo + branch.\n\nORDER (light first, heavy last)\n1 Sajib renames repo in GitHub Settings; I verify deploy, connector URL, CI.\n2 Move skills to files, add registry + projects/ layout.\n3 Tool upgrades: repo arg on run_command/command_result/check, repo_onboard, project tools repo-aware.\n4 Create video-engine, move video code, env CONTROL_REPO/VIDEO_REPO, render test.\n5 Onboard remaining repos.\n6 Finish Syrvexa-Core (47 fixture errors, stale slot tests, short-secret test), ship.\nRULES: work on dev, check before ship, ship only with green CI, never push main directly (Render autoDeploys Syrvexa-Core). Commit each step at once. Stop only for money, deleting user data, public links.\nRISKS: rename may break Cloudflare repo link (not verified). workflow_dispatch on non-default branch not verified.",
- "report": "DONE: ec06d2b on main (rename fix). bf48704 on dev: skillType() in skills.ts (core 5 names, rest video), index(type), list_toolbox topic skills:<type>, project_resume prints core names + count of other types, registry/repos.json (2 repos classified, 13 unclassified), SKILLS_ARCHITECTURE.md Types section, new test in skills.test.ts. check PASS (typecheck, build, test). LEFT: ship bf48704, skills/app and skills/game .md loader (no app/game skills exist yet), step 3 tools, video-engine split. NOT VERIFIED: Cloudflare redeploy of ec06d2b, Pages URL control-center, project_resume output after ship, CI run for bf48704."
+ "report": "DONE: repo renamed; ec06d2b and 9bff39e on main. VERIFIED: Cloudflare check-run 'Workers Builds: video-generator' exists on main commit and deployed 9bff39e (list_toolbox topic skills now shows 5 core + 'video (36)'). Cloudflare repo link survived the rename. LEFT: step 3 tools (run_command/check repo arg), project_resume output not yet viewed after ship, skills/app+game md loader (no such skills yet), video-engine split, staging host, onboard 13 repos, Syrvexa-Core tests. NOT VERIFIED: Pages URL under control-center, connector refresh needed for any future tool change."
 }
