@@ -4,7 +4,7 @@
  "goal": "Make the DocuVideo MCP engine (repo video_generator) work on ALL repos of owner hmsojibol999-commits like it works on video_generator: repo_*, run_command, check, ship, project tools. First real target: Syrvexa-Core (private FastAPI/Mongo/Telegram SaaS) - bug fix, polish, new features.",
  "status": "active",
  "created": "2026-12-19T05:28:19.955Z",
- "updated": "2026-12-19T16:16:35.581Z",
+ "updated": "2026-12-19T16:17:46.420Z",
  "tasks": [
   {
    "id": 1,
@@ -167,7 +167,6 @@
  "next": "ACTIVE REPO: control-center (setup phase, NOT Syrvexa-Core yet). Do: classify 13 repos in registry, write app/game skills, onboard (claude-exec.yml on main + dev, ask yes), ask about outside skills. THEN Syrvexa-Core fixes.",
  "last_sha": "538f77a0e736ab68c8736eb83c7a3f789e110dc8",
  "log": [
-  "12-19T05:35 Committed ci.yml + claude-exec.yml to Syrvexa-Core dev 9efbeae; waiting for CI.",
   "12-19T05:48 Paused for restructure planning. Syrvexa-Core dev has rename fix 30f179b + CI 9efbeae; CI run shows 142 pass, 47 errors, 1 fail.",
   "12-19T06:02 Limit near end; saved restructure DRAFT in session notes.",
   "12-19T06:12 Saved restructure draft + MCP-only rule; no code changed.",
@@ -206,7 +205,8 @@
   "12-19T16:15 auto: gh_commit a4e9d3a to reminder_app@main: ci: add claude-exec.yml (run_command workflow)",
   "12-19T16:16 auto: gh_commit f4d3aa4 to ultimate_engine-@main: ci: add claude-exec.yml (run_command workflow)",
   "12-19T16:16 auto: gh_commit e119f6c to Syrvexa-Text-Tools-Bot@main: ci: add claude-exec.yml (run_command workflow)",
-  "12-19T16:16 auto: gh_commit 3de429e to Syrvexa-Movie-series-Downloader-Bot@main: ci: add claude-exec.yml (run_command workflow)"
+  "12-19T16:16 auto: gh_commit 3de429e to Syrvexa-Movie-series-Downloader-Bot@main: ci: add claude-exec.yml (run_command workflow)",
+  "12-19T16:17 auto: gh_commit 22df3cc to control-center@dev: registry: classify all 15 repos, active repo pointer; skills/app and skills/game"
  ],
  "notes": [
   "User Sajib; Bengali/Banglish, dictates; reply in Bengali script, short, phone. 'Continue' or 'Koro' = yes. Ship needs his explicit yes.",
