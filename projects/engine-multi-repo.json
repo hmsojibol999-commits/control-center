@@ -4,7 +4,7 @@
  "goal": "Make the DocuVideo MCP engine (repo video_generator) work on ALL repos of owner hmsojibol999-commits like it works on video_generator: repo_*, run_command, check, ship, project tools. First real target: Syrvexa-Core (private FastAPI/Mongo/Telegram SaaS) - bug fix, polish, new features.",
  "status": "active",
  "created": "2026-12-19T05:28:19.955Z",
- "updated": "2026-12-19T08:48:02.528Z",
+ "updated": "2026-12-19T08:48:46.730Z",
  "tasks": [
   {
    "id": 1,
@@ -172,7 +172,8 @@
   "12-19T08:31 Found 41 skills, bodies lazy; waste = name list + index shown for all types.",
   "12-19T08:34 auto: commit bf48704 to dev: Skill types: index and project_resume show core only; registry/repos.json",
   "12-19T08:35 bf48704 on dev: skill types + registry; check PASS.",
-  "12-19T08:48 auto: ship dev -> main 9bff39e"
+  "12-19T08:48 auto: ship dev -> main 9bff39e",
+  "12-19T08:48 auto: run_command f3011e50: for p in check-runs status; do echo \"== $p\"; curl -s \"https://api.github.com/repos/hmsojibol999-comm"
  ],
  "notes": [
   "User is Sajib; writes Bengali/Banglish; reply in Bengali script, short, mobile screen.",
