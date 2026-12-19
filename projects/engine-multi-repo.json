@@ -2,9 +2,9 @@
  "slug": "engine-multi-repo",
  "name": "Engine-multi-repo",
  "goal": "Make the DocuVideo MCP engine (repo video_generator) work on ALL repos of owner hmsojibol999-commits like it works on video_generator: repo_*, run_command, check, ship, project tools. First real target: Syrvexa-Core (private FastAPI/Mongo/Telegram SaaS) - bug fix, polish, new features.",
- "status": "active",
+ "status": "paused",
  "created": "2026-12-19T05:28:19.955Z",
- "updated": "2026-12-19T05:35:23.500Z",
+ "updated": "2026-12-19T05:48:30.340Z",
  "tasks": [
   {
    "id": 1,
@@ -50,30 +50,47 @@
    "id": 9,
    "title": "Syrvexa-Core: new features (ask Sajib)",
    "status": "todo"
+  },
+  {
+   "id": 10,
+   "title": "Syrvexa-Core: restore missing pytest fixtures patch_database/patch_telegram in tests/conftest.py (47 tests error)",
+   "status": "todo"
+  },
+  {
+   "id": 11,
+   "title": "Syrvexa-Core: update stale slot tests (slots moved to _deprecated_slots, _find_free_slot and _create_slots_for_payment removed)",
+   "status": "todo"
+  },
+  {
+   "id": 12,
+   "title": "Syrvexa-Core: fix test_development_allows_short_secrets (config enforces min 32 chars even in development)",
+   "status": "todo"
   }
  ],
  "decisions": [
-  "Sajib said yes (suru korun); project active. repo arg already shipped to main 26d46d8."
+  "Sajib said yes (suru korun); project active. repo arg already shipped to main 26d46d8.",
+  "Sajib wants to restructure: this repo becomes control-center; video code moves to a new repo. Planning first, he approves, then I update plan and continue."
  ],
- "next": "Read CI result of Syrvexa-Core dev (gh_runs dev); fix test failures; then test workflow_dispatch of claude-exec.yml on dev.",
+ "next": "Present restructure plan (control-center + video-engine, skills as files, project/session context). On his OK: replace plan with project_checkpoint, then start step 1.",
  "last_sha": "f8539f10b08d33acc5c3a1c47ea784030c38f401",
  "log": [
   "12-19T05:28 Tool schemas in this chat still old (no repo arg); connector refresh needed.",
   "12-19T05:34 auto: commit 30f179b to dev: fix: rename _init_.py to __init__.py (5 packages) and ragistry.py to registry.py",
   "12-19T05:34 Syrvexa-Core dev created; rename fix committed 30f179b.",
   "12-19T05:35 auto: commit 9efbeae to dev: ci: add Python CI (compile, import, pytest) and claude-exec workflow",
-  "12-19T05:35 Committed ci.yml + claude-exec.yml to Syrvexa-Core dev 9efbeae; waiting for CI."
+  "12-19T05:35 Committed ci.yml + claude-exec.yml to Syrvexa-Core dev 9efbeae; waiting for CI.",
+  "12-19T05:48 Paused for restructure planning. Syrvexa-Core dev has rename fix 30f179b + CI 9efbeae; CI run shows 142 pass, 47 errors, 1 fail."
  ],
  "notes": [
   "User is Sajib; writes Bengali/Banglish; reply in Bengali script, short, mobile screen.",
-  "User wants all repos controllable like video_generator (read, commit, test, ship).",
-  "Workflow he chose: commit to dev, tests pass, then ship to main.",
-  "Syrvexa-Core: private, Render autoDeploy on main, so never push main directly.",
-  "Syrvexa-Core needs bug fix, polish, new features; first bug fix: _init_.py names and ragistry.py.",
-  "Update checkpoint after each chunk of work (his request).",
-  "No dev branch or CI existed in Syrvexa-Core at start (found 2026-12-19).",
-  "New tool schemas need connector refresh (Settings > Connectors) and a new chat."
+  "Goal: one control-center repo controls all repos A to Z (read, commit, test, ship).",
+  "He wants restructure: rename video_generator to control center, new repo for video code.",
+  "He is not good at planning: I plan and recommend, he approves, then I set up everything.",
+  "Needs two kinds of context: project context (per repo, durable) and session context (per chat).",
+  "Workflow: dev branch, tests pass, then ship to main. Never push main directly (Render autoDeploys Syrvexa-Core).",
+  "Update checkpoint after each chunk of work.",
+  "New tool schemas need connector refresh; Worker name video-generator should stay so connector URL does not change."
  ],
  "plan": "WHAT: one connector, every repo of the owner, same powers as video_generator.\nWHY: Sajib wants to build and fix all his repos (first Syrvexa-Core) from the phone with dev -> tests -> ship to main.\n\nDONE already (shipped to main 26d46d8): optional `repo` arg on repo_tree/read/search/commit/git/outline, actions, ship (+ci_check). repo_commit auto-creates dev from main on other repos.\n\nHOW (next):\n1. Verify the new repo arg on Syrvexa-Core (create dev, read, commit).\n2. Test whether workflow_dispatch works on a non-default branch (dev) so no main edit is needed for workflow files. If not, commit the workflow files to main once per repo.\n3. Add .github/workflows/claude-exec.yml + ci.yml (pytest) to Syrvexa-Core.\n4. Engine: add `repo` arg to run_command, command_result, check (dispatch that repo's own claude-exec.yml; check picks steps by stack: node vs python). Keep tool text under budget.\n5. Engine: make project tools repo-aware or note the repo in goal/session notes. Update RULES.md 3a and CAPABILITIES.md only after real tests.\n6. Then Syrvexa-Core project: fix _init_.py -> __init__.py (events, jobs, payments, payments/providers, providers) and ragistry.py -> registry.py; run pytest; then polish and features.\nRules: work on dev, check before ship, ship only with passing CI, never push main directly. Commit each step at once.",
- "report": "Done: repo arg verified on Syrvexa-Core. dev has rename fix 30f179b and workflows 9efbeae (ci.yml job 'Python tests', claude-exec.yml). Left: read CI, dispatch test, engine run_command/check repo arg, ship. Not verified: pytest result, workflow dispatch on non-default branch."
+ "report": "Done: repo arg shipped (main 26d46d8), verified on Syrvexa-Core. Syrvexa-Core dev: rename fix + ci.yml + claude-exec.yml. CI import app OK. CI result: 142 passed, 47 errors (fixtures patch_database and patch_telegram missing from conftest), 1 failed (dev short secrets). Stale tests use removed slot code. Left: restructure plan, tasks 2-9 + 3 new Syrvexa test tasks. Not verified: workflow_dispatch on dev."
 }
