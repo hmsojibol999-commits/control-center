@@ -9,3 +9,4 @@ For repos typed `app` in registry/repos.json. Only what Claude cannot know alone
 - Android and Flutter apps: the repo's own workflow builds the APK. Read the result with gh_runs / actions. Not verified: building an APK inside run_command.
 - No live hosting anywhere (Sajib 12-19). Nothing is deployed; testing on the runner is enough.
 - Before telling Sajib it works: show the command and its exit code. If not run, say 'not verified'.
+- Skills for app repos (read the one that fits with repo_read skills/app/<name>.md; ref dev/main): backend-api (FastAPI, webhooks, OWASP API), database-mongo (atomic writes, upsert race, indexes), telegram-bot (webhook secret, limits, callbacks), testing-pytest-ci (pytest, fixtures, CI), security (secrets, sessions, crypto, OTP, logs). Written from web research + Syrvexa-Core code; not run live. list_toolbox does not list them yet (Worker reads only built-in skills).
