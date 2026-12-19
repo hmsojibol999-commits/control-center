@@ -4,7 +4,7 @@
  "goal": "Make the DocuVideo MCP engine (repo video_generator) work on ALL repos of owner hmsojibol999-commits like it works on video_generator: repo_*, run_command, check, ship, project tools. First real target: Syrvexa-Core (private FastAPI/Mongo/Telegram SaaS) - bug fix, polish, new features.",
  "status": "active",
  "created": "2026-12-19T05:28:19.955Z",
- "updated": "2026-12-19T18:21:27.459Z",
+ "updated": "2026-12-19T18:21:31.674Z",
  "tasks": [
   {
    "id": 1,
@@ -200,7 +200,6 @@
  "next": "Task 8 Syrvexa-Core polish on dev: find big files, split safely (tests must stay 184 green), update README/manifest, tests for subscriptions. Then task 9 ask Sajib for features.",
  "last_sha": "eb72d2869b081b29f9a7bfbbe634d40ca61f22e3",
  "log": [
-  "12-19T16:15 auto: gh_commit a4e9d3a to reminder_app@main: ci: add claude-exec.yml (run_command workflow)",
   "12-19T16:16 auto: gh_commit f4d3aa4 to ultimate_engine-@main: ci: add claude-exec.yml (run_command workflow)",
   "12-19T16:16 auto: gh_commit e119f6c to Syrvexa-Text-Tools-Bot@main: ci: add claude-exec.yml (run_command workflow)",
   "12-19T16:16 auto: gh_commit 3de429e to Syrvexa-Movie-series-Downloader-Bot@main: ci: add claude-exec.yml (run_command workflow)",
@@ -239,7 +238,8 @@
   "12-19T18:19 Syrvexa-Core tests 184/184 pass on dev; ship awaits yes",
   "12-19T18:20 auto: commit eb72d28 to dev: WEAK_POINTS: planned architecture before reading skills (task 23)",
   "12-19T18:21 auto: ship dev -> main 44caa9a",
-  "12-19T18:21 Syrvexa-Core tests shipped to main; polish begins"
+  "12-19T18:21 Syrvexa-Core tests shipped to main; polish begins",
+  "12-19T18:21 auto: run_command 2070a17b: find app -name '*.py' | xargs wc -l | sort -rn | head -12; echo ---; ls; echo ---; grep -rli subscri"
  ],
  "notes": [
   "User Sajib; Bengali/Banglish, dictates; reply in Bengali script, short, phone. 'Continue' or 'Koro' = yes. Ship needs his explicit yes.",
