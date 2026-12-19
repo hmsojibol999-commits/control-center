@@ -4,7 +4,7 @@
  "goal": "Make the DocuVideo MCP engine (repo video_generator) work on ALL repos of owner hmsojibol999-commits like it works on video_generator: repo_*, run_command, check, ship, project tools. First real target: Syrvexa-Core (private FastAPI/Mongo/Telegram SaaS) - bug fix, polish, new features.",
  "status": "active",
  "created": "2026-12-19T05:28:19.955Z",
- "updated": "2026-12-19T18:18:47.780Z",
+ "updated": "2026-12-19T18:19:22.433Z",
  "tasks": [
   {
    "id": 1,
@@ -198,7 +198,6 @@
  "next": "Syrvexa-Core dev: fix remaining 14 failures (stale slot tests -> update/remove; check otp invalidates_previous + session remember are code or test bug), then ask Sajib before ship to main. Also: Sajib says 'refresh hoyeche' -> verify list_toolbox skills:app.",
  "last_sha": "8633f801dedd731fffc69c4a019a3564a5876cc4",
  "log": [
-  "12-19T16:14 auto: gh_commit 9ad8b92 to cover-stock@main: ci: add claude-exec.yml (run_command workflow)",
   "12-19T16:14 auto: gh_commit cd953df to Fusiondrop@main: ci: add claude-exec.yml (run_command workflow)",
   "12-19T16:14 auto: gh_commit f538a5f to e_commerce_website@main: ci: add claude-exec.yml (run_command workflow)",
   "12-19T16:14 auto: gh_commit 678c3df to english_short_video_maker@main: ci: add claude-exec.yml (run_command workflow)",
@@ -237,7 +236,8 @@
   "12-19T18:17 auto: run_command d59f9976: pip install -q -r requirements-dev.txt 2>&1 | tail -2; pytest -q -x --no-header -p no:cacheprovider ",
   "12-19T18:17 task 10 done; 14 tests left",
   "12-19T18:18 auto: commit 5665127 to dev: tests: update stale tests to current code (slots in _deprecated_slots, remove te",
-  "12-19T18:18 auto: run_command ddce9bd9: pip install -q -r requirements-dev.txt 2>&1 | grep -v notice | tail -2; python -m compileall -q app "
+  "12-19T18:18 auto: run_command ddce9bd9: pip install -q -r requirements-dev.txt 2>&1 | grep -v notice | tail -2; python -m compileall -q app ",
+  "12-19T18:19 auto: commit 2a67415 to dev: tests: approve test must ask for return_document=AFTER (Mongo default is BEFORE)"
  ],
  "notes": [
   "User Sajib; Bengali/Banglish, dictates; reply in Bengali script, short, phone. 'Continue' or 'Koro' = yes. Ship needs his explicit yes.",
