@@ -3,7 +3,7 @@
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { ok, fail, ghJson, seg, defRef, headSha, type RepoEnv } from "./repo-tools.js";
-import { SKILLS } from "./skills.js";
+import { SKILLS, skillType } from "./skills.js";
 
 const STATE_BRANCH = "claude-state";
 
@@ -193,7 +193,7 @@ async function powersText(env: RepoEnv): Promise<string> {
 
 // AGENT_CARD.md (short start rules) plus the skill names; skill bodies load on demand.
 async function cardText(env: RepoEnv): Promise<string> {
-  const skills = `Skills (list_toolbox topic 'skill:<name>'): ${Object.keys(SKILLS).join(", ")}\n\n`;
+  const skills = `Skills (list_toolbox topic 'skill:<name>'): ${Object.keys(SKILLS).filter((n) => skillType(n) === "core").join(", ")}. Other types: topic 'skills:video' (${Object.keys(SKILLS).filter((n) => skillType(n) !== "core").length} skills).}\n\n`;
   for (const ref of ["dev", defRef(env)]) {
     try {
       const f = await ghJson<{ content: string }>(env, `/contents/AGENT_CARD.md?ref=${encodeURIComponent(ref)}`);

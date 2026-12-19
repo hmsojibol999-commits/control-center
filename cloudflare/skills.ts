@@ -483,14 +483,27 @@ Not verified: how any platform ranks videos.`,
   },
 };
 
-function index(): string {
-  const lines = Object.entries(SKILLS).map(([name, s]) => `- ${name}: ${s.when}`);
+// Skill types: core = every project; video = video work. The index shows one type; the others only as a count, so they cost nothing when unused.
+const CORE = new Set(["think-first", "agent-efficiency", "weak-points-guard", "debug-verify", "mcp-tools"]);
+export function skillType(name: string): string {
+  return CORE.has(name) ? "core" : "video";
+}
+
+function index(type = "core"): string {
+  const all = Object.entries(SKILLS);
+  const lines = all.filter(([name]) => skillType(name) === type).map(([name, s]) => `- ${name}: ${s.when}`);
+  const more = [...new Set(all.map(([name]) => skillType(name)))].filter((t) => t !== type).map((t) => `${t} (${all.filter(([name]) => skillType(name) === t).length})`);
+  if (more.length) lines.push(`Other skill types: ${more.join(", ")}. List one with list_toolbox topic "skills:<type>". Any skill can still be read by name.`);
   return `SKILLS (read one with list_toolbox topic "skill:<name>" = short digest, or "skill:<name>:full" = full text; only when it fits the task):\n${lines.join("\n")}`;
 }
 
 // undefined = not a skills topic (list_toolbox falls back to its other topics).
 export function skillsText(topic?: string): string | undefined {
   if (topic === "skills") return index();
+  if (typeof topic === "string" && topic.startsWith("skills:")) {
+    const t = topic.slice(7).trim();
+    return Object.keys(SKILLS).some((n) => skillType(n) === t) ? index(t) : `No skills of type "${t}" yet. ${index()}`;
+  }
   if (typeof topic === "string" && topic.startsWith("skill:")) {
     const raw = topic.slice(6).trim();
     const full = raw.endsWith(":full");
