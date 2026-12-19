@@ -4,7 +4,7 @@
  "goal": "Make the DocuVideo MCP engine (repo video_generator) work on ALL repos of owner hmsojibol999-commits like it works on video_generator: repo_*, run_command, check, ship, project tools. First real target: Syrvexa-Core (private FastAPI/Mongo/Telegram SaaS) - bug fix, polish, new features.",
  "status": "active",
  "created": "2026-12-19T05:28:19.955Z",
- "updated": "2026-12-19T16:09:35.017Z",
+ "updated": "2026-12-19T16:11:24.583Z",
  "tasks": [
   {
    "id": 1,
@@ -140,6 +140,16 @@
    "id": 27,
    "title": "Staging host: run_command runs app + Mongo (docker, fake secrets) on runner, cloudflared tunnel = temp URL, up to 60 min. Test on Syrvexa-Core. Not verified; ask before public URL.",
    "status": "todo"
+  },
+  {
+   "id": 28,
+   "title": "Checkpoint/project_resume must always show ACTIVE REPO + phase on top, so a new session knows which repo we work in",
+   "status": "todo"
+  },
+  {
+   "id": 29,
+   "title": "List all repos (gh_repos), classify each type in registry/repos.json, show Sajib the list",
+   "status": "todo"
   }
  ],
  "decisions": [
@@ -151,9 +161,10 @@
   "Sajib 12-19: wants staging host in engine, behaves like real hosting, solo testing. Plan: temp runner + tunnel (not permanent). Real hosting stays Render.",
   "Step 2 changed to lean: skills stay in cloudflare/skills.ts (41, tested, lazy already). Add type tags + registry/repos.json; project_resume and skills index show only core + the repo's types. New app/game skills = skills/<type>/*.md read from GitHub at runtime.",
   "GitHub dispatch 404 when claude-exec.yml exists only on dev: workflow must be on default branch (main) of that repo. Needs Sajib's yes (Render autodeploys main).",
-  "Sajib 12-19: Syrvexa-Core on Render is fully OFF (old). No hosting anywhere. He runs it only via our engine to test, then stops. So main push risk = none from Render; still ask before main."
+  "Sajib 12-19: Syrvexa-Core on Render is fully OFF (old). No hosting anywhere. He runs it only via our engine to test, then stops. So main push risk = none from Render; still ask before main.",
+  "Sajib 12-19: ORDER CHANGED. First finish control-center setup (skills per repo type, onboard all repos, outside skills check). Then Syrvexa-Core fixes, then other repos one by one. Every checkpoint says ACTIVE REPO."
  ],
- "next": "Task 7/10/11/12: Syrvexa-Core run pytest on dev, fix 47 fixture errors (patch_database, patch_telegram in tests/conftest.py), stale slot tests, short-secret test. Then repo_onboard decision.",
+ "next": "ACTIVE REPO: control-center (setup phase, NOT Syrvexa-Core yet). Do: classify 13 repos in registry, write app/game skills, onboard (claude-exec.yml on main + dev, ask yes), ask about outside skills. THEN Syrvexa-Core fixes.",
  "last_sha": "538f77a0e736ab68c8736eb83c7a3f789e110dc8",
  "log": [
   "12-19T05:28 Tool schemas in this chat still old (no repo arg); connector refresh needed.",
@@ -185,7 +196,8 @@
   "12-19T16:05 8f04c9d Syrvexa-Core dev: claude-exec.yml added. run_command repo=Syrvexa-Core ref=dev still 404 on dispatch.",
   "12-19T16:09 auto: gh_commit 281f6a2 to Syrvexa-Core@main: ci: add claude-exec.yml (run_command workflow)",
   "12-19T16:09 auto: run_command ff1f5b96: set -e; python --version; ls; ls .github/workflows; git branch --show-current",
-  "12-19T16:09 281f6a2 Syrvexa-Core main: claude-exec.yml. run_command repo=Syrvexa-Core ref=dev VERIFIED (job ff1f5b96, py3.12, ci.yml exists on dev)."
+  "12-19T16:09 281f6a2 Syrvexa-Core main: claude-exec.yml. run_command repo=Syrvexa-Core ref=dev VERIFIED (job ff1f5b96, py3.12, ci.yml exists on dev).",
+  "12-19T16:11 Syrvexa-Core fixes postponed until control-center setup is done (Sajib's order)."
  ],
  "notes": [
   "User Sajib; Bengali/Banglish, dictates; reply in Bengali script, short, phone. 'Continue' or 'Koro' = yes. Ship needs his explicit yes.",
