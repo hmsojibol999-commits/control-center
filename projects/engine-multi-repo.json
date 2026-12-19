@@ -4,7 +4,7 @@
  "goal": "Make the DocuVideo MCP engine (repo video_generator) work on ALL repos of owner hmsojibol999-commits like it works on video_generator: repo_*, run_command, check, ship, project tools. First real target: Syrvexa-Core (private FastAPI/Mongo/Telegram SaaS) - bug fix, polish, new features.",
  "status": "active",
  "created": "2026-12-19T05:28:19.955Z",
- "updated": "2026-12-19T16:23:49.093Z",
+ "updated": "2026-12-19T16:24:56.601Z",
  "tasks": [
   {
    "id": 1,
@@ -168,7 +168,6 @@
  "next": "ACTIVE REPO: control-center. 1) Sajib yes -> ship dev 60478cd (has 22df3cc) to main. 2) He says 'refresh hoyeche'; project_resume must show ACTIVE REPO on top. 3) Ask re outside skills. 4) THEN Syrvexa-Core: pytest, 47 fixture errors, short-secret test.",
  "last_sha": "60478cd5c7de9b726d6d9979aecb540f057f0dba",
  "log": [
-  "12-19T06:27 Added test-layer tasks; skills read late (weak point).",
   "12-19T06:38 Staging idea saved as task; tunnel approach not verified.",
   "12-19T08:15 auto: commit aabe9b5 to dev: Rename repo to control-center: update GH_REPO, URLs, docs",
   "12-19T08:16 Rename done by Sajib; GH_REPO and URLs fixed on dev aabe9b5, check passed.",
@@ -207,7 +206,8 @@
   "12-19T16:18 auto: run_command f7203e89: set -e; ls; ls .github/workflows; python scripts/verify_project.py | tail -n 15",
   "12-19T16:20 22df3cc on control-center dev: registry 15 repos, skills/app+game NOTES.md; check PASS. NovaArena run_command verified. NOT shipped.",
   "12-19T16:23 auto: commit 60478cd to dev: project_resume shows ACTIVE REPO + phase on top (reads registry/repos.json)",
-  "12-19T16:23 60478cd dev: activeRepoText in cloudflare/project-tools.ts; check PASS; not shipped"
+  "12-19T16:23 60478cd dev: activeRepoText in cloudflare/project-tools.ts; check PASS; not shipped",
+  "12-19T16:24 auto: ship dev -> main 02a69f7"
  ],
  "notes": [
   "User Sajib; Bengali/Banglish, dictates; reply in Bengali script, short, phone. 'Continue' or 'Koro' = yes. Ship needs his explicit yes.",
