@@ -70,3 +70,9 @@ test("list_toolbox serves skills and the core doc points to them", () => {
   assert.ok(/skillsText\(topic\)/.test(workerSrc), "worker.ts must call skillsText(topic) in list_toolbox");
   assert.ok(/topic \\"skills\\"|topic "skills"/.test(coreDoc), "core doc must mention the skills topic");
 });
+
+test("skill types: the index filters by type and the core list is declared", () => {
+  assert.ok(skillsSrc.includes("const CORE = new Set"), "skills.ts must declare the core skills");
+  assert.ok(skillsSrc.includes("skillType(name) === type"), "index must filter by type");
+  for (const n of ["think-first", "agent-efficiency", "weak-points-guard", "debug-verify", "mcp-tools"]) assert.ok(entries.some((e) => e.name === n), "core skill missing: " + n);
+});

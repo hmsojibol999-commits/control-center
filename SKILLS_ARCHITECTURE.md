@@ -26,6 +26,10 @@ seek-pure-animation, video-workflow, bangla-video, video-qa, creative-craft, plu
 
 Added 2026-12-18 (ideas from uploaded Apache-2.0 plugin zips, rewritten for this engine, nothing copied): multi-format, thumbnail-cover, accessible-video, brand-kit, series-plan. Skipped on purpose: NVIDIA/Zoom/finance/sales/legal skills (not for a free video engine); three identical knowledge-work zips counted once.
 
+## Types (2026-12-19)
+
+Each skill has a type: `core` (think-first, agent-efficiency, weak-points-guard, debug-verify, mcp-tools; every project) or `video` (the rest). `skillType(name)` in `skills.ts` decides. `list_toolbox topic skills` shows core and a count of the other types; `skills:video` lists that type; `skill:<name>` still reads any skill. `project_resume` prints only the core names. `registry/repos.json` says which types each repo uses. New app/game skills: files `skills/<type>/*.md` (planned, not built yet).
+
 ## Known overlap (honest note)
 
 `toolbox-doc.ts` already holds the hard rules and the design brief. The skills add the failure patterns, the render flow with measured times, Bangla specifics, and a QA checklist. If the measurement shows no gain for one of them, remove it.

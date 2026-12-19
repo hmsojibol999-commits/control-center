@@ -1,0 +1,8 @@
+{
+  "note": "Which skill types each repo uses. Only repos checked by hand are listed. Types: core (every project), video, app, game. Others: classify when onboarding.",
+  "repos": {
+    "control-center": { "types": ["core", "video"], "role": "engine: MCP Worker, tools, skills, project state" },
+    "Syrvexa-Core": { "types": ["core", "app"], "role": "app on Render (auto-deploy from main); stack not verified here" }
+  },
+  "unclassified": ["NovaArena", "lockdot", "Offline-llm-test", "cover-stock", "Fusiondrop", "e_commerce_website", "english_short_video_maker", "my_music_player", "auto-click-app", "reminder_app", "ultimate_engine-", "Syrvexa-Text-Tools-Bot", "Syrvexa-Movie-series-Downloader-Bot"]
+}
