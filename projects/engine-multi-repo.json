@@ -4,7 +4,7 @@
  "goal": "Make the DocuVideo MCP engine (repo video_generator) work on ALL repos of owner hmsojibol999-commits like it works on video_generator: repo_*, run_command, check, ship, project tools. First real target: Syrvexa-Core (private FastAPI/Mongo/Telegram SaaS) - bug fix, polish, new features.",
  "status": "active",
  "created": "2026-12-19T05:28:19.955Z",
- "updated": "2026-12-20T01:59:16.259Z",
+ "updated": "2026-12-20T02:01:48.972Z",
  "tasks": [
   {
    "id": 1,
@@ -213,7 +213,6 @@
  "next": "Ask Sajib: ship control-center b6e60f6 and Syrvexa-Core e6bb2bd. After yes: ship both. Then #8 rest: README/manifest update (read docs/architecture/SYRVEXA_MANIFEST.md vs code), tests for bind/unbind + pause budget.",
  "last_sha": "b6e60f6258d712c5f751bfeb353e6c548b492365",
  "log": [
-  "12-19T18:23 subscription tests part 1: 207 pass",
   "12-19T18:25 auto: commit b0da50f to dev: WEAK_POINTS: followed NEXT line instead of the newer ORDER decision",
   "12-19T18:26 auto: run_command 4839662b: echo \"== top level ==\"; git ls-files | awk -F/ '{print $1}' | sort | uniq -c | sort -rn; echo \"== se",
   "12-19T18:27 auto: run_command d11fe73f: echo \"== cloudflare ==\"; git ls-files cloudflare | sed 's#cloudflare/##' | tr '\\n' ' '; echo; echo \"",
@@ -252,7 +251,8 @@
   "12-20T01:58 auto: commit e6bb2bd to dev: tests: subscription transitions (pause/resume/cancel/expire/tick_check/extend_ti",
   "12-20T01:58 e6bb2bd subscription transition tests; CI pending",
   "12-20T01:58 auto: run_command 3024fc37: set -e; pip install -q -r requirements.txt -r requirements-dev.txt 2>&1 | tail -2; python -m pytest ",
-  "12-20T01:59 e6bb2bd CI green, 34 tests"
+  "12-20T01:59 e6bb2bd CI green, 34 tests",
+  "12-20T02:01 auto: ship dev -> main 3144b96"
  ],
  "notes": [
   "User Sajib; Bengali/Banglish, dictates; reply in Bengali script, short, phone. 'Continue' or 'Koro' = yes. Ship needs his explicit yes.",
