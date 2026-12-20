@@ -4,7 +4,7 @@
  "goal": "Make the DocuVideo MCP engine (repo video_generator) work on ALL repos of owner hmsojibol999-commits like it works on video_generator: repo_*, run_command, check, ship, project tools. First real target: Syrvexa-Core (private FastAPI/Mongo/Telegram SaaS) - bug fix, polish, new features.",
  "status": "active",
  "created": "2026-12-19T05:28:19.955Z",
- "updated": "2026-12-20T17:27:55.965Z",
+ "updated": "2026-12-20T17:40:01.178Z",
  "tasks": [
   {
    "id": 1,
@@ -217,7 +217,6 @@
  "next": "Sajib checks Cloudflare otp-telegram-bot build on main (Wrangler 4 prod deploy not verified). Then he adds 4 secrets, opens /setup?key=..., /setgroup. Verify D1 id 713b3aae... exists. Test /start for colored buttons. Do not touch Syrvexa-Core (paused).",
  "last_sha": "041af237f7a5ada0ad16e591c3f7be3a60423dbe",
  "log": [
-  "12-20T01:31 Worker shipped 7eb203a; live check pending",
   "12-20T01:32 auto: render_html job 65bbf23dceb74e31b97fcfca47f7b1ff (preview)",
   "12-20T01:35 auto: run_command 7c44538b: gh run view 50565457912 --json jobs --jq '.jobs[]|[.name,.conclusion,([.steps[]|select(.conclusion==",
   "12-20T01:35 auto: render_html job 1989f3608db44e4ea72dab19f4e4963f (preview)",
@@ -256,7 +255,8 @@
   "12-20T17:16 auto: commit 0135879 to dev: wrangler.toml: Worker name otp-bot -> otp-telegram-bot (matches Cloudflare proje",
   "12-20T17:19 auto: commit 041af23 to dev: ship: require_ci:false now skips the CI gate even on the live branch (owner orde",
   "12-20T17:25 auto: ship dev -> main ce2de97",
-  "12-20T17:27 auto: ship dev -> main e450953"
+  "12-20T17:27 auto: ship dev -> main e450953",
+  "12-20T17:40 auto: run_command 4bb26ef4: set -e"
  ],
  "notes": [
   "User Sajib; Bengali/Banglish, dictates; reply in Bengali script, short, phone. 'Continue' or 'Koro' = yes. Ship needs his explicit yes.",
