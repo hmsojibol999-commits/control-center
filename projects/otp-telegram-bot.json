@@ -1,0 +1,86 @@
+{
+ "slug": "otp-telegram-bot",
+ "name": "OTP-Telegram-Bot",
+ "goal": "Telegram OTP bot (Cloudflare Workers + D1) for Sajib: users take phone numbers, OTP from the SMS platform farmx.ink arrives in the bot, user balance grows, admin panel manages stock/rates/withdrawals. SEPARATE from the DocuVideo/MCP/control-center work; do not mix.",
+ "status": "planning",
+ "created": "2026-12-20T03:45:23.526Z",
+ "updated": "2026-12-20T03:45:23.526Z",
+ "tasks": [
+  {
+   "id": 1,
+   "title": "Design bot rules with Sajib (done)",
+   "status": "todo"
+  },
+  {
+   "id": 2,
+   "title": "Write bot code: Worker + D1 (done)",
+   "status": "todo"
+  },
+  {
+   "id": 3,
+   "title": "Syntax check, zip, deliver otp-bot-farmx.zip (done)",
+   "status": "todo"
+  },
+  {
+   "id": 4,
+   "title": "Add webhook endpoint + poll_enabled switch (done)",
+   "status": "todo"
+  },
+  {
+   "id": 5,
+   "title": "Set platform base to farmx.ink, polling default on (done)",
+   "status": "todo"
+  },
+  {
+   "id": 6,
+   "title": "Get farmx.ink 'messages'/webhook docs from Sajib",
+   "status": "todo"
+  },
+  {
+   "id": 7,
+   "title": "Switch to bulk messages fetch: 1 request/min for all numbers",
+   "status": "todo"
+  },
+  {
+   "id": 8,
+   "title": "Poll newest locks first + stop on 429 (fallback polling)",
+   "status": "todo"
+  },
+  {
+   "id": 9,
+   "title": "Sajib deploys: D1, secrets, deploy, /setup",
+   "status": "todo"
+  },
+  {
+   "id": 10,
+   "title": "Real test with 1-2 numbers on farmx.ink",
+   "status": "todo"
+  },
+  {
+   "id": 11,
+   "title": "Tune rates, limits, withdrawals after test",
+   "status": "todo"
+  }
+ ],
+ "decisions": [],
+ "next": "Agree the plan with the user, then checkpoint status active",
+ "last_sha": "ce4bdf32a579a6e6b7f14a2acc72088b2702d01c",
+ "log": [],
+ "notes": [
+  "Sajib writes Bangla/Banglish; reply in Bengali script, short, simple. He does not understand backend jargon; explain simply.",
+  "He wants a real working bot; do not guess platform API fields. Say 'not verified' if untested.",
+  "Keep this project separate from MCP/control-center/Syrvexa work. Do not touch Engine-multi-repo project.",
+  "Platform is https://farmx.ink (NOT chatgpt.ink; that was his placeholder). Do not browse the platform beyond what he allows; he gives screenshots to save tokens.",
+  "He prefers webhook, but farmx.ink shows no webhook; polling is default now (poll_enabled=1).",
+  "He asked: when all OTPs arrive at once, each must reach its own number's user. Code matches by number, credits once (atomic).",
+  "His scale example: 50 users x 1-2 OTP/min. Per-number polling will not cope; bulk messages/webhook needed.",
+  "He believes farmx.ink can return all OTPs in one request and that the 60/min limit may not exist. Both NOT verified.",
+  "Bot does not use the platform 'ranges'; countries are sorted by stock count. He asked about ranges; decide later if wanted.",
+  "Admin UIDs stay in Cloudflare secret ADMIN_IDS. Withdrawals are manual by admin. Rates set in admin panel.",
+  "Files delivered: otp-bot-farmx.zip (latest). Earlier zips otp-bot.zip, otp-bot-webhook.zip are older. Sandbox files may be gone: regenerate from PLAN if needed.",
+  "Cloudflare free: 50 subrequests per run, cron min 1 minute; platform key limit 60/min (per screenshot). Paid CF plan raises subrequests.",
+  "Ask Sajib before anything public or paid. He is on a free Claude plan; sessions end often.",
+  "To resume in a new chat: he says 'continue OTP-Telegram-Bot'; start with project_resume name OTP-Telegram-Bot, then ask for the messages docs."
+ ],
+ "plan": "CONTEXT SAVED 12-20 from a Claude chat (chat is temporary; this is the memory). Not an MCP/video task.\n\nFLOW (Sajib's rules, all implemented in code)\n- Admin uploads numbers (pasted text or .txt/.csv, hundreds at once, mixed countries; bot splits by dial code). Duplicates skipped.\n- User menu: Get Number (pick country; 3 numbers at once; Refresh gives 3 new; old unused go back to pool), Bulk Number (pick country + qty, admin-set max per user, Return button gives back unused ones), Balance, Profile, Download OTP (today only, file number,otp, Dhaka time), Withdraw.\n- Each number is locked to one user 30 min, then auto-expires back to stock. Numbers that got an OTP are never given again (used). Unused numbers keep rotating. Numbers 3+ days in stock with no OTP -> 'stale' list (admin can reactivate or delete).\n- When OTP arrives: user gets message with number + OTP + amount added + total balance; group gets masked number (middle hidden) + OTP.\n- Rate per OTP set by admin: default + per-country.\n- Withdraw: bKash / Nagad / Binance; request holds balance; admin gets Approve/Reject buttons, pays manually. Reject refunds.\n- Admin panel (button or /admin): upload, stats, stock, OTP-received list, circulating-no-OTP last 24h list, stale list, pending withdrawals, rates, settings, user cmds (/user /ban /unban /addbal /subbal). /setgroup in the group sets OTP group.\n\nTECH\n- Cloudflare Worker (index.js, countries.js) + D1 db otp_bot_db (schema.sql: users, numbers, otp_log, withdrawals, settings, states), cron every minute (expire locks, mark stale, poll). Secrets: BOT_TOKEN, WEBHOOK_SECRET, ADMIN_IDS, SMS_API_KEY. Telegram webhook set by opening /setup?key=<WEBHOOK_SECRET>. No MCP server needed to run the bot.\n- Delivered to Sajib as otp-bot-farmx.zip (8 files incl. README in Bangla). Only node --check passed; NOT tested with real Telegram, D1 or farmx.ink. Sandbox copies are temporary; Sajib has the zip.\n- Settings in bot: default_rate, min_withdraw, bulk_max, lock_minutes, stale_days, manual_batch, poll_enabled (default 1), poll_batch (20), group_id, group_show_code, currency.\n- Push endpoint exists: POST /sms/<WEBHOOK_SECRET> (fields number/destination_number/to/recipient + verification_code/code/otp). Used only if platform offers webhook (then set poll_enabled=0).\n\nPLATFORM farmx.ink (Sajib's screenshots; public site has no API docs, docs are behind login)\n- Known call: POST https://farmx.ink/api/v1/me/last-sms, header Authorization: Bearer <key>, body {\"number\":\"393759000001\"} -> 200 {\"status\":\"ok\",\"verification_code\":\"123456\",...}; 404 {\"error\":\"not_found\",\"destination_number\":\"...\"} (also 404 if number is not on his account).\n- Key page scopes: account, numbers, messages, ranges. Field 'requests per minute': default 60, 'can lower, not raise' (Sajib later said he saw no 60 limit - NOT verified).\n- No webhook option seen. A 'messages' scope probably gives bulk SMS list: NOT verified, docs needed.\n\nSCALE FINDING\n- 50 users x 1-2 OTP/min = about 150 locked numbers. Per-number polling (current default) is too slow (platform 60/min, Cloudflare free about 20 checks/min per cron run, 50 subrequest limit). Needs bulk 'messages' fetch (1 request/min) or webhook. Fallback: polling with 10-15 users, paid Cloudflare plan.\n\nNEXT\n1) Sajib sends screenshot/text of farmx.ink docs for 'messages' (endpoint, request, response fields number+code+time, history window) or confirms webhook exists.\n2) Rewrite polling into one bulk call per minute, match each SMS to the locked number owner, dedupe. Also: poll newest locks first, stop on HTTP 429.\n3) Sajib deploys (README steps), test with 1-2 real numbers."
+}
