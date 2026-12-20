@@ -37,7 +37,7 @@ Short version: `AGENT_CARD.md`.
 
 ## 3a. Two kinds of project
 
-- **Normal project** (default): the work happens in this repo `video_generator`, on `dev`. An app, a website, a video, a new feature, an update: all are normal projects. Rules 3 apply as they are.
+- **Normal project** (default): the work happens in this repo `control-center`, on `dev`. An app, a website, a video, a new feature, an update: all are normal projects. Rules 3 apply as they are.
 - **New-repo project**: only when the user says "new repo project". The work happens in a NEW repository (`gh_create_repo`, then `gh_commit`, `gh_read`, `gh_tree` on that repo). Not done before, and those tools on other repos are not verified (see `CAPABILITIES.md` C). So: first test them in one small step and write the result into `CAPABILITIES.md`. Still use `project_start` / `project_checkpoint` here. Put the new repo's name in the goal and in the session notes. `run_command`, `check` and `repo_*` only work on `video_generator`.
 - If it is not clear which kind, it is a normal project.
 

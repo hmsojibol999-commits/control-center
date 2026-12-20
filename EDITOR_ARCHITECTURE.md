@@ -59,7 +59,7 @@ Rules: every time is in seconds of the SOURCE (in/out) or of the OUTPUT (at/dur)
 
 Problem: a phone file cannot reach the MCP today (GAPS.md). Sajib already uses Termux with a GitHub token stored there (zip-push workflow), so the phone side can send files with curl.
 
-Candidate A (being tested, task 2): Termux uploads the file as an asset of a DRAFT release in `video_generator`. Draft assets need authentication to download, so they should not be public. Runners then read it with their own `github.token`. Limit per asset: 2 GB (GitHub docs; not tested here). Privacy of draft assets: NOT VERIFIED until the task 2 test prints the anonymous result.
+Candidate A (being tested, task 2): Termux uploads the file as an asset of a DRAFT release in `control-center`. Draft assets need authentication to download, so they should not be public. Runners then read it with their own `github.token`. Limit per asset: 2 GB (GitHub docs; not tested here). Privacy of draft assets: NOT VERIFIED until the task 2 test prints the anonymous result.
 
 Other options, not tested: Cloudflare R2 (may need a payment method; the project rule is no card), a Durable Object upload page (Worker request body limit and storage not verified), a separate private repo (runner `github.token` cannot read other repos; needs a PAT secret = a user step).
 
