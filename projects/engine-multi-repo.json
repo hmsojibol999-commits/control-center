@@ -4,7 +4,7 @@
  "goal": "Make the DocuVideo MCP engine (repo video_generator) work on ALL repos of owner hmsojibol999-commits like it works on video_generator: repo_*, run_command, check, ship, project tools. First real target: Syrvexa-Core (private FastAPI/Mongo/Telegram SaaS) - bug fix, polish, new features.",
  "status": "active",
  "created": "2026-12-19T05:28:19.955Z",
- "updated": "2026-12-20T16:41:00.622Z",
+ "updated": "2026-12-20T16:46:06.960Z",
  "tasks": [
   {
    "id": 1,
@@ -216,7 +216,6 @@
  "next": "Wait for Sajib to name the next work. Open (not asked): 17, 19, 24, 26, 27. Syrvexa-Core stays paused.",
  "last_sha": "ce4bdf32a579a6e6b7f14a2acc72088b2702d01c",
  "log": [
-  "12-20T01:20 auto: run_command c35545b1: git clone -q --depth 1 --branch main https://github.com/hmsojibol999-commits/control-center /tmp/cc",
   "12-20T01:21 video-engine created and copied; CI green",
   "12-20T01:21 auto: ship dev -> main c527317",
   "12-20T01:21 auto: gh_run_workflow screenshot.yml on video-engine@main",
@@ -255,7 +254,8 @@
   "12-20T16:15 Re-activated; OTP bot is separate project",
   "12-20T16:16 Re-activated; OTP bot is separate project",
   "12-20T16:39 auto: commit 3b5c598 to dev: Add farmx.ink call logging (status, rate-limit headers) and enable Worker logs",
-  "12-20T16:41 Re-activated; OTP bot is separate project"
+  "12-20T16:41 Re-activated; OTP bot is separate project",
+  "12-20T16:46 auto: commit 5b6d7f8 to dev: Colorful buttons: style primary (blue) / success (green) / danger (red) on reply"
  ],
  "notes": [
   "User Sajib; Bengali/Banglish, dictates; reply in Bengali script, short, phone. 'Continue' or 'Koro' = yes. Ship needs his explicit yes.",
