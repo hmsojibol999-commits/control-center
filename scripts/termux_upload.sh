@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Upload phone files as a PRIVATE draft release of video_generator (project video-editor-engine, task 2).
+# Upload phone files as a PRIVATE draft release of control-center (project video-editor-engine, task 2).
 # Run it in Termux:  bash termux_upload.sh clip.mp4 photo.jpg
 # It prints MEDIA_ID=media-... : tell Claude that id. Draft release assets are not visible to anonymous users.
 # Token: GH_TOKEN or GITHUB_TOKEN, else the one in ~/.git-credentials. Needs only curl.
