@@ -4,7 +4,7 @@
  "goal": "Make the DocuVideo MCP engine (repo video_generator) work on ALL repos of owner hmsojibol999-commits like it works on video_generator: repo_*, run_command, check, ship, project tools. First real target: Syrvexa-Core (private FastAPI/Mongo/Telegram SaaS) - bug fix, polish, new features.",
  "status": "active",
  "created": "2026-12-19T05:28:19.955Z",
- "updated": "2026-12-20T18:31:59.033Z",
+ "updated": "2026-12-20T18:41:23.251Z",
  "tasks": [
   {
    "id": 1,
@@ -217,7 +217,6 @@
  "next": "Sajib says ship yes -> ship otp-telegram-bot dev->main (require_ci:false). Then he sets sms_mode=bulk in admin settings, checks Worker logs for 'farmx bulk' lines; if shape/path wrong, get farmx doc or sample response and adjust. Syrvexa-Core paused.",
  "last_sha": "041af237f7a5ada0ad16e591c3f7be3a60423dbe",
  "log": [
-  "12-20T01:35 auto: render_html job 1989f3608db44e4ea72dab19f4e4963f (preview)",
   "12-20T01:45 auto: commit a1bc0a6 to dev: worker: VIDEO_REPO back to control-center (no separate video-engine repo, Sajib ",
   "12-20T01:46 a1bc0a6 wrangler.jsonc VIDEO_REPO=control-center",
   "12-20T01:47 auto: ship dev -> main 6a37f9b",
@@ -256,7 +255,8 @@
   "12-20T17:27 auto: ship dev -> main e450953",
   "12-20T17:40 auto: run_command 4bb26ef4: set -e",
   "12-20T17:40 auto: ship dev -> main 8f91521",
-  "12-20T18:31 auto: run_command afa84916: set -e"
+  "12-20T18:31 auto: run_command afa84916: set -e",
+  "12-20T18:41 auto: run_command 0f9b3438: set -e"
  ],
  "notes": [
   "User Sajib; Bengali/Banglish, dictates; reply in Bengali script, short, phone. 'Continue' or 'Koro' = yes. Ship needs his explicit yes.",
