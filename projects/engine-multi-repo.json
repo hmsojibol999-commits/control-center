@@ -4,7 +4,7 @@
  "goal": "Make the DocuVideo MCP engine (repo video_generator) work on ALL repos of owner hmsojibol999-commits like it works on video_generator: repo_*, run_command, check, ship, project tools. First real target: Syrvexa-Core (private FastAPI/Mongo/Telegram SaaS) - bug fix, polish, new features.",
  "status": "active",
  "created": "2026-12-19T05:28:19.955Z",
- "updated": "2026-12-20T01:21:51.797Z",
+ "updated": "2026-12-20T01:21:55.757Z",
  "tasks": [
   {
    "id": 1,
@@ -203,7 +203,6 @@
  "next": "1) CI run 3 + screenshot/render test in video-engine. 2) Worker: VIDEO_REPO var, videoEnv wrap on video tools, tests, ship needs Sajib yes. 3) Prune both sides; src/spec.ts stays in BOTH. 4) Sajib: Pages setting.",
  "last_sha": "b0da50f4a90b6f3639b7d12cceca63c1bc012d01",
  "log": [
-  "12-19T18:07 auto: ship dev -> main 56e6183",
   "12-19T18:07 Shipped 56e6183 to main (5 app skills + NOTES index)",
   "12-19T18:09 auto: commit 8633f80 to dev: list_toolbox reads skills/<type>/*.md from GitHub (file skills), fix stray brace",
   "12-19T18:10 8633f80 dev: cloudflare/file-skills.ts, worker.ts list_toolbox calls fileSkillsText, cardText stray } fixed, test in skills.test.ts; check PASS; not shipped; not live-verified (reads default ref main)",
@@ -242,7 +241,8 @@
   "12-20T01:20 auto: gh_commit 406922c to video-engine@dev: ci: copy render-html-sharded workflow from control-center main (ea4f052)",
   "12-20T01:20 auto: run_command c35545b1: git clone -q --depth 1 --branch main https://github.com/hmsojibol999-commits/control-center /tmp/cc",
   "12-20T01:21 video-engine created and copied; CI green",
-  "12-20T01:21 auto: ship dev -> main c527317"
+  "12-20T01:21 auto: ship dev -> main c527317",
+  "12-20T01:21 auto: gh_run_workflow screenshot.yml on video-engine@main"
  ],
  "notes": [
   "User Sajib; Bengali/Banglish, dictates; reply in Bengali script, short, phone. 'Continue' or 'Koro' = yes. Ship needs his explicit yes.",
