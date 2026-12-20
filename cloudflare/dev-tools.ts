@@ -124,7 +124,7 @@ export function registerDevTools(server: McpServer, baseEnv: RepoEnv, onEvent?: 
 
   server.registerTool("ship", {
     description:
-      "Merge head (default dev) into base (default main) only when CI on head has passed. main auto-deploys to Cloudflare, so use it only for finished, checked work.",
+      "Merge head (default dev) into base (default main) when CI on head passed (require_ci:false skips it, owner order only). main auto-deploys to Cloudflare, so use it only for finished, checked work.",
     inputSchema: {
       head: z.string().max(200).default("dev"),
       base: z.string().max(200).optional(),
@@ -136,9 +136,8 @@ export function registerDevTools(server: McpServer, baseEnv: RepoEnv, onEvent?: 
     try {
       const env = repoEnv(baseEnv, repo);
       const target = shortBranch(base || defRef(env));
-      const live = target === defRef(env);
       const sha = await resolveSha(env, head);
-      if (require_ci || live) {
+      if (require_ci) {
         const cr = await ghJson<{ check_runs: Array<{ name: string; status: string; conclusion: string | null }> }>(
           env, `/commits/${sha}/check-runs?per_page=50`);
         const runs = cr.check_runs;
