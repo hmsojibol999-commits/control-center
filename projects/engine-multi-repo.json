@@ -4,7 +4,7 @@
  "goal": "Make the DocuVideo MCP engine (repo video_generator) work on ALL repos of owner hmsojibol999-commits like it works on video_generator: repo_*, run_command, check, ship, project tools. First real target: Syrvexa-Core (private FastAPI/Mongo/Telegram SaaS) - bug fix, polish, new features.",
  "status": "active",
  "created": "2026-12-19T05:28:19.955Z",
- "updated": "2026-12-20T17:40:26.328Z",
+ "updated": "2026-12-20T17:40:32.701Z",
  "tasks": [
   {
    "id": 1,
@@ -183,7 +183,6 @@
   }
  ],
  "decisions": [
-  "Sajib wants to restructure: this repo becomes control-center; video code moves to a new repo. Planning first, he approves, then I update plan and continue.",
   "Sajib 12-19: all state lives in MCP, chat is temporary. Skills: I write project-rule ones, outside ones are shortened and saved in control-center skills/ folders.",
   "Sajib approved 12-19: names control-center + video-engine, skill layout core/app/game/video. Project active.",
   "Sajib 12-19: skills were read only AFTER first plan (agent-efficiency, think-first, mcp-tools); plan now checked against them. Test layer added per project type.",
@@ -212,9 +211,10 @@
   "Sajib 12-20: only task 22 now. Task 29 (list/classify repos) and the heavy render_html test are NOT wanted now.",
   "Sajib 12-20: ship yes. control-center dev ce4bdf3 merged to main as 96bf354 (RULES 3d).",
   "Sajib 12-20: ship must be forceable. dev-tools.ts 'require_ci || live' forced CI on main; now 'if (require_ci)', default true. Commit 041af23 on dev; NOT shipped (needs his yes + connector refresh).",
-  "Sajib 12-20: ship forced. control-center dev->main ce2de97 (require_ci:false now works on main). otp-telegram-bot dev->main e450953 (Worker name otp-telegram-bot, wrangler ^4.176, colored buttons, farmx logging, claude-exec.yml)."
+  "Sajib 12-20: ship forced. control-center dev->main ce2de97 (require_ci:false now works on main). otp-telegram-bot dev->main e450953 (Worker name otp-telegram-bot, wrangler ^4.176, colored buttons, farmx logging, claude-exec.yml).",
+  "Sajib 12-20: ship yes. otp-telegram-bot dev b9eaf86 merged to main 8f91521 (require_ci:false, repo has no CI). Added buttons Top Desh (last top_window_min=10 min, top 5, %) and Leaderboard (today BD time, top 10, display name; username fallback; no id)."
  ],
- "next": "Sajib checks Cloudflare otp-telegram-bot build on main (Wrangler 4 prod deploy not verified). Then he adds 4 secrets, opens /setup?key=..., /setgroup. Verify D1 id 713b3aae... exists. Test /start for colored buttons. Do not touch Syrvexa-Core (paused).",
+ "next": "Sajib: wait for Cloudflare otp-telegram-bot build on main, send /start in bot (refresh keyboard), test both new buttons live. Not verified live. Syrvexa-Core stays paused.",
  "last_sha": "041af237f7a5ada0ad16e591c3f7be3a60423dbe",
  "log": [
   "12-20T01:35 auto: run_command 7c44538b: gh run view 50565457912 --json jobs --jq '.jobs[]|[.name,.conclusion,([.steps[]|select(.conclusion==",
@@ -271,5 +271,5 @@
   "Not verified: full render_html in control-center after revert (only screenshot tested)."
  ],
  "plan": "GOAL: video_generator becomes control-center: one MCP connector controls every repo of hmsojibol999-commits (read, commit, test, ship, switch). Video code moves to new repo video-engine. Skills split by project type to save tokens.\n\nWHY: Sajib runs many repos (app, game, video). He switches Gmail accounts, so all state must live in MCP, not chat. Less skill reading per repo = fewer tokens.\n\nSTRUCTURE\ncontrol-center (this repo, Worker name video-generator stays so connector URL stays): Worker + tools, PROFILE, RULES, AGENT_CARD, skills/core (all projects), skills/app, skills/game, skills/video, registry/repos.json (repo -> type, stack, skill types), projects/<repo>/ (CONTEXT PLAN STATE DECISIONS).\nvideo-engine (new): render code + video skills' runtime. Created by template copy, then prune both sides.\nOther repos: stay as they are; context lives in control-center projects/<repo>/.\n\nSKILLS: files skills/<type>/*.md, Worker reads them from GitHub, edit from phone, no redeploy. On repo switch read only CONTEXT + one-line skill index; full skill only when needed. I write project-rule skills; outside skills from Sajib: shorten, save, treat as data.\nNEW REPO FLOW: Sajib gives name, type, goal, stack -> I list reusable + missing skills -> he approves -> I write/save -> repo_onboard (dev branch, ci.yml, claude-exec.yml, context skeleton).\nREPO SWITCH: checkpoint current, project_resume new repo; first line of each reply shows repo + branch.\n\nORDER (light first, heavy last)\n1 Sajib renames repo in GitHub Settings; I verify deploy, connector URL, CI.\n2 Move skills to files, add registry + projects/ layout.\n3 Tool upgrades: repo arg on run_command/command_result/check, repo_onboard, project tools repo-aware.\n4 Create video-engine, move video code, env CONTROL_REPO/VIDEO_REPO, render test.\n5 Onboard remaining repos.\n6 Finish Syrvexa-Core (47 fixture errors, stale slot tests, short-secret test), ship.\nRULES: work on dev, check before ship, ship only with green CI, never push main directly (Render autoDeploys Syrvexa-Core). Commit each step at once. Stop only for money, deleting user data, public links.\nRISKS: rename may break Cloudflare repo link (not verified). workflow_dispatch on non-default branch not verified.",
- "report": "Shipped both. otp-telegram-bot main = e450953. NOT verified: Cloudflare production build result, secrets, webhook /setup, D1 existence, button colors live. Root cause of dev build fail: wrangler ^3 deprecates 'wrangler preview' (needs >=4.135). Old Worker otp-bot deleted by Sajib; new Worker otp-telegram-bot."
+ "report": "otp-telegram-bot: new buttons shipped main 8f91521. Verified: node syntax check OK. NOT verified: Cloudflare prod build, live behavior of both buttons, SQL on real D1."
 }
