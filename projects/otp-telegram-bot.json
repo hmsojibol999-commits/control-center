@@ -4,7 +4,7 @@
  "goal": "Telegram OTP bot (Cloudflare Workers + D1) for Sajib: users take phone numbers, OTP from the SMS platform farmx.ink arrives in the bot, user balance grows, admin panel manages stock/rates/withdrawals. SEPARATE from the DocuVideo/MCP/control-center work; do not mix.",
  "status": "planning",
  "created": "2026-12-20T03:45:23.526Z",
- "updated": "2026-12-20T08:31:24.534Z",
+ "updated": "2026-12-20T08:59:21.550Z",
  "tasks": [
   {
    "id": 1,
@@ -63,13 +63,15 @@
   }
  ],
  "decisions": [
-  "Sajib 12-20: test locally in Termux first, Cloudflare deploy only after tests pass; DeepSeek continues from HANDOFF.md."
+  "Sajib 12-20: test locally in Termux first, Cloudflare deploy only after tests pass; DeepSeek continues from HANDOFF.md.",
+  "Sajib 12-20: skip Termux test, deploy directly to Cloudflare from the GitHub repo and test with 1-2 real numbers there."
  ],
- "next": "Sajib runs npm run smoke then npm run local in Termux with 1-2 real numbers; DeepSeek helps from HANDOFF.md; then farmx messages docs, bulk fetch, Cloudflare.",
+ "next": "Sajib does Cloudflare steps (D1, id in wrangler.toml, schema.sql in D1 console, import repo as Worker named otp-bot, 4 secrets, /setup). Help with errors; check Worker logs.",
  "last_sha": "ce4bdf32a579a6e6b7f14a2acc72088b2702d01c",
  "log": [
   "12-20T08:24 Code pushed to private repo otp-telegram-bot (main)",
-  "12-20T08:31 Local Termux runner + smoke test done; otp-bot-final.zip delivered"
+  "12-20T08:31 Local Termux runner + smoke test done; otp-bot-final.zip delivered",
+  "12-20T08:59 Sajib skips Termux, deploys straight to Cloudflare"
  ],
  "notes": [
   "Sajib writes Bangla/Banglish; reply in Bengali script, short, simple. No backend jargon.",
