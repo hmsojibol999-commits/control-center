@@ -8,7 +8,7 @@ This MCP is more than a set of tools: it runs on rules. An agent that skips them
 2. PROJECT: the `plan` written at `project_start` (full what / why / how) and the latest `report` (done, left, verified, not verified), both shown by `project_resume`.
 3. SESSION (`session_notes`): the important points of the chats: his wishes, decisions, warnings. Replaced at every checkpoint.
 
-After `project_resume`, open your first reply with one short line: who the user is, which project, the next step. If a layer is empty, say so. Do not guess.
+After `project_resume`, open your first reply with one short line: `<repo> | <branch>`, who the user is, which project, the next step (see 3d). If a layer is empty, say so. Do not guess.
 
 ## 1. First steps, every session
 
@@ -38,8 +38,16 @@ Short version: `AGENT_CARD.md`.
 ## 3a. Two kinds of project
 
 - **Normal project** (default): the work happens in this repo `control-center`, on `dev`. An app, a website, a video, a new feature, an update: all are normal projects. Rules 3 apply as they are.
-- **New-repo project**: only when the user says "new repo project". The work happens in a NEW repository (`gh_create_repo`, then `gh_commit`, `gh_read`, `gh_tree` on that repo). Not done before, and those tools on other repos are not verified (see `CAPABILITIES.md` C). So: first test them in one small step and write the result into `CAPABILITIES.md`. Still use `project_start` / `project_checkpoint` here. Put the new repo's name in the goal and in the session notes. `run_command`, `check` and `repo_*` only work on `video_generator`.
+- **New-repo project**: only when the user says "new repo project". The work happens in a NEW repository (`gh_create_repo`, then `gh_commit`, `gh_read`, `gh_tree` on that repo). Not done before, and those tools on other repos are not verified (see `CAPABILITIES.md` C). So: first test them in one small step and write the result into `CAPABILITIES.md`. Still use `project_start` / `project_checkpoint` here. Put the new repo's name in the goal and in the session notes. `run_command`, `check`, `repo_*`, `ship` and `gh_*` take a `repo` argument, so they work on other repos (see 3d).
 - If it is not clear which kind, it is a normal project.
+
+## 3d. Working on other repos (repo switch)
+
+- `control-center` controls every repo of the owner. `registry/repos.json` holds each repo's type. Per-repo context in `projects/<repo>/` is planned (task 17, not built yet).
+- Tools with a `repo` argument: `repo_read`, `repo_search`, `repo_commit`, `check`, `run_command`, `command_result`, `ship`, `gh_*`. Work on `dev` of that repo, never `main`. `ship` may need `ci_check` = the CI job name (Syrvexa-Core: `Python tests`).
+- Switch: 1) `project_checkpoint` the current repo (done, next, report). 2) `project_resume` with `name` = the new repo. 3) Read only its context and the skills its type needs.
+- FIRST LINE of every reply while working on a repo: `<repo> | <branch>`, then who, which project, next step. When the repo changes, the line changes at once. `project_resume` shows `ACTIVE REPO` on top for this.
+- Ask first, as everywhere: ship, money, public links, deleting data. Render autoDeploys Syrvexa-Core `main`.
 
 ## 3b. Waiting list
 
