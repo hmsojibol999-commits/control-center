@@ -2,6 +2,7 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
 import { z } from "zod";
 import { validateSpec } from "../src/spec.js";
+import { videoRepo } from "../src/video-repo.js";
 import { findDuplicate, remember, renderKey, type Started } from "../src/job-guard.js";
 import { HTML_VOICES, HtmlSpecShape, packHtmlSpec } from "./htmlspec.js";
 import { ImageStore, IMAGE_ID_RE } from "./images.js";
@@ -32,6 +33,7 @@ interface Env {
   GH_REPO: string;
   GH_WORKFLOW_FILE?: string;
   GH_REF?: string;
+  VIDEO_REPO?: string;
   AI?: { run(model: string, input: Record<string, unknown>): Promise<any> };
   IMAGES?: { idFromName(name: string): unknown; get(id: unknown): { fetch(url: string, init?: RequestInit): Promise<Response> } };
 }
@@ -208,7 +210,9 @@ async function readAsset(env: Env, apiUrl: string): Promise<Uint8Array> {
   return new Uint8Array(await response.arrayBuffer());
 }
 
-function buildServer(env: Env, origin: string): McpServer {
+function buildServer(controlEnv: Env, origin: string): McpServer {
+  // `env` = where the video work runs (VIDEO_REPO). Repo, dev, project and account tools, the project log and the skills use controlEnv.
+  const env = videoRepo(controlEnv);
   const server = new McpServer({ name: "docuvideo-remote", version: "1.6.0" }, { instructions: INSTRUCTIONS });
 
   server.registerTool("make_video", {
@@ -273,7 +277,7 @@ function buildServer(env: Env, origin: string): McpServer {
       const jobId = crypto.randomUUID().replaceAll("-", "");
       await dispatchHtmlRender(env, jobId, payload, args.preview === true, engine_ref);
       remember(STARTED_RENDERS, key, jobId, Date.now());
-      await autoLog(env, `render_html job ${jobId}${args.preview === true ? " (preview)" : ""}`);
+      await autoLog(controlEnv, `render_html job ${jobId}${args.preview === true ? " (preview)" : ""}`);
       return textResult({
         job_id: jobId,
         status: "queued",
@@ -289,7 +293,7 @@ function buildServer(env: Env, origin: string): McpServer {
     inputSchema: { topic: z.string().optional().describe("part name; libs; skills") },
   }, async ({ topic }) => {
     const builtin = skillsText(topic);
-    const files = await fileSkillsText(env, topic, builtin);
+    const files = await fileSkillsText(controlEnv, topic, builtin);
     return { content: [{ type: "text" as const, text: files ?? builtin ?? (topic === "libs" ? LIBS_DOC : toolboxText(TOOLBOX_DOC, topic)) }] };
   });
 
@@ -457,17 +461,17 @@ function buildServer(env: Env, origin: string): McpServer {
     html_voices: HTML_VOICES,
   }));
 
-  registerRepoTools(server, env, (text) => autoLog(env, text), (branch) => runCheck(env, branch, ["typecheck", "build", "test"], 90), async (apiUrl) => toBase64(await readAsset(env, apiUrl)));
-  registerDevTools(server, env, (text) => autoLog(env, text));
-  registerProjectTools(server, env);
+  registerRepoTools(server, controlEnv, (text) => autoLog(controlEnv, text), (branch) => runCheck(controlEnv, branch, ["typecheck", "build", "test"], 90), async (apiUrl) => toBase64(await readAsset(controlEnv, apiUrl)));
+  registerDevTools(server, controlEnv, (text) => autoLog(controlEnv, text));
+  registerProjectTools(server, controlEnv);
   registerAssetTool(server);
   registerKaggleTool(server, env);
   registerAnalyzeTool(server, env, (apiUrl) => readAsset(env, apiUrl), toBase64);
   registerReleaseTool(server, env, (apiUrl) => readAsset(env, apiUrl));
   registerEditTool(server, env, (apiUrl) => readAsset(env, apiUrl), toBase64);
   registerShotTool(server, env, async (apiUrl) => toBase64(await readAsset(env, apiUrl)));
-  registerAccountTools(server, env, (text) => autoLog(env, text));
-  registerGatewayTools(server, env);
+  registerAccountTools(server, controlEnv, (text) => autoLog(controlEnv, text));
+  registerGatewayTools(server, controlEnv);
 
   return server;
 }
