@@ -4,7 +4,7 @@
  "goal": "Make the DocuVideo MCP engine (repo video_generator) work on ALL repos of owner hmsojibol999-commits like it works on video_generator: repo_*, run_command, check, ship, project tools. First real target: Syrvexa-Core (private FastAPI/Mongo/Telegram SaaS) - bug fix, polish, new features.",
  "status": "active",
  "created": "2026-12-19T05:28:19.955Z",
- "updated": "2026-12-20T02:05:02.451Z",
+ "updated": "2026-12-20T02:05:32.994Z",
  "tasks": [
   {
    "id": 1,
@@ -215,7 +215,6 @@
  "next": "Wait for Sajib: ship ce4bdf3 (docs only) yes/no. Syrvexa-Core stays paused. No new work until he names it. Open (not asked): 17, 19, 24, 26, 27.",
  "last_sha": "ce4bdf32a579a6e6b7f14a2acc72088b2702d01c",
  "log": [
-  "12-19T18:27 task 20 inventory; waiting Sajib yes",
   "12-19T18:31 auto: run_command 5db3c4ba: echo \"== cloudflare imports of ../src or scripts ==\"; grep -nE \"from ['\\\"]\\.\\./(src|scripts|examples",
   "12-19T18:31 auto: run_command 8e0cc8c2: cat > /tmp/g.mjs <<'EOF'",
   "12-19T18:32 auto: run_command a543b50c: echo \"== tests referencing non-src paths ==\"; grep -nE \"scripts/|examples/|presets|docker/|third_par",
@@ -254,7 +253,8 @@
   "12-20T02:01 auto: ship dev -> main 3144b96",
   "12-20T02:01 auto: ship dev -> main ab2ee50",
   "12-20T02:04 auto: commit ce4bdf3 to dev: RULES: repo switch flow (3d), first reply line = repo | branch, fix stale 'only ",
-  "12-20T02:05 ce4bdf3 RULES 3d"
+  "12-20T02:05 ce4bdf3 RULES 3d",
+  "12-20T02:05 auto: ship dev -> main 96bf354"
  ],
  "notes": [
   "User Sajib; Bengali/Banglish, dictates; reply in Bengali script, short, phone. 'Continue' or 'Koro' = yes. Ship needs his explicit yes.",
