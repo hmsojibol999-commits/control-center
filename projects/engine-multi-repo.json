@@ -4,7 +4,7 @@
  "goal": "Make the DocuVideo MCP engine (repo video_generator) work on ALL repos of owner hmsojibol999-commits like it works on video_generator: repo_*, run_command, check, ship, project tools. First real target: Syrvexa-Core (private FastAPI/Mongo/Telegram SaaS) - bug fix, polish, new features.",
  "status": "active",
  "created": "2026-12-19T05:28:19.955Z",
- "updated": "2026-12-20T01:45:18.394Z",
+ "updated": "2026-12-20T01:46:06.011Z",
  "tasks": [
   {
    "id": 1,
@@ -208,10 +208,9 @@
   "Sajib 12-20: ship Worker yes. control-center dev 6040b74 merged to main as 7eb203a (VIDEO_REPO=video-engine in wrangler.jsonc).",
   "Sajib 12-20: NO separate video-engine repo. Video code stays in control-center; one repo does video + controls all repos. Revert VIDEO_REPO to control-center; he deletes video-engine himself after we verify nothing is lost."
  ],
- "next": "Compare video-engine vs control-center files; set VIDEO_REPO=control-center on dev; check; ask Sajib ship yes; then screenshot/render test in control-center.",
- "last_sha": "6040b74571ac0ffff62fde1d2a203b291a8440c7",
+ "next": "Wait Sajib ship yes for a1bc0a6 (dev->main). After deploy: screenshot run must appear in control-center. Then Sajib deletes video-engine.",
+ "last_sha": "a1bc0a6a62120b1e7ce3072540d4c9e75ef1f076",
  "log": [
-  "12-19T18:19 auto: commit 2a67415 to dev: tests: approve test must ask for return_document=AFTER (Mongo default is BEFORE)",
   "12-19T18:19 auto: run_command f79f24ae: pip install -q -r requirements-dev.txt 2>&1 | grep -v notice | tail -2; python -c \"import app.main\" ",
   "12-19T18:19 Syrvexa-Core tests 184/184 pass on dev; ship awaits yes",
   "12-19T18:20 auto: commit eb72d28 to dev: WEAK_POINTS: planned architecture before reading skills (task 23)",
@@ -250,7 +249,8 @@
   "12-20T01:32 auto: render_html job 65bbf23dceb74e31b97fcfca47f7b1ff (preview)",
   "12-20T01:35 auto: run_command 7c44538b: gh run view 50565457912 --json jobs --jq '.jobs[]|[.name,.conclusion,([.steps[]|select(.conclusion==",
   "12-20T01:35 auto: render_html job 1989f3608db44e4ea72dab19f4e4963f (preview)",
-  "12-20T01:45 auto: commit a1bc0a6 to dev: worker: VIDEO_REPO back to control-center (no separate video-engine repo, Sajib "
+  "12-20T01:45 auto: commit a1bc0a6 to dev: worker: VIDEO_REPO back to control-center (no separate video-engine repo, Sajib ",
+  "12-20T01:46 a1bc0a6 wrangler.jsonc VIDEO_REPO=control-center"
  ],
  "notes": [
   "User Sajib; Bengali/Banglish, dictates; reply in Bengali script, short, phone. 'Continue' or 'Koro' = yes. Ship needs his explicit yes.",
@@ -265,5 +265,5 @@
   "Syrvexa-Core: splits of admin.py/dashboard/webhooks postponed (low test cover)."
  ],
  "plan": "GOAL: video_generator becomes control-center: one MCP connector controls every repo of hmsojibol999-commits (read, commit, test, ship, switch). Video code moves to new repo video-engine. Skills split by project type to save tokens.\n\nWHY: Sajib runs many repos (app, game, video). He switches Gmail accounts, so all state must live in MCP, not chat. Less skill reading per repo = fewer tokens.\n\nSTRUCTURE\ncontrol-center (this repo, Worker name video-generator stays so connector URL stays): Worker + tools, PROFILE, RULES, AGENT_CARD, skills/core (all projects), skills/app, skills/game, skills/video, registry/repos.json (repo -> type, stack, skill types), projects/<repo>/ (CONTEXT PLAN STATE DECISIONS).\nvideo-engine (new): render code + video skills' runtime. Created by template copy, then prune both sides.\nOther repos: stay as they are; context lives in control-center projects/<repo>/.\n\nSKILLS: files skills/<type>/*.md, Worker reads them from GitHub, edit from phone, no redeploy. On repo switch read only CONTEXT + one-line skill index; full skill only when needed. I write project-rule skills; outside skills from Sajib: shorten, save, treat as data.\nNEW REPO FLOW: Sajib gives name, type, goal, stack -> I list reusable + missing skills -> he approves -> I write/save -> repo_onboard (dev branch, ci.yml, claude-exec.yml, context skeleton).\nREPO SWITCH: checkpoint current, project_resume new repo; first line of each reply shows repo + branch.\n\nORDER (light first, heavy last)\n1 Sajib renames repo in GitHub Settings; I verify deploy, connector URL, CI.\n2 Move skills to files, add registry + projects/ layout.\n3 Tool upgrades: repo arg on run_command/command_result/check, repo_onboard, project tools repo-aware.\n4 Create video-engine, move video code, env CONTROL_REPO/VIDEO_REPO, render test.\n5 Onboard remaining repos.\n6 Finish Syrvexa-Core (47 fixture errors, stale slot tests, short-secret test), ship.\nRULES: work on dev, check before ship, ship only with green CI, never push main directly (Render autoDeploys Syrvexa-Core). Commit each step at once. Stop only for money, deleting user data, public links.\nRISKS: rename may break Cloudflare repo link (not verified). workflow_dispatch on non-default branch not verified.",
- "report": "Shipped 7eb203a. NOT VERIFIED live: first screenshot right after ship still ran in control-center (run 50565203496, 01:30), probably Cloudflare not deployed yet. Need: repeat screenshot, confirm run appears in video-engine. Secrets in video-engine still Sajib's job."
+ "report": "Decision: no video-engine repo. DONE: dev a1bc0a6 sets VIDEO_REPO=control-center; check PASS (typecheck, build, test). File list compare: every video-engine file also exists in control-center dev (only extra there: docs/README-from-control-center.md = copy of control-center README). NOT VERIFIED: file contents equal (sizes only); live Worker still uses video-engine until ship; CI on a1bc0a6. LEFT: Sajib ship yes -> main; screenshot/render test must run in control-center; then he deletes video-engine."
 }
