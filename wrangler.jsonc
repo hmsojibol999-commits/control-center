@@ -9,6 +9,7 @@
   "vars": {
     "GH_OWNER": "hmsojibol999-commits",
     "GH_REPO": "control-center",
+    "VIDEO_REPO": "video-engine",
     "GH_WORKFLOW_FILE": "render-video.yml",
     "GH_REF": "main"
   }

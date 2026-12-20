@@ -79,7 +79,7 @@ test("skill types: the index filters by type and the core list is declared", () 
 
 test("file skills: list_toolbox reads skills/<type>/*.md from GitHub, built-in wins, fails soft, names are checked", () => {
   const fileSrc = readFileSync(join(root, "cloudflare", "file-skills.ts"), "utf8");
-  assert.ok(/fileSkillsText\(env, topic, builtin\)/.test(workerSrc), "worker.ts must call fileSkillsText in list_toolbox");
+  assert.ok(/fileSkillsText\(controlEnv, topic, builtin\)/.test(workerSrc), "worker.ts must call fileSkillsText in list_toolbox with the control repo env (skills/ stays there)");
   assert.ok(fileSrc.includes("const NAME_RE") && fileSrc.includes("NAME_RE.test(name)"), "names must be checked before they go into a path");
   assert.ok(fileSrc.includes("hasOwnProperty.call(SKILLS, name)"), "built-in skills must win over files");
   assert.ok(/catch \{ return undefined; \}/.test(fileSrc), "must fail soft");
