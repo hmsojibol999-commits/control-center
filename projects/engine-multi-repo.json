@@ -4,7 +4,7 @@
  "goal": "Make the DocuVideo MCP engine (repo video_generator) work on ALL repos of owner hmsojibol999-commits like it works on video_generator: repo_*, run_command, check, ship, project tools. First real target: Syrvexa-Core (private FastAPI/Mongo/Telegram SaaS) - bug fix, polish, new features.",
  "status": "active",
  "created": "2026-12-19T05:28:19.955Z",
- "updated": "2026-12-20T01:53:45.149Z",
+ "updated": "2026-12-20T01:54:59.715Z",
  "tasks": [
   {
    "id": 1,
@@ -213,7 +213,6 @@
  "next": "Sajib deletes video-engine repo. Then: update RULES.md/project-tools.ts (still say video_generator), check Pages URL (task 25), then continue Syrvexa-Core polish (#8).",
  "last_sha": "a1bc0a6a62120b1e7ce3072540d4c9e75ef1f076",
  "log": [
-  "12-19T18:20 auto: commit eb72d28 to dev: WEAK_POINTS: planned architecture before reading skills (task 23)",
   "12-19T18:21 auto: ship dev -> main 44caa9a",
   "12-19T18:21 Syrvexa-Core tests shipped to main; polish begins",
   "12-19T18:21 auto: run_command 2070a17b: find app -name '*.py' | xargs wc -l | sort -rn | head -12; echo ---; ls; echo ---; grep -rli subscri",
@@ -252,7 +251,8 @@
   "12-20T01:45 auto: commit a1bc0a6 to dev: worker: VIDEO_REPO back to control-center (no separate video-engine repo, Sajib ",
   "12-20T01:46 a1bc0a6 wrangler.jsonc VIDEO_REPO=control-center",
   "12-20T01:47 auto: ship dev -> main 6a37f9b",
-  "12-20T01:53 live check ok; task 20 closed as reverted"
+  "12-20T01:53 live check ok; task 20 closed as reverted",
+  "12-20T01:54 auto: commit b6e60f6 to dev: docs: repo name video_generator -> control-center (RULES, project-tools text, ed"
  ],
  "notes": [
   "User Sajib; Bengali/Banglish, dictates; reply in Bengali script, short, phone. 'Continue' or 'Koro' = yes. Ship needs his explicit yes.",
