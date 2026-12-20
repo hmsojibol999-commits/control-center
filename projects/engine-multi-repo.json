@@ -4,7 +4,7 @@
  "goal": "Make the DocuVideo MCP engine (repo video_generator) work on ALL repos of owner hmsojibol999-commits like it works on video_generator: repo_*, run_command, check, ship, project tools. First real target: Syrvexa-Core (private FastAPI/Mongo/Telegram SaaS) - bug fix, polish, new features.",
  "status": "active",
  "created": "2026-12-19T05:28:19.955Z",
- "updated": "2026-12-20T01:56:48.478Z",
+ "updated": "2026-12-20T01:58:02.469Z",
  "tasks": [
   {
    "id": 1,
@@ -213,7 +213,6 @@
  "next": "Syrvexa-Core #8 polish: read README/manifest + subscriptions code and tests (repo=Syrvexa-Core, dev), add subscription tests as safety net; no big-file splits. Ship b6e60f6 together with next ship (ask Sajib).",
  "last_sha": "b6e60f6258d712c5f751bfeb353e6c548b492365",
  "log": [
-  "12-19T18:21 Syrvexa-Core tests shipped to main; polish begins",
   "12-19T18:21 auto: run_command 2070a17b: find app -name '*.py' | xargs wc -l | sort -rn | head -12; echo ---; ls; echo ---; grep -rli subscri",
   "12-19T18:22 auto: commit ee07cca to dev: tests: subscription_service create/read/list/count + timer helper tests; fake Mo",
   "12-19T18:22 auto: run_command dba4caf1: pip install -q -r requirements-dev.txt 2>&1 | grep -v notice | tail -2; pytest -q --no-header -p no:",
@@ -252,7 +251,8 @@
   "12-20T01:47 auto: ship dev -> main 6a37f9b",
   "12-20T01:53 live check ok; task 20 closed as reverted",
   "12-20T01:54 auto: commit b6e60f6 to dev: docs: repo name video_generator -> control-center (RULES, project-tools text, ed",
-  "12-20T01:56 b6e60f6 names fixed; Pages ok"
+  "12-20T01:56 b6e60f6 names fixed; Pages ok",
+  "12-20T01:58 auto: commit e6bb2bd to dev: tests: subscription transitions (pause/resume/cancel/expire/tick_check/extend_ti"
  ],
  "notes": [
   "User Sajib; Bengali/Banglish, dictates; reply in Bengali script, short, phone. 'Continue' or 'Koro' = yes. Ship needs his explicit yes.",
