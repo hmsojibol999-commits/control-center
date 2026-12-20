@@ -4,7 +4,7 @@
  "goal": "Make the DocuVideo MCP engine (repo video_generator) work on ALL repos of owner hmsojibol999-commits like it works on video_generator: repo_*, run_command, check, ship, project tools. First real target: Syrvexa-Core (private FastAPI/Mongo/Telegram SaaS) - bug fix, polish, new features.",
  "status": "active",
  "created": "2026-12-19T05:28:19.955Z",
- "updated": "2026-12-20T01:58:12.072Z",
+ "updated": "2026-12-20T01:58:30.292Z",
  "tasks": [
   {
    "id": 1,
@@ -213,7 +213,6 @@
  "next": "Check CI 50567711632 on Syrvexa-Core dev; fix any failing test (read the log via run_command/gh). If green: ask Sajib ship yes for control-center b6e60f6 + Syrvexa-Core e6bb2bd (Render autodeploys Syrvexa main).",
  "last_sha": "b6e60f6258d712c5f751bfeb353e6c548b492365",
  "log": [
-  "12-19T18:22 auto: commit ee07cca to dev: tests: subscription_service create/read/list/count + timer helper tests; fake Mo",
   "12-19T18:22 auto: run_command dba4caf1: pip install -q -r requirements-dev.txt 2>&1 | grep -v notice | tail -2; pytest -q --no-header -p no:",
   "12-19T18:23 subscription tests part 1: 207 pass",
   "12-19T18:25 auto: commit b0da50f to dev: WEAK_POINTS: followed NEXT line instead of the newer ORDER decision",
@@ -252,7 +251,8 @@
   "12-20T01:54 auto: commit b6e60f6 to dev: docs: repo name video_generator -> control-center (RULES, project-tools text, ed",
   "12-20T01:56 b6e60f6 names fixed; Pages ok",
   "12-20T01:58 auto: commit e6bb2bd to dev: tests: subscription transitions (pause/resume/cancel/expire/tick_check/extend_ti",
-  "12-20T01:58 e6bb2bd subscription transition tests; CI pending"
+  "12-20T01:58 e6bb2bd subscription transition tests; CI pending",
+  "12-20T01:58 auto: run_command 3024fc37: set -e; pip install -q -r requirements.txt -r requirements-dev.txt 2>&1 | tail -2; python -m pytest "
  ],
  "notes": [
   "User Sajib; Bengali/Banglish, dictates; reply in Bengali script, short, phone. 'Continue' or 'Koro' = yes. Ship needs his explicit yes.",
