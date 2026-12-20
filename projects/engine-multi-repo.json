@@ -4,7 +4,7 @@
  "goal": "Make the DocuVideo MCP engine (repo video_generator) work on ALL repos of owner hmsojibol999-commits like it works on video_generator: repo_*, run_command, check, ship, project tools. First real target: Syrvexa-Core (private FastAPI/Mongo/Telegram SaaS) - bug fix, polish, new features.",
  "status": "active",
  "created": "2026-12-19T05:28:19.955Z",
- "updated": "2026-12-20T01:46:06.011Z",
+ "updated": "2026-12-20T01:47:04.560Z",
  "tasks": [
   {
    "id": 1,
@@ -211,7 +211,6 @@
  "next": "Wait Sajib ship yes for a1bc0a6 (dev->main). After deploy: screenshot run must appear in control-center. Then Sajib deletes video-engine.",
  "last_sha": "a1bc0a6a62120b1e7ce3072540d4c9e75ef1f076",
  "log": [
-  "12-19T18:19 auto: run_command f79f24ae: pip install -q -r requirements-dev.txt 2>&1 | grep -v notice | tail -2; python -c \"import app.main\" ",
   "12-19T18:19 Syrvexa-Core tests 184/184 pass on dev; ship awaits yes",
   "12-19T18:20 auto: commit eb72d28 to dev: WEAK_POINTS: planned architecture before reading skills (task 23)",
   "12-19T18:21 auto: ship dev -> main 44caa9a",
@@ -250,7 +249,8 @@
   "12-20T01:35 auto: run_command 7c44538b: gh run view 50565457912 --json jobs --jq '.jobs[]|[.name,.conclusion,([.steps[]|select(.conclusion==",
   "12-20T01:35 auto: render_html job 1989f3608db44e4ea72dab19f4e4963f (preview)",
   "12-20T01:45 auto: commit a1bc0a6 to dev: worker: VIDEO_REPO back to control-center (no separate video-engine repo, Sajib ",
-  "12-20T01:46 a1bc0a6 wrangler.jsonc VIDEO_REPO=control-center"
+  "12-20T01:46 a1bc0a6 wrangler.jsonc VIDEO_REPO=control-center",
+  "12-20T01:47 auto: ship dev -> main 6a37f9b"
  ],
  "notes": [
   "User Sajib; Bengali/Banglish, dictates; reply in Bengali script, short, phone. 'Continue' or 'Koro' = yes. Ship needs his explicit yes.",
