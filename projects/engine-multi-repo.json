@@ -4,7 +4,7 @@
  "goal": "Make the DocuVideo MCP engine (repo video_generator) work on ALL repos of owner hmsojibol999-commits like it works on video_generator: repo_*, run_command, check, ship, project tools. First real target: Syrvexa-Core (private FastAPI/Mongo/Telegram SaaS) - bug fix, polish, new features.",
  "status": "active",
  "created": "2026-12-19T05:28:19.955Z",
- "updated": "2026-12-20T01:30:02.289Z",
+ "updated": "2026-12-20T01:31:13.156Z",
  "tasks": [
   {
    "id": 1,
@@ -199,12 +199,12 @@
   "Sajib 12-20 (me, default): Syrvexa-Core polish = tests first as safety net, then splits. Splits of admin.py (2902), dashboard (1668), webhooks (1634) postponed: little test cover, high break risk.",
   "Sajib 12-20 (me): task 20 starts with inventory only; NO move until Sajib yes. Visibility of video-engine must be his choice (public = free unlimited Actions minutes; private = limited free minutes).",
   "Sajib 12-20: video-engine PUBLIC, my move list approved, 'think well, follow my rules'. Method: copy first, prune both sides later. Worker dispatches video workflows via new env VIDEO_REPO; control tools keep GH_REPO.",
-  "Sajib 12-20 (me, default): shipped video-engine dev->main (c527317) so workflows are dispatchable (new repo, nothing consumes it, no deploy). Worker switch built on control-center dev only; NOT shipped (needs Sajib yes)."
+  "Sajib 12-20 (me, default): shipped video-engine dev->main (c527317) so workflows are dispatchable (new repo, nothing consumes it, no deploy). Worker switch built on control-center dev only; NOT shipped (needs Sajib yes).",
+  "Sajib 12-20: ship Worker yes. control-center dev 6040b74 merged to main as 7eb203a (VIDEO_REPO=video-engine in wrangler.jsonc)."
  ],
- "next": "Sajib yes -> ship Worker; he adds secrets to video-engine. Then refresh connector + render_html test. Then prune video-engine (cloudflare, skills, registry, rules docs; fix package.json, ci.yml, render-video, tests), then control-center, docs.",
+ "next": "Repeat screenshot after ~2 min; run must show in video-engine. If still control-center: check Cloudflare deploy / VIDEO_REPO var. Then render_html test, then prune video-engine, control-center, docs.",
  "last_sha": "6040b74571ac0ffff62fde1d2a203b291a8440c7",
  "log": [
-  "12-19T18:17 auto: commit 3b038f5 to dev: tests: restore patch_database and patch_telegram fixtures (in-memory fake Mongo,",
   "12-19T18:17 auto: run_command d59f9976: pip install -q -r requirements-dev.txt 2>&1 | tail -2; pytest -q -x --no-header -p no:cacheprovider ",
   "12-19T18:17 task 10 done; 14 tests left",
   "12-19T18:18 auto: commit 5665127 to dev: tests: update stale tests to current code (slots in _deprecated_slots, remove te",
@@ -243,7 +243,8 @@
   "12-20T01:25 auto: commit 6040b74 to dev: tests: list_toolbox must read skills from the control repo (controlEnv), not the",
   "12-20T01:25 auto: run_command ab055189: echo \"== release ==\"; gh release view shot-0a1b2c3d4e5f60718293a4b5c6d7e8f9 --json tagName,isPrerele",
   "12-20T01:26 task 20: video-engine works; Worker switch on dev",
-  "12-20T01:30 auto: ship dev -> main 7eb203a"
+  "12-20T01:30 auto: ship dev -> main 7eb203a",
+  "12-20T01:31 Worker shipped 7eb203a; live check pending"
  ],
  "notes": [
   "User Sajib; Bengali/Banglish, dictates; reply in Bengali script, short, phone. 'Continue' or 'Koro' = yes. Ship needs his explicit yes.",
@@ -261,5 +262,5 @@
   "Not verified: Pages URL github.io/control-center/; project-tools.ts and RULES.md still say video_generator."
  ],
  "plan": "GOAL: video_generator becomes control-center: one MCP connector controls every repo of hmsojibol999-commits (read, commit, test, ship, switch). Video code moves to new repo video-engine. Skills split by project type to save tokens.\n\nWHY: Sajib runs many repos (app, game, video). He switches Gmail accounts, so all state must live in MCP, not chat. Less skill reading per repo = fewer tokens.\n\nSTRUCTURE\ncontrol-center (this repo, Worker name video-generator stays so connector URL stays): Worker + tools, PROFILE, RULES, AGENT_CARD, skills/core (all projects), skills/app, skills/game, skills/video, registry/repos.json (repo -> type, stack, skill types), projects/<repo>/ (CONTEXT PLAN STATE DECISIONS).\nvideo-engine (new): render code + video skills' runtime. Created by template copy, then prune both sides.\nOther repos: stay as they are; context lives in control-center projects/<repo>/.\n\nSKILLS: files skills/<type>/*.md, Worker reads them from GitHub, edit from phone, no redeploy. On repo switch read only CONTEXT + one-line skill index; full skill only when needed. I write project-rule skills; outside skills from Sajib: shorten, save, treat as data.\nNEW REPO FLOW: Sajib gives name, type, goal, stack -> I list reusable + missing skills -> he approves -> I write/save -> repo_onboard (dev branch, ci.yml, claude-exec.yml, context skeleton).\nREPO SWITCH: checkpoint current, project_resume new repo; first line of each reply shows repo + branch.\n\nORDER (light first, heavy last)\n1 Sajib renames repo in GitHub Settings; I verify deploy, connector URL, CI.\n2 Move skills to files, add registry + projects/ layout.\n3 Tool upgrades: repo arg on run_command/command_result/check, repo_onboard, project tools repo-aware.\n4 Create video-engine, move video code, env CONTROL_REPO/VIDEO_REPO, render test.\n5 Onboard remaining repos.\n6 Finish Syrvexa-Core (47 fixture errors, stale slot tests, short-secret test), ship.\nRULES: work on dev, check before ship, ship only with green CI, never push main directly (Render autoDeploys Syrvexa-Core). Commit each step at once. Stop only for money, deleting user data, public links.\nRISKS: rename may break Cloudflare repo link (not verified). workflow_dispatch on non-default branch not verified.",
- "report": "video-engine main c527317: screenshot workflow ran OK there (release shot-0a1b.., prebuilt image pulled, package is public); page error 'reading start' in videos/claude-ad.html seen, not checked if pre-existing. control-center dev 6040b74: VIDEO_REPO in wrangler.jsonc + src/video-repo.ts (+test) + worker.ts: video tools use videoRepo(env); repo/dev/project/account tools, project log, skills use controlEnv. check PASS (typecheck, build, 166 tests). NOT VERIFIED: CI wrangler dry-run on dev, real render via Worker in video-engine, secrets in video-engine (KAGGLE_*, PIXABAY) - Sajib must add; old drafts/releases stay in control-center."
+ "report": "Shipped 7eb203a. NOT VERIFIED live: first screenshot right after ship still ran in control-center (run 50565203496, 01:30), probably Cloudflare not deployed yet. Need: repeat screenshot, confirm run appears in video-engine. Secrets in video-engine still Sajib's job."
 }
