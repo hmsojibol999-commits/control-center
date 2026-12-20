@@ -4,7 +4,7 @@
  "goal": "Make the DocuVideo MCP engine (repo video_generator) work on ALL repos of owner hmsojibol999-commits like it works on video_generator: repo_*, run_command, check, ship, project tools. First real target: Syrvexa-Core (private FastAPI/Mongo/Telegram SaaS) - bug fix, polish, new features.",
  "status": "active",
  "created": "2026-12-19T05:28:19.955Z",
- "updated": "2026-12-20T01:23:08.028Z",
+ "updated": "2026-12-20T01:24:32.534Z",
  "tasks": [
   {
    "id": 1,
@@ -203,7 +203,6 @@
  "next": "1) CI run 3 + screenshot/render test in video-engine. 2) Worker: VIDEO_REPO var, videoEnv wrap on video tools, tests, ship needs Sajib yes. 3) Prune both sides; src/spec.ts stays in BOTH. 4) Sajib: Pages setting.",
  "last_sha": "b0da50f4a90b6f3639b7d12cceca63c1bc012d01",
  "log": [
-  "12-19T18:09 auto: commit 8633f80 to dev: list_toolbox reads skills/<type>/*.md from GitHub (file skills), fix stray brace",
   "12-19T18:10 8633f80 dev: cloudflare/file-skills.ts, worker.ts list_toolbox calls fileSkillsText, cardText stray } fixed, test in skills.test.ts; check PASS; not shipped; not live-verified (reads default ref main)",
   "12-19T18:15 auto: ship dev -> main ea4f052",
   "12-19T18:15 ship ea4f052; live check pending refresh",
@@ -242,7 +241,8 @@
   "12-20T01:21 video-engine created and copied; CI green",
   "12-20T01:21 auto: ship dev -> main c527317",
   "12-20T01:21 auto: gh_run_workflow screenshot.yml on video-engine@main",
-  "12-20T01:23 auto: commit c0dc0a2 to dev: worker: VIDEO_REPO - video tools (render, check/wait, analyze, edit, kaggle, scr"
+  "12-20T01:23 auto: commit c0dc0a2 to dev: worker: VIDEO_REPO - video tools (render, check/wait, analyze, edit, kaggle, scr",
+  "12-20T01:24 auto: run_command 082acada: npm ci --ignore-scripts --no-audit --no-fund >/dev/null 2>&1; npm run build 2>&1 | tail -2; npm test"
  ],
  "notes": [
   "User Sajib; Bengali/Banglish, dictates; reply in Bengali script, short, phone. 'Continue' or 'Koro' = yes. Ship needs his explicit yes.",
