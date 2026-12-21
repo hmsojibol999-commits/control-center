@@ -4,7 +4,7 @@
  "goal": "Make the DocuVideo MCP engine (repo video_generator) work on ALL repos of owner hmsojibol999-commits like it works on video_generator: repo_*, run_command, check, ship, project tools. First real target: Syrvexa-Core (private FastAPI/Mongo/Telegram SaaS) - bug fix, polish, new features.",
  "status": "active",
  "created": "2026-12-19T05:28:19.955Z",
- "updated": "2026-12-21T17:59:55.395Z",
+ "updated": "2026-12-21T18:01:41.451Z",
  "tasks": [
   {
    "id": 1,
@@ -207,7 +207,6 @@
  "next": "T15: create skills/core, app, game, video; move skills from cloudflare/skills.ts to skills/*.md (Worker already reads skills from GitHub). Then T27 (no public tunnel without Sajib yes).",
  "last_sha": "52f8e5ff2b37a448afbe1b877dd4672aac6a813a",
  "log": [
-  "12-20T16:16 Re-activated; OTP bot is separate project",
   "12-20T16:39 auto: commit 3b5c598 to dev: Add farmx.ink call logging (status, rate-limit headers) and enable Worker logs",
   "12-20T16:41 Re-activated; OTP bot is separate project",
   "12-20T16:46 auto: commit 5b6d7f8 to dev: Colorful buttons: style primary (blue) / success (green) / danger (red) on reply",
@@ -246,7 +245,8 @@
   "12-21T17:57 auto: commit ee44b19 to dev: T19 fix: shorten repo_onboard tool text, budget 20_800 -> 21_200 (replaces ~6 ca",
   "12-21T17:58 auto: run_command 04046305: set -e; npm ci >/dev/null 2>&1 || npm install >/dev/null 2>&1; npm run build >/dev/null 2>&1 || true",
   "12-21T17:59 auto: commit 52f8e5f to dev: T19 fix: onboard test matches only commitMany calls, not its definition",
-  "12-21T17:59 T19 done, dev 52f8e5f green"
+  "12-21T17:59 T19 done, dev 52f8e5f green",
+  "12-21T18:01 auto: commit 705e0ee to dev: T15: scripts/export-skills.mjs (built-in skills -> skills/<type>/<name>.md, loss"
  ],
  "notes": [
   "User Sajib; Bengali/Banglish, dictates; reply in Bengali script, short, phone. 'Continue' or 'Koro' = yes. Ship needs his explicit yes.",
