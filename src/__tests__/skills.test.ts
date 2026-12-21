@@ -77,10 +77,11 @@ test("skill types: the index filters by type and the core list is declared", () 
   for (const n of ["think-first", "agent-efficiency", "weak-points-guard", "debug-verify", "mcp-tools"]) assert.ok(entries.some((e) => e.name === n), "core skill missing: " + n);
 });
 
-test("file skills: list_toolbox reads skills/<type>/*.md from GitHub, built-in wins, fails soft, names are checked", () => {
+test("file skills: list_toolbox reads skills/<type>/*.md from GitHub, the file wins for skill:<name>, built-in is the fallback, fails soft, names are checked", () => {
   const fileSrc = readFileSync(join(root, "cloudflare", "file-skills.ts"), "utf8");
   assert.ok(/fileSkillsText\(controlEnv, topic, builtin\)/.test(workerSrc), "worker.ts must call fileSkillsText in list_toolbox with the control repo env (skills/ stays there)");
   assert.ok(fileSrc.includes("const NAME_RE") && fileSrc.includes("NAME_RE.test(name)"), "names must be checked before they go into a path");
-  assert.ok(fileSrc.includes("hasOwnProperty.call(SKILLS, name)"), "built-in skills must win over files");
+  assert.ok(fileSrc.includes("pickSkillText(text, full)") && fileSrc.includes("export function pickSkillText"), "skill:<name> must read digest/full from the file");
+  assert.ok(!/Object\.prototype\.hasOwnProperty\.call\(SKILLS, name\)\) return undefined/.test(fileSrc), "a built-in name must not block its file (file wins, built-in is the fallback)");
   assert.ok(/catch \{ return undefined; \}/.test(fileSrc), "must fail soft");
 });
