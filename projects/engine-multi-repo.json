@@ -4,7 +4,7 @@
  "goal": "Make the DocuVideo MCP engine (repo video_generator) work on ALL repos of owner hmsojibol999-commits like it works on video_generator: repo_*, run_command, check, ship, project tools. First real target: Syrvexa-Core (private FastAPI/Mongo/Telegram SaaS) - bug fix, polish, new features.",
  "status": "active",
  "created": "2026-12-19T05:28:19.955Z",
- "updated": "2026-12-21T17:39:00.101Z",
+ "updated": "2026-12-21T17:40:00.962Z",
  "tasks": [
   {
    "id": 1,
@@ -217,7 +217,6 @@
  "next": "Sajib: check Cloudflare build + 4 secrets + /start, test real OTP, read logs (farmx bulk, limits). Revoke leaked farmx key, set new SMS_API_KEY.",
  "last_sha": "041af237f7a5ada0ad16e591c3f7be3a60423dbe",
  "log": [
-  "12-20T02:04 auto: commit ce4bdf3 to dev: RULES: repo switch flow (3d), first reply line = repo | branch, fix stale 'only ",
   "12-20T02:05 ce4bdf3 RULES 3d",
   "12-20T02:05 auto: ship dev -> main 96bf354",
   "12-20T08:06 Re-activated: OTP-Telegram-Bot is a separate project; no change to this plan.",
@@ -256,7 +255,8 @@
   "12-21T06:25 auto: run_command e7d0d1c0: set -e",
   "12-21T06:26 auto: ship dev -> main 21d1bd3",
   "12-21T17:38 Sajib 12-21: finish engine-multi-repo. Start: verify done tasks, then 5,24,26 docs/registry, then 17,19,15.",
-  "12-21T17:39 auto: commit ff48d1b to dev: engine-multi-repo: context/ layout, test layer per type, otp-telegram-bot in reg"
+  "12-21T17:39 auto: commit ff48d1b to dev: engine-multi-repo: context/ layout, test layer per type, otp-telegram-bot in reg",
+  "12-21T17:40 auto: commit 47fa4b6 to dev: context: keep security notes out of the public repo"
  ],
  "notes": [
   "User Sajib; Bengali/Banglish, dictates; reply in Bengali script, short, phone. 'Continue' or 'Koro' = yes. Ship needs his explicit yes.",
