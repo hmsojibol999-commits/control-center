@@ -4,7 +4,7 @@
  "goal": "Make the DocuVideo MCP engine (repo video_generator) work on ALL repos of owner hmsojibol999-commits like it works on video_generator: repo_*, run_command, check, ship, project tools. First real target: Syrvexa-Core (private FastAPI/Mongo/Telegram SaaS) - bug fix, polish, new features.",
  "status": "active",
  "created": "2026-12-19T05:28:19.955Z",
- "updated": "2026-12-21T02:13:24.258Z",
+ "updated": "2026-12-21T02:15:45.684Z",
  "tasks": [
   {
    "id": 1,
@@ -217,7 +217,6 @@
  "next": "Ship dev->main on Sajib yes. Clean-OTP-data job 1c38201255ec40beb4e44d70717c6a57 may still land on dev, check gh_runs; if never, rerun patch5. Syrvexa-Core paused.",
  "last_sha": "041af237f7a5ada0ad16e591c3f7be3a60423dbe",
  "log": [
-  "12-20T01:56 b6e60f6 names fixed; Pages ok",
   "12-20T01:58 auto: commit e6bb2bd to dev: tests: subscription transitions (pause/resume/cancel/expire/tick_check/extend_ti",
   "12-20T01:58 e6bb2bd subscription transition tests; CI pending",
   "12-20T01:58 auto: run_command 3024fc37: set -e; pip install -q -r requirements.txt -r requirements-dev.txt 2>&1 | tail -2; python -m pytest ",
@@ -256,7 +255,8 @@
   "12-21T01:20 auto: run_command 837061fa: set -e",
   "12-21T01:25 auto: run_command 1c382012: set -e",
   "12-21T01:49 auto: ship dev -> main b8841ce",
-  "12-21T02:12 auto: run_command 91c9be3b: set -e"
+  "12-21T02:12 auto: run_command 91c9be3b: set -e",
+  "12-21T02:15 auto: ship dev -> main cf44f0f"
  ],
  "notes": [
   "User Sajib; Bengali/Banglish, dictates; reply in Bengali script, short, phone. 'Continue' or 'Koro' = yes. Ship needs his explicit yes.",
