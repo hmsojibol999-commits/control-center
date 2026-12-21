@@ -4,7 +4,7 @@
  "goal": "Make the DocuVideo MCP engine (repo video_generator) work on ALL repos of owner hmsojibol999-commits like it works on video_generator: repo_*, run_command, check, ship, project tools. First real target: Syrvexa-Core (private FastAPI/Mongo/Telegram SaaS) - bug fix, polish, new features.",
  "status": "active",
  "created": "2026-12-19T05:28:19.955Z",
- "updated": "2026-12-21T17:44:55.224Z",
+ "updated": "2026-12-21T17:46:23.163Z",
  "tasks": [
   {
    "id": 1,
@@ -207,7 +207,6 @@
  "next": "Survey unfinished tasks in all projects/*.json (claude-state), do them (skip Telegram), then engine tasks 19, 15.",
  "last_sha": "47fa4b66b7a8f8a442da038de85569fe30064a89",
  "log": [
-  "12-20T08:11 auto: gh_commit 85b07e4 to otp-telegram-bot@main: Add D1 schema, country table, config",
   "12-20T08:24 auto: gh_commit e1ccae7 to otp-telegram-bot@main: Add bot Worker (index.js)",
   "12-20T08:24 auto: gh_commit dd7708a to otp-telegram-bot@main: Add README with Cloudflare + GitHub setup",
   "12-20T08:24 Re-activated; OTP bot is separate project",
@@ -246,7 +245,8 @@
   "12-21T17:40 auto: commit 47fa4b6 to dev: context: keep security notes out of the public repo",
   "12-21T17:43 Sajib 12-21: finish ALL open projects except Telegram-bot work (skip otp-telegram-bot, Syrvexa-Core). Checkpoint often; new session must be able to continue.",
   "12-21T17:44 auto: commit 130a2ec to dev: registry: drop Syrvexa-Core from tracked projects (Sajib 12-21)",
-  "12-21T17:44 auto: commit 01ad9f7 to claude-state: state: remove Syrvexa-Core tasks 8,9 (Sajib 12-21: not a project now)"
+  "12-21T17:44 auto: commit 01ad9f7 to claude-state: state: remove Syrvexa-Core tasks 8,9 (Sajib 12-21: not a project now)",
+  "12-21T17:46 auto: ship dev -> main f0bcbe9"
  ],
  "notes": [
   "User Sajib; Bengali/Banglish, dictates; reply in Bengali script, short, phone. 'Continue' or 'Koro' = yes. Ship needs his explicit yes.",
