@@ -1,5 +1,7 @@
 // File skills: skills/<type>/<name>.md in the engine repo, read from GitHub (default ref) when list_toolbox asks for them.
-// Built-in skills (skills.ts) always win. Any error returns undefined, so list_toolbox still serves the built-in text.
+// For skill:<name> the file wins, so a skill can be edited from the phone without a redeploy. skills.ts stays as the fallback:
+// a missing file or any error returns undefined, so list_toolbox still serves the built-in text. Files exported from skills.ts hold
+// '=== DIGEST ===' (long skills only) and '=== FULL ===' sections; a file without them (hand-written app skills) is returned whole.
 import { ghJson, defRef, type RepoEnv } from "./repo-tools.js";
 import { SKILLS, skillType } from "./skills.js";
 
@@ -29,6 +31,18 @@ async function fileTypes(env: RepoEnv): Promise<string[]> {
   return (await readDir(env, "skills")).filter((e) => e.type === "dir" && NAME_RE.test(e.name)).map((e) => e.name);
 }
 
+const DMARK = "\n=== DIGEST ===\n";
+const FMARK = "\n=== FULL ===\n";
+
+// skill:<name> = digest (else the whole text); skill:<name>:full = the full text. Same rule as scripts/export-skills.mjs.
+export function pickSkillText(text: string, full: boolean): string {
+  const i = text.indexOf(FMARK);
+  if (i < 0) return text;
+  const d = text.indexOf(DMARK);
+  if (!full && d >= 0 && d < i) return text.slice(d + DMARK.length, i);
+  return text.slice(i + FMARK.length).replace(/\n$/, "");
+}
+
 // One line for the index: the 'Use when:' line, else the first line that is not a heading.
 export function whenLine(text: string): string {
   const lines = text.split("\n").map((l) => l.trim()).filter(Boolean);
@@ -56,11 +70,12 @@ export async function fileSkillsText(env: RepoEnv, topic: string | undefined, bu
     }
     if (topic.startsWith("skill:")) {
       let name = topic.slice(6).trim();
-      if (name.endsWith(":full")) name = name.slice(0, -5).trim();
-      if (!NAME_RE.test(name) || Object.prototype.hasOwnProperty.call(SKILLS, name)) return undefined;
+      const full = name.endsWith(":full");
+      if (full) name = name.slice(0, -5).trim();
+      if (!NAME_RE.test(name)) return undefined;
       const found = await Promise.all((await fileTypes(env)).map((t) => readFile(env, `skills/${t}/${name}.md`)));
       const text = found.find((x) => typeof x === "string");
-      return text ? text.slice(0, MAX_TEXT) : undefined;
+      return text ? pickSkillText(text, full).slice(0, MAX_TEXT) : undefined;
     }
   } catch { return undefined; }
   return undefined;

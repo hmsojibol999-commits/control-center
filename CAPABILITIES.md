@@ -214,6 +214,7 @@ Cannot (by design or by the tools):
 - Write to `main` directly (lock in the tools; only `ship` merges).
 - Turn on GitHub Pages or change repo settings (no tool for it; the user does it once in the repo settings).
 - Use a GPU (GitHub runners have none).
+- Staging (`scripts/staging.sh APP_DIR "CMD" [PORT]`, run_command job 74eb4b12, sample app only): Mongo 7 in docker + app with fake secrets, health check; a broken app FAILs; no container left. NOT verified: the public tunnel (`PUBLIC=yes`, ask the user first) and use on another repo.
 - `run_command`, `command_result`, `check` and `repo_*` take an optional `repo` (same owner). run_command and check need `.github/workflows/claude-exec.yml` in that repo; check runs npm scripts only.
 - `render_html` uses the engine from `main` unless `engine_ref` is given; `ref` only chooses where `html_path` is read from (tested: preview run 49050291318 with `engine_ref: dev`).
 - Do not put secrets in commands: on a public repo the output sits in a release note for a short time.

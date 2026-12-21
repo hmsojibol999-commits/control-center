@@ -28,7 +28,13 @@ Added 2026-12-18 (ideas from uploaded Apache-2.0 plugin zips, rewritten for this
 
 ## Types (2026-12-19)
 
-Each skill has a type: `core` (think-first, agent-efficiency, weak-points-guard, debug-verify, mcp-tools; every project) or `video` (the rest). `skillType(name)` in `skills.ts` decides. `list_toolbox topic skills` shows core and a count of the other types; `skills:video` lists that type; `skill:<name>` still reads any skill. `project_resume` prints only the core names. `registry/repos.json` says which types each repo uses. New app/game skills: files `skills/<type>/*.md` (planned, not built yet).
+Each skill has a type: `core` (think-first, agent-efficiency, weak-points-guard, debug-verify, mcp-tools; every project) or `video` (the rest). `skillType(name)` in `skills.ts` decides. `list_toolbox topic skills` shows core and a count of the other types; `skills:video` lists that type; `skill:<name>` still reads any skill. `project_resume` prints only the core names. `registry/repos.json` says which types each repo uses. App skills are files `skills/app/*.md`; a game folder is added with the first game skill.
+
+## Skills as files (task 15, 2026-12-21)
+
+All 41 built-in skills are exported to `skills/core/` (5) and `skills/video/` (36) by `scripts/export-skills.mjs` (lossless: it re-reads each file and compares; existing files are kept, `--force` overwrites). File layout: `# name`, `Use when: ...`, then `=== DIGEST ===` (long skills only) and `=== FULL ===`. `list_toolbox topic skill:<name>` now reads the FILE first (digest, else whole text; `:full` = full section) and falls back to `skills.ts` if the file is missing or GitHub fails. So a skill can be edited from the phone with no redeploy. The index (`skills`, `skills:<type>`) still comes from `skills.ts` until the built-in copy is removed on purpose.
+
+Not done on purpose: the built-in copy in `skills.ts` and `skill-digests.ts` is kept as the fallback (and its tests). A phone edit changes the file only, so the built-in copy can become older than the file: the file is the truth. Remove the built-in copy only after Sajib says so.
 
 ## Known overlap (honest note)
 
