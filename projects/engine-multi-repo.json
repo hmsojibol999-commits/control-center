@@ -42,16 +42,6 @@
    "status": "done"
   },
   {
-   "id": 8,
-   "title": "Syrvexa-Core: polish (split big files, README/manifest update, tests for subscriptions)",
-   "status": "doing"
-  },
-  {
-   "id": 9,
-   "title": "Syrvexa-Core: new features (ask Sajib)",
-   "status": "todo"
-  },
-  {
    "id": 10,
    "title": "Syrvexa-Core: restore missing pytest fixtures patch_database/patch_telegram in tests/conftest.py (47 tests error)",
    "status": "done"
