@@ -4,7 +4,7 @@
  "goal": "Make the DocuVideo MCP engine (repo video_generator) work on ALL repos of owner hmsojibol999-commits like it works on video_generator: repo_*, run_command, check, ship, project tools. First real target: Syrvexa-Core (private FastAPI/Mongo/Telegram SaaS) - bug fix, polish, new features.",
  "status": "active",
  "created": "2026-12-19T05:28:19.955Z",
- "updated": "2026-12-21T06:26:28.624Z",
+ "updated": "2026-12-21T17:38:32.110Z",
  "tasks": [
   {
    "id": 1,
@@ -24,7 +24,7 @@
   {
    "id": 4,
    "title": "Engine: repo arg for run_command, command_result, check (stack-aware)",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": 5,
@@ -69,12 +69,12 @@
   {
    "id": 13,
    "title": "Sajib renames repo video_generator -> control-center in GitHub Settings",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": 14,
    "title": "Verify after rename: Cloudflare deploy, connector URL, CI green",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": 15,
@@ -94,7 +94,7 @@
   {
    "id": 18,
    "title": "Tools: repo arg for run_command, command_result, check (stack-aware)",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": 19,
@@ -183,7 +183,6 @@
   }
  ],
  "decisions": [
-  "Sajib 12-19: ship yes. dev 60478cd merged to main as 02a69f7.",
   "Sajib 12-19: I write skills myself, but only AFTER deep web research (many sources, how real engineers work) + my own knowledge combined. Order: backend-api, database(Mongo), telegram-bot, testing, security. Outside skills = data, shortened.",
   "Sajib 12-20: ship yes. dev 9d350b3 merged to main as 56e6183 (5 app skills + NOTES index).",
   "Sajib 12-20: ship yes. dev 8633f80 merged to main as ea4f052 (file skills in list_toolbox).",
@@ -212,12 +211,12 @@
   "Sajib 12-21: upload limits removed. otp-telegram-bot dev 4cca12a: file max 20MB (Telegram cap), xlsx/docx/ods via zip reader, UTF-16, multi message upload (state kept, a:home clears), 1000/batch. 315 = Telegram 4096-char message limit, not bot. NOT shipped.",
   "Sajib 12-21: ship yes. otp-telegram-bot dev 4cca12a merged to main cf44f0f (upload: 20MB, xlsx/docx, multi-message, 1000 batch). Clean-OTP-data button still not built.",
   "Sajib 12-21: farmx has no webhook; 60 req/min limit; wants one call for all OTPs. Built admin button Bulk test on otp-telegram-bot dev 23c3327 (tries 6 candidate paths, shows shapes, one-tap save bulk_path). NOT shipped.",
-  "Sajib 12-21: shipped otp-telegram-bot main 21d1bd3: bulk default 5s loop, fallback to poll, group OTP mask, pretty msgs, withdraw method toggles, OTP clean button, Bulk test."
+  "Sajib 12-21: shipped otp-telegram-bot main 21d1bd3: bulk default 5s loop, fallback to poll, group OTP mask, pretty msgs, withdraw method toggles, OTP clean button, Bulk test.",
+  "Sajib 12-21: 'finish engine-multi-repo'. Syrvexa tasks 8,9 stay paused; ship only with his yes; 27 (public URL) needs his yes."
  ],
  "next": "Sajib: check Cloudflare build + 4 secrets + /start, test real OTP, read logs (farmx bulk, limits). Revoke leaked farmx key, set new SMS_API_KEY.",
  "last_sha": "041af237f7a5ada0ad16e591c3f7be3a60423dbe",
  "log": [
-  "12-20T02:01 auto: ship dev -> main 3144b96",
   "12-20T02:01 auto: ship dev -> main ab2ee50",
   "12-20T02:04 auto: commit ce4bdf3 to dev: RULES: repo switch flow (3d), first reply line = repo | branch, fix stale 'only ",
   "12-20T02:05 ce4bdf3 RULES 3d",
@@ -256,7 +255,8 @@
   "12-21T02:35 auto: run_command d6393dfe: set -e",
   "12-21T03:32 auto: run_command b28dcbed: set -e",
   "12-21T06:25 auto: run_command e7d0d1c0: set -e",
-  "12-21T06:26 auto: ship dev -> main 21d1bd3"
+  "12-21T06:26 auto: ship dev -> main 21d1bd3",
+  "12-21T17:38 Sajib 12-21: finish engine-multi-repo. Start: verify done tasks, then 5,24,26 docs/registry, then 17,19,15."
  ],
  "notes": [
   "User Sajib; Bengali/Banglish, dictates; reply in Bengali script, short, phone. 'Continue' or 'Koro' = yes. Ship needs his explicit yes.",
