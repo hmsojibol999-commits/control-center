@@ -52,8 +52,8 @@ test("context note is short and honest", () => {
 test("tool source: default branch is touched only with exec_on_main, never silently", () => {
   assert.ok(workerSrc.includes("registerOnboardTool(server, controlEnv"), "worker.ts must register repo_onboard");
   assert.ok(toolSrc.includes('server.registerTool("repo_onboard"'));
-  const commits = [...toolSrc.matchAll(/commitMany\(([^,]+),\s*([^,]+),/g)].map((m) => `${m[1].trim()}:${m[2].trim()}`);
-  assert.deepEqual(commits, ["commitMany(t:WORK_BRANCH".replace("commitMany(", ""), "t:WORK_BRANCH", "t:def", "env:WORK_BRANCH"], `unexpected commit targets: ${commits.join(" | ")}`);
+  const commits = [...toolSrc.matchAll(/await commitMany\(([^,]+),\s*([^,]+),/g)].map((m) => `${m[1].trim()}:${m[2].trim()}`);
+  assert.deepEqual(commits, ["t:WORK_BRANCH", "t:def", "env:WORK_BRANCH"], `unexpected commit targets: ${commits.join(" | ")}`);
   assert.ok(/else if \(exec_on_main\) \{\s*const sha = await commitMany\(t, def,/.test(toolSrc), "the default-branch commit must sit behind exec_on_main");
   assert.ok(toolSrc.includes("/GitHub 404/"), "only a missing dev branch may be created; other errors must stop");
 });
