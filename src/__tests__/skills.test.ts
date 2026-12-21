@@ -85,3 +85,14 @@ test("file skills: list_toolbox reads skills/<type>/*.md from GitHub, the file w
   assert.ok(!/Object\.prototype\.hasOwnProperty\.call\(SKILLS, name\)\) return undefined/.test(fileSrc), "a built-in name must not block its file (file wins, built-in is the fallback)");
   assert.ok(/catch \{ return undefined; \}/.test(fileSrc), "must fail soft");
 });
+
+test("every built-in skill has its exported file skills/<type>/<name>.md with the markers (structure only: phone edits stay allowed)", () => {
+  const core = ["think-first", "agent-efficiency", "weak-points-guard", "debug-verify", "mcp-tools"];
+  for (const e of entries) {
+    const type = core.includes(e.name) ? "core" : "video";
+    const text = readFileSync(join(root, "skills", type, `${e.name}.md`), "utf8");
+    assert.ok(text.startsWith(`# ${e.name}\nUse when: `), `${e.name}: header line missing`);
+    assert.ok(text.includes("\n=== FULL ===\n"), `${e.name}: FULL marker missing`);
+    assert.equal(text.includes("\n=== DIGEST ===\n"), digestKeys.includes(e.name), `${e.name}: DIGEST marker must exist exactly when the skill has a digest`);
+  }
+});
