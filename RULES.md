@@ -33,7 +33,7 @@ Short version: `AGENT_CARD.md`.
 - Session notes go with every checkpoint and REPLACE the old ones: short lines with wishes, preferences, decisions and warnings of the user, never a transcript. A new wish of the user goes in at once.
 - Work on `dev`, never on `main`. `check` before `ship`. `ship` merges only when CI passed; afterwards the user refreshes the connector.
 - Order: all non-render work and tests first, the real render last. A render of 2-3 minutes or more: start it once, give the user the job_id and stop.
-- Keep tool text small: `src/__tests__/budget.test.ts` fails CI when it grows. Long guidance goes into `list_toolbox` or a doc.
+- Keep tool text small: `src/__tests__/budget.test.ts` fails CI when it grows. Long guidance goes into `list_toolbox` or a doc. A new tool must replace 2 or more calls.
 
 ## 3a. Two kinds of project
 
@@ -43,7 +43,7 @@ Short version: `AGENT_CARD.md`.
 
 ## 3d. Working on other repos (repo switch)
 
-- `control-center` controls every repo of the owner. `registry/repos.json` holds each repo's type. Per-repo context in `projects/<repo>/` is planned (task 17, not built yet).
+- `control-center` controls every repo of the owner. `registry/repos.json` holds each repo's type. Per-repo context is in `context/<repo>.md` (not `projects/`: Pages publishes it); read it on switch and keep it true. How to test each repo type: `test_layers` in the registry.
 - Tools with a `repo` argument: `repo_read`, `repo_search`, `repo_commit`, `check`, `run_command`, `command_result`, `ship`, `gh_*`. Work on `dev` of that repo, never `main`. `ship` may need `ci_check` = the CI job name (Syrvexa-Core: `Python tests`).
 - Switch: 1) `project_checkpoint` the current repo (done, next, report). 2) `project_resume` with `name` = the new repo. 3) Read only its context and the skills its type needs.
 - FIRST LINE of every reply while working on a repo: `<repo> | <branch>`, then who, which project, next step. When the repo changes, the line changes at once. `project_resume` shows `ACTIVE REPO` on top for this.
