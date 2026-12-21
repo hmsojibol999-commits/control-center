@@ -32,11 +32,11 @@ async function commitMany(env: RepoEnv, branch: string, message: string, files: 
 
 export function registerOnboardTool(server: McpServer, env: RepoEnv, onEvent?: (text: string) => Promise<void>): void {
   server.registerTool("repo_onboard", {
-    description: "Set up another repo of the owner: dev branch, ci.yml if missing, context note, registry line. exec_on_main adds claude-exec.yml to its default branch (ask first).",
+    description: "Onboard another repo: dev branch, ci.yml, context note, registry line. exec_on_main adds claude-exec.yml to its default branch (ask first).",
     inputSchema: {
-      repo: z.string().regex(/^[A-Za-z0-9._-]{1,100}$/),
+      repo: z.string().regex(/^[\w.-]{1,100}$/),
       type: z.enum(["app", "game", "video"]),
-      role: z.string().min(1).max(200).describe("One line: what it is, stack"),
+      role: z.string().min(1).max(200).describe("what it is, stack"),
       exec_on_main: z.boolean().default(false),
     },
   }, async ({ repo, type, role, exec_on_main }) => {
