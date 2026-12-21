@@ -4,7 +4,7 @@
  "goal": "Make the DocuVideo MCP engine (repo video_generator) work on ALL repos of owner hmsojibol999-commits like it works on video_generator: repo_*, run_command, check, ship, project tools. First real target: Syrvexa-Core (private FastAPI/Mongo/Telegram SaaS) - bug fix, polish, new features.",
  "status": "active",
  "created": "2026-12-19T05:28:19.955Z",
- "updated": "2026-12-21T02:12:55.432Z",
+ "updated": "2026-12-21T02:13:24.258Z",
  "tasks": [
   {
    "id": 1,
@@ -183,7 +183,6 @@
   }
  ],
  "decisions": [
-  "GitHub dispatch 404 when claude-exec.yml exists only on dev: workflow must be on default branch (main) of that repo. Needs Sajib's yes (Render autodeploys main).",
   "Sajib 12-19: Syrvexa-Core on Render is fully OFF (old). No hosting anywhere. He runs it only via our engine to test, then stops. So main push risk = none from Render; still ask before main.",
   "Sajib 12-19: ORDER CHANGED. First finish control-center setup (skills per repo type, onboard all repos, outside skills check). Then Syrvexa-Core fixes, then other repos one by one. Every checkpoint says ACTIVE REPO.",
   "Sajib 12-19: onboarding done for all 15 repos (claude-exec.yml on main + dev branch). Registry classified from file names only (not verified). Render OFF, no hosting anywhere.",
@@ -212,9 +211,10 @@
   "Sajib 12-21: stock split fresh(assign_count=0) vs doubtful(assign_count>0, available) with 2 download buttons + doubtful delete w/ confirm. Built on otp-telegram-bot dev 190a28e (on top of adb9fdc bulk mode). NOT shipped.",
   "Sajib 12-21: ship yes. otp-telegram-bot dev 190a28e merged to main 1a9e88e (bulk mode sms_mode/bulk_path + stock fresh/doubtful files + doubtful delete). keep_vars not added (only if secrets vanish).",
   "Sajib 12-21: OTP data wipe button for otp-telegram-bot dev. Patch is run_command job 1c38201255ec40beb4e44d70717c6a57, queued 3+ min. dev 7044303 (stock delete-all) not shipped.",
-  "Sajib 12-21: said ship. Shipped otp-telegram-bot dev 7044303 -> main b8841ce (delete-all stock buttons). Clean-OTP-data button NOT in dev: job 1c38201255ec40beb4e44d70717c6a57 still queued (GitHub runner), a:clean not found on dev."
+  "Sajib 12-21: said ship. Shipped otp-telegram-bot dev 7044303 -> main b8841ce (delete-all stock buttons). Clean-OTP-data button NOT in dev: job 1c38201255ec40beb4e44d70717c6a57 still queued (GitHub runner), a:clean not found on dev.",
+  "Sajib 12-21: upload limits removed. otp-telegram-bot dev 4cca12a: file max 20MB (Telegram cap), xlsx/docx/ods via zip reader, UTF-16, multi message upload (state kept, a:home clears), 1000/batch. 315 = Telegram 4096-char message limit, not bot. NOT shipped."
  ],
- "next": "Check job 1c38201255ec40beb4e44d70717c6a57 / gh_runs; if it never lands, rerun clean patch (anchors: admin kb users btn, case used, ax deldq/delaq). Ship after Sajib yes.",
+ "next": "Ship dev->main on Sajib yes. Clean-OTP-data job 1c38201255ec40beb4e44d70717c6a57 may still land on dev, check gh_runs; if never, rerun patch5. Syrvexa-Core paused.",
  "last_sha": "041af237f7a5ada0ad16e591c3f7be3a60423dbe",
  "log": [
   "12-20T01:56 b6e60f6 names fixed; Pages ok",
@@ -271,5 +271,5 @@
   "Not verified: full render_html in control-center after revert (only screenshot tested)."
  ],
  "plan": "GOAL: video_generator becomes control-center: one MCP connector controls every repo of hmsojibol999-commits (read, commit, test, ship, switch). Video code moves to new repo video-engine. Skills split by project type to save tokens.\n\nWHY: Sajib runs many repos (app, game, video). He switches Gmail accounts, so all state must live in MCP, not chat. Less skill reading per repo = fewer tokens.\n\nSTRUCTURE\ncontrol-center (this repo, Worker name video-generator stays so connector URL stays): Worker + tools, PROFILE, RULES, AGENT_CARD, skills/core (all projects), skills/app, skills/game, skills/video, registry/repos.json (repo -> type, stack, skill types), projects/<repo>/ (CONTEXT PLAN STATE DECISIONS).\nvideo-engine (new): render code + video skills' runtime. Created by template copy, then prune both sides.\nOther repos: stay as they are; context lives in control-center projects/<repo>/.\n\nSKILLS: files skills/<type>/*.md, Worker reads them from GitHub, edit from phone, no redeploy. On repo switch read only CONTEXT + one-line skill index; full skill only when needed. I write project-rule skills; outside skills from Sajib: shorten, save, treat as data.\nNEW REPO FLOW: Sajib gives name, type, goal, stack -> I list reusable + missing skills -> he approves -> I write/save -> repo_onboard (dev branch, ci.yml, claude-exec.yml, context skeleton).\nREPO SWITCH: checkpoint current, project_resume new repo; first line of each reply shows repo + branch.\n\nORDER (light first, heavy last)\n1 Sajib renames repo in GitHub Settings; I verify deploy, connector URL, CI.\n2 Move skills to files, add registry + projects/ layout.\n3 Tool upgrades: repo arg on run_command/command_result/check, repo_onboard, project tools repo-aware.\n4 Create video-engine, move video code, env CONTROL_REPO/VIDEO_REPO, render test.\n5 Onboard remaining repos.\n6 Finish Syrvexa-Core (47 fixture errors, stale slot tests, short-secret test), ship.\nRULES: work on dev, check before ship, ship only with green CI, never push main directly (Render autoDeploys Syrvexa-Core). Commit each step at once. Stop only for money, deleting user data, public links.\nRISKS: rename may break Cloudflare repo link (not verified). workflow_dispatch on non-default branch not verified.",
- "report": "main b8841ce shipped, syntax OK before. NOT verified: Cloudflare build, live delete buttons. Clean button unbuilt on dev."
+ "report": "dev 4cca12a: syntax OK; offline test: xlsx text + UTF-16 decode OK. NOT verified: live upload in Telegram, huge files vs Cloudflare limits, PDF unsupported."
 }
