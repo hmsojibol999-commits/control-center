@@ -4,7 +4,7 @@
  "goal": "Make the DocuVideo MCP engine (repo video_generator) work on ALL repos of owner hmsojibol999-commits like it works on video_generator: repo_*, run_command, check, ship, project tools. First real target: Syrvexa-Core (private FastAPI/Mongo/Telegram SaaS) - bug fix, polish, new features.",
  "status": "active",
  "created": "2026-12-19T05:28:19.955Z",
- "updated": "2026-12-21T18:08:15.807Z",
+ "updated": "2026-12-21T18:08:54.832Z",
  "tasks": [
   {
    "id": 1,
@@ -207,7 +207,6 @@
  "next": "T27: staging host via run_command (app + Mongo in docker with fake secrets, cloudflared tunnel, up to 60 min). Test on a repo; stop before any public tunnel URL until Sajib says yes. Then ask Sajib: ship dev dfe6044 (T19 + T15).",
  "last_sha": "dfe60449943768a61f39c24a6319065dcf64d31c",
  "log": [
-  "12-20T17:06 auto: commit 38e8ed3 to dev: README: re-trigger dev build after Cloudflare preview command saved",
   "12-20T17:10 auto: commit 73fcd2e to dev: wrangler ^4.176.0 (npx wrangler preview needs >=4.135) + empty previews block",
   "12-20T17:16 auto: commit 0135879 to dev: wrangler.toml: Worker name otp-bot -> otp-telegram-bot (matches Cloudflare proje",
   "12-20T17:19 auto: commit 041af23 to dev: ship: require_ci:false now skips the CI gate even on the live branch (owner orde",
@@ -246,7 +245,8 @@
   "12-21T18:03 auto: commit dfe6044 to dev: T15: test that every built-in skill has its exported file; SKILLS_ARCHITECTURE: ",
   "12-21T18:04 T15 done, dev dfe6044 green",
   "12-21T18:07 auto: commit d4cb9f7 to dev: T27: scripts/staging.sh (app + Mongo on the runner, fake secrets, tunnel only wi",
-  "12-21T18:08 auto: run_command 74eb4b12: set -e"
+  "12-21T18:08 auto: run_command 74eb4b12: set -e",
+  "12-21T18:08 auto: commit 0806bed to dev: T27: record the local staging test in CAPABILITIES"
  ],
  "notes": [
   "User Sajib; Bengali/Banglish, dictates; reply in Bengali script, short, phone. 'Continue' or 'Koro' = yes. Ship needs his explicit yes.",
