@@ -4,7 +4,7 @@
  "goal": "Make the DocuVideo MCP engine (repo video_generator) work on ALL repos of owner hmsojibol999-commits like it works on video_generator: repo_*, run_command, check, ship, project tools. First real target: Syrvexa-Core (private FastAPI/Mongo/Telegram SaaS) - bug fix, polish, new features.",
  "status": "active",
  "created": "2026-12-19T05:28:19.955Z",
- "updated": "2026-12-21T17:46:23.163Z",
+ "updated": "2026-12-21T17:52:14.626Z",
  "tasks": [
   {
    "id": 1,
@@ -89,7 +89,7 @@
   {
    "id": 19,
    "title": "Add repo_onboard tool (dev branch, ci.yml, claude-exec.yml, context skeleton)",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 20,
@@ -173,7 +173,6 @@
   }
  ],
  "decisions": [
-  "Sajib 12-20: ship yes. dev 9d350b3 merged to main as 56e6183 (5 app skills + NOTES index).",
   "Sajib 12-20: ship yes. dev 8633f80 merged to main as ea4f052 (file skills in list_toolbox).",
   "Sajib 12-20: fixtures rebuilt as in-memory fake Mongo in tests/conftest.py (dev 3b038f5); pymongo-free, patches app.core.database._db.",
   "Sajib 12-20 (me, default): task 12 -> kept code strict (min 32 secrets in dev too), changed test to expect ConfigError; stale slot tests -> _deprecated_slots, tests of removed funcs deleted; session remember test uses SESSION_REMEMBER_DAYS (10).",
@@ -202,12 +201,12 @@
   "Sajib 12-21: farmx has no webhook; 60 req/min limit; wants one call for all OTPs. Built admin button Bulk test on otp-telegram-bot dev 23c3327 (tries 6 candidate paths, shows shapes, one-tap save bulk_path). NOT shipped.",
   "Sajib 12-21: shipped otp-telegram-bot main 21d1bd3: bulk default 5s loop, fallback to poll, group OTP mask, pretty msgs, withdraw method toggles, OTP clean button, Bulk test.",
   "Sajib 12-21: 'finish engine-multi-repo'. Syrvexa tasks 8,9 stay paused; ship only with his yes; 27 (public URL) needs his yes.",
-  "Sajib 12-21: continue every unfinished non-Telegram project; farmx key already handled by him. Ship/public link still need his yes."
+  "Sajib 12-21: continue every unfinished non-Telegram project; farmx key already handled by him. Ship/public link still need his yes.",
+  "Sajib 12-21: complete 15, 19, 27. Defaults: 19 puts claude-exec.yml on a repo's main only with exec_on_main (run_command dispatches from the default branch). 27 stops before the public tunnel until Sajib says yes. WHY: main and public links are ask-first."
  ],
- "next": "Survey unfinished tasks in all projects/*.json (claude-state), do them (skip Telegram), then engine tasks 19, 15.",
- "last_sha": "47fa4b66b7a8f8a442da038de85569fe30064a89",
+ "next": "T19: repo_onboard. Files: src/onboard-lib.ts, cloudflare/onboard-tool.ts, src/__tests__/onboard.test.ts, worker.ts (register), package.json (test list). Then T15, then T27 (no tunnel without Sajib yes).",
+ "last_sha": "130a2ec3cbf50fb87fd947e6ef8c3c562634209b",
  "log": [
-  "12-20T08:24 auto: gh_commit e1ccae7 to otp-telegram-bot@main: Add bot Worker (index.js)",
   "12-20T08:24 auto: gh_commit dd7708a to otp-telegram-bot@main: Add README with Cloudflare + GitHub setup",
   "12-20T08:24 Re-activated; OTP bot is separate project",
   "12-20T08:31 Re-activated; OTP bot is separate project",
@@ -246,7 +245,8 @@
   "12-21T17:43 Sajib 12-21: finish ALL open projects except Telegram-bot work (skip otp-telegram-bot, Syrvexa-Core). Checkpoint often; new session must be able to continue.",
   "12-21T17:44 auto: commit 130a2ec to dev: registry: drop Syrvexa-Core from tracked projects (Sajib 12-21)",
   "12-21T17:44 auto: commit 01ad9f7 to claude-state: state: remove Syrvexa-Core tasks 8,9 (Sajib 12-21: not a project now)",
-  "12-21T17:46 auto: ship dev -> main f0bcbe9"
+  "12-21T17:46 auto: ship dev -> main f0bcbe9",
+  "12-21T17:52 Recovery: last agent's 1 commit (130a2ec) is shipped as f0bcbe9, CI green. Ship approval for f0bcbe9 not found in notes (unsure)."
  ],
  "notes": [
   "User Sajib; Bengali/Banglish, dictates; reply in Bengali script, short, phone. 'Continue' or 'Koro' = yes. Ship needs his explicit yes.",
