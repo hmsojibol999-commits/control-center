@@ -1,10 +1,17 @@
 {
   "note": "Which skill types each repo uses. Types: core (every project), video, app, game. Classified 2026-12-19 from file lists only (not run, not verified). Sajib can correct any line. 'checks' = how to verify with run_command (repo=<name>, ref=dev).",
-  "active": { "repo": "control-center", "phase": "setup: skills split + onboarding (Syrvexa-Core fixes come after)" },
+  "active": { "repo": "control-center", "phase": "setup: skills split + onboarding" },
   "onboarded": "all 15 repos have .github/workflows/claude-exec.yml on main and a dev branch (2026-12-19)",
+  "context": "context/<repo>.md holds per-repo notes (not projects/: Pages publishes that folder). No secrets there.",
+  "test_layers": {
+    "web/API": "run the app on the runner with run_command, then curl + screenshot",
+    "static site/game": "screenshot of the HTML; Pages preview only after asking (public)",
+    "video": "render, then analyze_media",
+    "android/flutter/godot": "the repo's own build workflow, read with gh_runs"
+  },
   "repos": {
+    "otp-telegram-bot": { "types": ["core", "app"], "role": "Telegram OTP bot, Cloudflare Worker + D1", "checks": "run_command: node syntax check and tests if present; no CI (ship needs require_ci:false and Sajib yes)" },
     "control-center": { "types": ["core", "video"], "role": "engine: MCP Worker, tools, skills, project state", "checks": "check tool (npm typecheck+build+test)" },
-    "Syrvexa-Core": { "types": ["core", "app"], "role": "FastAPI/Mongo/Telegram SaaS; Render is OFF (Sajib 12-19), no live hosting", "checks": "run_command setup python: pytest (dev: 142 pass, 47 fixture errors, 1 fail)" },
     "Syrvexa-Text-Tools-Bot": { "types": ["core", "app"], "role": "Python Telegram bot (app/ai, app/bot)", "checks": "run_command setup python: pytest if tests exist (not verified)" },
     "Syrvexa-Movie-series-Downloader-Bot": { "types": ["core", "app"], "role": "Python Telegram bot (handlers, keyboards, middlewares)", "checks": "python syntax/import check; no tests seen" },
     "e_commerce_website": { "types": ["core", "app"], "role": "Python web app (app/main.py, static admin/storefront), Dockerfile + Procfile", "checks": "run_command setup python: install requirements, start app, curl (not verified)" },
