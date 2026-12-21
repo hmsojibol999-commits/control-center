@@ -4,7 +4,7 @@
  "goal": "Make the DocuVideo MCP engine (repo video_generator) work on ALL repos of owner hmsojibol999-commits like it works on video_generator: repo_*, run_command, check, ship, project tools. First real target: Syrvexa-Core (private FastAPI/Mongo/Telegram SaaS) - bug fix, polish, new features.",
  "status": "active",
  "created": "2026-12-19T05:28:19.955Z",
- "updated": "2026-12-21T01:20:17.962Z",
+ "updated": "2026-12-21T01:25:18.207Z",
  "tasks": [
   {
    "id": 1,
@@ -217,7 +217,6 @@
  "next": "Sajib: wait Cloudflare build on main, check 4 secrets still there (type Secret), test admin>stock buttons, then optionally set sms_mode=bulk and report log lines 'farmx bulk'. Syrvexa-Core paused.",
  "last_sha": "041af237f7a5ada0ad16e591c3f7be3a60423dbe",
  "log": [
-  "12-20T01:47 auto: ship dev -> main 6a37f9b",
   "12-20T01:53 live check ok; task 20 closed as reverted",
   "12-20T01:54 auto: commit b6e60f6 to dev: docs: repo name video_generator -> control-center (RULES, project-tools text, ed",
   "12-20T01:56 b6e60f6 names fixed; Pages ok",
@@ -256,7 +255,8 @@
   "12-20T18:31 auto: run_command afa84916: set -e",
   "12-20T18:41 auto: run_command 0f9b3438: set -e",
   "12-20T18:44 auto: ship dev -> main 1a9e88e",
-  "12-21T01:20 auto: run_command 837061fa: set -e"
+  "12-21T01:20 auto: run_command 837061fa: set -e",
+  "12-21T01:25 auto: run_command 1c382012: set -e"
  ],
  "notes": [
   "User Sajib; Bengali/Banglish, dictates; reply in Bengali script, short, phone. 'Continue' or 'Koro' = yes. Ship needs his explicit yes.",
