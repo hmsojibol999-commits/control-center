@@ -15,6 +15,7 @@ import { agentPrompt } from "./agent-prompt.js";
 import { registerRepoTools, rawFile, applyEdits } from "./repo-tools.js";
 import { registerDevTools, runCheck } from "./dev-tools.js";
 import { registerAccountTools } from "./account-tools.js";
+import { registerOnboardTool } from "./onboard-tool.js";
 import { registerProjectTools, autoLog, INSTRUCTIONS } from "./project-tools.js";
 import { registerShotTool } from "./shot-tool.js";
 import { registerAssetTool } from "./asset-tool.js";
@@ -471,6 +472,7 @@ function buildServer(controlEnv: Env, origin: string): McpServer {
   registerEditTool(server, env, (apiUrl) => readAsset(env, apiUrl), toBase64);
   registerShotTool(server, env, async (apiUrl) => toBase64(await readAsset(env, apiUrl)));
   registerAccountTools(server, controlEnv, (text) => autoLog(controlEnv, text));
+  registerOnboardTool(server, controlEnv, (text) => autoLog(controlEnv, text));
   registerGatewayTools(server, controlEnv);
 
   return server;
