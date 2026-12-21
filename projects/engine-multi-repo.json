@@ -4,7 +4,7 @@
  "goal": "Make the DocuVideo MCP engine (repo video_generator) work on ALL repos of owner hmsojibol999-commits like it works on video_generator: repo_*, run_command, check, ship, project tools. First real target: Syrvexa-Core (private FastAPI/Mongo/Telegram SaaS) - bug fix, polish, new features.",
  "status": "active",
  "created": "2026-12-19T05:28:19.955Z",
- "updated": "2026-12-21T17:57:12.653Z",
+ "updated": "2026-12-21T17:58:13.693Z",
  "tasks": [
   {
    "id": 1,
@@ -207,7 +207,6 @@
  "next": "T19: repo_onboard. Files: src/onboard-lib.ts, cloudflare/onboard-tool.ts, src/__tests__/onboard.test.ts, worker.ts (register), package.json (test list). Then T15, then T27 (no tunnel without Sajib yes).",
  "last_sha": "130a2ec3cbf50fb87fd947e6ef8c3c562634209b",
  "log": [
-  "12-20T08:31 Re-activated; OTP bot is separate project",
   "12-20T08:59 Re-activated; OTP bot is separate project",
   "12-20T16:15 Re-activated; OTP bot is separate project",
   "12-20T16:16 Re-activated; OTP bot is separate project",
@@ -246,7 +245,8 @@
   "12-21T17:46 auto: ship dev -> main f0bcbe9",
   "12-21T17:52 Recovery: last agent's 1 commit (130a2ec) is shipped as f0bcbe9, CI green. Ship approval for f0bcbe9 not found in notes (unsure).",
   "12-21T17:52 auto: commit 931cbbe to dev: T19: repo_onboard tool (dev branch, ci.yml if missing, context note, registry li",
-  "12-21T17:57 auto: commit ee44b19 to dev: T19 fix: shorten repo_onboard tool text, budget 20_800 -> 21_200 (replaces ~6 ca"
+  "12-21T17:57 auto: commit ee44b19 to dev: T19 fix: shorten repo_onboard tool text, budget 20_800 -> 21_200 (replaces ~6 ca",
+  "12-21T17:58 auto: run_command 04046305: set -e; npm ci >/dev/null 2>&1 || npm install >/dev/null 2>&1; npm run build >/dev/null 2>&1 || true"
  ],
  "notes": [
   "User Sajib; Bengali/Banglish, dictates; reply in Bengali script, short, phone. 'Continue' or 'Koro' = yes. Ship needs his explicit yes.",
