@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<title>DocuVideo – স্ক্রিপ্ট থেকে ডকুমেন্টারি ভিডিও</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#e8eef4;--ink:#16273a;--mute:#4f6073;--frame:#fff;--line:#16273a;--sig:#c4410c;--sig-ink:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#101c29;--ink:#e6edf4;--mute:#9db0c3;--frame:#18283a;--line:#e6edf4;--sig:#ff8a4c;--sig-ink:#101c29}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,sans-serif;line-height:1.7;font-size:18px}
+main{max-width:960px;margin:0 auto;padding:48px 20px 64px}
+h1{font-size:clamp(2.2rem,7vw,4rem);line-height:1.15;margin:0 0 16px;font-weight:700}
+.lead{max-width:34em;color:var(--mute);margin:0 0 28px}
+.cta{display:inline-block;background:var(--sig);color:var(--sig-ink);padding:10px 22px;border-radius:4px;font-weight:600;text-decoration:none}
+.strip{margin:56px 0 12px;overflow-x:auto;padding-bottom:8px}
+.reel{display:flex;min-width:760px;border-top:14px dotted var(--line);border-bottom:14px dotted var(--line);background:var(--line)}
+.f{flex:1;background:var(--frame);margin:0 5px;padding:18px 14px;min-height:190px;border-radius:2px}
+.f b{display:block;font-size:1.05rem;margin-bottom:6px}
+.f span{display:block;font-size:.88rem;color:var(--mute);line-height:1.55}
+.f i{font-style:normal;font-weight:700;color:var(--sig);font-size:1.5rem;display:block}
+h2{font-size:1.4rem;margin:56px 0 8px}
+ul{padding-left:1.1em;max-width:36em;color:var(--mute)}
+footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);color:var(--mute);font-size:.9rem}
+#clock{font-weight:700;color:var(--ink)}
+</style>
+</head>
+<body>
+<main>
+<h1>স্ক্রিপ্ট লিখুন।<br>ভিডিও পান।</h1>
+<p class="lead">DocuVideo আপনার লেখা থেকে ভয়েস-ওভার, সাউন্ড ইফেক্ট আর অ্যানিমেশনসহ একটা ছোট ডকুমেন্টারি MP4 বানায়। ইংরেজি আর বাংলা, দুই ভাষাতেই।</p>
+<a class="cta" href="#steps">কীভাবে কাজ করে দেখুন</a>
+<div class="strip" id="steps">
+<div class="reel">
+<div class="f"><i>1</i><b>স্ক্রিপ্ট</b><span>বিষয় আর কথাগুলো লেখা হয়</span></div>
+<div class="f"><i>2</i><b>HTML অ্যানিমেশন</b><span>প্রতিটা দৃশ্য কোড দিয়ে আঁকা হয়</span></div>
+<div class="f"><i>3</i><b>ভয়েস-ওভার</b><span>কথার সময় অনুযায়ী দৃশ্য চলে</span></div>
+<div class="f"><i>4</i><b>সাউন্ড</b><span>প্রয়োজনমতো ইফেক্ট বসে</span></div>
+<div class="f"><i>5</i><b>MP4</b><span>render শেষে ভিডিওর লিংক মেলে</span></div>
+</div>
+</div>
+<h2>কী কী পাবেন</h2>
+<ul>
+<li>ইংরেজি ও বাংলা ভয়েস-ওভার</li>
+<li>বিনামূল্যের আইকন, ছবি আর টেক্সচার</li>
+<li>render-এর অবস্থা দেখার জন্য আলাদা ধাপ</li>
+</ul>
+<footer>পেজটি এখন live আছে। আপনার ডিভাইসের সময়: <span id="clock">…</span></footer>
+</main>
+<script>
+(function(){var el=document.getElementById('clock');function t(){el.textContent=new Date().toLocaleTimeString('bn-BD');}t();setInterval(t,1000);})();
+</script>
+</body>
+</html>
