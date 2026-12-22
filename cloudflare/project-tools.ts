@@ -266,6 +266,7 @@ export function registerProjectTools(server: McpServer, env: RepoEnv): void {
       note: z.string().max(200).optional(),
       session_notes: z.array(z.string().min(1).max(300)).max(25).optional().describe("Full list; REPLACES old notes (drop outdated, keep valid, add new)"),
       report: z.string().max(1500).optional().describe("Progress report; replaces the old one"),
+      add_session_note: z.string().min(1).max(300).optional().describe("Append one note"),
       status: z.enum(["planning", "active", "paused", "done"]).optional(),
       plan: z.string().min(1).max(6000).optional().describe("Replaces the plan"),
     },
@@ -274,6 +275,7 @@ export function registerProjectTools(server: McpServer, env: RepoEnv): void {
       const slug = await resolveSlug(env, a.name);
       const sha = await devSha(env);
       const missing: number[] = [];
+      let notesFull = false;
       const s = await mutate(env, slug, (st) => {
         if ((a.status ?? st.status) === "planning" && (a.done?.length || a.doing?.length)) throw new Error("Still planning: get the user's yes and pass status active first.");
         if (a.plan) st.plan = a.plan;
@@ -291,6 +293,11 @@ export function registerProjectTools(server: McpServer, env: RepoEnv): void {
         if (a.status) st.status = a.status;
         if (a.note) pushLog(st, a.note);
         if (a.session_notes) st.notes = a.session_notes;
+        if (a.add_session_note) {
+          // Never drop an old note silently: when full, say so and let the caller rewrite the list.
+          if ((st.notes?.length ?? 0) >= 25) notesFull = true;
+          else st.notes = [...(st.notes ?? []), a.add_session_note];
+        }
         if (a.report) st.report = a.report;
         if (sha) st.last_sha = sha;
       });
@@ -300,7 +307,7 @@ export function registerProjectTools(server: McpServer, env: RepoEnv): void {
       }
       if (a.name) await setActive(env, slug).catch(() => undefined);
       const done = s.tasks.filter((t) => t.status === "done").length;
-      return ok(`Saved ${slug}: ${done}/${s.tasks.length} done. Next: ${s.next || "(not set)"}${missing.length ? `. Unknown task ids ignored: ${missing.join(",")}` : ""}`);
+      return ok(`Saved ${slug}: ${done}/${s.tasks.length} done. Next: ${s.next || "(not set)"}${missing.length ? `. Unknown task ids ignored: ${missing.join(",")}` : ""}${notesFull ? ". Note NOT added (25 max): send session_notes with the full new list" : ""}`);
     } catch (e) { return fail(e); }
   });
 
