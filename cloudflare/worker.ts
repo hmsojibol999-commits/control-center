@@ -9,7 +9,7 @@ import { ImageStore, IMAGE_ID_RE } from "./images.js";
 import { TOOLBOX_DOC } from "./toolbox-doc.js";
 import { LIBS_DOC } from "./toolbox-libs-doc.js";
 import { toolboxText } from "./toolbox-parts.js";
-import { skillsText } from "./skills.js";
+import { skillsText, skillList } from "./skills.js";
 import { fileSkillsText } from "./file-skills.js";
 import { agentPrompt } from "./agent-prompt.js";
 import { registerRepoTools, rawFile, applyEdits } from "./repo-tools.js";
@@ -291,11 +291,22 @@ function buildServer(controlEnv: Env, origin: string): McpServer {
 
   server.registerTool("list_toolbox", {
     description: "How to write HTML for render_html: voice timings, motion helpers, sound effects, images. Read once before writing a video.",
-    inputSchema: { topic: z.string().optional().describe("part name; libs; skills") },
+    inputSchema: { topic: z.string().optional().describe("part name; libs; skills; skill:a,b") },
   }, async ({ topic }) => {
-    const builtin = skillsText(topic);
-    const files = await fileSkillsText(controlEnv, topic, builtin);
-    return { content: [{ type: "text" as const, text: files ?? builtin ?? (topic === "libs" ? LIBS_DOC : toolboxText(TOOLBOX_DOC, topic)) }] };
+    const one = async (topic?: string) => {
+      const builtin = skillsText(topic);
+      const files = await fileSkillsText(controlEnv, topic, builtin);
+      return files ?? builtin ?? (topic === "libs" ? LIBS_DOC : toolboxText(TOOLBOX_DOC, topic));
+    };
+    const names = skillList(topic);
+    if (!names) return { content: [{ type: "text" as const, text: await one(topic) }] };
+    // Max 5 per call: each file skill costs several GitHub requests.
+    const parts = await Promise.all(names.slice(0, 5).map(async (t) => {
+      const text = await one(t);
+      return `## ${t}\n${text.startsWith("Unknown skill.") ? 'Unknown skill. List them with topic "skills".' : text}`;
+    }));
+    if (names.length > 5) parts.push(`Not shown (max 5 per call): ${names.slice(5).join(", ")}`);
+    return { content: [{ type: "text" as const, text: parts.join("\n\n") }] };
   });
 
   server.registerTool("get_html_prompt", {

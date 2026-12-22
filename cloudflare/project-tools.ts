@@ -205,7 +205,7 @@ async function activeRepoText(env: RepoEnv): Promise<string> {
 
 // AGENT_CARD.md (short start rules) plus the skill names; skill bodies load on demand.
 async function cardText(env: RepoEnv): Promise<string> {
-  const skills = `Skills (list_toolbox topic 'skill:<name>'): ${Object.keys(SKILLS).filter((n) => skillType(n) === "core").join(", ")}. Other types: topic 'skills:video' (${Object.keys(SKILLS).filter((n) => skillType(n) !== "core").length} skills). App and game skills are files in GitHub: list_toolbox topic 'skills' names their types.\n\n`;
+  const skills = `Skills (list_toolbox topic 'skill:<name>', several: 'skill:a,b'): ${Object.keys(SKILLS).filter((n) => skillType(n) === "core").join(", ")}. Other types: topic 'skills:video' (${Object.keys(SKILLS).filter((n) => skillType(n) !== "core").length} skills). App and game skills are files in GitHub: list_toolbox topic 'skills' names their types.\n\n`;
   for (const ref of ["dev", defRef(env)]) {
     try {
       const f = await ghJson<{ content: string }>(env, `/contents/AGENT_CARD.md?ref=${encodeURIComponent(ref)}`);
