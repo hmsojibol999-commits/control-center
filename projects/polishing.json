@@ -1,0 +1,65 @@
+{
+ "slug": "polishing",
+ "name": "polishing",
+ "goal": "Cut agent token cost and repeated calls in the DocuVideo MCP. Same behaviour, no rule changes, no fact deleted.",
+ "status": "planning",
+ "created": "2026-12-22T17:42:17.080Z",
+ "updated": "2026-12-22T17:42:17.080Z",
+ "tasks": [
+  {
+   "id": 1,
+   "title": "project_resume smaller; after all tasks done, ask before cleaning it",
+   "status": "todo"
+  },
+  {
+   "id": 2,
+   "title": "list_toolbox: several skills in one call",
+   "status": "todo"
+  },
+  {
+   "id": 3,
+   "title": "render/command waiting: fewer calls, consistent messages",
+   "status": "todo"
+  },
+  {
+   "id": 4,
+   "title": "check waits long enough; ship waits for running CI",
+   "status": "todo"
+  },
+  {
+   "id": 5,
+   "title": "checkpoint: add one note without resending all",
+   "status": "todo"
+  },
+  {
+   "id": 6,
+   "title": "check:true works (or warns) with repo arg",
+   "status": "todo"
+  },
+  {
+   "id": 7,
+   "title": "smaller default outputs (repo_read, command_result)",
+   "status": "todo"
+  },
+  {
+   "id": 8,
+   "title": "gh_* tools duplicated by repo_*: remove only if behaviour is identical",
+   "status": "todo"
+  },
+  {
+   "id": 9,
+   "title": "check + CI green, then ask Sajib to ship",
+   "status": "todo"
+  }
+ ],
+ "decisions": [],
+ "next": "Agree the plan with the user, then checkpoint status active",
+ "last_sha": "9885a57c50b8beda058bbef3d99303eea0aa267f",
+ "log": [],
+ "notes": [
+  "Sajib 12-22: said code now (= plan approved). Change NO rules; same work, fewer tokens.",
+  "Rule conflict (PROFILE video questions vs INSTRUCTIONS decide-alone) left as is: ask him.",
+  "When every task is done: ask him 'remove?'; only on yes clean project_resume fully."
+ ],
+ "plan": "Fix the 12-22 audit on dev, one commit per step, tests green, ship only with Sajib's yes. Old project states removed from claude-state (commit f66c032, recoverable)."
+}
