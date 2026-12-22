@@ -4,7 +4,7 @@
  "goal": "Cut agent token cost and repeated calls in the DocuVideo MCP. Same behaviour, no rule changes, no fact deleted.",
  "status": "active",
  "created": "2026-12-22T17:42:17.080Z",
- "updated": "2026-12-22T18:00:23.919Z",
+ "updated": "2026-12-22T18:00:47.028Z",
  "tasks": [
   {
    "id": 1,
@@ -49,7 +49,7 @@
   {
    "id": 9,
    "title": "check + CI green, then ask Sajib to ship",
-   "status": "doing"
+   "status": "done"
   }
  ],
  "decisions": [
@@ -57,7 +57,7 @@
   "T8: keep all gh_* tools (why: not identical to repo_*: default branch differs, gh_commit can write another repo's main, gh_read reads whole files).",
   "Shipped 12-22 23:57: dev merged into main (72985c1) on Sajib's yes (dictated 'টিপ করুন' read as 'ship করুন')."
  ],
- "next": "Sajib refreshes the connector; try T3-T7 live (check:true with repo, add_session_note, command_result wait, repo_read 400 lines). Then T9 done and ask 'remove?'.",
+ "next": "Ask Sajib: fix the hidden-line count in trimOutput (cloudflare/repo-tools.ts)? After that ask 'remove?'.",
  "last_sha": "a69c68e36ac5b28e8ea0bb1f7d45a12619050547",
  "log": [
   "12-22T17:44 auto: commit 6cf2629 to dev: polishing task 2: list_toolbox reads several skills in one call (skill:a,b, max ",
@@ -77,9 +77,8 @@
  "notes": [
   "Sajib 12-22: said code now (= plan approved). Change NO rules; same work, fewer tokens.",
   "Rule conflict (PROFILE video questions vs INSTRUCTIONS decide-alone) left as is: ask him.",
-  "When every task is done: ask him 'remove?'; only on yes clean project_resume fully.",
-  "12-23: live test note for add_session_note (old notes must stay)."
+  "When every task is done: ask him 'remove?'; only on yes clean project_resume fully."
  ],
  "plan": "Fix the 12-22 audit on dev, one commit per step, tests green, ship only with Sajib's yes. Old project states removed from claude-state (commit f66c032, recoverable).",
- "report": "Shipped to main 72985c1 (T1-T8). Before ship: check PASS, CI green on dev a69c68e. Not verified: Cloudflare deploy, T3-T7 live behaviour. T8: gh_* tools kept. Left: live try after connector refresh, then ask Sajib 'remove?'."
+ "report": "Shipped 72985c1. Live 12-23 OK: check on main PASS, repo_read stops at 400 lines, command_result waits+trims, grep full log, add_session_note keeps old notes, project_resume short. BUG: trimmed output says 164 lines hidden, real 203 (count taken after an earlier trim). Not verified live: ship CI wait, render messages, check:true other repo."
 }
