@@ -417,7 +417,7 @@ export function registerRepoTools(server: McpServer, baseEnv: RepoEnv, onEvent?:
         throw new Error(`Branch ${b} moved while committing; nothing changed. Retry. (${error instanceof Error ? error.message : error})`);
       }
       await onEvent?.(`commit ${commit.sha.slice(0, 7)} to ${b}: ${message.slice(0, 80)}`);
-      let verdict = "";
+      let verdict = check && repo ? `\n--- check NOT run: check:true works only here. Call check with repo "${repo}". ---` : "";
       if (check && afterCommit && !repo) {
         try { verdict = `\n--- check ---\n${await afterCommit(b)}`; }
         catch (error) { verdict = `\n--- check could not run: ${error instanceof Error ? error.message : error}`; }
