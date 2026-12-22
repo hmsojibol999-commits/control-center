@@ -73,7 +73,7 @@ Not done on purpose: a template/JSON video builder (it would make videos look al
 
 - Media in and out (project media-io-and-briefing): `edit_media` action `import` {url: Drive link, name} downloads into a private draft; mode `share` makes a PUBLIC release + tap link (ask Sajib first; remove with action delete, media_id share-...); `result` waits up to 50 s itself (call again if in_progress). The final render is capped at 20 Mbps (GitHub asset limit 2 GiB). Frame sheets include effect and transition middles.
 - Captions: `texts` and `subs` lines with Bangla and English letters are drawn by Chromium (`caption_pngs` in `scripts/edit_run.py`, one browser start), all other lines by drawtext.
-- `POWERS.md` is shown by `project_resume` (first 2600 chars): keep it short.
+- `POWERS.md` sections 1-2 are shown by `project_resume` (max 2600 chars; section 3 is read on demand): keep them short.
 
 ## Capabilities
 Read `CAPABILITIES.md` first. Section A lists only what a real test proved, so do not re-test it. Add a line there only after a test; failures and guesses go in section C.
