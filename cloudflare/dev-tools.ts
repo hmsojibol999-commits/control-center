@@ -115,7 +115,7 @@ export function registerDevTools(server: McpServer, baseEnv: RepoEnv, onEvent?: 
     inputSchema: {
       ref: z.string().max(200).default("dev"),
       steps: z.array(z.enum(["typecheck", "build", "test"])).min(1).default(["typecheck", "build", "test"]),
-      wait_seconds: z.number().int().min(0).max(120).default(60),
+      wait_seconds: z.number().int().min(0).max(120).default(90),
       repo: REPO_ARG,
     },
   }, async ({ ref, steps, wait_seconds, repo }) => {
@@ -138,9 +138,15 @@ export function registerDevTools(server: McpServer, baseEnv: RepoEnv, onEvent?: 
       const target = shortBranch(base || defRef(env));
       const sha = await resolveSha(env, head);
       if (require_ci) {
-        const cr = await ghJson<{ check_runs: Array<{ name: string; status: string; conclusion: string | null }> }>(
-          env, `/commits/${sha}/check-runs?per_page=50`);
-        const runs = cr.check_runs;
+        const read = async () => (await ghJson<{ check_runs: Array<{ name: string; status: string; conclusion: string | null }> }>(
+          env, `/commits/${sha}/check-runs?per_page=50`)).check_runs;
+        let runs = await read();
+        // CI still starting or running: wait here (up to ~45 s) instead of making the caller call again.
+        const until = Date.now() + 45_000;
+        while ((!runs.length || runs.some((r) => r.status !== "completed")) && Date.now() + 6000 < until) {
+          await sleep(5000);
+          runs = await read();
+        }
         if (!runs.length) return fail(`No CI result yet for ${head} (${sha.slice(0, 7)}). Push to ${head} and wait ~1 min, or run check.`);
         const pending = runs.filter((r) => r.status !== "completed");
         if (pending.length) return ok(`CI still running on ${head}: ${pending.map((r) => r.name).join(", ")}. Try again in ~1 min. Nothing merged.`);
