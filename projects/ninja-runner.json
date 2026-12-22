@@ -4,22 +4,22 @@
  "goal": "Offline 3D endless runner for Android (Subway Surfers style), personal play only; APK built by GitHub Actions.",
  "status": "active",
  "created": "2026-12-22T12:42:00.620Z",
- "updated": "2026-12-22T12:42:46.513Z",
+ "updated": "2026-12-22T12:46:54.397Z",
  "tasks": [
   {
    "id": 1,
    "title": "Create repo and v1 game code",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 2,
    "title": "APK build workflow passes",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": 3,
    "title": "User tests APK on phone",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 4,
@@ -28,11 +28,12 @@
   }
  ],
  "decisions": [],
- "next": "Create repo and v1 game code",
+ "next": "User installs APK and reports feedback",
  "last_sha": "f9b2c74bee052b531b72c488d99cf9df111001ef",
  "log": [
   "12-22T12:42 auto: gh_commit cb5d06d to ninja-runner@main: v1: 3D endless runner + Android APK workflow"
  ],
  "notes": [],
- "plan": "Godot 4.3 + GDScript, private repo ninja-runner. v1: 3 lanes, swipe move/jump/slide, barriers, trains, coins, rising speed, best score, low-poly primitives. Later: original anime-style character model, sound, more scenery."
+ "plan": "Godot 4.3 + GDScript, private repo ninja-runner. v1: 3 lanes, swipe move/jump/slide, barriers, trains, coins, rising speed, best score, low-poly primitives. Later: original anime-style character model, sound, more scenery.",
+ "report": "v1 committed (cb5d06d); APK workflow run 51060344456 succeeded. Not verified: gameplay on a real phone."
 }
