@@ -213,6 +213,13 @@ async function jobLogs(env: RepoEnv, runId: number, lines: number): Promise<stri
   return out.join("\n");
 }
 
+// Default command_result output: the full log stays available with grep, tail or head.
+function trimOutput(body: string): string {
+  const lines = body.split("\n");
+  if (lines.length <= 120) return body;
+  return [...lines.slice(0, 20), `...[${lines.length - 100} lines hidden: use grep, tail or head]`, ...lines.slice(-80)].join("\n");
+}
+
 function pickLines(text: string, grep?: string, tail?: number, head?: number): string {
   const lines = text.split("\n");
   let out: string[];
@@ -258,7 +265,7 @@ export function registerRepoTools(server: McpServer, baseEnv: RepoEnv, onEvent?:
   });
 
   server.registerTool("repo_read", {
-    description: "Read up to 10 files in one call; start/end for line ranges; numbers:true adds line numbers.",
+    description: "Read up to 10 files in one call; start/end for line ranges (else first 400 lines); numbers:true adds line numbers.",
     inputSchema: {
       files: z.array(z.object({
         path: z.string().min(1).max(300),
@@ -278,9 +285,10 @@ export function registerRepoTools(server: McpServer, baseEnv: RepoEnv, onEvent?:
           const text = await rawFile(env, f.path, r);
           const all = text.split("\n");
           const s = f.start ?? 1;
-          const e = Math.min(f.end ?? all.length, all.length);
+          // Without a range a long file stops at 400 lines; the note says how to get the rest.
+          const e = Math.min(f.end ?? (f.start ? all.length : 400), all.length);
           const body = all.slice(s - 1, e).map((l, i) => (numbers ? `${s + i}\t${l}` : l)).join("\n");
-          const range = f.start || f.end ? ` lines ${s}-${e} of ${all.length}` : ` (${all.length} lines)`;
+          const range = f.start || f.end ? ` lines ${s}-${e} of ${all.length}` : e < all.length ? ` lines 1-${e} of ${all.length} (rest: start:${e + 1})` : ` (${all.length} lines)`;
           return `=== ${f.path}${range}\n${body}`;
         } catch (err) {
           return `=== ${f.path}\n(error: ${err instanceof Error ? err.message : err})`;
@@ -417,7 +425,7 @@ export function registerRepoTools(server: McpServer, baseEnv: RepoEnv, onEvent?:
         throw new Error(`Branch ${b} moved while committing; nothing changed. Retry. (${error instanceof Error ? error.message : error})`);
       }
       await onEvent?.(`commit ${commit.sha.slice(0, 7)} to ${b}: ${message.slice(0, 80)}`);
-      let verdict = "";
+      let verdict = check && repo ? `\n--- check NOT run: check:true works only here. Call check with repo "${repo}". ---` : "";
       if (check && afterCommit && !repo) {
         try { verdict = `\n--- check ---\n${await afterCommit(b)}`; }
         catch (error) { verdict = `\n--- check could not run: ${error instanceof Error ? error.message : error}`; }
@@ -540,31 +548,32 @@ export function registerRepoTools(server: McpServer, baseEnv: RepoEnv, onEvent?:
         }),
       });
       await onEvent?.(`run_command ${jobId.slice(0, 8)}: ${command.split("\n")[0].slice(0, 100)}`);
-      return ok(JSON.stringify({ job_id: jobId, status: "queued" }));
+      return ok(JSON.stringify({ job_id: jobId, status: "queued", next: "command_result (it waits)" }));
     } catch (e) { return fail(e); }
   });
 
   server.registerTool("command_result", {
-    description: "Result of run_command: status, exit code, trimmed output (first 60 + last 200 lines). grep/tail/head read the full log (~1 h). Images saved in $CLAUDE_OUT come back too.",
+    description: "Result of run_command: status, exit code, trimmed output (first 20 + last 80 lines). grep/tail/head read the full log (~1 h). Images saved in $CLAUDE_OUT come back too.",
     inputSchema: {
       job_id: z.string().regex(JOB_ID_RE),
-      wait_seconds: z.number().int().min(0).max(50).optional().describe("Wait up to N s for the job"),
-      grep: z.string().max(200).optional().describe("Regex; matching lines (+2 context) from the full log"),
-      tail: z.number().int().min(1).max(2000).optional().describe("Last N lines of the full log"),
-      head: z.number().int().min(1).max(2000).optional().describe("First N lines of the full log"),
+      wait_seconds: z.number().int().min(0).max(50).default(45),
+      grep: z.string().max(200).optional().describe("Regex; matches +2 context lines"),
+      tail: z.number().int().min(1).max(2000).optional().describe("Last N log lines"),
+      head: z.number().int().min(1).max(2000).optional().describe("First N log lines"),
       repo: REPO_ARG,
     },
   }, async ({ job_id, wait_seconds, grep, tail, head, repo }) => {
     try {
       const env = repoEnv(baseEnv, repo);
       let run = await findExecRun(env, job_id);
-      const until = Date.now() + (wait_seconds ?? 0) * 1000;
+      const until = Date.now() + (wait_seconds ?? 45) * 1000;
       while ((!run || run.status !== "completed") && Date.now() + 6000 < until) {
         await new Promise<void>((r) => setTimeout(r, 5000));
         run = await findExecRun(env, job_id);
       }
-      if (!run) return ok(JSON.stringify({ job_id, status: "queued" }));
-      if (run.status !== "completed") return ok(JSON.stringify({ job_id, status: run.status, run_id: run.id }));
+      const next = "call command_result again";
+      if (!run) return ok(JSON.stringify({ job_id, status: "queued", next }));
+      if (run.status !== "completed") return ok(JSON.stringify({ job_id, status: run.status === "in_progress" ? "running" : "queued", run_id: run.id, next }));
       const tag = `exec-${job_id}`;
       let release: { id: number; body?: string; assets?: Array<{ name: string; url: string; browser_download_url: string }> } | null = null;
       try { release = await ghJson(env, `/releases/tags/${encodeURIComponent(tag)}`); } catch { release = null; }
@@ -579,7 +588,7 @@ export function registerRepoTools(server: McpServer, baseEnv: RepoEnv, onEvent?:
           const text = await (await fetch(full.browser_download_url)).text();
           return ok(`status: ${run.conclusion}\n${pickLines(text, grep, tail, head)}`);
         }
-        const text = `status: ${run.conclusion}\n${body}\n(full log kept ~1 h: call again with grep, tail or head)`;
+        const text = `status: ${run.conclusion}\n${trimOutput(body)}\n(full log kept ~1 h: call again with grep, tail or head)`;
         const imgs = (release.assets ?? []).filter((a) => /\.(jpe?g|png)$/i.test(a.name)).slice(0, 4);
         if (imgs.length && readImage) {
           const content: Array<{ type: "image"; data: string; mimeType: string } | { type: "text"; text: string }> = [];

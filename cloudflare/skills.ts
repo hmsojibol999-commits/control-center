@@ -497,6 +497,13 @@ function index(type = "core"): string {
   return `SKILLS (read one with list_toolbox topic "skill:<name>" = short digest, or "skill:<name>:full" = full text; only when it fits the task):\n${lines.join("\n")}`;
 }
 
+// "skill:a,b:full" = several skills in one call. undefined = a single topic, handled as before.
+export function skillList(topic?: string): string[] | undefined {
+  if (typeof topic !== "string" || !topic.startsWith("skill:") || !topic.includes(",")) return undefined;
+  const names = topic.slice(6).split(",").map((n) => n.trim().replace(/^skill:/, "")).filter(Boolean);
+  return [...new Set(names)].map((n) => `skill:${n}`);
+}
+
 // undefined = not a skills topic (list_toolbox falls back to its other topics).
 export function skillsText(topic?: string): string | undefined {
   if (topic === "skills") return index();

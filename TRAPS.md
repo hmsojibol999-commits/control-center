@@ -5,7 +5,7 @@
 - cloudflare/skill-digests.ts (H3): keys must be real skill names; digest 150-1300 chars; footer must point to skill:<name>:full. A skill with no digest must have a body of 1100 chars or less (it is served whole).
 - cloudflare/toolbox-doc.ts: the 10 part markers in toolbox-parts.ts must exist in this order in the guide. Renaming a heading there breaks list_toolbox parts (skills.test.ts checks it).
 - Tool descriptions cost tokens in every chat: budget.test.ts must stay green. Any change in cloudflare/*.ts is NOT live until ship + Sajib's connector refresh.
-- project_resume shows only the first 2600 chars of POWERS.md (cloudflare/project-tools.ts): keep POWERS.md under that, put long text elsewhere.
+- project_resume shows POWERS.md only up to '## 3. Pitfalls', max 2600 chars (cloudflare/project-tools.ts): keep that heading; rules belong in sections 1-2.
 
 ## Tests and checks
 - package.json test lists test files by name: a new test file that is not listed never runs (WEAK_POINTS 12-16). After adding one, see the test count go up.

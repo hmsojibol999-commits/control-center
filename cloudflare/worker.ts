@@ -9,7 +9,7 @@ import { ImageStore, IMAGE_ID_RE } from "./images.js";
 import { TOOLBOX_DOC } from "./toolbox-doc.js";
 import { LIBS_DOC } from "./toolbox-libs-doc.js";
 import { toolboxText } from "./toolbox-parts.js";
-import { skillsText } from "./skills.js";
+import { skillsText, skillList } from "./skills.js";
 import { fileSkillsText } from "./file-skills.js";
 import { agentPrompt } from "./agent-prompt.js";
 import { registerRepoTools, rawFile, applyEdits } from "./repo-tools.js";
@@ -233,7 +233,7 @@ function buildServer(controlEnv: Env, origin: string): McpServer {
       return textResult({
         job_id: jobId,
         status: "queued",
-        message: "GitHub Actions accepted the render request. Poll check_render after 30-60 seconds.",
+        message: "Render accepted. Short: wait_render. 2+ minutes: give the user the job_id and stop.",
       });
     } catch (error) {
       return errorResult(error instanceof Error ? error.message : "Could not dispatch the render workflow.");
@@ -282,7 +282,7 @@ function buildServer(controlEnv: Env, origin: string): McpServer {
       return textResult({
         job_id: jobId,
         status: "queued",
-        message: "GitHub Actions accepted the render request. Poll check_render after 30-60 seconds.",
+        message: "Render accepted. Short: wait_render. 2+ minutes: give the user the job_id and stop.",
       });
     } catch (error) {
       return errorResult(error instanceof Error ? error.message : "Could not dispatch the HTML render workflow.");
@@ -291,11 +291,22 @@ function buildServer(controlEnv: Env, origin: string): McpServer {
 
   server.registerTool("list_toolbox", {
     description: "How to write HTML for render_html: voice timings, motion helpers, sound effects, images. Read once before writing a video.",
-    inputSchema: { topic: z.string().optional().describe("part name; libs; skills") },
+    inputSchema: { topic: z.string().optional().describe("part name; libs; skills; skill:a,b") },
   }, async ({ topic }) => {
-    const builtin = skillsText(topic);
-    const files = await fileSkillsText(controlEnv, topic, builtin);
-    return { content: [{ type: "text" as const, text: files ?? builtin ?? (topic === "libs" ? LIBS_DOC : toolboxText(TOOLBOX_DOC, topic)) }] };
+    const one = async (topic?: string) => {
+      const builtin = skillsText(topic);
+      const files = await fileSkillsText(controlEnv, topic, builtin);
+      return files ?? builtin ?? (topic === "libs" ? LIBS_DOC : toolboxText(TOOLBOX_DOC, topic));
+    };
+    const names = skillList(topic);
+    if (!names) return { content: [{ type: "text" as const, text: await one(topic) }] };
+    // Max 5 per call: each file skill costs several GitHub requests.
+    const parts = await Promise.all(names.slice(0, 5).map(async (t) => {
+      const text = await one(t);
+      return `## ${t}\n${text.startsWith("Unknown skill.") ? 'Unknown skill. List them with topic "skills".' : text}`;
+    }));
+    if (names.length > 5) parts.push(`Not shown (max 5 per call): ${names.slice(5).join(", ")}`);
+    return { content: [{ type: "text" as const, text: parts.join("\n\n") }] };
   });
 
   server.registerTool("get_html_prompt", {
@@ -348,7 +359,7 @@ function buildServer(controlEnv: Env, origin: string): McpServer {
     try {
       const run = await findRun(env, job_id);
       if (!run) {
-        return textResult({ job_id, status: "queued", message: "The workflow run is not visible in GitHub yet. Retry in 30-60 seconds." });
+        return textResult({ job_id, status: "queued", message: "Run not visible in GitHub yet. Call wait_render." });
       }
       if (run.status !== "completed") {
         return textResult({
@@ -356,6 +367,7 @@ function buildServer(controlEnv: Env, origin: string): McpServer {
           status: run.status === "in_progress" ? "running" : "queued",
           workflow_url: run.html_url,
           created_at: run.created_at,
+          message: "Call wait_render to wait.",
         });
       }
       if (run.conclusion !== "success") {

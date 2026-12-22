@@ -143,7 +143,15 @@ async function summary(env: RepoEnv, slug: string, commits: number): Promise<str
   const s = cur.data;
   const done = s.tasks.filter((t) => t.status === "done").length;
   const mark = (t: Task) => (t.status === "done" ? "[done]" : `[${t.status}]`);
-  const all = s.tasks.map((t) => `  ${mark(t)} ${t.id}. ${t.title}${t.note ? ` - ${t.note}` : ""}`);
+  // Done tasks are cut to 60 chars to save tokens; the full text stays in the state file.
+  let cut = false;
+  const all = s.tasks.map((t) => {
+    const text = `${t.title}${t.note ? ` - ${t.note}` : ""}`;
+    const long = t.status === "done" && text.length > 60;
+    cut ||= long;
+    return `  ${mark(t)} ${t.id}. ${long ? `${text.slice(0, 60)}...` : text}`;
+  });
+  if (cut) all.push(`  (full done-task text: repo_read projects/${slug}.json, ref ${STATE_BRANCH})`);
   const stage = s.status === "planning" ? ["", "PLANNING STAGE: work has NOT started. Finish the plan with the user; after his yes: project_checkpoint status active."] : [];
   const out = [`# ${s.name} [${s.status}] updated ${s.updated.slice(0, 16)}`, ...stage, "", "## PLAN", `Goal: ${s.goal}`, ...(s.plan ? ["", "What / why / how:", s.plan] : []), "", `## PROGRESS (${done}/${s.tasks.length} done, ${s.tasks.length - done} left)`, ...all];
   out.push("", "## SESSION NOTES (from the last chat with the user; follow them)", ...(s.notes?.length ? s.notes.map((n) => `  - ${n}`) : ["  (none saved)"]));
@@ -185,7 +193,11 @@ async function powersText(env: RepoEnv): Promise<string> {
   for (const ref of ["dev", defRef(env)]) {
     try {
       const f = await ghJson<{ content: string }>(env, `/contents/POWERS.md?ref=${encodeURIComponent(ref)}`);
-      return `## POWERS (tools: load with tool_search; full file POWERS.md)\n${b64dec(f.content).trim().slice(0, 2600)}\n\n`;
+      // Pitfalls (section 3) are read on demand; without that heading the whole file is shown.
+      const text = b64dec(f.content).trim();
+      const at = text.indexOf("\n## 3. Pitfalls");
+      const shown = at > 0 ? `${text.slice(0, at).trimEnd()}\nBefore edit_media, media ids, fx, captions or run_command: read POWERS.md section 3 (pitfalls).` : text;
+      return `## POWERS (tools: load with tool_search; full file POWERS.md)\n${shown.slice(0, 2600)}\n\n`;
     } catch { /* try the next ref */ }
   }
   return "";
@@ -205,7 +217,7 @@ async function activeRepoText(env: RepoEnv): Promise<string> {
 
 // AGENT_CARD.md (short start rules) plus the skill names; skill bodies load on demand.
 async function cardText(env: RepoEnv): Promise<string> {
-  const skills = `Skills (list_toolbox topic 'skill:<name>'): ${Object.keys(SKILLS).filter((n) => skillType(n) === "core").join(", ")}. Other types: topic 'skills:video' (${Object.keys(SKILLS).filter((n) => skillType(n) !== "core").length} skills). App and game skills are files in GitHub: list_toolbox topic 'skills' names their types.\n\n`;
+  const skills = `Skills (list_toolbox topic 'skill:<name>', several: 'skill:a,b'): ${Object.keys(SKILLS).filter((n) => skillType(n) === "core").join(", ")}. Other types: topic 'skills:video' (${Object.keys(SKILLS).filter((n) => skillType(n) !== "core").length} skills). App and game skills are files in GitHub: list_toolbox topic 'skills' names their types.\n\n`;
   for (const ref of ["dev", defRef(env)]) {
     try {
       const f = await ghJson<{ content: string }>(env, `/contents/AGENT_CARD.md?ref=${encodeURIComponent(ref)}`);
@@ -254,6 +266,7 @@ export function registerProjectTools(server: McpServer, env: RepoEnv): void {
       note: z.string().max(200).optional(),
       session_notes: z.array(z.string().min(1).max(300)).max(25).optional().describe("Full list; REPLACES old notes (drop outdated, keep valid, add new)"),
       report: z.string().max(1500).optional().describe("Progress report; replaces the old one"),
+      add_session_note: z.string().min(1).max(300).optional(),
       status: z.enum(["planning", "active", "paused", "done"]).optional(),
       plan: z.string().min(1).max(6000).optional().describe("Replaces the plan"),
     },
@@ -262,6 +275,7 @@ export function registerProjectTools(server: McpServer, env: RepoEnv): void {
       const slug = await resolveSlug(env, a.name);
       const sha = await devSha(env);
       const missing: number[] = [];
+      let notesFull = false;
       const s = await mutate(env, slug, (st) => {
         if ((a.status ?? st.status) === "planning" && (a.done?.length || a.doing?.length)) throw new Error("Still planning: get the user's yes and pass status active first.");
         if (a.plan) st.plan = a.plan;
@@ -279,6 +293,11 @@ export function registerProjectTools(server: McpServer, env: RepoEnv): void {
         if (a.status) st.status = a.status;
         if (a.note) pushLog(st, a.note);
         if (a.session_notes) st.notes = a.session_notes;
+        if (a.add_session_note) {
+          // Never drop an old note silently: when full, say so and let the caller rewrite the list.
+          if ((st.notes?.length ?? 0) >= 25) notesFull = true;
+          else st.notes = [...(st.notes ?? []), a.add_session_note];
+        }
         if (a.report) st.report = a.report;
         if (sha) st.last_sha = sha;
       });
@@ -288,7 +307,7 @@ export function registerProjectTools(server: McpServer, env: RepoEnv): void {
       }
       if (a.name) await setActive(env, slug).catch(() => undefined);
       const done = s.tasks.filter((t) => t.status === "done").length;
-      return ok(`Saved ${slug}: ${done}/${s.tasks.length} done. Next: ${s.next || "(not set)"}${missing.length ? `. Unknown task ids ignored: ${missing.join(",")}` : ""}`);
+      return ok(`Saved ${slug}: ${done}/${s.tasks.length} done. Next: ${s.next || "(not set)"}${missing.length ? `. Unknown task ids ignored: ${missing.join(",")}` : ""}${notesFull ? ". Note NOT added (25 max): send session_notes with the full new list" : ""}`);
     } catch (e) { return fail(e); }
   });
 

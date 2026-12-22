@@ -53,6 +53,14 @@ test("AGENT_CARD.md stays small (project_resume shows it)", () => {
   assert.ok(card.length <= 2600 && card.split("\n").length <= 40, `AGENT_CARD.md is ${card.length} chars`);
 });
 
+test("POWERS.md: what project_resume shows (before section 3) fits", () => {
+  const text = readFileSync(join(root, "POWERS.md"), "utf8").trim();
+  const at = text.indexOf("\n## 3. Pitfalls");
+  assert.ok(at > 0, "POWERS.md needs the '## 3. Pitfalls' heading");
+  assert.ok(at <= 2450, `POWERS.md sections 1-2 are ${at} chars; project_resume cuts at 2600 with the pointer line`);
+  assert.ok(text.slice(0, at).includes("never redo committed work"), "the rule must stay in the shown part");
+});
+
 test("no long lists as enums in tool schemas (every value is sent in every chat)", () => {
   for (const { file, text } of sources) {
     assert.ok(!/z\.enum\(\s*[A-Za-z_]/.test(text), `${file}: z.enum(<named list>) is not allowed; validate on the server instead.`);

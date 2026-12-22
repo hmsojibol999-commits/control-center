@@ -71,6 +71,11 @@ test("list_toolbox serves skills and the core doc points to them", () => {
   assert.ok(/topic \\"skills\\"|topic "skills"/.test(coreDoc), "core doc must mention the skills topic");
 });
 
+test("several skills in one call: list_toolbox splits skill:a,b and caps it", () => {
+  assert.ok(skillsSrc.includes("export function skillList"), "skills.ts must export skillList");
+  assert.ok(workerSrc.includes("skillList(topic)") && workerSrc.includes("names.slice(0, 5)"), "worker.ts must split and cap the list");
+});
+
 test("skill types: the index filters by type and the core list is declared", () => {
   assert.ok(skillsSrc.includes("const CORE = new Set"), "skills.ts must declare the core skills");
   assert.ok(skillsSrc.includes("skillType(name) === type"), "index must filter by type");
