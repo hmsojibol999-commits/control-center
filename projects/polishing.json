@@ -4,7 +4,7 @@
  "goal": "Cut agent token cost and repeated calls in the DocuVideo MCP. Same behaviour, no rule changes, no fact deleted.",
  "status": "active",
  "created": "2026-12-22T17:42:17.080Z",
- "updated": "2026-12-22T18:03:38.859Z",
+ "updated": "2026-12-22T18:05:30.918Z",
  "tasks": [
   {
    "id": 1,
@@ -49,7 +49,7 @@
   {
    "id": 9,
    "title": "check + CI green, then ask Sajib to ship",
-   "status": "doing"
+   "status": "done"
   }
  ],
  "decisions": [
@@ -58,8 +58,8 @@
   "Shipped 12-22 23:57: dev merged into main (72985c1) on Sajib's yes (dictated 'টিপ করুন' read as 'ship করুন').",
   "Sajib 12-23: 'no need to ask, ship when fixed' — for this hidden-line-count fix only. Cause confirmed: workflow cuts to 60+200 first, trimOutput counts only the rest."
  ],
- "next": "Fix count: move trimOutput to src/trim-output.ts + test, add to package.json test; repo_commit on dev; CI green; ship; verify live with seq 1 300 (must say 203 hidden).",
- "last_sha": "a69c68e36ac5b28e8ea0bb1f7d45a12619050547",
+ "next": "Ask Sajib 'remove?'; only on yes clean this project's data from project_resume.",
+ "last_sha": "3e061f25b2a3bc3eebd55b35673ea9d1e3883fbc",
  "log": [
   "12-22T17:44 auto: commit 6cf2629 to dev: polishing task 2: list_toolbox reads several skills in one call (skill:a,b, max ",
   "12-22T17:46 auto: commit 11675b9 to dev: polishing task 1: smaller project_resume (POWERS pitfalls on demand, long done t",
@@ -83,5 +83,5 @@
   "When every task is done: ask him 'remove?'; only on yes clean project_resume fully."
  ],
  "plan": "Fix the 12-22 audit on dev, one commit per step, tests green, ship only with Sajib's yes. Old project states removed from claude-state (commit f66c032, recoverable).",
- "report": "Shipped 72985c1. Live 12-23 OK: check on main PASS, repo_read stops at 400 lines, command_result waits+trims, grep full log, add_session_note keeps old notes, project_resume short. BUG: trimmed output says 164 lines hidden, real 203 (count taken after an earlier trim). Not verified live: ship CI wait, render messages, check:true other repo."
+ "report": "All 9 done and shipped (0e534c6). Hidden-line count fixed (3e061f2): check PASS, live 12-23 shows 203 for 300 lines. Live OK: check, repo_read 400 lines, command_result wait/trim/grep, add_session_note, skill:a,b, short project_resume. Not verified live: render messages, check:true on another repo, whether ship actually waited for CI."
 }
