@@ -2,19 +2,19 @@
  "slug": "polishing",
  "name": "polishing",
  "goal": "Cut agent token cost and repeated calls in the DocuVideo MCP. Same behaviour, no rule changes, no fact deleted.",
- "status": "planning",
+ "status": "active",
  "created": "2026-12-22T17:42:17.080Z",
- "updated": "2026-12-22T17:42:17.080Z",
+ "updated": "2026-12-22T17:42:22.968Z",
  "tasks": [
   {
    "id": 1,
    "title": "project_resume smaller; after all tasks done, ask before cleaning it",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 2,
    "title": "list_toolbox: several skills in one call",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 3,
@@ -53,7 +53,7 @@
   }
  ],
  "decisions": [],
- "next": "Agree the plan with the user, then checkpoint status active",
+ "next": "Task 1+2: cloudflare/project-tools.ts summary(), cloudflare/worker.ts list_toolbox, cloudflare/file-skills.ts",
  "last_sha": "9885a57c50b8beda058bbef3d99303eea0aa267f",
  "log": [],
  "notes": [
