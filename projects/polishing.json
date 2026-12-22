@@ -4,27 +4,27 @@
  "goal": "Cut agent token cost and repeated calls in the DocuVideo MCP. Same behaviour, no rule changes, no fact deleted.",
  "status": "active",
  "created": "2026-12-22T17:42:17.080Z",
- "updated": "2026-12-22T17:48:01.724Z",
+ "updated": "2026-12-22T17:48:47.594Z",
  "tasks": [
   {
    "id": 1,
    "title": "project_resume smaller; after all tasks done, ask before cleaning it",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 2,
    "title": "list_toolbox: several skills in one call",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 3,
    "title": "render/command waiting: fewer calls, consistent messages",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 4,
    "title": "check waits long enough; ship waits for running CI",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 5,
@@ -52,9 +52,11 @@
    "status": "todo"
   }
  ],
- "decisions": [],
- "next": "Task 1+2: cloudflare/project-tools.ts summary(), cloudflare/worker.ts list_toolbox, cloudflare/file-skills.ts",
- "last_sha": "9885a57c50b8beda058bbef3d99303eea0aa267f",
+ "decisions": [
+  "T1: POWERS section 3 and long done-task text load on demand (why: fewer tokens, no fact deleted). T2: skill:a,b capped at 5 (why: GitHub request limit per call)."
+ ],
+ "next": "T3+4: cloudflare/worker.ts wait_render/check_render, repo tools command_result/check/ship: fewer waits, ship waits for running CI. TRAP: budget test, source-reading tests. TEST: check:true. COMMIT: one per task.",
+ "last_sha": "8ac977c1f1ced5c8bb95509c142a1b72f410a8d7",
  "log": [
   "12-22T17:44 auto: commit 6cf2629 to dev: polishing task 2: list_toolbox reads several skills in one call (skill:a,b, max ",
   "12-22T17:46 auto: commit 11675b9 to dev: polishing task 1: smaller project_resume (POWERS pitfalls on demand, long done t",
@@ -67,5 +69,6 @@
   "Rule conflict (PROFILE video questions vs INSTRUCTIONS decide-alone) left as is: ask him.",
   "When every task is done: ask him 'remove?'; only on yes clean project_resume fully."
  ],
- "plan": "Fix the 12-22 audit on dev, one commit per step, tests green, ship only with Sajib's yes. Old project states removed from claude-state (commit f66c032, recoverable)."
+ "plan": "Fix the 12-22 audit on dev, one commit per step, tests green, ship only with Sajib's yes. Old project states removed from claude-state (commit f66c032, recoverable).",
+ "report": "Done on dev (check PASS, NOT shipped, not tried live): T2 list_toolbox skill:a,b (8 lines of skillList behaviour tested with node). T1 project_resume: POWERS part 2362 -> 1784 chars; done tasks cut to 60 chars. Left: T3-T9."
 }
