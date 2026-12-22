@@ -4,7 +4,7 @@
  "goal": "Make the DocuVideo MCP engine (repo video_generator) work on ALL repos of owner hmsojibol999-commits like it works on video_generator: repo_*, run_command, check, ship, project tools. First real target: Syrvexa-Core (private FastAPI/Mongo/Telegram SaaS) - bug fix, polish, new features.",
  "status": "active",
  "created": "2026-12-19T05:28:19.955Z",
- "updated": "2026-12-22T13:25:10.449Z",
+ "updated": "2026-12-22T17:33:14.651Z",
  "tasks": [
   {
    "id": 1,
@@ -207,7 +207,6 @@
  "next": "Sajib refreshes the connector; then verify live repo_onboard is listed and list_toolbox reads skill files. T27 public URL test only with his yes (which app).",
  "last_sha": "0806bedae2a935e7123d94648c2d093e116f0a58",
  "log": [
-  "12-20T17:40 auto: run_command 4bb26ef4: set -e",
   "12-20T17:40 auto: ship dev -> main 8f91521",
   "12-20T18:31 auto: run_command afa84916: set -e",
   "12-20T18:41 auto: run_command 0f9b3438: set -e",
@@ -246,7 +245,8 @@
   "12-22T05:43 auto: commit f9b2c74 to dev: staging public test page (temporary)",
   "12-22T05:43 auto: run_command 3bd5ff0c: set -e",
   "12-22T05:48 auto: run_command a7d200a5: PUBLIC=yes MINUTES=15 HEALTH=/ bash scripts/staging.sh site-test \"python3 -m http.server 8000\" 8000",
-  "12-22T13:25 auto: commit 484bfa8 to claude-state: remove cancelled project ninja-runner; restore previous active project"
+  "12-22T13:25 auto: commit 484bfa8 to claude-state: remove cancelled project ninja-runner; restore previous active project",
+  "12-22T17:33 auto: render_html job 8a16ed8824124e92adfb442870fa7efe (preview)"
  ],
  "notes": [
   "User Sajib; Bengali/Banglish, dictates; reply in Bengali script, short, phone. 'Continue' or 'Koro' = yes. Ship needs his explicit yes.",
