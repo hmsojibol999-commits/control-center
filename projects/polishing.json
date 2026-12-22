@@ -4,7 +4,7 @@
  "goal": "Cut agent token cost and repeated calls in the DocuVideo MCP. Same behaviour, no rule changes, no fact deleted.",
  "status": "active",
  "created": "2026-12-22T17:42:17.080Z",
- "updated": "2026-12-22T18:02:26.403Z",
+ "updated": "2026-12-22T18:02:44.029Z",
  "tasks": [
   {
    "id": 1,
@@ -73,7 +73,8 @@
   "12-22T17:52 auto: commit d973443 to dev: polishing task 7: smaller default output for repo_read (400 lines) and command_r",
   "12-22T17:53 auto: commit a69c68e to dev: polishing: shorter tool text to fit the budget",
   "12-22T17:57 auto: ship dev -> main 72985c1",
-  "12-22T17:59 auto: run_command ac288438: seq 1 300"
+  "12-22T17:59 auto: run_command ac288438: seq 1 300",
+  "12-22T18:02 auto: commit 3e061f2 to dev: polishing: command_result counts the lines the runner already cut as hidden"
  ],
  "notes": [
   "Sajib 12-22: said code now (= plan approved). Change NO rules; same work, fewer tokens.",
