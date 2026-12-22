@@ -1,0 +1,36 @@
+{
+ "slug": "ninja-runner",
+ "name": "ninja-runner",
+ "goal": "Offline 3D endless runner for Android (Subway Surfers style), personal play only; APK built by GitHub Actions.",
+ "status": "planning",
+ "created": "2026-12-22T12:42:00.620Z",
+ "updated": "2026-12-22T12:42:00.620Z",
+ "tasks": [
+  {
+   "id": 1,
+   "title": "Create repo and v1 game code",
+   "status": "todo"
+  },
+  {
+   "id": 2,
+   "title": "APK build workflow passes",
+   "status": "todo"
+  },
+  {
+   "id": 3,
+   "title": "User tests APK on phone",
+   "status": "todo"
+  },
+  {
+   "id": 4,
+   "title": "Original character model and polish",
+   "status": "todo"
+  }
+ ],
+ "decisions": [],
+ "next": "Agree the plan with the user, then checkpoint status active",
+ "last_sha": "f9b2c74bee052b531b72c488d99cf9df111001ef",
+ "log": [],
+ "notes": [],
+ "plan": "Godot 4.3 + GDScript, private repo ninja-runner. v1: 3 lanes, swipe move/jump/slide, barriers, trains, coins, rising speed, best score, low-poly primitives. Later: original anime-style character model, sound, more scenery."
+}
