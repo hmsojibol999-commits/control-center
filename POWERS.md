@@ -1,4 +1,4 @@
-# POWERS (project_resume shows the first 2600 chars: keep this file shorter)
+# POWERS (project_resume shows sections 1-2, max 2600 chars; section 3 on demand)
 
 All DocuVideo tools are DEFERRED: call `tool_search` first; parameter names come only from its result.
 

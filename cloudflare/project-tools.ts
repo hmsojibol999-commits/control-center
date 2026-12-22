@@ -143,7 +143,15 @@ async function summary(env: RepoEnv, slug: string, commits: number): Promise<str
   const s = cur.data;
   const done = s.tasks.filter((t) => t.status === "done").length;
   const mark = (t: Task) => (t.status === "done" ? "[done]" : `[${t.status}]`);
-  const all = s.tasks.map((t) => `  ${mark(t)} ${t.id}. ${t.title}${t.note ? ` - ${t.note}` : ""}`);
+  // Done tasks are cut to 60 chars to save tokens; the full text stays in the state file.
+  let cut = false;
+  const all = s.tasks.map((t) => {
+    const text = `${t.title}${t.note ? ` - ${t.note}` : ""}`;
+    const long = t.status === "done" && text.length > 60;
+    cut ||= long;
+    return `  ${mark(t)} ${t.id}. ${long ? `${text.slice(0, 60)}...` : text}`;
+  });
+  if (cut) all.push(`  (full done-task text: repo_read projects/${slug}.json, ref ${STATE_BRANCH})`);
   const stage = s.status === "planning" ? ["", "PLANNING STAGE: work has NOT started. Finish the plan with the user; after his yes: project_checkpoint status active."] : [];
   const out = [`# ${s.name} [${s.status}] updated ${s.updated.slice(0, 16)}`, ...stage, "", "## PLAN", `Goal: ${s.goal}`, ...(s.plan ? ["", "What / why / how:", s.plan] : []), "", `## PROGRESS (${done}/${s.tasks.length} done, ${s.tasks.length - done} left)`, ...all];
   out.push("", "## SESSION NOTES (from the last chat with the user; follow them)", ...(s.notes?.length ? s.notes.map((n) => `  - ${n}`) : ["  (none saved)"]));
@@ -185,7 +193,11 @@ async function powersText(env: RepoEnv): Promise<string> {
   for (const ref of ["dev", defRef(env)]) {
     try {
       const f = await ghJson<{ content: string }>(env, `/contents/POWERS.md?ref=${encodeURIComponent(ref)}`);
-      return `## POWERS (tools: load with tool_search; full file POWERS.md)\n${b64dec(f.content).trim().slice(0, 2600)}\n\n`;
+      // Pitfalls (section 3) are read on demand; without that heading the whole file is shown.
+      const text = b64dec(f.content).trim();
+      const at = text.indexOf("\n## 3. Pitfalls");
+      const shown = at > 0 ? `${text.slice(0, at).trimEnd()}\nBefore edit_media, media ids, fx, captions or run_command: read POWERS.md section 3 (pitfalls).` : text;
+      return `## POWERS (tools: load with tool_search; full file POWERS.md)\n${shown.slice(0, 2600)}\n\n`;
     } catch { /* try the next ref */ }
   }
   return "";
