@@ -4,7 +4,7 @@
  "goal": "Cut agent token cost and repeated calls in the DocuVideo MCP. Same behaviour, no rule changes, no fact deleted.",
  "status": "active",
  "created": "2026-12-22T17:42:17.080Z",
- "updated": "2026-12-22T17:53:43.110Z",
+ "updated": "2026-12-22T17:56:50.116Z",
  "tasks": [
   {
    "id": 1,
@@ -19,44 +19,45 @@
   {
    "id": 3,
    "title": "render/command waiting: fewer calls, consistent messages",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 4,
    "title": "check waits long enough; ship waits for running CI",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 5,
    "title": "checkpoint: add one note without resending all",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": 6,
    "title": "check:true works (or warns) with repo arg",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": 7,
    "title": "smaller default outputs (repo_read, command_result)",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": 8,
    "title": "gh_* tools duplicated by repo_*: remove only if behaviour is identical",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": 9,
    "title": "check + CI green, then ask Sajib to ship",
-   "status": "todo"
+   "status": "doing"
   }
  ],
  "decisions": [
-  "T1: POWERS section 3 and long done-task text load on demand (why: fewer tokens, no fact deleted). T2: skill:a,b capped at 5 (why: GitHub request limit per call)."
+  "T1: POWERS section 3 and long done-task text load on demand (why: fewer tokens, no fact deleted). T2: skill:a,b capped at 5 (why: GitHub request limit per call).",
+  "T8: keep all gh_* tools (why: not identical to repo_*: default branch differs, gh_commit can write another repo's main, gh_read reads whole files)."
  ],
- "next": "T3+4: cloudflare/worker.ts wait_render/check_render, repo tools command_result/check/ship: fewer waits, ship waits for running CI. TRAP: budget test, source-reading tests. TEST: check:true. COMMIT: one per task.",
- "last_sha": "8ac977c1f1ced5c8bb95509c142a1b72f410a8d7",
+ "next": "T9: check PASS + CI green on dev a69c68e. Waiting for Sajib's yes to ship (ship tool, dev to main). After ship he refreshes the connector; then ask 'remove?'.",
+ "last_sha": "a69c68e36ac5b28e8ea0bb1f7d45a12619050547",
  "log": [
   "12-22T17:44 auto: commit 6cf2629 to dev: polishing task 2: list_toolbox reads several skills in one call (skill:a,b, max ",
   "12-22T17:46 auto: commit 11675b9 to dev: polishing task 1: smaller project_resume (POWERS pitfalls on demand, long done t",
@@ -76,5 +77,5 @@
   "When every task is done: ask him 'remove?'; only on yes clean project_resume fully."
  ],
  "plan": "Fix the 12-22 audit on dev, one commit per step, tests green, ship only with Sajib's yes. Old project states removed from claude-state (commit f66c032, recoverable).",
- "report": "Done on dev (check PASS, NOT shipped, not tried live): T2 list_toolbox skill:a,b (8 lines of skillList behaviour tested with node). T1 project_resume: POWERS part 2362 -> 1784 chars; done tasks cut to 60 chars. Left: T3-T9."
+ "report": "Done on dev, NOT shipped: T1-T8. 12-22 23:56 session: check PASS (typecheck, build, test), CI green on a69c68e, T3-T7 diff read. T8: nothing removed. Verified: check, CI, T2 skillList with node, T1 size 2362 -> 1784 chars. Not verified: T3-T7 live behaviour (ship wait, command_result wait, add_session_note, trimmed outputs); the T3-T7 diff adds no new tests. Left: T9 (ship after Sajib's yes)."
 }
