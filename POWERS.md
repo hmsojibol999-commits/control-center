@@ -13,7 +13,7 @@ All DocuVideo tools are DEFERRED: call `tool_search` first; parameter names come
 ## 2. Use
 
 - Memory, limit safety, ship rule: AGENT_CARD. Repo tools: repo_read / repo_search / repo_outline (ref dev), repo_commit (check:true also tests), check, ship.
-- run_command + command_result (wait_seconds max 50; grep/tail/head read the full log). Render image: `docker run ghcr.io/hmsojibol999-commits/docuvideo-render:dev` (setup none); jpg/png written to $CLAUDE_OUT come back as images.
+- run_command + command_result (waits 45 s by itself; grep/tail/head read the full log). Render image: `docker run ghcr.io/hmsojibol999-commits/docuvideo-render:dev` (setup none); jpg/png written to $CLAUDE_OUT come back as images.
 - Videos: render_html, make_video, wait_render, make_image, find_asset, screenshot, list_toolbox. After a render run analyze_media with the full 32-hex job_id.
 - Sajib's clip: edit_media action list|import|start|result|delete. Read `list_toolbox` topic `skill:video-editing` first. `result` waits up to 50 s itself: if it says in_progress, call it again. mode share = PUBLIC link: ask first.
 - Trust CAPABILITIES.md section A; never redo committed work.

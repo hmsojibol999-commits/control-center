@@ -233,7 +233,7 @@ function buildServer(controlEnv: Env, origin: string): McpServer {
       return textResult({
         job_id: jobId,
         status: "queued",
-        message: "GitHub Actions accepted the render request. Poll check_render after 30-60 seconds.",
+        message: "Render accepted. Short: wait_render. 2+ minutes: give the user the job_id and stop.",
       });
     } catch (error) {
       return errorResult(error instanceof Error ? error.message : "Could not dispatch the render workflow.");
@@ -282,7 +282,7 @@ function buildServer(controlEnv: Env, origin: string): McpServer {
       return textResult({
         job_id: jobId,
         status: "queued",
-        message: "GitHub Actions accepted the render request. Poll check_render after 30-60 seconds.",
+        message: "Render accepted. Short: wait_render. 2+ minutes: give the user the job_id and stop.",
       });
     } catch (error) {
       return errorResult(error instanceof Error ? error.message : "Could not dispatch the HTML render workflow.");
@@ -359,7 +359,7 @@ function buildServer(controlEnv: Env, origin: string): McpServer {
     try {
       const run = await findRun(env, job_id);
       if (!run) {
-        return textResult({ job_id, status: "queued", message: "The workflow run is not visible in GitHub yet. Retry in 30-60 seconds." });
+        return textResult({ job_id, status: "queued", message: "Run not visible in GitHub yet. Call wait_render." });
       }
       if (run.status !== "completed") {
         return textResult({
@@ -367,6 +367,7 @@ function buildServer(controlEnv: Env, origin: string): McpServer {
           status: run.status === "in_progress" ? "running" : "queued",
           workflow_url: run.html_url,
           created_at: run.created_at,
+          message: "Call wait_render to wait.",
         });
       }
       if (run.conclusion !== "success") {

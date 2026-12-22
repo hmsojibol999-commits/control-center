@@ -540,7 +540,7 @@ export function registerRepoTools(server: McpServer, baseEnv: RepoEnv, onEvent?:
         }),
       });
       await onEvent?.(`run_command ${jobId.slice(0, 8)}: ${command.split("\n")[0].slice(0, 100)}`);
-      return ok(JSON.stringify({ job_id: jobId, status: "queued" }));
+      return ok(JSON.stringify({ job_id: jobId, status: "queued", next: "command_result (it waits)" }));
     } catch (e) { return fail(e); }
   });
 
@@ -548,7 +548,7 @@ export function registerRepoTools(server: McpServer, baseEnv: RepoEnv, onEvent?:
     description: "Result of run_command: status, exit code, trimmed output (first 60 + last 200 lines). grep/tail/head read the full log (~1 h). Images saved in $CLAUDE_OUT come back too.",
     inputSchema: {
       job_id: z.string().regex(JOB_ID_RE),
-      wait_seconds: z.number().int().min(0).max(50).optional().describe("Wait up to N s for the job"),
+      wait_seconds: z.number().int().min(0).max(50).default(45).describe("Wait for the job"),
       grep: z.string().max(200).optional().describe("Regex; matching lines (+2 context) from the full log"),
       tail: z.number().int().min(1).max(2000).optional().describe("Last N lines of the full log"),
       head: z.number().int().min(1).max(2000).optional().describe("First N lines of the full log"),
@@ -558,13 +558,14 @@ export function registerRepoTools(server: McpServer, baseEnv: RepoEnv, onEvent?:
     try {
       const env = repoEnv(baseEnv, repo);
       let run = await findExecRun(env, job_id);
-      const until = Date.now() + (wait_seconds ?? 0) * 1000;
+      const until = Date.now() + (wait_seconds ?? 45) * 1000;
       while ((!run || run.status !== "completed") && Date.now() + 6000 < until) {
         await new Promise<void>((r) => setTimeout(r, 5000));
         run = await findExecRun(env, job_id);
       }
-      if (!run) return ok(JSON.stringify({ job_id, status: "queued" }));
-      if (run.status !== "completed") return ok(JSON.stringify({ job_id, status: run.status, run_id: run.id }));
+      const next = "call command_result again";
+      if (!run) return ok(JSON.stringify({ job_id, status: "queued", next }));
+      if (run.status !== "completed") return ok(JSON.stringify({ job_id, status: run.status === "in_progress" ? "running" : "queued", run_id: run.id, next }));
       const tag = `exec-${job_id}`;
       let release: { id: number; body?: string; assets?: Array<{ name: string; url: string; browser_download_url: string }> } | null = null;
       try { release = await ghJson(env, `/releases/tags/${encodeURIComponent(tag)}`); } catch { release = null; }
