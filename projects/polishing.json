@@ -4,7 +4,7 @@
  "goal": "Cut agent token cost and repeated calls in the DocuVideo MCP. Same behaviour, no rule changes, no fact deleted.",
  "status": "active",
  "created": "2026-12-22T17:42:17.080Z",
- "updated": "2026-12-22T17:42:22.968Z",
+ "updated": "2026-12-22T17:44:55.630Z",
  "tasks": [
   {
    "id": 1,
@@ -55,7 +55,9 @@
  "decisions": [],
  "next": "Task 1+2: cloudflare/project-tools.ts summary(), cloudflare/worker.ts list_toolbox, cloudflare/file-skills.ts",
  "last_sha": "9885a57c50b8beda058bbef3d99303eea0aa267f",
- "log": [],
+ "log": [
+  "12-22T17:44 auto: commit 6cf2629 to dev: polishing task 2: list_toolbox reads several skills in one call (skill:a,b, max "
+ ],
  "notes": [
   "Sajib 12-22: said code now (= plan approved). Change NO rules; same work, fewer tokens.",
   "Rule conflict (PROFILE video questions vs INSTRUCTIONS decide-alone) left as is: ask him.",
