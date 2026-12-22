@@ -265,7 +265,7 @@ export function registerRepoTools(server: McpServer, baseEnv: RepoEnv, onEvent?:
   });
 
   server.registerTool("repo_read", {
-    description: "Read up to 10 files in one call; start/end for line ranges (without them: first 400 lines); numbers:true adds line numbers.",
+    description: "Read up to 10 files in one call; start/end for line ranges (else first 400 lines); numbers:true adds line numbers.",
     inputSchema: {
       files: z.array(z.object({
         path: z.string().min(1).max(300),
@@ -556,10 +556,10 @@ export function registerRepoTools(server: McpServer, baseEnv: RepoEnv, onEvent?:
     description: "Result of run_command: status, exit code, trimmed output (first 20 + last 80 lines). grep/tail/head read the full log (~1 h). Images saved in $CLAUDE_OUT come back too.",
     inputSchema: {
       job_id: z.string().regex(JOB_ID_RE),
-      wait_seconds: z.number().int().min(0).max(50).default(45).describe("Wait for the job"),
-      grep: z.string().max(200).optional().describe("Regex; matching lines (+2 context) from the full log"),
-      tail: z.number().int().min(1).max(2000).optional().describe("Last N lines of the full log"),
-      head: z.number().int().min(1).max(2000).optional().describe("First N lines of the full log"),
+      wait_seconds: z.number().int().min(0).max(50).default(45),
+      grep: z.string().max(200).optional().describe("Regex; matches +2 context lines"),
+      tail: z.number().int().min(1).max(2000).optional().describe("Last N log lines"),
+      head: z.number().int().min(1).max(2000).optional().describe("First N log lines"),
       repo: REPO_ARG,
     },
   }, async ({ job_id, wait_seconds, grep, tail, head, repo }) => {
