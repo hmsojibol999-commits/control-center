@@ -14,6 +14,8 @@ export interface RepoEnv {
   GH_REF?: string;
 }
 
+import { trimOutput } from "../src/trim-output.js";
+
 const API = "https://api.github.com";
 const API_VERSION = "2022-11-28";
 export const EXEC_WORKFLOW = "claude-exec.yml";
@@ -211,13 +213,6 @@ async function jobLogs(env: RepoEnv, runId: number, lines: number): Promise<stri
     }
   }
   return out.join("\n");
-}
-
-// Default command_result output: the full log stays available with grep, tail or head.
-function trimOutput(body: string): string {
-  const lines = body.split("\n");
-  if (lines.length <= 120) return body;
-  return [...lines.slice(0, 20), `...[${lines.length - 100} lines hidden: use grep, tail or head]`, ...lines.slice(-80)].join("\n");
 }
 
 function pickLines(text: string, grep?: string, tail?: number, head?: number): string {
