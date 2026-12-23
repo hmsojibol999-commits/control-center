@@ -24,7 +24,8 @@
     "cover-stock": { "types": ["core", "app"], "role": "Flutter app with JSON catalogs (compatibility, model)", "checks": "build by repo build.yml; flutter test in tests/ (not verified)" },
     "NovaArena": { "types": ["core", "game"], "role": "Godot game, Android export", "checks": "python scripts/verify_project.py; export by repo android.yml (not verified)" },
     "english_short_video_maker": { "types": ["core", "video"], "role": "short-video pipeline: config.yaml, GitHub workflows, docs/ web UI", "checks": "repo ci.yml; read via gh_runs (not verified)" },
-    "Offline-llm-test": { "types": ["core"], "role": "empty (README only); idea: offline local model test", "checks": "none yet" }
+    "Offline-llm-test": { "types": ["core"], "role": "empty (README only); idea: offline local model test", "checks": "none yet" },
+    "devbridge-bot": { "types": ["core", "app"], "role": "DevBridge Telegram bot: Cloudflare Workers, TypeScript, grammY, D1", "checks": "the repo's own build workflow; read with gh_runs (not verified)" }
   },
   "unclassified": []
 }
