@@ -4,7 +4,7 @@
  "goal": "Video work gets its own memory in the MCP: channel, style likes, used words/verbs/grammar (never repeated), handoff of a half-made video to the next agent, each video better than the last. Separate from development projects.",
  "status": "active",
  "created": "2026-12-23T05:43:09.082Z",
- "updated": "2026-12-23T05:47:45.474Z",
+ "updated": "2026-12-23T05:47:49.341Z",
  "tasks": [
   {
    "id": 1,
@@ -24,13 +24,13 @@
   {
    "id": 4,
    "title": "check green, ask Sajib to ship",
-   "status": "doing"
+   "status": "done"
   }
  ],
  "decisions": [
   "Tool text budget raised 21200->22000 (why: new video_memory tool could not fit)."
  ],
- "next": "Ask Sajib 'ship?'. After ship + connector refresh: call video_memory get, ask channel name, prefer.",
+ "next": "After connector refresh: call video_memory get (live test), then plan the first Fix the Mistake video with Sajib.",
  "last_sha": "3970df38210da3ebe64721e94d01086c8ab5f4d7",
  "log": [
   "12-23T05:43 auto: commit e8839d4 to dev: video-channel-memory: video_memory tool (channel, style, used items, handoff, im",
@@ -46,5 +46,5 @@
   "polishing project still waits for his 'remove?' answer; do not delete it."
  ],
  "plan": "1) One tool video_memory (get, check, start, save, done, prefer). 2) State in claude-state: video/channel.json, never touches projects/_active. 3) Pure rules in src/ with unit tests. 4) project_resume shows one line for an unfinished video; INSTRUCTIONS point video requests to video_memory. 5) check + CI green on dev; ship only after Sajib's yes.",
- "report": "video_memory tool on dev (e8839d4, 3970df3): check PASS (typecheck, build, test). Old items imported to claude-state video/channel.json. Not shipped, not tried live. CI on dev head not yet checked. Channel name not set (ask)."
+ "report": "Shipped dev -> main 82e8d54 on Sajib's yes (12-23). Channel set to @Lingobits-Official (216e0fb). Not verified live: deploy result and video_memory tool."
 }
