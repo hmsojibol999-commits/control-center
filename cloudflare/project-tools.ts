@@ -4,8 +4,10 @@ import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { ok, fail, ghJson, seg, defRef, headSha, type RepoEnv } from "./repo-tools.js";
 import { SKILLS, skillType } from "./skills.js";
+import { openVideoLine, type Channel } from "../src/video-memory-lib.js";
 
 const STATE_BRANCH = "claude-state";
+export const VIDEO_STATE = "video/channel.json";
 
 export const INSTRUCTIONS = [
   "DocuVideo MCP: video tools plus GitHub repo tools for the control-center repo. The rules live in files; this text only points to them.",
@@ -14,7 +16,7 @@ export const INSTRUCTIONS = [
   "Checkpoint with project_checkpoint after each meaningful chunk of work (about 70% of what fits in one go; not after tiny edits, not one huge block at the end), always before a long run or render and when a limit may hit. Send done ids, decision, next, report (REPLACES the old one: done, left, verified, not verified) and session_notes (REPLACES the old ones: user's wishes, decisions, warnings; short lines, never a transcript).",
   "Work on dev, never main. Use repo_outline and repo_search before repo_read, repo_commit edits for small changes, check (typecheck+build+test), ship when CI passes.",
   "Do all non-render work and every test you can run first, the real render last. A render of 2-3 minutes or more: start render_html once, do not poll, give the user the job_id and stop. After any audio/video render run analyze_media (full 32-hex job_id) before delivering; report only what it measured, 'unsure' stays unsure.",
-  "VIDEO FROM A SCRIPT (or any video request): this is not a project to plan and wait on. Do not ask which skills and do not wait for a plan OK. First list_toolbox topic skill:best-video:full (it names the other skills to read), then follow skill:make-video. Mix HTML/FX graphics, charts, icons, pictures and clips per scene as each line needs; decide alone. The user never has to name a skill or say 'be serious'.",
+  "VIDEO FROM A SCRIPT (or any video request): this is not a project to plan and wait on. Do not ask which skills and do not wait for a plan OK. First list_toolbox topic skill:best-video:full (it names the other skills to read), then follow skill:make-video. Mix HTML/FX graphics, charts, icons, pictures and clips per scene as each line needs; decide alone. The user never has to name a skill or say 'be serious'. Video memory: video_memory get first, start before building, save each step, done after; prefer when he shows a like or dislike.",
   "Recovery: if project_resume shows 'Changed since last checkpoint' or auto: log lines, the last agent stopped early. Verify (check or read the files), checkpoint, then go on; never redo committed work.",
   "Use the powers in CAPABILITIES.md before you say 'cannot'. Never guess: say 'not verified' or 'unsure'. A failure, a missing power or a tool that slowed you goes as ONE short line into GAPS.md in the same turn; do not build it unless asked. Your OWN weakness that you notice (guessed, forgot, misread, over-did) is not a gap: one line into WEAK_POINTS.md.",
   "Stay lean: name the exact files and any pending job_id in your checkpoint note.",
@@ -59,7 +61,7 @@ async function ensureBranch(env: RepoEnv): Promise<void> {
   branchReady = true;
 }
 
-async function readJson<T>(env: RepoEnv, path: string): Promise<{ data: T; sha: string } | null> {
+export async function readJson<T>(env: RepoEnv, path: string): Promise<{ data: T; sha: string } | null> {
   try {
     const f = await ghJson<{ content: string; sha: string }>(env, `/contents/${seg(path)}?ref=${STATE_BRANCH}`);
     return { data: JSON.parse(b64dec(f.content)) as T, sha: f.sha };
@@ -69,7 +71,7 @@ async function readJson<T>(env: RepoEnv, path: string): Promise<{ data: T; sha: 
   }
 }
 
-async function writeJson(env: RepoEnv, path: string, data: unknown, sha: string | undefined, message: string): Promise<void> {
+export async function writeJson(env: RepoEnv, path: string, data: unknown, sha: string | undefined, message: string): Promise<void> {
   await ensureBranch(env);
   await ghJson(env, `/contents/${seg(path)}`, {
     method: "PUT",
@@ -215,6 +217,14 @@ async function activeRepoText(env: RepoEnv): Promise<string> {
   return "";
 }
 
+// A half-made video is shown to the next agent too.
+async function videoText(env: RepoEnv): Promise<string> {
+  try {
+    const v = await readJson<Channel>(env, VIDEO_STATE);
+    return v ? openVideoLine(v.data) : "";
+  } catch { return ""; }
+}
+
 // AGENT_CARD.md (short start rules) plus the skill names; skill bodies load on demand.
 async function cardText(env: RepoEnv): Promise<string> {
   const skills = `Skills (list_toolbox topic 'skill:<name>', several: 'skill:a,b'): ${Object.keys(SKILLS).filter((n) => skillType(n) === "core").join(", ")}. Other types: topic 'skills:video' (${Object.keys(SKILLS).filter((n) => skillType(n) !== "core").length} skills). App and game skills are files in GitHub: list_toolbox topic 'skills' names their types.\n\n`;
@@ -318,7 +328,7 @@ export function registerProjectTools(server: McpServer, env: RepoEnv): void {
       commits: z.number().int().min(1).max(15).default(5),
     },
   }, async ({ name, commits }) => {
-    const profile = (await activeRepoText(env)) + (await profileText(env)) + (await cardText(env)) + (await powersText(env));
+    const profile = (await activeRepoText(env)) + (await profileText(env)) + (await cardText(env)) + (await powersText(env)) + (await videoText(env));
     try {
       const slug = await resolveSlug(env, name);
       const text = await summary(env, slug, commits);
