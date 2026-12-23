@@ -62,8 +62,8 @@
     }
    ],
    "better": "[\"richer detailed assets; check line durations before link\"]",
-   "job_id": "0d143981149844eda02e64506d7492e0",
-   "next": "Make vs Do: videos/lingobits-make-do-1 (dev 9714725). Check preview 0d14, fix layout, chatterbox final 60fps, check line durations, analyze_media, link. Junk cleanup done (108)."
+   "job_id": "1424900092694382abb0c5c5c5d9f085",
+   "next": "Make vs Do final render (55d90e8). On done: check_render, line durations vs words, analyze_media with script, link; then caption."
   }
  ],
  "used": [
