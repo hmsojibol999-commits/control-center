@@ -4,7 +4,7 @@
  "goal": "Video work gets its own memory in the MCP: channel, style likes, used words/verbs/grammar (never repeated), handoff of a half-made video to the next agent, each video better than the last. Separate from development projects.",
  "status": "active",
  "created": "2026-12-23T05:43:09.082Z",
- "updated": "2026-12-23T10:40:39.070Z",
+ "updated": "2026-12-23T10:40:45.590Z",
  "tasks": [
   {
    "id": 1,
@@ -58,7 +58,8 @@
   "12-23T08:26 auto: commit 9e63c97 to dev: video: phrasal short - milk label fit, meeting moves to Fri 18",
   "12-23T08:26 auto: render_html job 2918059cfa32489188e78373024a21ba",
   "12-23T10:36 auto: run_command 4c9f4dba: set -u",
-  "12-23T10:40 auto: commit 9714725 to dev: video: Make vs Do short"
+  "12-23T10:40 auto: commit 9714725 to dev: video: Make vs Do short",
+  "12-23T10:40 auto: render_html job 0d143981149844eda02e64506d7492e0 (preview)"
  ],
  "notes": [
   "Sajib 12-23: 'start the work, arrange these and add to MCP' = plan approved.",
