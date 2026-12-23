@@ -17,6 +17,7 @@ import { registerDevTools, runCheck } from "./dev-tools.js";
 import { registerAccountTools } from "./account-tools.js";
 import { registerOnboardTool } from "./onboard-tool.js";
 import { registerProjectTools, autoLog, INSTRUCTIONS } from "./project-tools.js";
+import { registerVideoMemoryTool } from "./video-memory-tool.js";
 import { registerShotTool } from "./shot-tool.js";
 import { registerAssetTool } from "./asset-tool.js";
 import { registerKaggleTool } from "./kaggle-tool.js";
@@ -477,6 +478,7 @@ function buildServer(controlEnv: Env, origin: string): McpServer {
   registerRepoTools(server, controlEnv, (text) => autoLog(controlEnv, text), (branch) => runCheck(controlEnv, branch, ["typecheck", "build", "test"], 90), async (apiUrl) => toBase64(await readAsset(controlEnv, apiUrl)));
   registerDevTools(server, controlEnv, (text) => autoLog(controlEnv, text));
   registerProjectTools(server, controlEnv);
+  registerVideoMemoryTool(server, controlEnv);
   registerAssetTool(server);
   registerKaggleTool(server, env);
   registerAnalyzeTool(server, env, (apiUrl) => readAsset(env, apiUrl), toBase64);
