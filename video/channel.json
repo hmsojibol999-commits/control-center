@@ -6,15 +6,495 @@
   "quality first: take more time, work in detail, check every scene; do not rush a video",
   "rotate the format every video, never the same one back to back: Object, Action, Vocabulary, Phrases, Grammar Quiz, Fix the Mistake, Phrasal Verbs, Prepositions, Daily Dialogue (start each title with the format name)",
   "likes cartoon characters and examples (feedback on Ep01 v1)",
-  "wants videos more advanced; each video better than the last"
+  "wants videos more advanced; each video better than the last",
+  "wait for a render at most 90 seconds; longer: give the job id and stop, he says when it is done"
  ],
- "videos": [{"title":"Daily Dialogue: ordering coffee","date":"2026-12-23","status":"making","next":"preview then final render of videos/lingobits-coffee/video.html","items":[{"type":"dialogue","value":"ordering coffee at a cafe"},{"type":"phrase","value":"Could I get ... please"},{"type":"phrase","value":"for here or to go"}]}],
+ "videos": [
+  {
+   "title": "Daily Dialogue: ordering coffee",
+   "date": "2026-12-23",
+   "status": "making",
+   "next": "preview then final render of videos/lingobits-coffee/video.html",
+   "items": [
+    {
+     "type": "dialogue",
+     "value": "ordering coffee at a cafe"
+    },
+    {
+     "type": "phrase",
+     "value": "Could I get ... please"
+    },
+    {
+     "type": "phrase",
+     "value": "for here or to go"
+    }
+   ]
+  }
+ ],
  "used": [
-  {"type":"word","value":"walking shoe"},{"type":"word","value":"cold cream"},{"type":"word","value":"armored car"},{"type":"word","value":"luxury liner"},{"type":"word","value":"batting cage"},{"type":"word","value":"tail"},{"type":"word","value":"screwdriver"},{"type":"word","value":"backpack"},{"type":"word","value":"microwave"},{"type":"word","value":"quokka"},{"type":"word","value":"axolotl"},{"type":"word","value":"abacus"},{"type":"word","value":"narwhal"},{"type":"word","value":"theremin"},{"type":"word","value":"cuckoo clock"},{"type":"word","value":"galleon"},{"type":"word","value":"minaret"},{"type":"word","value":"felucca"},{"type":"word","value":"kite"},{"type":"word","value":"tambourine"},{"type":"word","value":"anvil"},{"type":"word","value":"turnip"},{"type":"word","value":"shears"},{"type":"word","value":"bandstand"},{"type":"word","value":"tarot cards"},{"type":"word","value":"espresso machine"},{"type":"word","value":"caftan"},{"type":"word","value":"cinnamon sticks"},{"type":"word","value":"peeler"},{"type":"word","value":"jaguar"},{"type":"word","value":"okapi"},{"type":"word","value":"pufferfish"},{"type":"word","value":"hygrometer"},{"type":"word","value":"weighing scales"},{"type":"word","value":"seahorse"},{"type":"word","value":"toboggan"},{"type":"word","value":"colosseum"},{"type":"word","value":"mudskipper"},{"type":"word","value":"ginger root"},{"type":"word","value":"salt shaker"},{"type":"word","value":"bao bun"},{"type":"word","value":"test tube"},{"type":"word","value":"dune buggy"},{"type":"word","value":"dominoes"},{"type":"word","value":"hibiscus"},{"type":"word","value":"hatchet"},{"type":"word","value":"ziggurat"},{"type":"word","value":"gramophone"},{"type":"word","value":"dugong"},{"type":"word","value":"showerhead"},{"type":"word","value":"beaver"},{"type":"word","value":"meringue"},{"type":"word","value":"python snake"},{"type":"word","value":"toucan"},{"type":"word","value":"go kart"},{"type":"word","value":"mortar bowl"},{"type":"word","value":"bee eater"},{"type":"word","value":"dhow"},{"type":"word","value":"moped"},{"type":"word","value":"tram"},{"type":"word","value":"stethoscope"},{"type":"word","value":"moray eel"},{"type":"word","value":"celeriac"},{"type":"word","value":"garlic bulb"},{"type":"word","value":"yuzu"},{"type":"word","value":"excavator"},{"type":"word","value":"switchboard"},{"type":"word","value":"dumpling"},{"type":"word","value":"baguette"},{"type":"word","value":"knight helmet"},{"type":"word","value":"marmoset"},{"type":"word","value":"zeppelin"},{"type":"word","value":"rope coil"},{"type":"word","value":"stretcher"},{"type":"word","value":"pasta maker"},{"type":"word","value":"air conditioner"},{"type":"word","value":"traffic cone"},{"type":"word","value":"extension ladder"},{"type":"word","value":"fire extinguisher"},{"type":"word","value":"recycling bin"},{"type":"word","value":"solar panel"},{"type":"word","value":"life jacket"},{"type":"word","value":"water pump"},{"type":"word","value":"tripod"},{"type":"word","value":"generator"},{"type":"word","value":"wind turbine"},{"type":"word","value":"router"},{"type":"word","value":"soldering iron"},{"type":"word","value":"cabbage"},{"type":"word","value":"flamingo"},
-  {"type":"action","value":"run in a park"},{"type":"action","value":"brush teeth"},{"type":"action","value":"sit on a chair"},
-  {"type":"phrasal","value":"look after"},{"type":"phrasal","value":"wake up"},{"type":"phrasal","value":"turn off"},{"type":"phrasal","value":"break down"},{"type":"phrasal","value":"give back"},{"type":"phrasal","value":"get up"},
-  {"type":"grammar","value":"look forward to + ing"},{"type":"grammar","value":"worth + ing"},{"type":"grammar","value":"doesn't with he/she/it"},{"type":"grammar","value":"have seen (not have saw)"},{"type":"grammar","value":"she has (not she have)"},{"type":"grammar","value":"present simple he/she/it + s"},{"type":"grammar","value":"past simple with yesterday / last week"},{"type":"grammar","value":"a few with countable nouns"},{"type":"grammar","value":"am/is/are going to"},{"type":"grammar","value":"discuss about"},{"type":"grammar","value":"stop saying very"},
-  {"type":"preposition","value":"preposition on"},{"type":"preposition","value":"preposition in"},{"type":"preposition","value":"preposition next to"},
-  {"type":"dialogue","value":"phone call with a friend"},{"type":"dialogue","value":"ordering food at a restaurant"},{"type":"dialogue","value":"asking a stranger for the time"}
+  {
+   "type": "word",
+   "value": "walking shoe"
+  },
+  {
+   "type": "word",
+   "value": "cold cream"
+  },
+  {
+   "type": "word",
+   "value": "armored car"
+  },
+  {
+   "type": "word",
+   "value": "luxury liner"
+  },
+  {
+   "type": "word",
+   "value": "batting cage"
+  },
+  {
+   "type": "word",
+   "value": "tail"
+  },
+  {
+   "type": "word",
+   "value": "screwdriver"
+  },
+  {
+   "type": "word",
+   "value": "backpack"
+  },
+  {
+   "type": "word",
+   "value": "microwave"
+  },
+  {
+   "type": "word",
+   "value": "quokka"
+  },
+  {
+   "type": "word",
+   "value": "axolotl"
+  },
+  {
+   "type": "word",
+   "value": "abacus"
+  },
+  {
+   "type": "word",
+   "value": "narwhal"
+  },
+  {
+   "type": "word",
+   "value": "theremin"
+  },
+  {
+   "type": "word",
+   "value": "cuckoo clock"
+  },
+  {
+   "type": "word",
+   "value": "galleon"
+  },
+  {
+   "type": "word",
+   "value": "minaret"
+  },
+  {
+   "type": "word",
+   "value": "felucca"
+  },
+  {
+   "type": "word",
+   "value": "kite"
+  },
+  {
+   "type": "word",
+   "value": "tambourine"
+  },
+  {
+   "type": "word",
+   "value": "anvil"
+  },
+  {
+   "type": "word",
+   "value": "turnip"
+  },
+  {
+   "type": "word",
+   "value": "shears"
+  },
+  {
+   "type": "word",
+   "value": "bandstand"
+  },
+  {
+   "type": "word",
+   "value": "tarot cards"
+  },
+  {
+   "type": "word",
+   "value": "espresso machine"
+  },
+  {
+   "type": "word",
+   "value": "caftan"
+  },
+  {
+   "type": "word",
+   "value": "cinnamon sticks"
+  },
+  {
+   "type": "word",
+   "value": "peeler"
+  },
+  {
+   "type": "word",
+   "value": "jaguar"
+  },
+  {
+   "type": "word",
+   "value": "okapi"
+  },
+  {
+   "type": "word",
+   "value": "pufferfish"
+  },
+  {
+   "type": "word",
+   "value": "hygrometer"
+  },
+  {
+   "type": "word",
+   "value": "weighing scales"
+  },
+  {
+   "type": "word",
+   "value": "seahorse"
+  },
+  {
+   "type": "word",
+   "value": "toboggan"
+  },
+  {
+   "type": "word",
+   "value": "colosseum"
+  },
+  {
+   "type": "word",
+   "value": "mudskipper"
+  },
+  {
+   "type": "word",
+   "value": "ginger root"
+  },
+  {
+   "type": "word",
+   "value": "salt shaker"
+  },
+  {
+   "type": "word",
+   "value": "bao bun"
+  },
+  {
+   "type": "word",
+   "value": "test tube"
+  },
+  {
+   "type": "word",
+   "value": "dune buggy"
+  },
+  {
+   "type": "word",
+   "value": "dominoes"
+  },
+  {
+   "type": "word",
+   "value": "hibiscus"
+  },
+  {
+   "type": "word",
+   "value": "hatchet"
+  },
+  {
+   "type": "word",
+   "value": "ziggurat"
+  },
+  {
+   "type": "word",
+   "value": "gramophone"
+  },
+  {
+   "type": "word",
+   "value": "dugong"
+  },
+  {
+   "type": "word",
+   "value": "showerhead"
+  },
+  {
+   "type": "word",
+   "value": "beaver"
+  },
+  {
+   "type": "word",
+   "value": "meringue"
+  },
+  {
+   "type": "word",
+   "value": "python snake"
+  },
+  {
+   "type": "word",
+   "value": "toucan"
+  },
+  {
+   "type": "word",
+   "value": "go kart"
+  },
+  {
+   "type": "word",
+   "value": "mortar bowl"
+  },
+  {
+   "type": "word",
+   "value": "bee eater"
+  },
+  {
+   "type": "word",
+   "value": "dhow"
+  },
+  {
+   "type": "word",
+   "value": "moped"
+  },
+  {
+   "type": "word",
+   "value": "tram"
+  },
+  {
+   "type": "word",
+   "value": "stethoscope"
+  },
+  {
+   "type": "word",
+   "value": "moray eel"
+  },
+  {
+   "type": "word",
+   "value": "celeriac"
+  },
+  {
+   "type": "word",
+   "value": "garlic bulb"
+  },
+  {
+   "type": "word",
+   "value": "yuzu"
+  },
+  {
+   "type": "word",
+   "value": "excavator"
+  },
+  {
+   "type": "word",
+   "value": "switchboard"
+  },
+  {
+   "type": "word",
+   "value": "dumpling"
+  },
+  {
+   "type": "word",
+   "value": "baguette"
+  },
+  {
+   "type": "word",
+   "value": "knight helmet"
+  },
+  {
+   "type": "word",
+   "value": "marmoset"
+  },
+  {
+   "type": "word",
+   "value": "zeppelin"
+  },
+  {
+   "type": "word",
+   "value": "rope coil"
+  },
+  {
+   "type": "word",
+   "value": "stretcher"
+  },
+  {
+   "type": "word",
+   "value": "pasta maker"
+  },
+  {
+   "type": "word",
+   "value": "air conditioner"
+  },
+  {
+   "type": "word",
+   "value": "traffic cone"
+  },
+  {
+   "type": "word",
+   "value": "extension ladder"
+  },
+  {
+   "type": "word",
+   "value": "fire extinguisher"
+  },
+  {
+   "type": "word",
+   "value": "recycling bin"
+  },
+  {
+   "type": "word",
+   "value": "solar panel"
+  },
+  {
+   "type": "word",
+   "value": "life jacket"
+  },
+  {
+   "type": "word",
+   "value": "water pump"
+  },
+  {
+   "type": "word",
+   "value": "tripod"
+  },
+  {
+   "type": "word",
+   "value": "generator"
+  },
+  {
+   "type": "word",
+   "value": "wind turbine"
+  },
+  {
+   "type": "word",
+   "value": "router"
+  },
+  {
+   "type": "word",
+   "value": "soldering iron"
+  },
+  {
+   "type": "word",
+   "value": "cabbage"
+  },
+  {
+   "type": "word",
+   "value": "flamingo"
+  },
+  {
+   "type": "action",
+   "value": "run in a park"
+  },
+  {
+   "type": "action",
+   "value": "brush teeth"
+  },
+  {
+   "type": "action",
+   "value": "sit on a chair"
+  },
+  {
+   "type": "phrasal",
+   "value": "look after"
+  },
+  {
+   "type": "phrasal",
+   "value": "wake up"
+  },
+  {
+   "type": "phrasal",
+   "value": "turn off"
+  },
+  {
+   "type": "phrasal",
+   "value": "break down"
+  },
+  {
+   "type": "phrasal",
+   "value": "give back"
+  },
+  {
+   "type": "phrasal",
+   "value": "get up"
+  },
+  {
+   "type": "grammar",
+   "value": "look forward to + ing"
+  },
+  {
+   "type": "grammar",
+   "value": "worth + ing"
+  },
+  {
+   "type": "grammar",
+   "value": "doesn't with he/she/it"
+  },
+  {
+   "type": "grammar",
+   "value": "have seen (not have saw)"
+  },
+  {
+   "type": "grammar",
+   "value": "she has (not she have)"
+  },
+  {
+   "type": "grammar",
+   "value": "present simple he/she/it + s"
+  },
+  {
+   "type": "grammar",
+   "value": "past simple with yesterday / last week"
+  },
+  {
+   "type": "grammar",
+   "value": "a few with countable nouns"
+  },
+  {
+   "type": "grammar",
+   "value": "am/is/are going to"
+  },
+  {
+   "type": "grammar",
+   "value": "discuss about"
+  },
+  {
+   "type": "grammar",
+   "value": "stop saying very"
+  },
+  {
+   "type": "preposition",
+   "value": "preposition on"
+  },
+  {
+   "type": "preposition",
+   "value": "preposition in"
+  },
+  {
+   "type": "preposition",
+   "value": "preposition next to"
+  },
+  {
+   "type": "dialogue",
+   "value": "phone call with a friend"
+  },
+  {
+   "type": "dialogue",
+   "value": "ordering food at a restaurant"
+  },
+  {
+   "type": "dialogue",
+   "value": "asking a stranger for the time"
+  }
  ]
 }
