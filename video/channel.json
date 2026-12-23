@@ -61,7 +61,9 @@
      "value": "make a mistake"
     }
    ],
-   "better": "[\"richer detailed assets; check line durations before link\"]"
+   "better": "[\"richer detailed assets; check line durations before link\"]",
+   "job_id": "0d143981149844eda02e64506d7492e0",
+   "next": "Make vs Do: videos/lingobits-make-do-1 (dev 9714725). Check preview 0d14, fix layout, chatterbox final 60fps, check line durations, analyze_media, link. Junk cleanup done (108)."
   }
  ],
  "used": [
