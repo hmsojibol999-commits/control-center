@@ -4,7 +4,7 @@
  "goal": "Video work gets its own memory in the MCP: channel, style likes, used words/verbs/grammar (never repeated), handoff of a half-made video to the next agent, each video better than the last. Separate from development projects.",
  "status": "active",
  "created": "2026-12-23T05:43:09.082Z",
- "updated": "2026-12-23T07:32:37.697Z",
+ "updated": "2026-12-23T08:01:32.757Z",
  "tasks": [
   {
    "id": 1,
@@ -51,7 +51,8 @@
   "12-23T07:26 auto: render_html job c9ec2e7ae9564fbabec711ccb1e68791 (preview)",
   "12-23T07:27 auto: commit 58b5cb9 to claude-state: video: update style preferences from Sajib's feedback",
   "12-23T07:32 auto: commit 10ce809 to dev: video: phrasal short - fix title overlap, bigger text, character placement",
-  "12-23T07:32 auto: render_html job a80fbab3b3654d0ca11d86d1f82df8c8"
+  "12-23T07:32 auto: render_html job a80fbab3b3654d0ca11d86d1f82df8c8",
+  "12-23T08:01 auto: render_html job 7cfb01cb3b7f4c81b555a11f06f37a14"
  ],
  "notes": [
   "Sajib 12-23: 'start the work, arrange these and add to MCP' = plan approved.",
