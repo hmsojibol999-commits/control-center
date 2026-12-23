@@ -29,9 +29,9 @@
      "value": "pick up"
     }
    ],
-   "next": "Final chatterbox render running. When Sajib says done: check_render, analyze_media (words match script?), link, then done after his feedback.",
+   "next": "Re-render to fix slow 'Run out of' line (was 9.8-12.5s). When Sajib says done: check_render, confirm voice[4] is about 1.5s or less and gap is short, analyze_media, link; done after his OK.",
    "better": "calm single voice, animated picture for each meaning, character only once",
-   "job_id": "a80fbab3b3654d0ca11d86d1f82df8c8"
+   "job_id": "7cfb01cb3b7f4c81b555a11f06f37a14"
   }
  ],
  "used": [
