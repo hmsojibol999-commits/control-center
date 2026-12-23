@@ -78,7 +78,7 @@ say(7, 270, 80, INK, cut(7), cut(8), ['laundry'], C);
 say(8, 270, 100, INK, cut(8), cut(9), ['do'], A);
 say(9, 330, 88, INK, cut(9), DURATION, ['lingobits'], B);
 
-const badge = mk(abs(390, 110, 300, 120, "border-radius:60px;color:#fff;text-align:center;font:800 68px/120px 'Sora',Manrope,sans-serif"));
+const badge = mk(abs(390, 180, 300, 120, "border-radius:60px;color:#fff;text-align:center;font:800 68px/120px 'Sora',Manrope,sans-serif"));
 const boy = mk(abs(320, 1300, 440, 390));
 const timer = FX.canvas(8), party = FX.canvas(9);
 
@@ -111,7 +111,7 @@ function seek(t) {
   }
 
   flames.forEach((f, k) => { f.style.transformOrigin = `${[215, 300, 385][k]}px 156px`; f.style.transform = `scale(${1 + Math.sin(t * 17 + k * 2) * 0.12})`; });
-  q('#pen').setAttribute('transform', `translate(${250 + Math.sin(t * 7) * 40},${488 + Math.sin(t * 14) * 6})`);
+  q('#pen').setAttribute('transform', `translate(${280 + Math.sin(t * 7) * 40},${490 + Math.sin(t * 14) * 5}) scale(.55)`);
   q('#water').setAttribute('stroke-dashoffset', -t * 220);
   q('#sp').setAttribute('transform', `translate(${Math.sin(t * 6) * 45 - 40},${Math.cos(t * 12) * 6})`);
   bubbles.forEach((b, k) => b.setAttribute('transform', `translate(0,${Math.sin(t * 2.4 + k) * 12})`));
