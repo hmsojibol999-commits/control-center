@@ -31,9 +31,9 @@
      "value": "pick up"
     }
    ],
-   "next": "Re-render to fix slow 'Run out of' line (was 9.8-12.5s). When Sajib says done: check_render, confirm voice[4] is about 1.5s or less and gap is short, analyze_media, link; done after his OK.",
+   "next": "Art d3f4881. Check preview d773 frames; after Sajib OK: full chatterbox render, check line durations, analyze_media, link. 7cfb = fixed voice, old art.",
    "better": "calm single voice, animated picture for each meaning, character only once",
-   "job_id": "7cfb01cb3b7f4c81b555a11f06f37a14"
+   "job_id": "d773fcb9321d4a968a13e219a1d55cbd"
   }
  ],
  "used": [
