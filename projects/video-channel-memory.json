@@ -4,32 +4,34 @@
  "goal": "Video work gets its own memory in the MCP: channel, style likes, used words/verbs/grammar (never repeated), handoff of a half-made video to the next agent, each video better than the last. Separate from development projects.",
  "status": "active",
  "created": "2026-12-23T05:43:09.082Z",
- "updated": "2026-12-23T05:45:57.649Z",
+ "updated": "2026-12-23T05:45:59.386Z",
  "tasks": [
   {
    "id": 1,
    "title": "Write rules + tests (src/video-memory-lib.ts)",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 2,
    "title": "Add MCP tool and hooks (cloudflare/)",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": 3,
    "title": "Import already-made words from english_short_video_maker",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": 4,
    "title": "check green, ask Sajib to ship",
-   "status": "todo"
+   "status": "doing"
   }
  ],
- "decisions": [],
- "next": "Write rules + tests (src/video-memory-lib.ts)",
- "last_sha": "3e061f25b2a3bc3eebd55b35673ea9d1e3883fbc",
+ "decisions": [
+  "Tool text budget raised 21200->22000 (why: new video_memory tool could not fit)."
+ ],
+ "next": "Ask Sajib 'ship?'. After ship + connector refresh: call video_memory get, ask channel name, prefer.",
+ "last_sha": "3970df38210da3ebe64721e94d01086c8ab5f4d7",
  "log": [
   "12-23T05:43 auto: commit e8839d4 to dev: video-channel-memory: video_memory tool (channel, style, used items, handoff, im",
   "12-23T05:44 auto: commit 3970df3 to dev: video-channel-memory: tool text budget 22_000 for video_memory",
@@ -41,5 +43,6 @@
   "No word or grammar point twice. Agent learns his style and writes it down.",
   "polishing project still waits for his 'remove?' answer; do not delete it."
  ],
- "plan": "1) One tool video_memory (get, check, start, save, done, prefer). 2) State in claude-state: video/channel.json, never touches projects/_active. 3) Pure rules in src/ with unit tests. 4) project_resume shows one line for an unfinished video; INSTRUCTIONS point video requests to video_memory. 5) check + CI green on dev; ship only after Sajib's yes."
+ "plan": "1) One tool video_memory (get, check, start, save, done, prefer). 2) State in claude-state: video/channel.json, never touches projects/_active. 3) Pure rules in src/ with unit tests. 4) project_resume shows one line for an unfinished video; INSTRUCTIONS point video requests to video_memory. 5) check + CI green on dev; ship only after Sajib's yes.",
+ "report": "video_memory tool on dev (e8839d4, 3970df3): check PASS (typecheck, build, test). Old items imported to claude-state video/channel.json. Not shipped, not tried live. CI on dev head not yet checked. Channel name not set (ask)."
 }
