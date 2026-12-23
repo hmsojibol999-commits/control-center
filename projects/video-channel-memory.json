@@ -4,7 +4,7 @@
  "goal": "Video work gets its own memory in the MCP: channel, style likes, used words/verbs/grammar (never repeated), handoff of a half-made video to the next agent, each video better than the last. Separate from development projects.",
  "status": "active",
  "created": "2026-12-23T05:43:09.082Z",
- "updated": "2026-12-23T05:51:04.106Z",
+ "updated": "2026-12-23T05:51:24.316Z",
  "tasks": [
   {
    "id": 1,
@@ -39,7 +39,8 @@
   "12-23T05:47 auto: ship dev -> main 82e8d54",
   "12-23T05:47 auto: commit 216e0fb to claude-state: video: set channel name (confirmed by Sajib)",
   "12-23T05:49 auto: commit 8d94f63 to claude-state: video: save rotation preference",
-  "12-23T05:51 auto: commit 5feac57 to claude-state: video: save quality-first preference"
+  "12-23T05:51 auto: commit 5feac57 to claude-state: video: save quality-first preference",
+  "12-23T05:51 auto: commit 4f29c99 to claude-state: video: save quality preference"
  ],
  "notes": [
   "Sajib 12-23: 'start the work, arrange these and add to MCP' = plan approved.",
