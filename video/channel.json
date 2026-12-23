@@ -62,8 +62,8 @@
     }
    ],
    "better": "[\"richer detailed assets; check line durations before link\"]",
-   "job_id": "1424900092694382abb0c5c5c5d9f085",
-   "next": "Make vs Do final render (55d90e8). On done: check_render, line durations vs words, analyze_media with script, link; then caption."
+   "job_id": "a416dc9ed16d431885b400c6192fa965",
+   "next": "Make vs Do v2 (dev 0db7594): check preview a416, fix, chatterbox 60fps final (same lines as preview), durations, analyze_media, link+caption."
   }
  ],
  "used": [
