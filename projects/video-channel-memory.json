@@ -4,7 +4,7 @@
  "goal": "Video work gets its own memory in the MCP: channel, style likes, used words/verbs/grammar (never repeated), handoff of a half-made video to the next agent, each video better than the last. Separate from development projects.",
  "status": "active",
  "created": "2026-12-23T05:43:09.082Z",
- "updated": "2026-12-23T05:43:57.673Z",
+ "updated": "2026-12-23T05:44:53.101Z",
  "tasks": [
   {
    "id": 1,
@@ -31,7 +31,8 @@
  "next": "Write rules + tests (src/video-memory-lib.ts)",
  "last_sha": "3e061f25b2a3bc3eebd55b35673ea9d1e3883fbc",
  "log": [
-  "12-23T05:43 auto: commit e8839d4 to dev: video-channel-memory: video_memory tool (channel, style, used items, handoff, im"
+  "12-23T05:43 auto: commit e8839d4 to dev: video-channel-memory: video_memory tool (channel, style, used items, handoff, im",
+  "12-23T05:44 auto: commit 3970df3 to dev: video-channel-memory: tool text budget 22_000 for video_memory"
  ],
  "notes": [
   "Sajib 12-23: 'start the work, arrange these and add to MCP' = plan approved.",
