@@ -4,7 +4,7 @@
  "goal": "Video work gets its own memory in the MCP: channel, style likes, used words/verbs/grammar (never repeated), handoff of a half-made video to the next agent, each video better than the last. Separate from development projects.",
  "status": "active",
  "created": "2026-12-23T05:43:09.082Z",
- "updated": "2026-12-23T11:57:00.770Z",
+ "updated": "2026-12-23T11:57:05.853Z",
  "tasks": [
   {
    "id": 1,
@@ -64,7 +64,8 @@
   "12-23T10:53 auto: render_html job 1424900092694382abb0c5c5c5d9f085",
   "12-23T11:52 auto: commit 0db7594 to dev: video: Make vs Do v2 - mistake hook, two quiz items, shorter ending, pencil fix",
   "12-23T11:52 auto: render_html job a416dc9ed16d431885b400c6192fa965 (preview)",
-  "12-23T11:57 auto: commit d779a2b to dev: video: Make vs Do v2 - badge lower, readable countdown"
+  "12-23T11:57 auto: commit d779a2b to dev: video: Make vs Do v2 - badge lower, readable countdown",
+  "12-23T11:57 auto: render_html job 8bd3d9e9bc85441ab11f9b659cdaa06c"
  ],
  "notes": [
   "Sajib 12-23: 'start the work, arrange these and add to MCP' = plan approved.",
