@@ -34,6 +34,34 @@
    "better": "calm single voice, animated picture for each meaning, character only once",
    "job_id": "2918059cfa32489188e78373024a21ba",
    "improve": "[\"line drag on short lines; flat icons at first\"]"
+  },
+  {
+   "title": "Make vs Do",
+   "date": "2026-12-23",
+   "status": "making",
+   "items": [
+    {
+     "type": "grammar",
+     "value": "make vs do"
+    },
+    {
+     "type": "phrase",
+     "value": "do your homework"
+    },
+    {
+     "type": "phrase",
+     "value": "make a cake"
+    },
+    {
+     "type": "phrase",
+     "value": "do the dishes"
+    },
+    {
+     "type": "phrase",
+     "value": "make a mistake"
+    }
+   ],
+   "better": "[\"richer detailed assets; check line durations before link\"]"
   }
  ],
  "used": [
