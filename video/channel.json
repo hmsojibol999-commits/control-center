@@ -38,7 +38,7 @@
   {
    "title": "Make vs Do",
    "date": "2026-12-23",
-   "status": "making",
+   "status": "done",
    "items": [
     {
      "type": "grammar",
@@ -63,7 +63,7 @@
    ],
    "better": "[\"richer detailed assets; check line durations before link\"]",
    "job_id": "280cb9a18d6045f18d05ccca808998a4",
-   "next": "Sajib prefers Make vs Do v1; only line 7 changed (dev c37c6df). On done: check_render, line 7 duration (about 2-3s, no drag), link."
+   "improve": "countdown number was faint (white on light background); make it dark and readable"
   }
  ],
  "used": [
@@ -542,6 +542,26 @@
   {
    "type": "phrasal",
    "value": "pick up"
+  },
+  {
+   "type": "grammar",
+   "value": "make vs do"
+  },
+  {
+   "type": "phrase",
+   "value": "do your homework"
+  },
+  {
+   "type": "phrase",
+   "value": "make a cake"
+  },
+  {
+   "type": "phrase",
+   "value": "do the dishes"
+  },
+  {
+   "type": "phrase",
+   "value": "make a mistake"
   }
  ]
 }
