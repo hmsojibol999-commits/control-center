@@ -31,7 +31,7 @@
      "value": "pick up"
     }
    ],
-   "next": "Final render (art 9e63c97). When Sajib says done: check_render, line durations vs word count (voice[4] about 1.3s), analyze_media, give link; video done after his OK.",
+   "next": "Phrasal short 1 APPROVED by Sajib 12-23 (job 2918). Now: new video #2, and clean junk (preview/failed renders, temp files); list before deleting, keep approved finals.",
    "better": "calm single voice, animated picture for each meaning, character only once",
    "job_id": "2918059cfa32489188e78373024a21ba"
   }
