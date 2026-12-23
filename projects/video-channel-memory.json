@@ -2,14 +2,14 @@
  "slug": "video-channel-memory",
  "name": "video-channel-memory",
  "goal": "Video work gets its own memory in the MCP: channel, style likes, used words/verbs/grammar (never repeated), handoff of a half-made video to the next agent, each video better than the last. Separate from development projects.",
- "status": "planning",
+ "status": "active",
  "created": "2026-12-23T05:43:09.082Z",
- "updated": "2026-12-23T05:43:09.082Z",
+ "updated": "2026-12-23T05:43:14.110Z",
  "tasks": [
   {
    "id": 1,
    "title": "Write rules + tests (src/video-memory-lib.ts)",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 2,
@@ -28,7 +28,7 @@
   }
  ],
  "decisions": [],
- "next": "Agree the plan with the user, then checkpoint status active",
+ "next": "Write rules + tests (src/video-memory-lib.ts)",
  "last_sha": "3e061f25b2a3bc3eebd55b35673ea9d1e3883fbc",
  "log": [],
  "notes": [
