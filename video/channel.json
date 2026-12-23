@@ -9,29 +9,7 @@
   "wants videos more advanced; each video better than the last",
   "wait for a render at most 90 seconds; longer: give the job id and stop, he says when it is done"
  ],
- "videos": [
-  {
-   "title": "Daily Dialogue: ordering coffee",
-   "date": "2026-12-23",
-   "status": "making",
-   "next": "Final rendered. analyze_media id b1b49160f20a4153bbe1f3d8b52b16fb was at 'second model check': get result, then done with improve after Sajib's feedback.",
-   "items": [
-    {
-     "type": "dialogue",
-     "value": "ordering coffee at a cafe"
-    },
-    {
-     "type": "phrase",
-     "value": "Could I get ... please"
-    },
-    {
-     "type": "phrase",
-     "value": "for here or to go"
-    }
-   ],
-   "job_id": "c2bb6af29dd54bbc9f4ed2642ae145ed"
-  }
- ],
+ "videos": [],
  "used": [
   {
    "type": "word",
