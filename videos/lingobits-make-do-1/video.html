@@ -72,16 +72,17 @@ const q = (s) => document.querySelector(s);
 const flames = document.querySelectorAll('.fl'), bubbles = document.querySelectorAll('.bb');
 
 say(0, 270, 92, INK, 0, cut(1), ['make'], B);
-say(1, 300, 72, INK, cut(1), cut(3), ['make', 'create', 'result'], B);
+say(1, 370, 72, INK, cut(1), cut(3), ['make', 'create', 'result'], B);
 say(2, 1390, 88, INK, cut(2), cut(3), ['made'], B);
-say(3, 300, 72, INK, cut(3), cut(6), ['do', 'task', 'activity'], A);
+say(3, 370, 72, INK, cut(3), cut(6), ['do', 'task', 'activity'], A);
 say(4, 1390, 88, INK, cut(4), cut(5), ['do'], A);
 say(5, 1390, 88, INK, cut(5), cut(6), ['do'], A);
 say(6, 260, 72, INK, cut(6), cut(7), ['laundry', 'decision'], C);
 say(7, 270, 92, INK, cut(7), cut(8), ['do', 'make'], A);
 say(8, 330, 88, INK, cut(8), DURATION, ['lingobits'], B);
 
-const badge = mk(abs(390, 180, 300, 120, "border-radius:60px;color:#fff;text-align:center;font:800 68px/120px 'Sora',Manrope,sans-serif"));
+const badge = mk(abs(390, 240, 300, 100, "border-radius:50px;color:#fff;text-align:center;font:800 60px/100px 'Sora',Manrope,sans-serif"));
+const disc = mk(abs(455, 1395, 170, 170, `border-radius:85px;background:${A}`));
 const boy = mk(abs(320, 1300, 440, 390));
 const timer = FX.canvas(8), party = FX.canvas(9);
 
@@ -127,7 +128,8 @@ function seek(t) {
   boy.style.display = happy ? 'block' : 'none';
   if (happy) FX.character(boy, t, { who: 'boy', at: cut(7), keys: [{ t: cut(7), pose: 'cheer', expr: 'happy', look: 0 }] });
   const from = L[6].end + 0.2;
-  FX.countdown(timer, t, { at: from, dur: L[7].start - from - 0.1, x: 540, y: 1480, r: 95, color: A });
+  disc.style.display = t >= from && t < L[7].start - 0.1 ? 'block' : 'none';
+  FX.countdown(timer, t, { at: from, dur: L[7].start - from - 0.1, x: 540, y: 1480, r: 95, color: B });
   FX.confetti(party, t, { at: L[7].start + 0.3, x: 540, y: 620, count: 90 });
 }
 </script></body></html>
