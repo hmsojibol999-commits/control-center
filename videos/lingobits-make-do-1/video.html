@@ -8,7 +8,7 @@ div{box-sizing:border-box}
 <body><div id="stage"></div>
 <script>
 const L = VOICE;
-const DURATION = L[L.length - 1].end + 0.5;
+const DURATION = L[L.length - 1].end + 1.6;
 const stage = document.getElementById('stage');
 const bg = FX.canvas(1);
 const INK = '#1d2433', A = '#4f46e5', B = '#e8590c', C = '#0f8b8d';
@@ -63,33 +63,29 @@ const test = art(`<rect x="110" y="50" width="380" height="500" rx="24" fill="#f
 /* washing machine */
 const wash = art(`<rect x="110" y="50" width="380" height="500" rx="34" fill="#fff"/><path d="M110 160h380" stroke="#d5d9e8" stroke-width="6"/><rect x="140" y="80" width="110" height="52" rx="10" fill="#e9ebf5"/><rect x="268" y="82" width="90" height="48" rx="8" fill="${INK}"/>${tx2(313, 116, 28, '#7ff0c0', '0:45')}<circle cx="425" cy="106" r="32" fill="#b8c2d4"/><path d="M425 106v-28" stroke="${INK}" stroke-width="8" stroke-linecap="round"/><circle cx="300" cy="355" r="160" fill="#9aa5b8"/><circle cx="300" cy="355" r="128" fill="#cfeefa"/><g id="drum"><path d="M230 300q50-40 90 0l-20 30 10 60q-40 20-70 0l8-60z" fill="${B}"/><path d="M340 340q50 20 40 70l-50 30q-20-30 10-50z" fill="${A}"/><path d="M220 390q40 20 80 60l-30 20q-50-20-50-80z" fill="${C}"/></g><path d="M222 290q30-52 90-56" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round"/><rect x="440" y="325" width="20" height="60" rx="10" fill="${INK}"/><rect x="140" y="550" width="50" height="24" fill="${INK}"/><rect x="410" y="550" width="50" height="24" fill="${INK}"/>`);
 
-/* signpost: choosing = make a decision */
-const board = (y, dir, color, label) => `<path d="${dir > 0 ? `M230 ${y}h200l50 42-50 42H230z` : `M370 ${y}H170l-50 42 50 42h200z`}" fill="${color}" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/>${tx2(300 + dir * 45, y + 56, 40, '#fff', label)}`;
-const sign = art(`<ellipse cx="300" cy="530" rx="210" ry="34" fill="#9ccc65"/><rect x="282" y="130" width="36" height="400" rx="10" fill="#a9713f"/><path d="M292 150v370M308 160v340" stroke="#8a582c" stroke-width="4"/><circle cx="300" cy="120" r="22" fill="#f5b301"/>${board(170, 1, C, 'YES')}${board(290, -1, B, 'NO')}<g fill="#b8c2d4"><ellipse cx="230" cy="525" rx="30" ry="18"/><ellipse cx="370" cy="532" rx="22" ry="14"/></g>${tx2(470, 130, 90, A, '?')}${tx2(130, 130, 70, A, '?')}`);
-
-const arts = [cake, book, sink, test, wash, sign];
+const arts = [cake, book, sink, test, wash];
 const q = (s) => document.querySelector(s);
 const flames = document.querySelectorAll('.fl'), bubbles = document.querySelectorAll('.bb');
 
-say(0, 270, 92, INK, 0, cut(1), ['make'], B);
-say(1, 370, 72, INK, cut(1), cut(3), ['make', 'create', 'result'], B);
+say(0, 270, 92, INK, 0, cut(1), ['make', 'do'], A);
+say(1, 300, 72, INK, cut(1), cut(3), ['make', 'create'], B);
 say(2, 1390, 88, INK, cut(2), cut(3), ['made'], B);
-say(3, 370, 72, INK, cut(3), cut(6), ['do', 'task', 'activity'], A);
+say(3, 300, 72, INK, cut(3), cut(6), ['do', 'task', 'job'], A);
 say(4, 1390, 88, INK, cut(4), cut(5), ['do'], A);
 say(5, 1390, 88, INK, cut(5), cut(6), ['do'], A);
-say(6, 260, 72, INK, cut(6), cut(7), ['laundry', 'decision'], C);
-say(7, 270, 92, INK, cut(7), cut(8), ['do', 'make'], A);
-say(8, 330, 88, INK, cut(8), DURATION, ['lingobits'], B);
+say(6, 270, 80, INK, cut(6), cut(7), ['make', 'mistake'], B);
+say(7, 270, 80, INK, cut(7), cut(8), ['laundry'], C);
+say(8, 270, 100, INK, cut(8), cut(9), ['do'], A);
+say(9, 330, 88, INK, cut(9), DURATION, ['lingobits'], B);
 
-const badge = mk(abs(390, 240, 300, 100, "border-radius:50px;color:#fff;text-align:center;font:800 60px/100px 'Sora',Manrope,sans-serif"));
-const disc = mk(abs(455, 1395, 170, 170, `border-radius:85px;background:${A}`));
+const badge = mk(abs(390, 180, 300, 120, "border-radius:60px;color:#fff;text-align:center;font:800 68px/120px 'Sora',Manrope,sans-serif"));
 const boy = mk(abs(320, 1300, 440, 390));
 const timer = FX.canvas(8), party = FX.canvas(9);
 
-[1, 3, 5, 6].forEach((i) => { sf(cut(i), 'whoosh', 0.14); sf(L[i].start, 'pop', 0.18); });
-sf(L[0].words[3].start, 'swoosh_down', 0.15);
-for (let s = L[6].end + 0.2; s < L[7].start - 0.4; s += 0.9) sf(s, 'tick', 0.18);
-sf(L[7].start + 0.3, 'correct', 0.22); sf(cut(8), 'whoosh', 0.14);
+[1, 3, 6, 7].forEach((i) => { sf(cut(i), 'whoosh', 0.14); sf(L[i].start, 'pop', 0.18); });
+sf(L[5].start, 'swoosh_up', 0.15); sf(L[6].end - 0.6, 'swoosh_down', 0.15);
+for (let s = L[7].end + 0.2; s < L[8].start - 0.4; s += 0.9) sf(s, 'tick', 0.18);
+sf(L[8].start + 0.3, 'correct', 0.22); sf(cut(9), 'whoosh', 0.14);
 
 function place(el, x, y, s, o) { el.style.display = o > 0 ? 'block' : 'none'; el.style.opacity = o; el.style.transform = `translate(${x}px,${y}px) scale(${s})`; }
 
@@ -102,18 +98,16 @@ function seek(t) {
   badge.style.display = tag ? 'block' : 'none';
   if (tag) { badge.textContent = tag[0]; badge.style.background = tag[1]; }
 
-  const group = t >= cut(8);
+  const group = t < cut(1) || t >= cut(9);
   if (group) {
-    sink.style.display = test.style.display = sign.style.display = 'none';
-    [cake, book, wash].forEach((el, k) => { const p = FX.p(t, cut(8) + k * 0.1, 0.4, 'back'); place(el, (k - 1) * 320, 120 + Math.sin(t * 1.6 + k) * 10, 0.44 * p, clamp(p)); });
-  } else if (t >= cut(6)) {
-    const p = FX.p(t, cut(6), 0.5, 'back');
-    arts.forEach((el) => { el.style.display = 'none'; });
-    [wash, sign].forEach((el, k) => place(el, k ? 240 : -240, Math.sin(t * 1.4 + k) * 8, 0.68 * p, clamp(p * 1.5)));
+    const from = t < cut(1) ? 0.1 : cut(9);
+    [cake, book, wash].forEach((el, k) => { const p = FX.p(t, from + k * 0.15, 0.5, 'back'); place(el, (k - 1) * 320, 120 + Math.sin(t * 1.6 + k) * 10, 0.44 * p, clamp(p)); });
+    sink.style.display = test.style.display = 'none';
   } else {
-    const n = t < cut(1) ? 3 : t < cut(3) ? 0 : t < cut(5) ? 1 : 2;
-    const p = FX.p(t, [cut(1), cut(3), cut(5), 0][n], 0.5, 'back');
-    arts.forEach((el, k) => place(el, 0, Math.sin(t * 1.4) * 8, n === 3 ? 1 : 0.8 + 0.2 * p, k === n ? (n === 3 ? 1 : clamp(p * 1.5)) : 0));
+    const n = t < cut(3) ? 0 : t < cut(5) ? 1 : t < cut(6) ? 2 : t < cut(7) ? 3 : 4;
+    const p = FX.p(t, cut([1, 3, 5, 6, 7][n]), 0.5, 'back');
+    const done = t >= cut(8);
+    arts.forEach((el, k) => place(el, 0, done ? -60 : Math.sin(t * 1.4) * 8, 0.8 + 0.2 * p, k === n ? clamp(p * 1.5) : 0));
   }
 
   flames.forEach((f, k) => { f.style.transformOrigin = `${[215, 300, 385][k]}px 156px`; f.style.transform = `scale(${1 + Math.sin(t * 17 + k * 2) * 0.12})`; });
@@ -121,15 +115,14 @@ function seek(t) {
   q('#water').setAttribute('stroke-dashoffset', -t * 220);
   q('#sp').setAttribute('transform', `translate(${Math.sin(t * 6) * 45 - 40},${Math.cos(t * 12) * 6})`);
   bubbles.forEach((b, k) => b.setAttribute('transform', `translate(0,${Math.sin(t * 2.4 + k) * 12})`));
-  q('#bad').style.opacity = FX.p(t, L[0].words[3].start, 0.3, 'out');
+  q('#bad').style.opacity = FX.p(t, L[6].end - 0.6, 0.4, 'out');
   q('#drum').setAttribute('transform', `rotate(${(t * 220) % 360} 300 355)`);
 
-  const happy = t >= cut(7) && t < cut(8);
+  const happy = t >= cut(8) && t < cut(9);
   boy.style.display = happy ? 'block' : 'none';
-  if (happy) FX.character(boy, t, { who: 'boy', at: cut(7), keys: [{ t: cut(7), pose: 'cheer', expr: 'happy', look: 0 }] });
-  const from = L[6].end + 0.2;
-  disc.style.display = t >= from && t < L[7].start - 0.1 ? 'block' : 'none';
-  FX.countdown(timer, t, { at: from, dur: L[7].start - from - 0.1, x: 540, y: 1480, r: 95, color: B });
-  FX.confetti(party, t, { at: L[7].start + 0.3, x: 540, y: 620, count: 90 });
+  if (happy) FX.character(boy, t, { who: 'boy', at: cut(8), keys: [{ t: cut(8), pose: 'cheer', expr: 'happy', look: 0 }] });
+  const from = L[7].end + 0.2;
+  FX.countdown(timer, t, { at: from, dur: L[8].start - from - 0.1, x: 540, y: 1480, r: 95, color: A });
+  FX.confetti(party, t, { at: L[8].start + 0.3, x: 540, y: 620, count: 90 });
 }
 </script></body></html>
