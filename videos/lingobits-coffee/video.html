@@ -37,10 +37,11 @@ const fills = [4, 6, 8];
 /* narrator headlines: only the spoken words, each at its own time */
 const words = [];
 function headline(i, y, size, end, colors) {
-  const box = mk(abs(60, y, 960, 520, `text-align:center;font:800 ${size}px/1.14 'Space Grotesk',sans-serif;color:#fff;text-shadow:0 8px 30px rgba(0,0,0,.65)`));
+  const tx = L[i].text.split(/\s+/);
+  const box = mk(abs(100, y, 880, 520, `text-align:center;font:800 ${size}px/1.14 'Space Grotesk',sans-serif;color:#fff;text-shadow:0 8px 30px rgba(0,0,0,.65)`));
   L[i].words.forEach((w, k) => {
     const s = document.createElement('span');
-    s.textContent = w.text.replace(/^Lingo$/, 'Lingobits').replace(/^bits[.,]?$/, '');
+    s.textContent = (tx[k] || w.text).replace(/^Lingo$/, 'Lingobits').replace(/^bits[.,]?$/, '');
     s.style.cssText = 'display:inline-block;margin:0 .13em;color:' + ((colors && colors[k]) || '#fff');
     if (s.textContent) box.appendChild(s);
     words.push({ el: s, at: w.start });
@@ -60,7 +61,7 @@ heads[1].el.querySelectorAll('span').forEach((s) => { s.style.color = '#ff8787';
 
 /* speech bubbles */
 function bubble(i, side, end, text, extra) {
-  const el = mk(abs(60, 300, 960, 440));
+  const el = mk(abs(100, 300, 880, 440));
   const opts = Object.assign({ at: L[i].start - 0.1, times: L[i].words.map((w) => w.start), side, size: 74, hi: '#c2410c', text: text || L[i].text }, extra || {});
   sf(L[i].start - 0.1, 'pop', 0.25);
   return { el, a: from(i), b: end, opts };

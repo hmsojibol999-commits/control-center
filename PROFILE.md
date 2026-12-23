@@ -34,6 +34,8 @@ Script: by default you write it; a script from him or outside is optional.
 
 ## How we work
 
+- Waiting (Sajib 12-23): wait for a job only if it takes about 1 minute, never more than 90 s. Longer: tell him the job is running and stop; he will say when it is done.
+
 - Big job = project (see RULES.md). Plan first, user agrees, then work.
 - Checkpoint after each good step, including the important points of the chat.
 - Shortcomings: a missing tool or power goes as one short line into GAPS.md (sure future projects). Your own weakness (guessed, forgot, misread, over-did) goes into WEAK_POINTS.md. Do not build either unless asked. The user decides later.
