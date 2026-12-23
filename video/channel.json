@@ -14,7 +14,7 @@
    "title": "Daily Dialogue: ordering coffee",
    "date": "2026-12-23",
    "status": "making",
-   "next": "preview then final render of videos/lingobits-coffee/video.html",
+   "next": "Final render running. When Sajib says done: check_render, analyze_media ear:basic, give link, then video_memory done with improve.",
    "items": [
     {
      "type": "dialogue",
@@ -28,7 +28,8 @@
      "type": "phrase",
      "value": "for here or to go"
     }
-   ]
+   ],
+   "job_id": "c2bb6af29dd54bbc9f4ed2642ae145ed"
   }
  ],
  "used": [
