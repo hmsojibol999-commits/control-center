@@ -31,9 +31,9 @@
      "value": "pick up"
     }
    ],
-   "next": "Art d3f4881. Check preview d773 frames; after Sajib OK: full chatterbox render, check line durations, analyze_media, link. 7cfb = fixed voice, old art.",
+   "next": "Final render (art 9e63c97). When Sajib says done: check_render, line durations vs word count (voice[4] about 1.3s), analyze_media, give link; video done after his OK.",
    "better": "calm single voice, animated picture for each meaning, character only once",
-   "job_id": "d773fcb9321d4a968a13e219a1d55cbd"
+   "job_id": "2918059cfa32489188e78373024a21ba"
   }
  ],
  "used": [
