@@ -14,7 +14,7 @@
    "title": "Daily Dialogue: ordering coffee",
    "date": "2026-12-23",
    "status": "making",
-   "next": "Final render running. When Sajib says done: check_render, analyze_media ear:basic, give link, then video_memory done with improve.",
+   "next": "Final rendered. analyze_media id b1b49160f20a4153bbe1f3d8b52b16fb was at 'second model check': get result, then done with improve after Sajib's feedback.",
    "items": [
     {
      "type": "dialogue",
