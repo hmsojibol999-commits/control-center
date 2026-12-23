@@ -1,0 +1,41 @@
+{
+ "slug": "video-channel-memory",
+ "name": "video-channel-memory",
+ "goal": "Video work gets its own memory in the MCP: channel, style likes, used words/verbs/grammar (never repeated), handoff of a half-made video to the next agent, each video better than the last. Separate from development projects.",
+ "status": "planning",
+ "created": "2026-12-23T05:43:09.082Z",
+ "updated": "2026-12-23T05:43:09.082Z",
+ "tasks": [
+  {
+   "id": 1,
+   "title": "Write rules + tests (src/video-memory-lib.ts)",
+   "status": "todo"
+  },
+  {
+   "id": 2,
+   "title": "Add MCP tool and hooks (cloudflare/)",
+   "status": "todo"
+  },
+  {
+   "id": 3,
+   "title": "Import already-made words from english_short_video_maker",
+   "status": "todo"
+  },
+  {
+   "id": 4,
+   "title": "check green, ask Sajib to ship",
+   "status": "todo"
+  }
+ ],
+ "decisions": [],
+ "next": "Agree the plan with the user, then checkpoint status active",
+ "last_sha": "3e061f25b2a3bc3eebd55b35673ea9d1e3883fbc",
+ "log": [],
+ "notes": [
+  "Sajib 12-23: 'start the work, arrange these and add to MCP' = plan approved.",
+  "Two project kinds: development and video, kept separate; any agent continues where the last one stopped.",
+  "No word or grammar point twice. Agent learns his style and writes it down.",
+  "polishing project still waits for his 'remove?' answer; do not delete it."
+ ],
+ "plan": "1) One tool video_memory (get, check, start, save, done, prefer). 2) State in claude-state: video/channel.json, never touches projects/_active. 3) Pure rules in src/ with unit tests. 4) project_resume shows one line for an unfinished video; INSTRUCTIONS point video requests to video_memory. 5) check + CI green on dev; ship only after Sajib's yes."
+}
