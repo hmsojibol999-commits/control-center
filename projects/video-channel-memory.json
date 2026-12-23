@@ -4,7 +4,7 @@
  "goal": "Video work gets its own memory in the MCP: channel, style likes, used words/verbs/grammar (never repeated), handoff of a half-made video to the next agent, each video better than the last. Separate from development projects.",
  "status": "active",
  "created": "2026-12-23T05:43:09.082Z",
- "updated": "2026-12-23T05:55:56.141Z",
+ "updated": "2026-12-23T05:55:59.264Z",
  "tasks": [
   {
    "id": 1,
@@ -42,7 +42,8 @@
   "12-23T05:51 auto: commit 5feac57 to claude-state: video: save quality-first preference",
   "12-23T05:51 auto: commit 4f29c99 to claude-state: video: save quality preference",
   "12-23T05:53 auto: commit 771989c to claude-state: video: voice = chatterbox (Sajib)",
-  "12-23T05:55 auto: commit 1228927 to dev: video: Daily Dialogue - ordering coffee (Lingobits)"
+  "12-23T05:55 auto: commit 1228927 to dev: video: Daily Dialogue - ordering coffee (Lingobits)",
+  "12-23T05:55 auto: commit 9b18347 to claude-state: video: start Daily Dialogue - ordering coffee"
  ],
  "notes": [
   "Sajib 12-23: 'start the work, arrange these and add to MCP' = plan approved.",
