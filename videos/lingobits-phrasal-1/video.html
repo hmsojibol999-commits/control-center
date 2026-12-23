@@ -54,16 +54,16 @@ say(0, 270, 92, INK, 0, cut(1), ['phrasal', 'verbs'], A);
 const items = [[1, A], [4, B], [7, C]];
 items.forEach(([i, color], n) => {
   const end = cut(i + 3);
-  say(i, 230, 150, color, cut(i), end);
-  say(i + 1, 455, 58, INK, cut(i + 1), end);
-  say(i + 2, 1390, 66, INK, cut(i + 2), end, [['put', 'off'], ['ran', 'out', 'of'], ['pick', 'up']][n], color);
+  say(i, 240, 120, color, cut(i), end);
+  say(i + 1, 440, 68, INK, cut(i + 1), end);
+  say(i + 2, 1380, 76, INK, cut(i + 2), end, [['put', 'off'], ['ran', 'out', 'of'], ['pick', 'up']][n], color);
   sf(cut(i), 'whoosh', 0.14); sf(L[i].start, 'pop', 0.18);
 });
 say(10, 270, 80, INK, cut(10), cut(11), ['delay'], A);
 say(11, 270, 110, INK, cut(11), cut(12), ['put', 'off'], A);
 say(12, 330, 88, INK, cut(12), DURATION, ['lingobits'], B);
 
-const boy = mk(abs(320, 1230, 440, 440));
+const boy = mk(abs(320, 1210, 440, 390));
 const timer = FX.canvas(8), party = FX.canvas(9);
 const dots = [A, B, C].map((c, n) => mk(abs(459 + n * 62, 150, 38, 38, `border-radius:19px;background:${c}`)));
 
