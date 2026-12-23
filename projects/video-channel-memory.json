@@ -4,7 +4,7 @@
  "goal": "Video work gets its own memory in the MCP: channel, style likes, used words/verbs/grammar (never repeated), handoff of a half-made video to the next agent, each video better than the last. Separate from development projects.",
  "status": "active",
  "created": "2026-12-23T05:43:09.082Z",
- "updated": "2026-12-23T07:26:21.117Z",
+ "updated": "2026-12-23T07:27:26.475Z",
  "tasks": [
   {
    "id": 1,
@@ -48,7 +48,8 @@
   "12-23T06:33 auto: commit d29e611 to dev: video: coffee short - safe area + punctuation; PROFILE: job waiting rule (Sajib ",
   "12-23T06:33 auto: render_html job c2bb6af29dd54bbc9f4ed2642ae145ed",
   "12-23T07:26 auto: commit 81be42d to dev: video: Phrasal Verbs - put off, run out of, pick up",
-  "12-23T07:26 auto: render_html job c9ec2e7ae9564fbabec711ccb1e68791 (preview)"
+  "12-23T07:26 auto: render_html job c9ec2e7ae9564fbabec711ccb1e68791 (preview)",
+  "12-23T07:27 auto: commit 58b5cb9 to claude-state: video: update style preferences from Sajib's feedback"
  ],
  "notes": [
   "Sajib 12-23: 'start the work, arrange these and add to MCP' = plan approved.",
