@@ -5,7 +5,8 @@ part must land. resolve() turns that into at = peak_at - lag, so old cues are no
 
 Plan: {identity, music, silence: [[from, to]],
        events: [{event: what is seen, sfx: name, peak_at or at, layer: lead|support|bed, volume, pan, fx}]}
-sfx may be a sound_catalog name: its fallback synth sound plays (catalog files are not fetched yet).
+sfx may be a sound_catalog name: the recording plays (see sound_assets); only a name the renderer
+does not know is replaced by its fallback.
 pan, pan_to (-1..1), fade_in, fade_out (seconds), pitch, reverb and bus go into the cues (see sound_stereo). fx is a note only.
 """
 import numpy as np
@@ -59,8 +60,11 @@ def compile_plan(plan, effect, catalog=(), rate=SR):
         if not isinstance(e, dict) or not str(e.get("event") or "").strip():
             errors.append(f"{tag}: say which visible event it belongs to")
             continue
-        name = fallback.get(e.get("sfx"), e.get("sfx"))
+        name = e.get("sfx")
         sound = effect(name) if isinstance(name, str) and name else None
+        if sound is None and fallback.get(name):  # a catalog the renderer does not know: its synth fallback
+            name = fallback[name]
+            sound = effect(name)
         peak = e.get("peak_at", e.get("at"))
         volume, pan, layer = e.get("volume", 0.3), e.get("pan", 0.0), e.get("layer", "support")
         if sound is None:

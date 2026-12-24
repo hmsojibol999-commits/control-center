@@ -156,6 +156,12 @@ jobs:
           path: ~/.cache/docuvideo
           key: voice-lines-${{ github.run_id }}
           restore-keys: voice-lines-
+      - name: Recorded sounds
+        uses: actions/cache@v5
+        with:
+          path: ~/.cache/docuvideo-sounds
+          key: sounds-${{ hashFiles('scripts/sound_catalog.json') }}
+          restore-keys: sounds-
       - uses: actions/download-artifact@v8
         if: needs.plan.outputs.voice_shards != '[0]'
         with:
@@ -269,6 +275,12 @@ jobs:
         with:
           name: timeline
           path: out
+      - name: Recorded sounds
+        uses: actions/cache@v5
+        with:
+          path: ~/.cache/docuvideo-sounds
+          key: sounds-${{ hashFiles('scripts/sound_catalog.json') }}
+          restore-keys: sounds-
       - uses: actions/download-artifact@v8
         with:
           pattern: chunks-*

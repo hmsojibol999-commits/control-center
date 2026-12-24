@@ -23,6 +23,12 @@ res = p.compile_plan(plan, r.effect, [{"name": "kenney_x", "fallback": "click"}]
 assert res["ok"] and not res["warnings"], res
 assert [c["name"] for c in res["cues"]] == ["click", "impact"]
 
+# a catalog name the renderer can play stays: the recording, not the synth fallback
+known = lambda name: r.effect("click") if name == "rec_x" else r.effect(name)
+res = p.compile_plan({"events": [{"event": "e", "sfx": "rec_x", "at": 1.0}]}, known,
+                     [{"name": "rec_x", "fallback": "pop"}])
+assert [c["name"] for c in res["cues"]] == ["rec_x"], res
+
 bad = p.compile_plan({"events": [{"sfx": "pop", "at": 1}, {"event": "x", "sfx": "nope", "at": 1}]}, r.effect)
 assert not bad["ok"] and len(bad["errors"]) == 2, bad
 
