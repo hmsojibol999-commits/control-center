@@ -41,4 +41,6 @@ assert [r["status"] for r in rows] == ["missing", "unknown sound"], rows
 rows = qa.sync([{"name": "click", "at": 0.9}, {"name": "click", "at": 0.95}], {"": stem(1.0, 1.05)}, effect)
 assert all(r["status"].startswith("unsure") for r in rows), rows
 assert qa.findings(same, {"lufs": -16, "true_peak_dbtp": -2}, 0, [])[0].startswith("ends while still loud")
+assert qa.summary("no-such.mp4", [], "sfx.wav", effect) == ""
+assert qa.summary("no-such.mp4", [{"name": "click", "at": 0.9}], "sfx.wav", effect).startswith("sound sync: could not check")
 print("sound_qa: ok")

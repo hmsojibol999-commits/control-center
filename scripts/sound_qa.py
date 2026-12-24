@@ -130,6 +130,27 @@ def report(path, cues=(), stem=None, effect=None):
             "findings": findings(numbers, loud, clipped, rows)}
 
 
+def summary(mix, cues, stem, effect):
+    """One short line for the render report: the per-effect sync and mix checks. Never raises."""
+    if not cues or not stem:
+        return ""
+    try:
+        result = report(mix, cues, stem, effect)
+        rows = result["sync"]
+        ok = sum(r["status"] == "ok" for r in rows)
+        unsure = sum(r["status"].startswith("unsure") for r in rows)
+        errors = [abs(r["error_ms"]) for r in rows if r["status"] in ("ok", "off")]
+        line = f"sound sync (effect stems): {ok}/{len(rows)} ok, {unsure} unsure"
+        if errors:
+            line += f", worst {max(errors)} ms"
+        found = result["findings"]
+        if found:
+            line += ". Check: " + "; ".join(found[:5]) + (f"; +{len(found) - 5} more" if len(found) > 5 else "")
+        return line
+    except Exception as error:
+        return f"sound sync: could not check ({str(error)[:80]})"
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("mix")
