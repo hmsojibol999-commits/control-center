@@ -4,7 +4,7 @@
  "goal": "Professional, free-to-use Telegram bot that connects clients and developers. No payments, wallet or withdrawal. 12 languages. Hosted on Cloudflare. Separate new repo (proposed: client-dev-bot under hmsojibol999-commits). Sajib connects GitHub to Cloudflare and adds the bot token secret himself.",
  "status": "active",
  "created": "2026-12-23T18:26:10.831Z",
- "updated": "2026-12-24T08:10:22.500Z",
+ "updated": "2026-12-24T08:10:25.798Z",
  "tasks": [
   {
    "id": 1,
@@ -112,9 +112,10 @@
   "Sajib approved UI: few coloured buttons, Settings submenu, bottom keyboard. devbridge-bot dev 895e501, CI green. Not shipped.",
   "Sajib ordered ship of UI + auto-delete previous messages (src/tidy.ts).",
   "Sajib ordered ship twice; shipped main fbd4fe2 with require_ci:false (only failure: Workers preview on dev, no `previews` block; GitHub CI green).",
-  "Polish done on dev 1d241d3 (CI green): guide in 12 langs, language button, tidy keeps last 2 exchanges and cleans after answering, keyboard kept in phone step. Not shipped."
+  "Polish done on dev 1d241d3 (CI green): guide in 12 langs, language button, tidy keeps last 2 exchanges and cleans after answering, keyboard kept in phone step. Not shipped.",
+  "Sajib ordered ship: main 9203ac8 (polish, 1d241d3). Skipped only the Workers preview check; GitHub CI green."
  ],
- "next": "Ask Sajib 'ship?' for 1d241d3 (Workers preview check on dev fails for missing `previews`; needs require_ci:false on his order). Then he tests speed and keyboard in real Telegram.",
+ "next": "Sajib checks main build, then /help in bot; reports speed, keyboard, deletions. Later: add `previews` fix or disable non-production builds; OWNER_ID; 2-account test.",
  "last_sha": "66a85f8620f86b84e10f7f8f619666d9f1011e6b",
  "log": [
   "12-23T18:27 auto: repo_onboard devbridge-bot (app)",
