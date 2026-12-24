@@ -71,6 +71,9 @@ def tail(cue):
 
 def shape(sound, cue, rate):
     """Pitch, then reverb, then fades. A cue with none of them gets the same array back."""
+    if np.ndim(sound) == 2:  # a stereo recording: each side on its own
+        sides = [shape(sound[:, c], cue, rate) for c in (0, 1)]
+        return sound if sides[0] is sound[:, 0] else np.stack(sides, axis=1)
     k, wet = speed(cue), _val(cue, "reverb", 0, 1, 0.0)
     if k != 1:
         sound = np.interp(np.arange(0, len(sound), k), np.arange(len(sound)), sound)
@@ -81,7 +84,15 @@ def shape(sound, cue, rate):
 
 
 def place(sound, cue):
-    """Mono sound -> (n, 2) array, left and right."""
+    """Mono or stereo sound -> (n, 2) array, left and right. Pan balances a stereo recording."""
     start = _val(cue, "pan", -1, 1, 0.0)
     pan = np.linspace(start, _val(cue, "pan_to", -1, 1, start), len(sound))
-    return np.stack([sound * np.minimum(1.0, 1.0 - pan), sound * np.minimum(1.0, 1.0 + pan)], axis=1)
+    left, right = (sound, sound) if np.ndim(sound) == 1 else (sound[:, 0], sound[:, 1])
+    return np.stack([left * np.minimum(1.0, 1.0 - pan), right * np.minimum(1.0, 1.0 + pan)], axis=1)
+
+
+def duck_filter(times, depth=0.55):
+    """ffmpeg filters (each ends with a comma) that dip the music around important hits when nobody speaks."""
+    return "".join(
+        f"volume=eval=frame:volume='1-{depth}*clip(min((t-{t - 0.12:.3f})/0.1,({t + 0.6:.3f}-t)/0.35),0,1)',"
+        for t in times if isinstance(t, (int, float)))

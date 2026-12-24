@@ -1,0 +1,46 @@
+"""Recorded sound loading, stereo handling and ducking (numpy only: no network, no ffmpeg)."""
+import hashlib
+import io
+import os
+import sys
+import tempfile
+
+import numpy as np
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import render_html as r
+import sound_assets as a
+import sound_plan
+import sound_stereo as s
+
+data = b"sound"
+entry = {"name": "x", "file": "x.wav", "source": "https://example.org/x.wav",
+         "sha256": hashlib.sha256(data).hexdigest(), "channels": 1, "fallback": "click"}
+
+with tempfile.TemporaryDirectory() as folder:
+    assert a.fetch(entry, folder, lambda *_, **__: io.BytesIO(data)).read_bytes() == data
+    assert a.fetch(entry, folder, None).read_bytes() == data  # cached: no second download
+    try:
+        a.fetch(dict(entry, sha256="0" * 64), folder, lambda *_, **__: io.BytesIO(data))
+        raise AssertionError("a wrong hash was accepted")
+    except ValueError:
+        pass
+
+stereo = np.zeros((1000, 2))
+stereo[100:200, 0] = 0.2
+ready = a.prepare(stereo)
+assert ready.shape == (900, 2) and abs(np.abs(ready).max() - a.PEAK) < 1e-9
+shaped = s.shape(ready, {"pitch": 2, "fade_in": 0.001}, a.SR)
+assert shaped.ndim == 2 and len(shaped) == 450
+assert s.shape(ready, {}, a.SR) is ready
+assert s.place(ready, {"pan": 1})[:, 0].max() == 0
+assert sound_plan.lag(ready) < 0.02
+
+# a missing file plays the synth fallback and is recorded as a fallback
+a._items = {"x": dict(entry, source="http://example.org/x.wav", sha256="1" * 64)}
+assert np.array_equal(r.effect("x"), r.effect("click"))
+assert a.NOTES["x"].startswith("fallback")
+
+assert s.duck_filter([]) == ""
+assert s.duck_filter([1.0]).count("volume=eval=frame") == 1
+print("sound_assets: ok")

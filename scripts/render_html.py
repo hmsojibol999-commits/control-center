@@ -226,6 +226,15 @@ def write_wav(path, samples):
 
 def effect(name):
     """Synthesize one sound effect. All are soft: slow attacks, no bright hiss, low peak level."""
+    import sound_assets
+    if name in sound_assets.items():  # a recorded sound from the catalog
+        sound = sound_assets.load(name)
+        if sound is not None:
+            return sound
+        entry = sound_assets.items()[name]
+        print(f"WARNING sfx '{name}': synth '{entry['fallback']}' plays instead, {sound_assets.NOTES[name]}", flush=True)
+        return effect(entry["fallback"])
+
     def sine(freq, length, decay):
         t = np.arange(int(length * SR)) / SR
         return np.sin(2 * np.pi * freq * t) * np.exp(-decay * t) * np.minimum(1, t / 0.008)
@@ -297,8 +306,11 @@ def effect(name):
 
 
 def sfx_track(cues, seconds, path):
+    import sound_assets
     import sound_stereo
-    stereo = sound_stereo.wants_stereo(cues[:300])  # any pan: two channels, else mono as before
+    catalog = sound_assets.items()
+    stereo = sound_stereo.wants_stereo(cues[:300]) or any(  # pan or a stereo recording: two channels
+        isinstance(c, dict) and catalog.get(str(c.get("name")), {}).get("channels") == 2 for c in cues[:300])
     silence = np.zeros((int(seconds * SR) + 1, 2) if stereo else int(seconds * SR) + 1)
     stems = {"": silence}  # "" is the plain effects stem; a cue with a bus gets its own
     for bus in sound_stereo.BUSES:  # a stem left by an earlier render must not be mixed in
@@ -451,7 +463,7 @@ def wav_channels(path):
         return handle.getnchannels()
 
 
-def mux(silent, final, total, clips, music, music_volume, effects):
+def mux(silent, final, total, clips, music, music_volume, effects, duck=(), recorded=False):
     """Mix voice, music and effects as separate stems, then set the final loudness.
 
     Voice: join lines, remove rumble, even out the level, set to VOICE_LUFS.
@@ -496,9 +508,12 @@ def mux(silent, final, total, clips, music, music_volume, effects):
     if music:
         path, fmt = music
         cmd += ["-protocol_whitelist", "file", "-stream_loop", "-1", "-f", fmt, "-i", str(path)]
+        import sound_stereo
+        # a recorded bed is already balanced: no low-pass, no dynamic loudness pass
+        shaping = ("highpass=f=35," if recorded else
+                   f"highpass=f=60,lowpass=f=9000,loudnorm=I={MUSIC_LUFS}:TP=-3:LRA=7,")
         graph.append(f"[{index}:a]aresample={SR},atrim=0:{total:.3f},asetpts=PTS-STARTPTS,"
-                     f"highpass=f=60,lowpass=f=9000,loudnorm=I={MUSIC_LUFS}:TP=-3:LRA=7,"
-                     f"volume={music_volume / MUSIC_BASE_VOLUME:.3f},"
+                     f"{shaping}volume={music_volume / MUSIC_BASE_VOLUME:.3f},{sound_stereo.duck_filter(duck)}"
                      f"afade=t=out:st={max(0, total - 1):.3f}:d=1[m]")
         index += 1
         if voices:  # lower the music while someone is speaking
@@ -521,11 +536,14 @@ def mux(silent, final, total, clips, music, music_volume, effects):
             else:
                 parts.append(f"[s{j}]")
         graph.append(f"{''.join(parts)}amix=inputs={len(parts)}:duration=longest:normalize=0,"
-                     "lowpass=f=7500,alimiter=limit=0.35:level=false[fx]")
+                     + ("alimiter=limit=0.9:level=false[fx]" if recorded else
+                        "lowpass=f=7500,alimiter=limit=0.35:level=false[fx]"))
         mix.append("[fx]")
     elif effects:
         cmd += ["-i", str(effects)]
-        graph.append(f"[{index}:a]aresample={SR},lowpass=f=7500,alimiter=limit=0.35:level=false[s]")
+        clean = ("alimiter=limit=0.9:level=false" if recorded else  # keep the hit of real recordings
+                 "lowpass=f=7500,alimiter=limit=0.35:level=false")
+        graph.append(f"[{index}:a]aresample={SR},{clean}[s]")
         index += 1
         if voices:
             graph.append(f"[s][k{key}]sidechaincompress=threshold=0.03:ratio=3:attack=10:release=250[s2]")
@@ -939,7 +957,16 @@ def main():
         music = (path, AUDIO_FORMATS[suffix])
 
     effects = OUT / "sfx.wav" if sfx_track(cues, total, OUT / "sfx.wav") else None
-    mux(silent, OUT / "video.mp4", total, clips, music, spec["music_volume"], effects)
+    import sound_assets
+    duck = [c.get("peak_at", c.get("at")) for c in cues if isinstance(c, dict) and c.get("duck")]
+    recorded = "recorded" in sound_assets.NOTES.values()
+    mux(silent, OUT / "video.mp4", total, clips, music, spec["music_volume"], effects,
+        duck=[] if clips else duck, recorded=recorded)
+    if sound_assets.NOTES:
+        note = "recorded sounds: " + "; ".join(f"{k}={v}" for k, v in sorted(sound_assets.NOTES.items()))
+        with open(OUT / "report.txt", "a", encoding="utf-8") as handle:
+            handle.write("\n" + note)
+        print(note)
     print(f"Done: out/video.mp4 ({total:.2f}s)")
     summary = audio_report(OUT / "video.mp4")
     if summary:

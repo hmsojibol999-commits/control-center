@@ -1,0 +1,82 @@
+"""Recorded sounds named in sound_catalog.json: download once, check sha256, decode, trim.
+
+load(name) gives (n,) or (n, 2) floats at 44100 Hz, or None with the reason in NOTES[name].
+The caller then plays the synth fallback and must say so.
+"""
+import hashlib
+import json
+import os
+import subprocess
+import urllib.request
+from pathlib import Path
+
+import numpy as np
+
+CATALOG = Path(__file__).with_name("sound_catalog.json")
+SR = 44100
+MAX_SECONDS = 6.0
+PEAK = 0.7  # every recording gets this peak, so cue volumes mean the same for all of them
+MAX_BYTES = 25 * 1024 * 1024
+NOTES = {}  # name -> "recorded" or "fallback: reason"
+_items, _sounds = None, {}
+
+
+def items():
+    global _items
+    if _items is None:
+        _items = {a["name"]: a for a in json.loads(CATALOG.read_text(encoding="utf-8"))}
+    return _items
+
+
+def fetch(entry, folder=None, opener=urllib.request.urlopen):
+    folder = Path(folder or os.environ.get("SOUND_CACHE") or Path.home() / ".cache" / "docuvideo-sounds")
+    folder.mkdir(parents=True, exist_ok=True)
+    path = folder / (entry["sha256"] + Path(entry["file"]).suffix)
+    if path.exists() and hashlib.sha256(path.read_bytes()).hexdigest() == entry["sha256"]:
+        return path
+    if not entry["source"].startswith("https://"):
+        raise ValueError("source is not https")
+    request = urllib.request.Request(entry["source"], headers={"User-Agent": "docuvideo"})
+    with opener(request, timeout=30) as response:
+        data = response.read(MAX_BYTES + 1)
+    if len(data) > MAX_BYTES or hashlib.sha256(data).hexdigest() != entry["sha256"]:
+        raise ValueError("sha256 mismatch or file too large")
+    part = path.with_suffix(".part")
+    part.write_bytes(data)
+    os.replace(part, path)
+    return path
+
+
+def decode(path, channels):
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-protocol_whitelist", "file,pipe", "-i", str(path), "-vn",
+                          "-f", "f32le", "-ac", str(channels), "-ar", str(SR), "-"],
+                         capture_output=True, check=True).stdout
+    x = np.frombuffer(raw, np.float32).astype(float)
+    return x.reshape(-1, 2) if channels == 2 else x
+
+
+def prepare(x):
+    """Cut leading silence, cap the length, set the peak, fade the end."""
+    level = np.abs(x) if x.ndim == 1 else np.abs(x).max(axis=1)
+    peak = float(level.max()) if level.size else 0.0
+    if not peak:
+        raise ValueError("silent file")
+    x = x[int(np.argmax(level > peak * 0.01)):]
+    cut = len(x) > int(MAX_SECONDS * SR)
+    x = x[:int(MAX_SECONDS * SR)] * (PEAK / peak)
+    k = max(1, min(len(x), int((0.6 if cut else 0.005) * SR)))
+    ramp = np.linspace(1, 0, k)
+    x[-k:] *= ramp if x.ndim == 1 else ramp[:, None]
+    return x
+
+
+def load(name):
+    if name not in _sounds:
+        entry = items()[name]
+        try:
+            _sounds[name] = prepare(decode(fetch(entry), entry["channels"]))
+            NOTES[name] = "recorded"
+        except Exception as error:
+            _sounds[name] = None
+            NOTES[name] = f"fallback: {str(error)[:120]}"
+    return _sounds[name]

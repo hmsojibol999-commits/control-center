@@ -19,6 +19,8 @@ MAX_AT_ONCE = 3
 
 def lag(sound, rate=SR):
     """Seconds from the start of a sound to its loudest 20 ms."""
+    if np.ndim(sound) == 2:
+        sound = np.abs(sound).max(axis=1)
     win = max(1, int(0.02 * rate))
     env = np.convolve(np.abs(sound), np.ones(win) / win, mode="same")
     return float(np.argmax(env)) / rate
@@ -83,7 +85,7 @@ def compile_plan(plan, effect, catalog=(), rate=SR):
                 warnings.append(f"{tag}: plays during a planned silence")
             rows.append((start, end, layer, tag,
                          {"at": round(start, 3), "name": name, "volume": volume,
-                          **{k: e[k] for k in ("pan", "pan_to", "fade_in", "fade_out", "pitch", "reverb", "bus") if k in e}}))
+                          **{k: e[k] for k in ("pan", "pan_to", "fade_in", "fade_out", "pitch", "reverb", "bus", "duck") if k in e}}))
     rows.sort(key=lambda r: r[0])
     for start, _, layer, tag, _cue in rows:
         live = [r for r in rows if r[0] <= start < r[1]]
