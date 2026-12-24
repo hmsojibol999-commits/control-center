@@ -37,7 +37,7 @@ const styleName = z.string().refine((v) => {
 const SPEAKER_SET: ReadonlySet<string> = new Set(["man", "woman", "boy", "girl", "old_man", "old_woman"]);
 const speakerName = z.string().refine((v) => SPEAKER_SET.has(v), { message: "Unknown speaker. Use: man woman boy girl old_man old_woman" });
 
-// sfx items use passthrough to keep pan, pan_to, fade_in, fade_out (checked in scripts/sound_stereo.py).
+// sfx items use passthrough to keep pan, pan_to, fade_in, fade_out, pitch, reverb (checked in scripts/sound_stereo.py).
 export const HtmlSpecShape = {
   html: z.string().min(1).describe("Complete self-contained HTML. Must define DURATION (seconds) and seek(t)."),
   voiceover: z.array(z.object({

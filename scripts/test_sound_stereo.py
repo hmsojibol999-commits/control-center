@@ -48,6 +48,14 @@ cue = sp.compile_plan(plan, r.effect)["cues"][0]
 assert cue["pan"] == -0.5 and cue["pan_to"] == 0.5 and cue["fade_out"] == 0.1
 assert not sp.compile_plan({"events": [dict(plan["events"][0], pan_to=2)]}, r.effect)["ok"]
 
+x = np.sin(np.arange(1000) * 0.05)
+assert st.shape(x, {}, r.SR) is x
+assert len(st.shape(x, {"pitch": 2}, r.SR)) == 500 and len(st.shape(x, {"pitch": 0.5}, r.SR)) == 2000
+assert len(st.shape(x, {"reverb": 0.3}, r.SR)) == 1000 + int(st.REVERB_SECONDS * r.SR)
+low = sp.resolve([{"peak_at": 3.0, "name": "swell", "pitch": 0.5}], r.effect)[0]["at"]
+plain = sp.resolve([{"peak_at": 3.0, "name": "swell"}], r.effect)[0]["at"]
+assert abs((3.0 - low) - 2 * (3.0 - plain)) < 0.01
+
 if shutil.which("ffmpeg"):  # a mono stem keeps its level on both sides
     with tempfile.TemporaryDirectory() as tmp:
         src, out = os.path.join(tmp, "m.wav"), os.path.join(tmp, "s.wav")

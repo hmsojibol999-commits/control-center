@@ -323,7 +323,7 @@ def sfx_track(cues, seconds, path):
                     pass
             continue
         i = int(at * SR)
-        seg = sound_stereo.fade(sound, cue, SR)
+        seg = sound_stereo.shape(sound, cue, SR)
         if stereo:
             seg = sound_stereo.place(seg, cue)
         seg = seg[: len(mix) - i]

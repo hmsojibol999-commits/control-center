@@ -2,6 +2,7 @@
 
 A cue opts in with pan (-1 left .. 1 right) or pan_to (moves from pan to pan_to while it plays).
 Without them the sfx stem and the final mix stay as before. fade_in and fade_out are in seconds.
+pitch (0.5..2) plays the sound faster or slower; reverb (0..1) is the wet share of a short tail.
 Balance law: the centre is unity on both sides, so a centred cue sounds as it did in mono.
 """
 import numpy as np
@@ -34,6 +35,29 @@ def fade(sound, cue, rate):
         k = min(len(out), max(1, int(fade_out * rate)))
         out[-k:] *= np.linspace(1, 0, k)
     return out
+
+
+REVERB_SECONDS = 0.6
+
+
+def speed(cue):
+    return _val(cue, "pitch", 0.5, 2, 1.0)
+
+
+def tail(cue):
+    """Extra seconds the reverb adds after the sound."""
+    return REVERB_SECONDS if _val(cue, "reverb", 0, 1, 0.0) else 0.0
+
+
+def shape(sound, cue, rate):
+    """Pitch, then reverb, then fades. A cue with none of them gets the same array back."""
+    k, wet = speed(cue), _val(cue, "reverb", 0, 1, 0.0)
+    if k != 1:
+        sound = np.interp(np.arange(0, len(sound), k), np.arange(len(sound)), sound)
+    if wet:
+        import sound_presets
+        sound = sound_presets.reverb(sound, wet, REVERB_SECONDS)
+    return fade(sound, cue, rate)
 
 
 def place(sound, cue):

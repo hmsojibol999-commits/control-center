@@ -6,9 +6,11 @@ part must land. resolve() turns that into at = peak_at - lag, so old cues are no
 Plan: {identity, music, silence: [[from, to]],
        events: [{event: what is seen, sfx: name, peak_at or at, layer: lead|support|bed, volume, pan, fx}]}
 sfx may be a sound_catalog name: its fallback synth sound plays (catalog files are not fetched yet).
-pan, pan_to (-1..1), fade_in and fade_out (seconds) go into the cues (see sound_stereo). fx is a note only.
+pan, pan_to (-1..1), fade_in, fade_out (seconds), pitch and reverb go into the cues (see sound_stereo). fx is a note only.
 """
 import numpy as np
+
+import sound_stereo
 
 SR = 44100
 LAYERS = ("lead", "support", "bed")
@@ -37,7 +39,8 @@ def resolve(cues, effect, rate=SR):
         if name not in lags:
             sound = effect(name)
             lags[name] = 0.0 if sound is None else lag(sound, rate)
-        out.append(dict(cue, at=round(max(0.0, cue["peak_at"] - lags[name]), 3)))
+        late = lags[name] / sound_stereo.speed(cue)
+        out.append(dict(cue, at=round(max(0.0, cue["peak_at"] - late), 3)))
     return out
 
 
@@ -65,18 +68,20 @@ def compile_plan(plan, effect, catalog=(), rate=SR):
         elif not _num(volume) or not 0 <= volume <= 1 or not _num(pan) or not -1 <= pan <= 1 or layer not in LAYERS:
             errors.append(f"{tag}: volume 0..1, pan -1..1, layer {'/'.join(LAYERS)}")
         elif any(k in e and not (_num(e[k]) and low <= e[k] <= high)
-                 for k, low, high in (("pan_to", -1, 1), ("fade_in", 0, 10), ("fade_out", 0, 10))):
-            errors.append(f"{tag}: pan_to -1..1, fade_in and fade_out 0..10 s")
+                 for k, low, high in (("pan_to", -1, 1), ("fade_in", 0, 10), ("fade_out", 0, 10),
+                                      ("pitch", 0.5, 2), ("reverb", 0, 1))):
+            errors.append(f"{tag}: pan_to -1..1, fades 0..10 s, pitch 0.5..2, reverb 0..1")
         else:
-            late = lag(sound, rate) if "peak_at" in e else 0.0
+            late = lag(sound, rate) / sound_stereo.speed(e) if "peak_at" in e else 0.0
             start = max(0.0, peak - late)
             if peak < late:
                 warnings.append(f"{tag}: too close to 0 s, the peak lands {late - peak:.2f}s late")
-            if any(start < b and start + len(sound) / rate > a for a, b in silence):
+            end = start + len(sound) / rate / sound_stereo.speed(e) + sound_stereo.tail(e)
+            if any(start < b and end > a for a, b in silence):
                 warnings.append(f"{tag}: plays during a planned silence")
-            rows.append((start, start + len(sound) / rate, layer, tag,
+            rows.append((start, end, layer, tag,
                          {"at": round(start, 3), "name": name, "volume": volume,
-                          **{k: e[k] for k in ("pan", "pan_to", "fade_in", "fade_out") if k in e}}))
+                          **{k: e[k] for k in ("pan", "pan_to", "fade_in", "fade_out", "pitch", "reverb") if k in e}}))
     rows.sort(key=lambda r: r[0])
     for start, _, layer, tag, _cue in rows:
         live = [r for r in rows if r[0] <= start < r[1]]

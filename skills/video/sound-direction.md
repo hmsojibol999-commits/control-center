@@ -15,6 +15,6 @@ MUSIC: one track per video: happy sad tense epic calm funny romantic, default, n
 CUE MAP before building, one row per moment: time, event, sfx, volume. One-shots 0.15-0.4, ambience 0.08-0.2 repeated about every 2.6 s, at most 3 sounds at once, short silence before a big hit.
 JOBS: transition = whoosh or slide; word or icon lands = pop; wrong = wrong or strike; right = correct or ding; build-up = riser then impact; feeling = sigh, gasp, sad_sting, heartbeat.
 TIMING: time cues from VOICE words. A sound peaks after its start (whoosh peaks 0.18 s in). In window.SFX give {peak_at, name, volume} = the moment it must be loudest; old {at} cues work as before. The render_html sfx list still needs at, so start it that much early there.
-SOUND DESIGN PLAN, before the cues: identity; music; silence [[from, to]]; events, each with what is seen, sfx, peak_at or at, layer lead|support|bed, volume 0..1, pan -1..1, fx. pan, pan_to, fade_in, fade_out (s) also work on cues; fx is a note only.
+SOUND DESIGN PLAN, before the cues: identity; music; silence [[from, to]]; events, each with what is seen, sfx, peak_at or at, layer lead|support|bed, volume 0..1, pan -1..1, fx. pan, pan_to, fade_in, fade_out (s), pitch 0.5..2, reverb 0..1 also work on cues; fx is a note only.
 Sound names: list_toolbox. Unknown names are skipped and listed in the render report.
 Not verified: the mix by ear.
