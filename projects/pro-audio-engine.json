@@ -4,7 +4,7 @@
  "goal": "Upgrade control-center's existing audio subsystem into a professional event-driven sound engine (recorded asset catalog, sound director plan, peak-aligned events, stereo multibus mix, sound sync QA, VELA A/B/C). Zero budget, no rebuild.",
  "status": "active",
  "created": "2026-12-24T17:14:41.506Z",
- "updated": "2026-12-24T19:43:52.923Z",
+ "updated": "2026-12-24T19:46:24.087Z",
  "tasks": [
   {
    "id": 1,
@@ -54,7 +54,7 @@
   {
    "id": 10,
    "title": "S9 recorded music beds, event ducking without voice, keep stereo, preset in all render paths",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 11,
@@ -81,7 +81,6 @@
  "next": "Code only, no renders: S9 recorded music beds (read AUDIO_SECOND_PASS.md sec 5), stop music low-pass for recorded beds, priority ducking (sec 6), QA per bus (sec 9), tests (sec 10), docs (sec 11). Last: one combined video test.",
  "last_sha": "1b4e3f24c80cfa8010b016e15577b98351037fa9",
  "log": [
-  "12-24T18:28 S4 buses: editing scripts/sound_stereo.py, render_html.py, sound_plan.py, test_sound_stereo.py, skills.ts (dev)",
   "12-24T18:29 auto: commit c86965c to dev: S4: opt-in effect buses (atmosphere, foley, ui, impacts) with per-bus ducking un",
   "12-24T18:29 auto: run_command 7e2c1d6e: set -e",
   "12-24T18:30 auto: commit 9708179 to dev: S4 test: import Path directly",
@@ -120,7 +119,8 @@
   "12-24T19:39 Sound test HTML committed 7902219. PREVIEW job ecc43ae52eae4231ae13aca93e5917ec (engine_ref dev, music none) running.",
   "12-24T19:42 auto: commit 1b4e3f2 to dev: S8: sound plans keep recorded catalog names; cache sound downloads between rende",
   "12-24T19:42 auto: run_command 8982196b: set -e",
-  "12-24T19:43 1b4e3f2: compile_plan keeps catalog names + sound download cache in both render workflows; 4 tests + yaml pass (job 8982196b4f544075b8255619b6621fea). Cache not exercised by a real render yet."
+  "12-24T19:43 1b4e3f2: compile_plan keeps catalog names + sound download cache in both render workflows; 4 tests + yaml pass (job 8982196b4f544075b8255619b6621fea). Cache not exercised by a real render yet.",
+  "12-24T19:46 S9 start: scripts/recorded_music.py (beds from verified instrument recordings), mux keeps them clean, window.MUSIC, priority ducking. Unit tests only, no render."
  ],
  "notes": [
   "12-24 23:14 Sajib confirmed: the attached prompt is the real one (the other message was GPT's opinion). Start authorised.",
