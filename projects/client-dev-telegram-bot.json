@@ -4,7 +4,7 @@
  "goal": "Professional, free-to-use Telegram bot that connects clients and developers. No payments, wallet or withdrawal. 12 languages. Hosted on Cloudflare. Separate new repo (proposed: client-dev-bot under hmsojibol999-commits). Sajib connects GitHub to Cloudflare and adds the bot token secret himself.",
  "status": "active",
  "created": "2026-12-23T18:26:10.831Z",
- "updated": "2026-12-24T04:20:07.144Z",
+ "updated": "2026-12-24T04:20:10.384Z",
  "tasks": [
   {
    "id": 1,
@@ -100,7 +100,7 @@
   "Hourly cron with small batches (free plan). Rating: recent double weight, shown after both rate or 7 days. Inactive 60d asked, +14d hidden.",
   "Admin panel is English, commands for settings (no categories exist, only skills). OWNER_ID secret = Sajib's Telegram id (bot /id). Verification review goes into admin in task 12."
  ],
- "next": "Check CI of 9a75776. T15 remaining: hi,pt,tr, then ru,uk,uz, then fa,ar (RTL check). Then T16 security review, T17 guide (README exists). Don't ship without Sajib.",
+ "next": "Check CI of f4708ee. T15 remaining: ru,uk,uz, then fa,ar (RTL check). Then T16 security review, T17 guide (README exists). Don't ship without Sajib.",
  "last_sha": "66a85f8620f86b84e10f7f8f619666d9f1011e6b",
  "log": [
   "12-23T18:27 auto: repo_onboard devbridge-bot (app)",
@@ -131,7 +131,8 @@
   "Wants a top professional bot; all 12 languages switch every text",
   "Open: bot name; final language list; phone verification mandatory for requests? (suggest yes)",
   "Sajib 12-24: update checkpoint/progress automatically at each step; never ask him about it (limit can end anytime).",
-  "T15: es, id done (9a75776, CI queued at 04:14, verify first). en,bn,es,id = 4/12. Native review not done."
+  "T15: es, id done (9a75776, CI queued at 04:14, verify first). en,bn,es,id = 4/12. Native review not done.",
+  "T15: hi,pt,tr done (f4708ee, CI not yet verified). 7/12 langs: en,bn,hi,es,pt,id,tr. es/id CI green (9a75776)."
  ],
  "plan": "WHAT: Telegram bot where clients and developers make profiles and find each other. One account may hold a developer profile, a client profile, or both (user's choice), switchable any time. No money features.\n\nSTACK: TypeScript, Cloudflare Workers, grammY webhook, D1 (data), KV (cache/settings), Queues + Cron (notifications, expiry). Tokens only as Cloudflare secrets, never in code.\n\nFLOW: /start > language > rules/privacy consent > role > step-by-step profile > preview > publish. Menu: My profile (view, edit, hide, delete), Search (developers / projects with filters), Requests, Saved, Settings (language, notifications, delete data), Help/Report.\n\nFEATURES: resumable forms, profile completeness; client can post many projects (open, in progress, done, expired); match score (skills, language, activity, rating); match notifications (opt-out); contact request, contacts shown only after both agree; daily limits.\n\nTRUST: separate badges: phone (Telegram contact share), GitHub OAuth, website code, work sample (admin review). Rate limit, duplicate/bad link detection, report, block, suspend, appeal, inactive profiles asked then hidden. Never claim 100% guarantee.\n\nRATING: only after both confirm the work happened; separate developer and client ratings; published when both rate or after 7 days; weighted average + count.\n\nLANGUAGES (12, proposed): en, bn, hi, ru, uk, uz, fa, ar, id, tr, es, pt. Every bot text from locale files; test fails on a missing key; categories/skills stored as IDs; user-written text stays as written; check RTL (fa, ar). Native review of translations advisable.\n\nADMIN (in Telegram): owner + moderator roles; edit categories, skills, texts, limits, feature flags without code; reports, verification review, block, broadcast, stats, audit log. Bugs and new features still need code.\n\nDB: users, developer_profiles, client_profiles, projects, skills, user_skills, project_skills, contact_requests, ratings, verifications, reports, blocks, saved, settings, sessions, audit_logs.\n\nSECURITY: webhook secret check, input validation, parameterized queries, idempotent updates, minimum data, user can delete own data, error logs, backups, tests.\n\nCOST: free for users; Cloudflare free plan has daily limits, check current limits before launch.\n\nDELIVERY: README with Bangla setup steps (connect GitHub, secrets, D1/KV/Queues, webhook). Work on dev; ship to main only after Sajib's yes. Not verified: gh_*/repo tools on another repo; test in the first step."
 }
