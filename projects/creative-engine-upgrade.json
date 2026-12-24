@@ -4,7 +4,7 @@
  "goal": "Make Sonnet (free) turn a short brief into a premium video: visual direction, real 3D, motion, art styles, visual QA. Repo control-center, branch dev. No rewrite, no duplicate tools/skills.",
  "status": "active",
  "created": "2026-12-24T12:25:37.036Z",
- "updated": "2026-12-24T15:18:15.972Z",
+ "updated": "2026-12-24T15:28:28.153Z",
  "tasks": [
   {
    "id": 1,
@@ -39,10 +39,11 @@
  ],
  "decisions": [
   "User's 'Start the project' + prompt authorise implementation. three 0.160.0 UMD (last with three.min.js, no build step).",
-  "Sajib 12-24: references teach technique only. Modes ORIGINAL (default) / INSPIRED / RECREATE (only when asked); each project gets its own identity; stage3d defaults neutral. This upgrade uses references as INSPIRED benchmark."
+  "Sajib 12-24: references teach technique only. Modes ORIGINAL (default) / INSPIRED / RECREATE (only when asked); each project gets its own identity; stage3d defaults neutral. This upgrade uses references as INSPIRED benchmark.",
+  "Sound Director rule (Sajib): every sfx needs a visual event and exact timing; if it adds nothing, leave it out. Applies to M6 and every video."
  ],
  "next": "check_render 7597e9092b214bd997b4ec6383eabebb (final ad, new sfx + calm music), then analyze_media; rim light on black hero if Sajib wants one more pass; then skill doc for FX.stage3d + FX.medium.",
- "last_sha": "a736d0dbbb8a15247c8015517245f381c4e78765",
+ "last_sha": "353d6c3c8b40f7b97e0bc014f96f4bbb86fe9920",
  "log": [
   "12-24T12:27 auto: commit 55e1c97 to dev: creative engine M1: FX.stage3d (three 0.160.0), WebGL flags in render, VELA ad, ",
   "12-24T12:27 auto: run_command ce2e61f9: set -e",
@@ -72,7 +73,8 @@
   "Sajib 12-24 uploaded the master prompt and said 'Start the project': implementation authorised.",
   "Upload 1 = premium product ad reference (43.7 s). Upload 2 is a 5 s phone camera clip, not the art-style reference: ask him to resend.",
   "Sajib 12-24 (chat): resent master prompt + creative-freedom addition (already in b70b590); mentioned sound/work delay (wording unclear: confirm if he meant late sound).",
-  "Sajib 12-24: sound work was postponed earlier so it could get MORE importance. Treat sound design as a high-priority milestone, not a finishing touch."
+  "Sajib 12-24: sound work was postponed earlier so it could get MORE importance. Treat sound design as a high-priority milestone, not a finishing touch.",
+  "Sajib 12-24 STRICT: sound must be the best; act as Sound Director. Voice = Chatterbox (not ours to build). Our work: all SFX (transitions, whoosh etc.), perfect timing, no extra or cluttered sound that spoils the video."
  ],
  "plan": "Audit (12-24): many video skills exist (director, motion-design, motion-styles, reference-breakdown, video-qa): upgrade them, do not add copies. FX.d3 is light; no three.js in libs; render_html.py launches Chromium without WebGL flags (screenshot.py has them). render-html.yml installs docker/render/libs/package.json from the engine ref, so engine_ref=dev can test new libs.\nM1: three 0.160.0 (MIT, UMD) in libs + WebGL flags + FX.stage3d (PBR, studio env, shadows, seek-pure camera) + test; benchmark on runner.\nM2: acceptance ad 8-10 s, original product; preview, inspect, fix, render.\nM3: Visual Director: tighten existing director/motion-design skill; reference-breakdown output = compact brief.\nM4: art styles (pixel, paper cutout, blueprint first).\nM5: visual QA contact-sheet checklist in video-qa.",
  "report": "Ad preview 7bcf3c6a viewed: composition/text OK, no cut text; weakness: black hero low contrast on dark bg. Final render 7597e909 queued with sfx swell 0, pops 3.1/3.35/5.6, whoosh 4.45, impact 7.25, music calm: NOT yet verified. Medium sheet OK (3/9 styles). M3, M5, M6 open. Not shipped."
