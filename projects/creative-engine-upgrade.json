@@ -4,7 +4,7 @@
  "goal": "Make Sonnet (free) turn a short brief into a premium video: visual direction, real 3D, motion, art styles, visual QA. Repo control-center, branch dev. No rewrite, no duplicate tools/skills.",
  "status": "active",
  "created": "2026-12-24T12:25:37.036Z",
- "updated": "2026-12-24T16:57:16.463Z",
+ "updated": "2026-12-24T17:12:58.988Z",
  "tasks": [
   {
    "id": 1,
@@ -43,7 +43,7 @@
   "Sound Director rule (Sajib): every sfx needs a visual event and exact timing; if it adds nothing, leave it out. Applies to M6 and every video.",
   "Sajib 12-24: finish all, render last, then move to main (ship authorised)."
  ],
- "next": "Sajib listens to the video. His agent will give a new sound project; do not start before that.",
+ "next": "Wait for the final audio-upgrade prompt, then project_start and begin with main-branch audit.",
  "last_sha": "f4546349f0600750ed357dbffbc5746996df8153",
  "log": [
   "12-24T12:27 auto: commit 55e1c97 to dev: creative engine M1: FX.stage3d (three 0.160.0), WebGL flags in render, VELA ad, ",
@@ -85,7 +85,8 @@
   "Sajib 12-24: sound work was postponed earlier so it could get MORE importance. Treat sound design as a high-priority milestone, not a finishing touch.",
   "Sajib 12-24 STRICT: sound must be the best; act as Sound Director. Voice = Chatterbox (not ours to build). Our work: all SFX (transitions, whoosh etc.), perfect timing, no extra or cluttered sound that spoils the video.",
   "12-24 22:17 (Dhaka) Sajib: after render 754985e6, analyze video, then move all code to main (ship). After that his agent gives a new sound project; do not start it before.",
-  "12-24 22:57 Sajib: waiting for his agent's opinion + prompt (engine update, sound). On receipt START immediately (this is his go-ahead), project_start, checkpoint per chunk so a new session can continue."
+  "12-24 22:57 Sajib: waiting for his agent's opinion + prompt (engine update, sound). On receipt START immediately (this is his go-ahead), project_start, checkpoint per chunk so a new session can continue.",
+  "12-24 23:12: audio-upgrade prompt just sent is a DRAFT: do NOT start it. main verified to hold all dev code (ahead 0). Wait for Sajib's updated final prompt after his agent audits main; this replaces 'start on receipt' for the draft."
  ],
  "plan": "Audit (12-24): many video skills exist (director, motion-design, motion-styles, reference-breakdown, video-qa): upgrade them, do not add copies. FX.d3 is light; no three.js in libs; render_html.py launches Chromium without WebGL flags (screenshot.py has them). render-html.yml installs docker/render/libs/package.json from the engine ref, so engine_ref=dev can test new libs.\nM1: three 0.160.0 (MIT, UMD) in libs + WebGL flags + FX.stage3d (PBR, studio env, shadows, seek-pure camera) + test; benchmark on runner.\nM2: acceptance ad 8-10 s, original product; preview, inspect, fix, render.\nM3: Visual Director: tighten existing director/motion-design skill; reference-breakdown output = compact brief.\nM4: art styles (pixel, paper cutout, blueprint first).\nM5: visual QA contact-sheet checklist in video-qa.",
  "report": "Done: render 754985e6 analyzed; main merged into dev (1995cc7), check PASS, shipped dev->main (89de393). Measured: 9.2s 1080p60, -16.2 LUFS, peak -1.5 dBTP, mono; rim light visible. Swell peak 1.90s matches picture change at 1.9s (report's 'lag' counts from sfx start). Not verified: Cloudflare deploy live, sound by human ear. Left: M3, M5, M4 (3/9 styles), M6 and acceptance by Sajib."
