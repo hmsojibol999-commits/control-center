@@ -5,7 +5,7 @@ Use when: Judging a preview or finished video: frame checklist and how far to tr
 VIDEO QA. Look: contact-sheet frames not alike; motion strip without overlap, clipped text or jumps; headline 64 px or more on 1080 wide, 2 lines at most; 80 px safe margin; captions lower third.
 Design: one focal point; subject stands out from the background at thumbnail size; small text readable on a phone; max 2 polish passes unless a real defect remains.
 Sfx: loudest point on the visual event (at = event - peak lag).
-Rules: every visible word is spoken at that moment; every motion has FX.sfx at its start; all timing from VOICE words.
+Rules: every visible word is spoken at that moment; every sfx has a visible event (not every motion needs one); all timing from VOICE words.
 Emotion: peak line has voice, face, look, music, camera from one tag; at most one peak per 10 s; music about 0.2; slow-mo moves scene time only. analyze_media cannot judge feeling: look at frames.
 Sound (full 32-char job_id): script match, loudness (seen -15 to -16 LUFS, peak -1.6 to -2.4 dB), speed, pauses, faults. Static text video = 'picture does not change' (expected).
 Trust: words over music or noise are UNSURE; music and laughter detection weak. Say unsure when unsure.
