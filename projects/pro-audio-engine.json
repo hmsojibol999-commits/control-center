@@ -4,7 +4,7 @@
  "goal": "Upgrade control-center's existing audio subsystem into a professional event-driven sound engine (recorded asset catalog, sound director plan, peak-aligned events, stereo multibus mix, sound sync QA, VELA A/B/C). Zero budget, no rebuild.",
  "status": "active",
  "created": "2026-12-24T17:14:41.506Z",
- "updated": "2026-12-24T19:13:34.401Z",
+ "updated": "2026-12-24T19:13:58.534Z",
  "tasks": [
   {
    "id": 1,
@@ -73,7 +73,6 @@
  "next": "S8: read AUDIO_SECOND_PASS.md + sound_catalog.json/.py + SOUND_LICENSES.md; find CC0 sources, pin URL+sha256, make sfx_track play them. TRAP: unverified licence, silent synth fallback. TEST: scripts/test_sound_assets.py",
  "last_sha": "484d7ec565ca05841e1cbe795886c74502e965e8",
  "log": [
-  "12-24T17:38 auto: run_command 11cb9fba: set -e",
   "12-24T17:49 auto: run_command 89fdee81: set -e",
   "12-24T17:50 auto: run_command 4f9f010c: python - <<'E'",
   "12-24T17:51 auto: commit cd8c15f to dev: S2: sound licence notes (checked 12-24); CC0-only catalog, Sonniss left out",
@@ -112,7 +111,8 @@
   "12-24T18:41 auto: run_command 30b8e63d: set -e",
   "12-24T18:42 S6 render running: run_command job 30b8e63d4d784d5484af883f00e567c4 (63d3fb4). Read it with command_result.",
   "12-24T19:13 auto: commit 484d7ec to dev: docs: audio second pass spec (Sajib, 12-25) from external audit",
-  "12-24T19:13 auto: run_command 5debcf61: B=Barty-Bart/motion-graphics; S=$(gh api repos/$B/commits/main --jq .sha); echo BARTY $S"
+  "12-24T19:13 auto: run_command 5debcf61: B=Barty-Bart/motion-graphics; S=$(gh api repos/$B/commits/main --jq .sha); echo BARTY $S",
+  "12-24T19:13 auto: run_command c9343b8c: V=sgossner/VCSL; C=$(gh api repos/$V/commits/$(gh api repos/$V --jq .default_branch) --jq .sha)"
  ],
  "notes": [
   "12-24 23:14 Sajib confirmed: the attached prompt is the real one (the other message was GPT's opinion). Start authorised.",
