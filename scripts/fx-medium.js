@@ -1,7 +1,7 @@
 /* FX.medium: draw the SAME polygon scene in different real media (not colour filters). Seek-pure: seeded noise, no clocks.
 Load: <script src="lib/fx-medium.js"></script>
 const m = FX.medium(canvas, 'paper'|'pixel'|'blueprint', {bg, ink, cell, seed}); m.draw(shapes, p)
-shape = {pts:[[x,y],...], fill, z (paper height), open (stroke only), w, dim (blueprint label)}; p = blueprint draw-on 0..1.
+shape = {pts:[[x,y],...], fill, z (paper height), open (stroke only), w, dim (blueprint label), dimUp (label above)}; p = blueprint draw-on 0..1.
 Helpers: FX.medium.ellipse(cx,cy,rx,ry,n), .box(x,y,w,h), .move(shape,dx,dy,rot,px,py), .step(t,fps) for stepped motion. */
 (function () {
   const FX = (window.FX = window.FX || {});
@@ -94,6 +94,7 @@ Helpers: FX.medium.ellipse(cx,cy,rx,ry,n), .box(x,y,w,h), .move(shape,dx,dy,rot,
       }
       const ink = o.ink || '#dcecff';
       g.strokeStyle = g.fillStyle = ink; g.lineJoin = 'round'; g.font = '20px "JetBrains Mono", monospace'; g.textAlign = 'center';
+      const labels = [];
       shapes.forEach((s, i) => {
         const k = Math.min(1, Math.max(0, (p === undefined ? 1 : p) * (shapes.length + 3) - i) / 3);
         if (!k) return;
@@ -104,10 +105,16 @@ Helpers: FX.medium.ellipse(cx,cy,rx,ry,n), .box(x,y,w,h), .move(shape,dx,dy,rot,
         if (!s.open && k === 1) { trace(g, pts, true); g.fillStyle = o.bg || '#123a6b'; g.fill(); g.fillStyle = ink; }
         g.setLineDash([len * k, len + 1]); g.lineWidth = 2.5; trace(g, pts, true); g.stroke(); g.setLineDash([]);
         if (s.dim && k === 1) {
-          const xs = pts.map((q) => q[0]), x0 = Math.min(...xs), x1 = Math.max(...xs), y = Math.max(...pts.map((q) => q[1])) + 26;
+          const xs = pts.map((q) => q[0]), x0 = Math.min(...xs), x1 = Math.max(...xs), ys = pts.map((q) => q[1]), y = s.dimUp ? Math.min(...ys) - 22 : Math.max(...ys) + 26;
           g.lineWidth = 1; trace(g, [[x0, y - 9], [x0, y + 9], [x0, y], [x1, y], [x1, y - 9], [x1, y + 9]], true); g.stroke();
-          g.fillText(s.dim, (x0 + x1) / 2, y + 26);
+          labels.push([s.dim, (x0 + x1) / 2, s.dimUp ? y - 14 : y + 26]);
         }
+      });
+      /* text last, on a backing box, so no later line crosses it */
+      labels.forEach(([text, x, y]) => {
+        const w = g.measureText(text).width + 12;
+        g.fillStyle = o.bg || '#123a6b'; g.fillRect(x - w / 2, y - 19, w, 26);
+        g.fillStyle = ink; g.fillText(text, x, y);
       });
     }
 

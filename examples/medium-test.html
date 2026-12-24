@@ -21,7 +21,7 @@ function scene(t) {
   const wag = Math.sin(t * 3.4) * 0.2, blink = t % 2.3 > 2.15 ? 0.15 : 1;
   const cat = '#e8893a', cream = '#f7e3c4', dark = '#2b1d1a';
   const glass = [
-    { pts: [[390, 480], [480, 480], [468, 610], [402, 610]], fill: '#bfe3ee', z: 2, dim: 'GLASS 90' },
+    { pts: [[390, 480], [480, 480], [468, 610], [402, 610]], fill: '#bfe3ee', z: 2, dim: 'GLASS 90', dimUp: true },
     { pts: [[398, 520], [472, 520], [465, 600], [405, 600]], fill: '#4aa8d8', z: 1 },
   ].map((s) => M.move(s, push * 70, fall * fall * 245, fall * 2.4, 435, 545));
   return [
