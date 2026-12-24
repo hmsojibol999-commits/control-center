@@ -4,7 +4,7 @@
  "goal": "Professional, free-to-use Telegram bot that connects clients and developers. No payments, wallet or withdrawal. 12 languages. Hosted on Cloudflare. Separate new repo (proposed: client-dev-bot under hmsojibol999-commits). Sajib connects GitHub to Cloudflare and adds the bot token secret himself.",
  "status": "active",
  "created": "2026-12-23T18:26:10.831Z",
- "updated": "2026-12-24T06:46:26.079Z",
+ "updated": "2026-12-24T06:47:47.002Z",
  "tasks": [
   {
    "id": 1,
@@ -108,7 +108,7 @@
   "Sajib 12-24: fix the 4 open security points the suggested way. No ship.",
   "Sajib 12-24 ordered ship: dev merged into devbridge-bot main (7090bdc)."
  ],
- "next": "Sajib: create D1 `devbridge`, give database_id (put in wrangler.toml on dev, ship again with his yes), connect repo, secrets. Open: keep blocks across data wipe (awaiting answer).",
+ "next": "D1 id committed on devbridge-bot@dev (f0ef3ff), CI green. Waiting for Sajib's yes to ship; then README steps 3-7. Open: keep blocks across data wipe.",
  "last_sha": "66a85f8620f86b84e10f7f8f619666d9f1011e6b",
  "log": [
   "12-23T18:27 auto: repo_onboard devbridge-bot (app)",
