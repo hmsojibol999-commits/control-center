@@ -4,7 +4,7 @@
  "goal": "Upgrade control-center's existing audio subsystem into a professional event-driven sound engine (recorded asset catalog, sound director plan, peak-aligned events, stereo multibus mix, sound sync QA, VELA A/B/C). Zero budget, no rebuild.",
  "status": "active",
  "created": "2026-12-24T17:14:41.506Z",
- "updated": "2026-12-24T18:35:33.603Z",
+ "updated": "2026-12-24T18:37:20.959Z",
  "tasks": [
   {
    "id": 1,
@@ -34,12 +34,12 @@
   {
    "id": 6,
    "title": "S5 audio QA + Sound Sync Report",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 7,
    "title": "S6 VELA A/B/C previews",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 8,
@@ -51,10 +51,11 @@
   "Preset duck -> music sidechain ratio = 10*duck (clean 0.60 = today's 6). Why: default preset then changes nothing in ducking.",
   "Sound catalog reuses asset_manifest licence/source/hash checks (no second licence list). Why: no overlapping system.",
   "Catalog stays CC0 only; Sonniss v2.0 left out. Why: it bars supplying sounds via a service/SDK/template; use by other users of a hosted tool is unsure.",
-  "Bus = opt-in cue key atmosphere|foley|ui|impacts, music stays its own stem; voice duck ratio 6/3/2/4. Why: beds yield most, short UI cues stay audible; no bus = old graph. Not ear-tested."
+  "Bus = opt-in cue key atmosphere|foley|ui|impacts, music stays its own stem; voice duck ratio 6/3/2/4. Why: beds yield most, short UI cues stay audible; no bus = old graph. Not ear-tested.",
+  "Sync report is on by default when a video has effects. Why: report text only, video unchanged, errors are caught."
  ],
- "next": "S5: add sound_qa.summary() (never fails render), call it in render_html + render_stages after audio_report, test, real mux run via run_command. Then S6.",
- "last_sha": "b44961772dc77dbfb78c1cdd33700aa65b1054a4",
+ "next": "S6: find the 4 earlier VELA ad versions (gh_releases, repo_search VELA); if missing say so. Then A/B/C sound plans, reuse rendered frames.",
+ "last_sha": "91f7202db274744ed64f4844b47e92a851425a63",
  "log": [
   "12-24T17:28 auto: commit 19fc435 to dev: S1: wire sound_preset (schema, sharded final, duck) + tests in CI; flag stays of",
   "12-24T17:29 auto: commit 704f243 to dev: S1: drop sound_preset description to stay within tool text budget",
@@ -99,8 +100,9 @@
  "notes": [
   "12-24 23:14 Sajib confirmed: the attached prompt is the real one (the other message was GPT's opinion). Start authorised.",
   "The prompt's 4 earlier VELA video versions: locate in releases before S6; if not found, say so.",
-  "Do not merge to main without Sajib's approval."
+  "Do not merge to main without Sajib's approval.",
+  "e2e: default music tail -36.2 dBFS trips the 'ends while still loud' note (limit -40); not changed, judge by ear."
  ],
  "plan": "Source: Sajib's master prompt 12-24 'Advanced Professional Audio Engine' (14 parts). Work on dev, never main; NO merge to main without Sajib's approval.\nOrder: S0 audit main (verify the 10 listed gaps; no code before it ends) -> S1 finish preset activation + htmlspec schema + tests + test_sound_preset_wire in CI -> S2 asset catalog (id, file, category, desc, tags, source URL, license, duration, rate, channels, loudness, peak, transient, use cases) + private import (check existing private storage before R2; no raw licensed audio in public repo; no paid service) + license check Sonniss GDC 2026 (hosted multi-user use!), Mixkit, Pixabay, Freesound (CC0 first, no NC) + small curated set -> S3 improve skill sound-direction: compact Sound Design Plan (identity, music, events, assets, layers, start/peak/end, gain, pan, fx, silence); no new overlapping skill -> S4 extend existing mixer: stereo, per-event pan/movement/gain/fade/pitch/reverb, buses (music, atmosphere, foley, UI, impacts), ducking incl. voice without touching voice engine, limiter, mono-safe; old cue format keeps working -> S5 QA: LUFS, TP, LRA, RMS, spectrum, clipping, stereo corr/width, silence, tails, overlaps, missing cues, per-event Sync Report (ms); human ear is final -> S6 VELA ad: A luxury minimal, B cinematic tech, C tactile product; different arrangements; reuse rendered frames -> S7 docs: CAPABILITIES, GAPS, HANDOFF, AGENT_CARD, sound docs.\nUpgrades the old M6 sound task of creative-engine-upgrade (that project's other tasks stay as they are).",
- "report": "S4 done (9708179 dev): pan/fade/pitch/reverb + opt-in buses atmosphere|foley|ui|impacts with per-bus ducking; mono downmix test. Verified: check PASS; python sound_stereo (real ffmpeg mux, mono+stereo), sound_plan, preset_wire, presets ok (job 59c8e222). Not verified: live render, ear, ducking amount by measurement, CI. Next S5. main untouched."
+ "report": "S5 done (91f7202 dev): sound_qa + short Sound Sync Report added to both renderers' report. Verified: check PASS, CI success, real ffmpeg e2e job 01e0fa7bc86942688a80fa8ef32ac23a (5/5 ok, 0 ms, -16.5 LUFS, TP -2.8). Not verified: live render on Actions, human ear. Left S6, S7. main untouched."
 }
