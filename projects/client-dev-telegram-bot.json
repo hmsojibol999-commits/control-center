@@ -4,7 +4,7 @@
  "goal": "Professional, free-to-use Telegram bot that connects clients and developers. No payments, wallet or withdrawal. 12 languages. Hosted on Cloudflare. Separate new repo (proposed: client-dev-bot under hmsojibol999-commits). Sajib connects GitHub to Cloudflare and adds the bot token secret himself.",
  "status": "active",
  "created": "2026-12-23T18:26:10.831Z",
- "updated": "2026-12-24T04:54:58.664Z",
+ "updated": "2026-12-24T04:57:50.985Z",
  "tasks": [
   {
    "id": 1,
@@ -84,12 +84,12 @@
   {
    "id": 16,
    "title": "Security review and full tests",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 17,
    "title": "Bangla setup guide for Cloudflare and GitHub",
-   "status": "todo"
+   "status": "doing"
   }
  ],
  "decisions": [
@@ -101,7 +101,7 @@
   "Admin panel is English, commands for settings (no categories exist, only skills). OWNER_ID secret = Sajib's Telegram id (bot /id). Verification review goes into admin in task 12.",
   "Public profile/project text rejects @handles, t.me links and email (spec: contacts only after both agree). Phone numbers not filtered (false positives)."
  ],
- "next": "Check CI of 663bb20; if green mark T16 done, then T17: finalize README Bangla guide. Don't ship without Sajib.",
+ "next": "T17: README Bangla setup guide in devbridge-bot (dev). READ: README, wrangler config, src env/index, migrations. TRAP: guide must match real binding/secret names. Don't ship without Sajib.",
  "last_sha": "66a85f8620f86b84e10f7f8f619666d9f1011e6b",
  "log": [
   "12-23T18:27 auto: repo_onboard devbridge-bot (app)",
@@ -126,7 +126,8 @@
   "12-24T04:25 auto: gh_commit a7d53fc to devbridge-bot@dev: i18n: add Russian, Ukrainian and Uzbek",
   "12-24T04:29 auto: gh_commit 6e18954 to devbridge-bot@dev: i18n: add Persian and Arabic (RTL), all 12 languages",
   "12-24T04:53 T15 CI green (6e18954). T16: reading src/*.ts + migrations for security review.",
-  "12-24T04:54 auto: commit 663bb20 to dev: security: no contacts in public text, projects switch covers publish, www shorte"
+  "12-24T04:54 auto: commit 663bb20 to dev: security: no contacts in public text, projects switch covers publish, www shorte",
+  "12-24T04:57 T16 done: CI dev green (663bb20 run, 04:54). Starting T17 README."
  ],
  "notes": [
   "Sajib: do NOT code until he says 'project start'; then start at once and finish the code",
