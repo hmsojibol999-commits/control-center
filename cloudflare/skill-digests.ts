@@ -29,9 +29,15 @@ const RAW: Record<string, string[]> = {
     "Check preview: no clipped joined letters, no overlap, headline 2 lines at most.",
     "Not verified: how the voice reads English words or digits inside a line; Edge voice licence for sold videos.",
   ],
+  "sound-direction": [
+    "SOUND DIRECTION. Strict: every effect needs a visible event; adds nothing = leave it out; no clutter; one lead effect at a time; music stays under.",
+    "Cue map first (time, event, sfx, volume). One-shots 0.15-0.4; at most 3 sounds at once; short silence before a big hit.",
+    "Timing by peak: start = event time - lag from 'sound sync' (measured once: swell 1.65 s, whoosh_long 0.49 s, pop 0.02 s, impact 0.01 s).",
+    "Not verified by ear: ask the user to listen. Full numbers: full text.",
+  ],
   "video-qa": [
     "VIDEO QA. Look: contact-sheet frames not alike; motion strip without overlap, clipped text or jumps; headline 64 px or more on 1080 wide, 2 lines at most; 80 px safe margin; captions lower third.",
-    "Rules: every visible word is spoken at that moment; every motion has FX.sfx at its start; all timing from VOICE words.",
+    "Rules: every visible word is spoken at that moment; every sfx has a visible event (not every motion needs one); all timing from VOICE words.",
     "Emotion: peak line has voice, face, look, music, camera from one tag; at most one peak per 10 s; music about 0.2; slow-mo moves scene time only. analyze_media cannot judge feeling: look at frames.",
     "Sound (full 32-char job_id): script match, loudness (seen -15 to -16 LUFS, peak -1.6 to -2.4 dB), speed, pauses, faults. Static text video = 'picture does not change' (expected).",
     "Trust: words over music or noise are UNSURE; music and laughter detection weak. Say unsure when unsure.",
