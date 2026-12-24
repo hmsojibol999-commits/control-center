@@ -2,14 +2,14 @@
  "slug": "pro-audio-engine",
  "name": "pro-audio-engine",
  "goal": "Upgrade control-center's existing audio subsystem into a professional event-driven sound engine (recorded asset catalog, sound director plan, peak-aligned events, stereo multibus mix, sound sync QA, VELA A/B/C). Zero budget, no rebuild.",
- "status": "planning",
+ "status": "active",
  "created": "2026-12-24T17:14:41.506Z",
- "updated": "2026-12-24T17:14:41.506Z",
+ "updated": "2026-12-24T17:14:46.809Z",
  "tasks": [
   {
    "id": 1,
    "title": "S0 audit main audio code, verify 10 gaps, short findings",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 2,
@@ -48,7 +48,7 @@
   }
  ],
  "decisions": [],
- "next": "Agree the plan with the user, then checkpoint status active",
+ "next": "S0: sync dev with main, then audit scripts/{render_html,sfx_library,mood_music,sound_presets,sound_events,analyze_media}.py, htmlspec.ts, skills.ts, render workflows, CI.",
  "last_sha": "f4546349f0600750ed357dbffbc5746996df8153",
  "log": [],
  "notes": [
