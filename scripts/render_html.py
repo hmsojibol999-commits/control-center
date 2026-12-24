@@ -218,7 +218,7 @@ def make_voice(lines, voice, rate, engine="chatterbox", prepared=None):
 
 def write_wav(path, samples):
     with wave.open(str(path), "wb") as out:
-        out.setnchannels(1)
+        out.setnchannels(1 if samples.ndim == 1 else samples.shape[1])
         out.setsampwidth(2)
         out.setframerate(SR)
         out.writeframes((np.clip(samples, -1, 1) * 32767).astype(np.int16).tobytes())
@@ -297,7 +297,9 @@ def effect(name):
 
 
 def sfx_track(cues, seconds, path):
-    mix = np.zeros(int(seconds * SR) + 1)
+    import sound_stereo
+    stereo = sound_stereo.wants_stereo(cues[:300])  # any pan: two channels, else mono as before
+    mix = np.zeros((int(seconds * SR) + 1, 2) if stereo else int(seconds * SR) + 1)
     cache, used = {}, 0
     for cue in cues[:300]:
         try:
@@ -321,14 +323,20 @@ def sfx_track(cues, seconds, path):
                     pass
             continue
         i = int(at * SR)
-        seg = sound[: len(mix) - i]
+        seg = sound_stereo.fade(sound, cue, SR)
+        if stereo:
+            seg = sound_stereo.place(seg, cue)
+        seg = seg[: len(mix) - i]
         mix[i:i + len(seg)] += seg * min(1.0, max(0.0, volume))
         used += 1
     if used:
         if PRESET:  # SOUND_PRESET=1: sfx gain and reverb tail from the preset
             import sound_presets
             n = len(mix)
-            mix = sound_presets.reverb(mix * PRESET["sfx_gain"], PRESET["reverb_mix"], PRESET["reverb_decay"])[:n]
+            sides = [mix[:, c] for c in (0, 1)] if stereo else [mix]
+            sides = [sound_presets.reverb(x * PRESET["sfx_gain"], PRESET["reverb_mix"], PRESET["reverb_decay"])[:n]
+                     for x in sides]
+            mix = np.stack(sides, axis=1) if stereo else sides[0]
         peak = float(np.max(np.abs(mix)))
         if peak > 0.9:  # stacked effects must not hard-clip before the mix chain
             mix = mix * (0.9 / peak)
@@ -427,6 +435,11 @@ def voice_eq_filter(v2):
             "deesser=i=0.4:m=0.5:f=0.5,")
 
 
+def wav_channels(path):
+    with wave.open(str(path), "rb") as handle:
+        return handle.getnchannels()
+
+
 def mux(silent, final, total, clips, music, music_volume, effects):
     """Mix voice, music and effects as separate stems, then set the final loudness.
 
@@ -487,6 +500,11 @@ def mux(silent, final, total, clips, music, music_volume, effects):
             mix.append("[s2]")
         else:
             mix.append("[s]")
+    if effects and wav_channels(effects) == 2:  # a panned cue: bring voice and music to stereo at the same level
+        for k, label in enumerate(mix[:-1]):  # the effects stem is always last
+            upmix = "pan=stereo|c0=c0|c1=c0" if label == "[vo]" else "aformat=channel_layouts=stereo"
+            graph.append(f"{label}{upmix}[w{k}]")
+            mix[k] = f"[w{k}]"
     # v2 with voice: levels are already set, only limit peaks, so quiet lines are not lifted again
     final_level = ("alimiter=limit=0.84:level=false" if mix_v2_on() and voices else
                    f"alimiter=limit=0.95:level=false,loudnorm=I={VOICE_LUFS}:TP=-1.5:LRA=11")

@@ -1,0 +1,39 @@
+"""Stereo placement and fades for sfx cues (pure, numpy).
+
+A cue opts in with pan (-1 left .. 1 right) or pan_to (moves from pan to pan_to while it plays).
+Without them the sfx stem and the final mix stay as before. fade_in and fade_out are in seconds.
+Balance law: the centre is unity on both sides, so a centred cue sounds as it did in mono.
+"""
+import numpy as np
+
+
+def _val(cue, key, low, high, default):
+    v = cue.get(key) if isinstance(cue, dict) else None
+    if not isinstance(v, (int, float)) or isinstance(v, bool) or not np.isfinite(v):
+        return default
+    return float(min(high, max(low, v)))
+
+
+def wants_stereo(cues):
+    return any(_val(c, "pan", -1, 1, 0.0) != 0 or _val(c, "pan_to", -1, 1, 0.0) != 0 for c in cues)
+
+
+def fade(sound, cue, rate):
+    fade_in, fade_out = _val(cue, "fade_in", 0, 10, 0.0), _val(cue, "fade_out", 0, 10, 0.0)
+    if not fade_in and not fade_out:
+        return sound
+    out = np.array(sound, float)
+    if fade_in:
+        k = min(len(out), max(1, int(fade_in * rate)))
+        out[:k] *= np.linspace(0, 1, k)
+    if fade_out:
+        k = min(len(out), max(1, int(fade_out * rate)))
+        out[-k:] *= np.linspace(1, 0, k)
+    return out
+
+
+def place(sound, cue):
+    """Mono sound -> (n, 2) array, left and right."""
+    start = _val(cue, "pan", -1, 1, 0.0)
+    pan = np.linspace(start, _val(cue, "pan_to", -1, 1, start), len(sound))
+    return np.stack([sound * np.minimum(1.0, 1.0 - pan), sound * np.minimum(1.0, 1.0 + pan)], axis=1)
