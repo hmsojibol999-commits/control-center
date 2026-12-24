@@ -4,7 +4,7 @@
  "goal": "Make Sonnet (free) turn a short brief into a premium video: visual direction, real 3D, motion, art styles, visual QA. Repo control-center, branch dev. No rewrite, no duplicate tools/skills.",
  "status": "active",
  "created": "2026-12-24T12:25:37.036Z",
- "updated": "2026-12-24T12:46:13.858Z",
+ "updated": "2026-12-24T13:15:38.738Z",
  "tasks": [
   {
    "id": 1,
@@ -49,7 +49,8 @@
   "12-24T12:39 b70b590 on dev, check PASS. Final ad render job ea855f897f55430d8ef780aab7d6352c. Not shipped.",
   "12-24T12:44 auto: commit 4d0422d to dev: creative engine M4: FX.medium (paper cutout, pixel art, blueprint from one scene",
   "12-24T12:44 auto: render_html job 17d06d230fc7455bb18771cf642dd254 (preview)",
-  "12-24T12:46 4d0422d FX.medium. Jobs: ad final ea855f897f55430d8ef780aab7d6352c, medium preview 17d06d230fc7455bb18771cf642dd254."
+  "12-24T12:46 4d0422d FX.medium. Jobs: ad final ea855f897f55430d8ef780aab7d6352c, medium preview 17d06d230fc7455bb18771cf642dd254.",
+  "12-24T13:15 auto: commit 8820385 to dev: FX.medium: blueprint occlusion; per-medium sets; keep glass in frame"
  ],
  "notes": [
   "Sajib 12-24 uploaded the master prompt and said 'Start the project': implementation authorised.",
