@@ -4,7 +4,7 @@
  "goal": "Upgrade control-center's existing audio subsystem into a professional event-driven sound engine (recorded asset catalog, sound director plan, peak-aligned events, stereo multibus mix, sound sync QA, VELA A/B/C). Zero budget, no rebuild.",
  "status": "active",
  "created": "2026-12-24T17:14:41.506Z",
- "updated": "2026-12-24T19:25:53.152Z",
+ "updated": "2026-12-24T19:25:56.738Z",
  "tasks": [
   {
    "id": 1,
@@ -70,7 +70,7 @@
   "Sync report is on by default when a video has effects. Why: report text only, video unchanged, errors are caught.",
   "S6 previews are delivered as a draft release 'vela-s6-previews' (full 1080p60). Why: not public, no mp4 committed to the repo."
  ],
- "next": "command_result 60c6115a430243f09926959f1a8a423b; if green, update SOUND_LICENSES.md (18 Freesound/Kenney via Barty-Bart, 18 VCSL notes), mark S8 (task 9) done, then S9. If fail, fix. TRAP: silent synth fallback.",
+ "next": "command_result 60c6115a430243f09926959f1a8a423b; if green, update SOUND_LICENSES.md (17 Freesound/Kenney via Barty-Bart, 18 VCSL), mark S8 (task 9) done, then S9. If fail, fix. TRAP: silent synth fallback.",
  "last_sha": "ea008e5926ec40bf30ae933e50e3465c3d4157be",
  "log": [
   "12-24T18:00 auto: commit 2b9c259 to dev: S3: warn when a sound runs into a planned silence; sound-direction skill: design",
