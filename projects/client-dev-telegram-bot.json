@@ -4,7 +4,7 @@
  "goal": "Professional, free-to-use Telegram bot that connects clients and developers. No payments, wallet or withdrawal. 12 languages. Hosted on Cloudflare. Separate new repo (proposed: client-dev-bot under hmsojibol999-commits). Sajib connects GitHub to Cloudflare and adds the bot token secret himself.",
  "status": "active",
  "created": "2026-12-23T18:26:10.831Z",
- "updated": "2026-12-24T03:59:05.548Z",
+ "updated": "2026-12-24T04:10:04.346Z",
  "tasks": [
   {
    "id": 1,
@@ -116,7 +116,8 @@
   "12-24T03:44 auto: commit f2038ef to dev: ratings after mutual confirm, hourly cron: match and expiry notices, inactive pr",
   "12-24T03:44 auto: commit 95a072a to dev: fix: profile view type",
   "12-24T03:57 auto: commit d74997c to dev: safety and admin: report, block, suspend, appeal, rate limit, delete data, panel",
-  "12-24T03:58 auto: commit 403e5ed to dev: test: command entity covers only the command word"
+  "12-24T03:58 auto: commit 403e5ed to dev: test: command entity covers only the command word",
+  "12-24T04:10 auto: commit d65a61f to dev: verification (phone, GitHub OAuth, website file, work sample), security fixes fo"
  ],
  "notes": [
   "Sajib: do NOT code until he says 'project start'; then start at once and finish the code",
