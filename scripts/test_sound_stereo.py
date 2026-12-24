@@ -5,6 +5,7 @@ import subprocess
 import sys
 import tempfile
 import wave
+from pathlib import Path
 
 import numpy as np
 
@@ -83,14 +84,14 @@ assert sp.compile_plan({"events": [dict(plan["events"][0], bus="ui")]}, r.effect
 
 if shutil.which("ffmpeg"):  # the real mux runs with voice, music and two buses, mono and stereo
     with tempfile.TemporaryDirectory() as tmp:
-        video, voice, sfx = (r.Path(tmp) / n for n in ("v.mp4", "voice.wav", "sfx.wav"))
+        video, voice, sfx = (Path(tmp) / n for n in ("v.mp4", "voice.wav", "sfx.wav"))
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "lavfi", "-i", "color=s=64x64:d=3",
                         "-c:v", "mpeg4", str(video)], check=True)
         r.write_wav(voice, 0.3 * np.sin(np.arange(r.SR) * 0.05))
         for pan in (0, 0.5):
             cues = [dict(base, pan=pan), dict(base, bus="ui"), dict(base, at=2.0, bus="atmosphere")]
             assert r.sfx_track(cues, 3.0, sfx) == 3
-            final = r.Path(tmp) / f"out{int(pan * 10)}.mp4"
+            final = Path(tmp) / f"out{int(pan * 10)}.mp4"
             r.mux(video, final, 3.0, [(voice, 0.2, 1.0)], (voice, "wav"), 0.35, sfx)
             assert final.stat().st_size > 0
 print("sound_stereo: ok")
