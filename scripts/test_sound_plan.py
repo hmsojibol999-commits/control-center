@@ -26,6 +26,9 @@ assert [c["name"] for c in res["cues"]] == ["click", "impact"]
 bad = p.compile_plan({"events": [{"sfx": "pop", "at": 1}, {"event": "x", "sfx": "nope", "at": 1}]}, r.effect)
 assert not bad["ok"] and len(bad["errors"]) == 2, bad
 
+tail = {"silence": [[3.0, 3.5]], "events": [{"event": "e", "sfx": "whoosh_long", "at": 2.5}]}
+assert "silence" in " ".join(p.compile_plan(tail, r.effect)["warnings"])
+
 crowd = {"events": [{"event": "e", "sfx": "ding", "at": 1.0, "layer": "lead"} for _ in range(4)]}
 notes = " ".join(p.compile_plan(crowd, r.effect)["warnings"])
 assert "at once" in notes and "two lead" in notes

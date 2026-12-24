@@ -69,8 +69,8 @@ def compile_plan(plan, effect, catalog=(), rate=SR):
             start = max(0.0, peak - late)
             if peak < late:
                 warnings.append(f"{tag}: too close to 0 s, the peak lands {late - peak:.2f}s late")
-            if any(a <= start < b for a, b in silence):
-                warnings.append(f"{tag}: starts inside a planned silence")
+            if any(start < b and start + len(sound) / rate > a for a, b in silence):
+                warnings.append(f"{tag}: plays during a planned silence")
             rows.append((start, start + len(sound) / rate, layer, tag,
                          {"at": round(start, 3), "name": name, "volume": volume}))
     rows.sort(key=lambda r: r[0])
