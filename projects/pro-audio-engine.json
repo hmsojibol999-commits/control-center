@@ -4,7 +4,7 @@
  "goal": "Upgrade control-center's existing audio subsystem into a professional event-driven sound engine (recorded asset catalog, sound director plan, peak-aligned events, stereo multibus mix, sound sync QA, VELA A/B/C). Zero budget, no rebuild.",
  "status": "active",
  "created": "2026-12-24T17:14:41.506Z",
- "updated": "2026-12-24T18:30:35.238Z",
+ "updated": "2026-12-24T18:32:07.098Z",
  "tasks": [
   {
    "id": 1,
@@ -29,12 +29,12 @@
   {
    "id": 5,
    "title": "S4 stereo multibus mixer",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 6,
    "title": "S5 audio QA + Sound Sync Report",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 7,
@@ -53,8 +53,8 @@
   "Catalog stays CC0 only; Sonniss v2.0 left out. Why: it bars supplying sounds via a service/SDK/template; use by other users of a hosted tool is unsure.",
   "Bus = opt-in cue key atmosphere|foley|ui|impacts, music stays its own stem; voice duck ratio 6/3/2/4. Why: beds yield most, short UI cues stay audible; no bus = old graph. Not ear-tested."
  ],
- "next": "S4 rest: buses (music, atmosphere, foley, UI, impacts) + ducking per bus + check limiter and mono-safety. READ: render_html.sfx_track + mux. TRAP: no bus given = same output; voice engine untouched. TEST: test_sound_stereo (run it with python, `check` may not) + check.",
- "last_sha": "c2f137347b3bbd3b31e9f99ed572bf8aea90368d",
+ "next": "S5: audio QA + Sound Sync Report (LUFS, TP, LRA, RMS, spectrum, clipping, stereo corr/width, silence, tails, overlaps, missing cues, per-event ms). Reuse audio_report, ear_onsets. Then S6, S7.",
+ "last_sha": "97081790dc9207c3c95a16d01f05fa5da420ccb2",
  "log": [
   "12-24T17:28 auto: commit 19fc435 to dev: S1: wire sound_preset (schema, sharded final, duck) + tests in CI; flag stays of",
   "12-24T17:29 auto: commit 704f243 to dev: S1: drop sound_preset description to stay within tool text budget",
@@ -98,5 +98,5 @@
   "Do not merge to main without Sajib's approval."
  ],
  "plan": "Source: Sajib's master prompt 12-24 'Advanced Professional Audio Engine' (14 parts). Work on dev, never main; NO merge to main without Sajib's approval.\nOrder: S0 audit main (verify the 10 listed gaps; no code before it ends) -> S1 finish preset activation + htmlspec schema + tests + test_sound_preset_wire in CI -> S2 asset catalog (id, file, category, desc, tags, source URL, license, duration, rate, channels, loudness, peak, transient, use cases) + private import (check existing private storage before R2; no raw licensed audio in public repo; no paid service) + license check Sonniss GDC 2026 (hosted multi-user use!), Mixkit, Pixabay, Freesound (CC0 first, no NC) + small curated set -> S3 improve skill sound-direction: compact Sound Design Plan (identity, music, events, assets, layers, start/peak/end, gain, pan, fx, silence); no new overlapping skill -> S4 extend existing mixer: stereo, per-event pan/movement/gain/fade/pitch/reverb, buses (music, atmosphere, foley, UI, impacts), ducking incl. voice without touching voice engine, limiter, mono-safe; old cue format keeps working -> S5 QA: LUFS, TP, LRA, RMS, spectrum, clipping, stereo corr/width, silence, tails, overlaps, missing cues, per-event Sync Report (ms); human ear is final -> S6 VELA ad: A luxury minimal, B cinematic tech, C tactile product; different arrangements; reuse rendered frames -> S7 docs: CAPABILITIES, GAPS, HANDOFF, AGENT_CARD, sound docs.\nUpgrades the old M6 sound task of creative-engine-upgrade (that project's other tasks stay as they are).",
- "report": "S4 part (c2f1373 dev): per-cue pan, pan_to, fade_in/out, pitch, reverb; fixed mono stems losing 3 dB in the stereo mix; schema + sound plan + skill text updated. Verified: typecheck/build/test PASS; python sound_stereo, sound_plan, preset_wire, presets ok with ffmpeg (job 669fbf63). Not verified: live render, ear, CI status of c2f1373. Left: buses/ducking, then S5-S7. No ship, main untouched."
+ "report": "S4 done (9708179 dev): pan/fade/pitch/reverb + opt-in buses atmosphere|foley|ui|impacts with per-bus ducking; mono downmix test. Verified: check PASS; python sound_stereo (real ffmpeg mux, mono+stereo), sound_plan, preset_wire, presets ok (job 59c8e222). Not verified: live render, ear, ducking amount by measurement, CI. Next S5. main untouched."
 }
