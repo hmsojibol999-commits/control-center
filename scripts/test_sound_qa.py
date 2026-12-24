@@ -1,0 +1,44 @@
+"""Tests for sound_qa (numpy only, no ffmpeg)."""
+import os
+import sys
+
+import numpy as np
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import sound_qa as qa
+
+RATE = qa.SR
+tone = 0.2 * np.sin(2 * np.pi * 1000 * np.arange(RATE) / RATE)
+same = qa.measure(np.stack([tone, tone], axis=1))
+assert same["stereo"]["correlation"] == 1 and same["stereo"]["mono_loss_db"] == 0 and same["bands"]["mid"] > 0.99
+flipped = qa.measure(np.stack([tone, -tone], axis=1))
+assert flipped["stereo"]["correlation"] == -1 and flipped["stereo"]["mono_loss_db"] > 3
+assert qa.measure(tone[:, None])["stereo"] is None
+assert any("mono risk" in f for f in qa.findings(flipped, None, 0, []))
+
+# a short burst whose loudest part is 0.1 s after its start (the effect is made at 44100, like the renderer's)
+burst = np.zeros(int(0.2 * 44100))
+burst[int(0.09 * 44100):int(0.11 * 44100)] = 0.5
+
+
+def effect(name):
+    return burst if name == "click" else None
+
+
+def stem(*peaks):
+    x = np.zeros((3 * RATE, 1))
+    for peak in peaks:
+        x[int((peak - 0.01) * RATE):int((peak + 0.01) * RATE)] = 0.5
+    return x
+
+
+rows = qa.sync([{"name": "click", "at": 0.9}], {"": stem(1.0)}, effect)
+assert rows[0]["status"] == "ok" and abs(rows[0]["error_ms"]) <= 5, rows
+rows = qa.sync([{"name": "click", "at": 0.9, "peak_at": 1.0}], {"": stem(1.1)}, effect)
+assert rows[0]["status"] == "off" and 90 <= rows[0]["error_ms"] <= 110, rows
+rows = qa.sync([{"name": "click", "at": 0.9, "bus": "ui"}, {"name": "nope", "at": 1}], {"": stem(1.0)}, effect)
+assert [r["status"] for r in rows] == ["missing", "unknown sound"], rows
+rows = qa.sync([{"name": "click", "at": 0.9}, {"name": "click", "at": 0.95}], {"": stem(1.0, 1.05)}, effect)
+assert all(r["status"].startswith("unsure") for r in rows), rows
+assert qa.findings(same, {"lufs": -16, "true_peak_dbtp": -2}, 0, [])[0].startswith("ends while still loud")
+print("sound_qa: ok")
