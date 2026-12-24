@@ -52,9 +52,9 @@ x = np.sin(np.arange(1000) * 0.05)
 assert st.shape(x, {}, r.SR) is x
 assert len(st.shape(x, {"pitch": 2}, r.SR)) == 500 and len(st.shape(x, {"pitch": 0.5}, r.SR)) == 2000
 assert len(st.shape(x, {"reverb": 0.3}, r.SR)) == 1000 + int(st.REVERB_SECONDS * r.SR)
-low = sp.resolve([{"peak_at": 3.0, "name": "swell", "pitch": 0.5}], r.effect)[0]["at"]
-plain = sp.resolve([{"peak_at": 3.0, "name": "swell"}], r.effect)[0]["at"]
-assert abs((3.0 - low) - 2 * (3.0 - plain)) < 0.01
+low = sp.resolve([{"peak_at": 10.0, "name": "swell", "pitch": 0.5}], r.effect)[0]["at"]
+plain = sp.resolve([{"peak_at": 10.0, "name": "swell"}], r.effect)[0]["at"]
+assert abs((10.0 - low) - 2 * (10.0 - plain)) < 0.01
 
 if shutil.which("ffmpeg"):  # a mono stem keeps its level on both sides
     with tempfile.TemporaryDirectory() as tmp:
