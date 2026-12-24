@@ -4,7 +4,7 @@
  "goal": "Professional, free-to-use Telegram bot that connects clients and developers. No payments, wallet or withdrawal. 12 languages. Hosted on Cloudflare. Separate new repo (proposed: client-dev-bot under hmsojibol999-commits). Sajib connects GitHub to Cloudflare and adds the bot token secret himself.",
  "status": "active",
  "created": "2026-12-23T18:26:10.831Z",
- "updated": "2026-12-24T04:58:31.994Z",
+ "updated": "2026-12-24T05:05:13.598Z",
  "tasks": [
   {
    "id": 1,
@@ -90,6 +90,11 @@
    "id": 17,
    "title": "Bangla setup guide for Cloudflare and GitHub",
    "status": "done"
+  },
+  {
+   "id": 18,
+   "title": "Security fixes before ship: wipe keeps ratings/limit (hashed id), suspended can delete but ban stays, SETUP_KEY, username in rules (12 langs)",
+   "status": "todo"
   }
  ],
  "decisions": [
@@ -99,9 +104,10 @@
   "Contacts = Telegram @username (required to send/accept). One request per pair ever, 5 per day. Match = skills 70, language 15, active 30d 15; rating added in task 11.",
   "Hourly cron with small batches (free plan). Rating: recent double weight, shown after both rate or 7 days. Inactive 60d asked, +14d hidden.",
   "Admin panel is English, commands for settings (no categories exist, only skills). OWNER_ID secret = Sajib's Telegram id (bot /id). Verification review goes into admin in task 12.",
-  "Public profile/project text rejects @handles, t.me links and email (spec: contacts only after both agree). Phone numbers not filtered (false positives)."
+  "Public profile/project text rejects @handles, t.me links and email (spec: contacts only after both agree). Phone numbers not filtered (false positives).",
+  "Sajib 12-24: fix the 4 open security points the suggested way. No ship."
  ],
- "next": "All tasks done on devbridge-bot@dev. Waiting for Sajib: yes to ship dev to main, D1 database_id for wrangler.toml, and 4 open security choices. Check CI of 677217e (README only) before ship.",
+ "next": "Security fixes on devbridge-bot@dev. READ: migrations, ratings.ts, contacts.ts, safety.ts, index.ts, locales rules, tests. TRAP: wipe cascades; all 12 locales. TEST: CI dev.",
  "last_sha": "66a85f8620f86b84e10f7f8f619666d9f1011e6b",
  "log": [
   "12-23T18:27 auto: repo_onboard devbridge-bot (app)",
