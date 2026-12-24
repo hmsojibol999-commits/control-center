@@ -4,7 +4,7 @@
  "goal": "Upgrade control-center's existing audio subsystem into a professional event-driven sound engine (recorded asset catalog, sound director plan, peak-aligned events, stereo multibus mix, sound sync QA, VELA A/B/C). Zero budget, no rebuild.",
  "status": "active",
  "created": "2026-12-24T17:14:41.506Z",
- "updated": "2026-12-24T18:33:24.640Z",
+ "updated": "2026-12-24T18:35:02.938Z",
  "tasks": [
   {
    "id": 1,
@@ -53,8 +53,8 @@
   "Catalog stays CC0 only; Sonniss v2.0 left out. Why: it bars supplying sounds via a service/SDK/template; use by other users of a hosted tool is unsure.",
   "Bus = opt-in cue key atmosphere|foley|ui|impacts, music stays its own stem; voice duck ratio 6/3/2/4. Why: beds yield most, short UI cues stay audible; no bus = old graph. Not ear-tested."
  ],
- "next": "S5: audio QA + Sound Sync Report (LUFS, TP, LRA, RMS, spectrum, clipping, stereo corr/width, silence, tails, overlaps, missing cues, per-event ms). Reuse audio_report, ear_onsets. Then S6, S7.",
- "last_sha": "97081790dc9207c3c95a16d01f05fa5da420ccb2",
+ "next": "S5: add sound_qa.summary() (never fails render), call it in render_html + render_stages after audio_report, test, real mux run via run_command. Then S6.",
+ "last_sha": "b44961772dc77dbfb78c1cdd33700aa65b1054a4",
  "log": [
   "12-24T17:28 auto: commit 19fc435 to dev: S1: wire sound_preset (schema, sharded final, duck) + tests in CI; flag stays of",
   "12-24T17:29 auto: commit 704f243 to dev: S1: drop sound_preset description to stay within tool text budget",
@@ -91,7 +91,8 @@
   "12-24T18:29 auto: run_command 7e2c1d6e: set -e",
   "12-24T18:30 auto: commit 9708179 to dev: S4 test: import Path directly",
   "12-24T18:30 auto: run_command 59c8e222: set -e",
-  "12-24T18:33 auto: commit b449617 to dev: S5: sound_qa (mix measures, stereo/mono check, per-event sync in ms) + test in C"
+  "12-24T18:33 auto: commit b449617 to dev: S5: sound_qa (mix measures, stereo/mono check, per-event sync in ms) + test in C",
+  "12-24T18:35 S5: b449617 checked (CI ok). Now wiring sound_qa short summary into render_html.py + render_stages.py report, then real ffmpeg end-to-end."
  ],
  "notes": [
   "12-24 23:14 Sajib confirmed: the attached prompt is the real one (the other message was GPT's opinion). Start authorised.",
