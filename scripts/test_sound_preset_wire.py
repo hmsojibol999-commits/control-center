@@ -48,13 +48,10 @@ def check_sharded_final(out):
     st.page_libs = lambda: {}
     st.release_notes.extra_lines = lambda *a: ""
     r.render_frames = lambda *a, **k: None
-    r.mux = lambda *a: seen.update(volume=a[5])
+    r.mux = lambda *a, **k: seen.update(volume=a[5])
     r.audio_report = lambda path: ""
-    for flag, volume in ((False, 0.35), (True, 0.28)):
-        if flag:
-            os.environ["SOUND_PRESET"] = "1"
-        else:
-            os.environ.pop("SOUND_PRESET", None)
+    for flag, volume in ((False, 0.35), (True, 0.28), (None, 0.28)):  # None: no env variable at all
+        set_flag(flag)
         st.stage_final()
         assert seen["volume"] == volume, (flag, seen)
 
@@ -69,11 +66,15 @@ def energy(path, a, b):
     return float(np.sum(x[int(a * sr):int(b * sr)] ** 2))
 
 
-def run(flag, spec_extra):
-    if flag:
-        os.environ["SOUND_PRESET"] = "1"
-    else:
+def set_flag(flag):
+    if flag is None:
         os.environ.pop("SOUND_PRESET", None)
+    else:
+        os.environ["SOUND_PRESET"] = "1" if flag else "0"
+
+
+def run(flag, spec_extra):
+    set_flag(flag)
     spec = {"music_volume": 0.35, **spec_extra}
     got = r.apply_preset(spec)
     return spec, got
@@ -83,6 +84,10 @@ def main():
     check_schema()
     spec, got = run(False, {"sound_preset": "cinematic"})
     assert got is None and spec["music_volume"] == 0.35 and r.PRESET is None  # flag off: nothing changes
+    spec, got = run(None, {"sound_preset": "cinematic"})
+    assert got and spec["music_volume"] != 0.35  # no env variable needed
+    spec, got = run(None, {})
+    assert got is None and spec["music_volume"] == 0.35
     spec, got = run(True, {})
     assert got is None and spec["music_volume"] == 0.35  # flag on, no preset named: nothing changes
     spec, got = run(True, {"sound_preset": "cinematic"})

@@ -351,7 +351,7 @@ def sfx_track(cues, seconds, path):
         mix[i:i + len(seg)] += seg * min(1.0, max(0.0, volume))
         used += 1
     if used:
-        if PRESET:  # SOUND_PRESET=1: sfx gain and reverb tail from the preset
+        if PRESET:  # sfx gain and reverb tail from the preset
             import sound_presets
             n = len(silence)
             for bus, mix in stems.items():
@@ -408,16 +408,17 @@ def mix_v2_on():
     return os.environ.get("MIX_V2") == "1"
 
 
-PRESET = None  # set by apply_preset when SOUND_PRESET=1 and the spec names a sound_preset
+PRESET = None  # set by apply_preset when the spec names a sound_preset
 
 
 def sound_preset_on():
-    """SOUND_PRESET=1 lets spec['sound_preset'] (clean, punchy, cinematic, calm) set music level, sfx gain and sfx reverb. Off by default."""
-    return os.environ.get("SOUND_PRESET") == "1"
+    """spec['sound_preset'] (clean, punchy, cinematic, calm) sets music level, sfx gain and sfx reverb.
+    A spec without it changes nothing. SOUND_PRESET=0 turns presets off."""
+    return os.environ.get("SOUND_PRESET") != "0"
 
 
 def apply_preset(spec):
-    """Flag off or no sound_preset in the spec: change nothing and return None. Otherwise set music_volume and PRESET."""
+    """Turned off or no sound_preset in the spec: change nothing and return None. Otherwise set music_volume and PRESET."""
     global PRESET
     PRESET = None
     if not sound_preset_on() or not spec.get("sound_preset"):
@@ -461,6 +462,23 @@ def voice_eq_filter(v2):
 def wav_channels(path):
     with wave.open(str(path), "rb") as handle:
         return handle.getnchannels()
+
+
+def sfx_mix_options(cues, clips):
+    """For mux: recorded effects keep their highs; hits marked duck dip the music when nobody speaks."""
+    import sound_assets
+    duck = [] if clips else [c.get("peak_at", c.get("at")) for c in cues if isinstance(c, dict) and c.get("duck")]
+    return {"duck": duck, "recorded": "recorded" in sound_assets.NOTES.values()}
+
+
+def recorded_note():
+    """One short report line: how many catalog sounds played, and each one that fell back to synth."""
+    import sound_assets
+    if not sound_assets.NOTES:
+        return ""
+    bad = [f"{k}={v}" for k, v in sorted(sound_assets.NOTES.items()) if v != "recorded"]
+    good = len(sound_assets.NOTES) - len(bad)
+    return f"recorded sounds: {good} played, {len(bad)} synth fallback" + (": " + "; ".join(bad[:8]) if bad else "")
 
 
 def mux(silent, final, total, clips, music, music_volume, effects, duck=(), recorded=False):
@@ -509,11 +527,9 @@ def mux(silent, final, total, clips, music, music_volume, effects, duck=(), reco
         path, fmt = music
         cmd += ["-protocol_whitelist", "file", "-stream_loop", "-1", "-f", fmt, "-i", str(path)]
         import sound_stereo
-        # a recorded bed is already balanced: no low-pass, no dynamic loudness pass
-        shaping = ("highpass=f=35," if recorded else
-                   f"highpass=f=60,lowpass=f=9000,loudnorm=I={MUSIC_LUFS}:TP=-3:LRA=7,")
         graph.append(f"[{index}:a]aresample={SR},atrim=0:{total:.3f},asetpts=PTS-STARTPTS,"
-                     f"{shaping}volume={music_volume / MUSIC_BASE_VOLUME:.3f},{sound_stereo.duck_filter(duck)}"
+                     f"highpass=f=60,lowpass=f=9000,loudnorm=I={MUSIC_LUFS}:TP=-3:LRA=7,"
+                     f"volume={music_volume / MUSIC_BASE_VOLUME:.3f},{sound_stereo.duck_filter(duck)}"
                      f"afade=t=out:st={max(0, total - 1):.3f}:d=1[m]")
         index += 1
         if voices:  # lower the music while someone is speaking
@@ -957,13 +973,10 @@ def main():
         music = (path, AUDIO_FORMATS[suffix])
 
     effects = OUT / "sfx.wav" if sfx_track(cues, total, OUT / "sfx.wav") else None
-    import sound_assets
-    duck = [c.get("peak_at", c.get("at")) for c in cues if isinstance(c, dict) and c.get("duck")]
-    recorded = "recorded" in sound_assets.NOTES.values()
     mux(silent, OUT / "video.mp4", total, clips, music, spec["music_volume"], effects,
-        duck=[] if clips else duck, recorded=recorded)
-    if sound_assets.NOTES:
-        note = "recorded sounds: " + "; ".join(f"{k}={v}" for k, v in sorted(sound_assets.NOTES.items()))
+        **sfx_mix_options(cues, clips))
+    note = recorded_note()
+    if note:
         with open(OUT / "report.txt", "a", encoding="utf-8") as handle:
             handle.write("\n" + note)
         print(note)
