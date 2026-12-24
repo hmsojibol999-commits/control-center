@@ -3,7 +3,8 @@ FX.d3 stays for light work. Load: <script src="lib/three.js"></script><script sr
 const s = FX.stage3d(canvas, {width, height, dpr, background, exposure, softboxes});
 s.add(mesh); s.roundedBox(w,h,d,r,mat); s.lathe([[r,y],...],mat); s.mat('metal'|'satin'|'matte'|'gloss'|'glow', color, extra);
 s.floor(y, opacity); s.cam(keys, t) with keys [{t,pos,look,fov,shift:[x,y]}] (shift = fraction of frame); s.render().
-No clocks, no Math.random: move objects from t only. */
+No clocks, no Math.random: move objects from t only. Defaults are neutral on purpose: set softboxes, keyColor, ambient and
+materials for each project's own identity. */
 (function () {
   const FX = (window.FX = window.FX || {});
   const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
@@ -45,8 +46,8 @@ No clocks, no Math.random: move objects from t only. */
     room.background = new T.Color(o.ambient || '#15171a');
     const boxes = o.softboxes || [
       { pos: [-6, 4, 3], size: [3, 9], color: '#ffffff', power: 5 },
-      { pos: [7, 2, -2], size: [1.2, 9], color: '#ffd2a1', power: 7 },
-      { pos: [0, 9, 0], size: [8, 8], color: '#dfe9ff', power: 2 },
+      { pos: [7, 2, -2], size: [1.2, 9], color: '#ffffff', power: 7 },
+      { pos: [0, 9, 0], size: [8, 8], color: '#ffffff', power: 2 },
     ];
     for (const b of boxes) {
       const panel = new T.Mesh(new T.PlaneGeometry(b.size[0], b.size[1]),
@@ -59,7 +60,7 @@ No clocks, no Math.random: move objects from t only. */
     scene.environment = pmrem.fromScene(room, 0.02).texture;
     pmrem.dispose();
 
-    const key = new T.DirectionalLight('#fff4e6', o.key === undefined ? 2.2 : o.key);
+    const key = new T.DirectionalLight(o.keyColor || '#ffffff', o.key === undefined ? 2.2 : o.key);
     key.position.set(-4, 8, 5);
     key.castShadow = true;
     key.shadow.mapSize.set(1024, 1024);

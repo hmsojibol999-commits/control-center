@@ -53,17 +53,17 @@ const RAW: Record<string, string[]> = {
   ],
   "motion-styles": [
     "MOTION STYLES (a pool, mix or invent): Swiss grid, kinetic type, brutalist, editorial, retro print, flat collage, line art, blueprint, data story, UI story, particle field, liquid, glass, neon night, isometric world, paper cut, chalk or marker, pixel game, cinematic minimal.",
-    "PICK: topic and mood first; skip styles of the last 3 videos (session notes); do not default to the first idea; then set palette, fonts, motion character, transitions of that style.",
+    "MODE: ORIGINAL by default; INSPIRED = techniques only; RECREATE only if asked. PICK: purpose, audience, brand, tone first; 3 different directions; do not repeat recent palette, layout, camera path, scene order (video_memory) unless the brand needs it; then set palette, fonts, motion character, transitions of that style.",
     "FINISH BAR: clear hierarchy, consistent margins and grid, 2 fonts at most, limited palette, eased overlapping motion, small secondary details, sound matched to style, no clipped or colliding text.",
   ],
   "reference-breakdown": [
     "REFERENCE BREAKDOWN. Analyze before writing. An uploaded file is in the chat sandbox, not on the render runner: use ffmpeg there.",
     "1 ffprobe (duration, size, ratio, fps). 2 Frames: 1 fps contact sheets with timestamps (all), 4-8 fps strips at every change; scene detection misses soft transitions. 3 Sound: loudness, spectrogram, onsets, tempo (estimate, unsure); you cannot hear it; words only if transcribed.",
     "4 Shot table per shot: in/out, on screen, positions %, hex colours, type, motion, camera, transitions, sound. 5 Global rules: palette, fonts, margins, cut rate, arc. 6 Why it works: 3 lines.",
-    "Long reference: analyze all, agree the build length. Mark every guess. Then skill:reference-build.",
+    "Long reference: analyze all, agree the build length. Mark every guess. Copy only if asked (skill:reference-build); else INSPIRED.",
   ],
   "reference-build": [
-    "REFERENCE BUILD. Same structure, pacing, layout, motion, transitions, sound roles; the user's content.",
+    "REFERENCE BUILD (RECREATE only, when explicitly asked). Same structure, pacing, layout, motion, transitions, sound roles; the user's content.",
     "1 Ask the topic if unknown; write the script on the reference beats; show it and WAIT for OK before code. 2 Shot map: keep timing, placement, movement, transition, density; swap words, pictures, brand.",
     "3 Copy the craft, not the work: no footage, music, logos, characters, artwork, slogans of the reference. 4 List what the engine cannot match and the substitute before building.",
     "5 Build seek-pure (skill:motion-design, skip concept step). 6 Preview at key reference times, fix biggest difference first, up to 3 rounds. 7 Render, analyze_media, report matches, differences, unverified.",

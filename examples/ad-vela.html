@@ -13,8 +13,8 @@ canvas,.a{position:absolute}canvas{left:0;top:0}
 #ui b{display:block;color:#f4efe8;font:600 40px Sora,sans-serif;margin:6px 0 22px}
 #bar{height:8px;border-radius:4px;background:#ffffff22}#fill{height:8px;border-radius:4px;background:#e9a366;width:0}
 #eq{display:flex;gap:9px;align-items:flex-end;height:64px;margin-top:22px}#eq s{width:14px;border-radius:5px;background:#e9a366}
-#end{left:0;width:1920px;top:112px;text-align:center;font-size:118px;font-weight:600;letter-spacing:22px}
-#tag{left:0;width:1920px;top:262px;text-align:center;font:500 44px Manrope,sans-serif;color:#e9a366;letter-spacing:2px}
+#end{left:240px;width:1440px;top:112px;text-align:center;font-size:118px;font-weight:600;letter-spacing:22px}
+#tag{left:240px;width:1440px;top:262px;text-align:center;font:500 44px Manrope,sans-serif;color:#e9a366;letter-spacing:2px}
 </style></head><body>
 <div id="bg"></div>
 <canvas id="c"></canvas>
@@ -32,7 +32,11 @@ var DURATION = 9.2;
 const $ = (id) => document.getElementById(id);
 const clamp = (x) => Math.min(1, Math.max(0, x));
 const out = (x) => 1 - Math.pow(1 - clamp(x), 4);
-const S = FX.stage3d($('c'), { width: 1920, height: 1080, dpr: 1.5, exposure: 1.05, key: 2 });
+const S = FX.stage3d($('c'), { width: 1920, height: 1080, dpr: 1.5, exposure: 1.05, key: 2, keyColor: '#fff4e6', softboxes: [
+  { pos: [-6, 4, 3], size: [3, 9], color: '#ffffff', power: 5 },
+  { pos: [7, 2, -2], size: [1.2, 9], color: '#ffd2a1', power: 7 },
+  { pos: [0, 9, 0], size: [8, 8], color: '#dfe9ff', power: 2 },
+] });
 const T = S.THREE;
 S.floor(-0.18, 0.5);
 
