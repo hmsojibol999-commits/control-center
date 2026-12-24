@@ -4,7 +4,7 @@
  "goal": "Upgrade control-center's existing audio subsystem into a professional event-driven sound engine (recorded asset catalog, sound director plan, peak-aligned events, stereo multibus mix, sound sync QA, VELA A/B/C). Zero budget, no rebuild.",
  "status": "active",
  "created": "2026-12-24T17:14:41.506Z",
- "updated": "2026-12-24T17:32:06.071Z",
+ "updated": "2026-12-24T17:32:39.246Z",
  "tasks": [
   {
    "id": 1,
@@ -56,7 +56,8 @@
   "12-24T17:28 auto: commit 19fc435 to dev: S1: wire sound_preset (schema, sharded final, duck) + tests in CI; flag stays of",
   "12-24T17:29 auto: commit 704f243 to dev: S1: drop sound_preset description to stay within tool text budget",
   "12-24T17:30 auto: run_command d8adc3a0: set -e",
-  "12-24T17:32 auto: run_command 918f8370: set -e"
+  "12-24T17:32 auto: run_command 918f8370: set -e",
+  "12-24T17:32 auto: commit 5b87a70 to dev: S1: fix preset wiring test window (measured: blip 0.08s, tail energy 0.13 with p"
  ],
  "notes": [
   "12-24 23:14 Sajib confirmed: the attached prompt is the real one (the other message was GPT's opinion). Start authorised.",
