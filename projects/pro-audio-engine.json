@@ -4,7 +4,7 @@
  "goal": "Upgrade control-center's existing audio subsystem into a professional event-driven sound engine (recorded asset catalog, sound director plan, peak-aligned events, stereo multibus mix, sound sync QA, VELA A/B/C). Zero budget, no rebuild.",
  "status": "active",
  "created": "2026-12-24T17:14:41.506Z",
- "updated": "2026-12-24T19:16:19.862Z",
+ "updated": "2026-12-24T19:16:22.724Z",
  "tasks": [
   {
    "id": 1,
@@ -73,7 +73,6 @@
  "next": "S8: read AUDIO_SECOND_PASS.md + sound_catalog.json/.py + SOUND_LICENSES.md; find CC0 sources, pin URL+sha256, make sfx_track play them. TRAP: unverified licence, silent synth fallback. TEST: scripts/test_sound_assets.py",
  "last_sha": "484d7ec565ca05841e1cbe795886c74502e965e8",
  "log": [
-  "12-24T17:51 auto: commit cd8c15f to dev: S2: sound licence notes (checked 12-24); CC0-only catalog, Sonniss left out",
   "12-24T17:53 auto: commit 6cf3974 to dev: S3: sound design plan + peak-aligned cues (peak_at); old {at} cues unchanged; te",
   "12-24T17:58 auto: run_command 77079bce: set -e",
   "12-24T17:59 auto: run_command 7fb9418a: set -e",
@@ -112,7 +111,8 @@
   "12-24T19:13 auto: run_command 5debcf61: B=Barty-Bart/motion-graphics; S=$(gh api repos/$B/commits/main --jq .sha); echo BARTY $S",
   "12-24T19:13 auto: run_command c9343b8c: V=sgossner/VCSL; C=$(gh api repos/$V/commits/$(gh api repos/$V --jq .default_branch) --jq .sha)",
   "12-24T19:15 auto: commit 636e525 to dev: S8: play recorded catalog sounds (download, sha256, decode, stereo), report fall",
-  "12-24T19:16 auto: commit 0f54d98 to dev: S8: builder that verifies CC0, hashes, measures and adds recorded sounds to the "
+  "12-24T19:16 auto: commit 0f54d98 to dev: S8: builder that verifies CC0, hashes, measures and adds recorded sounds to the ",
+  "12-24T19:16 auto: run_command 01bbe9bf: set -e"
  ],
  "notes": [
   "12-24 23:14 Sajib confirmed: the attached prompt is the real one (the other message was GPT's opinion). Start authorised.",
