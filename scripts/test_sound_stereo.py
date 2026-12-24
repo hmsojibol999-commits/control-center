@@ -1,5 +1,7 @@
 """Tests for sound_stereo and the stereo path of render_html.sfx_track."""
 import os
+import shutil
+import subprocess
 import sys
 import tempfile
 import wave
@@ -8,6 +10,7 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import render_html as r
+import sound_plan as sp
 import sound_stereo as st
 
 
@@ -40,4 +43,18 @@ assert moved[0, 0] == 1 and moved[0, 1] == 0 and moved[-1, 0] == 0 and moved[-1,
 faded = st.fade(np.ones(100), {"fade_in": 0.1, "fade_out": 0.1}, 100)
 assert faded[0] == 0 and faded[-1] == 0 and faded[50] == 1
 assert not st.wants_stereo([None, {"pan": "left"}, {"pan": float("nan")}])
+plan = {"events": [{"event": "card slides in", "sfx": "ding", "at": 1.0, "pan": -0.5, "pan_to": 0.5, "fade_out": 0.1}]}
+cue = sp.compile_plan(plan, r.effect)["cues"][0]
+assert cue["pan"] == -0.5 and cue["pan_to"] == 0.5 and cue["fade_out"] == 0.1
+assert not sp.compile_plan({"events": [dict(plan["events"][0], pan_to=2)]}, r.effect)["ok"]
+
+if shutil.which("ffmpeg"):  # a mono stem keeps its level on both sides
+    with tempfile.TemporaryDirectory() as tmp:
+        src, out = os.path.join(tmp, "m.wav"), os.path.join(tmp, "s.wav")
+        r.write_wav(src, 0.5 * np.sin(np.arange(r.SR) * 0.05))
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", src, "-af", st.UPMIX, out], check=True)
+        with wave.open(src, "rb") as a, wave.open(out, "rb") as b:
+            one = np.frombuffer(a.readframes(r.SR), np.int16).astype(int)
+            two = np.frombuffer(b.readframes(r.SR), np.int16).reshape(-1, 2).astype(int)
+        assert np.abs(two - one[:, None]).max() <= 1
 print("sound_stereo: ok")

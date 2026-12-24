@@ -501,9 +501,9 @@ def mux(silent, final, total, clips, music, music_volume, effects):
         else:
             mix.append("[s]")
     if effects and wav_channels(effects) == 2:  # a panned cue: bring voice and music to stereo at the same level
+        import sound_stereo
         for k, label in enumerate(mix[:-1]):  # the effects stem is always last
-            upmix = "pan=stereo|c0=c0|c1=c0" if label == "[vo]" else "aformat=channel_layouts=stereo"
-            graph.append(f"{label}{upmix}[w{k}]")
+            graph.append(f"{label}{sound_stereo.UPMIX}[w{k}]")
             mix[k] = f"[w{k}]"
     # v2 with voice: levels are already set, only limit peaks, so quiet lines are not lifted again
     final_level = ("alimiter=limit=0.84:level=false" if mix_v2_on() and voices else

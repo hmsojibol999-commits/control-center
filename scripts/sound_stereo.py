@@ -6,6 +6,10 @@ Balance law: the centre is unity on both sides, so a centred cue sounds as it di
 """
 import numpy as np
 
+# ffmpeg filter for voice and music when the effects are stereo: mono goes to both sides at unity
+# (the default upmix drops it 3 dB), stereo stays as it is.
+UPMIX = "pan=stereo|FL=FL+FC|FR=FR+FC"
+
 
 def _val(cue, key, low, high, default):
     v = cue.get(key) if isinstance(cue, dict) else None
