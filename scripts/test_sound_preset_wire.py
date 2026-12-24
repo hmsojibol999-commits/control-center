@@ -100,7 +100,8 @@ def main():
         run(True, {"sound_preset": "cinematic"})
         wet = pathlib.Path(d) / "wet.wav"
         assert r.sfx_track(cues, 3.0, wet) == 1
-        tail_dry, tail_wet = energy(dry, 1.5, 2.5), energy(wet, 1.5, 2.5)
+        start = 0.2 + len(r.effect("blip")) / r.SR + 0.05  # just after the dry sound ends
+        tail_dry, tail_wet = energy(dry, start, start + 0.4), energy(wet, start, start + 0.4)
         assert tail_wet > tail_dry * 5 + 1e-9, (tail_dry, tail_wet)  # reverb tail exists only with the preset
         check_duck()
         check_sharded_final(pathlib.Path(d))
