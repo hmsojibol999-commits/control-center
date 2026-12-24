@@ -4,7 +4,7 @@
  "goal": "Make Sonnet (free) turn a short brief into a premium video: visual direction, real 3D, motion, art styles, visual QA. Repo control-center, branch dev. No rewrite, no duplicate tools/skills.",
  "status": "active",
  "created": "2026-12-24T12:25:37.036Z",
- "updated": "2026-12-24T12:44:38.170Z",
+ "updated": "2026-12-24T12:46:13.858Z",
  "tasks": [
   {
    "id": 1,
@@ -24,7 +24,7 @@
   {
    "id": 4,
    "title": "M4 art-style primitives",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 5,
@@ -36,8 +36,8 @@
   "User's 'Start the project' + prompt authorise implementation. three 0.160.0 UMD (last with three.min.js, no build step).",
   "Sajib 12-24: references teach technique only. Modes ORIGINAL (default) / INSPIRED / RECREATE (only when asked); each project gets its own identity; stage3d defaults neutral. This upgrade uses references as INSPIRED benchmark."
  ],
- "next": "check_render ea855f897f55430d8ef780aab7d6352c, analyze_media, give video. Then toolbox-doc v4 entry for FX.stage3d; M4 art styles (ask for art-style reference again); M5 QA.",
- "last_sha": "b70b590b3ad224c2b685bd70f08fb7cd5bdfa760",
+ "next": "check_render both; inspect medium sheet and fix; analyze_media on ad; then toolbox/skill doc for FX.stage3d + FX.medium.",
+ "last_sha": "4d0422df0a9226dd35ab739ff3bb669fd01319c4",
  "log": [
   "12-24T12:27 auto: commit 55e1c97 to dev: creative engine M1: FX.stage3d (three 0.160.0), WebGL flags in render, VELA ad, ",
   "12-24T12:27 auto: run_command ce2e61f9: set -e",
@@ -48,12 +48,13 @@
   "12-24T12:39 auto: render_html job ea855f897f55430d8ef780aab7d6352c",
   "12-24T12:39 b70b590 on dev, check PASS. Final ad render job ea855f897f55430d8ef780aab7d6352c. Not shipped.",
   "12-24T12:44 auto: commit 4d0422d to dev: creative engine M4: FX.medium (paper cutout, pixel art, blueprint from one scene",
-  "12-24T12:44 auto: render_html job 17d06d230fc7455bb18771cf642dd254 (preview)"
+  "12-24T12:44 auto: render_html job 17d06d230fc7455bb18771cf642dd254 (preview)",
+  "12-24T12:46 4d0422d FX.medium. Jobs: ad final ea855f897f55430d8ef780aab7d6352c, medium preview 17d06d230fc7455bb18771cf642dd254."
  ],
  "notes": [
   "Sajib 12-24 uploaded the master prompt and said 'Start the project': implementation authorised.",
   "Upload 1 = premium product ad reference (43.7 s). Upload 2 is a 5 s phone camera clip, not the art-style reference: ask him to resend."
  ],
  "plan": "Audit (12-24): many video skills exist (director, motion-design, motion-styles, reference-breakdown, video-qa): upgrade them, do not add copies. FX.d3 is light; no three.js in libs; render_html.py launches Chromium without WebGL flags (screenshot.py has them). render-html.yml installs docker/render/libs/package.json from the engine ref, so engine_ref=dev can test new libs.\nM1: three 0.160.0 (MIT, UMD) in libs + WebGL flags + FX.stage3d (PBR, studio env, shadows, seek-pure camera) + test; benchmark on runner.\nM2: acceptance ad 8-10 s, original product; preview, inspect, fix, render.\nM3: Visual Director: tighten existing director/motion-design skill; reference-breakdown output = compact brief.\nM4: art styles (pixel, paper cutout, blueprint first).\nM5: visual QA contact-sheet checklist in video-qa.",
- "report": "Done: FX.stage3d + three.js + WebGL flags; VELA ad (preview inspected on render path); creative-freedom rules in skills. check PASS on b70b590. Pending: final MP4 + analyze_media. Not done: stage3d toolbox doc, art styles, QA upgrade, ship. Art-style reference video still missing."
+ "report": "Art-style reference received (47.5 s, 17 styles, same cat scene): used as INSPIRED benchmark. FX.medium (paper, pixel, blueprint) committed 4d0422d, NOT yet viewed, check not run. VELA final render running. Earlier check PASS b70b590. Not shipped."
 }
