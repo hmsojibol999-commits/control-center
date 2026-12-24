@@ -4,7 +4,7 @@
  "goal": "Professional, free-to-use Telegram bot that connects clients and developers. No payments, wallet or withdrawal. 12 languages. Hosted on Cloudflare. Separate new repo (proposed: client-dev-bot under hmsojibol999-commits). Sajib connects GitHub to Cloudflare and adds the bot token secret himself.",
  "status": "active",
  "created": "2026-12-23T18:26:10.831Z",
- "updated": "2026-12-24T04:13:27.214Z",
+ "updated": "2026-12-24T04:14:06.920Z",
  "tasks": [
   {
    "id": 1,
@@ -119,7 +119,8 @@
   "12-24T03:58 auto: commit 403e5ed to dev: test: command entity covers only the command word",
   "12-24T04:10 auto: commit d65a61f to dev: verification (phone, GitHub OAuth, website file, work sample), security fixes fo",
   "12-24T04:10 auto: commit b677be2 to dev: fix: two Bangla typos",
-  "12-24T04:13 T12 verified by reading verify.ts + CI green on b677be2. T15: adding es,id to devbridge-bot src/locales + src/i18n.ts"
+  "12-24T04:13 T12 verified by reading verify.ts + CI green on b677be2. T15: adding es,id to devbridge-bot src/locales + src/i18n.ts",
+  "12-24T04:14 auto: gh_commit 9a75776 to devbridge-bot@dev: i18n: add Spanish and Indonesian"
  ],
  "notes": [
   "Sajib: do NOT code until he says 'project start'; then start at once and finish the code",
