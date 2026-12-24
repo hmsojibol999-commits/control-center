@@ -4,7 +4,7 @@
  "goal": "Upgrade control-center's existing audio subsystem into a professional event-driven sound engine (recorded asset catalog, sound director plan, peak-aligned events, stereo multibus mix, sound sync QA, VELA A/B/C). Zero budget, no rebuild.",
  "status": "active",
  "created": "2026-12-24T17:14:41.506Z",
- "updated": "2026-12-24T18:07:18.097Z",
+ "updated": "2026-12-24T18:08:08.329Z",
  "tasks": [
   {
    "id": 1,
@@ -76,7 +76,8 @@
   "12-24T18:02 S3 verified and closed; starting S4",
   "12-24T18:03 auto: commit 0f847ca to dev: WIP S4: opt-in stereo pan, pan_to and fades for sfx cues; mono path unchanged; u",
   "12-24T18:06 auto: commit b9d05ba to dev: S4: unity-gain stereo upmix (mono stems were 3 dB low), pan/pan_to/fades accepte",
-  "12-24T18:07 auto: commit a91e25c to dev: S4: sfx cues pass extra keys through (pan, fades) within the tool text budget; p"
+  "12-24T18:07 auto: commit a91e25c to dev: S4: sfx cues pass extra keys through (pan, fades) within the tool text budget; p",
+  "12-24T18:08 auto: commit a7c0e93 to dev: Fix: comment had swallowed sfx default and description"
  ],
  "notes": [
   "12-24 23:14 Sajib confirmed: the attached prompt is the real one (the other message was GPT's opinion). Start authorised.",
