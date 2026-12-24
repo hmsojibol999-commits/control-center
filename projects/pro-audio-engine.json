@@ -4,7 +4,7 @@
  "goal": "Upgrade control-center's existing audio subsystem into a professional event-driven sound engine (recorded asset catalog, sound director plan, peak-aligned events, stereo multibus mix, sound sync QA, VELA A/B/C). Zero budget, no rebuild.",
  "status": "active",
  "created": "2026-12-24T17:14:41.506Z",
- "updated": "2026-12-24T19:30:04.408Z",
+ "updated": "2026-12-24T19:30:05.790Z",
  "tasks": [
   {
    "id": 1,
@@ -49,7 +49,7 @@
   {
    "id": 9,
    "title": "S8 real assets: CC0 recorded SFX + instrument samples, pinned URL + sha256, fetch/cache/decode, play in sfx_track (AUDIO_SECOND_PASS.md)",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 10,
@@ -71,8 +71,8 @@
   "S6 previews are delivered as a draft release 'vela-s6-previews' (full 1080p60). Why: not public, no mp4 committed to the repo.",
   "AUDIO_SECOND_PASS.md holds the full original spec. Why: the 29-line summary dropped details (CI download cache, render-pipeline test, acceptance criteria)."
  ],
- "next": "command_result 60c6115a430243f09926959f1a8a423b; if green, update SOUND_LICENSES.md (17 Freesound/Kenney via Barty-Bart, 18 VCSL), mark S8 (task 9) done, then S9. If fail, fix. TRAP: silent synth fallback.",
- "last_sha": "0c299e5bfa14fbe8b28c172568ed6b9de59af234",
+ "next": "Read full AUDIO_SECOND_PASS.md sec 4+7. Fix: render_stages.py mux() lacks duck/recorded + recorded-sound report; SOUND_PRESET env gate (no workflow sets it) must work from explicit sound_preset; cache downloads in workflows. Then S9 music beds. TEST: integration on both render paths.",
+ "last_sha": "4700bac259c6e72b8af6cadec7470c4b60b657c9",
  "log": [
   "12-24T18:07 auto: commit a91e25c to dev: S4: sfx cues pass extra keys through (pan, fades) within the tool text budget; p",
   "12-24T18:08 auto: commit a7c0e93 to dev: Fix: comment had swallowed sfx default and description",
@@ -124,5 +124,5 @@
   "12-25 01:28: Sajib attached the full audit spec; it is now verbatim in AUDIO_SECOND_PASS.md (f17482e). Read the FULL file sections for each step, not a summary. Check against its 'Final acceptance criteria'."
  ],
  "plan": "Source: Sajib's master prompt 12-24 'Advanced Professional Audio Engine' (14 parts). Work on dev, never main; NO merge to main without Sajib's approval.\nOrder: S0 audit main (verify the 10 listed gaps; no code before it ends) -> S1 finish preset activation + htmlspec schema + tests + test_sound_preset_wire in CI -> S2 asset catalog (id, file, category, desc, tags, source URL, license, duration, rate, channels, loudness, peak, transient, use cases) + private import (check existing private storage before R2; no raw licensed audio in public repo; no paid service) + license check Sonniss GDC 2026 (hosted multi-user use!), Mixkit, Pixabay, Freesound (CC0 first, no NC) + small curated set -> S3 improve skill sound-direction: compact Sound Design Plan (identity, music, events, assets, layers, start/peak/end, gain, pan, fx, silence); no new overlapping skill -> S4 extend existing mixer: stereo, per-event pan/movement/gain/fade/pitch/reverb, buses (music, atmosphere, foley, UI, impacts), ducking incl. voice without touching voice engine, limiter, mono-safe; old cue format keeps working -> S5 QA: LUFS, TP, LRA, RMS, spectrum, clipping, stereo corr/width, silence, tails, overlaps, missing cues, per-event Sync Report (ms); human ear is final -> S6 VELA ad: A luxury minimal, B cinematic tech, C tactile product; different arrangements; reuse rendered frames -> S7 docs: CAPABILITIES, GAPS, HANDOFF, AGENT_CARD, sound docs.\nUpgrades the old M6 sound task of creative-engine-upgrade (that project's other tasks stay as they are).",
- "report": "12-25 S8 in progress: recorded-sound loader + 35 CC0 entries committed (ea008e5); catalog now 51. 3 of 38 skipped (piano C1, C2, C3; reason not checked). CI: no run on dev head. Verify job 60c6115a430243f09926959f1a8a423b: result not read yet. Left: SOUND_LICENSES.md, S9, S10, S7. Not ear-checked. main untouched."
+ "report": "12-25 S8 done: 51 catalog sounds, all loaded in job 62299c19f95f46debc6630669b7b5fb3 (tests sound_assets/stereo/plan/preset_wire/presets/qa/vela_plans pass); fix 0c299e5 (stereo shape, 429 retry); licences doc updated. Gaps vs spec: sharded render has no duck/recorded handling; preset still env-gated; VELA still synth; no music beds or atmosphere; nothing ear-checked; no real video rendered with recordings. main untouched."
 }
