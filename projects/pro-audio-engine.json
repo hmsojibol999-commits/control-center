@@ -4,7 +4,7 @@
  "goal": "Upgrade control-center's existing audio subsystem into a professional event-driven sound engine (recorded asset catalog, sound director plan, peak-aligned events, stereo multibus mix, sound sync QA, VELA A/B/C). Zero budget, no rebuild.",
  "status": "active",
  "created": "2026-12-24T17:14:41.506Z",
- "updated": "2026-12-24T19:42:45.714Z",
+ "updated": "2026-12-24T19:43:52.923Z",
  "tasks": [
   {
    "id": 1,
@@ -78,10 +78,9 @@
   "Sound test video defaults: 1920x1080, no voice, on-screen English sound names, on dev. Why: voice would mask sounds; names let Sajib judge each one.",
   "Order: remaining code (S8 leftovers, S9, mixer, QA, docs) with unit tests only; final video test last. Why: Sajib's instruction 12-25 01:42."
  ],
- "next": "Code only, no renders: compile_plan keeps catalog names; download cache in workflows; S9 music beds; priority ducking; QA per bus; docs. Last: render sound-test-60s.html once (engine_ref dev), analyze, deliver.",
- "last_sha": "790221998cfbaa9247fdaf8aac27c9d74053e479",
+ "next": "Code only, no renders: S9 recorded music beds (read AUDIO_SECOND_PASS.md sec 5), stop music low-pass for recorded beds, priority ducking (sec 6), QA per bus (sec 9), tests (sec 10), docs (sec 11). Last: one combined video test.",
+ "last_sha": "1b4e3f24c80cfa8010b016e15577b98351037fa9",
  "log": [
-  "12-24T18:20 auto: run_command 669fbf63: pip install -q numpy playwright >/dev/null 2>&1",
   "12-24T18:28 S4 buses: editing scripts/sound_stereo.py, render_html.py, sound_plan.py, test_sound_stereo.py, skills.ts (dev)",
   "12-24T18:29 auto: commit c86965c to dev: S4: opt-in effect buses (atmosphere, foley, ui, impacts) with per-bus ducking un",
   "12-24T18:29 auto: run_command 7e2c1d6e: set -e",
@@ -120,7 +119,8 @@
   "12-24T19:38 auto: render_html job ecc43ae52eae4231ae13aca93e5917ec (preview)",
   "12-24T19:39 Sound test HTML committed 7902219. PREVIEW job ecc43ae52eae4231ae13aca93e5917ec (engine_ref dev, music none) running.",
   "12-24T19:42 auto: commit 1b4e3f2 to dev: S8: sound plans keep recorded catalog names; cache sound downloads between rende",
-  "12-24T19:42 auto: run_command 8982196b: set -e"
+  "12-24T19:42 auto: run_command 8982196b: set -e",
+  "12-24T19:43 1b4e3f2: compile_plan keeps catalog names + sound download cache in both render workflows; 4 tests + yaml pass (job 8982196b4f544075b8255619b6621fea). Cache not exercised by a real render yet."
  ],
  "notes": [
   "12-24 23:14 Sajib confirmed: the attached prompt is the real one (the other message was GPT's opinion). Start authorised.",
@@ -134,5 +134,5 @@
   "12-25 01:42 Sajib: finish ALL coding first; only at the very end ONE combined test (new 1-min sound video, not VELA), then the project is done. No test video/final render before that. examples/sound/sound-test-60s.html is kept for it."
  ],
  "plan": "Source: Sajib's master prompt 12-24 'Advanced Professional Audio Engine' (14 parts). Work on dev, never main; NO merge to main without Sajib's approval.\nOrder: S0 audit main (verify the 10 listed gaps; no code before it ends) -> S1 finish preset activation + htmlspec schema + tests + test_sound_preset_wire in CI -> S2 asset catalog (id, file, category, desc, tags, source URL, license, duration, rate, channels, loudness, peak, transient, use cases) + private import (check existing private storage before R2; no raw licensed audio in public repo; no paid service) + license check Sonniss GDC 2026 (hosted multi-user use!), Mixkit, Pixabay, Freesound (CC0 first, no NC) + small curated set -> S3 improve skill sound-direction: compact Sound Design Plan (identity, music, events, assets, layers, start/peak/end, gain, pan, fx, silence); no new overlapping skill -> S4 extend existing mixer: stereo, per-event pan/movement/gain/fade/pitch/reverb, buses (music, atmosphere, foley, UI, impacts), ducking incl. voice without touching voice engine, limiter, mono-safe; old cue format keeps working -> S5 QA: LUFS, TP, LRA, RMS, spectrum, clipping, stereo corr/width, silence, tails, overlaps, missing cues, per-event Sync Report (ms); human ear is final -> S6 VELA ad: A luxury minimal, B cinematic tech, C tactile product; different arrangements; reuse rendered frames -> S7 docs: CAPABILITIES, GAPS, HANDOFF, AGENT_CARD, sound docs.\nUpgrades the old M6 sound task of creative-engine-upgrade (that project's other tasks stay as they are).",
- "report": "12-25 01:50ish: S8 fixes 1e95eac (sharded duck/recorded/report, stereo sync crash, preset w/o env); 7 sound tests pass, 51/51 load (job 7bb63e275ab14f17bf8b163e506840b2). Sound test video: examples/sound/sound-test-60s.html, 65 numbered sounds (51 files + 14 synth). Preview running; final not rendered. Not in video: event ducking (no music bed), recorded atmosphere, most other synth names. main untouched."
+ "report": "12-25 01:50: Code fixes through 1b4e3f2 (sharded render, preset w/o env, plan keeps recordings, download cache). Unit tests pass. Left: music beds, atmosphere recordings, priority ducking, per-bus QA, render-path/ffmpeg tests, docs, then ONE final video test (examples/sound/sound-test-60s.html). Nothing ear-checked. main untouched."
 }
