@@ -519,6 +519,10 @@ def audio_report(path):
         return f"audio: could not measure ({str(error)[:80]})"
 
 
+# WebGL on CPU runners (FX.stage3d, GL transitions): without these newer Chromium refuses a software context.
+GL_ARGS = ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"]
+
+
 def extra_libs():
     """Libraries named in scripts/libs.json (files inside LIBS_DIR) and the scripts/fx-*.js wrappers. They are served
     as lib/<name>.js and cost nothing unless a page asks for them with <script src="lib/<name>.js">."""
@@ -658,7 +662,7 @@ def _chunk_worker(job):
 
     with sync_playwright() as p:
         browser = p.chromium.launch(args=["--proxy-server=http://127.0.0.1:9",
-                                          "--force-webrtc-ip-handling-policy=disable_non_proxied_udp"])
+                                          "--force-webrtc-ip-handling-policy=disable_non_proxied_udp", *GL_ARGS])
         context = browser.new_context(viewport={"width": width, "height": height},
                                       device_scale_factor=scale, service_workers="block")
         context.route("**/*", route)
@@ -782,7 +786,7 @@ def main():
     with sync_playwright() as p:
         # The dead proxy blocks any network traffic that request routing does not catch.
         browser = p.chromium.launch(args=["--proxy-server=http://127.0.0.1:9",
-                                          "--force-webrtc-ip-handling-policy=disable_non_proxied_udp"])
+                                          "--force-webrtc-ip-handling-policy=disable_non_proxied_udp", *GL_ARGS])
         context = browser.new_context(viewport={"width": spec["width"], "height": spec["height"]},
                                       device_scale_factor=2,  # 2x supersampling, scaled down when encoding
                                       service_workers="block")

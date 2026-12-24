@@ -7,5 +7,6 @@
   "gsap-customease": "gsap/dist/CustomEase.min.js",
   "gsap-text": "gsap/dist/TextPlugin.min.js",
   "lottie": "lottie-web/build/player/lottie.min.js",
-  "gl-transitions": "gl-transitions/gl-transitions.js"
+  "gl-transitions": "gl-transitions/gl-transitions.js",
+  "three": "three/build/three.min.js"
 }
