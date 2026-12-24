@@ -7,6 +7,8 @@ import hashlib
 import json
 import os
 import subprocess
+import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -28,7 +30,20 @@ def items():
     return _items
 
 
-def fetch(entry, folder=None, opener=urllib.request.urlopen):
+def download(request, opener, sleep, tries=5):
+    """Read the file; wait and try again when the host is busy (429 or 5xx)."""
+    for attempt in range(tries):
+        try:
+            with opener(request, timeout=30) as response:
+                return response.read(MAX_BYTES + 1)
+        except urllib.error.HTTPError as error:
+            if attempt == tries - 1 or error.code not in (429, 500, 502, 503, 504):
+                raise
+            after = str((error.headers or {}).get("Retry-After", ""))
+            sleep(min(int(after) if after.isdigit() else 2 ** (attempt + 1), 30))
+
+
+def fetch(entry, folder=None, opener=urllib.request.urlopen, sleep=time.sleep):
     folder = Path(folder or os.environ.get("SOUND_CACHE") or Path.home() / ".cache" / "docuvideo-sounds")
     folder.mkdir(parents=True, exist_ok=True)
     path = folder / (entry["sha256"] + Path(entry["file"]).suffix)
@@ -37,8 +52,7 @@ def fetch(entry, folder=None, opener=urllib.request.urlopen):
     if not entry["source"].startswith("https://"):
         raise ValueError("source is not https")
     request = urllib.request.Request(entry["source"], headers={"User-Agent": "docuvideo"})
-    with opener(request, timeout=30) as response:
-        data = response.read(MAX_BYTES + 1)
+    data = download(request, opener, sleep)
     if len(data) > MAX_BYTES or hashlib.sha256(data).hexdigest() != entry["sha256"]:
         raise ValueError("sha256 mismatch or file too large")
     part = path.with_suffix(".part")

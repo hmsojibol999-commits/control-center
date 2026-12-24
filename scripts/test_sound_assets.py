@@ -4,6 +4,7 @@ import io
 import os
 import sys
 import tempfile
+import urllib.error
 
 import numpy as np
 
@@ -25,6 +26,30 @@ with tempfile.TemporaryDirectory() as folder:
         raise AssertionError("a wrong hash was accepted")
     except ValueError:
         pass
+
+# a busy host (429) is tried again; a missing file (404) is not
+calls, waits = [], []
+
+
+def busy(code, times):
+    def open_(*_, **__):
+        calls.append(code)
+        if len(calls) <= times:
+            raise urllib.error.HTTPError(entry["source"], code, "no", {}, None)
+        return io.BytesIO(data)
+    return open_
+
+
+with tempfile.TemporaryDirectory() as folder:
+    assert a.fetch(entry, folder, busy(429, 2), waits.append).read_bytes() == data
+    assert len(calls) == 3 and waits == [2, 4]
+with tempfile.TemporaryDirectory() as folder:
+    calls.clear()
+    try:
+        a.fetch(entry, folder, busy(404, 9), waits.append)
+        raise AssertionError("a 404 was accepted")
+    except urllib.error.HTTPError:
+        assert len(calls) == 1
 
 stereo = np.zeros((1000, 2))
 stereo[100:200, 0] = 0.2

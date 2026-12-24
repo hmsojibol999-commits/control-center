@@ -72,8 +72,9 @@ def tail(cue):
 def shape(sound, cue, rate):
     """Pitch, then reverb, then fades. A cue with none of them gets the same array back."""
     if np.ndim(sound) == 2:  # a stereo recording: each side on its own
-        sides = [shape(sound[:, c], cue, rate) for c in (0, 1)]
-        return sound if sides[0] is sound[:, 0] else np.stack(sides, axis=1)
+        columns = [sound[:, c] for c in (0, 1)]  # kept: each slice makes a new object
+        sides = [shape(column, cue, rate) for column in columns]
+        return sound if sides[0] is columns[0] else np.stack(sides, axis=1)
     k, wet = speed(cue), _val(cue, "reverb", 0, 1, 0.0)
     if k != 1:
         sound = np.interp(np.arange(0, len(sound), k), np.arange(len(sound)), sound)
