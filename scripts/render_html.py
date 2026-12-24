@@ -299,7 +299,10 @@ def effect(name):
 def sfx_track(cues, seconds, path):
     import sound_stereo
     stereo = sound_stereo.wants_stereo(cues[:300])  # any pan: two channels, else mono as before
-    mix = np.zeros((int(seconds * SR) + 1, 2) if stereo else int(seconds * SR) + 1)
+    silence = np.zeros((int(seconds * SR) + 1, 2) if stereo else int(seconds * SR) + 1)
+    stems = {"": silence}  # "" is the plain effects stem; a cue with a bus gets its own
+    for bus in sound_stereo.BUSES:  # a stem left by an earlier render must not be mixed in
+        sound_stereo.bus_path(path, bus).unlink(missing_ok=True)
     cache, used = {}, 0
     for cue in cues[:300]:
         try:
@@ -326,21 +329,29 @@ def sfx_track(cues, seconds, path):
         seg = sound_stereo.shape(sound, cue, SR)
         if stereo:
             seg = sound_stereo.place(seg, cue)
+        bus = sound_stereo.bus_of(cue)
+        if cue.get("bus") and not bus:
+            print(f"WARNING sfx bus '{cue['bus']}' is not known: used the plain effects stem", flush=True)
+        if bus not in stems:
+            stems[bus] = np.zeros_like(silence)
+        mix = stems[bus]
         seg = seg[: len(mix) - i]
         mix[i:i + len(seg)] += seg * min(1.0, max(0.0, volume))
         used += 1
     if used:
         if PRESET:  # SOUND_PRESET=1: sfx gain and reverb tail from the preset
             import sound_presets
-            n = len(mix)
-            sides = [mix[:, c] for c in (0, 1)] if stereo else [mix]
-            sides = [sound_presets.reverb(x * PRESET["sfx_gain"], PRESET["reverb_mix"], PRESET["reverb_decay"])[:n]
-                     for x in sides]
-            mix = np.stack(sides, axis=1) if stereo else sides[0]
-        peak = float(np.max(np.abs(mix)))
-        if peak > 0.9:  # stacked effects must not hard-clip before the mix chain
-            mix = mix * (0.9 / peak)
-        write_wav(path, mix)
+            n = len(silence)
+            for bus, mix in stems.items():
+                sides = [mix[:, c] for c in (0, 1)] if stereo else [mix]
+                sides = [sound_presets.reverb(x * PRESET["sfx_gain"], PRESET["reverb_mix"], PRESET["reverb_decay"])[:n]
+                         for x in sides]
+                stems[bus] = np.stack(sides, axis=1) if stereo else sides[0]
+        # one gain for all stems, so their balance stays; stacked effects must not hard-clip
+        peak = max(float(np.max(np.abs(x))) for x in [sum(stems.values()), *stems.values()])
+        gain = 0.9 / peak if peak > 0.9 else 1.0
+        for bus, mix in stems.items():
+            write_wav(sound_stereo.bus_path(path, bus) if bus else path, mix * gain)
     return used
 
 
@@ -461,7 +472,13 @@ def mux(silent, final, total, clips, music, music_volume, effects):
         graph.append(voice_line_filter(index, n, tempo, start, mix_v2_on(), gain))
         voices.append(f"[v{n}]")
         index += 1
-    keys = int(bool(music)) + int(bool(effects)) if voices else 0
+    stems = []  # effect stems as (file, ducking); the plain one first, then any bus stems
+    if effects:
+        import sound_stereo
+        stems = [(effects, sound_stereo.PLAIN_DUCK)]
+        stems += [(sound_stereo.bus_path(effects, bus), duck) for bus, duck in sound_stereo.BUSES.items()
+                  if sound_stereo.bus_path(effects, bus).exists()]
+    keys = int(bool(music)) + len(stems) if voices else 0
     if voices:
         dynamics = ("alimiter=limit=0.84:level=false" if mix_v2_on() else
                     "acompressor=threshold=0.125:ratio=3:attack=8:release=120:makeup=1.5,"
@@ -490,7 +507,23 @@ def mux(silent, final, total, clips, music, music_volume, effects):
             mix.append("[m2]")
         else:
             mix.append("[m]")
-    if effects:
+    if len(stems) > 1:  # buses: duck each stem its own way, then one filter and limiter for all effects
+        parts = []
+        for j, (path, (threshold, ratio, attack, release)) in enumerate(stems):
+            cmd += ["-i", str(path)]
+            graph.append(f"[{index}:a]aresample={SR}[s{j}]")
+            index += 1
+            if voices:
+                graph.append(f"[s{j}][k{key}]sidechaincompress=threshold={threshold}:ratio={ratio}:"
+                             f"attack={attack}:release={release}[d{j}]")
+                key += 1
+                parts.append(f"[d{j}]")
+            else:
+                parts.append(f"[s{j}]")
+        graph.append(f"{''.join(parts)}amix=inputs={len(parts)}:duration=longest:normalize=0,"
+                     "lowpass=f=7500,alimiter=limit=0.35:level=false[fx]")
+        mix.append("[fx]")
+    elif effects:
         cmd += ["-i", str(effects)]
         graph.append(f"[{index}:a]aresample={SR},lowpass=f=7500,alimiter=limit=0.35:level=false[s]")
         index += 1

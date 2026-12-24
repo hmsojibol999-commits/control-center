@@ -65,4 +65,32 @@ if shutil.which("ffmpeg"):  # a mono stem keeps its level on both sides
             one = np.frombuffer(a.readframes(r.SR), np.int16).astype(int)
             two = np.frombuffer(b.readframes(r.SR), np.int16).reshape(-1, 2).astype(int)
         assert np.abs(two - one[:, None]).max() <= 1
+# mono downmix of a panned cue: no phase cancel, never louder than the centred cue
+down = st.place(x, {"pan": -0.6, "pan_to": 0.8}).mean(axis=1)
+assert np.all(down * x >= 0) and np.all(np.abs(down) <= np.abs(x) + 1e-12)
+assert np.all(np.abs(down) >= 0.5 * np.abs(x) - 1e-12)
+
+# buses: own stem per bus, plain stem as before, stale stems removed
+with tempfile.TemporaryDirectory() as tmp:
+    sfx, ui = os.path.join(tmp, "sfx.wav"), os.path.join(tmp, "sfx_ui.wav")
+    assert r.sfx_track([base, dict(base, at=2.0, bus="ui")], 3.0, sfx) == 2 and os.path.exists(ui)
+    with wave.open(sfx, "rb") as f:
+        plain = np.frombuffer(f.readframes(f.getnframes()), np.int16)
+    assert np.array_equal(plain.astype(float), mono[:, 0])
+    assert r.sfx_track([base], 3.0, sfx) == 1 and not os.path.exists(ui)
+assert not sp.compile_plan({"events": [dict(plan["events"][0], bus="music")]}, r.effect)["ok"]
+assert sp.compile_plan({"events": [dict(plan["events"][0], bus="ui")]}, r.effect)["cues"][0]["bus"] == "ui"
+
+if shutil.which("ffmpeg"):  # the real mux runs with voice, music and two buses, mono and stereo
+    with tempfile.TemporaryDirectory() as tmp:
+        video, voice, sfx = (r.Path(tmp) / n for n in ("v.mp4", "voice.wav", "sfx.wav"))
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "lavfi", "-i", "color=s=64x64:d=3",
+                        "-c:v", "mpeg4", str(video)], check=True)
+        r.write_wav(voice, 0.3 * np.sin(np.arange(r.SR) * 0.05))
+        for pan in (0, 0.5):
+            cues = [dict(base, pan=pan), dict(base, bus="ui"), dict(base, at=2.0, bus="atmosphere")]
+            assert r.sfx_track(cues, 3.0, sfx) == 3
+            final = r.Path(tmp) / f"out{int(pan * 10)}.mp4"
+            r.mux(video, final, 3.0, [(voice, 0.2, 1.0)], (voice, "wav"), 0.35, sfx)
+            assert final.stat().st_size > 0
 print("sound_stereo: ok")

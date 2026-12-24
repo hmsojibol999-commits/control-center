@@ -3,9 +3,18 @@
 A cue opts in with pan (-1 left .. 1 right) or pan_to (moves from pan to pan_to while it plays).
 Without them the sfx stem and the final mix stay as before. fade_in and fade_out are in seconds.
 pitch (0.5..2) plays the sound faster or slower; reverb (0..1) is the wet share of a short tail.
+bus (atmosphere, foley, ui, impacts) writes the cue to its own stem, ducked under speech in its own way.
+Music is its own stem already. A cue without a bus stays in the plain effects stem, as before.
 Balance law: the centre is unity on both sides, so a centred cue sounds as it did in mono.
 """
+from pathlib import Path
+
 import numpy as np
+
+# Ducking under speech: (threshold, ratio, attack ms, release ms).
+PLAIN_DUCK = (0.03, 3, 10, 250)
+BUSES = {"atmosphere": (0.02, 6, 20, 400), "foley": (0.03, 3, 10, 250),
+         "ui": (0.03, 2, 10, 200), "impacts": (0.03, 4, 5, 300)}
 
 # ffmpeg filter for voice and music when the effects are stereo: mono goes to both sides at unity
 # (the default upmix drops it 3 dB), stereo stays as it is.
@@ -17,6 +26,17 @@ def _val(cue, key, low, high, default):
     if not isinstance(v, (int, float)) or isinstance(v, bool) or not np.isfinite(v):
         return default
     return float(min(high, max(low, v)))
+
+
+def bus_of(cue):
+    bus = cue.get("bus") if isinstance(cue, dict) else None
+    return bus if isinstance(bus, str) and bus in BUSES else ""
+
+
+def bus_path(path, bus):
+    """Where the stem of a bus sits, next to the plain effects stem."""
+    path = Path(path)
+    return path.with_name(f"{path.stem}_{bus}{path.suffix}")
 
 
 def wants_stereo(cues):

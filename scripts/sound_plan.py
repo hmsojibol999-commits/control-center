@@ -6,7 +6,7 @@ part must land. resolve() turns that into at = peak_at - lag, so old cues are no
 Plan: {identity, music, silence: [[from, to]],
        events: [{event: what is seen, sfx: name, peak_at or at, layer: lead|support|bed, volume, pan, fx}]}
 sfx may be a sound_catalog name: its fallback synth sound plays (catalog files are not fetched yet).
-pan, pan_to (-1..1), fade_in, fade_out (seconds), pitch and reverb go into the cues (see sound_stereo). fx is a note only.
+pan, pan_to (-1..1), fade_in, fade_out (seconds), pitch, reverb and bus go into the cues (see sound_stereo). fx is a note only.
 """
 import numpy as np
 
@@ -71,6 +71,8 @@ def compile_plan(plan, effect, catalog=(), rate=SR):
                  for k, low, high in (("pan_to", -1, 1), ("fade_in", 0, 10), ("fade_out", 0, 10),
                                       ("pitch", 0.5, 2), ("reverb", 0, 1))):
             errors.append(f"{tag}: pan_to -1..1, fades 0..10 s, pitch 0.5..2, reverb 0..1")
+        elif "bus" in e and sound_stereo.bus_of(e) != e["bus"]:
+            errors.append(f"{tag}: bus {'/'.join(sound_stereo.BUSES)}")
         else:
             late = lag(sound, rate) / sound_stereo.speed(e) if "peak_at" in e else 0.0
             start = max(0.0, peak - late)
@@ -81,7 +83,7 @@ def compile_plan(plan, effect, catalog=(), rate=SR):
                 warnings.append(f"{tag}: plays during a planned silence")
             rows.append((start, end, layer, tag,
                          {"at": round(start, 3), "name": name, "volume": volume,
-                          **{k: e[k] for k in ("pan", "pan_to", "fade_in", "fade_out", "pitch", "reverb") if k in e}}))
+                          **{k: e[k] for k in ("pan", "pan_to", "fade_in", "fade_out", "pitch", "reverb", "bus") if k in e}}))
     rows.sort(key=lambda r: r[0])
     for start, _, layer, tag, _cue in rows:
         live = [r for r in rows if r[0] <= start < r[1]]
