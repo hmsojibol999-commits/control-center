@@ -4,7 +4,7 @@
  "goal": "Upgrade control-center's existing audio subsystem into a professional event-driven sound engine (recorded asset catalog, sound director plan, peak-aligned events, stereo multibus mix, sound sync QA, VELA A/B/C). Zero budget, no rebuild.",
  "status": "active",
  "created": "2026-12-24T17:14:41.506Z",
- "updated": "2026-12-24T19:42:41.404Z",
+ "updated": "2026-12-24T19:42:45.714Z",
  "tasks": [
   {
    "id": 1,
@@ -81,7 +81,6 @@
  "next": "Code only, no renders: compile_plan keeps catalog names; download cache in workflows; S9 music beds; priority ducking; QA per bus; docs. Last: render sound-test-60s.html once (engine_ref dev), analyze, deliver.",
  "last_sha": "790221998cfbaa9247fdaf8aac27c9d74053e479",
  "log": [
-  "12-24T18:20 auto: commit c2f1373 to dev: Fix pitch/peak_at test: use a peak late enough that the start is not clamped to ",
   "12-24T18:20 auto: run_command 669fbf63: pip install -q numpy playwright >/dev/null 2>&1",
   "12-24T18:28 S4 buses: editing scripts/sound_stereo.py, render_html.py, sound_plan.py, test_sound_stereo.py, skills.ts (dev)",
   "12-24T18:29 auto: commit c86965c to dev: S4: opt-in effect buses (atmosphere, foley, ui, impacts) with per-bus ducking un",
@@ -120,7 +119,8 @@
   "12-24T19:37 auto: commit 7902219 to dev: examples: 60 s sound test video (every catalog sound numbered on screen, plus sy",
   "12-24T19:38 auto: render_html job ecc43ae52eae4231ae13aca93e5917ec (preview)",
   "12-24T19:39 Sound test HTML committed 7902219. PREVIEW job ecc43ae52eae4231ae13aca93e5917ec (engine_ref dev, music none) running.",
-  "12-24T19:42 auto: commit 1b4e3f2 to dev: S8: sound plans keep recorded catalog names; cache sound downloads between rende"
+  "12-24T19:42 auto: commit 1b4e3f2 to dev: S8: sound plans keep recorded catalog names; cache sound downloads between rende",
+  "12-24T19:42 auto: run_command 8982196b: set -e"
  ],
  "notes": [
   "12-24 23:14 Sajib confirmed: the attached prompt is the real one (the other message was GPT's opinion). Start authorised.",
