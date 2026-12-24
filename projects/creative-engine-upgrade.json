@@ -4,7 +4,7 @@
  "goal": "Make Sonnet (free) turn a short brief into a premium video: visual direction, real 3D, motion, art styles, visual QA. Repo control-center, branch dev. No rewrite, no duplicate tools/skills.",
  "status": "active",
  "created": "2026-12-24T12:25:37.036Z",
- "updated": "2026-12-24T12:25:48.509Z",
+ "updated": "2026-12-24T12:27:35.225Z",
  "tasks": [
   {
    "id": 1,
@@ -37,7 +37,9 @@
  ],
  "next": "Commit scripts/fx-stage3d.js, libs.json, libs/package.json, WebGL flags in render_html.py, scripts/test_stage3d.py; run on runner.",
  "last_sha": "66a85f8620f86b84e10f7f8f619666d9f1011e6b",
- "log": [],
+ "log": [
+  "12-24T12:27 auto: commit 55e1c97 to dev: creative engine M1: FX.stage3d (three 0.160.0), WebGL flags in render, VELA ad, "
+ ],
  "notes": [
   "Sajib 12-24 uploaded the master prompt and said 'Start the project': implementation authorised.",
   "Upload 1 = premium product ad reference (43.7 s). Upload 2 is a 5 s phone camera clip, not the art-style reference: ask him to resend."
