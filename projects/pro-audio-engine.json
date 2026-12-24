@@ -4,7 +4,7 @@
  "goal": "Upgrade control-center's existing audio subsystem into a professional event-driven sound engine (recorded asset catalog, sound director plan, peak-aligned events, stereo multibus mix, sound sync QA, VELA A/B/C). Zero budget, no rebuild.",
  "status": "active",
  "created": "2026-12-24T17:14:41.506Z",
- "updated": "2026-12-24T18:41:35.928Z",
+ "updated": "2026-12-24T18:41:40.081Z",
  "tasks": [
   {
    "id": 1,
@@ -52,12 +52,12 @@
   "Sound catalog reuses asset_manifest licence/source/hash checks (no second licence list). Why: no overlapping system.",
   "Catalog stays CC0 only; Sonniss v2.0 left out. Why: it bars supplying sounds via a service/SDK/template; use by other users of a hosted tool is unsure.",
   "Bus = opt-in cue key atmosphere|foley|ui|impacts, music stays its own stem; voice duck ratio 6/3/2/4. Why: beds yield most, short UI cues stay audible; no bus = old graph. Not ear-tested.",
-  "Sync report is on by default when a video has effects. Why: report text only, video unchanged, errors are caught."
+  "Sync report is on by default when a video has effects. Why: report text only, video unchanged, errors are caught.",
+  "S6 previews are delivered as a draft release 'vela-s6-previews' (full 1080p60). Why: not public, no mp4 committed to the repo."
  ],
- "next": "S6 heavy part: script renders examples/ad-vela.html frames ONCE, mixes vela-a/b/c (compile_plan + sfx_track + mux, ref dev) + sound_qa report each. Find a way to deliver 3 mp4 (draft release/artifact), not commit to repo.",
- "last_sha": "0b7fcf23300706c25567e03ddcadbfb6e896c90c",
+ "next": "S6: check the vela_previews run_command job; if ok, give Sajib draft release 'vela-s6-previews' for ear check; then S7 docs/handoff.",
+ "last_sha": "63d3fb4876ffd1f8e39b207d668f03f6156ed979",
  "log": [
-  "12-24T17:32 auto: commit 5b87a70 to dev: S1: fix preset wiring test window (measured: blip 0.08s, tail energy 0.13 with p",
   "12-24T17:33 S1 fixed + check PASS (5b87a70). Starting S2: catalog format + validator + test (no downloads yet). Files: scripts/sfx_library.py, new scripts/sound_catalog.py",
   "12-24T17:33 auto: commit e3ac58b to dev: S2: sound catalog metadata, validator and search on top of asset_manifest + test",
   "12-24T17:37 auto: run_command b186bc50: set -e",
@@ -96,7 +96,8 @@
   "12-24T18:38 auto: run_command cd3639ac: set -e",
   "12-24T18:38 S6 plans done: examples/sound/vela-{a,b,c}.json, scripts/test_vela_plans.py (0b7fcf2), job cd3639ac417a4025a025fd635e5de7f2 ok. No render yet.",
   "12-24T18:41 auto: commit dbea343 to dev: S6: script that renders VELA once and mixes sound plans A/B/C",
-  "12-24T18:41 auto: commit 63d3fb4 to dev: S6: read video length from the render report"
+  "12-24T18:41 auto: commit 63d3fb4 to dev: S6: read video length from the render report",
+  "12-24T18:41 S6: scripts/vela_previews.py committed on dev; starting the render job now"
  ],
  "notes": [
   "12-24 23:14 Sajib confirmed: the attached prompt is the real one (the other message was GPT's opinion). Start authorised.",
