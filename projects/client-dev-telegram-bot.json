@@ -4,17 +4,17 @@
  "goal": "Professional, free-to-use Telegram bot that connects clients and developers. No payments, wallet or withdrawal. 12 languages. Hosted on Cloudflare. Separate new repo (proposed: client-dev-bot under hmsojibol999-commits). Sajib connects GitHub to Cloudflare and adds the bot token secret himself.",
  "status": "active",
  "created": "2026-12-23T18:26:10.831Z",
- "updated": "2026-12-23T18:34:07.430Z",
+ "updated": "2026-12-24T03:30:41.865Z",
  "tasks": [
   {
    "id": 1,
    "title": "Create new repo, test repo tools on it, record result in CAPABILITIES.md",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 2,
    "title": "Scaffold Worker + TypeScript + grammY, CI, tests, webhook secret check",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": 3,
@@ -24,17 +24,17 @@
   {
    "id": 4,
    "title": "i18n system with en + bn and missing-key test",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": 5,
    "title": "/start, language, consent, role selection",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": 6,
    "title": "Developer and client profiles: create, preview, edit, hide, delete",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 7,
@@ -93,10 +93,11 @@
   }
  ],
  "decisions": [
-  "Sajib said start (12-24). Bot name DevBridge, new repo devbridge-bot (separate Cloudflare connect)."
+  "Sajib said start (12-24). Bot name DevBridge, new repo devbridge-bot (separate Cloudflare connect).",
+  "Feature migrations are added per task (0002 = profiles/skills/sessions). Skill names (tech terms) are not translated. One unfinished form per user. CI (not the check tool) verifies devbridge-bot."
  ],
- "next": "devbridge-bot@dev: add typecheck to ci.yml, migrations/0002_profiles.sql, src/fields.ts, src/profiles.ts, flow test. CI green on 15d0776 before this.",
- "last_sha": "74c791bf515679c6d3f8dc41f42679a5f870f4a5",
+ "next": "Task 7 (client projects) on devbridge-bot@dev. 5c2347e CI green (4 tests). Not tested live on Telegram. Do not ship without Sajib.",
+ "last_sha": "66a85f8620f86b84e10f7f8f619666d9f1011e6b",
  "log": [
   "12-23T18:27 auto: repo_onboard devbridge-bot (app)",
   "12-23T18:28 auto: commit 15d0776 to dev: WIP: scaffold, D1 schema, i18n en+bn, /start, language, consent, roles",
