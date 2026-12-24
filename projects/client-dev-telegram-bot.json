@@ -4,7 +4,7 @@
  "goal": "Professional, free-to-use Telegram bot that connects clients and developers. No payments, wallet or withdrawal. 12 languages. Hosted on Cloudflare. Separate new repo (proposed: client-dev-bot under hmsojibol999-commits). Sajib connects GitHub to Cloudflare and adds the bot token secret himself.",
  "status": "active",
  "created": "2026-12-23T18:26:10.831Z",
- "updated": "2026-12-24T07:30:11.082Z",
+ "updated": "2026-12-24T07:38:38.978Z",
  "tasks": [
   {
    "id": 1,
@@ -143,7 +143,8 @@
   "12-24T06:33 auto: ship dev -> main 7090bdc",
   "12-24T06:46 auto: gh_commit f0ef3ff to devbridge-bot@dev: config: set D1 database id",
   "12-24T06:47 auto: ship dev -> main 18c4867",
-  "12-24T07:06 Read devbridge-bot main: error = errorBoundary reply; first DB call is admit() on users table. Asked Sajib to verify D1 tables."
+  "12-24T07:06 Read devbridge-bot main: error = errorBoundary reply; first DB call is admit() on users table. Asked Sajib to verify D1 tables.",
+  "12-24T07:38 auto: commit 895e501 to dev: ui: cleaner menu with settings, coloured buttons, bottom quick keyboard"
  ],
  "notes": [
   "Sajib: do NOT code until he says 'project start'; then start at once and finish the code",
