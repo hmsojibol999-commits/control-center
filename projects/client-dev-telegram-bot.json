@@ -4,7 +4,7 @@
  "goal": "Professional, free-to-use Telegram bot that connects clients and developers. No payments, wallet or withdrawal. 12 languages. Hosted on Cloudflare. Separate new repo (proposed: client-dev-bot under hmsojibol999-commits). Sajib connects GitHub to Cloudflare and adds the bot token secret himself.",
  "status": "active",
  "created": "2026-12-23T18:26:10.831Z",
- "updated": "2026-12-24T03:32:05.536Z",
+ "updated": "2026-12-24T03:33:07.554Z",
  "tasks": [
   {
    "id": 1,
@@ -39,7 +39,7 @@
   {
    "id": 7,
    "title": "Client project posts and statuses",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": 8,
@@ -94,9 +94,10 @@
  ],
  "decisions": [
   "Sajib said start (12-24). Bot name DevBridge, new repo devbridge-bot (separate Cloudflare connect).",
-  "Feature migrations are added per task (0002 = profiles/skills/sessions). Skill names (tech terms) are not translated. One unfinished form per user. CI (not the check tool) verifies devbridge-bot."
+  "Feature migrations are added per task (0002 = profiles/skills/sessions). Skill names (tech terms) are not translated. One unfinished form per user. CI (not the check tool) verifies devbridge-bot.",
+  "Project needs a client profile first; max 20 per client; expires 30 days after publish/reopen (computed on read, cron comes in task 10)."
  ],
- "next": "Task 7 (client projects) on devbridge-bot@dev. 5c2347e CI green (4 tests). Not tested live on Telegram. Do not ship without Sajib.",
+ "next": "Task 8 (search, filters, saved, match score) on devbridge-bot@dev. d49b358 CI green. Not tested live on Telegram. Do not ship without Sajib.",
  "last_sha": "66a85f8620f86b84e10f7f8f619666d9f1011e6b",
  "log": [
   "12-23T18:27 auto: repo_onboard devbridge-bot (app)",
