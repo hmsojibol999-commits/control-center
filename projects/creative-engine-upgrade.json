@@ -4,7 +4,7 @@
  "goal": "Make Sonnet (free) turn a short brief into a premium video: visual direction, real 3D, motion, art styles, visual QA. Repo control-center, branch dev. No rewrite, no duplicate tools/skills.",
  "status": "active",
  "created": "2026-12-24T12:25:37.036Z",
- "updated": "2026-12-24T16:01:11.661Z",
+ "updated": "2026-12-24T16:18:06.835Z",
  "tasks": [
   {
    "id": 1,
@@ -43,7 +43,7 @@
   "Sound Director rule (Sajib): every sfx needs a visual event and exact timing; if it adds nothing, leave it out. Applies to M6 and every video.",
   "Sajib 12-24: finish all, render last, then move to main (ship authorised)."
  ],
- "next": "check_render 754985e65aba4d7fa7d16a90e4315114 -> analyze_media (sound sync, frames: rim light) -> ship dev to main (Sajib 12-24 ordered: finish then ship).",
+ "next": "Render 754985e65aba4d7fa7d16a90e4315114 still running. When Sajib says done: check_render -> analyze_media -> CI green on dev -> ship dev to main -> report.",
  "last_sha": "2ff626dc57d6d0c14908c9f19e5c4aab0a6caec6",
  "log": [
   "12-24T12:27 auto: commit 55e1c97 to dev: creative engine M1: FX.stage3d (three 0.160.0), WebGL flags in render, VELA ad, ",
@@ -81,7 +81,8 @@
   "Upload 1 = premium product ad reference (43.7 s). Upload 2 is a 5 s phone camera clip, not the art-style reference: ask him to resend.",
   "Sajib 12-24 (chat): resent master prompt + creative-freedom addition (already in b70b590); mentioned sound/work delay (wording unclear: confirm if he meant late sound).",
   "Sajib 12-24: sound work was postponed earlier so it could get MORE importance. Treat sound design as a high-priority milestone, not a finishing touch.",
-  "Sajib 12-24 STRICT: sound must be the best; act as Sound Director. Voice = Chatterbox (not ours to build). Our work: all SFX (transitions, whoosh etc.), perfect timing, no extra or cluttered sound that spoils the video."
+  "Sajib 12-24 STRICT: sound must be the best; act as Sound Director. Voice = Chatterbox (not ours to build). Our work: all SFX (transitions, whoosh etc.), perfect timing, no extra or cluttered sound that spoils the video.",
+  "12-24 22:17 (Dhaka) Sajib: after render 754985e6, analyze video, then move all code to main (ship). After that his agent gives a new sound project; do not start it before."
  ],
  "plan": "Audit (12-24): many video skills exist (director, motion-design, motion-styles, reference-breakdown, video-qa): upgrade them, do not add copies. FX.d3 is light; no three.js in libs; render_html.py launches Chromium without WebGL flags (screenshot.py has them). render-html.yml installs docker/render/libs/package.json from the engine ref, so engine_ref=dev can test new libs.\nM1: three 0.160.0 (MIT, UMD) in libs + WebGL flags + FX.stage3d (PBR, studio env, shadows, seek-pure camera) + test; benchmark on runner.\nM2: acceptance ad 8-10 s, original product; preview, inspect, fix, render.\nM3: Visual Director: tighten existing director/motion-design skill; reference-breakdown output = compact brief.\nM4: art styles (pixel, paper cutout, blueprint first).\nM5: visual QA contact-sheet checklist in video-qa.",
  "report": "Sound Director rules added to sound-direction/video-qa skills; ad cue map + rim light (commits 04f361f, 97a20e4, 2ff626d). Tests 181/181. Final render 754985e6 queued, not verified. Not shipped. M4 has 3/9 styles."
