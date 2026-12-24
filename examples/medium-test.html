@@ -1,0 +1,52 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#121016}canvas{position:absolute;top:90px}</style></head><body>
+<canvas id="a" width="600" height="900" style="left:30px"></canvas>
+<canvas id="b" width="600" height="900" style="left:660px"></canvas>
+<canvas id="c" width="600" height="900" style="left:1290px"></canvas>
+<script src="lib/fx-medium.js"></script>
+<script>
+var DURATION = 5;
+const M = FX.medium, E = M.ellipse, B = M.box;
+const clamp = (x) => Math.min(1, Math.max(0, x));
+const io = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
+const views = [
+  ['paper', FX.medium(document.getElementById('a'), 'paper')],
+  ['pixel', FX.medium(document.getElementById('b'), 'pixel', { cell: 8 })],
+  ['blueprint', FX.medium(document.getElementById('c'), 'blueprint')],
+];
+/* one scene, three media: a cat nudges a glass off the table */
+function scene(t) {
+  const reach = io((t - 1.2) / 0.8) - io((t - 3.2) / 0.8), push = io((t - 1.8) / 1), fall = clamp((t - 2.8) / 0.8);
+  const wag = Math.sin(t * 3.4) * 0.2, blink = t % 2.3 > 2.15 ? 0.15 : 1;
+  const cat = '#e8893a', cream = '#f7e3c4', dark = '#2b1d1a';
+  const glass = [
+    { pts: [[390, 480], [480, 480], [468, 610], [402, 610]], fill: '#bfe3ee', z: 2, dim: 'GLASS 90' },
+    { pts: [[398, 520], [472, 520], [465, 600], [405, 600]], fill: '#4aa8d8', z: 1 },
+  ].map((s) => M.move(s, push * 70, fall * fall * 320, fall * 2.4, 435, 545));
+  return [
+    { pts: B(30, 610, 440, 40), fill: '#8a5a3b', z: 2, dim: 'TABLE 440' },
+    { pts: B(70, 650, 34, 230), fill: '#6d452d', z: 1 },
+    { pts: B(400, 650, 34, 230), fill: '#6d452d', z: 1 },
+    M.move({ pts: [[90, 600], [40, 560], [28, 470], [56, 420], [80, 432], [62, 480], [72, 540], [120, 570]], fill: cat, z: 1 }, 0, 0, wag, 105, 590),
+    { pts: E(200, 500, 105, 125), fill: cat, z: 2 },
+    { pts: E(215, 535, 55, 78), fill: cream, z: 3 },
+    { pts: [[140, 310], [132, 205], [212, 270]], fill: cat, z: 2 },
+    { pts: [[238, 270], [318, 205], [310, 312]], fill: cat, z: 2 },
+    { pts: E(225, 340, 105, 92), fill: cat, z: 4, dim: 'CAT 210' },
+    { pts: E(188, 325, 22, 27 * blink), fill: cream, z: 5 },
+    { pts: E(264, 325, 22, 27 * blink), fill: cream, z: 5 },
+    { pts: E(193 + reach * 7, 329, 10, 18 * blink), fill: dark, z: 6 },
+    { pts: E(269 + reach * 7, 329, 10, 18 * blink), fill: dark, z: 6 },
+    { pts: [[212, 362], [240, 362], [226, 379]], fill: '#d9606a', z: 6 },
+    { pts: [[196, 395], [226, 382], [256, 395]], fill: dark, open: true, w: 5, z: 5 },
+    M.move({ pts: [[240, 505], [320 + reach * 40, 535], [370 + reach * 40, 560], [358 + reach * 40, 595], [300, 580], [232, 555]], fill: cat, z: 5 }, push * 20 * reach, 0),
+    ...glass,
+    ...(fall >= 1 ? [0, 1, 2, 3, 4].map((i) => { const k = io((t - 3.6) / 0.5); return { pts: E(470 + (i - 2) * 46 * k, 860 - Math.abs(i % 2) * 30 * k, 10, 14), fill: '#4aa8d8', z: 1 }; }) : []),
+  ];
+}
+window.seek = function (t) {
+  views.forEach(([kind, v]) => v.draw(scene(kind === 'blueprint' ? t : M.step(t, kind === 'pixel' ? 10 : 12)), clamp(t / 1.4)));
+};
+seek(0);
+</script></body></html>
