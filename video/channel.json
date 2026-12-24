@@ -10,7 +10,9 @@
   "wants videos more advanced; each video better than the last",
   "wait for a render at most 90 seconds; longer: give the job id and stop, he says when it is done",
   "every asset (calendar, bottle, phone, any object) must be richly detailed and realistic: parts, labels, numbers, shading, meaningful motion; never flat simple icons (Sajib 12-23)",
-  "before giving a link: compare each voice line duration with its word count (short 2-3 word lines about 1.5s max) and fix drag first; no repeat renders for avoidable mistakes"
+  "before giving a link: compare each voice line duration with its word count (short 2-3 word lines about 1.5s max) and fix drag first; no repeat renders for avoidable mistakes",
+  "Likes: a new visual identity per project; ORIGINAL by default; references teach technique only, copy only when asked",
+  "Dislikes: repeating the same style, palette, layout or camera path across videos"
  ],
  "videos": [
   {
