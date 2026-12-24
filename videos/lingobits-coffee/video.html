@@ -1,0 +1,120 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#2a1a14}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:5;font-family:'Space Grotesk',Montserrat,sans-serif}
+div{box-sizing:border-box}
+</style><script src="lib/fx-characters.js"></script><script src="lib/fx-bubble.js"></script></head>
+<body><div id="stage"></div>
+<script>
+const L = VOICE, N = L.length;
+const DURATION = L[N - 1].end + 1.6;
+const stage = document.getElementById('stage');
+const bg = FX.canvas(1);
+function mk(css, parent, html) { const e = document.createElement('div'); e.style.cssText = css; if (html !== undefined) e.innerHTML = html; (parent || stage).appendChild(e); return e; }
+const abs = (x, y, w, h, more) => `position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;${more || ''}`;
+const sf = (at, name, vol) => FX.sfx(Math.max(0.02, at), name, vol);
+const from = (i) => (i === 0 ? 0 : L[i].start - 0.15);
+const win = (t, a, b) => t >= a && t < b;
+
+/* cafe set: window, lamps, counter */
+const world = mk(abs(0, 0, 1080, 1920, 'transform-origin:540px 1100px'));
+mk(abs(90, 760, 900, 540, 'border-radius:450px 450px 30px 30px;background:linear-gradient(#ffd9a0,#f4a261);opacity:.22;border:16px solid #6f4330'), world);
+const lamps = [170, 540, 910].map((x) => { const l = mk(abs(x - 80, -20, 160, 230, 'transform-origin:80px 0'), world); mk(abs(77, 0, 6, 150, 'background:#140c09'), l); mk(abs(10, 140, 140, 80, 'border-radius:80px 80px 8px 8px;background:#e76f51;box-shadow:0 30px 90px 30px rgba(255,200,120,.35)'), l); return l; });
+const barista = mk(abs(610, 800, 450, 700), world);
+mk(abs(0, 1320, 1080, 600, 'background:linear-gradient(#8a5436,#4a2c1d);border-top:30px solid #d9a066'), world);
+for (let i = 0; i < 6; i++) mk(abs(60 + i * 180, 1400, 120, 520, 'border-radius:20px;background:rgba(0,0,0,.14)'), world);
+const customer = mk(abs(20, 840, 450, 700), world);
+
+/* cup that fills as the order goes well: the signature object */
+const cup = mk(abs(455, 1150, 170, 190), world);
+mk(abs(118, 40, 62, 80, 'border:16px solid #fff;border-radius:40px'), cup);
+const body = mk(abs(0, 20, 145, 170, 'border-radius:14px 14px 56px 56px;background:#fff;overflow:hidden;box-shadow:0 16px 40px rgba(0,0,0,.35)'), cup);
+const coffee = mk('position:absolute;left:0;bottom:0;width:145px;height:0;background:linear-gradient(#c98a55 0 14px,#6b3f24 14px)', body);
+const steam = [20, 62, 104].map((x) => mk(abs(x, -70, 16, 80, 'border-radius:8px;background:rgba(255,255,255,.55);filter:blur(7px)'), cup));
+const fills = [4, 6, 8];
+
+/* narrator headlines: only the spoken words, each at its own time */
+const words = [];
+function headline(i, y, size, end, colors) {
+  const tx = L[i].text.split(/\s+/);
+  const box = mk(abs(100, y, 880, 520, `text-align:center;font:800 ${size}px/1.14 'Space Grotesk',sans-serif;color:#fff;text-shadow:0 8px 30px rgba(0,0,0,.65)`));
+  L[i].words.forEach((w, k) => {
+    const s = document.createElement('span');
+    s.textContent = (tx[k] || w.text).replace(/^Lingo$/, 'Lingobits').replace(/^bits[.,]?$/, '');
+    s.style.cssText = 'display:inline-block;margin:0 .13em;color:' + ((colors && colors[k]) || '#fff');
+    if (s.textContent) box.appendChild(s);
+    words.push({ el: s, at: w.start });
+    box.appendChild(document.createTextNode(' '));
+    sf(w.start, 'pop', 0.12);
+  });
+  return { el: box, a: from(i), b: end };
+}
+const heads = [
+  headline(0, 270, 108, from(1), { 2: '#ff6b6b', 3: '#ff6b6b', 4: '#ff6b6b' }),
+  headline(2, 752, 66, from(3), {}),
+  headline(9, 250, 84, from(10), {}),
+  headline(11, 330, 100, DURATION, { 1: '#ffd166' })
+];
+heads[1].el.style.color = '#ff6b6b';
+heads[1].el.querySelectorAll('span').forEach((s) => { s.style.color = '#ff8787'; });
+
+/* speech bubbles */
+function bubble(i, side, end, text, extra) {
+  const el = mk(abs(100, 300, 880, 440));
+  const opts = Object.assign({ at: L[i].start - 0.1, times: L[i].words.map((w) => w.start), side, size: 74, hi: '#c2410c', text: text || L[i].text }, extra || {});
+  sf(L[i].start - 0.1, 'pop', 0.25);
+  return { el, a: from(i), b: end, opts };
+}
+const bubbles = [
+  bubble(1, 'left', from(3), null, { mark: 'x', markAt: L[2].start }),
+  bubble(3, 'right', from(4)),
+  bubble(4, 'left', from(5), '[[Could]] [[I]] [[get]] a coffee, [[please?]]', { size: 82 }),
+  bubble(5, 'right', from(6), 'Sure! For [[here,]] or [[to]] [[go?]]'),
+  bubble(6, 'left', from(7)),
+  bubble(7, 'right', from(8)),
+  bubble(8, 'left', from(9)),
+  bubble(10, 'left', from(11), '[[Could]] [[I]] [[get]] a tea to go, please?', { mark: 'tick', markAt: L[10].end - 0.2 })
+];
+
+/* people */
+const talk = (ids) => ids.map((i) => [L[i].start, L[i].end]);
+const key = (i, pose, expr) => ({ t: from(i), pose, expr, look: 0 });
+const cOpt = { who: 'man', at: 0, talk: talk([1, 4, 6, 8, 10]), colors: { shirt: '#2a9d8f', pants: '#264653' },
+  keys: [key(0, 'think', 'neutral'), key(1, 'hips', 'angry'), key(2, 'shrug', 'sad'), key(3, 'idle', 'neutral'), key(4, 'explain', 'happy'), key(6, 'talk', 'happy'), key(8, 'wave', 'happy'), key(9, 'think', 'neutral'), key(10, 'cheer', 'happy'), key(11, 'wave', 'happy')] };
+const bOpt = { who: 'woman', at: 0, flip: true, talk: talk([3, 5, 7]), colors: { shirt: '#e9c46a', pants: '#3d2b22', hair: '#2b1a12' },
+  keys: [key(0, 'idle', 'neutral'), key(2, 'idle', 'surprised'), key(3, 'wave', 'happy'), key(5, 'explain', 'happy'), key(7, 'talk', 'happy'), key(9, 'point', 'happy'), key(10, 'cheer', 'happy'), key(11, 'wave', 'happy')] };
+
+/* sounds tied to the story */
+sf(0.05, 'whoosh', 0.22);
+sf(L[1].end - 0.3, 'riser', 0.16); sf(L[2].start, 'wrong', 0.3); sf(L[2].start + 0.1, 'strike', 0.25);
+sf(L[3].start - 0.25, 'ding_dong', 0.22);
+sf(L[4].start - 0.2, 'magic', 0.18);
+fills.forEach((i) => { sf(L[i].end, 'fill', 0.22); sf(L[i].end + 0.3, 'ding', 0.2); });
+sf(from(9), 'whoosh_fast', 0.25);
+for (let s = L[9].end + 0.1; s < L[10].start - 0.3; s += 0.6) sf(s, 'tick', 0.3);
+sf(L[10].end - 0.2, 'correct', 0.3); sf(L[10].end - 0.1, 'sparkle', 0.2);
+sf(from(11), 'whoosh', 0.22); sf(L[11].start, 'tada', 0.2);
+
+const timer = FX.canvas(8), party = FX.canvas(9), finish = FX.canvas(10);
+
+function seek(t) {
+  const bad = win(t, L[2].start, from(3)), quiz = win(t, from(9), from(11));
+  FX.background(bg, t, { style: 'bokeh', base: bad ? '#3a1216' : quiz ? '#14213d' : '#2a1a14', colors: bad ? ['#ff4d5e', '#9d0208'] : quiz ? ['#4c8dff', '#ffd166'] : ['#f4a261', '#e76f51', '#ffd166'] });
+  const push = FX.p(t, L[4].start, 1.2, 'inOut') - FX.p(t, from(5), 0.8, 'inOut');
+  world.style.transform = `scale(${1 + 0.06 * push})`;
+  lamps.forEach((l, i) => { l.style.transform = `rotate(${Math.sin(t * 1.3 + i * 2) * 3}deg)`; });
+  let level = 0; fills.forEach((i) => { level += FX.p(t, L[i].end, 0.7, 'out') / fills.length; });
+  coffee.style.height = `${24 + level * 126}px`;
+  steam.forEach((s, i) => { const q = (t * 0.6 + i / 3) % 1; s.style.opacity = level * (1 - q) * 0.9; s.style.transform = `translate(${Math.sin(t * 3 + i) * 10}px,${-q * 60}px)`; });
+  FX.character(customer, t, cOpt);
+  FX.character(barista, t, bOpt);
+  heads.forEach((h) => { h.el.style.display = win(t, h.a, h.b) ? 'block' : 'none'; });
+  words.forEach((w) => { const p = FX.p(t, w.at - 0.05, 0.3, 'back'); w.el.style.opacity = Math.max(0, Math.min(1, p * 2)); w.el.style.transform = `translateY(${(1 - Math.min(p, 1)) * 40}px) scale(${0.85 + 0.15 * p})`; });
+  bubbles.forEach((b) => { const on = win(t, b.a, b.b); b.el.style.display = on ? 'block' : 'none'; if (on) FX.bubble(b.el, t, b.opts.text, b.opts); });
+  const gap = L[10].start - L[9].end - 0.1;
+  FX.countdown(timer, t, { at: L[9].end + 0.1, dur: gap, x: 540, y: 760, r: 95, color: '#ffd166' });
+  FX.confetti(party, t, { at: L[10].end - 0.2, x: 540, y: 700, count: 140 });
+  FX.finish(finish, t, { grain: 0.04, vignette: 0.3 });
+}
+</script></body></html>

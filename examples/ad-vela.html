@@ -1,0 +1,142 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#0b1214;font-family:Sora,Inter,sans-serif;color:#f4efe8}
+#bg{position:absolute;inset:0;background:radial-gradient(900px 700px at 68% 46%,#1d3033,#0b1214 75%)}
+canvas,.a{position:absolute}canvas{left:0;top:0}
+.h{left:140px;font-size:112px;line-height:1.04;font-weight:600;letter-spacing:-3px}
+.h span{display:block}.h i{font-style:normal;color:#e9a366}
+.k{left:146px;font:500 42px Manrope,sans-serif;color:#9fb4b4}
+.f{left:146px;width:560px;border-top:1px solid #ffffff30;padding-top:18px;font:500 42px Manrope,sans-serif;color:#b9caca}
+.f b{display:block;font:600 72px Sora,sans-serif;color:#f4efe8;letter-spacing:-2px}
+#ui{left:140px;top:640px;width:600px;box-sizing:border-box;padding:34px 38px;border-radius:30px;background:#ffffff0f;border:1px solid #ffffff24;box-shadow:0 30px 80px #0008;font:500 32px Manrope,sans-serif;color:#9fb4b4}
+#ui b{display:block;color:#f4efe8;font:600 40px Sora,sans-serif;margin:6px 0 22px}
+#bar{height:8px;border-radius:4px;background:#ffffff22}#fill{height:8px;border-radius:4px;background:#e9a366;width:0}
+#eq{display:flex;gap:9px;align-items:flex-end;height:64px;margin-top:22px}#eq s{width:14px;border-radius:5px;background:#e9a366}
+#end{left:240px;width:1440px;top:112px;text-align:center;font-size:118px;font-weight:600;letter-spacing:22px}
+#tag{left:240px;width:1440px;top:262px;text-align:center;font:500 44px Manrope,sans-serif;color:#e9a366;letter-spacing:2px}
+</style></head><body>
+<div id="bg"></div>
+<canvas id="c"></canvas>
+<div class="a h" id="h1" style="top:360px"><span>Sound,</span><span>in the <i>round.</i></span></div>
+<div class="a k" id="k1" style="top:640px">VELA One wireless speaker</div>
+<div class="a h" id="h2" style="top:170px;font-size:84px"><span>Every seat</span><span>is the <i>front row.</i></span></div>
+<div class="a f" id="f1" style="top:480px"><b>360°</b>full-circle drivers</div>
+<div class="a f" id="f2" style="top:660px"><b>30 h</b>on a single charge</div>
+<div class="a h" id="h3" style="top:250px;font-size:84px"><span>Three finishes.</span><span><i>One voice.</i></span></div>
+<div class="a" id="ui">Now playing<b>Slow Tide</b><div id="bar"><div id="fill"></div></div><div id="eq"></div></div>
+<div class="a" id="end">VELA</div><div class="a" id="tag">One speaker. Every angle.</div>
+<script src="lib/three.js"></script><script src="lib/fx-stage3d.js"></script>
+<script>
+/* Sound cue map (render_html): music calm, music_volume 0.22.
+   swell 0.25 s vol 0.25 (peaks ~1.9, first move) | pop 3.10 vol 0.4 and 3.35 vol 0.35 (stats land)
+   whoosh_long 4.45 vol 0.15 (colours arrive) | pop 5.60 vol 0.35 (player card) | impact 7.25 vol 0.3 (logo) */
+var DURATION = 9.2;
+const $ = (id) => document.getElementById(id);
+const clamp = (x) => Math.min(1, Math.max(0, x));
+const out = (x) => 1 - Math.pow(1 - clamp(x), 4);
+const S = FX.stage3d($('c'), { width: 1920, height: 1080, dpr: 1.5, exposure: 1.05, key: 2, keyColor: '#fff4e6', softboxes: [
+  { pos: [-6, 4, 3], size: [3, 9], color: '#ffffff', power: 5 },
+  { pos: [7, 2, -2], size: [1.2, 9], color: '#ffd2a1', power: 7 },
+  { pos: [0, 9, 0], size: [8, 8], color: '#dfe9ff', power: 2 },
+  { pos: [-4, 3, -6], size: [1, 9], color: '#cfe8ff', power: 6 }, // rim on the dark hero
+] });
+const T = S.THREE;
+S.floor(-0.18, 0.5);
+
+function fabric() {
+  const c = document.createElement('canvas'); c.width = c.height = 128;
+  const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, 128, 128);
+  g.fillStyle = '#4a4a4a';
+  for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) { g.beginPath(); g.arc(x * 16 + (y % 2 ? 12 : 4), y * 16 + 8, 4.6, 0, 7); g.fill(); }
+  const t = new T.CanvasTexture(c);
+  t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(12, 5); t.anisotropy = 8; t.colorSpace = T.SRGBColorSpace;
+  return t;
+}
+const mesh = fabric();
+function speaker(body, trim) {
+  const g = new T.Group();
+  const weave = S.mat('satin', body, { map: mesh, bumpMap: mesh, bumpScale: 2, metalness: 0.45, roughness: 0.55 });
+  const alu = S.mat('metal', trim);
+  const b = new T.Mesh(new T.CylinderGeometry(0.86, 0.86, 1.9, 128, 1, true), weave); b.position.y = 1.2; g.add(b);
+  g.add(S.lathe([[0, 0], [0.78, 0], [0.86, 0.04], [0.885, 0.1], [0.885, 0.24], [0.86, 0.25]], alu, 128));
+  g.add(S.lathe([[0.86, 2.15], [0.885, 2.16], [0.885, 2.3], [0.85, 2.37], [0.78, 2.4], [0.62, 2.4], [0.6, 2.37], [0, 2.37]], alu, 128));
+  const ring = new T.Mesh(new T.TorusGeometry(0.69, 0.028, 16, 128), S.mat('glow', '#ff6a0a', { emissiveIntensity: 1.2 }));
+  ring.rotation.x = Math.PI / 2; ring.position.y = 2.41; g.add(ring);
+  for (const x of [-0.22, 0.22]) {
+    const k = S.roundedBox(0.14, 0.035, 0.035, 0.015, S.mat('gloss', '#f4efe8')); k.position.set(x, 2.39, 0); g.add(k);
+  }
+  g.add(S.lathe([[0, -0.18], [1.14, -0.18], [1.17, -0.15], [1.17, -0.03], [1.14, -0.004], [0, -0.004]], S.mat('satin', '#24383b', { metalness: 0.3, roughness: 0.38 }), 128));
+  g.userData.ring = ring;
+  return S.add(g);
+}
+const hero = speaker('#3b4446', '#b9bec2');
+const copper = speaker('#a4603a', '#d89a6c');
+const sage = speaker('#6f8676', '#c3ccc2');
+
+const waves = [0, 1, 2].map(() => {
+  const w = new T.Mesh(new T.TorusGeometry(1, 0.008, 8, 160), new T.MeshBasicMaterial({ color: '#e9a366', transparent: true }));
+  w.rotation.x = Math.PI / 2; S.scene.add(w); return w;
+});
+const beads = [[-2.1, 2.7, -1.2, 0.2], [2.0, 0.8, 0.6, 0.13], [1.75, 3.0, -0.6, 0.27], [-1.7, 0.55, 0.9, 0.1], [2.7, 2.0, -2.2, 0.16]].map((p, i) => {
+  const m = S.add(new T.Mesh(new T.SphereGeometry(p[3], 48, 32), S.mat(i % 2 ? 'gloss' : 'metal', i % 2 ? '#c8743f' : '#d9dcdd')));
+  m.userData.p = p; return m;
+});
+for (let i = 0; i < 26; i++) $('eq').appendChild(document.createElement('s'));
+
+const CAM = [
+  { t: 0, pos: [0.4, 3.5, 3.4], look: [0, 2.3, 0], fov: 28, shift: [0.18, 0] },
+  { t: 1.5, pos: [-1.0, 3.3, 4.2], look: [0, 2.2, 0] },
+  { t: 2.7, pos: [-2.4, 2.4, 9.2], look: [0, 1.25, 0], shift: [0.2, 0] },
+  { t: 4.7, pos: [1.8, 2.0, 8.8], look: [0, 1.3, 0] },
+  { t: 5.6, pos: [0.3, 3.4, 14.6], look: [0, 1.2, 0], shift: [0.22, 0] },
+  { t: 6.95, pos: [-0.4, 3.2, 14.2], look: [0, 1.2, 0], shift: [0.22, 0] },
+  { t: 7.8, pos: [0, 2.7, 12.4], look: [0, 1.9, 0], shift: [0, 0.03] },
+  { t: 9.2, pos: [0, 2.5, 11.6] },
+];
+
+/* text: fades in rising, leaves upward; lines stagger */
+function show(id, t, a, b) {
+  const el = $(id), parts = el.querySelectorAll('span').length ? el.querySelectorAll('span') : [el];
+  parts.forEach((p, i) => {
+    const i0 = out((t - a - i * 0.12) / 0.7), o0 = b ? clamp((t - b) / 0.3) : 0;
+    p.style.opacity = i0 * (1 - o0);
+    p.style.transform = `translateY(${(1 - i0) * 46 - o0 * 26}px)`;
+    p.style.filter = `blur(${(1 - i0) * 8 + o0 * 6}px)`;
+  });
+}
+
+window.seek = function (t) {
+  S.cam(CAM, t);
+  const ignite = out((t - 0.25) / 1.2);
+  S.renderer.toneMappingExposure = 0.18 + 0.87 * out(t / 2.4);
+  const spread = out((t - 4.8) / 1.2), join = out((t - 7.0) / 1.0);
+  hero.position.z = 0.9 * spread;
+  hero.rotation.y = -0.5 + t * 0.16;
+  copper.position.set(2.25 - join * 0.15, 0, -0.7 - (1 - spread) * 9);
+  sage.position.set(-2.25 + join * 0.15, 0, -0.7 - (1 - spread) * 9);
+  copper.visible = sage.visible = t > 4.8;
+  copper.rotation.y = 0.6 - t * 0.1; sage.rotation.y = -0.9 + t * 0.12;
+  [hero, copper, sage].forEach((s) => (s.userData.ring.material.emissiveIntensity = 0.1 + ignite * (1.1 + Math.sin(t * 6.3) * 0.25)));
+  waves.forEach((w, i) => {
+    const p = (t * 0.55 + i / 3) % 1;
+    w.position.y = 2.42 + p * 0.55;
+    w.scale.setScalar(0.72 + p * 1.25);
+    w.material.opacity = t > 2.4 && t < 5.0 ? (1 - p) * 0.75 * clamp((t - 2.4) * 2) * clamp((5 - t) * 3) : 0;
+  });
+  beads.forEach((m, i) => {
+    const [x, y, z] = m.userData.p, i0 = out((t - 2.2 - i * 0.1) / 1.2);
+    m.visible = t > 2.2 && t < 5.2;
+    m.position.set(x * (2 - i0), y + Math.sin(t * 1.4 + i * 2) * 0.09, z);
+    m.scale.setScalar(i0 * (1 - clamp((t - 4.8) / 0.4)) + 0.001);
+  });
+  show('h1', t, 0.7, 2.25); show('k1', t, 1.1, 2.25);
+  show('h2', t, 2.7, 4.7); show('f1', t, 3.1, 4.75); show('f2', t, 3.35, 4.8);
+  show('h3', t, 5.3, 6.95); show('ui', t, 5.6, 6.95);
+  show('end', t, 7.25); show('tag', t, 7.6);
+  $('fill').style.width = 22 + clamp((t - 5.6) / 1.6) * 30 + '%';
+  [...$('eq').children].forEach((s, i) => (s.style.height = 10 + 52 * Math.abs(Math.sin(t * 5 + i * 0.7) * Math.cos(t * 2.3 + i * 0.31)) + 'px'));
+  S.render();
+};
+seek(0);
+</script></body></html>

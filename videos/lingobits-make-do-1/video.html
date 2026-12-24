@@ -1,0 +1,128 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#f6f1e7}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:5;font-family:'Sora',Manrope,sans-serif}
+div{box-sizing:border-box}
+</style><script src="lib/fx-characters.js"></script></head>
+<body><div id="stage"></div>
+<script>
+const L = VOICE;
+const DURATION = L[L.length - 1].end + 1.6;
+const stage = document.getElementById('stage');
+const bg = FX.canvas(1);
+const INK = '#1d2433', A = '#4f46e5', B = '#e8590c', C = '#0f8b8d';
+function mk(css, parent, html) { const e = document.createElement('div'); e.style.cssText = css; if (html !== undefined) e.innerHTML = html; (parent || stage).appendChild(e); return e; }
+const abs = (x, y, w, h, more) => `position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;${more || ''}`;
+const sf = (at, name, vol) => FX.sfx(Math.max(0.02, at), name, vol);
+const cut = (i) => (i === 0 ? 0 : L[i].start - 0.2);
+const clamp = (v) => Math.max(0, Math.min(1, v));
+const norm = (s) => String(s).toLowerCase().replace(/[^a-z]/g, '');
+
+const words = [], blocks = [];
+function say(i, y, size, color, a, b, hi, hiColor) {
+  const box = mk(abs(100, y, 880, 320, `text-align:center;font:800 ${size}px/1.16 'Sora',Manrope,sans-serif;color:${color}`));
+  const tx = L[i].text.split(/\s+/);
+  L[i].words.forEach((w, k) => {
+    const s = document.createElement('span');
+    s.textContent = (tx[k] || w.text).replace(/^Lingo$/, 'Lingobits').replace(/^bits[.,]?$/, '');
+    if (!s.textContent) return;
+    s.style.cssText = 'display:inline-block;margin:0 .12em';
+    if (hi && hi.includes(norm(s.textContent))) s.style.color = hiColor;
+    box.appendChild(s); box.appendChild(document.createTextNode(' '));
+    words.push({ el: s, at: w.start });
+  });
+  blocks.push({ el: box, a, b });
+}
+
+const tx2 = (x, y, size, fill, s, w) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="Sora,Manrope,sans-serif" font-weight="${w || 800}" font-size="${size}" fill="${fill}">${s}</text>`;
+function art(inner) { return mk(abs(190, 640, 700, 700, 'filter:drop-shadow(0 24px 40px rgba(29,36,51,.18))'), null, `<svg width="700" height="700" viewBox="0 0 600 600">${inner}</svg>`); }
+
+/* layered cake with candles */
+let spr = '';
+for (let k = 0; k < 26; k++) spr += `<rect x="${150 + (k * 47) % 296}" y="${388 + (k * 29) % 70}" width="16" height="6" rx="3" fill="${[A, B, C, '#f5b301'][k % 4]}" transform="rotate(${k * 41} ${158 + (k * 47) % 296} ${391 + (k * 29) % 70})"/>`;
+let cnd = '';
+[215, 300, 385].forEach((x, k) => { cnd += `<rect x="${x - 9}" y="160" width="18" height="76" rx="6" fill="${[A, C, B][k]}"/><path d="M${x - 9} 178l18-10M${x - 9} 200l18-10M${x - 9} 222l18-10" stroke="#fff" stroke-width="5"/><g class="fl"><path d="M${x} 108q26 34 0 48q-26-14 0-48z" fill="#ffb020"/><path d="M${x} 128q12 18 0 26q-12-8 0-26z" fill="#fff3c4"/></g>`; });
+const cake = art(`<ellipse cx="300" cy="500" rx="260" ry="46" fill="#fff"/><ellipse cx="300" cy="492" rx="215" ry="32" fill="#e3e6f0"/><rect x="130" y="360" width="340" height="130" rx="24" fill="#c9803f"/><rect x="130" y="418" width="340" height="18" fill="#fff1e0"/><path d="M130 384a24 24 0 0 1 24-24h292a24 24 0 0 1 24 24v14q-20 36-40 4t-44 10q-22 36-42-4t-46 6q-22 34-44-4t-42 0q-22 30-42-6z" fill="#ff7fa8"/>${spr}<rect x="175" y="244" width="250" height="116" rx="20" fill="#d9924f"/><rect x="175" y="300" width="250" height="16" fill="#ff7fa8"/><path d="M175 256a20 20 0 0 1 20-22h210a20 20 0 0 1 20 22q-18 42-38 8t-46 4q-24 34-48-4t-46 2q-22 30-38-4t-34-2z" fill="#fff6ea"/>${cnd}<g fill="#e5484d"><circle cx="255" cy="232" r="17"/><circle cx="345" cy="232" r="17"/></g>`);
+
+/* homework notebook */
+let rules = '', rings = '';
+for (let y = 170; y <= 500; y += 46) rules += `<path d="M150 ${y}h330" stroke="#b9d3f0" stroke-width="3"/>`;
+for (let y = 110; y <= 500; y += 55) rings += `<circle cx="128" cy="${y}" r="10" fill="#c9cfdd"/><path d="M128 ${y}q-50-22-42 6" fill="none" stroke="${INK}" stroke-width="9" stroke-linecap="round"/>`;
+const book = art(`<rect x="100" y="60" width="410" height="490" rx="24" fill="#fff"/>${rules}<path d="M188 70v470" stroke="#f3a0a0" stroke-width="4"/>${rings}${tx2(345, 130, 36, A, 'HOMEWORK')}${tx2(300, 210, 34, INK, '1)  8 + 7 = 15', 700)}${tx2(300, 302, 34, INK, '2)  6 × 4 = 24', 700)}${tx2(300, 394, 34, INK, '3)  9 − 5 = 4', 700)}<path d="M430 196l14 16 30-36M430 288l14 16 30-36" fill="none" stroke="#2faa60" stroke-width="10" stroke-linecap="round"/><g id="pen"><path d="M0 0l14-40l26 16z" fill="#f2c9a0"/><path d="M0 0l5-14l9 6z" fill="${INK}"/><path d="M14-40l90-148l26 16l-90 148z" fill="#f5b301"/><path d="M104-188l16-26q6-8 16-2l8 5q8 6 3 14l-17 25z" fill="#ff7fa8"/></g>`);
+
+/* sink with plates and bubbles */
+let bub = '';
+for (let k = 0; k < 14; k++) bub += `<circle class="bb" cx="${130 + (k * 71) % 340}" cy="${330 - (k * 37) % 70}" r="${12 + (k * 7) % 22}" fill="#fff" fill-opacity=".7" stroke="#8fd0e8" stroke-width="4"/>`;
+const plate = (x, y) => `<circle cx="${x}" cy="${y}" r="92" fill="#fff" stroke="#cfd6e4" stroke-width="8"/><circle cx="${x}" cy="${y}" r="60" fill="none" stroke="${C}" stroke-width="6"/>`;
+const sink = art(`<path d="M420 330V130q0-60-60-60t-60 60v20" fill="none" stroke="#9aa5b8" stroke-width="30" stroke-linecap="round"/><rect x="406" y="200" width="70" height="22" rx="11" fill="${B}"/><path id="water" d="M300 172v150" stroke="#6cc4ea" stroke-width="18" stroke-linecap="round" stroke-dasharray="30 20"/>${plate(190, 290)}${plate(300, 310)}<path d="M70 330h460l-40 180a40 40 0 0 1-39 30H149a40 40 0 0 1-39-30z" fill="#b8c2d4"/><rect x="55" y="318" width="490" height="34" rx="17" fill="#d9deea"/>${bub}<g id="sp"><rect x="360" y="262" width="110" height="52" rx="14" fill="#ffd23f"/><rect x="360" y="262" width="110" height="18" rx="9" fill="#2faa60"/><g fill="#d9a400"><circle cx="385" cy="296" r="6"/><circle cx="420" cy="301" r="4"/><circle cx="446" cy="292" r="6"/></g></g>`);
+
+/* test paper with a mistake */
+const test = art(`<rect x="110" y="50" width="380" height="500" rx="24" fill="#fff"/><rect x="230" y="28" width="140" height="54" rx="14" fill="${INK}"/>${tx2(300, 140, 40, INK, 'MATH TEST')}<path d="M150 168h300" stroke="#d5d9e8" stroke-width="5"/>${tx2(280, 250, 54, INK, '2 + 2 = 5')}${tx2(280, 350, 40, INK, '3 + 3 = 6', 700)}${tx2(280, 430, 40, INK, '4 + 1 = 5', 700)}<path d="M420 326l14 16 28-34M420 406l14 16 28-34" fill="none" stroke="#2faa60" stroke-width="10" stroke-linecap="round"/><g id="bad" fill="none" stroke="#e5484d" stroke-width="11" stroke-linecap="round"><ellipse cx="280" cy="232" rx="150" ry="52"/><path d="M420 140l50 50M470 140l-50 50"/></g>${tx2(300, 510, 30, '#e5484d', 'Oops!')}`);
+
+/* washing machine */
+const wash = art(`<rect x="110" y="50" width="380" height="500" rx="34" fill="#fff"/><path d="M110 160h380" stroke="#d5d9e8" stroke-width="6"/><rect x="140" y="80" width="110" height="52" rx="10" fill="#e9ebf5"/><rect x="268" y="82" width="90" height="48" rx="8" fill="${INK}"/>${tx2(313, 116, 28, '#7ff0c0', '0:45')}<circle cx="425" cy="106" r="32" fill="#b8c2d4"/><path d="M425 106v-28" stroke="${INK}" stroke-width="8" stroke-linecap="round"/><circle cx="300" cy="355" r="160" fill="#9aa5b8"/><circle cx="300" cy="355" r="128" fill="#cfeefa"/><g id="drum"><path d="M230 300q50-40 90 0l-20 30 10 60q-40 20-70 0l8-60z" fill="${B}"/><path d="M340 340q50 20 40 70l-50 30q-20-30 10-50z" fill="${A}"/><path d="M220 390q40 20 80 60l-30 20q-50-20-50-80z" fill="${C}"/></g><path d="M222 290q30-52 90-56" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round"/><rect x="440" y="325" width="20" height="60" rx="10" fill="${INK}"/><rect x="140" y="550" width="50" height="24" fill="${INK}"/><rect x="410" y="550" width="50" height="24" fill="${INK}"/>`);
+
+const arts = [cake, book, sink, test, wash];
+const q = (s) => document.querySelector(s);
+const flames = document.querySelectorAll('.fl'), bubbles = document.querySelectorAll('.bb');
+
+say(0, 270, 92, INK, 0, cut(1), ['make', 'do'], A);
+say(1, 300, 72, INK, cut(1), cut(3), ['make', 'create'], B);
+say(2, 1390, 88, INK, cut(2), cut(3), ['made'], B);
+say(3, 300, 72, INK, cut(3), cut(6), ['do', 'task', 'job'], A);
+say(4, 1390, 88, INK, cut(4), cut(5), ['do'], A);
+say(5, 1390, 88, INK, cut(5), cut(6), ['do'], A);
+say(6, 270, 80, INK, cut(6), cut(7), ['make', 'mistake'], B);
+say(7, 270, 80, INK, cut(7), cut(8), ['laundry'], C);
+say(8, 270, 100, INK, cut(8), cut(9), ['do'], A);
+say(9, 330, 88, INK, cut(9), DURATION, ['lingobits'], B);
+
+const badge = mk(abs(390, 180, 300, 120, "border-radius:60px;color:#fff;text-align:center;font:800 68px/120px 'Sora',Manrope,sans-serif"));
+const boy = mk(abs(320, 1300, 440, 390));
+const timer = FX.canvas(8), party = FX.canvas(9);
+
+[1, 3, 6, 7].forEach((i) => { sf(cut(i), 'whoosh', 0.14); sf(L[i].start, 'pop', 0.18); });
+sf(L[5].start, 'swoosh_up', 0.15); sf(L[6].end - 0.6, 'swoosh_down', 0.15);
+for (let s = L[7].end + 0.2; s < L[8].start - 0.4; s += 0.9) sf(s, 'tick', 0.18);
+sf(L[8].start + 0.3, 'correct', 0.22); sf(cut(9), 'whoosh', 0.14);
+
+function place(el, x, y, s, o) { el.style.display = o > 0 ? 'block' : 'none'; el.style.opacity = o; el.style.transform = `translate(${x}px,${y}px) scale(${s})`; }
+
+function seek(t) {
+  FX.background(bg, t, { style: 'paper', base: '#f6f1e7', colors: ['#eadfca'] });
+  blocks.forEach((k) => { k.el.style.display = t >= k.a && t < k.b ? 'block' : 'none'; });
+  words.forEach((w) => { const p = FX.p(t, w.at - 0.05, 0.3, 'out'); w.el.style.opacity = clamp(p * 1.5); w.el.style.transform = `translateY(${(1 - p) * 26}px)`; });
+
+  const tag = t >= cut(1) && t < cut(3) ? ['MAKE', B] : t >= cut(3) && t < cut(6) ? ['DO', A] : null;
+  badge.style.display = tag ? 'block' : 'none';
+  if (tag) { badge.textContent = tag[0]; badge.style.background = tag[1]; }
+
+  const group = t < cut(1) || t >= cut(9);
+  if (group) {
+    const from = t < cut(1) ? 0.1 : cut(9);
+    [cake, book, wash].forEach((el, k) => { const p = FX.p(t, from + k * 0.15, 0.5, 'back'); place(el, (k - 1) * 320, 120 + Math.sin(t * 1.6 + k) * 10, 0.44 * p, clamp(p)); });
+    sink.style.display = test.style.display = 'none';
+  } else {
+    const n = t < cut(3) ? 0 : t < cut(5) ? 1 : t < cut(6) ? 2 : t < cut(7) ? 3 : 4;
+    const p = FX.p(t, cut([1, 3, 5, 6, 7][n]), 0.5, 'back');
+    const done = t >= cut(8);
+    arts.forEach((el, k) => place(el, 0, done ? -60 : Math.sin(t * 1.4) * 8, 0.8 + 0.2 * p, k === n ? clamp(p * 1.5) : 0));
+  }
+
+  flames.forEach((f, k) => { f.style.transformOrigin = `${[215, 300, 385][k]}px 156px`; f.style.transform = `scale(${1 + Math.sin(t * 17 + k * 2) * 0.12})`; });
+  q('#pen').setAttribute('transform', `translate(${280 + Math.sin(t * 7) * 40},${490 + Math.sin(t * 14) * 5}) scale(.38)`);
+  q('#water').setAttribute('stroke-dashoffset', -t * 220);
+  q('#sp').setAttribute('transform', `translate(${Math.sin(t * 6) * 45 - 40},${Math.cos(t * 12) * 6})`);
+  bubbles.forEach((b, k) => b.setAttribute('transform', `translate(0,${Math.sin(t * 2.4 + k) * 12})`));
+  q('#bad').style.opacity = FX.p(t, L[6].end - 0.6, 0.4, 'out');
+  q('#drum').setAttribute('transform', `rotate(${(t * 220) % 360} 300 355)`);
+
+  const happy = t >= cut(8) && t < cut(9);
+  boy.style.display = happy ? 'block' : 'none';
+  if (happy) FX.character(boy, t, { who: 'boy', at: cut(8), keys: [{ t: cut(8), pose: 'cheer', expr: 'happy', look: 0 }] });
+  const from = L[7].end + 0.2;
+  FX.countdown(timer, t, { at: from, dur: L[8].start - from - 0.1, x: 540, y: 1480, r: 95, color: A });
+  FX.confetti(party, t, { at: L[8].start + 0.3, x: 540, y: 620, count: 90 });
+}
+</script></body></html>

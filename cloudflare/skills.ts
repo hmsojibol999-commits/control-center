@@ -82,7 +82,7 @@ No templates: mix blocks. If an idea is not in the toolbox, custom HTML is alway
 6. Look: few colors per chapter, a clear color change between chapters, little text, thin data lines and labels as detail on top of big pictures.
 7. Sound: a continuous bed under everything; FX.sfx on transitions and reveals (rise before, hit on arrival, soft ticks for typing); swell at the big moments, drop before them. Keep true peak under -1 dB.
 8. Preview frames inside transitions too, not only shot middles. Fix weak ones before the final render.
-Limits: photoreal 3D (animals, cars, water) is not realistic here; keep the movement idea and use graphic, particle or simple 3D forms. Do not copy a reference shot for shot or use its brand.`,
+Limits: photoreal 3D (animals, cars, water) is not realistic here; keep the movement idea and use graphic, particle or simple 3D forms. Product or hard-surface 3D: lib/three.js + lib/fx-stage3d.js (engine_ref dev until shipped); choose lights and colours per project. Do not copy a reference shot for shot or use its brand.`,
   },
   "motion-styles": {
     when: "Choosing the look of a motion video: a wide pool of styles, how to pick a fresh one, and the professional finish bar.",
@@ -106,11 +106,13 @@ Limits: photoreal 3D (animals, cars, water) is not realistic here; keep the move
 - Chalk or marker: hand-drawn, boiling lines.
 - Pixel game: sprites, HUD, stepped motion.
 - Cinematic minimal: black, one object, slow camera.
-PICK: the topic and mood come first. Skip styles used in the last 3 videos (project session notes). Among those left that fit, do not default to your first idea. Then set palette, fonts, motion character and transitions that belong to that style; each style moves differently.
+MODE: ORIGINAL (default, no reference asked) = own design. INSPIRED = borrow only techniques (light, camera, timing, hierarchy). RECREATE = close copy, only when the user explicitly asks.
+IDENTITY: note purpose, audience, brand, tone. Sketch 3 directions that differ in medium, layout and camera, not only colour; keep the one that serves the goal.
+PICK: the topic and mood come first. Check video_memory and session notes: do not repeat recent palette, fonts, layout, camera path or scene order unless a brand requires it. Quality stays; the look changes. Then set palette, fonts, motion character and transitions that belong to that style; each style moves differently.
 FINISH BAR (every style): clear hierarchy, consistent margins and grid, 2 fonts at most, limited palette, eased motion with overlap, small secondary details (labels, lines, grain, shadows) that never compete with the main thing, sound matched to the style, no clipped or colliding text.`,
   },
   "reference-breakdown": {
-    when: "User gives a reference video and wants one like it: analyze it first. Then read skill:reference-build.",
+    when: "User gives a reference video: analyze it first. Copy it only if asked (skill:reference-build); else learn its techniques.",
     body: `REFERENCE BREAKDOWN. Analyze before writing anything. An uploaded file is in your chat code sandbox, not on the render runner: use ffmpeg there.
 1. ffprobe: duration, size, ratio, fps.
 2. Look at frames: 1 frame per second contact sheets with timestamps (all of them), then 4-8 fps strips around every change. Scene detection misses soft transitions, so trust your eyes.
@@ -118,11 +120,11 @@ FINISH BAR (every style): clear hierarchy, consistent margins and grid, 2 fonts 
 4. Shot table, one row per shot: in and out time; what is on screen; positions as percent of frame; colors as hex sampled from frames; type (class, weight, size as percent of height, case); motion (what moves, direction, distance, easing seen in dense frames); camera; transition in and out; sound event.
 5. Global rules: palette, fonts, margins, cut rate, motion character, recurring details (grain, labels, shadows), story arc (hook, build, pause, payoff).
 6. Why it works: 3 lines. These are what must survive.
-Long reference: analyze all of it, but agree on the length to build with the user. Mark every guess. Then go to skill:reference-build.`,
+Long reference: analyze all of it, but agree on the length to build with the user. Mark every guess. RECREATE asked: skill:reference-build. Otherwise keep only the techniques (INSPIRED) and design anew.`,
   },
   "reference-build": {
     when: "After reference-breakdown: agree the script, map shot to shot, build, compare with the reference, fix.",
-    body: `REFERENCE BUILD. Goal: the same structure, pacing, layout, motion feel, transitions and sound roles, with the user's own content.
+    body: `REFERENCE BUILD (RECREATE mode: only when the user explicitly asks for a close copy). Goal: the same structure, pacing, layout, motion feel, transitions and sound roles, with the user's own content.
 1. Ask for the topic if unknown. Write the script on the reference's beats: same order of roles, similar words per shot. Show it and WAIT for the user's OK before any code.
 2. Shot map: reference shot -> new shot. Keep timing, placement, movement, transition type, density. Swap words, pictures, brand. Same ratio and length unless asked.
 3. Copy the craft, not the work: never reuse its footage, music, logos, characters, exact artwork or slogans. The user's own brand or assets are fine.
@@ -391,6 +393,7 @@ Ask the user to listen; analyze_media cannot judge emotion.`,
   "sound-direction": {
     when: "Planning music, sound effects and levels for a whole video: what plays where and how loud.",
     body: `SOUND DIRECTION (render_html music, music_volume, sfx). General loudness advice: skill:script-sound.
+SOUND DIRECTOR (strict): every effect needs a visible event; if it adds nothing, leave it out. No clutter. One lead effect at a time; music stays under the effects. After the render read 'sound sync' and set start = event time - lag, so the loudest part lands on the event (measured once: swell 1.65 s, whoosh_long 0.49 s, pop 0.02 s, impact 0.01 s).
 ENGINE MIX: voice is set to -16 LUFS; music_volume 0.35 puts music about 10 LU under it, 0.2 about 15 LU under; music and effects duck under speech.
 MUSIC: one track per video: happy sad tense epic calm funny romantic, default, none or an https URL.
 CUE MAP before building, one row per moment: time, event, sfx, volume. One-shots 0.15-0.4, ambience 0.08-0.2 repeated about every 2.6 s, at most 3 sounds at once, short silence before a big hit.
