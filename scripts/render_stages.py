@@ -204,6 +204,8 @@ def stage_timeline():
             sys.exit(f"HTML must define DURATION (0-{rh.MAX_SECONDS}) and seek(t). Page errors: {errors[:3]}")
         duration = info["duration"]
         cues = spec.get("sfx", []) + page.evaluate("() => Array.isArray(window.SFX) ? window.SFX : []")
+        import sound_plan  # cues with peak_at get their start time here
+        cues = sound_plan.resolve(cues, rh.effect, rh.SR)
         browser.close()
 
     draft = bool(spec.get("draft"))

@@ -809,6 +809,8 @@ def main():
             sys.exit(f"HTML must define DURATION (0-{MAX_SECONDS}) and seek(t). Page errors: {errors[:3]}")
         duration = info["duration"]
         cues = spec.get("sfx", []) + page.evaluate("() => Array.isArray(window.SFX) ? window.SFX : []")
+        import sound_plan  # cues with peak_at get their start time here
+        cues = sound_plan.resolve(cues, effect, SR)
 
         total = max(duration, voice_end + 0.3)  # hold the last frame while the voice finishes
         if total > MAX_SECONDS:
