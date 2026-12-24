@@ -4,7 +4,7 @@
  "goal": "Make Sonnet (free) turn a short brief into a premium video: visual direction, real 3D, motion, art styles, visual QA. Repo control-center, branch dev. No rewrite, no duplicate tools/skills.",
  "status": "active",
  "created": "2026-12-24T12:25:37.036Z",
- "updated": "2026-12-24T15:07:38.077Z",
+ "updated": "2026-12-24T15:10:39.428Z",
  "tasks": [
   {
    "id": 1,
@@ -58,7 +58,8 @@
   "12-24T14:11 auto: render_html job dd701d1065e241c18b83847c5a53ae33",
   "12-24T15:04 auto: run_command 7e5f081c: set -e",
   "12-24T15:07 auto: commit a736d0d to dev: WIP FX.medium blueprint: labels drawn last with backing; dimUp option; GLASS lab",
-  "12-24T15:07 auto: render_html job 7bed4d074b064b1392b259c4b1ac3875 (preview)"
+  "12-24T15:07 auto: render_html job 7bed4d074b064b1392b259c4b1ac3875 (preview)",
+  "12-24T15:10 auto: render_html job 7bcf3c6a2dd24dd58180e4dc47e7ca5e (preview)"
  ],
  "notes": [
   "Sajib 12-24 uploaded the master prompt and said 'Start the project': implementation authorised.",
