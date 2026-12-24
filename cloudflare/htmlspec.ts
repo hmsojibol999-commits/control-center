@@ -70,8 +70,7 @@ export const HtmlSpecShape = {
   music: z.union([z.enum(["default", "none", "happy", "sad", "tense", "epic", "calm", "funny", "romantic"]), httpsUrl]).default("default")
     .describe('"default", "none", a mood, or an https mp3/wav/ogg/m4a URL'),
   music_volume: z.number().min(0).max(1).default(0.35),
-  sound_preset: z.enum(["clean", "punchy", "cinematic", "calm"]).optional()
-    .describe("Mix preset: music level, ducking, effect level and reverb. Omit for the default mix."),
+  sound_preset: z.enum(["clean", "punchy", "cinematic", "calm"]).optional(),
   assets: z.array(z.object({
     name: z.string().regex(/^[A-Za-z0-9_-][A-Za-z0-9._-]{0,79}$/, "plain file name only"),
     url: httpsUrl,
