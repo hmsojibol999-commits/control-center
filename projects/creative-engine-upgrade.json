@@ -2,14 +2,14 @@
  "slug": "creative-engine-upgrade",
  "name": "creative-engine-upgrade",
  "goal": "Make Sonnet (free) turn a short brief into a premium video: visual direction, real 3D, motion, art styles, visual QA. Repo control-center, branch dev. No rewrite, no duplicate tools/skills.",
- "status": "planning",
+ "status": "active",
  "created": "2026-12-24T12:25:37.036Z",
- "updated": "2026-12-24T12:25:37.036Z",
+ "updated": "2026-12-24T12:25:48.509Z",
  "tasks": [
   {
    "id": 1,
    "title": "M1 three.js + WebGL flags + FX.stage3d + test + benchmark",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 2,
@@ -32,8 +32,10 @@
    "status": "todo"
   }
  ],
- "decisions": [],
- "next": "Agree the plan with the user, then checkpoint status active",
+ "decisions": [
+  "User's 'Start the project' + prompt authorise implementation. three 0.160.0 UMD (last with three.min.js, no build step)."
+ ],
+ "next": "Commit scripts/fx-stage3d.js, libs.json, libs/package.json, WebGL flags in render_html.py, scripts/test_stage3d.py; run on runner.",
  "last_sha": "66a85f8620f86b84e10f7f8f619666d9f1011e6b",
  "log": [],
  "notes": [
