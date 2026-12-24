@@ -4,7 +4,7 @@
  "goal": "Make Sonnet (free) turn a short brief into a premium video: visual direction, real 3D, motion, art styles, visual QA. Repo control-center, branch dev. No rewrite, no duplicate tools/skills.",
  "status": "active",
  "created": "2026-12-24T12:25:37.036Z",
- "updated": "2026-12-24T15:10:39.428Z",
+ "updated": "2026-12-24T15:13:27.349Z",
  "tasks": [
   {
    "id": 1,
@@ -36,8 +36,8 @@
   "User's 'Start the project' + prompt authorise implementation. three 0.160.0 UMD (last with three.min.js, no build step).",
   "Sajib 12-24: references teach technique only. Modes ORIGINAL (default) / INSPIRED / RECREATE (only when asked); each project gets its own identity; stage3d defaults neutral. This upgrade uses references as INSPIRED benchmark."
  ],
- "next": "check_render both; inspect medium sheet and fix; analyze_media on ad; then toolbox/skill doc for FX.stage3d + FX.medium.",
- "last_sha": "4d0422df0a9226dd35ab739ff3bb669fd01319c4",
+ "next": "check_render 7bcf3c6a2dd24dd58180e4dc47e7ca5e (ad-vela preview, engine_ref dev); fix; final render with sfx swell 0.0, whoosh_long 4.45, impact 7.25; analyze_media; then skill doc for FX.stage3d + FX.medium.",
+ "last_sha": "a736d0dbbb8a15247c8015517245f381c4e78765",
  "log": [
   "12-24T12:27 auto: commit 55e1c97 to dev: creative engine M1: FX.stage3d (three 0.160.0), WebGL flags in render, VELA ad, ",
   "12-24T12:27 auto: run_command ce2e61f9: set -e",
@@ -63,8 +63,9 @@
  ],
  "notes": [
   "Sajib 12-24 uploaded the master prompt and said 'Start the project': implementation authorised.",
-  "Upload 1 = premium product ad reference (43.7 s). Upload 2 is a 5 s phone camera clip, not the art-style reference: ask him to resend."
+  "Upload 1 = premium product ad reference (43.7 s). Upload 2 is a 5 s phone camera clip, not the art-style reference: ask him to resend.",
+  "Sajib 12-24 (chat): resent master prompt + creative-freedom addition (already in b70b590); mentioned sound/work delay (wording unclear: confirm if he meant late sound)."
  ],
  "plan": "Audit (12-24): many video skills exist (director, motion-design, motion-styles, reference-breakdown, video-qa): upgrade them, do not add copies. FX.d3 is light; no three.js in libs; render_html.py launches Chromium without WebGL flags (screenshot.py has them). render-html.yml installs docker/render/libs/package.json from the engine ref, so engine_ref=dev can test new libs.\nM1: three 0.160.0 (MIT, UMD) in libs + WebGL flags + FX.stage3d (PBR, studio env, shadows, seek-pure camera) + test; benchmark on runner.\nM2: acceptance ad 8-10 s, original product; preview, inspect, fix, render.\nM3: Visual Director: tighten existing director/motion-design skill; reference-breakdown output = compact brief.\nM4: art styles (pixel, paper cutout, blueprint first).\nM5: visual QA contact-sheet checklist in video-qa.",
- "report": "Art-style reference received (47.5 s, 17 styles, same cat scene): used as INSPIRED benchmark. FX.medium (paper, pixel, blueprint) committed 4d0422d, NOT yet viewed, check not run. VELA final render running. Earlier check PASS b70b590. Not shipped."
+ "report": "M4 sheet (paper/pixel/blueprint, job 7bed4d07) viewed: OK, no layout issues. VELA: jobs dd701d10 and 5f3bee87 are 293-char sound stubs, not the ad picture. Measured sfx peak lag: swell 1.65 s, whoosh_long 0.49 s; new start times above, not yet verified. Ad preview 7bcf3c6a running. Not shipped. Art-style benchmark covers 3 of 9 styles."
 }
