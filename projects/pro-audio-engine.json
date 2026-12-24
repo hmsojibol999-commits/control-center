@@ -4,7 +4,7 @@
  "goal": "Upgrade control-center's existing audio subsystem into a professional event-driven sound engine (recorded asset catalog, sound director plan, peak-aligned events, stereo multibus mix, sound sync QA, VELA A/B/C). Zero budget, no rebuild.",
  "status": "active",
  "created": "2026-12-24T17:14:41.506Z",
- "updated": "2026-12-24T17:59:23.187Z",
+ "updated": "2026-12-24T18:00:49.321Z",
  "tasks": [
   {
    "id": 1,
@@ -70,7 +70,8 @@
   "12-24T17:51 auto: commit cd8c15f to dev: S2: sound licence notes (checked 12-24); CC0-only catalog, Sonniss left out",
   "12-24T17:53 auto: commit 6cf3974 to dev: S3: sound design plan + peak-aligned cues (peak_at); old {at} cues unchanged; te",
   "12-24T17:58 auto: run_command 77079bce: set -e",
-  "12-24T17:59 auto: run_command 7fb9418a: set -e"
+  "12-24T17:59 auto: run_command 7fb9418a: set -e",
+  "12-24T18:00 auto: commit 2b9c259 to dev: S3: warn when a sound runs into a planned silence; sound-direction skill: design"
  ],
  "notes": [
   "12-24 23:14 Sajib confirmed: the attached prompt is the real one (the other message was GPT's opinion). Start authorised.",
