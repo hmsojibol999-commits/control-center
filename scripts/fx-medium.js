@@ -100,6 +100,8 @@ Helpers: FX.medium.ellipse(cx,cy,rx,ry,n), .box(x,y,w,h), .move(shape,dx,dy,rot,
         const pts = s.open ? s.pts : s.pts.concat([s.pts[0]]);
         let len = 0;
         for (let j = 1; j < pts.length; j++) len += Math.hypot(pts[j][0] - pts[j - 1][0], pts[j][1] - pts[j - 1][1]);
+        /* draftsman's occlusion: a finished solid hides what is behind it */
+        if (!s.open && k === 1) { trace(g, pts, true); g.fillStyle = o.bg || '#123a6b'; g.fill(); g.fillStyle = ink; }
         g.setLineDash([len * k, len + 1]); g.lineWidth = 2.5; trace(g, pts, true); g.stroke(); g.setLineDash([]);
         if (s.dim && k === 1) {
           const xs = pts.map((q) => q[0]), x0 = Math.min(...xs), x1 = Math.max(...xs), y = Math.max(...pts.map((q) => q[1])) + 26;

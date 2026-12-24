@@ -23,7 +23,7 @@ function scene(t) {
   const glass = [
     { pts: [[390, 480], [480, 480], [468, 610], [402, 610]], fill: '#bfe3ee', z: 2, dim: 'GLASS 90' },
     { pts: [[398, 520], [472, 520], [465, 600], [405, 600]], fill: '#4aa8d8', z: 1 },
-  ].map((s) => M.move(s, push * 70, fall * fall * 320, fall * 2.4, 435, 545));
+  ].map((s) => M.move(s, push * 70, fall * fall * 245, fall * 2.4, 435, 545));
   return [
     { pts: B(30, 610, 440, 40), fill: '#8a5a3b', z: 2, dim: 'TABLE 440' },
     { pts: B(70, 650, 34, 230), fill: '#6d452d', z: 1 },
@@ -45,8 +45,28 @@ function scene(t) {
     ...(fall >= 1 ? [0, 1, 2, 3, 4].map((i) => { const k = io((t - 3.6) / 0.5); return { pts: E(470 + (i - 2) * 46 * k, 860 - Math.abs(i % 2) * 30 * k, 10, 14), fill: '#4aa8d8', z: 1 }; }) : []),
   ];
 }
+/* each medium gets its own set, built the way that medium would build it */
+function set(kind) {
+  if (kind === 'paper') return [
+    { pts: E(470, 150, 62, 62), fill: '#f2b950', z: 1 },
+    { pts: [[0, 700], [120, 560], [260, 640], [420, 520], [600, 660], [600, 900], [0, 900]], fill: '#9dbb9a', z: 1 },
+    { pts: [[0, 790], [170, 700], [340, 775], [500, 705], [600, 760], [600, 900], [0, 900]], fill: '#6f9c8b', z: 2 },
+    { pts: B(0, 868, 600, 32), fill: '#b5654a', z: 3 },
+  ];
+  if (kind === 'pixel') return [
+    { pts: B(330, 80, 220, 220), fill: '#141a3c' },
+    { pts: E(480, 140, 30, 30), fill: '#f4e9b0' },
+    ...[[370, 120], [400, 220], [520, 250], [450, 280], [360, 270]].map(([x, y]) => ({ pts: B(x, y, 9, 9), fill: '#ffffff' })),
+    { pts: B(436, 80, 10, 220), fill: '#6d5b8c' }, { pts: B(330, 186, 220, 10), fill: '#6d5b8c' },
+    ...Array.from({ length: 10 }, (_, i) => ({ pts: B(i * 60, 865, 60, 35), fill: i % 2 ? '#4a3f6b' : '#5b4d82' })),
+  ];
+  return [
+    { pts: [[0, 866], [600, 866]], open: true, fill: '#dcecff' },
+    { pts: B(360, 30, 210, 70), fill: '#123a6b', dim: 'FIG.1 GRAVITY TEST' },
+  ];
+}
 window.seek = function (t) {
-  views.forEach(([kind, v]) => v.draw(scene(kind === 'blueprint' ? t : M.step(t, kind === 'pixel' ? 10 : 12)), clamp(t / 1.4)));
+  views.forEach(([kind, v]) => v.draw(set(kind).concat(scene(kind === 'blueprint' ? t : M.step(t, kind === 'pixel' ? 10 : 12))), clamp(t / 1.4)));
 };
 seek(0);
 </script></body></html>
