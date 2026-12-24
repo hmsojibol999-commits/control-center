@@ -271,6 +271,7 @@ def sync_report(cues):
 
 def stage_final():
     spec = load()
+    rh.apply_preset(spec)  # same as render_html.main; no change unless SOUND_PRESET=1
     tl, html = read_timeline()
     got = len(list((OUT / "chunks").glob("*_[0-9][0-9][0-9][0-9].mp4")))
     if got < tl["chunks"]:

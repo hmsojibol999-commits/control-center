@@ -325,7 +325,7 @@ def sfx_track(cues, seconds, path):
         mix[i:i + len(seg)] += seg * min(1.0, max(0.0, volume))
         used += 1
     if used:
-        if PRESET:  # SOUND_PRESET=1: sfx gain and reverb tail from the preset (duck is not wired yet)
+        if PRESET:  # SOUND_PRESET=1: sfx gain and reverb tail from the preset
             import sound_presets
             n = len(mix)
             mix = sound_presets.reverb(mix * PRESET["sfx_gain"], PRESET["reverb_mix"], PRESET["reverb_decay"])[:n]
@@ -395,6 +395,11 @@ def apply_preset(spec):
     PRESET = sound_presets.preset(str(spec["sound_preset"]))
     spec["music_volume"] = PRESET["music_volume"]
     return PRESET
+
+
+def duck_ratio():
+    """Music ducking ratio under speech: 6 without a preset, else 10 * preset duck (clean 0.60 gives 6)."""
+    return round(10 * PRESET["duck"], 2) if PRESET else 6
 
 
 def line_gain_db(path, target):
@@ -467,7 +472,7 @@ def mux(silent, final, total, clips, music, music_volume, effects):
                      f"afade=t=out:st={max(0, total - 1):.3f}:d=1[m]")
         index += 1
         if voices:  # lower the music while someone is speaking
-            graph.append(f"[m][k{key}]sidechaincompress=threshold=0.02:ratio=6:attack=20:release=400[m2]")
+            graph.append(f"[m][k{key}]sidechaincompress=threshold=0.02:ratio={duck_ratio():g}:attack=20:release=400[m2]")
             key += 1
             mix.append("[m2]")
         else:

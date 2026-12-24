@@ -1,4 +1,4 @@
-"""Sound presets, reverb, layering and onset detection (numpy only). T18, not wired into render_html yet.
+"""Sound presets, reverb, layering and onset detection (numpy only). Used by render_html when SOUND_PRESET=1.
 
 A preset is a NAME that carries mix numbers, so the agent does not tune by hand.
 The page's window.SFX already plays sfx: do not also pass sfx to render_html.
