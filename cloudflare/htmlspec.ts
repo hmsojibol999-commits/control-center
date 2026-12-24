@@ -57,7 +57,8 @@ export const HtmlSpecShape = {
     at: z.number().min(0).max(600),
     name: sfxName,
     volume: z.number().min(0).max(1).optional(),
-  }).passthrough()).max(200) // passthrough: pan, pan_to, fade_in, fade_out (checked in scripts/sound_stereo.py).default([]).describe("Sound names: see list_toolbox."),
+    // passthrough keeps pan, pan_to, fade_in, fade_out (checked in scripts/sound_stereo.py)
+  }).passthrough()).max(200).default([]).describe("Sound names: see list_toolbox."),
   draft: z.boolean().default(false).describe("true = quick check only (30 fps). Never for the final video"),
   preview: z.boolean().default(false).describe("true = only a contact sheet of frames, returned by check_render"),
   preview_times: z.array(z.number().min(0).max(600)).max(9).default([]),
