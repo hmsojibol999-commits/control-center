@@ -4,7 +4,7 @@
  "goal": "Upgrade control-center's existing audio subsystem into a professional event-driven sound engine (recorded asset catalog, sound director plan, peak-aligned events, stereo multibus mix, sound sync QA, VELA A/B/C). Zero budget, no rebuild.",
  "status": "active",
  "created": "2026-12-24T17:14:41.506Z",
- "updated": "2026-12-24T19:28:59.781Z",
+ "updated": "2026-12-24T19:30:04.408Z",
  "tasks": [
   {
    "id": 1,
@@ -74,7 +74,6 @@
  "next": "command_result 60c6115a430243f09926959f1a8a423b; if green, update SOUND_LICENSES.md (17 Freesound/Kenney via Barty-Bart, 18 VCSL), mark S8 (task 9) done, then S9. If fail, fix. TRAP: silent synth fallback.",
  "last_sha": "0c299e5bfa14fbe8b28c172568ed6b9de59af234",
  "log": [
-  "12-24T18:06 auto: commit b9d05ba to dev: S4: unity-gain stereo upmix (mono stems were 3 dB low), pan/pan_to/fades accepte",
   "12-24T18:07 auto: commit a91e25c to dev: S4: sfx cues pass extra keys through (pan, fades) within the tool text budget; p",
   "12-24T18:08 auto: commit a7c0e93 to dev: Fix: comment had swallowed sfx default and description",
   "12-24T18:09 auto: commit 9cbfc05 to dev: Move sfx passthrough note outside HtmlSpecShape (budget counts its source text)",
@@ -113,7 +112,8 @@
   "12-24T19:28 auto: commit f17482e to dev: docs: store Sajib's full audio second pass spec verbatim (replaces the 29-line s",
   "12-24T19:28 auto: commit 0c299e5 to dev: S8 fix: unchanged stereo sound keeps the same array; retry sound downloads on 42",
   "12-24T19:28 auto: run_command 62299c19: set -e",
-  "12-24T19:28 Job 60c6: sound_assets test failed + 6/51 got HTTP 429. Fixed in 0c299e5; re-verifying."
+  "12-24T19:28 Job 60c6: sound_assets test failed + 6/51 got HTTP 429. Fixed in 0c299e5; re-verifying.",
+  "12-24T19:30 auto: commit 4700bac to dev: docs: record the licences of the 35 recorded sounds (S8)"
  ],
  "notes": [
   "12-24 23:14 Sajib confirmed: the attached prompt is the real one (the other message was GPT's opinion). Start authorised.",
