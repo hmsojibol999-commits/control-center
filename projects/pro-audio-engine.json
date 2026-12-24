@@ -4,7 +4,7 @@
  "goal": "Upgrade control-center's existing audio subsystem into a professional event-driven sound engine (recorded asset catalog, sound director plan, peak-aligned events, stereo multibus mix, sound sync QA, VELA A/B/C). Zero budget, no rebuild.",
  "status": "active",
  "created": "2026-12-24T17:14:41.506Z",
- "updated": "2026-12-24T19:28:57.391Z",
+ "updated": "2026-12-24T19:28:59.781Z",
  "tasks": [
   {
    "id": 1,
@@ -68,12 +68,12 @@
   "Catalog stays CC0 only; Sonniss v2.0 left out. Why: it bars supplying sounds via a service/SDK/template; use by other users of a hosted tool is unsure.",
   "Bus = opt-in cue key atmosphere|foley|ui|impacts, music stays its own stem; voice duck ratio 6/3/2/4. Why: beds yield most, short UI cues stay audible; no bus = old graph. Not ear-tested.",
   "Sync report is on by default when a video has effects. Why: report text only, video unchanged, errors are caught.",
-  "S6 previews are delivered as a draft release 'vela-s6-previews' (full 1080p60). Why: not public, no mp4 committed to the repo."
+  "S6 previews are delivered as a draft release 'vela-s6-previews' (full 1080p60). Why: not public, no mp4 committed to the repo.",
+  "AUDIO_SECOND_PASS.md holds the full original spec. Why: the 29-line summary dropped details (CI download cache, render-pipeline test, acceptance criteria)."
  ],
  "next": "command_result 60c6115a430243f09926959f1a8a423b; if green, update SOUND_LICENSES.md (17 Freesound/Kenney via Barty-Bart, 18 VCSL), mark S8 (task 9) done, then S9. If fail, fix. TRAP: silent synth fallback.",
- "last_sha": "ea008e5926ec40bf30ae933e50e3465c3d4157be",
+ "last_sha": "0c299e5bfa14fbe8b28c172568ed6b9de59af234",
  "log": [
-  "12-24T18:03 auto: commit 0f847ca to dev: WIP S4: opt-in stereo pan, pan_to and fades for sfx cues; mono path unchanged; u",
   "12-24T18:06 auto: commit b9d05ba to dev: S4: unity-gain stereo upmix (mono stems were 3 dB low), pan/pan_to/fades accepte",
   "12-24T18:07 auto: commit a91e25c to dev: S4: sfx cues pass extra keys through (pan, fades) within the tool text budget; p",
   "12-24T18:08 auto: commit a7c0e93 to dev: Fix: comment had swallowed sfx default and description",
@@ -112,14 +112,16 @@
   "12-24T19:25 Verify job 60c6115a430243f09926959f1a8a423b running (tests + load 51 catalog sounds + VCSL LICENSE).",
   "12-24T19:28 auto: commit f17482e to dev: docs: store Sajib's full audio second pass spec verbatim (replaces the 29-line s",
   "12-24T19:28 auto: commit 0c299e5 to dev: S8 fix: unchanged stereo sound keeps the same array; retry sound downloads on 42",
-  "12-24T19:28 auto: run_command 62299c19: set -e"
+  "12-24T19:28 auto: run_command 62299c19: set -e",
+  "12-24T19:28 Job 60c6: sound_assets test failed + 6/51 got HTTP 429. Fixed in 0c299e5; re-verifying."
  ],
  "notes": [
   "12-24 23:14 Sajib confirmed: the attached prompt is the real one (the other message was GPT's opinion). Start authorised.",
   "The prompt's 4 earlier VELA video versions: locate in releases before S6; if not found, say so.",
   "Do not merge to main without Sajib's approval.",
   "e2e: default music tail -36.2 dBFS trips the 'ends while still loud' note (limit -40); not changed, judge by ear.",
-  "12-25: Sajib dislikes all 3 VELA mixes (synth). Follow AUDIO_SECOND_PASS.md: real recorded CC0 assets, dev only, no ship. He is tired of repeating this."
+  "12-25: Sajib dislikes all 3 VELA mixes (synth). Follow AUDIO_SECOND_PASS.md: real recorded CC0 assets, dev only, no ship. He is tired of repeating this.",
+  "12-25 01:28: Sajib attached the full audit spec; it is now verbatim in AUDIO_SECOND_PASS.md (f17482e). Read the FULL file sections for each step, not a summary. Check against its 'Final acceptance criteria'."
  ],
  "plan": "Source: Sajib's master prompt 12-24 'Advanced Professional Audio Engine' (14 parts). Work on dev, never main; NO merge to main without Sajib's approval.\nOrder: S0 audit main (verify the 10 listed gaps; no code before it ends) -> S1 finish preset activation + htmlspec schema + tests + test_sound_preset_wire in CI -> S2 asset catalog (id, file, category, desc, tags, source URL, license, duration, rate, channels, loudness, peak, transient, use cases) + private import (check existing private storage before R2; no raw licensed audio in public repo; no paid service) + license check Sonniss GDC 2026 (hosted multi-user use!), Mixkit, Pixabay, Freesound (CC0 first, no NC) + small curated set -> S3 improve skill sound-direction: compact Sound Design Plan (identity, music, events, assets, layers, start/peak/end, gain, pan, fx, silence); no new overlapping skill -> S4 extend existing mixer: stereo, per-event pan/movement/gain/fade/pitch/reverb, buses (music, atmosphere, foley, UI, impacts), ducking incl. voice without touching voice engine, limiter, mono-safe; old cue format keeps working -> S5 QA: LUFS, TP, LRA, RMS, spectrum, clipping, stereo corr/width, silence, tails, overlaps, missing cues, per-event Sync Report (ms); human ear is final -> S6 VELA ad: A luxury minimal, B cinematic tech, C tactile product; different arrangements; reuse rendered frames -> S7 docs: CAPABILITIES, GAPS, HANDOFF, AGENT_CARD, sound docs.\nUpgrades the old M6 sound task of creative-engine-upgrade (that project's other tasks stay as they are).",
  "report": "12-25 S8 in progress: recorded-sound loader + 35 CC0 entries committed (ea008e5); catalog now 51. 3 of 38 skipped (piano C1, C2, C3; reason not checked). CI: no run on dev head. Verify job 60c6115a430243f09926959f1a8a423b: result not read yet. Left: SOUND_LICENSES.md, S9, S10, S7. Not ear-checked. main untouched."
