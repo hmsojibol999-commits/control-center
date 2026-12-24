@@ -4,7 +4,7 @@
  "goal": "Upgrade control-center's existing audio subsystem into a professional event-driven sound engine (recorded asset catalog, sound director plan, peak-aligned events, stereo multibus mix, sound sync QA, VELA A/B/C). Zero budget, no rebuild.",
  "status": "active",
  "created": "2026-12-24T17:14:41.506Z",
- "updated": "2026-12-24T18:42:44.150Z",
+ "updated": "2026-12-24T19:00:55.796Z",
  "tasks": [
   {
    "id": 1,
@@ -55,7 +55,7 @@
   "Sync report is on by default when a video has effects. Why: report text only, video unchanged, errors are caught.",
   "S6 previews are delivered as a draft release 'vela-s6-previews' (full 1080p60). Why: not public, no mp4 committed to the repo."
  ],
- "next": "S6: check the vela_previews run_command job; if ok, give Sajib draft release 'vela-s6-previews' for ear check; then S7 docs/handoff.",
+ "next": "S6: wait for Sajib's ear verdict on draft release vela-s6-previews (A/B/C); apply fixes if asked, mark task 7 done, then S7 docs/handoff (CAPABILITIES, GAPS, HANDOFF, AGENT_CARD, sound docs).",
  "last_sha": "63d3fb4876ffd1f8e39b207d668f03f6156ed979",
  "log": [
   "12-24T17:37 auto: run_command b186bc50: set -e",
@@ -106,5 +106,5 @@
   "e2e: default music tail -36.2 dBFS trips the 'ends while still loud' note (limit -40); not changed, judge by ear."
  ],
  "plan": "Source: Sajib's master prompt 12-24 'Advanced Professional Audio Engine' (14 parts). Work on dev, never main; NO merge to main without Sajib's approval.\nOrder: S0 audit main (verify the 10 listed gaps; no code before it ends) -> S1 finish preset activation + htmlspec schema + tests + test_sound_preset_wire in CI -> S2 asset catalog (id, file, category, desc, tags, source URL, license, duration, rate, channels, loudness, peak, transient, use cases) + private import (check existing private storage before R2; no raw licensed audio in public repo; no paid service) + license check Sonniss GDC 2026 (hosted multi-user use!), Mixkit, Pixabay, Freesound (CC0 first, no NC) + small curated set -> S3 improve skill sound-direction: compact Sound Design Plan (identity, music, events, assets, layers, start/peak/end, gain, pan, fx, silence); no new overlapping skill -> S4 extend existing mixer: stereo, per-event pan/movement/gain/fade/pitch/reverb, buses (music, atmosphere, foley, UI, impacts), ducking incl. voice without touching voice engine, limiter, mono-safe; old cue format keeps working -> S5 QA: LUFS, TP, LRA, RMS, spectrum, clipping, stereo corr/width, silence, tails, overlaps, missing cues, per-event Sync Report (ms); human ear is final -> S6 VELA ad: A luxury minimal, B cinematic tech, C tactile product; different arrangements; reuse rendered frames -> S7 docs: CAPABILITIES, GAPS, HANDOFF, AGENT_CARD, sound docs.\nUpgrades the old M6 sound task of creative-engine-upgrade (that project's other tasks stay as they are).",
- "report": "S6: script scripts/vela_previews.py committed (63d3fb4 dev). Render job 30b8e63d4d784d5484af883f00e567c4 started, still running. Not verified: render result, sync numbers, draft release, CI of dbea343/63d3fb4, ear. Left: check job, S7. main untouched."
+ "report": "S6 previews made: job 30b8e63d4d784d5484af883f00e567c4 ok; draft release vela-s6-previews (A/B/C 1080p60 + sound report). CI ok on dev. Sync: A, C all ok; B first riser -84 ms (likely its reverb, not verified), rest ok. Contact sheet of A looks right. Not verified: ear. Left: Sajib ear check, then S7. main untouched."
 }
