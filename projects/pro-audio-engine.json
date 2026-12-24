@@ -4,7 +4,7 @@
  "goal": "Upgrade control-center's existing audio subsystem into a professional event-driven sound engine (recorded asset catalog, sound director plan, peak-aligned events, stereo multibus mix, sound sync QA, VELA A/B/C). Zero budget, no rebuild.",
  "status": "active",
  "created": "2026-12-24T17:14:41.506Z",
- "updated": "2026-12-24T17:27:56.980Z",
+ "updated": "2026-12-24T17:28:35.634Z",
  "tasks": [
   {
    "id": 1,
@@ -52,7 +52,9 @@
  ],
  "next": "S1: htmlspec sound_preset field + apply_preset in render_stages.stage_final + duck in mux + tests + ci.yml. Flag SOUND_PRESET stays OFF until a live render proves it. No ship.",
  "last_sha": "9e47ce575194bd84f09a7f0c864d84be6e335058",
- "log": [],
+ "log": [
+  "12-24T17:28 auto: commit 19fc435 to dev: S1: wire sound_preset (schema, sharded final, duck) + tests in CI; flag stays of"
+ ],
  "notes": [
   "12-24 23:14 Sajib confirmed: the attached prompt is the real one (the other message was GPT's opinion). Start authorised.",
   "The prompt's 4 earlier VELA video versions: locate in releases before S6; if not found, say so.",
