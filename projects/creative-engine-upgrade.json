@@ -4,7 +4,7 @@
  "goal": "Make Sonnet (free) turn a short brief into a premium video: visual direction, real 3D, motion, art styles, visual QA. Repo control-center, branch dev. No rewrite, no duplicate tools/skills.",
  "status": "active",
  "created": "2026-12-24T12:25:37.036Z",
- "updated": "2026-12-24T16:01:06.649Z",
+ "updated": "2026-12-24T16:01:11.661Z",
  "tasks": [
   {
    "id": 1,
@@ -40,10 +40,11 @@
  "decisions": [
   "User's 'Start the project' + prompt authorise implementation. three 0.160.0 UMD (last with three.min.js, no build step).",
   "Sajib 12-24: references teach technique only. Modes ORIGINAL (default) / INSPIRED / RECREATE (only when asked); each project gets its own identity; stage3d defaults neutral. This upgrade uses references as INSPIRED benchmark.",
-  "Sound Director rule (Sajib): every sfx needs a visual event and exact timing; if it adds nothing, leave it out. Applies to M6 and every video."
+  "Sound Director rule (Sajib): every sfx needs a visual event and exact timing; if it adds nothing, leave it out. Applies to M6 and every video.",
+  "Sajib 12-24: finish all, render last, then move to main (ship authorised)."
  ],
- "next": "If Sajib agrees: sound pass 2 (swell start 0.25s so peak ~1.9s; whoosh quieter; pops clearer; music lower), then skill doc for FX.stage3d + FX.medium.",
- "last_sha": "353d6c3c8b40f7b97e0bc014f96f4bbb86fe9920",
+ "next": "check_render 754985e65aba4d7fa7d16a90e4315114 -> analyze_media (sound sync, frames: rim light) -> ship dev to main (Sajib 12-24 ordered: finish then ship).",
+ "last_sha": "2ff626dc57d6d0c14908c9f19e5c4aab0a6caec6",
  "log": [
   "12-24T12:27 auto: commit 55e1c97 to dev: creative engine M1: FX.stage3d (three 0.160.0), WebGL flags in render, VELA ad, ",
   "12-24T12:27 auto: run_command ce2e61f9: set -e",
@@ -83,5 +84,5 @@
   "Sajib 12-24 STRICT: sound must be the best; act as Sound Director. Voice = Chatterbox (not ours to build). Our work: all SFX (transitions, whoosh etc.), perfect timing, no extra or cluttered sound that spoils the video."
  ],
  "plan": "Audit (12-24): many video skills exist (director, motion-design, motion-styles, reference-breakdown, video-qa): upgrade them, do not add copies. FX.d3 is light; no three.js in libs; render_html.py launches Chromium without WebGL flags (screenshot.py has them). render-html.yml installs docker/render/libs/package.json from the engine ref, so engine_ref=dev can test new libs.\nM1: three 0.160.0 (MIT, UMD) in libs + WebGL flags + FX.stage3d (PBR, studio env, shadows, seek-pure camera) + test; benchmark on runner.\nM2: acceptance ad 8-10 s, original product; preview, inspect, fix, render.\nM3: Visual Director: tighten existing director/motion-design skill; reference-breakdown output = compact brief.\nM4: art styles (pixel, paper cutout, blueprint first).\nM5: visual QA contact-sheet checklist in video-qa.",
- "report": "Final ad 7597e909 done, analyzed (not ear-tested): 9.2s, -16.2 LUFS, TP -1.6. Sound: swell peak 1.65s vs picture change 1.9s; whoosh far stronger than pops in spectrogram; music bell notes may mask pops. No voice (Whisper words are invented)."
+ "report": "Sound Director rules added to sound-direction/video-qa skills; ad cue map + rim light (commits 04f361f, 97a20e4, 2ff626d). Tests 181/181. Final render 754985e6 queued, not verified. Not shipped. M4 has 3/9 styles."
 }
