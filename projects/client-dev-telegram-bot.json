@@ -4,7 +4,7 @@
  "goal": "Professional, free-to-use Telegram bot that connects clients and developers. No payments, wallet or withdrawal. 12 languages. Hosted on Cloudflare. Separate new repo (proposed: client-dev-bot under hmsojibol999-commits). Sajib connects GitHub to Cloudflare and adds the bot token secret himself.",
  "status": "active",
  "created": "2026-12-23T18:26:10.831Z",
- "updated": "2026-12-24T04:10:14.423Z",
+ "updated": "2026-12-24T04:13:27.214Z",
  "tasks": [
   {
    "id": 1,
@@ -64,7 +64,7 @@
   {
    "id": 12,
    "title": "Verification: phone, GitHub OAuth, website, work sample",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": 13,
@@ -79,7 +79,7 @@
   {
    "id": 15,
    "title": "Add other 10 languages, RTL check",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 16,
@@ -100,7 +100,7 @@
   "Hourly cron with small batches (free plan). Rating: recent double weight, shown after both rate or 7 days. Inactive 60d asked, +14d hidden.",
   "Admin panel is English, commands for settings (no categories exist, only skills). OWNER_ID secret = Sajib's Telegram id (bot /id). Verification review goes into admin in task 12."
  ],
- "next": "Tasks 12 (verification), 15 (10 languages), 16 (security review), 17 (Bangla setup guide: D1 id, secrets BOT_TOKEN/WEBHOOK_SECRET/OWNER_ID, /setup, cron). 403e5ed CI green. Do not ship without Sajib.",
+ "next": "T15 in batches: es,id first, then hi,pt,tr, then ru,uk,uz, then fa,ar (RTL check). Then T16 security review, T17 guide (README exists). Don't ship without Sajib.",
  "last_sha": "66a85f8620f86b84e10f7f8f619666d9f1011e6b",
  "log": [
   "12-23T18:27 auto: repo_onboard devbridge-bot (app)",
@@ -118,7 +118,8 @@
   "12-24T03:57 auto: commit d74997c to dev: safety and admin: report, block, suspend, appeal, rate limit, delete data, panel",
   "12-24T03:58 auto: commit 403e5ed to dev: test: command entity covers only the command word",
   "12-24T04:10 auto: commit d65a61f to dev: verification (phone, GitHub OAuth, website file, work sample), security fixes fo",
-  "12-24T04:10 auto: commit b677be2 to dev: fix: two Bangla typos"
+  "12-24T04:10 auto: commit b677be2 to dev: fix: two Bangla typos",
+  "12-24T04:13 T12 verified by reading verify.ts + CI green on b677be2. T15: adding es,id to devbridge-bot src/locales + src/i18n.ts"
  ],
  "notes": [
   "Sajib: do NOT code until he says 'project start'; then start at once and finish the code",
