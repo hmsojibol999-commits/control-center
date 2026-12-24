@@ -4,7 +4,7 @@
  "goal": "Upgrade control-center's existing audio subsystem into a professional event-driven sound engine (recorded asset catalog, sound director plan, peak-aligned events, stereo multibus mix, sound sync QA, VELA A/B/C). Zero budget, no rebuild.",
  "status": "active",
  "created": "2026-12-24T17:14:41.506Z",
- "updated": "2026-12-24T18:35:20.610Z",
+ "updated": "2026-12-24T18:35:33.603Z",
  "tasks": [
   {
    "id": 1,
@@ -93,7 +93,8 @@
   "12-24T18:30 auto: run_command 59c8e222: set -e",
   "12-24T18:33 auto: commit b449617 to dev: S5: sound_qa (mix measures, stereo/mono check, per-event sync in ms) + test in C",
   "12-24T18:35 S5: b449617 checked (CI ok). Now wiring sound_qa short summary into render_html.py + render_stages.py report, then real ffmpeg end-to-end.",
-  "12-24T18:35 auto: commit 91f7202 to dev: S5: short Sound Sync Report in the render report (never fails a render)"
+  "12-24T18:35 auto: commit 91f7202 to dev: S5: short Sound Sync Report in the render report (never fails a render)",
+  "12-24T18:35 auto: run_command 01e0fa7b: set -e"
  ],
  "notes": [
   "12-24 23:14 Sajib confirmed: the attached prompt is the real one (the other message was GPT's opinion). Start authorised.",
