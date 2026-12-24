@@ -4,7 +4,7 @@
  "goal": "Upgrade control-center's existing audio subsystem into a professional event-driven sound engine (recorded asset catalog, sound director plan, peak-aligned events, stereo multibus mix, sound sync QA, VELA A/B/C). Zero budget, no rebuild.",
  "status": "active",
  "created": "2026-12-24T17:14:41.506Z",
- "updated": "2026-12-24T17:38:58.197Z",
+ "updated": "2026-12-24T17:49:35.910Z",
  "tasks": [
   {
    "id": 1,
@@ -63,7 +63,8 @@
   "12-24T17:33 auto: commit e3ac58b to dev: S2: sound catalog metadata, validator and search on top of asset_manifest + test",
   "12-24T17:37 auto: run_command b186bc50: set -e",
   "12-24T17:38 auto: run_command 448aa282: set -e",
-  "12-24T17:38 auto: run_command 11cb9fba: set -e"
+  "12-24T17:38 auto: run_command 11cb9fba: set -e",
+  "12-24T17:49 auto: run_command 89fdee81: set -e"
  ],
  "notes": [
   "12-24 23:14 Sajib confirmed: the attached prompt is the real one (the other message was GPT's opinion). Start authorised.",
