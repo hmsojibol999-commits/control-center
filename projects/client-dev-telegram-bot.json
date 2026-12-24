@@ -4,7 +4,7 @@
  "goal": "Professional, free-to-use Telegram bot that connects clients and developers. No payments, wallet or withdrawal. 12 languages. Hosted on Cloudflare. Separate new repo (proposed: client-dev-bot under hmsojibol999-commits). Sajib connects GitHub to Cloudflare and adds the bot token secret himself.",
  "status": "active",
  "created": "2026-12-23T18:26:10.831Z",
- "updated": "2026-12-24T04:29:16.163Z",
+ "updated": "2026-12-24T04:53:47.066Z",
  "tasks": [
   {
    "id": 1,
@@ -79,12 +79,12 @@
   {
    "id": 15,
    "title": "Add other 10 languages, RTL check",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 16,
    "title": "Security review and full tests",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 17,
@@ -123,7 +123,8 @@
   "12-24T04:14 auto: gh_commit 9a75776 to devbridge-bot@dev: i18n: add Spanish and Indonesian",
   "12-24T04:20 auto: gh_commit f4708ee to devbridge-bot@dev: i18n: add Portuguese, Turkish and Hindi",
   "12-24T04:25 auto: gh_commit a7d53fc to devbridge-bot@dev: i18n: add Russian, Ukrainian and Uzbek",
-  "12-24T04:29 auto: gh_commit 6e18954 to devbridge-bot@dev: i18n: add Persian and Arabic (RTL), all 12 languages"
+  "12-24T04:29 auto: gh_commit 6e18954 to devbridge-bot@dev: i18n: add Persian and Arabic (RTL), all 12 languages",
+  "12-24T04:53 T15 CI green (6e18954). T16: reading src/*.ts + migrations for security review."
  ],
  "notes": [
   "Sajib: do NOT code until he says 'project start'; then start at once and finish the code",
