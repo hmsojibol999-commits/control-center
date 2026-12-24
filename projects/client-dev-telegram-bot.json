@@ -4,7 +4,7 @@
  "goal": "Professional, free-to-use Telegram bot that connects clients and developers. No payments, wallet or withdrawal. 12 languages. Hosted on Cloudflare. Separate new repo (proposed: client-dev-bot under hmsojibol999-commits). Sajib connects GitHub to Cloudflare and adds the bot token secret himself.",
  "status": "active",
  "created": "2026-12-23T18:26:10.831Z",
- "updated": "2026-12-24T06:48:03.035Z",
+ "updated": "2026-12-24T07:03:56.585Z",
  "tasks": [
   {
    "id": 1,
@@ -109,7 +109,7 @@
   "Sajib 12-24 ordered ship: dev merged into devbridge-bot main (7090bdc).",
   "Sajib 12-24 ordered second ship: main 18c4867 (includes D1 id)."
  ],
- "next": "Sajib does README steps 1, 3-7 in Cloudflare (bot token, connect repo, D1: Edit on build token, secrets BOT_TOKEN/WEBHOOK_SECRET/SETUP_KEY, /setup, OWNER_ID). Then help with deploy errors and test. Open: keep blocks across data wipe.",
+ "next": "FIX /start error on real Cloudflare. Guess: D1 tables missing (deploy command not `npm run deploy`). Ask Sajib to check it, redeploy, retry; else get Worker Logs screenshot.",
  "last_sha": "66a85f8620f86b84e10f7f8f619666d9f1011e6b",
  "log": [
   "12-23T18:27 auto: repo_onboard devbridge-bot (app)",
@@ -156,8 +156,9 @@
   "T15: ru,uk,uz done (a7d53fc, CI not yet verified). 10/12 langs. hi/pt/tr CI green (f4708ee).",
   "T15: all 12 langs committed (6e18954, CI not yet verified). RTL strings written RTL-first; NOT viewed in real Telegram. Translations not native-reviewed.",
   "T16 fixes 663bb20 (CI unverified). Open for Sajib: wipe resets ratings and 5/day limit; suspended user can't delete data; /setup key is in URL; rules text omits stored username.",
-  "CI green on 3d7e439 (security fixes + 12-lang notes). Not shipped. User told about block-reset gap."
+  "CI green on 3d7e439 (security fixes + 12-lang notes). Not shipped. User told about block-reset gap.",
+  "12-24 ~13:05: Sajib moving to a new session. Reply in simple short Bangla."
  ],
  "plan": "WHAT: Telegram bot where clients and developers make profiles and find each other. One account may hold a developer profile, a client profile, or both (user's choice), switchable any time. No money features.\n\nSTACK: TypeScript, Cloudflare Workers, grammY webhook, D1 (data), KV (cache/settings), Queues + Cron (notifications, expiry). Tokens only as Cloudflare secrets, never in code.\n\nFLOW: /start > language > rules/privacy consent > role > step-by-step profile > preview > publish. Menu: My profile (view, edit, hide, delete), Search (developers / projects with filters), Requests, Saved, Settings (language, notifications, delete data), Help/Report.\n\nFEATURES: resumable forms, profile completeness; client can post many projects (open, in progress, done, expired); match score (skills, language, activity, rating); match notifications (opt-out); contact request, contacts shown only after both agree; daily limits.\n\nTRUST: separate badges: phone (Telegram contact share), GitHub OAuth, website code, work sample (admin review). Rate limit, duplicate/bad link detection, report, block, suspend, appeal, inactive profiles asked then hidden. Never claim 100% guarantee.\n\nRATING: only after both confirm the work happened; separate developer and client ratings; published when both rate or after 7 days; weighted average + count.\n\nLANGUAGES (12, proposed): en, bn, hi, ru, uk, uz, fa, ar, id, tr, es, pt. Every bot text from locale files; test fails on a missing key; categories/skills stored as IDs; user-written text stays as written; check RTL (fa, ar). Native review of translations advisable.\n\nADMIN (in Telegram): owner + moderator roles; edit categories, skills, texts, limits, feature flags without code; reports, verification review, block, broadcast, stats, audit log. Bugs and new features still need code.\n\nDB: users, developer_profiles, client_profiles, projects, skills, user_skills, project_skills, contact_requests, ratings, verifications, reports, blocks, saved, settings, sessions, audit_logs.\n\nSECURITY: webhook secret check, input validation, parameterized queries, idempotent updates, minimum data, user can delete own data, error logs, backups, tests.\n\nCOST: free for users; Cloudflare free plan has daily limits, check current limits before launch.\n\nDELIVERY: README with Bangla setup steps (connect GitHub, secrets, D1/KV/Queues, webhook). Work on dev; ship to main only after Sajib's yes. Not verified: gh_*/repo tools on another repo; test in the first step.",
- "report": "Security fixes on devbridge-bot@dev: 6d8b016 (wipe keeps ratings/limit/ban via hashed id, suspended can delete, SETUP_KEY, new test/wipe.test.ts, migration 0008) and 3d7e439 (notes in 12 langs, README). Confirm CI of 3d7e439. Open: blocks reset on data wipe. Not verified: real deploy/Telegram."
+ "report": "devbridge-bot main 18c4867, live at https://devbridge-bot.hmsojibol999.workers.dev. 18/18 tasks, CI green. /setup said 'Webhook set'; /start replies 'Something went wrong' (13:02). Not verified: D1 migrations applied; secrets saved as type Secret (first added as Variable). Later: OWNER_ID via /id, 2-account test. Open: blocks reset on data wipe. Never write secret values in notes (control-center is public)."
 }
