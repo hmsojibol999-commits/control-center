@@ -4,7 +4,7 @@
  "goal": "Make Sonnet (free) turn a short brief into a premium video: visual direction, real 3D, motion, art styles, visual QA. Repo control-center, branch dev. No rewrite, no duplicate tools/skills.",
  "status": "active",
  "created": "2026-12-24T12:25:37.036Z",
- "updated": "2026-12-24T16:18:06.835Z",
+ "updated": "2026-12-24T16:44:31.525Z",
  "tasks": [
   {
    "id": 1,
@@ -74,7 +74,8 @@
   "12-24T15:58 auto: commit 97a20e4 to dev: sound: digest for sound-direction; video-qa no longer forces an sfx on every mot",
   "12-24T15:59 auto: run_command 4260d81c: npm ci >/dev/null 2>&1; npm test 2>&1 | grep -A14 '^ *not ok' | head -60; npm test 2>&1 | grep -E '^",
   "12-24T16:00 auto: run_command b0bc6e44: set -e",
-  "12-24T16:01 auto: render_html job 754985e65aba4d7fa7d16a90e4315114"
+  "12-24T16:01 auto: render_html job 754985e65aba4d7fa7d16a90e4315114",
+  "12-24T16:44 auto: commit f454634 to dev: GAPS: repo_git merge does not start CI"
  ],
  "notes": [
   "Sajib 12-24 uploaded the master prompt and said 'Start the project': implementation authorised.",
