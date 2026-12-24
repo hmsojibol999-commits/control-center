@@ -81,3 +81,4 @@ These lines are sure future projects. Claude's own weaknesses go to `WEAK_POINTS
 - timeline.json: FIXED 2026-12-18 (T2, commit 6776465): render-html-sharded.yml now puts it in the html-video artifact and the release assets (…/releases/download/docuvideo-<job_id>/timeline.json). Verified on draft job 9646ee46 (engine_ref dev). Not verified: old render-html.yml (render_html.py writes no timeline.json); engine_ref main until shipped; check_render does not show the URL (build it from the job_id).
 
 - check tool fails on onboarded repo devbridge-bot (404 claude-exec.yml).
+- 2026-12-24: `repo_git merge` (main into dev, 1995cc7) started no CI run either; a `repo_commit` is needed before `ship`.
