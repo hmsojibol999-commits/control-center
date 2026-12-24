@@ -4,7 +4,7 @@
  "goal": "Upgrade control-center's existing audio subsystem into a professional event-driven sound engine (recorded asset catalog, sound director plan, peak-aligned events, stereo multibus mix, sound sync QA, VELA A/B/C). Zero budget, no rebuild.",
  "status": "active",
  "created": "2026-12-24T17:14:41.506Z",
- "updated": "2026-12-24T18:38:05.329Z",
+ "updated": "2026-12-24T18:38:10.181Z",
  "tasks": [
   {
    "id": 1,
@@ -57,7 +57,6 @@
  "next": "S6: find the 4 earlier VELA ad versions (gh_releases, repo_search VELA); if missing say so. Then A/B/C sound plans, reuse rendered frames.",
  "last_sha": "91f7202db274744ed64f4844b47e92a851425a63",
  "log": [
-  "12-24T17:28 auto: commit 19fc435 to dev: S1: wire sound_preset (schema, sharded final, duck) + tests in CI; flag stays of",
   "12-24T17:29 auto: commit 704f243 to dev: S1: drop sound_preset description to stay within tool text budget",
   "12-24T17:30 auto: run_command d8adc3a0: set -e",
   "12-24T17:32 auto: run_command 918f8370: set -e",
@@ -96,7 +95,8 @@
   "12-24T18:35 S5: b449617 checked (CI ok). Now wiring sound_qa short summary into render_html.py + render_stages.py report, then real ffmpeg end-to-end.",
   "12-24T18:35 auto: commit 91f7202 to dev: S5: short Sound Sync Report in the render report (never fails a render)",
   "12-24T18:35 auto: run_command 01e0fa7b: set -e",
-  "12-24T18:38 auto: commit 0b7fcf2 to dev: S6 (WIP): VELA A/B/C sound plans + test in CI"
+  "12-24T18:38 auto: commit 0b7fcf2 to dev: S6 (WIP): VELA A/B/C sound plans + test in CI",
+  "12-24T18:38 auto: run_command cd3639ac: set -e"
  ],
  "notes": [
   "12-24 23:14 Sajib confirmed: the attached prompt is the real one (the other message was GPT's opinion). Start authorised.",
