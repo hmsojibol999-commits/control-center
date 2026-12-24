@@ -4,7 +4,7 @@
  "goal": "Upgrade control-center's existing audio subsystem into a professional event-driven sound engine (recorded asset catalog, sound director plan, peak-aligned events, stereo multibus mix, sound sync QA, VELA A/B/C). Zero budget, no rebuild.",
  "status": "active",
  "created": "2026-12-24T17:14:41.506Z",
- "updated": "2026-12-24T19:23:55.921Z",
+ "updated": "2026-12-24T19:25:53.152Z",
  "tasks": [
   {
    "id": 1,
@@ -70,10 +70,9 @@
   "Sync report is on by default when a video has effects. Why: report text only, video unchanged, errors are caught.",
   "S6 previews are delivered as a draft release 'vela-s6-previews' (full 1080p60). Why: not public, no mp4 committed to the repo."
  ],
- "next": "S8: read AUDIO_SECOND_PASS.md + sound_catalog.json/.py + SOUND_LICENSES.md; find CC0 sources, pin URL+sha256, make sfx_track play them. TRAP: unverified licence, silent synth fallback. TEST: scripts/test_sound_assets.py",
+ "next": "command_result 60c6115a430243f09926959f1a8a423b; if green, update SOUND_LICENSES.md (18 Freesound/Kenney via Barty-Bart, 18 VCSL notes), mark S8 (task 9) done, then S9. If fail, fix. TRAP: silent synth fallback.",
  "last_sha": "ea008e5926ec40bf30ae933e50e3465c3d4157be",
  "log": [
-  "12-24T17:59 auto: run_command 7fb9418a: set -e",
   "12-24T18:00 auto: commit 2b9c259 to dev: S3: warn when a sound runs into a planned silence; sound-direction skill: design",
   "12-24T18:01 auto: run_command 221f2aa8: set -e",
   "12-24T18:02 S3 verified and closed; starting S4",
@@ -112,7 +111,8 @@
   "12-24T19:16 auto: commit 0f54d98 to dev: S8: builder that verifies CC0, hashes, measures and adds recorded sounds to the ",
   "12-24T19:16 auto: run_command 01bbe9bf: set -e",
   "12-24T19:23 S8 recovery: verifying 636e525, 0f54d98, ea008e5 (no CI run on dev head). Then SOUND_LICENSES.md.",
-  "12-24T19:23 auto: run_command 60c6115a: set -e"
+  "12-24T19:23 auto: run_command 60c6115a: set -e",
+  "12-24T19:25 Verify job 60c6115a430243f09926959f1a8a423b running (tests + load 51 catalog sounds + VCSL LICENSE)."
  ],
  "notes": [
   "12-24 23:14 Sajib confirmed: the attached prompt is the real one (the other message was GPT's opinion). Start authorised.",
@@ -122,5 +122,5 @@
   "12-25: Sajib dislikes all 3 VELA mixes (synth). Follow AUDIO_SECOND_PASS.md: real recorded CC0 assets, dev only, no ship. He is tired of repeating this."
  ],
  "plan": "Source: Sajib's master prompt 12-24 'Advanced Professional Audio Engine' (14 parts). Work on dev, never main; NO merge to main without Sajib's approval.\nOrder: S0 audit main (verify the 10 listed gaps; no code before it ends) -> S1 finish preset activation + htmlspec schema + tests + test_sound_preset_wire in CI -> S2 asset catalog (id, file, category, desc, tags, source URL, license, duration, rate, channels, loudness, peak, transient, use cases) + private import (check existing private storage before R2; no raw licensed audio in public repo; no paid service) + license check Sonniss GDC 2026 (hosted multi-user use!), Mixkit, Pixabay, Freesound (CC0 first, no NC) + small curated set -> S3 improve skill sound-direction: compact Sound Design Plan (identity, music, events, assets, layers, start/peak/end, gain, pan, fx, silence); no new overlapping skill -> S4 extend existing mixer: stereo, per-event pan/movement/gain/fade/pitch/reverb, buses (music, atmosphere, foley, UI, impacts), ducking incl. voice without touching voice engine, limiter, mono-safe; old cue format keeps working -> S5 QA: LUFS, TP, LRA, RMS, spectrum, clipping, stereo corr/width, silence, tails, overlaps, missing cues, per-event Sync Report (ms); human ear is final -> S6 VELA ad: A luxury minimal, B cinematic tech, C tactile product; different arrangements; reuse rendered frames -> S7 docs: CAPABILITIES, GAPS, HANDOFF, AGENT_CARD, sound docs.\nUpgrades the old M6 sound task of creative-engine-upgrade (that project's other tasks stay as they are).",
- "report": "12-25: A/B/C v1 rejected by Sajib (all synthetic sound, catalog is metadata only). External audit saved as AUDIO_SECOND_PASS.md. Starting S8. main untouched."
+ "report": "12-25 S8 in progress: recorded-sound loader + 35 CC0 entries committed (ea008e5); catalog now 51. 3 of 38 skipped (piano C1, C2, C3; reason not checked). CI: no run on dev head. Verify job 60c6115a430243f09926959f1a8a423b: result not read yet. Left: SOUND_LICENSES.md, S9, S10, S7. Not ear-checked. main untouched."
 }
