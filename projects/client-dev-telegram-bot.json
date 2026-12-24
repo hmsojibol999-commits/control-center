@@ -4,7 +4,7 @@
  "goal": "Professional, free-to-use Telegram bot that connects clients and developers. No payments, wallet or withdrawal. 12 languages. Hosted on Cloudflare. Separate new repo (proposed: client-dev-bot under hmsojibol999-commits). Sajib connects GitHub to Cloudflare and adds the bot token secret himself.",
  "status": "active",
  "created": "2026-12-23T18:26:10.831Z",
- "updated": "2026-12-24T08:06:52.770Z",
+ "updated": "2026-12-24T08:08:19.726Z",
  "tasks": [
   {
    "id": 1,
@@ -111,9 +111,10 @@
   "Tables made by pasting all migrations + d1_migrations rows in D1 Console (screenshot 13:30 shows tables). Future new migrations need D1:Edit or another Console paste.",
   "Sajib approved UI: few coloured buttons, Settings submenu, bottom keyboard. devbridge-bot dev 895e501, CI green. Not shipped.",
   "Sajib ordered ship of UI + auto-delete previous messages (src/tidy.ts).",
-  "Sajib ordered ship twice; shipped main fbd4fe2 with require_ci:false (only failure: Workers preview on dev, no `previews` block; GitHub CI green)."
+  "Sajib ordered ship twice; shipped main fbd4fe2 with require_ci:false (only failure: Workers preview on dev, no `previews` block; GitHub CI green).",
+  "Polish done on dev 1d241d3 (CI green): guide in 12 langs, language button, tidy keeps last 2 exchanges and cleans after answering, keyboard kept in phone step. Not shipped."
  ],
- "next": "Sajib checks main build is green, sends /cancel to see new keyboard. If build fails: log screenshot (deploy command should be `npx wrangler deploy`). Later: disable non-production builds; OWNER_ID; 2-account test.",
+ "next": "Ask Sajib 'ship?' for 1d241d3 (Workers preview check on dev fails for missing `previews`; needs require_ci:false on his order). Then he tests speed and keyboard in real Telegram.",
  "last_sha": "66a85f8620f86b84e10f7f8f619666d9f1011e6b",
  "log": [
   "12-23T18:27 auto: repo_onboard devbridge-bot (app)",
