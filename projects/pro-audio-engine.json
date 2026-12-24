@@ -4,7 +4,7 @@
  "goal": "Upgrade control-center's existing audio subsystem into a professional event-driven sound engine (recorded asset catalog, sound director plan, peak-aligned events, stereo multibus mix, sound sync QA, VELA A/B/C). Zero budget, no rebuild.",
  "status": "active",
  "created": "2026-12-24T17:14:41.506Z",
- "updated": "2026-12-24T17:33:59.747Z",
+ "updated": "2026-12-24T17:34:43.242Z",
  "tasks": [
   {
    "id": 1,
@@ -48,10 +48,11 @@
   }
  ],
  "decisions": [
-  "Preset duck -> music sidechain ratio = 10*duck (clean 0.60 = today's 6). Why: default preset then changes nothing in ducking."
+  "Preset duck -> music sidechain ratio = 10*duck (clean 0.60 = today's 6). Why: default preset then changes nothing in ducking.",
+  "Sound catalog reuses asset_manifest licence/source/hash checks (no second licence list). Why: no overlapping system."
  ],
- "next": "S2: sound catalog (validator + test), then license check of sources and private storage check; curated set. No raw licensed audio in public repo.",
- "last_sha": "5b87a70dddd17df6348339e65007d6a42122de93",
+ "next": "S2 part 2: check license terms (Sonniss GDC 2026 hosted multi-user use, Mixkit, Pixabay, Freesound CC0), check existing private storage, curate small CC0-first set into catalog. Raw audio never in public repo.",
+ "last_sha": "e3ac58bbb55313b22247cc1e19073d0b5531b42b",
  "log": [
   "12-24T17:28 auto: commit 19fc435 to dev: S1: wire sound_preset (schema, sharded final, duck) + tests in CI; flag stays of",
   "12-24T17:29 auto: commit 704f243 to dev: S1: drop sound_preset description to stay within tool text budget",
@@ -67,5 +68,5 @@
   "Do not merge to main without Sajib's approval."
  ],
  "plan": "Source: Sajib's master prompt 12-24 'Advanced Professional Audio Engine' (14 parts). Work on dev, never main; NO merge to main without Sajib's approval.\nOrder: S0 audit main (verify the 10 listed gaps; no code before it ends) -> S1 finish preset activation + htmlspec schema + tests + test_sound_preset_wire in CI -> S2 asset catalog (id, file, category, desc, tags, source URL, license, duration, rate, channels, loudness, peak, transient, use cases) + private import (check existing private storage before R2; no raw licensed audio in public repo; no paid service) + license check Sonniss GDC 2026 (hosted multi-user use!), Mixkit, Pixabay, Freesound (CC0 first, no NC) + small curated set -> S3 improve skill sound-direction: compact Sound Design Plan (identity, music, events, assets, layers, start/peak/end, gain, pan, fx, silence); no new overlapping skill -> S4 extend existing mixer: stereo, per-event pan/movement/gain/fade/pitch/reverb, buses (music, atmosphere, foley, UI, impacts), ducking incl. voice without touching voice engine, limiter, mono-safe; old cue format keeps working -> S5 QA: LUFS, TP, LRA, RMS, spectrum, clipping, stereo corr/width, silence, tails, overlaps, missing cues, per-event Sync Report (ms); human ear is final -> S6 VELA ad: A luxury minimal, B cinematic tech, C tactile product; different arrangements; reuse rendered frames -> S7 docs: CAPABILITIES, GAPS, HANDOFF, AGENT_CARD, sound docs.\nUpgrades the old M6 sound task of creative-engine-upgrade (that project's other tasks stay as they are).",
- "report": "S1 done: sound_preset in schema, sharded final, duck; wiring test window fixed (tail energy 0.13 with preset, 0 without); typecheck/build/test PASS on 5b87a70. Not verified: live render with SOUND_PRESET=1 (flag OFF). No ship."
+ "report": "S1 done; CI green. S2 started: scripts/sound_catalog.py (validate + search) + test in CI (e3ac58b, CI success). Left: licence check, private storage, curated set; S3-S7. Not verified: live render with SOUND_PRESET=1 (flag OFF). No ship."
 }
