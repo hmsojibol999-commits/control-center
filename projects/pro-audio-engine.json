@@ -4,7 +4,7 @@
  "goal": "Upgrade control-center's existing audio subsystem into a professional event-driven sound engine (recorded asset catalog, sound director plan, peak-aligned events, stereo multibus mix, sound sync QA, VELA A/B/C). Zero budget, no rebuild.",
  "status": "active",
  "created": "2026-12-24T17:14:41.506Z",
- "updated": "2026-12-24T18:18:04.531Z",
+ "updated": "2026-12-24T18:19:11.183Z",
  "tasks": [
   {
    "id": 1,
@@ -81,7 +81,8 @@
   "12-24T18:09 auto: commit 9cbfc05 to dev: Move sfx passthrough note outside HtmlSpecShape (budget counts its source text)",
   "12-24T18:16 9cbfc05 dev: pan/fade wired (schema, plan), 3 dB upmix bug fixed; check PASS. Next chunk: per-cue pitch + reverb",
   "12-24T18:17 auto: commit bf91a2c to dev: S4: opt-in per-cue pitch and reverb; peak_at and silence check follow them",
-  "12-24T18:18 auto: run_command 509a1d7a: set -e"
+  "12-24T18:18 auto: run_command 509a1d7a: set -e",
+  "12-24T18:19 auto: run_command d835a81e: pip install -q numpy playwright >/dev/null 2>&1"
  ],
  "notes": [
   "12-24 23:14 Sajib confirmed: the attached prompt is the real one (the other message was GPT's opinion). Start authorised.",
