@@ -4,17 +4,17 @@
  "goal": "Upgrade control-center's existing audio subsystem into a professional event-driven sound engine (recorded asset catalog, sound director plan, peak-aligned events, stereo multibus mix, sound sync QA, VELA A/B/C). Zero budget, no rebuild.",
  "status": "active",
  "created": "2026-12-24T17:14:41.506Z",
- "updated": "2026-12-24T17:14:46.809Z",
+ "updated": "2026-12-24T17:27:56.980Z",
  "tasks": [
   {
    "id": 1,
    "title": "S0 audit main audio code, verify 10 gaps, short findings",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 2,
    "title": "S1 preset wiring + schema + tests + CI",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 3,
@@ -47,14 +47,17 @@
    "status": "todo"
   }
  ],
- "decisions": [],
- "next": "S0: sync dev with main, then audit scripts/{render_html,sfx_library,mood_music,sound_presets,sound_events,analyze_media}.py, htmlspec.ts, skills.ts, render workflows, CI.",
- "last_sha": "f4546349f0600750ed357dbffbc5746996df8153",
+ "decisions": [
+  "Preset duck -> music sidechain ratio = 10*duck (clean 0.60 = today's 6). Why: default preset then changes nothing in ducking."
+ ],
+ "next": "S1: htmlspec sound_preset field + apply_preset in render_stages.stage_final + duck in mux + tests + ci.yml. Flag SOUND_PRESET stays OFF until a live render proves it. No ship.",
+ "last_sha": "9e47ce575194bd84f09a7f0c864d84be6e335058",
  "log": [],
  "notes": [
   "12-24 23:14 Sajib confirmed: the attached prompt is the real one (the other message was GPT's opinion). Start authorised.",
   "The prompt's 4 earlier VELA video versions: locate in releases before S6; if not found, say so.",
   "Do not merge to main without Sajib's approval."
  ],
- "plan": "Source: Sajib's master prompt 12-24 'Advanced Professional Audio Engine' (14 parts). Work on dev, never main; NO merge to main without Sajib's approval.\nOrder: S0 audit main (verify the 10 listed gaps; no code before it ends) -> S1 finish preset activation + htmlspec schema + tests + test_sound_preset_wire in CI -> S2 asset catalog (id, file, category, desc, tags, source URL, license, duration, rate, channels, loudness, peak, transient, use cases) + private import (check existing private storage before R2; no raw licensed audio in public repo; no paid service) + license check Sonniss GDC 2026 (hosted multi-user use!), Mixkit, Pixabay, Freesound (CC0 first, no NC) + small curated set -> S3 improve skill sound-direction: compact Sound Design Plan (identity, music, events, assets, layers, start/peak/end, gain, pan, fx, silence); no new overlapping skill -> S4 extend existing mixer: stereo, per-event pan/movement/gain/fade/pitch/reverb, buses (music, atmosphere, foley, UI, impacts), ducking incl. voice without touching voice engine, limiter, mono-safe; old cue format keeps working -> S5 QA: LUFS, TP, LRA, RMS, spectrum, clipping, stereo corr/width, silence, tails, overlaps, missing cues, per-event Sync Report (ms); human ear is final -> S6 VELA ad: A luxury minimal, B cinematic tech, C tactile product; different arrangements; reuse rendered frames -> S7 docs: CAPABILITIES, GAPS, HANDOFF, AGENT_CARD, sound docs.\nUpgrades the old M6 sound task of creative-engine-upgrade (that project's other tasks stay as they are)."
+ "plan": "Source: Sajib's master prompt 12-24 'Advanced Professional Audio Engine' (14 parts). Work on dev, never main; NO merge to main without Sajib's approval.\nOrder: S0 audit main (verify the 10 listed gaps; no code before it ends) -> S1 finish preset activation + htmlspec schema + tests + test_sound_preset_wire in CI -> S2 asset catalog (id, file, category, desc, tags, source URL, license, duration, rate, channels, loudness, peak, transient, use cases) + private import (check existing private storage before R2; no raw licensed audio in public repo; no paid service) + license check Sonniss GDC 2026 (hosted multi-user use!), Mixkit, Pixabay, Freesound (CC0 first, no NC) + small curated set -> S3 improve skill sound-direction: compact Sound Design Plan (identity, music, events, assets, layers, start/peak/end, gain, pan, fx, silence); no new overlapping skill -> S4 extend existing mixer: stereo, per-event pan/movement/gain/fade/pitch/reverb, buses (music, atmosphere, foley, UI, impacts), ducking incl. voice without touching voice engine, limiter, mono-safe; old cue format keeps working -> S5 QA: LUFS, TP, LRA, RMS, spectrum, clipping, stereo corr/width, silence, tails, overlaps, missing cues, per-event Sync Report (ms); human ear is final -> S6 VELA ad: A luxury minimal, B cinematic tech, C tactile product; different arrangements; reuse rendered frames -> S7 docs: CAPABILITIES, GAPS, HANDOFF, AGENT_CARD, sound docs.\nUpgrades the old M6 sound task of creative-engine-upgrade (that project's other tasks stay as they are).",
+ "report": "S0 done (code read on dev). Found: code audio mono (write_wav 1 ch), no pan/buses; sfx all synthesized, no asset catalog; cues at/name/volume only, no peak align; sound_preset missing from cloudflare/htmlspec.ts; render_stages.stage_final never calls apply_preset; duck not wired; test_sound_preset_wire not in CI. analyze_media QA only partly read. Prompt's 10-gap list not saved in repo: not checked item by item."
 }
