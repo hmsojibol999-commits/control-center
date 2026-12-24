@@ -1,0 +1,16 @@
+{
+ "identity": "C tactile product: small close touches on each UI and part",
+ "music": "default",
+ "music_volume": 0.16,
+ "silence": [],
+ "events": [
+  {"event": "top ring switches on", "sfx": "click", "peak_at": 0.3, "volume": 0.35, "layer": "lead", "bus": "foley"},
+  {"event": "product name appears", "sfx": "tick", "peak_at": 1.15, "volume": 0.22, "pan": -0.35, "bus": "ui"},
+  {"event": "360 stat lands", "sfx": "pop", "peak_at": 3.15, "volume": 0.35, "pan": -0.35, "bus": "ui"},
+  {"event": "30 h stat lands", "sfx": "pop", "peak_at": 3.4, "volume": 0.3, "pan": -0.35, "pitch": 1.15, "bus": "ui"},
+  {"event": "copper speaker arrives", "sfx": "slide", "peak_at": 5.0, "volume": 0.25, "pan": 0.6, "bus": "foley"},
+  {"event": "sage speaker arrives", "sfx": "slide", "peak_at": 5.3, "volume": 0.22, "pan": -0.6, "pitch": 0.85, "bus": "foley"},
+  {"event": "player card appears", "sfx": "click", "peak_at": 5.65, "volume": 0.3, "pan": -0.4, "bus": "ui"},
+  {"event": "logo settles", "sfx": "pop", "peak_at": 7.35, "volume": 0.35, "layer": "lead", "pitch": 0.7}
+ ]
+}

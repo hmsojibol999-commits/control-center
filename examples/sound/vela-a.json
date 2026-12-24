@@ -1,0 +1,12 @@
+{
+ "identity": "A luxury minimal: few soft sounds, long air",
+ "music": "calm",
+ "music_volume": 0.2,
+ "silence": [[6.5, 7.0]],
+ "events": [
+  {"event": "ring lights up, first camera move", "sfx": "swell", "at": 0.25, "volume": 0.22, "layer": "bed", "fade_in": 0.3},
+  {"event": "first stat lands", "sfx": "tick", "peak_at": 3.15, "volume": 0.2, "pan": -0.25},
+  {"event": "colours arrive", "sfx": "whoosh_long", "at": 4.75, "volume": 0.14, "layer": "bed"},
+  {"event": "logo appears", "sfx": "ding", "peak_at": 7.35, "volume": 0.28, "layer": "lead", "reverb": 0.35}
+ ]
+}
