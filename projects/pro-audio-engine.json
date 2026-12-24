@@ -4,7 +4,7 @@
  "goal": "Upgrade control-center's existing audio subsystem into a professional event-driven sound engine (recorded asset catalog, sound director plan, peak-aligned events, stereo multibus mix, sound sync QA, VELA A/B/C). Zero budget, no rebuild.",
  "status": "active",
  "created": "2026-12-24T17:14:41.506Z",
- "updated": "2026-12-24T18:21:10.313Z",
+ "updated": "2026-12-24T18:28:57.952Z",
  "tasks": [
   {
    "id": 1,
@@ -50,7 +50,8 @@
  "decisions": [
   "Preset duck -> music sidechain ratio = 10*duck (clean 0.60 = today's 6). Why: default preset then changes nothing in ducking.",
   "Sound catalog reuses asset_manifest licence/source/hash checks (no second licence list). Why: no overlapping system.",
-  "Catalog stays CC0 only; Sonniss v2.0 left out. Why: it bars supplying sounds via a service/SDK/template; use by other users of a hosted tool is unsure."
+  "Catalog stays CC0 only; Sonniss v2.0 left out. Why: it bars supplying sounds via a service/SDK/template; use by other users of a hosted tool is unsure.",
+  "Bus = opt-in cue key atmosphere|foley|ui|impacts, music stays its own stem; voice duck ratio 6/3/2/4. Why: beds yield most, short UI cues stay audible; no bus = old graph. Not ear-tested."
  ],
  "next": "S4 rest: buses (music, atmosphere, foley, UI, impacts) + ducking per bus + check limiter and mono-safety. READ: render_html.sfx_track + mux. TRAP: no bus given = same output; voice engine untouched. TEST: test_sound_stereo (run it with python, `check` may not) + check.",
  "last_sha": "c2f137347b3bbd3b31e9f99ed572bf8aea90368d",
@@ -84,7 +85,8 @@
   "12-24T18:18 auto: run_command 509a1d7a: set -e",
   "12-24T18:19 auto: run_command d835a81e: pip install -q numpy playwright >/dev/null 2>&1",
   "12-24T18:20 auto: commit c2f1373 to dev: Fix pitch/peak_at test: use a peak late enough that the start is not clamped to ",
-  "12-24T18:20 auto: run_command 669fbf63: pip install -q numpy playwright >/dev/null 2>&1"
+  "12-24T18:20 auto: run_command 669fbf63: pip install -q numpy playwright >/dev/null 2>&1",
+  "12-24T18:28 S4 buses: editing scripts/sound_stereo.py, render_html.py, sound_plan.py, test_sound_stereo.py, skills.ts (dev)"
  ],
  "notes": [
   "12-24 23:14 Sajib confirmed: the attached prompt is the real one (the other message was GPT's opinion). Start authorised.",
