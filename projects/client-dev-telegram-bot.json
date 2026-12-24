@@ -4,7 +4,7 @@
  "goal": "Professional, free-to-use Telegram bot that connects clients and developers. No payments, wallet or withdrawal. 12 languages. Hosted on Cloudflare. Separate new repo (proposed: client-dev-bot under hmsojibol999-commits). Sajib connects GitHub to Cloudflare and adds the bot token secret himself.",
  "status": "active",
  "created": "2026-12-23T18:26:10.831Z",
- "updated": "2026-12-24T03:41:40.301Z",
+ "updated": "2026-12-24T03:42:48.101Z",
  "tasks": [
   {
    "id": 1,
@@ -44,22 +44,22 @@
   {
    "id": 8,
    "title": "Search, filters, saved, match score",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": 9,
    "title": "Contact requests with mutual consent and daily limits",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": 10,
    "title": "Notifications and Cron jobs (matches, expiry, inactive)",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 11,
    "title": "Ratings",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 12,
@@ -95,9 +95,10 @@
  "decisions": [
   "Sajib said start (12-24). Bot name DevBridge, new repo devbridge-bot (separate Cloudflare connect).",
   "Feature migrations are added per task (0002 = profiles/skills/sessions). Skill names (tech terms) are not translated. One unfinished form per user. CI (not the check tool) verifies devbridge-bot.",
-  "Project needs a client profile first; max 20 per client; expires 30 days after publish/reopen (computed on read, cron comes in task 10)."
+  "Project needs a client profile first; max 20 per client; expires 30 days after publish/reopen (computed on read, cron comes in task 10).",
+  "Contacts = Telegram @username (required to send/accept). One request per pair ever, 5 per day. Match = skills 70, language 15, active 30d 15; rating added in task 11."
  ],
- "next": "Task 8 (search, filters, saved, match score) on devbridge-bot@dev. d49b358 CI green. Not tested live on Telegram. Do not ship without Sajib.",
+ "next": "Tasks 10 (cron notifications, expiry) + 11 (ratings) on devbridge-bot@dev. 720549b CI green. Do not ship without Sajib.",
  "last_sha": "66a85f8620f86b84e10f7f8f619666d9f1011e6b",
  "log": [
   "12-23T18:27 auto: repo_onboard devbridge-bot (app)",
