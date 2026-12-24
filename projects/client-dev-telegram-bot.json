@@ -4,7 +4,7 @@
  "goal": "Professional, free-to-use Telegram bot that connects clients and developers. No payments, wallet or withdrawal. 12 languages. Hosted on Cloudflare. Separate new repo (proposed: client-dev-bot under hmsojibol999-commits). Sajib connects GitHub to Cloudflare and adds the bot token secret himself.",
  "status": "active",
  "created": "2026-12-23T18:26:10.831Z",
- "updated": "2026-12-24T03:58:02.693Z",
+ "updated": "2026-12-24T03:59:05.548Z",
  "tasks": [
   {
    "id": 1,
@@ -69,12 +69,12 @@
   {
    "id": 13,
    "title": "Anti-fraud, report, block, suspend, appeal",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": 14,
    "title": "Admin panel, settings, broadcast, stats, audit log",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": 15,
@@ -97,9 +97,10 @@
   "Feature migrations are added per task (0002 = profiles/skills/sessions). Skill names (tech terms) are not translated. One unfinished form per user. CI (not the check tool) verifies devbridge-bot.",
   "Project needs a client profile first; max 20 per client; expires 30 days after publish/reopen (computed on read, cron comes in task 10).",
   "Contacts = Telegram @username (required to send/accept). One request per pair ever, 5 per day. Match = skills 70, language 15, active 30d 15; rating added in task 11.",
-  "Hourly cron with small batches (free plan). Rating: recent double weight, shown after both rate or 7 days. Inactive 60d asked, +14d hidden."
+  "Hourly cron with small batches (free plan). Rating: recent double weight, shown after both rate or 7 days. Inactive 60d asked, +14d hidden.",
+  "Admin panel is English, commands for settings (no categories exist, only skills). OWNER_ID secret = Sajib's Telegram id (bot /id). Verification review goes into admin in task 12."
  ],
- "next": "Tasks 13 (report/block/suspend/appeal), 14 (admin, /delete my data), then 12, 15, 16, 17 on devbridge-bot@dev. 95a072a CI green. GitHub OAuth (12) needs an OAuth app from Sajib. Do not ship without Sajib.",
+ "next": "Tasks 12 (verification), 15 (10 languages), 16 (security review), 17 (Bangla setup guide: D1 id, secrets BOT_TOKEN/WEBHOOK_SECRET/OWNER_ID, /setup, cron). 403e5ed CI green. Do not ship without Sajib.",
  "last_sha": "66a85f8620f86b84e10f7f8f619666d9f1011e6b",
  "log": [
   "12-23T18:27 auto: repo_onboard devbridge-bot (app)",
