@@ -4,7 +4,7 @@
  "goal": "Professional, free-to-use Telegram bot that connects clients and developers. No payments, wallet or withdrawal. 12 languages. Hosted on Cloudflare. Separate new repo (proposed: client-dev-bot under hmsojibol999-commits). Sajib connects GitHub to Cloudflare and adds the bot token secret himself.",
  "status": "active",
  "created": "2026-12-23T18:26:10.831Z",
- "updated": "2026-12-24T07:46:17.896Z",
+ "updated": "2026-12-24T07:46:21.542Z",
  "tasks": [
   {
    "id": 1,
@@ -110,9 +110,10 @@
   "Sajib 12-24 ordered second ship: main 18c4867 (includes D1 id).",
   "Tables made by pasting all migrations + d1_migrations rows in D1 Console (screenshot 13:30 shows tables). Future new migrations need D1:Edit or another Console paste.",
   "Sajib approved UI: few coloured buttons, Settings submenu, bottom keyboard. devbridge-bot dev 895e501, CI green. Not shipped.",
-  "Sajib ordered ship of UI + auto-delete previous messages (src/tidy.ts)."
+  "Sajib ordered ship of UI + auto-delete previous messages (src/tidy.ts).",
+  "Sajib ordered ship twice; shipped main fbd4fe2 with require_ci:false (only failure: Workers preview on dev, no `previews` block; GitHub CI green)."
  ],
- "next": "Ship blocked: dev 1530728, GitHub CI green, but check 'Workers Builds: devbridge-bot'=failure on dev. Get Sajib's build log screenshot, fix, then ship. No require_ci:false without his explicit yes.",
+ "next": "Sajib checks main build is green, sends /cancel to see new keyboard. If build fails: log screenshot (deploy command should be `npx wrangler deploy`). Later: disable non-production builds; OWNER_ID; 2-account test.",
  "last_sha": "66a85f8620f86b84e10f7f8f619666d9f1011e6b",
  "log": [
   "12-23T18:27 auto: repo_onboard devbridge-bot (app)",
