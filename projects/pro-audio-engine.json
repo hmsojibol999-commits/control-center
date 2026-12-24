@@ -4,7 +4,7 @@
  "goal": "Upgrade control-center's existing audio subsystem into a professional event-driven sound engine (recorded asset catalog, sound director plan, peak-aligned events, stereo multibus mix, sound sync QA, VELA A/B/C). Zero budget, no rebuild.",
  "status": "active",
  "created": "2026-12-24T17:14:41.506Z",
- "updated": "2026-12-24T19:23:41.422Z",
+ "updated": "2026-12-24T19:23:55.921Z",
  "tasks": [
   {
    "id": 1,
@@ -73,7 +73,6 @@
  "next": "S8: read AUDIO_SECOND_PASS.md + sound_catalog.json/.py + SOUND_LICENSES.md; find CC0 sources, pin URL+sha256, make sfx_track play them. TRAP: unverified licence, silent synth fallback. TEST: scripts/test_sound_assets.py",
  "last_sha": "ea008e5926ec40bf30ae933e50e3465c3d4157be",
  "log": [
-  "12-24T17:58 auto: run_command 77079bce: set -e",
   "12-24T17:59 auto: run_command 7fb9418a: set -e",
   "12-24T18:00 auto: commit 2b9c259 to dev: S3: warn when a sound runs into a planned silence; sound-direction skill: design",
   "12-24T18:01 auto: run_command 221f2aa8: set -e",
@@ -112,7 +111,8 @@
   "12-24T19:15 auto: commit 636e525 to dev: S8: play recorded catalog sounds (download, sha256, decode, stereo), report fall",
   "12-24T19:16 auto: commit 0f54d98 to dev: S8: builder that verifies CC0, hashes, measures and adds recorded sounds to the ",
   "12-24T19:16 auto: run_command 01bbe9bf: set -e",
-  "12-24T19:23 S8 recovery: verifying 636e525, 0f54d98, ea008e5 (no CI run on dev head). Then SOUND_LICENSES.md."
+  "12-24T19:23 S8 recovery: verifying 636e525, 0f54d98, ea008e5 (no CI run on dev head). Then SOUND_LICENSES.md.",
+  "12-24T19:23 auto: run_command 60c6115a: set -e"
  ],
  "notes": [
   "12-24 23:14 Sajib confirmed: the attached prompt is the real one (the other message was GPT's opinion). Start authorised.",
