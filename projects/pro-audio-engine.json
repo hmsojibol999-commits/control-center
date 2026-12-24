@@ -4,7 +4,7 @@
  "goal": "Upgrade control-center's existing audio subsystem into a professional event-driven sound engine (recorded asset catalog, sound director plan, peak-aligned events, stereo multibus mix, sound sync QA, VELA A/B/C). Zero budget, no rebuild.",
  "status": "active",
  "created": "2026-12-24T17:14:41.506Z",
- "updated": "2026-12-24T19:34:21.995Z",
+ "updated": "2026-12-24T19:34:23.656Z",
  "tasks": [
   {
    "id": 1,
@@ -77,10 +77,9 @@
   "AUDIO_SECOND_PASS.md holds the full original spec. Why: the 29-line summary dropped details (CI download cache, render-pipeline test, acceptance criteria).",
   "Sound test video defaults: 1920x1080, no voice, on-screen English sound names, on dev. Why: voice would mask sounds; names let Sajib judge each one."
  ],
- "next": "Read full AUDIO_SECOND_PASS.md sec 4+7. Fix: render_stages.py mux() lacks duck/recorded + recorded-sound report; SOUND_PRESET env gate (no workflow sets it) must work from explicit sound_preset; cache downloads in workflows. Then S9 music beds. TEST: integration on both render paths.",
- "last_sha": "4700bac259c6e72b8af6cadec7470c4b60b657c9",
+ "next": "Write examples/sound/sound-test-60s.html (window.SFX cues with peak_at, labels+numbers), preview with render_html engine_ref dev music none, then ONE final render; give job_id and stop; later analyze_media.",
+ "last_sha": "1e95eac6a9b052b19f476c4030deddb921f0881a",
  "log": [
-  "12-24T18:09 auto: commit 9cbfc05 to dev: Move sfx passthrough note outside HtmlSpecShape (budget counts its source text)",
   "12-24T18:16 9cbfc05 dev: pan/fade wired (schema, plan), 3 dB upmix bug fixed; check PASS. Next chunk: per-cue pitch + reverb",
   "12-24T18:17 auto: commit bf91a2c to dev: S4: opt-in per-cue pitch and reverb; peak_at and silence check follow them",
   "12-24T18:18 auto: run_command 509a1d7a: set -e",
@@ -119,7 +118,8 @@
   "12-24T19:28 Job 60c6: sound_assets test failed + 6/51 got HTTP 429. Fixed in 0c299e5; re-verifying.",
   "12-24T19:30 auto: commit 4700bac to dev: docs: record the licences of the 35 recorded sounds (S8)",
   "12-24T19:33 auto: commit 1e95eac to dev: S8/S4 fix: sharded render handles recorded stereo sounds, ducking and report; ex",
-  "12-24T19:34 auto: run_command 7bb63e27: set -e"
+  "12-24T19:34 auto: run_command 7bb63e27: set -e",
+  "12-24T19:34 1e95eac: sharded duck/recorded/report + stereo sync_report crash fix; preset without env. Now testing; next write examples/sound/sound-test-60s.html."
  ],
  "notes": [
   "12-24 23:14 Sajib confirmed: the attached prompt is the real one (the other message was GPT's opinion). Start authorised.",
