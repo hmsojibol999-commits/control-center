@@ -393,6 +393,7 @@ Ask the user to listen; analyze_media cannot judge emotion.`,
   "sound-direction": {
     when: "Planning music, sound effects and levels for a whole video: what plays where and how loud.",
     body: `SOUND DIRECTION (render_html music, music_volume, sfx). General loudness advice: skill:script-sound.
+SOUND DIRECTOR (strict): every effect needs a visible event; if it adds nothing, leave it out. No clutter. One lead effect at a time; music stays under the effects. After the render read 'sound sync' and set start = event time - lag, so the loudest part lands on the event (measured once: swell 1.65 s, whoosh_long 0.49 s, pop 0.02 s, impact 0.01 s).
 ENGINE MIX: voice is set to -16 LUFS; music_volume 0.35 puts music about 10 LU under it, 0.2 about 15 LU under; music and effects duck under speech.
 MUSIC: one track per video: happy sad tense epic calm funny romantic, default, none or an https URL.
 CUE MAP before building, one row per moment: time, event, sfx, volume. One-shots 0.15-0.4, ambience 0.08-0.2 repeated about every 2.6 s, at most 3 sounds at once, short silence before a big hit.

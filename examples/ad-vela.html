@@ -28,6 +28,9 @@ canvas,.a{position:absolute}canvas{left:0;top:0}
 <div class="a" id="end">VELA</div><div class="a" id="tag">One speaker. Every angle.</div>
 <script src="lib/three.js"></script><script src="lib/fx-stage3d.js"></script>
 <script>
+/* Sound cue map (render_html): music calm, music_volume 0.22.
+   swell 0.25 s vol 0.25 (peaks ~1.9, first move) | pop 3.10 vol 0.4 and 3.35 vol 0.35 (stats land)
+   whoosh_long 4.45 vol 0.15 (colours arrive) | pop 5.60 vol 0.35 (player card) | impact 7.25 vol 0.3 (logo) */
 var DURATION = 9.2;
 const $ = (id) => document.getElementById(id);
 const clamp = (x) => Math.min(1, Math.max(0, x));
@@ -36,6 +39,7 @@ const S = FX.stage3d($('c'), { width: 1920, height: 1080, dpr: 1.5, exposure: 1.
   { pos: [-6, 4, 3], size: [3, 9], color: '#ffffff', power: 5 },
   { pos: [7, 2, -2], size: [1.2, 9], color: '#ffd2a1', power: 7 },
   { pos: [0, 9, 0], size: [8, 8], color: '#dfe9ff', power: 2 },
+  { pos: [-4, 3, -6], size: [1, 9], color: '#cfe8ff', power: 6 }, // rim on the dark hero
 ] });
 const T = S.THREE;
 S.floor(-0.18, 0.5);
