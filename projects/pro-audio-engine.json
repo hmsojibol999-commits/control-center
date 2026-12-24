@@ -4,7 +4,7 @@
  "goal": "Upgrade control-center's existing audio subsystem into a professional event-driven sound engine (recorded asset catalog, sound director plan, peak-aligned events, stereo multibus mix, sound sync QA, VELA A/B/C). Zero budget, no rebuild.",
  "status": "active",
  "created": "2026-12-24T17:14:41.506Z",
- "updated": "2026-12-24T18:09:02.962Z",
+ "updated": "2026-12-24T18:16:49.176Z",
  "tasks": [
   {
    "id": 1,
@@ -52,8 +52,8 @@
   "Sound catalog reuses asset_manifest licence/source/hash checks (no second licence list). Why: no overlapping system.",
   "Catalog stays CC0 only; Sonniss v2.0 left out. Why: it bars supplying sounds via a service/SDK/template; use by other users of a hosted tool is unsure."
  ],
- "next": "S4 stereo mixer. READ: where sfx cues are mixed in render_html.py + render_stages.py. DO: opt-in pan/gain/fade per cue; no pan = same output as now. TRAP: old cues, ducking, voice engine untouched. TEST: unit + check.",
- "last_sha": "2b9c25964694c744fd42501cb799f6738549537e",
+ "next": "S4: per-cue pitch + reverb (opt-in, peak_at must account for pitch) in sound_stereo.py, sound_plan.py, render_html.sfx_track; then buses (music, atmosphere, foley, UI, impacts) + ducking. TRAP: old cues same output; voice engine untouched. TEST: test_sound_stereo + check.",
+ "last_sha": "9cbfc05bf2cefeca6fb0dac1d523d26a5f8b2ed5",
  "log": [
   "12-24T17:28 auto: commit 19fc435 to dev: S1: wire sound_preset (schema, sharded final, duck) + tests in CI; flag stays of",
   "12-24T17:29 auto: commit 704f243 to dev: S1: drop sound_preset description to stay within tool text budget",
@@ -78,7 +78,8 @@
   "12-24T18:06 auto: commit b9d05ba to dev: S4: unity-gain stereo upmix (mono stems were 3 dB low), pan/pan_to/fades accepte",
   "12-24T18:07 auto: commit a91e25c to dev: S4: sfx cues pass extra keys through (pan, fades) within the tool text budget; p",
   "12-24T18:08 auto: commit a7c0e93 to dev: Fix: comment had swallowed sfx default and description",
-  "12-24T18:09 auto: commit 9cbfc05 to dev: Move sfx passthrough note outside HtmlSpecShape (budget counts its source text)"
+  "12-24T18:09 auto: commit 9cbfc05 to dev: Move sfx passthrough note outside HtmlSpecShape (budget counts its source text)",
+  "12-24T18:16 9cbfc05 dev: pan/fade wired (schema, plan), 3 dB upmix bug fixed; check PASS. Next chunk: per-cue pitch + reverb"
  ],
  "notes": [
   "12-24 23:14 Sajib confirmed: the attached prompt is the real one (the other message was GPT's opinion). Start authorised.",
