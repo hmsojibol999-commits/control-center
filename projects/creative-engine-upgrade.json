@@ -4,7 +4,7 @@
  "goal": "Make Sonnet (free) turn a short brief into a premium video: visual direction, real 3D, motion, art styles, visual QA. Repo control-center, branch dev. No rewrite, no duplicate tools/skills.",
  "status": "active",
  "created": "2026-12-24T12:25:37.036Z",
- "updated": "2026-12-24T15:38:29.026Z",
+ "updated": "2026-12-24T15:56:45.215Z",
  "tasks": [
   {
    "id": 1,
@@ -67,7 +67,8 @@
   "12-24T15:07 auto: render_html job 7bed4d074b064b1392b259c4b1ac3875 (preview)",
   "12-24T15:10 auto: render_html job 7bcf3c6a2dd24dd58180e4dc47e7ca5e (preview)",
   "12-24T15:16 auto: render_html job 7597e9092b214bd997b4ec6383eabebb",
-  "12-24T15:18 auto: commit 353d6c3 to dev: skills: visual director brief, visual QA checklist, sound peak alignment, FX.sta"
+  "12-24T15:18 auto: commit 353d6c3 to dev: skills: visual director brief, visual QA checklist, sound peak alignment, FX.sta",
+  "12-24T15:56 auto: commit 04f361f to dev: sound: Sound Director rules in sound-direction skill; ad-vela cue map + rim ligh"
  ],
  "notes": [
   "Sajib 12-24 uploaded the master prompt and said 'Start the project': implementation authorised.",
