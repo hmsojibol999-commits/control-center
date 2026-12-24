@@ -4,7 +4,7 @@
  "goal": "Upgrade control-center's existing audio subsystem into a professional event-driven sound engine (recorded asset catalog, sound director plan, peak-aligned events, stereo multibus mix, sound sync QA, VELA A/B/C). Zero budget, no rebuild.",
  "status": "active",
  "created": "2026-12-24T17:14:41.506Z",
- "updated": "2026-12-24T18:38:10.181Z",
+ "updated": "2026-12-24T18:38:36.854Z",
  "tasks": [
   {
    "id": 1,
@@ -54,10 +54,9 @@
   "Bus = opt-in cue key atmosphere|foley|ui|impacts, music stays its own stem; voice duck ratio 6/3/2/4. Why: beds yield most, short UI cues stay audible; no bus = old graph. Not ear-tested.",
   "Sync report is on by default when a video has effects. Why: report text only, video unchanged, errors are caught."
  ],
- "next": "S6: find the 4 earlier VELA ad versions (gh_releases, repo_search VELA); if missing say so. Then A/B/C sound plans, reuse rendered frames.",
- "last_sha": "91f7202db274744ed64f4844b47e92a851425a63",
+ "next": "S6 heavy part: script renders examples/ad-vela.html frames ONCE, mixes vela-a/b/c (compile_plan + sfx_track + mux, ref dev) + sound_qa report each. Find a way to deliver 3 mp4 (draft release/artifact), not commit to repo.",
+ "last_sha": "0b7fcf23300706c25567e03ddcadbfb6e896c90c",
  "log": [
-  "12-24T17:29 auto: commit 704f243 to dev: S1: drop sound_preset description to stay within tool text budget",
   "12-24T17:30 auto: run_command d8adc3a0: set -e",
   "12-24T17:32 auto: run_command 918f8370: set -e",
   "12-24T17:32 auto: commit 5b87a70 to dev: S1: fix preset wiring test window (measured: blip 0.08s, tail energy 0.13 with p",
@@ -96,7 +95,8 @@
   "12-24T18:35 auto: commit 91f7202 to dev: S5: short Sound Sync Report in the render report (never fails a render)",
   "12-24T18:35 auto: run_command 01e0fa7b: set -e",
   "12-24T18:38 auto: commit 0b7fcf2 to dev: S6 (WIP): VELA A/B/C sound plans + test in CI",
-  "12-24T18:38 auto: run_command cd3639ac: set -e"
+  "12-24T18:38 auto: run_command cd3639ac: set -e",
+  "12-24T18:38 S6 plans done: examples/sound/vela-{a,b,c}.json, scripts/test_vela_plans.py (0b7fcf2), job cd3639ac417a4025a025fd635e5de7f2 ok. No render yet."
  ],
  "notes": [
   "12-24 23:14 Sajib confirmed: the attached prompt is the real one (the other message was GPT's opinion). Start authorised.",
@@ -105,5 +105,5 @@
   "e2e: default music tail -36.2 dBFS trips the 'ends while still loud' note (limit -40); not changed, judge by ear."
  ],
  "plan": "Source: Sajib's master prompt 12-24 'Advanced Professional Audio Engine' (14 parts). Work on dev, never main; NO merge to main without Sajib's approval.\nOrder: S0 audit main (verify the 10 listed gaps; no code before it ends) -> S1 finish preset activation + htmlspec schema + tests + test_sound_preset_wire in CI -> S2 asset catalog (id, file, category, desc, tags, source URL, license, duration, rate, channels, loudness, peak, transient, use cases) + private import (check existing private storage before R2; no raw licensed audio in public repo; no paid service) + license check Sonniss GDC 2026 (hosted multi-user use!), Mixkit, Pixabay, Freesound (CC0 first, no NC) + small curated set -> S3 improve skill sound-direction: compact Sound Design Plan (identity, music, events, assets, layers, start/peak/end, gain, pan, fx, silence); no new overlapping skill -> S4 extend existing mixer: stereo, per-event pan/movement/gain/fade/pitch/reverb, buses (music, atmosphere, foley, UI, impacts), ducking incl. voice without touching voice engine, limiter, mono-safe; old cue format keeps working -> S5 QA: LUFS, TP, LRA, RMS, spectrum, clipping, stereo corr/width, silence, tails, overlaps, missing cues, per-event Sync Report (ms); human ear is final -> S6 VELA ad: A luxury minimal, B cinematic tech, C tactile product; different arrangements; reuse rendered frames -> S7 docs: CAPABILITIES, GAPS, HANDOFF, AGENT_CARD, sound docs.\nUpgrades the old M6 sound task of creative-engine-upgrade (that project's other tasks stay as they are).",
- "report": "S5 done (91f7202 dev): sound_qa + short Sound Sync Report added to both renderers' report. Verified: check PASS, CI success, real ffmpeg e2e job 01e0fa7bc86942688a80fa8ef32ac23a (5/5 ok, 0 ms, -16.5 LUFS, TP -2.8). Not verified: live render on Actions, human ear. Left S6, S7. main untouched."
+ "report": "S5 done (91f7202 dev): sync report in both renderers; check PASS, CI ok, real ffmpeg e2e 5/5 ok. S6 part (0b7fcf2): A/B/C plans compile with 0 errors/warnings. Old VELA found in releases: vela-new-sound.mp4, vela-pad-sound.mp4 (other two not identified). Not verified: CI of 0b7fcf2, render, ear. Left: S6 previews, S7. main untouched."
 }
