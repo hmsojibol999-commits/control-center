@@ -4,7 +4,7 @@
  "goal": "Professional, free-to-use Telegram bot that connects clients and developers. No payments, wallet or withdrawal. 12 languages. Hosted on Cloudflare. Separate new repo (proposed: client-dev-bot under hmsojibol999-commits). Sajib connects GitHub to Cloudflare and adds the bot token secret himself.",
  "status": "active",
  "created": "2026-12-23T18:26:10.831Z",
- "updated": "2026-12-24T04:58:24.983Z",
+ "updated": "2026-12-24T04:58:31.994Z",
  "tasks": [
   {
    "id": 1,
@@ -19,7 +19,7 @@
   {
    "id": 3,
    "title": "D1 schema and migrations",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": 4,
@@ -89,7 +89,7 @@
   {
    "id": 17,
    "title": "Bangla setup guide for Cloudflare and GitHub",
-   "status": "doing"
+   "status": "done"
   }
  ],
  "decisions": [
@@ -101,7 +101,7 @@
   "Admin panel is English, commands for settings (no categories exist, only skills). OWNER_ID secret = Sajib's Telegram id (bot /id). Verification review goes into admin in task 12.",
   "Public profile/project text rejects @handles, t.me links and email (spec: contacts only after both agree). Phone numbers not filtered (false positives)."
  ],
- "next": "T17: README Bangla setup guide in devbridge-bot (dev). READ: README, wrangler config, src env/index, migrations. TRAP: guide must match real binding/secret names. Don't ship without Sajib.",
+ "next": "All tasks done on devbridge-bot@dev. Waiting for Sajib: yes to ship dev to main, D1 database_id for wrangler.toml, and 4 open security choices. Check CI of 677217e (README only) before ship.",
  "last_sha": "66a85f8620f86b84e10f7f8f619666d9f1011e6b",
  "log": [
   "12-23T18:27 auto: repo_onboard devbridge-bot (app)",
@@ -144,5 +144,6 @@
   "T15: all 12 langs committed (6e18954, CI not yet verified). RTL strings written RTL-first; NOT viewed in real Telegram. Translations not native-reviewed.",
   "T16 fixes 663bb20 (CI unverified). Open for Sajib: wipe resets ratings and 5/day limit; suspended user can't delete data; /setup key is in URL; rules text omits stored username."
  ],
- "plan": "WHAT: Telegram bot where clients and developers make profiles and find each other. One account may hold a developer profile, a client profile, or both (user's choice), switchable any time. No money features.\n\nSTACK: TypeScript, Cloudflare Workers, grammY webhook, D1 (data), KV (cache/settings), Queues + Cron (notifications, expiry). Tokens only as Cloudflare secrets, never in code.\n\nFLOW: /start > language > rules/privacy consent > role > step-by-step profile > preview > publish. Menu: My profile (view, edit, hide, delete), Search (developers / projects with filters), Requests, Saved, Settings (language, notifications, delete data), Help/Report.\n\nFEATURES: resumable forms, profile completeness; client can post many projects (open, in progress, done, expired); match score (skills, language, activity, rating); match notifications (opt-out); contact request, contacts shown only after both agree; daily limits.\n\nTRUST: separate badges: phone (Telegram contact share), GitHub OAuth, website code, work sample (admin review). Rate limit, duplicate/bad link detection, report, block, suspend, appeal, inactive profiles asked then hidden. Never claim 100% guarantee.\n\nRATING: only after both confirm the work happened; separate developer and client ratings; published when both rate or after 7 days; weighted average + count.\n\nLANGUAGES (12, proposed): en, bn, hi, ru, uk, uz, fa, ar, id, tr, es, pt. Every bot text from locale files; test fails on a missing key; categories/skills stored as IDs; user-written text stays as written; check RTL (fa, ar). Native review of translations advisable.\n\nADMIN (in Telegram): owner + moderator roles; edit categories, skills, texts, limits, feature flags without code; reports, verification review, block, broadcast, stats, audit log. Bugs and new features still need code.\n\nDB: users, developer_profiles, client_profiles, projects, skills, user_skills, project_skills, contact_requests, ratings, verifications, reports, blocks, saved, settings, sessions, audit_logs.\n\nSECURITY: webhook secret check, input validation, parameterized queries, idempotent updates, minimum data, user can delete own data, error logs, backups, tests.\n\nCOST: free for users; Cloudflare free plan has daily limits, check current limits before launch.\n\nDELIVERY: README with Bangla setup steps (connect GitHub, secrets, D1/KV/Queues, webhook). Work on dev; ship to main only after Sajib's yes. Not verified: gh_*/repo tools on another repo; test in the first step."
+ "plan": "WHAT: Telegram bot where clients and developers make profiles and find each other. One account may hold a developer profile, a client profile, or both (user's choice), switchable any time. No money features.\n\nSTACK: TypeScript, Cloudflare Workers, grammY webhook, D1 (data), KV (cache/settings), Queues + Cron (notifications, expiry). Tokens only as Cloudflare secrets, never in code.\n\nFLOW: /start > language > rules/privacy consent > role > step-by-step profile > preview > publish. Menu: My profile (view, edit, hide, delete), Search (developers / projects with filters), Requests, Saved, Settings (language, notifications, delete data), Help/Report.\n\nFEATURES: resumable forms, profile completeness; client can post many projects (open, in progress, done, expired); match score (skills, language, activity, rating); match notifications (opt-out); contact request, contacts shown only after both agree; daily limits.\n\nTRUST: separate badges: phone (Telegram contact share), GitHub OAuth, website code, work sample (admin review). Rate limit, duplicate/bad link detection, report, block, suspend, appeal, inactive profiles asked then hidden. Never claim 100% guarantee.\n\nRATING: only after both confirm the work happened; separate developer and client ratings; published when both rate or after 7 days; weighted average + count.\n\nLANGUAGES (12, proposed): en, bn, hi, ru, uk, uz, fa, ar, id, tr, es, pt. Every bot text from locale files; test fails on a missing key; categories/skills stored as IDs; user-written text stays as written; check RTL (fa, ar). Native review of translations advisable.\n\nADMIN (in Telegram): owner + moderator roles; edit categories, skills, texts, limits, feature flags without code; reports, verification review, block, broadcast, stats, audit log. Bugs and new features still need code.\n\nDB: users, developer_profiles, client_profiles, projects, skills, user_skills, project_skills, contact_requests, ratings, verifications, reports, blocks, saved, settings, sessions, audit_logs.\n\nSECURITY: webhook secret check, input validation, parameterized queries, idempotent updates, minimum data, user can delete own data, error logs, backups, tests.\n\nCOST: free for users; Cloudflare free plan has daily limits, check current limits before launch.\n\nDELIVERY: README with Bangla setup steps (connect GitHub, secrets, D1/KV/Queues, webhook). Work on dev; ship to main only after Sajib's yes. Not verified: gh_*/repo tools on another repo; test in the first step.",
+ "report": "Done: 17/17. T17 Bangla README committed (677217e), its CI not yet seen. T3: migrations 0001-0007 exist on dev, CI green on 663bb20. Not verified: real Cloudflare deploy, real Telegram use, RTL view, native translation review, Workers Builds D1 permission step. Not used from plan: KV, Queues (only D1 + cron)."
 }
