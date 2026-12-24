@@ -4,7 +4,7 @@
  "goal": "Upgrade control-center's existing audio subsystem into a professional event-driven sound engine (recorded asset catalog, sound director plan, peak-aligned events, stereo multibus mix, sound sync QA, VELA A/B/C). Zero budget, no rebuild.",
  "status": "active",
  "created": "2026-12-24T17:14:41.506Z",
- "updated": "2026-12-24T19:25:56.738Z",
+ "updated": "2026-12-24T19:28:37.951Z",
  "tasks": [
   {
    "id": 1,
@@ -73,7 +73,6 @@
  "next": "command_result 60c6115a430243f09926959f1a8a423b; if green, update SOUND_LICENSES.md (17 Freesound/Kenney via Barty-Bart, 18 VCSL), mark S8 (task 9) done, then S9. If fail, fix. TRAP: silent synth fallback.",
  "last_sha": "ea008e5926ec40bf30ae933e50e3465c3d4157be",
  "log": [
-  "12-24T18:00 auto: commit 2b9c259 to dev: S3: warn when a sound runs into a planned silence; sound-direction skill: design",
   "12-24T18:01 auto: run_command 221f2aa8: set -e",
   "12-24T18:02 S3 verified and closed; starting S4",
   "12-24T18:03 auto: commit 0f847ca to dev: WIP S4: opt-in stereo pan, pan_to and fades for sfx cues; mono path unchanged; u",
@@ -112,7 +111,8 @@
   "12-24T19:16 auto: run_command 01bbe9bf: set -e",
   "12-24T19:23 S8 recovery: verifying 636e525, 0f54d98, ea008e5 (no CI run on dev head). Then SOUND_LICENSES.md.",
   "12-24T19:23 auto: run_command 60c6115a: set -e",
-  "12-24T19:25 Verify job 60c6115a430243f09926959f1a8a423b running (tests + load 51 catalog sounds + VCSL LICENSE)."
+  "12-24T19:25 Verify job 60c6115a430243f09926959f1a8a423b running (tests + load 51 catalog sounds + VCSL LICENSE).",
+  "12-24T19:28 auto: commit f17482e to dev: docs: store Sajib's full audio second pass spec verbatim (replaces the 29-line s"
  ],
  "notes": [
   "12-24 23:14 Sajib confirmed: the attached prompt is the real one (the other message was GPT's opinion). Start authorised.",
