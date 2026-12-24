@@ -62,7 +62,8 @@ def variant(key, silent, total):
 
 def main():
     silent = silent_video()
-    total = sound_qa.am.ffprobe(silent)["duration"] if "duration" in sound_qa.am.ffprobe(silent) else 9.2
+    report = (r.OUT / "report.txt").read_text(encoding="utf-8")
+    total = float(report.split("duration=", 1)[1].split("s", 1)[0])
     text = "\n".join(variant(key, silent, total) for key in "abc")
     (r.OUT / "vela-sound-report.txt").write_text(text + "\n", encoding="utf-8")
     print(text)
