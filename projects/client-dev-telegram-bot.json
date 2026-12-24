@@ -4,7 +4,7 @@
  "goal": "Professional, free-to-use Telegram bot that connects clients and developers. No payments, wallet or withdrawal. 12 languages. Hosted on Cloudflare. Separate new repo (proposed: client-dev-bot under hmsojibol999-commits). Sajib connects GitHub to Cloudflare and adds the bot token secret himself.",
  "status": "active",
  "created": "2026-12-23T18:26:10.831Z",
- "updated": "2026-12-24T07:41:30.534Z",
+ "updated": "2026-12-24T07:43:14.294Z",
  "tasks": [
   {
    "id": 1,
@@ -109,9 +109,10 @@
   "Sajib 12-24 ordered ship: dev merged into devbridge-bot main (7090bdc).",
   "Sajib 12-24 ordered second ship: main 18c4867 (includes D1 id).",
   "Tables made by pasting all migrations + d1_migrations rows in D1 Console (screenshot 13:30 shows tables). Future new migrations need D1:Edit or another Console paste.",
-  "Sajib approved UI: few coloured buttons, Settings submenu, bottom keyboard. devbridge-bot dev 895e501, CI green. Not shipped."
+  "Sajib approved UI: few coloured buttons, Settings submenu, bottom keyboard. devbridge-bot dev 895e501, CI green. Not shipped.",
+  "Sajib ordered ship of UI + auto-delete previous messages (src/tidy.ts)."
  ],
- "next": "Ask Sajib to ship dev->main (895e501). Before ship: deploy command must be `npx wrangler deploy`. After deploy: /cancel to see new keyboard.",
+ "next": "Ship blocked: dev 1530728, GitHub CI green, but check 'Workers Builds: devbridge-bot'=failure on dev. Get Sajib's build log screenshot, fix, then ship. No require_ci:false without his explicit yes.",
  "last_sha": "66a85f8620f86b84e10f7f8f619666d9f1011e6b",
  "log": [
   "12-23T18:27 auto: repo_onboard devbridge-bot (app)",
