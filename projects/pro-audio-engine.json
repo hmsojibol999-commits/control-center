@@ -4,7 +4,7 @@
  "goal": "Upgrade control-center's existing audio subsystem into a professional event-driven sound engine (recorded asset catalog, sound director plan, peak-aligned events, stereo multibus mix, sound sync QA, VELA A/B/C). Zero budget, no rebuild.",
  "status": "active",
  "created": "2026-12-24T17:14:41.506Z",
- "updated": "2026-12-24T18:41:48.768Z",
+ "updated": "2026-12-24T18:42:44.150Z",
  "tasks": [
   {
    "id": 1,
@@ -58,7 +58,6 @@
  "next": "S6: check the vela_previews run_command job; if ok, give Sajib draft release 'vela-s6-previews' for ear check; then S7 docs/handoff.",
  "last_sha": "63d3fb4876ffd1f8e39b207d668f03f6156ed979",
  "log": [
-  "12-24T17:33 auto: commit e3ac58b to dev: S2: sound catalog metadata, validator and search on top of asset_manifest + test",
   "12-24T17:37 auto: run_command b186bc50: set -e",
   "12-24T17:38 auto: run_command 448aa282: set -e",
   "12-24T17:38 auto: run_command 11cb9fba: set -e",
@@ -97,7 +96,8 @@
   "12-24T18:41 auto: commit dbea343 to dev: S6: script that renders VELA once and mixes sound plans A/B/C",
   "12-24T18:41 auto: commit 63d3fb4 to dev: S6: read video length from the render report",
   "12-24T18:41 S6: scripts/vela_previews.py committed on dev; starting the render job now",
-  "12-24T18:41 auto: run_command 30b8e63d: set -e"
+  "12-24T18:41 auto: run_command 30b8e63d: set -e",
+  "12-24T18:42 S6 render running: run_command job 30b8e63d4d784d5484af883f00e567c4 (63d3fb4). Read it with command_result."
  ],
  "notes": [
   "12-24 23:14 Sajib confirmed: the attached prompt is the real one (the other message was GPT's opinion). Start authorised.",
@@ -106,5 +106,5 @@
   "e2e: default music tail -36.2 dBFS trips the 'ends while still loud' note (limit -40); not changed, judge by ear."
  ],
  "plan": "Source: Sajib's master prompt 12-24 'Advanced Professional Audio Engine' (14 parts). Work on dev, never main; NO merge to main without Sajib's approval.\nOrder: S0 audit main (verify the 10 listed gaps; no code before it ends) -> S1 finish preset activation + htmlspec schema + tests + test_sound_preset_wire in CI -> S2 asset catalog (id, file, category, desc, tags, source URL, license, duration, rate, channels, loudness, peak, transient, use cases) + private import (check existing private storage before R2; no raw licensed audio in public repo; no paid service) + license check Sonniss GDC 2026 (hosted multi-user use!), Mixkit, Pixabay, Freesound (CC0 first, no NC) + small curated set -> S3 improve skill sound-direction: compact Sound Design Plan (identity, music, events, assets, layers, start/peak/end, gain, pan, fx, silence); no new overlapping skill -> S4 extend existing mixer: stereo, per-event pan/movement/gain/fade/pitch/reverb, buses (music, atmosphere, foley, UI, impacts), ducking incl. voice without touching voice engine, limiter, mono-safe; old cue format keeps working -> S5 QA: LUFS, TP, LRA, RMS, spectrum, clipping, stereo corr/width, silence, tails, overlaps, missing cues, per-event Sync Report (ms); human ear is final -> S6 VELA ad: A luxury minimal, B cinematic tech, C tactile product; different arrangements; reuse rendered frames -> S7 docs: CAPABILITIES, GAPS, HANDOFF, AGENT_CARD, sound docs.\nUpgrades the old M6 sound task of creative-engine-upgrade (that project's other tasks stay as they are).",
- "report": "S5 done (91f7202 dev): sync report in both renderers; check PASS, CI ok, real ffmpeg e2e 5/5 ok. S6 part (0b7fcf2): A/B/C plans compile with 0 errors/warnings. Old VELA found in releases: vela-new-sound.mp4, vela-pad-sound.mp4 (other two not identified). Not verified: CI of 0b7fcf2, render, ear. Left: S6 previews, S7. main untouched."
+ "report": "S6: script scripts/vela_previews.py committed (63d3fb4 dev). Render job 30b8e63d4d784d5484af883f00e567c4 started, still running. Not verified: render result, sync numbers, draft release, CI of dbea343/63d3fb4, ear. Left: check job, S7. main untouched."
 }
