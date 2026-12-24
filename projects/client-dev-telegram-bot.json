@@ -4,7 +4,7 @@
  "goal": "Professional, free-to-use Telegram bot that connects clients and developers. No payments, wallet or withdrawal. 12 languages. Hosted on Cloudflare. Separate new repo (proposed: client-dev-bot under hmsojibol999-commits). Sajib connects GitHub to Cloudflare and adds the bot token secret himself.",
  "status": "active",
  "created": "2026-12-23T18:26:10.831Z",
- "updated": "2026-12-24T06:47:59.467Z",
+ "updated": "2026-12-24T06:48:03.035Z",
  "tasks": [
   {
    "id": 1,
@@ -106,9 +106,10 @@
   "Admin panel is English, commands for settings (no categories exist, only skills). OWNER_ID secret = Sajib's Telegram id (bot /id). Verification review goes into admin in task 12.",
   "Public profile/project text rejects @handles, t.me links and email (spec: contacts only after both agree). Phone numbers not filtered (false positives).",
   "Sajib 12-24: fix the 4 open security points the suggested way. No ship.",
-  "Sajib 12-24 ordered ship: dev merged into devbridge-bot main (7090bdc)."
+  "Sajib 12-24 ordered ship: dev merged into devbridge-bot main (7090bdc).",
+  "Sajib 12-24 ordered second ship: main 18c4867 (includes D1 id)."
  ],
- "next": "D1 id committed on devbridge-bot@dev (f0ef3ff), CI green. Waiting for Sajib's yes to ship; then README steps 3-7. Open: keep blocks across data wipe.",
+ "next": "Sajib does README steps 1, 3-7 in Cloudflare (bot token, connect repo, D1: Edit on build token, secrets BOT_TOKEN/WEBHOOK_SECRET/SETUP_KEY, /setup, OWNER_ID). Then help with deploy errors and test. Open: keep blocks across data wipe.",
  "last_sha": "66a85f8620f86b84e10f7f8f619666d9f1011e6b",
  "log": [
   "12-23T18:27 auto: repo_onboard devbridge-bot (app)",
