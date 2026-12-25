@@ -2,14 +2,14 @@
  "slug": "visual-capability-upgrade",
  "name": "visual-capability-upgrade",
  "goal": "Make control-center's visual engine able to produce a much wider range of original videos, without templates and without reducing Claude's creative freedom. Sajib's full English brief given 2026-12-25; on his word it is a project.",
- "status": "planning",
+ "status": "active",
  "created": "2026-12-25T10:25:09.788Z",
- "updated": "2026-12-25T10:25:09.788Z",
+ "updated": "2026-12-25T10:25:15.396Z",
  "tasks": [
   {
    "id": 1,
    "title": "T1 baseline probe: prove the gaps (GLB load, async load timing, async seek, video seek)",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 2,
@@ -42,8 +42,10 @@
    "status": "todo"
   }
  ],
- "decisions": [],
- "next": "Agree the plan with the user, then checkpoint status active",
+ "decisions": [
+  "Start without a second OK: the brief orders implementation and Sajib said the running work is fine."
+ ],
+ "next": "T1: run_command probe in image ghcr.io/hmsojibol999-commits/docuvideo-render:dev using projects/3d-demo/model.glb.",
  "last_sha": "2c2bd4dbc5a80c56cd63c3c9079ea71f2785d873",
  "log": [],
  "notes": [
