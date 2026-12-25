@@ -4,7 +4,7 @@
  "goal": "Make control-center's visual engine able to produce a much wider range of original videos, without templates and without reducing Claude's creative freedom. Sajib's full English brief given 2026-12-25; on his word it is a project.",
  "status": "active",
  "created": "2026-12-25T10:25:09.788Z",
- "updated": "2026-12-25T12:30:30.379Z",
+ "updated": "2026-12-25T12:41:26.476Z",
  "tasks": [
   {
    "id": 1,
@@ -103,7 +103,6 @@
  "next": "New-chat one-line proof (T12) by Sajib. Fix stale 'dev only / engine_ref dev' wording in libs doc + skills. Then T10, T11.",
  "last_sha": "e0c69c9efc15c635c82cf6a8742dee9474902000",
  "log": [
-  "12-25T10:53 auto: run_command 726c638a: ls examples | grep -i visual; for f in examples/visual-*.html; do case \"$f\" in *mixed*) ;; *) echo \"",
   "12-25T11:07 auto: run_command 3e65d203: grep -n -B3 -A8 -i 'python' .github/workflows/ci.yml | head -60; grep -n 'sound_gate' .github/workfl",
   "12-25T11:08 auto: commit 90638c9 to dev: visual Q1+Q2 (first slice): visual_gate runs window.CHECKS before frames; CHECK.",
   "12-25T11:09 auto: render_html job 4d5df796721543509b354da230a2f129 (preview)",
@@ -142,7 +141,8 @@
   "12-25T12:17 auto: ship dev -> main 29d3a40",
   "12-25T12:17 Shipped: dev->main 29d3a40 on owner's yes. Cloudflare deploy not verified.",
   "12-25T12:25 Live connector verified after refresh: list_toolbox libs shows the 3D inputs section. Live render not yet tested.",
-  "12-25T12:30 auto: render_html job 68c2917fe4094720844a155e174628c6 (preview)"
+  "12-25T12:30 auto: render_html job 68c2917fe4094720844a155e174628c6 (preview)",
+  "12-25T12:41 auto: render_html job ecbca89dc7604481a0deeba83f6ccd88"
  ],
  "notes": [
   "12-25 brief = project; work only on dev; no ship/main without his clear yes.",
