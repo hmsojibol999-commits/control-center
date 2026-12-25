@@ -4,7 +4,7 @@
  "goal": "Make every video's sound right from the engine itself: stable level, balanced sounds, correct timing with visuals, and checks that stop a bad video before the full render. Sajib approved start on 12-25.",
  "status": "active",
  "created": "2026-12-25T05:46:31.130Z",
- "updated": "2026-12-25T08:47:16.159Z",
+ "updated": "2026-12-25T09:03:53.795Z",
  "tasks": [
   {
    "id": 1,
@@ -67,7 +67,7 @@
   "Audio-only replace checks size/fps/length + 12 sample frames (worst 16x16 block <=12; same page 1.9-3.0, changed >100). A change only between samples can slip through.",
   "T9 becomes a 60 s no-voice sound proof video (replaces voice+music+sfx short test); why: Sajib asked 12-25. Start without waiting for audition numbers."
  ],
- "next": "T9: full render 5a06de24f768426ebfed83d085111ce7 (showreel 642fc03, 1080x1920, 60 fps). check_render, then analyze_media same id, give Sajib the link + report. Do NOT re-render. Then T10 docs.",
+ "next": "T9: final 5a06de24f768426ebfed83d085111ce7 link sent to Sajib. WAIT for his good/bad report (by scene number/time), fix sound with reuse_video if picture unchanged (needs ship) or ask. Then T10 docs.",
  "last_sha": "642fc03dc9c66881781dc4deb750d1994a6ca016",
  "log": [
   "12-25T06:48 T11 verified: test_sound_assets ok (job 2a15c16b), only 'hat' -3.3 dB by peak cap; CI green on 7663247",
@@ -122,5 +122,5 @@
   "12-25 Sajib: finish all work, then ONE 1-min video, NO voice: motion graphics, 3D, 2D, pixel; action/reaction/cinematic sounds, all synced. It proves the engine sound. He watches and reports good/bad."
  ],
  "plan": "Basis: SOUND_ENGINE_REPORT.md (dev), sections A, C, D. Work on dev only, no ship without Sajib. Each step: unit test + audio-only measurement; no video render until the steps pass.\nPass rules: final stage keeps level differences (<=1 dB); same sound type within +-3 dB, room tone under music; struck sounds: visual and onset within 17 ms; isolated sync 100%.\nDelivery rules: audio mix + gates + a few frames before frame rendering; FAIL = no render, no link; one full render; audio-only fixes reuse frames; 10-15 s sample before a big video; ear-approved sound list (Sajib).\nLimit: no tool judges whether effects/music sound nice (analyze_media ear is speech only).",
- "report": "DONE on dev: T1-T7, T11 (CI green at 907dafb; docker tests pass). T7 = render_html reuse_video (sound only, 12-frame picture check). T8 running: audition of 54 recorded sounds, preview PASS, full render job 28e61e04cc8c483c8d5acf9c06db25f2. LEFT: T8 ear approval, T9 short voice+music+sfx test then full video, T10 docs (also explain reuse_video in toolbox doc), ship (ask Sajib; then connector refresh). NOT VERIFIED: nothing ear-checked; reuse_video via MCP tool (needs ship)."
+ "report": "DONE on dev: T1-T7, T11, T9 video rendered 5a06de24 (examples/sound/showreel.html 642fc03). Measured: 60 s 1080x1920 60 fps, -16.0 LUFS, TP -1.9, 0 silences, gate PASS, 26 recorded/0 fallback; visible sync lines (first 7) match event within 10 ms. NOT VERIFIED: other cues' sync (report cut), ear. LEFT: T8 ear list, T10 docs, ship (ask)."
 }
