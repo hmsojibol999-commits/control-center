@@ -43,6 +43,11 @@ SFX = [
     ("tick_knock", "tick/fs528561", "foley", "tick", "tick"),
     ("triangle", "ding/fs-349504-triangle-open-04", "ui", "triangle ding", "ding"),
 ]
+AMBIENCE = [
+    ("room_apartment", "ambience/fs-329533-room-tone-in-an-apartment-livi", "atmosphere", "room tone apartment", "room_tone"),
+    ("room_quiet", "ambience/fs-426767-apartment-room-tone-wav", "atmosphere", "room tone quiet", "room_tone"),
+    ("room_bedroom", "ambience/fs-329569-roomtone-bedroom-yew", "atmosphere", "room tone bedroom", "room_tone"),
+]
 # id suffix, VCSL folder, file name start
 I = "Idiophones/Struck Idiophones/"
 M = "Membranophones/Struck Membranophones/"
@@ -92,13 +97,14 @@ def entry(name, url, category, tags, fallback, desc, origin):
     return {"name": name, "source": url, "origin": origin, "license": "cc0", "attribution": "",
             "fallback": fallback, "file": f"sounds/recorded/{name}{suffix}",
             "sha256": hashlib.sha256(data).hexdigest(), "category": category, "desc": desc,
-            "tags": tags.split(), "use_cases": [tags], **measure(data, suffix)}
+            "tags": tags.split(), "use_cases": [tags], **measure(data, suffix),
+            **({"max_seconds": 20} if category == "atmosphere" else {})}
 
 
 def main():
     added, skipped = [], []
     table = get(RAW + BARTY + "LICENSES.md").decode()
-    for short, path, category, tags, fallback in SFX:
+    for short, path, category, tags, fallback in SFX + AMBIENCE:
         try:
             row = next(line for line in table.splitlines() if f"{path}.ogg" in line)
             origin = re.findall(r"\((https?://[^)]+)\)", row)[-1]
