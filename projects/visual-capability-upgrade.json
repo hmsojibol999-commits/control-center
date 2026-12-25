@@ -4,7 +4,7 @@
  "goal": "Make control-center's visual engine able to produce a much wider range of original videos, without templates and without reducing Claude's creative freedom. Sajib's full English brief given 2026-12-25; on his word it is a project.",
  "status": "active",
  "created": "2026-12-25T10:25:09.788Z",
- "updated": "2026-12-25T13:22:54.039Z",
+ "updated": "2026-12-25T13:26:12.545Z",
  "tasks": [
   {
    "id": 1,
@@ -103,7 +103,6 @@
  "next": "Sajib: yes/no to ship dev e2f8647 (then refresh connector). Then T12: fresh chat, one-line base idea, scenes of several types pass without reminders; review frames. Fix engine/skill for any fault, not the one video.",
  "last_sha": "e2f86475c8e6b807c12069d627a1c1ff090c6bd5",
  "log": [
-  "12-25T11:41 auto: run_command f72e53fa: R=KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0",
   "12-25T11:41 auto: commit c5ec867 to dev: fx-act: posed option for animated rigs; note the CC0 animated character pack",
   "12-25T11:42 auto: render_html job 5856d0ee876f4af3b6178a3248fc1db1 (preview)",
   "12-25T11:44 fx-act browser result d2034d7f326b45d7bfb526b91e5c683f: holds when in reach, gate caught out-of-reach. c5ec867: posed option + CC0 KayKit note.",
@@ -142,7 +141,8 @@
   "12-25T13:20 auto: commit d7bb879 to dev: skills: shorten best-video rule 7 to fit the size limit",
   "12-25T13:21 auto: run_command af8ad2dc: npm ci --silent >/dev/null 2>&1; npm test > /tmp/t.txt 2>&1; echo exit $?; grep -E \"^# (pass|fail)\" ",
   "12-25T13:22 auto: commit e2f8647 to dev: skills: best-video rule 7 under the 2400 limit",
-  "12-25T13:22 No pending command jobs. Files: toolbox.js (fitText), fx-clip.js, test_visual_inputs.py, best-video/make-video skills."
+  "12-25T13:22 No pending command jobs. Files: toolbox.js (fitText), fx-clip.js, test_visual_inputs.py, best-video/make-video skills.",
+  "12-25T13:26 auto: ship dev -> main a1932e8"
  ],
  "notes": [
   "12-25 brief = project; work only on dev; no ship/main without his clear yes.",
