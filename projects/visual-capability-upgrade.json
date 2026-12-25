@@ -4,7 +4,7 @@
  "goal": "Make control-center's visual engine able to produce a much wider range of original videos, without templates and without reducing Claude's creative freedom. Sajib's full English brief given 2026-12-25; on his word it is a project.",
  "status": "active",
  "created": "2026-12-25T10:25:09.788Z",
- "updated": "2026-12-25T10:34:11.004Z",
+ "updated": "2026-12-25T10:34:39.908Z",
  "tasks": [
   {
    "id": 1,
@@ -58,7 +58,8 @@
   "12-25T10:30 auto: run_command 73a1f11e: docker run --rm -v \"$PWD\":/w -w /w ghcr.io/hmsojibol999-commits/docuvideo-render:dev sh -c 'python3 ",
   "12-25T10:33 auto: commit 624e6ee to dev: visual: revert GL flags in sharded timeline and overlay (measured: WebGL works w",
   "12-25T10:33 auto: run_command 7cbbae4b: UA=\"docuvideo (github.com/hmsojibol999-commits/control-center)\"",
-  "12-25T10:34 auto: run_command 1024f356: cat > /tmp/q.py <<'EOF'"
+  "12-25T10:34 auto: run_command 1024f356: cat > /tmp/q.py <<'EOF'",
+  "12-25T10:34 auto: run_command 2bc6968d: cat > /tmp/q.py <<'EOF'"
  ],
  "notes": [
   "12-25 Sajib: take this brief as a project.",
