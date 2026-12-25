@@ -4,7 +4,7 @@
  "goal": "Push the current Three.js engine to its limit: automated Visual QA, procedural 3D modeling, advanced animation, so Claude can invent new visual solutions, not only copy references. No Babylon or other renderer.",
  "status": "active",
  "created": "2026-12-25T18:25:47.959Z",
- "updated": "2026-12-25T18:27:02.698Z",
+ "updated": "2026-12-25T18:29:41.399Z",
  "tasks": [
   {
    "id": 1,
@@ -14,7 +14,7 @@
   {
    "id": 2,
    "title": "A2 text contrast/overlap checks; wire into preview report (warnings only)",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 3,
@@ -58,7 +58,8 @@
   }
  ],
  "decisions": [
-  "Sajib 12-26 'gather all, make project, start work' = yes. Visual QA first, report-only before any blocking (thresholds need a measured baseline)."
+  "Sajib 12-26 'gather all, make project, start work' = yes. Visual QA first, report-only before any blocking (thresholds need a measured baseline).",
+  "Sajib 12-26: Kaggle, GPU and voice research are dropped (bad). Remove them from this project's backlog."
  ],
  "next": "A2: text contrast/overlap checks in scripts/visual_qa.py; wire report() into render_html.py preview (warnings only); last commit via repo_commit so CI runs",
  "last_sha": "5f5661bea1707f29a997ad8b28e12b303a4b0949",
@@ -69,7 +70,8 @@
  "notes": [
   "12-26 Sajib: gather all remaining work and reports into one project and start.",
   "Audit points 2-4 not received yet.",
-  "WAITING.md projects are listed as backlog only; not started."
+  "WAITING.md projects are listed as backlog only; not started.",
+  "12-26 Sajib: drop Kaggle GPU and voice-research; do not propose them again."
  ],
  "plan": "SOURCES: GPT report 12-26 (no new renderer; procedural modeling + advanced animation + auto visual QA). Audit report point 1 (gate runs only developer CHECKS; looks not judged). Audit points 2-4 NOT received yet. Open items of visual-capability-upgrade (T12 fresh-chat proof, Q5).\n\nRULES: dev only; no merge/ship without Sajib's yes; no paid/GPU/large model; no templates; seek(t) purity; audio engine untouched; old pages unchanged.\n\nORDER:\nA. Visual QA first (needed to measure the rest). scripts/visual_qa.py: runs on every preview without CHECKS: dark/blown/flat/near-empty frames, text contrast from pixels, text overlap. Report-only first; measure baseline on real pages; only then block clear faults in the final render, with a written override reason. Aesthetic review rubric by the agent (composition, lighting, colour, hierarchy); it is self-review, not independent proof.\nB. Procedural modeling (lib/fx-model): sweep along curve, array/scatter, noise deform, CSG (only if possible without a new package, else decide), bevelled parts.\nC. Animation (lib/fx-rig): timeline, path follow, IK, gear/linkage motion, secondary motion (pure per t).\nD. Proof: 5 briefs without reference (product ad, cinematic 3D, science, architecture, abstract motion) from a fresh chat; Sajib judges frames. Fix engine, not one video.\n\nLATER BACKLOG (WAITING.md, not started here): Kaggle GPU, upload/web testing, voice research, engine-final leftovers. Heart video: final job f1befbf96047421dad53f5809b5e230e still to check and deliver.",
  "report": "A1 done: scripts/visual_qa.py (dev 5f5661b), test_visual_qa.py PASS on runner; added to CI python loop. Not wired into renderer. Thresholds not measured on real videos. CI for 5f5661b not verified (run_command commits start no CI). Audit points 2-4 not received."
