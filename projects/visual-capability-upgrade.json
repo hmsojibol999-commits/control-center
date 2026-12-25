@@ -4,7 +4,7 @@
  "goal": "Make control-center's visual engine able to produce a much wider range of original videos, without templates and without reducing Claude's creative freedom. Sajib's full English brief given 2026-12-25; on his word it is a project.",
  "status": "active",
  "created": "2026-12-25T10:25:09.788Z",
- "updated": "2026-12-25T13:15:20.864Z",
+ "updated": "2026-12-25T13:16:49.720Z",
  "tasks": [
   {
    "id": 1,
@@ -103,7 +103,6 @@
  "next": "New-chat one-line proof (T12) by Sajib. Fix stale 'dev only / engine_ref dev' wording in libs doc + skills. Then T10, T11.",
  "last_sha": "e0c69c9efc15c635c82cf6a8742dee9474902000",
  "log": [
-  "12-25T11:19 auto: commit d848efe to dev: visual gate: 3D pages must declare CHECKS; CHECK.apart finds things inside each ",
   "12-25T11:20 auto: render_html job 9881a0af679442c484b304f85663c0c2 (preview)",
   "12-25T11:20 auto: commit b972e00 to dev: PROFILE: one-command video rule (Sajib 12-25)",
   "12-25T11:23 d848efe: 3D page needs CHECKS + CHECK.apart; b972e00: PROFILE one-command rule. check PASS; apart browser proof pending.",
@@ -142,7 +141,8 @@
   "12-25T13:13 auto: commit 8d8e3d1 to dev: FX.fitText: largest font size that keeps text inside a box (T10, browser test pe",
   "12-25T13:13 auto: run_command 793b98b7: set -e",
   "12-25T13:14 auto: run_command 6faedc11: docker run --rm -v \"$PWD\":/w -w /w ghcr.io/hmsojibol999-commits/docuvideo-render:dev python scripts/",
-  "12-25T13:15 auto: run_command 5bf10a1e: set -e"
+  "12-25T13:15 auto: run_command 5bf10a1e: set -e",
+  "12-25T13:16 auto: run_command 7d4eba2b: set -e"
  ],
  "notes": [
   "12-25 brief = project; work only on dev; no ship/main without his clear yes.",
