@@ -38,4 +38,17 @@ assert "lib/toolbox.js" in sv.libs({}) and "lib/gsap.js" not in sv.libs({})
 assert sv.libs({"GSAP_JS": "/x/gsap.js"})["lib/gsap.js"] == pathlib.Path("/x/gsap.js")
 assert sv.libs({"LIBS_DIR": "/nonexistent"}).keys() >= {"lib/toolbox.js"}
 
+# three.js modules: every page gets the importmap (unless it has its own); addons are served when LIBS_DIR holds three
+import tempfile  # noqa: E402
+
+assert '"three/addons/": "http://x/lib/three-addons/"' in sv.inject("<head></head>", "http://x/")
+assert sv.inject('<head></head><script type="importmap">{}</script>', "http://x/").count("importmap") == 1
+with tempfile.TemporaryDirectory() as tmp:
+    base = pathlib.Path(tmp)
+    for rel in ("three/build/three.module.js", "three/examples/jsm/loaders/GLTFLoader.js"):
+        (base / rel).parent.mkdir(parents=True, exist_ok=True)
+        (base / rel).write_text("export {};")
+    served = sv.libs({"LIBS_DIR": tmp})
+    assert {"lib/three.module.js", "lib/three-addons/loaders/GLTFLoader.js", "lib/fx-clip.js"} <= served.keys()
+
 print("shot_voice tests ok")

@@ -10,6 +10,7 @@ from urllib.parse import quote
 
 from playwright.sync_api import sync_playwright
 
+import page_ready
 import shot_voice
 
 MAX_HEIGHT = 6000
@@ -74,6 +75,11 @@ def main():
         page.on("pageerror", lambda e: problems.append(f"page error: {e}"))
         page.on("requestfailed", lambda r: problems.append(f"request failed: {r.url}"))
         response = page.goto(url, wait_until="load", timeout=60000)
+        if spec.get("path"):
+            try:
+                page_ready.wait_ready(page)
+            except Exception as error:  # a diagnostic tool: report it and still take the picture
+                problems.append(f"page error: {error}")
         if spec.get("time") is not None:
             page.evaluate("t => window.seek && window.seek(t)", float(spec["time"]))
         page.wait_for_timeout(wait_ms)

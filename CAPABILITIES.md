@@ -191,6 +191,13 @@ Live render on dev (2026-12-17, job 853164cc53ad41f2bf5f12fb749863dc, commit b46
 - Sound: about 200 sfx names and 7 mood musics, all code-made (see list_toolbox topic sounds). No recorded music or sfx library.
 - `timeline.json` (T2, 6776465 on dev, verified job 9646ee46): a release asset next to video.mp4: https://github.com/hmsojibol999-commits/control-center/releases/download/docuvideo-<job_id>/timeline.json. Then `manifest_check.py video_manifest.json timeline.json` reads word times (words, cues). Needs engine_ref dev until shipped to main. `--lines report.txt` stays the fallback (voice and total only).
 
+### A20. Visual inputs (project visual-capability-upgrade, 2026-12-25, dev only, not on main)
+
+- `window.READY`, three.js ES modules + addons, `FX.clip` footage: `scripts/test_visual_inputs.py` 14/14 PASS.
+- `FX.act.face/reach`: browser run holds the target when in reach, the CHECKS gate caught an out-of-reach case; KayKit walk+reach preview viewed (job 5856d0ee876f4af3b6178a3248fc1db1).
+- `FX.surface`: preview with a wood colour map viewed (job 3e2bc69777484252b89ca129817d3ed3).
+- Mixed 2D/3D/footage page: preview viewed (job 8b7674fb65c94f4f9cae70079b6d1d7c), 7 safe-area warnings in the test page. Final MP4 not verified.
+
 ## B. Documented by earlier work, not re-tested on 2026-12-13
 
 - `check_render`, `list_toolbox`, `list_presets`, sharded render workflow with fallback to the single-runner workflow.

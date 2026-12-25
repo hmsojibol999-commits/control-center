@@ -1,0 +1,101 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style></head><body>
+<!-- CAPABILITY TEST, not a template. Assets (CC0, Poly Haven): Barrel_01_1k.gltf + Barrel_01.bin + 3 jpg textures, sky.hdr.
+     Checks: module three + addons, multi-file glTF with flat names, HDR light, parent-child machine, linked motion, camera, shadows. -->
+<canvas id="gl"></canvas>
+<script src="lib/fx-stage3d.js"></script>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {RGBELoader} from 'three/addons/loaders/RGBELoader.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+window.THREE = THREE;
+window.DURATION = 8;
+const S = FX.stage3d(document.getElementById('gl'), {width: innerWidth, height: innerHeight, background: '#9cc4e8', exposure: 0.95, key: 2.4, keyColor: '#fff0dc'});
+Object.assign(S.key.shadow.camera, {left: -11, right: 11, top: 11, bottom: -11, far: 40});
+S.key.shadow.camera.updateProjectionMatrix();
+S.key.shadow.mapSize.set(2048, 2048);
+
+const M = {wood: S.mat('matte', '#8a5a33'), iron: S.mat('satin', '#4a5058'), brass: S.mat('metal', '#d6a54a'), paint: S.mat('gloss', '#d9553f'),
+  cream: S.mat('matte', '#efe4cf'), grass: S.mat('matte', '#5f9a4c'), roof: S.mat('matte', '#7c3f3a'), bot: S.mat('gloss', '#3b82b6'), eye: S.mat('glow', '#ffe08a')};
+const box = (w, h, d, m, x = 0, y = 0, z = 0, p = S.scene) => { const o = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 2, Math.min(w, h, d) * 0.15), m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; p.add(o); return o; };
+const cyl = (r1, r2, h, m, x = 0, y = 0, z = 0, p = S.scene, n = 32) => { const o = new THREE.Mesh(new THREE.CylinderGeometry(r1, r2, h, n), m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; p.add(o); return o; };
+const group = (x = 0, y = 0, z = 0, p = S.scene) => { const g = new THREE.Group(); g.position.set(x, y, z); p.add(g); return g; };
+const rand = (n) => { const v = Math.sin(n * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
+
+const ground = box(40, 0.4, 40, M.grass, 0, -0.2, 0); ground.castShadow = false;
+const blades = new THREE.InstancedMesh(new THREE.ConeGeometry(0.035, 0.22, 4), M.grass, 2600);
+const dummy = new THREE.Object3D();
+for (let i = 0; i < 2600; i++) { dummy.position.set((rand(i) - 0.5) * 18, 0.1, (rand(i + 9000) - 0.5) * 14); dummy.rotation.z = (rand(i + 5) - 0.5) * 0.5; dummy.scale.setScalar(0.6 + rand(i + 77)); dummy.updateMatrix(); blades.setMatrixAt(i, dummy.matrix); }
+blades.receiveShadow = true; S.scene.add(blades);
+for (let i = 0; i < 16; i++) box(0.16, 0.9, 0.1, M.cream, -7.5 + i, 0.45, -5.5);
+box(15.4, 0.12, 0.06, M.cream, 0, 0.6, -5.45);
+box(3, 2, 2.4, M.cream, -5.6, 1, -2.8);
+const roof = cyl(0.01, 2.4, 1.4, M.roof, -5.6, 2.7, -2.8, S.scene, 4); roof.rotation.y = Math.PI / 4;
+box(0.7, 1.2, 0.1, M.wood, -5.6, 0.6, -1.57);
+
+// windmill tower -> rotor (6 blades) -> gear pair -> crank -> rod -> piston
+for (const [sx, sz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) { const leg = cyl(0.07, 0.09, 4.3, M.wood, sx * 0.55, 2.1, -1 + sz * 0.55); leg.rotation.set(-sz * 0.11, 0, sx * 0.11); }
+box(1.0, 0.5, 1.0, M.iron, 0, 4.4, -1);
+const rotor = group(0, 4.4, -0.35);
+cyl(0.18, 0.18, 0.35, M.brass, 0, 0, 0, rotor).rotation.x = Math.PI / 2;
+for (let i = 0; i < 6; i++) { const arm = group(0, 0, 0.05, rotor); arm.rotation.z = i * Math.PI / 3; box(0.08, 1.7, 0.05, M.wood, 0, 0.95, 0, arm); const sail = box(0.5, 1.1, 0.04, i % 2 ? M.paint : M.cream, 0.2, 1.2, 0, arm); sail.rotation.y = 0.35; }
+const gear = (r, teeth, x, y, z) => { const g = group(x, y, z); cyl(r, r, 0.14, M.brass, 0, 0, 0, g).rotation.x = Math.PI / 2; for (let i = 0; i < teeth; i++) { const a = i / teeth * Math.PI * 2; box(0.1, 0.14, 0.14, M.brass, Math.cos(a) * (r + 0.05), Math.sin(a) * (r + 0.05), 0, g).rotation.z = a; } box(r * 1.6, 0.08, 0.17, M.iron, 0, 0, 0, g); box(0.08, r * 1.6, 0.17, M.iron, 0, 0, 0, g); return g; };
+const gearA = gear(0.62, 24, 0, 1.9, -0.25), gearB = gear(0.31, 12, 0.99, 1.9, -0.25);
+box(0.1, 2.5, 0.1, M.iron, 0, 3.15, -0.42);
+const pin = cyl(0.06, 0.06, 0.3, M.iron); pin.rotation.x = Math.PI / 2;
+const rod = box(1, 0.09, 0.08, M.iron), piston = box(0.55, 0.34, 0.34, M.paint);
+cyl(0.24, 0.24, 1.1, S.mat('gloss', '#a8d4e6', {transparent: true, opacity: 0.35}), 3.2, 1.9, -0.05).rotation.z = Math.PI / 2;
+box(0.2, 1.75, 0.2, M.wood, 3.2, 0.85, -0.05);
+
+// planter that grows as the pump works
+box(1.6, 0.45, 0.7, M.wood, 4.6, 0.22, 0.3);
+const flowers = [0, 1, 2, 3, 4].map((i) => { const g = group(3.98 + i * 0.31, 0.45, 0.3); cyl(0.025, 0.025, 0.7, M.grass, 0, 0.35, 0, g); const head = new THREE.Mesh(new THREE.IcosahedronGeometry(0.15, 1), i % 2 ? M.paint : M.eye); head.position.y = 0.75; head.castShadow = true; g.add(head); return g; });
+
+// robot: body -> head, arms, legs; walks to the lever and pulls it
+const bot = group(0, 0, 1.3);
+box(0.6, 0.7, 0.42, M.bot, 0, 0.95, 0, bot);
+const head = group(0, 1.55, 0, bot); box(0.46, 0.38, 0.38, M.cream, 0, 0, 0, head);
+for (const x of [-0.11, 0.11]) box(0.09, 0.09, 0.04, M.eye, x, 0.02, 0.2, head);
+const legs = [-0.17, 0.17].map((x) => { const g = group(x, 0.62, 0, bot); box(0.17, 0.62, 0.2, M.iron, 0, -0.3, 0, g); return g; });
+const armsB = [-0.4, 0.4].map((x) => { const g = group(x, 1.2, 0, bot); box(0.13, 0.55, 0.15, M.iron, 0, -0.25, 0, g); return g; });
+box(0.3, 0.16, 0.3, M.iron, -1.35, 0.08, 1.0);
+const lever = group(-1.35, 0.14, 1.0); cyl(0.04, 0.04, 0.9, M.brass, 0, 0.45, 0, lever); const knob = new THREE.Mesh(new THREE.SphereGeometry(0.11, 24, 16), M.paint); knob.position.y = 0.92; lever.add(knob);
+
+const manager = new THREE.LoadingManager();
+manager.setURLModifier((u) => (u.startsWith('blob:') || u.startsWith('data:') ? u : 'assets/' + u.split('/').pop()));
+window.READY = [
+  new GLTFLoader(manager).loadAsync('assets/Barrel_01_1k.gltf').then((g) => { [[1.9, 0, 1.2, 0.4], [-3.6, 0, -0.6, 2.2]].forEach(([x, y, z, r]) => { const b = g.scene.clone(); b.position.set(x, y, z); b.rotation.y = r; S.add(b); }); }),
+  new RGBELoader().loadAsync('assets/sky.hdr').then((t) => { t.mapping = THREE.EquirectangularReflectionMapping; S.scene.environment = t; }),
+];
+
+const clamp = (v) => Math.min(1, Math.max(0, v));
+const smooth = (v) => { v = clamp(v); return v * v * (3 - 2 * v); };
+window.seek = (t) => {
+  const walk = smooth(t / 2), pull = smooth((t - 2.1) / 0.6), moving = t < 2 ? 1 : 0;
+  bot.position.x = 1.2 + (-2.0 - 1.2) * walk;
+  bot.rotation.y = t < 2 ? -Math.PI / 2 : -Math.PI / 2 * (1 - 0.35 * smooth((t - 3.2) / 0.8));
+  legs.forEach((l, i) => { l.rotation.x = moving * Math.sin(t * 9 + i * Math.PI) * 0.55; });
+  armsB[0].rotation.x = -moving * Math.sin(t * 9) * 0.4;
+  armsB[1].rotation.x = moving * Math.sin(t * 9) * 0.4 - 1.5 * smooth((t - 1.8) / 0.3) * (1 - smooth((t - 3) / 0.6));
+  head.rotation.x = -0.35 * smooth((t - 3) / 0.8);
+  lever.rotation.z = -0.65 + 1.3 * pull;
+  // rotor speed ramps up over 1.5 s after the pull; the angle is the integral, so any frame can be drawn alone
+  const w = 2.6, ramp = 1.5, s = Math.max(0, t - 2.6), ang = s < ramp ? w * s * s / (2 * ramp) : w * (s - ramp / 2);
+  rotor.rotation.z = -ang;
+  gearA.rotation.z = -ang; gearB.rotation.z = ang * 2 + Math.PI / 12;
+  const r = 0.2, L = 1.35, a = ang * 2;
+  const px = 0.99 + r * Math.cos(a), py = 1.9 + r * Math.sin(a), sx = px + Math.sqrt(L * L - (r * Math.sin(a)) ** 2);
+  pin.position.set(px, py, -0.1);
+  rod.scale.x = L; rod.position.set((px + sx) / 2, (py + 1.9) / 2, -0.02); rod.rotation.z = Math.atan2(1.9 - py, sx - px);
+  piston.position.set(sx + 0.25, 1.9, -0.05);
+  flowers.forEach((f, i) => f.scale.setScalar(0.25 + 0.75 * smooth((t - 3.6 - i * 0.45) / 1.6)));
+  S.cam([
+    {t: 0, pos: [8, 4.6, 12.5], look: [-0.3, 1.8, 0], fov: 34},
+    {t: 2.4, pos: [-3.6, 2.2, 5.6], look: [-1.3, 1.0, 0.8], fov: 32},
+    {t: 4.6, pos: [2.2, 2.4, 5.2], look: [1.0, 2.0, -0.2], fov: 34},
+    {t: 6.4, pos: [3.2, 9.5, 8.5], look: [0.6, 0.6, -0.5], fov: 36},
+    {t: 8, pos: [-7, 4.2, 11], look: [0, 2.2, -0.5], fov: 36},
+  ], t);
+  S.render();
+};
+</script></body></html>

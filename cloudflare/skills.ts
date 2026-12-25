@@ -292,6 +292,7 @@ Not verified: a full script-to-video run with this list (task 19).`,
 3. No static hold longer than 2 s unless it is a planned quiet beat before a loud one.
 4. Hook in 3 s, one peak in the last third, one clear end line.
 5. BEFORE the preview, check each scene: is this the best I can do for this line? Upgrade the 2 weakest scenes and say what you changed.
+5b. EVERY video type, tests too: (a person or hand acting: use FX.act.face and FX.act.reach, lib/fx-act.js; surfaces that would look flat: FX.surface with CC0 maps, lib/fx-surface.js) declare window.CHECKS for each action (CHECK.touch, CHECK.facing) or layout rule; in the preview LOOK at the action frames and a close-up of each main object (contact, facing, things inside each other, detail, readable text). Fix and preview again. Never deliver a video whose frames you did not view.
 6. AFTER the render: analyze_media with the full job_id and ear:basic (ear:models if voice emotion matters). Report only what was measured; unsure stays unsure. The user's eye and ear decide quality.
 7. Do not ask the user for detail, style or permission: decide. Ask only if the script itself is missing.
 Not verified: the numbers in 2, and that a fresh chat follows this without a reminder (task 5 of project script-to-best-video).`,

@@ -19,6 +19,9 @@ import zlib
 import numpy as np
 from playwright.sync_api import sync_playwright
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import page_ready  # noqa: E402
+
 ORIGIN = "http://render.local/"
 OUT = pathlib.Path("out")
 SR = 44100
@@ -710,6 +713,7 @@ def extra_libs():
         found[f"lib/{wrapper.stem}.js"] = wrapper
     base = os.environ.get("LIBS_DIR")
     if base:
+        found.update(page_ready.three_libs(base))
         manifest = json.loads((here / "libs.json").read_text(encoding="utf-8"))
         for name, rel in manifest.items():
             path = pathlib.Path(base) / rel
@@ -725,6 +729,7 @@ def inject(html, timings):
             f'<script src="{ORIGIN}lib/toolbox.js"></script>')
     if os.environ.get("GSAP_JS"):
         tags += f'<script src="{ORIGIN}lib/gsap.js"></script>'
+    tags += page_ready.importmap(html, ORIGIN)
     for pattern in (r"<head[^>]*>", r"<html[^>]*>", r"<!doctype[^>]*>"):
         found = re.search(pattern, html, re.IGNORECASE)
         if found:
@@ -849,6 +854,7 @@ def _chunk_worker(job):
         page.goto(ORIGIN, wait_until="load")
         page.add_style_tag(content="[data-render-hide]{display:none!important}")
         page.evaluate("() => document.fonts.ready.then(() => true)")
+        page_ready.wait_ready(page)
         ffmpeg = subprocess.Popen(
             ["ffmpeg", "-y", "-loglevel", "error", "-f", "image2pipe", "-c:v", "png", "-framerate", str(fps), "-i", "-",
              "-vf", f"scale={width}:{height}:flags=lanczos", "-threads", str(threads)] + enc + [part],
@@ -976,11 +982,15 @@ def main():
         page.goto(ORIGIN, wait_until="load")
         page.add_style_tag(content="[data-render-hide]{display:none!important}")
         page.evaluate("() => document.fonts.ready.then(() => true)")
+        try:
+            page_ready.wait_ready(page)
+        except Exception as error:
+            sys.exit(f"{str(error)[:300]}. Page errors: {errors[:3]} blocked: {blocked[:3]}")
         info = page.evaluate("""() => ({
             duration: typeof DURATION === 'number' ? DURATION : null,
             seek: typeof seek === 'function' })""")
         if not info["seek"] or not info["duration"] or not 0 < info["duration"] <= MAX_SECONDS:
-            sys.exit(f"HTML must define DURATION (0-{MAX_SECONDS}) and seek(t). Page errors: {errors[:3]}")
+            sys.exit(f"HTML must define DURATION (0-{MAX_SECONDS}) and seek(t). Page errors: {errors[:3]} blocked: {blocked[:3]}")
         duration = info["duration"]
         cues = spec.get("sfx", []) + page.evaluate("() => Array.isArray(window.SFX) ? window.SFX : []")
         import sound_plan  # cues with peak_at get their start time here
@@ -997,8 +1007,17 @@ def main():
                 return page.screenshot(type="png")
             return page.screenshot(type="jpeg", quality=92, scale="css")
 
+        import visual_gate  # the page's contact/facing checks, before any video frame
+        fails, moments = visual_gate.run(page, lambda at: page.evaluate("t => seek(t)", at), duration, html)
+        visual = visual_gate.line(fails, moments)
+        print(visual, flush=True)
+        if fails and not preview:
+            sys.exit(visual)
+
         if preview:
             times = preview_times(spec, timings, duration, total)
+            if moments and not spec.get("preview_times"):  # action moments first, then the usual spread
+                times = sorted(set(moments[:6] + times))[:9] if len(moments) < 9 else moments[:9]
             for n, at in enumerate(times):
                 try:
                     shot = frame(at)
@@ -1029,6 +1048,7 @@ def main():
             import sound_gate  # the preview reports what would stop the full render
             gate = sound_gate.run(sys.modules[__name__], cues, total, clips, choice, spec, OUT / "gate")
             scan_lines.insert(0, sound_gate.line(gate["fails"], gate["warns"]))
+            scan_lines.insert(0, visual)
         else:
             frames = round(total * fps)
             total = frames / fps

@@ -12,12 +12,10 @@ This file is the same for every project. Change it only when the user says so.
 - Writes or dictates Bangla (sometimes Latin letters). Dictation can have small mistakes: read the meaning, do not guess wildly; ask one short question if unsure.
 - Uses free Claude accounts. The usage limit ends often, so he switches chats and Gmail accounts. Any session can end at any moment. Work so that a new agent can continue without him repeating anything.
 
-## Video rule (Sajib, 12-17)
+## Video rule (Sajib, 12-25; replaces 12-17)
 
-When he asks for a video, do NOT build it right away.
-1. First ask the details: topic/type; English or Bangla; short or long (short = YouTube Shorts size 1080x1920); style (cartoon animation, motion graphics, pictures, or other); any other wish (voice, music, mood).
-2. Ask only what he has not already said.
-3. After his answers, check your skills and tools, then make it.
+One command with a base idea is enough. Do not ask about type, language, length or style: decide, follow whatever he did say, and name your choices in one line. Ask only if there is no idea or script at all.
+All video types: read list_toolbox skill:best-video:full first, declare window.CHECKS, view the preview frames and fix, then deliver one final video. Test renders are only for checking.
 Script: by default you write it; a script from him or outside is optional.
 
 ## How to reply

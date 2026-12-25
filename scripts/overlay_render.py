@@ -67,6 +67,7 @@ def main():
         page.goto(rh.ORIGIN, wait_until="load")
         page.add_style_tag(content="html,body{background:transparent!important}[data-render-hide]{display:none!important}")
         page.evaluate("() => document.fonts.ready.then(() => true)")
+        rh.page_ready.wait_ready(page)
         info = page.evaluate("() => ({d: typeof DURATION === 'number' ? DURATION : null, s: typeof seek === 'function'})")
         if not info["s"] or not info["d"] or not 0 < info["d"] <= MAX_SECONDS:
             sys.exit(f"page must define DURATION (0-{MAX_SECONDS}) and seek(t). Page errors: {errors[:3]}")

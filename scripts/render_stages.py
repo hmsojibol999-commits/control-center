@@ -16,6 +16,7 @@ import time
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import render_html as rh  # noqa: E402
+import page_ready  # noqa: E402
 import release_notes  # noqa: E402
 from playwright.sync_api import sync_playwright  # noqa: E402
 
@@ -199,6 +200,7 @@ def stage_timeline():
         page.on("pageerror", lambda e: errors.append(str(e)[:200]))
         page.goto(rh.ORIGIN, wait_until="load")
         page.evaluate("() => document.fonts.ready.then(() => true)")
+        page_ready.wait_ready(page)
         info = page.evaluate("""() => ({
             duration: typeof DURATION === 'number' ? DURATION : null,
             seek: typeof seek === 'function' })""")
@@ -210,6 +212,12 @@ def stage_timeline():
         cues = sound_plan.resolve(cues, rh.effect, rh.SR)
         choice = rh.music_choice(spec["music"],
                                  page.evaluate("() => typeof window.MUSIC === 'string' ? window.MUSIC : ''"))
+        import visual_gate  # the page's contact/facing checks, before any frame runner starts
+        fails, moments = visual_gate.run(page, lambda at: page.evaluate("t => seek(t)", at), duration, html)
+        visual = visual_gate.line(fails, moments)
+        print(visual, flush=True)
+        if fails:
+            sys.exit(visual)
         browser.close()
 
     draft = bool(spec.get("draft"))
@@ -228,6 +236,7 @@ def stage_timeline():
     if seconds:
         report.append(f"voice engine: sharded over {len(seconds)} runners, slowest {max(seconds)}s")
     report += notes[:8]
+    report.append(visual)
     report += [f"page error: {e}" for e in errors[:5]]
     (OUT / "page.html").write_text(html, encoding="utf-8")
     (OUT / "timeline.json").write_text(json.dumps({
