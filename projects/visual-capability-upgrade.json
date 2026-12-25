@@ -4,7 +4,7 @@
  "goal": "Make control-center's visual engine able to produce a much wider range of original videos, without templates and without reducing Claude's creative freedom. Sajib's full English brief given 2026-12-25; on his word it is a project.",
  "status": "active",
  "created": "2026-12-25T10:25:09.788Z",
- "updated": "2026-12-25T10:36:59.034Z",
+ "updated": "2026-12-25T10:37:09.481Z",
  "tasks": [
   {
    "id": 1,
@@ -62,7 +62,8 @@
   "12-25T10:34 auto: run_command 2bc6968d: cat > /tmp/q.py <<'EOF'",
   "12-25T10:35 auto: commit 5949509 to dev: visual: find_asset photo fallback keeps public-domain files too (CC0-only filter",
   "12-25T10:36 auto: run_command 33175f4a: cat > /tmp/q.py <<'EOF'",
-  "12-25T10:36 auto: commit 30d2850 to dev: visual T6: capability test A (3D mechanical garden; a test scene, not a template"
+  "12-25T10:36 auto: commit 30d2850 to dev: visual T6: capability test A (3D mechanical garden; a test scene, not a template",
+  "12-25T10:37 auto: render_html job 050254dcfbbb449e9e4089967b1f8deb (preview)"
  ],
  "notes": [
   "12-25 Sajib: take this brief as a project.",
