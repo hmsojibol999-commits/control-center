@@ -16,7 +16,7 @@ def measure(rgb):
     a = np.asarray(rgb, dtype=np.float64)
     y = 0.299 * a[..., 0] + 0.587 * a[..., 1] + 0.114 * a[..., 2]
     low, high, p99 = np.percentile(y, [0.5, 99.5, 99])
-    return {"mean": float(y.mean()), "p99": float(p99), "range": float(high - low),
+    return {"mean": float(y.mean()), "p99": float(p99), "range": float(high - low), "low": float(low),
             "blown": float((y >= 250).mean()), "detail": float((np.abs(y - np.median(y)) > 12).mean())}
 
 
@@ -26,7 +26,7 @@ def findings(rgb):
     out = []
     if m["mean"] < DARK_MEAN and m["p99"] < DARK_P99:
         out.append("dark")
-    if m["blown"] > BLOWN_SHARE and m["detail"] > EMPTY_SHARE:
+    if m["blown"] > BLOWN_SHARE and m["low"] > 150 and m["detail"] > EMPTY_SHARE:  # washed out, not a white design
         out.append("blown")
     if m["detail"] <= EMPTY_SHARE:
         out.append("near_empty")
