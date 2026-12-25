@@ -4,7 +4,7 @@
  "goal": "Make every video's sound right from the engine itself: stable level, balanced sounds, correct timing with visuals, and checks that stop a bad video before the full render. Sajib approved start on 12-25.",
  "status": "active",
  "created": "2026-12-25T05:46:31.130Z",
- "updated": "2026-12-25T06:50:56.790Z",
+ "updated": "2026-12-25T06:51:04.566Z",
  "tasks": [
   {
    "id": 1,
@@ -104,7 +104,8 @@
   "12-25T06:48 T11 verified: test_sound_assets ok (job 2a15c16b), only 'hat' -3.3 dB by peak cap; CI green on 7663247",
   "12-25T06:49 auto: run_command 25c6b07e: cat > /tmp/d.py <<'E'",
   "12-25T06:49 auto: run_command 176cfa35: cat > /tmp/d.py <<'E'",
-  "12-25T06:50 auto: commit fd0f181 to dev: sound T6: same effects chain for synth and recorded; every alimiter compensates "
+  "12-25T06:50 auto: commit fd0f181 to dev: sound T6: same effects chain for synth and recorded; every alimiter compensates ",
+  "12-25T06:51 auto: run_command 7d884cd4: git log -1 --format=%h; docker run --rm -v \"$PWD\":/w -w /w --entrypoint sh ghcr.io/hmsojibol999-comm"
  ],
  "notes": [
   "12-25 Sajib: final sound test disappointed him; fix the ENGINE, he will make all kinds of videos with it.",
