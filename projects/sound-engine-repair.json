@@ -4,7 +4,7 @@
  "goal": "Make every video's sound right from the engine itself: stable level, balanced sounds, correct timing with visuals, and checks that stop a bad video before the full render. Sajib approved start on 12-25.",
  "status": "active",
  "created": "2026-12-25T05:46:31.130Z",
- "updated": "2026-12-25T08:12:56.335Z",
+ "updated": "2026-12-25T08:14:18.791Z",
  "tasks": [
   {
    "id": 1,
@@ -70,7 +70,6 @@
  "next": "T9: read toolbox skills + sound API, write 60 s page (3D, 2D, pixel, motion gfx; contact times drive SFX), preview gate, frame checks, one full render, analyze. Then T10 docs.",
  "last_sha": "bfd3da105699094f4d4bea8c5c2a4add907affea",
  "log": [
-  "12-25T06:38 T5 code committed f5e691a, verification job 7949dfcb25964c2d82291ca0a06ab54e running (gate test, sound-test page preview, peak offsets, CI list). Read it, then mark T5 done or fix.",
   "12-25T06:44 T5 verified (job 7949dfcb): test page PASS; warns synth whoosh +15 dB, impact +10 dB. Offsets: swipe/cinema are mono-vs-stereo measuring; whoosh_mid only partly explained.",
   "12-25T06:44 auto: run_command a62f4085: python3 - <<'E'",
   "12-25T06:45 auto: run_command 1530c02c: python3 -c \"",
@@ -109,7 +108,8 @@
   "12-25T07:15 Audition page + audition-list.txt committed: 54 recorded sounds, 193 s. Preview job 998a693c7cfd4831b63c8f8de0ef9603 running; full render not started.",
   "12-25T07:19 auto: run_command ea43a0ed: echo '--- budget'; grep -rn -E '22[_,]?000|token budget' src cloudflare --include=*.ts | head -10; e",
   "12-25T07:21 auto: render_html job 28e61e04cc8c483c8d5acf9c06db25f2",
-  "12-25T07:21 Preview 998a693c PASS (sound gate). Full render 28e61e04cc8c483c8d5acf9c06db25f2 running, engine_ref dev."
+  "12-25T07:21 Preview 998a693c PASS (sound gate). Full render 28e61e04cc8c483c8d5acf9c06db25f2 running, engine_ref dev.",
+  "12-25T08:14 auto: commit cf3bdcf to dev: sound T9: 60 s no-voice sound proof page (WIP until preview passes)"
  ],
  "notes": [
   "12-25 Sajib: final sound test disappointed him; fix the ENGINE, he will make all kinds of videos with it.",
