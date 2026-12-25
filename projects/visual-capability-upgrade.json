@@ -4,22 +4,22 @@
  "goal": "Make control-center's visual engine able to produce a much wider range of original videos, without templates and without reducing Claude's creative freedom. Sajib's full English brief given 2026-12-25; on his word it is a project.",
  "status": "active",
  "created": "2026-12-25T10:25:09.788Z",
- "updated": "2026-12-25T10:26:57.689Z",
+ "updated": "2026-12-25T10:28:42.173Z",
  "tasks": [
   {
    "id": 1,
    "title": "T1 baseline probe: prove the gaps (GLB load, async load timing, async seek, video seek)",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 2,
    "title": "T2 window.READY: every page loader waits for async assets and fails loudly; test",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 3,
    "title": "T3 serve three module + addons offline with importmap; GLB load + purity test",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 4,
@@ -43,9 +43,10 @@
   }
  ],
  "decisions": [
-  "Start without a second OK: the brief orders implementation and Sajib said the running work is fine."
+  "Start without a second OK: the brief orders implementation and Sajib said the running work is fine.",
+  "T4 dropped: s.key.shadow.camera and s.camera are already exposed by FX.stage3d, so pages can already set shadow area/far. T5 goes ahead (probe proved blob video is pure)."
  ],
- "next": "T1: run_command probe in image ghcr.io/hmsojibol999-commits/docuvideo-render:dev using projects/3d-demo/model.glb.",
+ "next": "T2/T3 in render_html.py (wait_ready, three module+addons in extra_libs, importmap in inject), render_stages, overlay_render, screenshot+shot_voice; then scripts/fx-clip.js.",
  "last_sha": "2c2bd4dbc5a80c56cd63c3c9079ea71f2785d873",
  "log": [
   "12-25T10:25 auto: run_command 3c00d1b8: set -e",
@@ -57,5 +58,6 @@
   "Never touch main; no ship without his clear yes.",
   "He wants honesty, say things only after verifying, focus on important things, mention what he may not have thought of."
  ],
- "plan": "RULES from the brief: work only on dev, never merge/push main, no ship; one repo; no paid/GPU/large model; audio engine not touched; seek(t) purity; custom HTML/Three.js stays free; reference videos (3D contraption scene; editorial mixed-media) are capability references, never templates; delete nothing; old Video Engine repo stays. Final report: start+final dev SHA, had/improved/added, rejected tools + why, tests, real renders, limits, files, future work, main untouched; update HANDOFF.md.\n\nSTART dev SHA: 2c2bd4d.\n\nAUDIT (read in code 2026-12-25): render_html.py + FX parts (stage3d, world, light, text3d, camera, time), libs.json, toolbox libs doc work already. Gaps: (a) lib/three.js is core-only UMD: no GLTFLoader/addons, so find_asset models and Blender .glb cannot be used offline; (b) renderer waits only for fonts, not for async loads (model/image/texture) -> frames can miss assets, differently per chunk; (c) FX.stage3d shadow area fixed +-6, far fixed: large environments lose shadows; (d) footage inside HTML pages: not verified either way.\n\nWHY/HOW: smallest changes that unlock the most. No new framework, no new npm package (three already ships examples/jsm). Babylon/HyperFrames duplicate what exists; Blender stays optional.\n\nTests: browser tests run with run_command (CI python job has no browser); new node tests go in package.json. Real renders through render_html engine_ref dev."
+ "plan": "RULES from the brief: work only on dev, never merge/push main, no ship; one repo; no paid/GPU/large model; audio engine not touched; seek(t) purity; custom HTML/Three.js stays free; reference videos (3D contraption scene; editorial mixed-media) are capability references, never templates; delete nothing; old Video Engine repo stays. Final report: start+final dev SHA, had/improved/added, rejected tools + why, tests, real renders, limits, files, future work, main untouched; update HANDOFF.md.\n\nSTART dev SHA: 2c2bd4d.\n\nAUDIT (read in code 2026-12-25): render_html.py + FX parts (stage3d, world, light, text3d, camera, time), libs.json, toolbox libs doc work already. Gaps: (a) lib/three.js is core-only UMD: no GLTFLoader/addons, so find_asset models and Blender .glb cannot be used offline; (b) renderer waits only for fonts, not for async loads (model/image/texture) -> frames can miss assets, differently per chunk; (c) FX.stage3d shadow area fixed +-6, far fixed: large environments lose shadows; (d) footage inside HTML pages: not verified either way.\n\nWHY/HOW: smallest changes that unlock the most. No new framework, no new npm package (three already ships examples/jsm). Babylon/HyperFrames duplicate what exists; Blender stays optional.\n\nTests: browser tests run with run_command (CI python job has no browser); new node tests go in package.json. Real renders through render_html engine_ref dev.",
+ "report": "T1 done (runner probe in render image, jobs 3c00d1b8, 411b850e): GLB 3.6MB/25MB -> capture starts with 0 meshes (3/3); plain video src frozen at frame 0 (seekable=0); blob video seeks, pure across orders; async seek is awaited; three addons load via importmap. Not yet: any code change."
 }
