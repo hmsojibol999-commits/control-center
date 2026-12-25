@@ -4,7 +4,7 @@
  "goal": "Upgrade control-center's existing audio subsystem into a professional event-driven sound engine (recorded asset catalog, sound director plan, peak-aligned events, stereo multibus mix, sound sync QA, VELA A/B/C). Zero budget, no rebuild.",
  "status": "active",
  "created": "2026-12-24T17:14:41.506Z",
- "updated": "2026-12-25T05:24:46.369Z",
+ "updated": "2026-12-25T05:24:57.793Z",
  "tasks": [
   {
    "id": 1,
@@ -82,7 +82,6 @@
  "next": "Write engine audit report (dev) from verified evidence only. No render, no engine change until Sajib OKs the report.",
  "last_sha": "15e1ba4284fff71d6b592fa9ae5430884e908d44",
  "log": [
-  "12-24T19:28 auto: run_command 62299c19: set -e",
   "12-24T19:28 Job 60c6: sound_assets test failed + 6/51 got HTTP 429. Fixed in 0c299e5; re-verifying.",
   "12-24T19:30 auto: commit 4700bac to dev: docs: record the licences of the 35 recorded sounds (S8)",
   "12-24T19:33 auto: commit 1e95eac to dev: S8/S4 fix: sharded render handles recorded stereo sounds, ducking and report; ex",
@@ -121,7 +120,8 @@
   "12-25T05:20 auto: run_command 53c0ee0f: cd scripts; grep -nE \"^def (sfx_track|effect|write_wav|tone)\\b|^MUSIC_LUFS|^VOICE_LUFS|^SR|^MUSIC_BA",
   "12-25T05:21 auto: run_command d26bf23f: set -e",
   "12-25T05:24 auto: run_command 8921f3b2: printf '\\n- 12-25 sound test: set room tone volume 0.5 without checking its level (stem -25.2 dB, lo",
-  "12-25T05:24 auto: commit 16ca559 to dev: docs: sound engine report (verified problems, check of two outside opinions, fix"
+  "12-25T05:24 auto: commit 16ca559 to dev: docs: sound engine report (verified problems, check of two outside opinions, fix",
+  "12-25T05:24 auto: commit af8c88e to dev: docs: sound report, make the bass drum swell finding exact"
  ],
  "notes": [
   "12-24 23:14 Sajib confirmed: the attached prompt is the real one (the other message was GPT's opinion). Start authorised.",
