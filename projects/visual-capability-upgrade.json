@@ -4,7 +4,7 @@
  "goal": "Make control-center's visual engine able to produce a much wider range of original videos, without templates and without reducing Claude's creative freedom. Sajib's full English brief given 2026-12-25; on his word it is a project.",
  "status": "active",
  "created": "2026-12-25T10:25:09.788Z",
- "updated": "2026-12-25T12:08:28.348Z",
+ "updated": "2026-12-25T12:17:44.844Z",
  "tasks": [
   {
    "id": 1,
@@ -102,7 +102,6 @@
  "next": "Ask Sajib before ship (dev -> main). After ship + connector refresh: new-chat one-line proof (T12). Left: T10 helpers, T11 agent rule.",
  "last_sha": "e0c69c9efc15c635c82cf6a8742dee9474902000",
  "log": [
-  "12-25T10:47 auto: run_command 26dd3feb: curl -sS -A 'docuvideo/1.0 (https://github.com/hmsojibol999-commits/control-center)' 'https://common",
   "12-25T10:47 auto: render_html job 8b7674fb65c94f4f9cae70079b6d1d7c (preview)",
   "12-25T10:49 Test A video done (job b17b36082bfc449e9bd9d6d0ceb50476, no audio stream as expected). Test B assets: Commons First_flight2.jpg 1280px thumb + test A video.mp4.",
   "12-25T10:52 auto: run_command a15580d8: git show --stat --name-only 30d2850 | tail -5; f=$(git show --name-only --pretty= 30d2850 | grep htm",
@@ -141,7 +140,8 @@
   "12-25T12:05 auto: render_html job 98dfb6e4acdd4b65a6328821cc308bb7 (preview)",
   "12-25T12:06 36a2cf9 fixed 2D pages failing visual gate (importmap). Unit+check PASS. Nature b9926f5c, explainer 2a0751ae previews viewed; explainer rain overlaps label 3 (test page).",
   "12-25T12:08 auto: commit e0c69c9 to dev: docs: final report for the visual engine work",
-  "12-25T12:08 e0c69c9 final report in HANDOFF. 2D gate fix verified on render 98dfb6e4 (no FAIL)."
+  "12-25T12:08 e0c69c9 final report in HANDOFF. 2D gate fix verified on render 98dfb6e4 (no FAIL).",
+  "12-25T12:17 auto: ship dev -> main 29d3a40"
  ],
  "notes": [
   "12-25 brief = project; work only on dev; no ship/main without his clear yes.",
