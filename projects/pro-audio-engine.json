@@ -4,7 +4,7 @@
  "goal": "Upgrade control-center's existing audio subsystem into a professional event-driven sound engine (recorded asset catalog, sound director plan, peak-aligned events, stereo multibus mix, sound sync QA, VELA A/B/C). Zero budget, no rebuild.",
  "status": "active",
  "created": "2026-12-24T17:14:41.506Z",
- "updated": "2026-12-25T04:02:20.570Z",
+ "updated": "2026-12-25T04:02:29.647Z",
  "tasks": [
   {
    "id": 1,
@@ -81,7 +81,6 @@
  "next": "Code only, no renders: S9 recorded music beds (read AUDIO_SECOND_PASS.md sec 5), stop music low-pass for recorded beds, priority ducking (sec 6), QA per bus (sec 9), tests (sec 10), docs (sec 11). Last: one combined video test.",
  "last_sha": "1b4e3f24c80cfa8010b016e15577b98351037fa9",
  "log": [
-  "12-24T18:30 auto: commit 9708179 to dev: S4 test: import Path directly",
   "12-24T18:30 auto: run_command 59c8e222: set -e",
   "12-24T18:33 auto: commit b449617 to dev: S5: sound_qa (mix measures, stereo/mono check, per-event sync in ms) + test in C",
   "12-24T18:35 S5: b449617 checked (CI ok). Now wiring sound_qa short summary into render_html.py + render_stages.py report, then real ffmpeg end-to-end.",
@@ -120,7 +119,8 @@
   "12-24T19:43 1b4e3f2: compile_plan keeps catalog names + sound download cache in both render workflows; 4 tests + yaml pass (job 8982196b4f544075b8255619b6621fea). Cache not exercised by a real render yet.",
   "12-24T19:46 S9 start: scripts/recorded_music.py (beds from verified instrument recordings), mux keeps them clean, window.MUSIC, priority ducking. Unit tests only, no render.",
   "12-24T19:46 auto: run_command af79c214: set -e",
-  "12-25T04:02 auto: commit b25c975 to dev: S9: music beds from recorded instrument notes (rec_minimal..rec_luxury, window.M"
+  "12-25T04:02 auto: commit b25c975 to dev: S9: music beds from recorded instrument notes (rec_minimal..rec_luxury, window.M",
+  "12-25T04:02 auto: commit 23f0f4a to dev: S9: builder knows the three CC0 room tones"
  ],
  "notes": [
   "12-24 23:14 Sajib confirmed: the attached prompt is the real one (the other message was GPT's opinion). Start authorised.",
