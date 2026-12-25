@@ -4,7 +4,7 @@
  "goal": "Make control-center's visual engine able to produce a much wider range of original videos, without templates and without reducing Claude's creative freedom. Sajib's full English brief given 2026-12-25; on his word it is a project.",
  "status": "active",
  "created": "2026-12-25T10:25:09.788Z",
- "updated": "2026-12-25T10:52:57.023Z",
+ "updated": "2026-12-25T10:53:20.362Z",
  "tasks": [
   {
    "id": 1,
@@ -71,7 +71,8 @@
   "12-25T10:47 auto: run_command 26dd3feb: curl -sS -A 'docuvideo/1.0 (https://github.com/hmsojibol999-commits/control-center)' 'https://common",
   "12-25T10:47 auto: render_html job 8b7674fb65c94f4f9cae70079b6d1d7c (preview)",
   "12-25T10:49 Test A video done (job b17b36082bfc449e9bd9d6d0ceb50476, no audio stream as expected). Test B assets: Commons First_flight2.jpg 1280px thumb + test A video.mp4.",
-  "12-25T10:52 auto: run_command a15580d8: git show --stat --name-only 30d2850 | tail -5; f=$(git show --name-only --pretty= 30d2850 | grep htm"
+  "12-25T10:52 auto: run_command a15580d8: git show --stat --name-only 30d2850 | tail -5; f=$(git show --name-only --pretty= 30d2850 | grep htm",
+  "12-25T10:53 auto: run_command 726c638a: ls examples | grep -i visual; for f in examples/visual-*.html; do case \"$f\" in *mixed*) ;; *) echo \""
  ],
  "notes": [
   "12-25 Sajib: take this brief as a project.",
