@@ -1025,7 +1025,7 @@ def main():
             motion_strip(8, spec["width"], spec["height"])
             import sound_gate  # the preview reports what would stop the full render
             gate = sound_gate.run(sys.modules[__name__], cues, total, clips, choice, spec, OUT / "gate")
-            scan_lines.insert(0, sound_gate.line(gate["fails"]))
+            scan_lines.insert(0, sound_gate.line(gate["fails"], gate["warns"]))
         else:
             browser.close()  # each worker opens its own browser
             frames = round(total * fps)
@@ -1033,8 +1033,8 @@ def main():
             import sound_gate  # all audio before any frame: a problem stops here, not after the long render
             gate = sound_gate.run(sys.modules[__name__], cues, total, clips, choice, spec, OUT)
             if gate["fails"]:
-                sys.exit(sound_gate.line(gate["fails"]))
-            print(sound_gate.line([]), flush=True)
+                sys.exit(sound_gate.line(gate["fails"], gate["warns"]))
+            print(sound_gate.line([], gate["warns"]), flush=True)
             render_frames(html, libs, assets, allowed, spec, frames, fps, duration, silent, draft)
 
     report = [f"duration={total:.2f}s"]
@@ -1055,7 +1055,8 @@ def main():
     music, bed, music_note, effects = (gate[k] for k in ("music", "bed", "music_note", "effects"))
     level_note = mux(silent, OUT / "video.mp4", total, clips, music, spec["music_volume"], effects,
                      bed=bed, **sfx_mix_options(cues, clips))
-    note = "\n".join(x for x in (level_note, music_note, recorded_note()) if x)
+    note = "\n".join(x for x in (level_note, music_note, recorded_note(),
+                                 sound_gate.line([], gate["warns"]) if gate["warns"] else "") if x)
     if note:
         with open(OUT / "report.txt", "a", encoding="utf-8") as handle:
             handle.write("\n" + note)

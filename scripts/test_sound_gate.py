@@ -19,4 +19,20 @@ assert len(bad) == 4 and "unknown sound 'nope'" in bad[0] and "outside" in bad[1
 sound_assets.NOTES["rec_impact_small"] = "fallback: HTTP Error 503"
 assert "recording missing" in g.problems([{"at": 1, "name": "rec_impact_small"}], 5, effect)[0]
 assert g.line([]) == "sound gate: PASS" and g.line(bad).startswith("sound gate: FAIL")
+# isolated timing: a struck sound that cannot reach its moment fails; a fade that moves the onset too
+hit = np.zeros(4410)
+hit[0:441] = 1.0
+
+
+def one(name):
+    return hit
+
+
+assert g.quality([{"at": 1.0, "peak_at": 1.0, "name": "rec_tick_soft"}], one)[0] == []
+lost = g.quality([{"at": 0.0, "peak_at": -0.5, "name": "rec_tick_soft"}], one)[0]
+assert lost and "+500 ms" in lost[0], lost
+# together: too many at once, two lead hits, one far louder than the rest
+many = [{"at": 1.0, "name": "click", "volume": 0.1, "duck": True} for _ in range(5)] + [{"at": 3.0, "name": "click", "volume": 1.0}]
+warns = " ".join(g.quality(many, one)[1])
+assert "at once" in warns and "two lead" in warns and "+20 dB" in warns, warns
 print("sound_gate: ok")

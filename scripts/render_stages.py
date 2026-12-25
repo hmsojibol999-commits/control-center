@@ -236,8 +236,8 @@ def stage_timeline():
     import sound_gate  # before the frame runners start
     gate = sound_gate.run(rh, cues, total, clips, choice, spec, OUT / "gate")
     if gate["fails"]:
-        sys.exit(sound_gate.line(gate["fails"]))
-    print(sound_gate.line([]), flush=True)
+        sys.exit(sound_gate.line(gate["fails"], gate["warns"]))
+    print(sound_gate.line([], gate["warns"]), flush=True)
     set_output("frame_shards", json.dumps(list(range(shards))))
 
 
@@ -299,7 +299,9 @@ def stage_final():
     level_note = rh.mux(silent, OUT / "video.mp4", total, clips, music, spec["music_volume"], effects,
            bed=bed, **rh.sfx_mix_options(tl["cues"], clips))
     print(f"Done: out/video.mp4 ({total:.2f}s)", flush=True)
-    note = "\n".join(x for x in (level_note, music_note, rh.recorded_note()) if x)
+    warns = sound_gate.quality(tl["cues"], rh.effect)[1]
+    note = "\n".join(x for x in (level_note, music_note, rh.recorded_note(),
+                                 sound_gate.line([], warns) if warns else "") if x)
     if note:
         print(note, flush=True)
     report = "\n".join(tl["report"] + ([note] if note else []))[:3000]  # early: release notes are cut short
