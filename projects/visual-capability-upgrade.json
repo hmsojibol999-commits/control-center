@@ -4,7 +4,7 @@
  "goal": "Make control-center's visual engine able to produce a much wider range of original videos, without templates and without reducing Claude's creative freedom. Sajib's full English brief given 2026-12-25; on his word it is a project.",
  "status": "active",
  "created": "2026-12-25T10:25:09.788Z",
- "updated": "2026-12-25T12:04:09.142Z",
+ "updated": "2026-12-25T12:04:55.908Z",
  "tasks": [
   {
    "id": 1,
@@ -102,7 +102,6 @@
  "next": "Nature + explainer preview scenes (engine_ref dev, window.CHECKS where action); then final report (T7); ask before ship; new-chat proof. Test B final MP4 not verified.",
  "last_sha": "3a1f2f9b6b8cbe7c1865b3c9227bf501ec804af3",
  "log": [
-  "12-25T10:37 auto: render_html job 050254dcfbbb449e9e4089967b1f8deb (preview)",
   "12-25T10:41 auto: render_html job b17b36082bfc449e9bd9d6d0ceb50476",
   "12-25T10:42 auto: commit 199b8d6 to dev: visual T6: capability test B (mixed media: archive photo, footage, kinetic type,",
   "12-25T10:46 auto: run_command b17c1ced: curl -s -A 'docuvideo/1.0' 'https://commons.wikimedia.org/w/api.php?action=query&format=json&generat",
@@ -141,7 +140,8 @@
   "12-25T11:56 3a1f2f9: 4 docs updated on dev, typecheck/build/test PASS. T7 left: final report.",
   "12-25T11:56 auto: render_html job b9926f5c9596462c9feb972ca715ed7c (preview)",
   "12-25T11:58 auto: render_html job 2a0751aeeb4a466283ea67831b0d3b7d (preview)",
-  "12-25T12:04 auto: commit 36a2cf9 to dev: fix visual gate: injected importmap made every 2D page count as 3D and fail"
+  "12-25T12:04 auto: commit 36a2cf9 to dev: fix visual gate: injected importmap made every 2D page count as 3D and fail",
+  "12-25T12:04 auto: run_command 7073d59e: cd scripts && python3 test_visual_gate.py"
  ],
  "notes": [
   "12-25 brief = project; work only on dev; no ship/main without his clear yes.",
