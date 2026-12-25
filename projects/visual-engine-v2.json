@@ -1,0 +1,70 @@
+{
+ "slug": "visual-engine-v2",
+ "name": "visual-engine-v2",
+ "goal": "Push the current Three.js engine to its limit: automated Visual QA, procedural 3D modeling, advanced animation, so Claude can invent new visual solutions, not only copy references. No Babylon or other renderer.",
+ "status": "planning",
+ "created": "2026-12-25T18:25:47.959Z",
+ "updated": "2026-12-25T18:25:47.959Z",
+ "tasks": [
+  {
+   "id": 1,
+   "title": "A1 visual_qa.py pure frame metrics + unit test",
+   "status": "todo"
+  },
+  {
+   "id": 2,
+   "title": "A2 text contrast/overlap checks; wire into preview report (warnings only)",
+   "status": "todo"
+  },
+  {
+   "id": 3,
+   "title": "A3 baseline on real pages; set thresholds; block clear faults with override",
+   "status": "todo"
+  },
+  {
+   "id": 4,
+   "title": "A4 aesthetic review rubric in skill best-video",
+   "status": "todo"
+  },
+  {
+   "id": 5,
+   "title": "B1 procedural modeling helpers + browser test",
+   "status": "todo"
+  },
+  {
+   "id": 6,
+   "title": "C1 animation helpers (timeline, path, IK, linkage) + browser test",
+   "status": "todo"
+  },
+  {
+   "id": 7,
+   "title": "D1 five no-reference briefs, fresh chat (includes old T12/Q5)",
+   "status": "todo"
+  },
+  {
+   "id": 8,
+   "title": "E1 check/deliver pending heart video job f1befbf9",
+   "status": "todo"
+  },
+  {
+   "id": 9,
+   "title": "E2 get audit points 2-4 from Sajib and add them",
+   "status": "todo"
+  },
+  {
+   "id": 10,
+   "title": "F1 docs, check, ask Sajib before ship",
+   "status": "todo"
+  }
+ ],
+ "decisions": [],
+ "next": "Agree the plan with the user, then checkpoint status active",
+ "last_sha": "8eeb0bbff1bbb1fd2cf4870fecf8af683ce4f633",
+ "log": [],
+ "notes": [
+  "12-26 Sajib: gather all remaining work and reports into one project and start.",
+  "Audit points 2-4 not received yet.",
+  "WAITING.md projects are listed as backlog only; not started."
+ ],
+ "plan": "SOURCES: GPT report 12-26 (no new renderer; procedural modeling + advanced animation + auto visual QA). Audit report point 1 (gate runs only developer CHECKS; looks not judged). Audit points 2-4 NOT received yet. Open items of visual-capability-upgrade (T12 fresh-chat proof, Q5).\n\nRULES: dev only; no merge/ship without Sajib's yes; no paid/GPU/large model; no templates; seek(t) purity; audio engine untouched; old pages unchanged.\n\nORDER:\nA. Visual QA first (needed to measure the rest). scripts/visual_qa.py: runs on every preview without CHECKS: dark/blown/flat/near-empty frames, text contrast from pixels, text overlap. Report-only first; measure baseline on real pages; only then block clear faults in the final render, with a written override reason. Aesthetic review rubric by the agent (composition, lighting, colour, hierarchy); it is self-review, not independent proof.\nB. Procedural modeling (lib/fx-model): sweep along curve, array/scatter, noise deform, CSG (only if possible without a new package, else decide), bevelled parts.\nC. Animation (lib/fx-rig): timeline, path follow, IK, gear/linkage motion, secondary motion (pure per t).\nD. Proof: 5 briefs without reference (product ad, cinematic 3D, science, architecture, abstract motion) from a fresh chat; Sajib judges frames. Fix engine, not one video.\n\nLATER BACKLOG (WAITING.md, not started here): Kaggle GPU, upload/web testing, voice research, engine-final leftovers. Heart video: final job f1befbf96047421dad53f5809b5e230e still to check and deliver."
+}
