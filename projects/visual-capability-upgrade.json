@@ -4,7 +4,7 @@
  "goal": "Make control-center's visual engine able to produce a much wider range of original videos, without templates and without reducing Claude's creative freedom. Sajib's full English brief given 2026-12-25; on his word it is a project.",
  "status": "active",
  "created": "2026-12-25T10:25:09.788Z",
- "updated": "2026-12-25T15:08:13.375Z",
+ "updated": "2026-12-25T15:08:20.188Z",
  "tasks": [
   {
    "id": 1,
@@ -104,7 +104,6 @@
  "next": "T12: fresh chat, one-line base idea, scenes of several types pass without reminders; review frames. Fix engine/skill for any fault, not the one video. First: Sajib refreshes connector.",
  "last_sha": "e2f86475c8e6b807c12069d627a1c1ff090c6bd5",
  "log": [
-  "12-25T11:50 KayKit walk+reach PASSED (5856d0ee876f4af3b6178a3248fc1db1, viewed). add6803: scripts/fx-surface.js + skill line; check PASS; browser proof pending.",
   "12-25T11:53 fx-surface wood preview 3e2bc697 viewed: texture loads OK (one material, 640x360). Next: view test B 8b7674fb.",
   "12-25T11:53 Test B preview 8b7674fb viewed OK: photo, text, 3D count, footage, transitions; 7 safe-area warnings. No final MP4 viewed.",
   "12-25T11:55 auto: commit 3a1f2f9 to dev: docs: 3D modules, READY, footage, FX.act, FX.surface (libs doc, CAPABILITIES, LI",
@@ -143,7 +142,8 @@
   "12-25T14:37 auto: commit dc629bb to dev: video heart: vessels stop at chambers, valve rings, heart higher, captions insid",
   "12-25T14:37 auto: render_html job 0c98d6546cba4afeb37869d11b31493d (preview)",
   "12-25T14:46 auto: render_html job ab03f46b175345379148195fd7e928ac (preview)",
-  "12-25T15:08 auto: commit 0da8028 to dev: video heart: English labels and cues, wider camera, valve timing, window.CHECKS"
+  "12-25T15:08 auto: commit 0da8028 to dev: video heart: English labels and cues, wider camera, valve timing, window.CHECKS",
+  "12-25T15:08 auto: render_html job 35e81cd9fb36470290e9cb970e98ff45 (preview)"
  ],
  "notes": [
   "12-25 brief = project; work only on dev; no ship/main without his clear yes.",
