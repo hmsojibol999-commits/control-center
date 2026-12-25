@@ -4,7 +4,7 @@
  "goal": "Make every video's sound right from the engine itself: stable level, balanced sounds, correct timing with visuals, and checks that stop a bad video before the full render. Sajib approved start on 12-25.",
  "status": "active",
  "created": "2026-12-25T05:46:31.130Z",
- "updated": "2026-12-25T06:55:25.356Z",
+ "updated": "2026-12-25T06:55:29.148Z",
  "tasks": [
   {
    "id": 1,
@@ -68,7 +68,6 @@
  "next": "T7: audio-only replace without re-rendering frames. READ: repo_search final|silent|mux in scripts/render_html.py, render_stages.py, render workflow. DO: find where silent video is kept; reuse it for a new mux. TRAP: don't redo existing staged render. TEST: unit + docker.",
  "last_sha": "fd0f18101c445ab079d26626721584745739f23f",
  "log": [
-  "12-25T05:48 auto: run_command db9d8940: list=$(grep -oE \"for t in [a-z_ ]+; do\" .github/workflows/ci.yml | sed 's/for t in //;s/; do//')",
   "12-25T05:51 auto: run_command f86f0ce4: set -e",
   "12-25T05:52 T1 verified in render image (job f86f0ce4): gain spread 0.0 dB at 6 points, preset wiring ok",
   "12-25T05:52 auto: run_command a3242e0f: set -e",
@@ -107,7 +106,8 @@
   "12-25T06:53 auto: run_command 11c828b6: git log -1 --format=%h; docker run --rm -v \"$PWD\":/w -w /w --entrypoint sh ghcr.io/hmsojibol999-comm",
   "12-25T06:54 auto: commit e0b2ec5 to dev: sound T7: test writes chunks inside its temp folder",
   "12-25T06:54 auto: run_command 78dc69a5: git log -1 --format=%h; docker run --rm -v \"$PWD\":/w -w /w --entrypoint sh ghcr.io/hmsojibol999-comm",
-  "12-25T06:55 auto: commit 682138c to dev: sound T7: test guards its main for the frame worker processes"
+  "12-25T06:55 auto: commit 682138c to dev: sound T7: test guards its main for the frame worker processes",
+  "12-25T06:55 auto: run_command 3450dd23: git log -1 --format=%h; docker run --rm -v \"$PWD\":/w -w /w --entrypoint sh ghcr.io/hmsojibol999-comm"
  ],
  "notes": [
   "12-25 Sajib: final sound test disappointed him; fix the ENGINE, he will make all kinds of videos with it.",
