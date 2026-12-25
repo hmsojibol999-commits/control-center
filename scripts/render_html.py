@@ -19,6 +19,9 @@ import zlib
 import numpy as np
 from playwright.sync_api import sync_playwright
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import page_ready  # noqa: E402
+
 ORIGIN = "http://render.local/"
 OUT = pathlib.Path("out")
 SR = 44100
