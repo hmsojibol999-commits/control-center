@@ -17,6 +17,7 @@
 - main is locked: work on dev only.
 
 ## Render and voice
+- FX.clip: h264 'seeked' can fire before the new frame is drawable (stale frame now and then); keep the frame-callback wait. Run scripts/test_visual_inputs.py in the render image after touching it (12-25).
 - Render-touching code (new env flags) stays OFF until a live render proves it. REPORT_V2 and MEDIA_CHECK are set to 1 in render-html-sharded.yml (proved 2026-12-17); MIX_V2 stays OFF. Preview/single-runner render-html.yml does not set them.
 - The runner is fresh for every run_command: render + checks + frame sheet in ONE command, mount -v "$CLAUDE_OUT":/o; save REPO=$PWD before any cd.
 - 9:16 pages: pass width 1080 and height 1920; the page needs DURATION and seek (else false OFF SCREEN findings).

@@ -189,9 +189,9 @@ Live render on dev (2026-12-17, job 853164cc53ad41f2bf5f12fb749863dc, commit b46
 - `find_asset`: icon, photo, texture, model and hdri each returned 3 results with licence (2026-12-18). Not tested: that these URLs load inside a render. `footage_query` (make_video) not tested.
 - `make_video` footage test (job e5bb4ca8, 2 scenes, 9:16, minimal-light, 7.19 s, spec needs an id per scene): footage for 'mountain lake' and 'city street night' matched the words in the frames I looked at (a mountain lake, a lit city street at night); captions followed the words. Gap of 1.89 s of silence between the scenes. 2 scenes only: quality over many scenes or odd topics not tested. credits.txt is produced.
 - Sound: about 200 sfx names and 7 mood musics, all code-made (see list_toolbox topic sounds). No recorded music or sfx library.
-- `timeline.json` (T2, 6776465 on dev, verified job 9646ee46): a release asset next to video.mp4: https://github.com/hmsojibol999-commits/control-center/releases/download/docuvideo-<job_id>/timeline.json. Then `manifest_check.py video_manifest.json timeline.json` reads word times (words, cues). Needs engine_ref dev until shipped to main. `--lines report.txt` stays the fallback (voice and total only).
+- `timeline.json` (T2, 6776465 on dev, verified job 9646ee46): a release asset next to video.mp4: https://github.com/hmsojibol999-commits/control-center/releases/download/docuvideo-<job_id>/timeline.json. Then `manifest_check.py video_manifest.json timeline.json` reads word times (words, cues). On main (no engine_ref needed). `--lines report.txt` stays the fallback (voice and total only).
 
-### A20. Visual inputs (project visual-capability-upgrade, 2026-12-25, dev only, not on main)
+### A20. Visual inputs (project visual-capability-upgrade, 2026-12-25; shipped to main 29d3a40; live render from main not verified)
 
 - `window.READY`, three.js ES modules + addons, `FX.clip` footage: `scripts/test_visual_inputs.py` 14/14 PASS.
 - `FX.act.face/reach`: browser run holds the target when in reach, the CHECKS gate caught an out-of-reach case; KayKit walk+reach preview viewed (job 5856d0ee876f4af3b6178a3248fc1db1).

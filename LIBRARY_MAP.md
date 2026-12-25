@@ -10,7 +10,7 @@ Fit rules (from `GOAL.md`): free license, works offline in the render page, driv
 
 GSAP 3 (core), the `FX` helpers (motion, text, camera, look, charts, particles), the mini 3D engine `FX.d3`, about 40 built-in icons, 150+ synthesized sounds, Edge TTS (bn-BD voices), Chatterbox (English), `find_asset` (icons, CC0 photos, models, textures, hdri), `make_image`, installed fonts (only one Bangla font: Noto Sans Bengali).
 Known gap stated in `list_toolbox`: realistic video clips are not available.
-Added 2026-12-25 (dev only): three.js ES modules with official addons, `FX.clip` (footage you supply), `FX.act`, `FX.surface`.
+Added 2026-12-25: three.js ES modules with official addons, `FX.clip` (footage you supply), `FX.act`, `FX.surface`.
 
 ## B. Candidates by category
 

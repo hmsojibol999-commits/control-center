@@ -102,14 +102,14 @@ Read `CAPABILITIES.md` first. Section A lists only what a real test proved, so d
 - Flow: a gap or idea becomes one line in `GAPS.md` -> check the Fit rules and verify the library in `LIBRARY_MAP.md` -> the user picks a batch -> add an `FX.<name>` wrapper (lazy-loaded from the libs manifest), one doc line in `LIBS_DOC` (read with `list_toolbox({topic:'libs'})`), one test in `scripts/test_toolbox_libs.py`, a real render preview, then checkpoint.
 - Batch 1 (Lottie, GSAP SplitText/DrawSVG, gl-transitions) is the working example: `examples/libs-test.html`.
 
-## Visual inputs (project visual-capability-upgrade, dev only)
+## Visual inputs (project visual-capability-upgrade, shipped dev->main 29d3a40)
 
 - Loader shared by all renderers: `scripts/page_ready.py` (READY, three importmap). Page helpers: `scripts/fx-clip.js`, `fx-act.js`, `fx-surface.js`.
 - Tests: `scripts/test_visual_inputs.py`; example pages `examples/visual-3d-test.html`, `examples/visual-mixed-test.html`. Proof: CAPABILITIES A20.
 
 ### Final report, engine part (2026-12-25)
 
-- Start dev SHA 2c2bd4d; last code SHA 36a2cf9. Work on dev only; nothing shipped in this project so far.
+- Start dev SHA 2c2bd4d; last code SHA 36a2cf9. Work on dev; shipped later the same day on the owner's yes (29d3a40).
 - Had: seek(t) HTML renderer, FX helpers, core three.js. Added: READY, three modules + addons, FX.clip, FX.act, FX.surface, visual gate (window.CHECKS). Fixed: 2D pages failed the gate (36a2cf9).
 - Not added: Babylon/HyperFrames (duplicate what exists); Blender stays optional. No new npm package.
 - Tests: test_visual_inputs 14/14, test_visual_gate PASS, typecheck/build/test PASS.

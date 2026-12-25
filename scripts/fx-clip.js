@@ -38,7 +38,12 @@ clip.width/height/duration/video are set after ready. FX.clip.time(t, o, duratio
 
     const seekTo = (s) => new Promise((ok, no) => {
       if (Math.abs(video.currentTime - s) < 1e-4 && !video.seeking) return ok();
-      video.onseeked = () => ok();
+      /* 'seeked' can fire before the new picture is in the element (seen with h264): wait for the presented frame too.
+         The timeout covers a seek that presents no new frame. */
+      let left = video.requestVideoFrameCallback ? 2 : 1, timer = 0;
+      const done = () => { if (--left === 0) { clearTimeout(timer); ok(); } };
+      if (left === 2) video.requestVideoFrameCallback(done);
+      video.onseeked = () => { done(); if (left > 0) timer = setTimeout(ok, 500); };
       video.onerror = () => no(new Error('FX.clip: seek failed in ' + url));
       video.currentTime = s;
     });

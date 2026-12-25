@@ -172,7 +172,7 @@ const RAW: Record<string, string[]> = {
     "Transition mapping and optional storyboard_validate.py: full text.",
   ],
   "make-video": [
-    "MAKE-VIDEO. Script in, video out. STEP 0, always and without asking: read skill:best-video:full and the skills it names; the user never names them. Stages in order, no questions, one line per stage: [1/8 understand] done: ...",
+    "MAKE-VIDEO. Script or base idea in, video out (no script: write it). STEP 0, always and without asking: read skill:best-video:full and the skills it names; the user never names them. Stages in order, no questions, one line per stage: [1/8 understand] done: ...",
     "1 UNDERSTAND (language, type, mood, length) 2 PLAN (skill:director) 3 ASSETS with source, licence, fallback; mix HTML/FX, charts, icons and pictures per scene; no photoreal people or generated video 4 VOICE per-line emotion 5 BUILD one HTML, commit to dev at once 6 PREVIEW (width 1080 height 1920; read motion and layout scans) 7 RENDER draft first, final only when clean; 2-3 min or more: start once, give job_id, no polling 8 QC analyze_media with full 32-hex job_id and the script.",
     "RETRY: fix the cause, rerun that stage only; max 2 retries per stage, then stop and report what failed, what was tried, what is left. Never loop.",
     "FALLBACK: say it in one line, use nearest (1080x1920, 30 fps, edge voice). Never claim a result no tool measured. Checkpoint after stages 5 and 7.",
@@ -181,7 +181,7 @@ const RAW: Record<string, string[]> = {
   "best-video": [
     "BEST-VIDEO. The quality bar for any video from a script. Apply it without being asked.",
     "0 READ FIRST, no asking: skill:make-video:full, video-direction, director, script-direction, the genre skill, voice-direction, sound-direction, camera-shots, creative-craft (skip only what the video lacks). 1 EVERY scene: pick an HTML/FX graphic, chart, icon, picture or a mix, and write why. 2 Per 10 s: 2+ visual events, 1 layered detail, an FX.sfx on every motion. 3 No static hold over 2 s except a planned quiet beat.",
-    "4 Hook in 3 s, peak in the last third. 5 Before the preview, upgrade the 2 weakest scenes. 6 After the render: analyze_media with ear:basic, report numbers; the user's eye and ear decide. 7 Decide alone; ask only if the script is missing.",
+    "4 Hook in 3 s, peak in the last third. 5 Before the preview, upgrade the 2 weakest scenes. 6 After the render: analyze_media with ear:basic, report numbers; the user's eye and ear decide. 7 A base idea is enough: write the script yourself; ask only if there is no idea or script.",
     "Numbers are starting points, not verified. Full text: all rules above in detail.",
   ],
 };

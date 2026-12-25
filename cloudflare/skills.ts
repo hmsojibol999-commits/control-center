@@ -82,7 +82,7 @@ No templates: mix blocks. If an idea is not in the toolbox, custom HTML is alway
 6. Look: few colors per chapter, a clear color change between chapters, little text, thin data lines and labels as detail on top of big pictures.
 7. Sound: a continuous bed under everything; FX.sfx on transitions and reveals (rise before, hit on arrival, soft ticks for typing); swell at the big moments, drop before them. Keep true peak under -1 dB.
 8. Preview frames inside transitions too, not only shot middles. Fix weak ones before the final render.
-Limits: photoreal 3D (animals, cars, water) is not realistic here; keep the movement idea and use graphic, particle or simple 3D forms. Product or hard-surface 3D: lib/three.js + lib/fx-stage3d.js (engine_ref dev until shipped); choose lights and colours per project. Do not copy a reference shot for shot or use its brand.`,
+Limits: photoreal 3D (animals, cars, water) is not realistic here; keep the movement idea and use graphic, particle or simple 3D forms. Product or hard-surface 3D: lib/three.js + lib/fx-stage3d.js; choose lights and colours per project. Do not copy a reference shot for shot or use its brand.`,
   },
   "motion-styles": {
     when: "Choosing the look of a motion video: a wide pool of styles, how to pick a fresh one, and the professional finish bar.",
@@ -294,12 +294,12 @@ Not verified: a full script-to-video run with this list (task 19).`,
 5. BEFORE the preview, check each scene: is this the best I can do for this line? Upgrade the 2 weakest scenes and say what you changed.
 5b. EVERY video type, tests too: (a person or hand acting: use FX.act.face and FX.act.reach, lib/fx-act.js; surfaces that would look flat: FX.surface with CC0 maps, lib/fx-surface.js) declare window.CHECKS for each action (CHECK.touch, CHECK.facing) or layout rule; in the preview LOOK at the action frames and a close-up of each main object (contact, facing, things inside each other, detail, readable text). Fix and preview again. Never deliver a video whose frames you did not view.
 6. AFTER the render: analyze_media with the full job_id and ear:basic (ear:models if voice emotion matters). Report only what was measured; unsure stays unsure. The user's eye and ear decide quality.
-7. Do not ask the user for detail, style or permission: decide. Ask only if the script itself is missing.
+7. A base idea is enough: never ask about type, language, length or style; decide, keep what was said, state choices in one line, write the script if none. Ask only if there is no idea.
 Not verified: the numbers in 2, and that a fresh chat follows this without a reminder (task 5 of project script-to-best-video).`,
   },
   "make-video": {
     when: "One-command flow: plain script to finished video. Ordered stages, progress lines, QC, retry limit 2. Uses render_html only.",
-    body: `MAKE-VIDEO. User gives a script (and maybe a style). Run the stages in order, no questions, print one line per stage: [1/8 understand] done: ...
+    body: `MAKE-VIDEO. User gives a script or only a base idea (then write the script). Run the stages in order, no questions, print one line per stage: [1/8 understand] done: ...
 0. FIRST, before any stage and without asking the user: read skill:best-video:full and every skill it names. The user never has to name skills.
 1. UNDERSTAND: language (Bangla = edge voice), type, mood arc, length. Skills: director, script-direction.
 2. PLAN: storyboard rows (skill:director). Check the spec: python scripts/storyboard_validate.py file.json (optional).

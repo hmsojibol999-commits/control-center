@@ -2,14 +2,14 @@
 Use when: One-command flow: plain script to finished video. Ordered stages, progress lines, QC, retry limit 2. Uses render_html only.
 
 === DIGEST ===
-MAKE-VIDEO. Script in, video out. STEP 0, always and without asking: read skill:best-video:full and the skills it names; the user never names them. Stages in order, no questions, one line per stage: [1/8 understand] done: ...
+MAKE-VIDEO. Script or base idea in, video out (no script: write it). STEP 0, always and without asking: read skill:best-video:full and the skills it names; the user never names them. Stages in order, no questions, one line per stage: [1/8 understand] done: ...
 1 UNDERSTAND (language, type, mood, length) 2 PLAN (skill:director) 3 ASSETS with source, licence, fallback; mix HTML/FX, charts, icons and pictures per scene; no photoreal people or generated video 4 VOICE per-line emotion 5 BUILD one HTML, commit to dev at once 6 PREVIEW (width 1080 height 1920; read motion and layout scans) 7 RENDER draft first, final only when clean; 2-3 min or more: start once, give job_id, no polling 8 QC analyze_media with full 32-hex job_id and the script.
 RETRY: fix the cause, rerun that stage only; max 2 retries per stage, then stop and report what failed, what was tried, what is left. Never loop.
 FALLBACK: say it in one line, use nearest (1080x1920, 30 fps, edge voice). Never claim a result no tool measured. Checkpoint after stages 5 and 7.
 Script paths (storyboard_validate, asset_manifest, design_check, script_check): full text.
 [DIGEST] Details, numbers and field names: list_toolbox topic "skill:make-video:full". Read it before building with this skill.
 === FULL ===
-MAKE-VIDEO. User gives a script (and maybe a style). Run the stages in order, no questions, print one line per stage: [1/8 understand] done: ...
+MAKE-VIDEO. User gives a script or only a base idea (then write the script). Run the stages in order, no questions, print one line per stage: [1/8 understand] done: ...
 0. FIRST, before any stage and without asking the user: read skill:best-video:full and every skill it names. The user never has to name skills.
 1. UNDERSTAND: language (Bangla = edge voice), type, mood arc, length. Skills: director, script-direction.
 2. PLAN: storyboard rows (skill:director). Check the spec: python scripts/storyboard_validate.py file.json (optional).

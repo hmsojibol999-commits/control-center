@@ -1216,5 +1216,16 @@
     else { a.style.clipPath = `inset(0 ${50 * k}% 0 0)`; b.style.clipPath = `inset(0 0 0 ${100 - 50 * k}%)`; }
   }
 
-  Object.assign(window.FX, { lineChart, pie: pieChart, donut: donutChart, parallax, snow, fire, smoke, flip, chroma, motionBlur, morph, quake, push, focus, vignette, grain, crt, grade, rays, flare, shatter, explosion, rain, lightning, ripple, maskReveal, barRace, progressRing, lowerThird, kinetic, splitScreen, d3: { draw: draw3, orbit: orbit3, ring: ring3, shapes: Object.keys(GEO) } });
+  // Largest font size (px) at which el's text fits a w x h box. Call once at load, after fonts: window.READY = document.fonts.ready.then(() => FX.fitText(el, { w, h })).
+  function fitText(el, o = {}) {
+    const { w = el.parentElement.clientWidth, h = el.parentElement.clientHeight, min = 16, max = 300 } = o;
+    el.style.width = w + "px";
+    const fits = (size) => { el.style.fontSize = size + "px"; return el.scrollWidth <= w && el.offsetHeight <= h; };
+    let lo = min, hi = max;
+    while (lo < hi) { const mid = Math.ceil((lo + hi) / 2); if (fits(mid)) lo = mid; else hi = mid - 1; }
+    const ok = fits(lo);
+    return { size: lo, fits: ok };
+  }
+
+  Object.assign(window.FX, { fitText, lineChart, pie: pieChart, donut: donutChart, parallax, snow, fire, smoke, flip, chroma, motionBlur, morph, quake, push, focus, vignette, grain, crt, grade, rays, flare, shatter, explosion, rain, lightning, ripple, maskReveal, barRace, progressRing, lowerThird, kinetic, splitScreen, d3: { draw: draw3, orbit: orbit3, ring: ring3, shapes: Object.keys(GEO) } });
 })();
