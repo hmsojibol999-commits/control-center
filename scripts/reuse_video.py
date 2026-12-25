@@ -1,0 +1,74 @@
+"""Audio-only replace: keep the picture of an earlier render and mix new sound onto it (no frame rendering).
+
+The old picture is used only if size, fps and length match and sample frames of the current page look the same.
+"""
+import io
+import subprocess
+import urllib.request
+
+import numpy as np
+from PIL import Image
+
+MAX_VIDEO = 1024 * 1024 * 1024
+BLOCK = 16
+# Worst 16x16 block, mean grey difference. Encoding noise stays far below; a changed word or shape goes above.
+MAX_BLOCK_DIFF = 24.0
+
+
+def fetch(url, path, opener):
+    if not url.startswith("https://"):
+        raise ValueError("reuse_video must be an https URL")
+    request = urllib.request.Request(url, headers={"User-Agent": "docuvideo"})
+    with opener.open(request, timeout=120) as response, open(path, "wb") as out:
+        size = 0
+        while chunk := response.read(1 << 20):
+            size += len(chunk)
+            if size > MAX_VIDEO:
+                raise ValueError("the earlier video is larger than 1 GB")
+            out.write(chunk)
+
+
+def probe(path):
+    """(width, height, fps, seconds) of the first video stream."""
+    text = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+                           "stream=width,height,r_frame_rate,duration", "-of", "default=nw=1", str(path)],
+                          capture_output=True, text=True, check=True).stdout
+    info = dict(line.split("=", 1) for line in text.split())
+    top, bottom = info["r_frame_rate"].split("/")
+    return int(info["width"]), int(info["height"]), float(top) / float(bottom), float(info["duration"])
+
+
+def grey(data):
+    return np.asarray(Image.open(io.BytesIO(data)).convert("L"), dtype=float)
+
+
+def old_frame(path, at):
+    return subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{at:.4f}", "-i", str(path), "-frames:v", "1",
+                           "-f", "image2pipe", "-c:v", "png", "-"], capture_output=True, check=True).stdout
+
+
+def block_diff(a, b):
+    h, w = (a.shape[0] // BLOCK) * BLOCK, (a.shape[1] // BLOCK) * BLOCK
+    d = np.abs(a[:h, :w] - b[:h, :w]).reshape(h // BLOCK, BLOCK, w // BLOCK, BLOCK)
+    return float(d.mean(axis=(1, 3)).max())
+
+
+def prepare(old, silent, width, height, fps, total, frame, samples=12):
+    """Check `old` against the current page and write its picture, without sound, to `silent`.
+
+    frame(t) returns an image of the page at time t in video size. Returns a report line; raises ValueError.
+    """
+    w, h, rate, seconds = probe(old)
+    if (w, h) != (width, height) or abs(rate - fps) > 0.01 or abs(seconds - total) > 1.5 / fps:
+        raise ValueError(f"earlier video is {w}x{h} {rate:g}fps {seconds:.2f}s, this spec is "
+                         f"{width}x{height} {fps}fps {total:.2f}s: a full render is needed")
+    worst = 0.0
+    for i in range(samples):
+        at = int(total * fps * (i + 0.5) / samples) / fps  # exactly on a frame
+        diff = block_diff(grey(frame(at)), grey(old_frame(old, at)))
+        if diff > MAX_BLOCK_DIFF:
+            raise ValueError(f"picture differs at {at:.2f}s (block difference {diff:.0f}): a full render is needed")
+        worst = max(worst, diff)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(old), "-map", "0:v", "-c", "copy",
+                    str(silent)], check=True)
+    return f"audio-only replace: picture reused, {samples} frames checked (worst block difference {worst:.1f})"

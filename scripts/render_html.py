@@ -960,6 +960,7 @@ def main():
     fps = min(spec["fps"], 30) if draft else spec["fps"]
     preview = bool(spec.get("preview"))
     silent = OUT / "silent.mp4"
+    reused = ""  # report line when the picture of an earlier render is kept
     errors = []
     with sync_playwright() as p:
         # The dead proxy blocks any network traffic that request routing does not catch.
@@ -1029,15 +1030,26 @@ def main():
             gate = sound_gate.run(sys.modules[__name__], cues, total, clips, choice, spec, OUT / "gate")
             scan_lines.insert(0, sound_gate.line(gate["fails"], gate["warns"]))
         else:
-            browser.close()  # each worker opens its own browser
             frames = round(total * fps)
             total = frames / fps
+            if spec.get("reuse_video"):  # audio-only replace: check the picture while the page is open
+                import reuse_video
+                try:
+                    opener = urllib.request.build_opener(HttpsOnlyRedirect)
+                    reuse_video.fetch(spec["reuse_video"], OUT / "old.mp4", opener)
+                    reused = reuse_video.prepare(OUT / "old.mp4", silent, spec["width"], spec["height"], fps, total,
+                                                 frame)
+                except (ValueError, OSError, subprocess.CalledProcessError) as error:
+                    sys.exit(f"audio-only replace: {error}")
+                print(reused, flush=True)
+            browser.close()  # each worker opens its own browser
             import sound_gate  # all audio before any frame: a problem stops here, not after the long render
             gate = sound_gate.run(sys.modules[__name__], cues, total, clips, choice, spec, OUT)
             if gate["fails"]:
                 sys.exit(sound_gate.line(gate["fails"], gate["warns"]))
             print(sound_gate.line([], gate["warns"]), flush=True)
-            render_frames(html, libs, assets, allowed, spec, frames, fps, duration, silent, draft)
+            if not reused:
+                render_frames(html, libs, assets, allowed, spec, frames, fps, duration, silent, draft)
 
     report = [f"duration={total:.2f}s"]
     report.append(f"output: {spec['width']}x{spec['height']} at {fps} fps"
@@ -1047,7 +1059,7 @@ def main():
         report.append("frames at: " + ", ".join(f"{t:.2f}" for t in times))
         report.append(f"motion strip: 8 frames from {motion_at:.2f}s, every 0.2s (default = biggest change found by the scan; set motion_at to inspect another moment)")
         report += scan_lines
-    report += CUT_NOTES
+    report += CUT_NOTES + ([reused] if reused else [])
     report += [f"page error: {e}" for e in errors[:5]] + [f"blocked: {u}" for u in blocked[:5]]
     (OUT / "report.txt").write_text("\n".join(report)[:3000], encoding="utf-8")
     print("\n".join(report))

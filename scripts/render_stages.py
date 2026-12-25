@@ -70,6 +70,8 @@ def stage_plan():
     spec = load()
     if spec.get("preview"):
         sys.exit("Preview runs use render-html.yml, not the sharded workflow")
+    if spec.get("reuse_video"):
+        sys.exit("Audio-only replace uses render-html.yml, not the sharded workflow")
     import voice_chatterbox as cb
     lines = spec["voiceover"]
     weights = [len(cb.split_sentences(l["text"])) if is_chatterbox(spec, l) else 0.3 for l in lines]
