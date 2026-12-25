@@ -4,7 +4,7 @@
  "goal": "Make control-center's visual engine able to produce a much wider range of original videos, without templates and without reducing Claude's creative freedom. Sajib's full English brief given 2026-12-25; on his word it is a project.",
  "status": "active",
  "created": "2026-12-25T10:25:09.788Z",
- "updated": "2026-12-25T11:05:07.359Z",
+ "updated": "2026-12-25T11:06:37.086Z",
  "tasks": [
   {
    "id": 1,
@@ -40,14 +40,40 @@
    "id": 7,
    "title": "T7 docs (libs doc, CAPABILITIES, LIBRARY_MAP, HANDOFF) + final report",
    "status": "todo"
+  },
+  {
+   "id": 8,
+   "title": "T8 visual review gate, ALL video types: render_html preview gives dense frames at action moments + checklist; agent rule: no delivery before review",
+   "status": "todo"
+  },
+  {
+   "id": 9,
+   "title": "T9 engine checks: page declares window.CHECKS (contact, facing, overlap, text in frame/overlap, static hold); fail blocks final render",
+   "status": "todo"
+  },
+  {
+   "id": 10,
+   "title": "T10 helpers without templates: face target, hand hold/attach, animated CC0 human loader, textures; 2D text fit/layout",
+   "status": "todo"
+  },
+  {
+   "id": 11,
+   "title": "T11 one-command agent rule: user gives a base idea only; agent decides script/style/voice, self-checks, fixes, delivers",
+   "status": "todo"
+  },
+  {
+   "id": 12,
+   "title": "T12 acceptance: scenes of several types (character action, machine, nature, explainer, kinetic text, photo/footage) pass from a fresh chat without reminders",
+   "status": "todo"
   }
  ],
  "decisions": [
   "Start without a second OK: the brief orders implementation and Sajib said the running work is fine.",
   "T4 dropped: s.key.shadow.camera and s.camera are already exposed by FX.stage3d, so pages can already set shadow area/far. T5 goes ahead (probe proved blob video is pure).",
-  "GL flags suspicion was wrong (webgl2 works without them): reverted. No new npm package needed."
+  "GL flags suspicion was wrong (webgl2 works without them): reverted. No new npm package needed.",
+  "Sajib said start (12-25): scope is every video type, not only 3D. Why: faults seen are from no visual verification, which affects all types."
  ],
- "next": "T6: check preview job 8b7674fb65c94f4f9cae70079b6d1d7c (examples/visual-mixed-test.html, ref+engine_ref dev); if frames OK render full draft with same assets; then T7 docs + final report.",
+ "next": "T8: read scripts/render_html.py preview path (ref dev), add dense frames at page-declared moments; then T9. T6 test B preview job 8b7674fb65c94f4f9cae70079b6d1d7c still to check.",
  "last_sha": "199b8d6811a4583ca45896bf854a51977d8c2280",
  "log": [
   "12-25T10:25 auto: run_command 3c00d1b8: set -e",
@@ -75,12 +101,12 @@
   "12-25T10:53 auto: run_command 726c638a: ls examples | grep -i visual; for f in examples/visual-*.html; do case \"$f\" in *mixed*) ;; *) echo \""
  ],
  "notes": [
-  "12-25 Sajib: take this brief as a project.",
-  "Brief says implement, not only suggest; he saw work start and said it is fine -> proceed.",
-  "Never touch main; no ship without his clear yes.",
-  "He wants honesty, say things only after verifying, focus on important things, mention what he may not have thought of.",
-  "12-25 Sajib: don't fix test A video; fix agent+engine so quality is high without being told. Proposed: visual review gate + contact/facing checks + character/detail helpers. Awaiting his yes. Test A faults: faces away from lever, low detail.",
-  "12-25 Sajib's goal: finish+verify engine with test renders during engine work (no needless re-renders); afterwards one command with a basic idea -> agent does everything, high quality, no reminders. Awaiting start yes."
+  "12-25 brief = project; work only on dev; no ship/main without his clear yes.",
+  "Honest: claim only what is verified; point out what he may miss.",
+  "Goal: engine complete and verified, then ONE command with a base idea -> agent does all, all video types, high quality without reminders.",
+  "Test renders only to verify engine work; preview frames first; no needless re-renders. Don't just fix one video: fix engine/agent rule.",
+  "Replaces old ask-details-first video rule: agent decides, follows what he does say (PROFILE edit is part of T11).",
+  "Test A faults: bot faces away from lever, hand never touches, low detail."
  ],
  "plan": "RULES from the brief: work only on dev, never merge/push main, no ship; one repo; no paid/GPU/large model; audio engine not touched; seek(t) purity; custom HTML/Three.js stays free; reference videos (3D contraption scene; editorial mixed-media) are capability references, never templates; delete nothing; old Video Engine repo stays. Final report: start+final dev SHA, had/improved/added, rejected tools + why, tests, real renders, limits, files, future work, main untouched; update HANDOFF.md.\n\nSTART dev SHA: 2c2bd4d.\n\nAUDIT (read in code 2026-12-25): render_html.py + FX parts (stage3d, world, light, text3d, camera, time), libs.json, toolbox libs doc work already. Gaps: (a) lib/three.js is core-only UMD: no GLTFLoader/addons, so find_asset models and Blender .glb cannot be used offline; (b) renderer waits only for fonts, not for async loads (model/image/texture) -> frames can miss assets, differently per chunk; (c) FX.stage3d shadow area fixed +-6, far fixed: large environments lose shadows; (d) footage inside HTML pages: not verified either way.\n\nWHY/HOW: smallest changes that unlock the most. No new framework, no new npm package (three already ships examples/jsm). Babylon/HyperFrames duplicate what exists; Blender stays optional.\n\nTests: browser tests run with run_command (CI python job has no browser); new node tests go in package.json. Real renders through render_html engine_ref dev.",
  "report": "Done+tested: READY, three addons, fx-clip (test_visual_inputs 14/14); find_asset photo PD fix (not live until ship); test A preview through the real Actions pipeline OK (job 050254dc: Poly Haven glTF+textures+HDR, shadows, machine). Doing: test A video, test B, docs."
