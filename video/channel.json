@@ -68,6 +68,18 @@
    "better": "[\"richer detailed assets; check line durations before link\"]",
    "job_id": "280cb9a18d6045f18d05ccca808998a4",
    "improve": "countdown number was faint (white on light background); make it dark and readable"
+  },
+  {
+   "title": "Documentary: নদী দূষণ (river pollution, Bangla)",
+   "date": "2026-12-25",
+   "status": "making",
+   "items": [
+    {
+     "type": "word",
+     "value": "river pollution"
+    }
+   ],
+   "better": "All on-screen text dark-backed and high contrast (no faint text); detailed pictures with layered motion"
   }
  ],
  "used": [
