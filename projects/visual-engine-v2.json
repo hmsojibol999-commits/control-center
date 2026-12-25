@@ -4,7 +4,7 @@
  "goal": "Push the current Three.js engine to its limit: automated Visual QA, procedural 3D modeling, advanced animation, so Claude can invent new visual solutions, not only copy references. No Babylon or other renderer.",
  "status": "active",
  "created": "2026-12-25T18:25:47.959Z",
- "updated": "2026-12-25T18:33:21.550Z",
+ "updated": "2026-12-25T18:34:38.214Z",
  "tasks": [
   {
    "id": 1,
@@ -19,7 +19,7 @@
   {
    "id": 3,
    "title": "A3 baseline on real pages; set thresholds; block clear faults with override",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 4,
@@ -61,15 +61,16 @@
   "Sajib 12-26 'gather all, make project, start work' = yes. Visual QA first, report-only before any blocking (thresholds need a measured baseline).",
   "Sajib 12-26: Kaggle, GPU and voice research are dropped (bad). Remove them from this project's backlog."
  ],
- "next": "A3: run visual_qa.scan on real repo video pages (videos/, examples/) as baseline; see false alarms; then set thresholds and blocking with written override",
- "last_sha": "b26022fa6a0def1e7a108f52a05c4a3849224ad4",
+ "next": "A3: command_result 03cc431324b44e8bb7d3d0f3dc0694dd (baseline.jpg + lines); judge false alarms, then set thresholds and blocking with written override. Files: scripts/visual_qa.py",
+ "last_sha": "4cb54b529c4a964103b4ca13b23741170ebe6116",
  "log": [
   "12-25T18:26 auto: commit 5bf681e to dev: visual_qa A1: pure frame checks (dark, blown, flat, near-empty) + unit test; not",
   "12-25T18:26 auto: run_command 13af8ad1: set -e",
   "12-25T18:29 auto: commit b26022f to dev: visual_qa A2: pixel text contrast + text overlap, wired into preview report (war",
   "12-25T18:29 auto: run_command 5da50b8b: set -e",
   "12-25T18:31 auto: run_command dbf682d2: set -e",
-  "12-25T18:33 auto: run_command 03cc4313: set -e"
+  "12-25T18:33 auto: run_command 03cc4313: set -e",
+  "12-25T18:34 A3 baseline running: job 03cc431324b44e8bb7d3d0f3dc0694dd (script commit 4cb54b5)"
  ],
  "notes": [
   "12-26 Sajib: gather all remaining work and reports into one project and start.",
