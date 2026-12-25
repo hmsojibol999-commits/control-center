@@ -4,7 +4,7 @@
  "goal": "Make control-center's visual engine able to produce a much wider range of original videos, without templates and without reducing Claude's creative freedom. Sajib's full English brief given 2026-12-25; on his word it is a project.",
  "status": "active",
  "created": "2026-12-25T10:25:09.788Z",
- "updated": "2026-12-25T11:53:23.837Z",
+ "updated": "2026-12-25T11:53:43.699Z",
  "tasks": [
   {
    "id": 1,
@@ -99,10 +99,9 @@
   "Sajib said start (12-25): scope is every video type, not only 3D. Why: faults seen are from no visual verification, which affects all types.",
   "Sajib 12-25 said start: quality work covers ALL video types, inside this project (no new one). Replaces the 'ask video details first' rule: agent decides. Test A video is not to be patched."
  ],
- "next": "Check preview 3e2bc69777484252b89ca129817d3ed3 (FX.surface wood cube). Then test 2D/explainer/nature scenes, T6 test B preview 8b7674fb65c94f4f9cae70079b6d1d7c, docs T7, ask before ship, new-chat proof.",
+ "next": "T7 docs (libs doc, CAPABILITIES, LIBRARY_MAP, HANDOFF) on dev; then nature + explainer preview scenes; ask before ship; new-chat proof. Test B final MP4 not verified.",
  "last_sha": "add6803505a4e2be55aabc42cf43166c39e70c3f",
  "log": [
-  "12-25T10:33 auto: run_command 7cbbae4b: UA=\"docuvideo (github.com/hmsojibol999-commits/control-center)\"",
   "12-25T10:34 auto: run_command 1024f356: cat > /tmp/q.py <<'EOF'",
   "12-25T10:34 auto: run_command 2bc6968d: cat > /tmp/q.py <<'EOF'",
   "12-25T10:35 auto: commit 5949509 to dev: visual: find_asset photo fallback keeps public-domain files too (CC0-only filter",
@@ -141,7 +140,8 @@
   "12-25T11:48 auto: commit add6803 to dev: fx-surface: one-line CC0 textured materials, awaited by READY",
   "12-25T11:49 auto: render_html job 3e2bc69777484252b89ca129817d3ed3 (preview)",
   "12-25T11:50 KayKit walk+reach PASSED (5856d0ee876f4af3b6178a3248fc1db1, viewed). add6803: scripts/fx-surface.js + skill line; check PASS; browser proof pending.",
-  "12-25T11:53 fx-surface wood preview 3e2bc697 viewed: texture loads OK (one material, 640x360). Next: view test B 8b7674fb."
+  "12-25T11:53 fx-surface wood preview 3e2bc697 viewed: texture loads OK (one material, 640x360). Next: view test B 8b7674fb.",
+  "12-25T11:53 Test B preview 8b7674fb viewed OK: photo, text, 3D count, footage, transitions; 7 safe-area warnings. No final MP4 viewed."
  ],
  "notes": [
   "12-25 brief = project; work only on dev; no ship/main without his clear yes.",
