@@ -4,7 +4,7 @@
  "goal": "Make every video's sound right from the engine itself: stable level, balanced sounds, correct timing with visuals, and checks that stop a bad video before the full render. Sajib approved start on 12-25.",
  "status": "active",
  "created": "2026-12-25T05:46:31.130Z",
- "updated": "2026-12-25T06:34:48.051Z",
+ "updated": "2026-12-25T06:38:02.865Z",
  "tasks": [
   {
    "id": 1,
@@ -29,7 +29,7 @@
   {
    "id": 5,
    "title": "QA: isolated per-cue sync, onset, loudness balance, crowd rules for window.SFX",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 6,
@@ -66,7 +66,7 @@
   "Recorded effects leveled at runtime (not stored in catalog), loudest 100 ms: ui -24, foley -20, transition/music -18, impact -17, atmosphere -38; why: peak cap limits short clicks. recorded_music keeps load(). Taste values, not ear-checked."
  ],
  "next": "T5: QA per cue: isolated sync, onset, loudness balance, crowd rules for window.SFX; check peak-anchored offsets (whoosh_mid -32, swipe +21, cinema +82 ms). Add failures to sound_gate. Skills must tell agents: preview first, fix sound gate FAIL, then one render.",
- "last_sha": "cad4133c070fd0af8e7546f8bcccff949d5868cf",
+ "last_sha": "f5e691ae8c418c13c56c95b5c26bb1aac010dd02",
  "log": [
   "12-25T05:47 auto: commit 7533f16 to dev: sound T1: one constant final gain instead of single-pass loudnorm, with test",
   "12-25T05:47 auto: run_command 243a19b9: set -e",
@@ -92,7 +92,8 @@
   "12-25T06:32 auto: run_command 74223baf: set -e",
   "12-25T06:33 auto: run_command 963c4312: set -e",
   "12-25T06:34 auto: commit f5e691a to dev: sound T5: gate checks each cue alone (timing) and together (loudness, crowding)",
-  "12-25T06:34 auto: run_command 7949dfcb: set -e"
+  "12-25T06:34 auto: run_command 7949dfcb: set -e",
+  "12-25T06:38 T5 code committed f5e691a, verification job 7949dfcb25964c2d82291ca0a06ab54e running (gate test, sound-test page preview, peak offsets, CI list). Read it, then mark T5 done or fix."
  ],
  "notes": [
   "12-25 Sajib: final sound test disappointed him; fix the ENGINE, he will make all kinds of videos with it.",
