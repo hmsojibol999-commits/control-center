@@ -4,7 +4,7 @@
  "goal": "Make every video's sound right from the engine itself: stable level, balanced sounds, correct timing with visuals, and checks that stop a bad video before the full render. Sajib approved start on 12-25.",
  "status": "active",
  "created": "2026-12-25T05:46:31.130Z",
- "updated": "2026-12-25T07:10:08.134Z",
+ "updated": "2026-12-25T07:10:13.052Z",
  "tasks": [
   {
    "id": 1,
@@ -68,7 +68,6 @@
  "next": "T7 WIP: test_reuse_video fails at 0.07s (block 29). Suspect ffmpeg -ss rounding in reuse_video.old_frame picks next frame: measure, fix. Then tool option in cloudflare/htmlspec.ts + worker.ts.",
  "last_sha": "034e6dc0fa2708eefb4c60c511cbddafb6ffe071",
  "log": [
-  "12-25T05:59 auto: run_command 9bb78680: set -e",
   "12-25T06:16 auto: run_command d6cd4570: set -e",
   "12-25T06:28 auto: run_command 6ead9ee4: set -e",
   "12-25T06:29 auto: run_command 094e81fd: set -e",
@@ -107,7 +106,8 @@
   "12-25T07:07 auto: run_command e8f5cfbe: git log -1 --format=%h; docker run --rm -v \"$PWD\":/w -w /w --entrypoint sh ghcr.io/hmsojibol999-comm",
   "12-25T07:08 auto: commit 62dd0f9 to dev: sound T7: render_html takes reuse_video (audio-only replace, single runner)",
   "12-25T07:09 auto: commit 5b4c9ca to dev: sound T7: shorter tool text to stay in the token budget",
-  "12-25T07:10 auto: commit 907dafb to dev: sound T7: end-to-end test, second render changes only the sound"
+  "12-25T07:10 auto: commit 907dafb to dev: sound T7: end-to-end test, second render changes only the sound",
+  "12-25T07:10 auto: run_command 79a32402: git log -1 --format=%h; docker run --rm -v \"$PWD\":/w -w /w --entrypoint sh ghcr.io/hmsojibol999-comm"
  ],
  "notes": [
   "12-25 Sajib: final sound test disappointed him; fix the ENGINE, he will make all kinds of videos with it.",
