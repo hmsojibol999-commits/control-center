@@ -3,6 +3,9 @@
    FX.act.reach(upper, lower, hand, target, {bend: [x,y,z]})  two-bone arm/leg: upper = shoulder joint, lower = elbow joint
      (child of upper), hand = object at the end (child of lower). bend = world direction the elbow points. Call it in seek
      AFTER posing the body. Returns false when the target is out of reach (move the body closer). Uniform scale only.
+     Animated rigged model: in seek do mixer.stopAllAction(); action.reset().play(); mixer.setTime(t); then
+     reach(..., {posed: true}). CC0 animated humans: github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0
+     (.glb; bones load as upperarmr, lowerarmr, handr / ...l; 76 clips such as Walking_A, Idle).
    Both are pure per frame. Verify with window.CHECKS: CHECK.touch(hand, knob), CHECK.facing(body, knob). */
 (function () {
   const FX = (window.FX = window.FX || {});
@@ -28,7 +31,7 @@
   }
 
   function reach(upper, lower, hand, target, o = {}) {
-    for (const j of [upper, lower]) {  // always start from the rest pose, so a frame never depends on the one before
+    for (const j of o.posed ? [] : [upper, lower]) {  // start from the rest pose, so a frame never depends on the one before
       if (!j.userData.rest) j.userData.rest = j.quaternion.clone();
       j.quaternion.copy(j.userData.rest);
     }
