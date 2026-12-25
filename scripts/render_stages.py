@@ -298,7 +298,8 @@ def stage_final():
     summary = rh.audio_report(OUT / "video.mp4")
     if effects:
         import sound_qa
-        synced = sound_qa.summary(OUT / "video.mp4", tl["cues"], effects, rh.effect)
+        synced = sound_qa.summary(OUT / "video.mp4", tl["cues"], effects, rh.effect,
+                                  **rh.qa_music(music, bed, spec["music_volume"]))
         summary = "\n".join(x for x in (summary, synced) if x)
     extra = release_notes.extra_lines(OUT / "video.mp4", total, os.environ.get("HTML_PAYLOAD", ""), html)  # flags OFF = ""
     (OUT / "report.txt").write_text(report + ("\n" + summary if summary else "") + ("\n" + extra if extra else ""),

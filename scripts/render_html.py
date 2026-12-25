@@ -440,6 +440,13 @@ def music_track(choice, total, folder=None):
     return (path, "wav"), False, note
 
 
+def qa_music(music, bed, volume):
+    """For sound_qa: a recorded bed goes in as written, so its level can be compared with the effects."""
+    if not bed or volume <= 0:
+        return {}
+    return {"music": music[0], "music_gain_db": 20 * float(np.log10(volume / MUSIC_BASE_VOLUME))}
+
+
 def mix_v2_on():
     """MIX_V2=1 turns on the extra voice processing (level match per line, EQ, de-esser). Off by default."""
     return os.environ.get("MIX_V2") == "1"
@@ -1015,7 +1022,8 @@ def main():
         print(summary)
     if effects:
         import sound_qa
-        synced = sound_qa.summary(OUT / "video.mp4", cues, effects, effect)
+        synced = sound_qa.summary(OUT / "video.mp4", cues, effects, effect,
+                                  **qa_music(music, bed, spec["music_volume"]))
         with open(OUT / "report.txt", "a", encoding="utf-8") as handle:
             handle.write("\n" + synced)
         print(synced)

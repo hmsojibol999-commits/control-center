@@ -61,6 +61,33 @@ def measure(x, rate=SR):
     return out
 
 
+def active_db(x, rate=SR):
+    """RMS of the parts that sound (50 ms blocks above QUIET_DB) of (n, channels) audio, or None."""
+    size = int(0.05 * rate)
+    n = len(x) // size
+    if not n:
+        return None
+    power = np.mean(np.square(x[:n * size].reshape(n, size, -1)), axis=(1, 2))
+    loud = power[power > 10 ** (QUIET_DB / 10)]
+    return round(float(10 * np.log10(loud.mean())), 1) if loud.size else None
+
+
+def levels(stems, music=None, music_gain_db=0.0, rate=SR):
+    """Level per effect stem and of the music, and how far the effects sit above the music."""
+    out = {bus or "sfx": active_db(x, rate) for bus, x in stems.items()}
+    if stems:
+        total = np.zeros((max(len(x) for x in stems.values()), max(x.shape[1] for x in stems.values())))
+        for x in stems.values():
+            total[:len(x)] += x
+        effects = active_db(total, rate)
+        bed = None if music is None else active_db(music, rate)
+        if bed is not None:
+            out["music"] = round(bed + music_gain_db, 1)
+            if effects is not None:
+                out["effects_over_music"] = round(effects - out["music"], 1)
+    return out
+
+
 def sync(cues, stems, effect, rate=SR):
     """One row per cue. stems: {bus name or "": (n, channels) audio}."""
     lags, planned = {}, []
@@ -116,26 +143,28 @@ def findings(numbers, loud, clipped, rows):
     return found
 
 
-def report(path, cues=(), stem=None, effect=None):
+def report(path, cues=(), stem=None, effect=None, music=None, music_gain_db=0.0):
     x = decode(path)
     numbers, loud = measure(x), am.loudness(path)
     clipped = sum(am.clipping(np.round(x[:, c] * 32768).astype(np.int32))["clipped_samples"]
                   for c in range(x.shape[1]))
-    rows = []
+    rows, stem_levels = [], {}
     if cues and stem:
         files = {"": Path(stem), **{bus: sound_stereo.bus_path(stem, bus) for bus in sound_stereo.BUSES}}
-        rows = sync(list(cues), {bus: decode(f) for bus, f in files.items() if f.exists()}, effect)
-    return {"loudness": loud, "clipped_samples": clipped, **numbers,
+        stems = {bus: decode(f) for bus, f in files.items() if f.exists()}
+        rows = sync(list(cues), stems, effect)
+        stem_levels = levels(stems, None if music is None else decode(music), music_gain_db)
+    return {"loudness": loud, "clipped_samples": clipped, **numbers, "levels": stem_levels,
             "silences": am.silences(path, len(x) / SR), "sync": rows,
             "findings": findings(numbers, loud, clipped, rows)}
 
 
-def summary(mix, cues, stem, effect):
+def summary(mix, cues, stem, effect, music=None, music_gain_db=0.0):
     """One short line for the render report: the per-effect sync and mix checks. Never raises."""
     if not cues or not stem:
         return ""
     try:
-        result = report(mix, cues, stem, effect)
+        result = report(mix, cues, stem, effect, music, music_gain_db)
         rows = result["sync"]
         ok = sum(r["status"] == "ok" for r in rows)
         unsure = sum(r["status"].startswith("unsure") for r in rows)
@@ -143,6 +172,11 @@ def summary(mix, cues, stem, effect):
         line = f"sound sync (effect stems): {ok}/{len(rows)} ok, {unsure} unsure"
         if errors:
             line += f", worst {max(errors)} ms"
+        shown = [f"{name.replace('_', ' ')} {value} dB" for name, value in result["levels"].items() if value is not None]
+        if result["stereo"]:
+            shown.append(f"stereo correlation {result['stereo']['correlation']}")
+        if shown:
+            line += ". Stems before the final loudness pass: " + ", ".join(shown)
         found = result["findings"]
         if found:
             line += ". Check: " + "; ".join(found[:5]) + (f"; +{len(found) - 5} more" if len(found) > 5 else "")
