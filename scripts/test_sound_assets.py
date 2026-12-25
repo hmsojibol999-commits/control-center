@@ -79,4 +79,15 @@ assert a.level(tone, None) is tone
 # a short room tone is repeated to the full length with no silent hole
 room = a.prepare(np.random.default_rng(1).standard_normal((3 * a.SR, 2)) * 0.1, 5.0, repeat=True)
 assert len(room) == 5 * a.SR and min(np.abs(room[i:i + 4410]).max() for i in range(0, 4 * a.SR, 4410)) > 0.1
+# synth effects sit at their group target too (or at the peak cap, for very short ones)
+import sfx_library  # noqa: E402
+import build_sound_timing as built  # noqa: E402
+
+for name in [*built.BUILT_IN, *sfx_library.B]:
+    x = r.effect(name)
+    off = a.loudness(x) - a.LOUDNESS[a.synth_category(name)]
+    assert np.abs(x).max() <= a.MAX_PEAK + 1e-9 and (abs(off) < 0.1 or abs(np.abs(x).max() - a.MAX_PEAK) < 1e-9), (name, off)
+    if abs(off) > 3:
+        print(f"short synth held by the peak cap: {name} {off:+.1f} dB")
+assert r.effect("no_such_sound") is None
 print("sound_assets: ok")

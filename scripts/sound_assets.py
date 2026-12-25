@@ -23,6 +23,23 @@ MAX_BYTES = 25 * 1024 * 1024
 # Short clicks cannot reach a high target under MAX_PEAK, so ui sits lowest. Not ear-checked.
 LOUDNESS = {"ui": -24.0, "foley": -20.0, "transition": -18.0, "impact": -17.0, "music": -18.0, "atmosphere": -38.0}
 MAX_PEAK = 0.9
+# synth names have no catalog entry: their group decides the target. Every other synth counts as "music".
+SYNTH_GROUPS = {
+    "ui": "click tick pop blip beep double_beep toggle select back key typing ping lock unlock ticktock snap drip "
+          "bubble data counter footstep",
+    "foley": "knock page write stamp crumple footsteps clap glass splash bubbles net ball_bounce boing camera",
+    "transition": "whoosh swish riser slide swipe whoosh_fast whoosh_long swoosh_up swoosh_down reverse riser_long "
+                  "swell rewind fast_forward",
+    "impact": "strike impact boom sub_drop stinger rise_hit transition_hit thud kick crash explosion door_close "
+              "stomp bonk slap",
+    "atmosphere": "room_tone crickets crowd_murmur wind rain waves traffic birds hum drone engine crackle static",
+}
+
+
+def synth_category(name):
+    return next((group for group, names in SYNTH_GROUPS.items() if name in names.split()), "music")
+
+
 _leveled = {}
 NOTES = {}  # name -> "recorded" or "fallback: reason"
 _items, _sounds = None, {}

@@ -234,6 +234,12 @@ def effect(name):
         entry = sound_assets.items()[name]
         print(f"WARNING sfx '{name}': synth '{entry['fallback']}' plays instead, {sound_assets.NOTES[name]}", flush=True)
         return effect(entry["fallback"])
+    sound = synth(name)
+    return None if sound is None else sound_assets.level(sound, sound_assets.synth_category(name))
+
+
+def synth(name):
+    """The code-made sound as written, before its category loudness."""
 
     def sine(freq, length, decay):
         t = np.arange(int(length * SR)) / SR
