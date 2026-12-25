@@ -119,8 +119,14 @@ window.SFX = window.SFX || [];
 CUES.forEach(c => {
   const o = {peak_at: c.T, name: c.name, volume: c.volume};
   ['pan','pan_to','pitch','reverb'].forEach(k => { if (c[k] !== undefined) o[k] = c[k]; });
+  if (c.sec === 3 || c.sec === 10) o.duck = true; // the music bed dips for the hits
   window.SFX.push(o);
 });
+
+// recorded music bed, and three room tones one after another (20 s each), numbered after the effects
+window.MUSIC = 'rec_minimal';
+const ROOMS = ['apartment', 'quiet', 'bedroom'].map((name, i) => ({T: i * 20, name: name, n: ++nextNum}));
+ROOMS.forEach(r => window.SFX.push({at: r.T, name: 'rec_room_' + r.name, volume: .5, bus: 'atmosphere', fade_in: 1, fade_out: 1.5}));
 
 // ---------- helpers ----------
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
@@ -231,6 +237,9 @@ function hud(t, sec, lv) {
   text(s[1], 86, 101, 52, '#ffffff', 'left', 700);
   g.restore();
   meter(34, lv[0], 'L', col); meter(1860, lv[1], 'R', col);
+  const room = ROOMS[Math.min(2, Math.floor(t / 20))];
+  text('MUSIC BED: minimal', 1810, 58, 24, '#c9d1e6', 'right', 600, 'JetBrains Mono');
+  text(room.n + '  ROOM TONE: ' + room.name, 1810, 100, 24, '#c9d1e6', 'right', 600, 'JetBrains Mono');
   // oscilloscope
   g.beginPath();
   const amp = (lv[0] + lv[1]) / 2;
