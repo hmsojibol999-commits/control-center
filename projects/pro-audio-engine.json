@@ -4,7 +4,7 @@
  "goal": "Upgrade control-center's existing audio subsystem into a professional event-driven sound engine (recorded asset catalog, sound director plan, peak-aligned events, stereo multibus mix, sound sync QA, VELA A/B/C). Zero budget, no rebuild.",
  "status": "active",
  "created": "2026-12-24T17:14:41.506Z",
- "updated": "2026-12-25T04:11:35.017Z",
+ "updated": "2026-12-25T04:37:46.109Z",
  "tasks": [
   {
    "id": 1,
@@ -64,7 +64,7 @@
   {
    "id": 12,
    "title": "Sound test 60s: new HTML video, every sound labelled on screen, render once, analyze_media, deliver",
-   "status": "todo"
+   "status": "doing"
   }
  ],
  "decisions": [
@@ -81,7 +81,6 @@
  "next": "All planned code is in. Only the ONE final combined video test is left (task 12): render examples/sound/sound-test-60s.html (engine_ref dev), maybe add window.MUSIC + atmosphere cues + duck first; then analyze_media, deliver, Sajib's ear; then docs results. Ask/let him say when.",
  "last_sha": "2678704f1ea5619ae974a3695f7c2832e3a551df",
  "log": [
-  "12-24T18:41 auto: run_command 30b8e63d: set -e",
   "12-24T18:42 S6 render running: run_command job 30b8e63d4d784d5484af883f00e567c4 (63d3fb4). Read it with command_result.",
   "12-24T19:13 auto: commit 484d7ec to dev: docs: audio second pass spec (Sajib, 12-25) from external audit",
   "12-24T19:13 auto: run_command 5debcf61: B=Barty-Bart/motion-graphics; S=$(gh api repos/$B/commits/main --jq .sha); echo BARTY $S",
@@ -120,7 +119,8 @@
   "12-25T04:07 S9 + QA levels committed through bf18160; check (typecheck/build/test) PASS. Re-running python + short mux end-to-end.",
   "12-25T04:08 auto: commit f80b8f2 to dev: QA: long room tones are not timed as hits; sounds cut by the video end fade out;",
   "12-25T04:09 auto: run_command 3e654707: docker run --rm -v \"$PWD\":/w -w /w -e PYTHONDONTWRITEBYTECODE=1 ghcr.io/hmsojibol999-commits/docuvid",
-  "12-25T04:09 auto: commit 2678704 to dev: docs: recorded sounds, recorded music beds, ducking and QA levels (dev only)"
+  "12-25T04:09 auto: commit 2678704 to dev: docs: recorded sounds, recorded music beds, ducking and QA levels (dev only)",
+  "12-25T04:37 10:37 Sajib: 'Test calao'. Final test starting: add music segments + room tones + duck to sound-test-60s.html, audio dry-run, ONE render (engine_ref dev)."
  ],
  "notes": [
   "12-24 23:14 Sajib confirmed: the attached prompt is the real one (the other message was GPT's opinion). Start authorised.",
