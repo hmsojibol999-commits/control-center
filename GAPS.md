@@ -82,3 +82,4 @@ These lines are sure future projects. Claude's own weaknesses go to `WEAK_POINTS
 
 - check tool fails on onboarded repo devbridge-bot (404 claude-exec.yml).
 - 2026-12-24: `repo_git merge` (main into dev, 1995cc7) started no CI run either; a `repo_commit` is needed before `ship`.
+- 2026-12-25 sound: no rain/city/nature recordings (3 room tones only); no recorded loops (beds are arranged single notes; kalimba has one usable note); `render_html` sfx input takes only synth names (catalog names go through window.SFX); no per-category EQ; no frequency-balance warning.

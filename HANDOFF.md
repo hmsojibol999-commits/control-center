@@ -112,6 +112,12 @@ Read `CAPABILITIES.md` first. Section A lists only what a real test proved, so d
 
 - The phone page /live/<token> (LiveHub, live.ts, live-page.ts, live-core.ts) was deleted at Sajib's request. Wrangler migration v3 deletes the LiveHub class (its stored event list goes with it). project_resume no longer prints a LIVE LINK. Page previews stay: render_html preview and screenshot.
 
+## Sound engine (project pro-audio-engine, dev only)
+
+- Path: cues (window.SFX) -> `sound_assets.py` (catalog, sha256, decode) -> `render_html.sfx_track` (stems per bus) -> `mux`. Music: `music_track()`; recorded beds `recorded_music.py`.
+- Spec: `AUDIO_SECOND_PASS.md` (read the section for the step). Licences: `SOUND_LICENSES.md`.
+- Sajib (12-25): finish all code first; ONE combined video test at the very end (`examples/sound/sound-test-60s.html`).
+
 ## Secrets
 
 - Cloudflare: `GH_TOKEN`, `MCP_API_KEY`

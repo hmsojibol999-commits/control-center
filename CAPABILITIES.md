@@ -233,9 +233,15 @@ Not verified yet (no test done):
 
 
 engine-final, not verified (2026-12-17):
-- Flags `MIX_V2`, `SOUND_PRESET` (off by default), `STABLE_SEED`: no live render proof.
+- Flags `MIX_V2`, `STABLE_SEED` (off by default): no live render proof. `sound_preset` works without a flag on dev (unit tested; no live render).
 - Gateway through the deployed Worker: not shipped, not tried live.
 - `test_ear_levels`, `test_ear_onsets`, `test_sound_preset_wire` are not in the CI Python list; not run today.
+
+## Sound engine (dev only, 2026-12-25; not shipped, not ear-checked)
+- 54 CC0 catalog sounds (`scripts/sound_catalog.json`): downloaded, sha256-checked and decoded on a runner; a failed one plays synth and the report says so.
+- Recorded music beds `rec_<style>` (6) from instrument notes (`scripts/recorded_music.py`); synth `calm` only as a reported fallback.
+- Lead hits dip the music without voice (6.7 dB measured in a short ffmpeg test mix). QA prints stem levels and music/effects balance.
+- Not proven: a full video render with these, the sharded workflow with them, the sound download cache.
 
 ## D. Update log
 
