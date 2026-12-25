@@ -4,7 +4,7 @@
  "goal": "Upgrade control-center's existing audio subsystem into a professional event-driven sound engine (recorded asset catalog, sound director plan, peak-aligned events, stereo multibus mix, sound sync QA, VELA A/B/C). Zero budget, no rebuild.",
  "status": "active",
  "created": "2026-12-24T17:14:41.506Z",
- "updated": "2026-12-25T05:03:32.908Z",
+ "updated": "2026-12-25T05:20:02.197Z",
  "tasks": [
   {
    "id": 1,
@@ -79,7 +79,7 @@
   "Order: remaining code (S8 leftovers, S9, mixer, QA, docs) with unit tests only; final video test last. Why: Sajib's instruction 12-25 01:42.",
   "Test video uses one bed, rec_minimal; other 5 beds not in it. Why: engine plays one bed per video, and minimal masks single sounds least."
  ],
- "next": "Wait for Sajib's ear verdict (bad sound numbers 1-68) on video of job ace0d7f7130f4ab48c6c2856c3c70b06; then fix, write results into docs (task 8). No ship without his OK.",
+ "next": "Write engine audit report (dev) from verified evidence only. No render, no engine change until Sajib OKs the report.",
  "last_sha": "15e1ba4284fff71d6b592fa9ae5430884e908d44",
  "log": [
   "12-24T19:23 auto: run_command 60c6115a: set -e",
@@ -132,7 +132,8 @@
   "12-25 01:28: Sajib attached the full audit spec; it is now verbatim in AUDIO_SECOND_PASS.md (f17482e). Read the FULL file sections for each step, not a summary. Check against its 'Final acceptance criteria'.",
   "12-25 01:32 Sajib: do NOT test sounds on VELA any more. Make a NEW 1-minute video that tests every kind of sound; as many elements, assets, graphics, motion, transitions as wanted.",
   "Still open (AUDIO_SECOND_PASS finding 3): sound_plan.compile_plan maps catalog names to their synth fallback when a catalog is passed; make it keep the catalog name. VELA rebuild (sec 8) on hold: Sajib wants new test videos, not VELA.",
-  "12-25 01:42 Sajib: finish ALL coding first; only at the very end ONE combined test (new 1-min sound video, not VELA), then the project is done. No test video/final render before that. examples/sound/sound-test-60s.html is kept for it."
+  "12-25 01:42 Sajib: finish ALL coding first; only at the very end ONE combined test (new 1-min sound video, not VELA), then the project is done. No test video/final render before that. examples/sound/sound-test-60s.html is kept for it.",
+  "12-25 Sajib: final test video disappointed him. No new render now. Verify DeepSeek + GPT opinions against code, keep only true points, write a report; engine work follows that report. All sound types must be good."
  ],
  "plan": "Source: Sajib's master prompt 12-24 'Advanced Professional Audio Engine' (14 parts). Work on dev, never main; NO merge to main without Sajib's approval.\nOrder: S0 audit main (verify the 10 listed gaps; no code before it ends) -> S1 finish preset activation + htmlspec schema + tests + test_sound_preset_wire in CI -> S2 asset catalog (id, file, category, desc, tags, source URL, license, duration, rate, channels, loudness, peak, transient, use cases) + private import (check existing private storage before R2; no raw licensed audio in public repo; no paid service) + license check Sonniss GDC 2026 (hosted multi-user use!), Mixkit, Pixabay, Freesound (CC0 first, no NC) + small curated set -> S3 improve skill sound-direction: compact Sound Design Plan (identity, music, events, assets, layers, start/peak/end, gain, pan, fx, silence); no new overlapping skill -> S4 extend existing mixer: stereo, per-event pan/movement/gain/fade/pitch/reverb, buses (music, atmosphere, foley, UI, impacts), ducking incl. voice without touching voice engine, limiter, mono-safe; old cue format keeps working -> S5 QA: LUFS, TP, LRA, RMS, spectrum, clipping, stereo corr/width, silence, tails, overlaps, missing cues, per-event Sync Report (ms); human ear is final -> S6 VELA ad: A luxury minimal, B cinematic tech, C tactile product; different arrangements; reuse rendered frames -> S7 docs: CAPABILITIES, GAPS, HANDOFF, AGENT_CARD, sound docs.\nUpgrades the old M6 sound task of creative-engine-upgrade (that project's other tasks stay as they are).",
  "report": "12-25: sound test video delivered (job ace0d7f7130f4ab48c6c2856c3c70b06). analyze_media: 60 s, 1080p60, -14.9 LUFS, TP -1.3, no 0.5 s silences. Found: rec_room_apartment is 17.3 s, so 17.3-20 s has no room tone; its spectrogram shows a constant line near 15.7 kHz. Not verified: ear. main untouched."
