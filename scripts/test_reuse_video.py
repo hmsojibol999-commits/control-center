@@ -1,4 +1,8 @@
 """Audio-only replace: the same page reuses the picture, a changed page is refused. Needs ffmpeg and Chromium."""
+import base64
+import gzip
+import json
+import os
 import pathlib
 import shutil
 import subprocess
@@ -67,6 +71,29 @@ def main():
         streams = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=codec_type", "-of", "csv=p=0",
                                   str(tmp / "silent.mp4")], capture_output=True, text=True, check=True).stdout.split()
         assert streams == ["video"], streams
+
+        # the whole render path: a full render, then the same page with another sound and no frame rendering
+        def run(name, **extra):
+            rh.OUT = tmp / name
+            data = {"html": PAGE, "width": W, "height": H, "fps": FPS, "music": "none", "music_volume": 0.35,
+                    "sfx": [{"at": 0.5, "name": "click"}], "assets": [], "preview": False, "preview_times": [],
+                    "voice": "en-US-AriaNeural", "voiceover": [], "rate": 0, **extra}
+            os.environ["HTML_PAYLOAD"] = base64.b64encode(gzip.compress(json.dumps(data).encode())).decode()
+            rh.main()
+            return rh.OUT / "video.mp4", (rh.OUT / "report.txt").read_text(encoding="utf-8")
+
+        def stream_md5(path, kind):
+            return subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-map", f"0:{kind}", "-c", "copy",
+                                   "-f", "md5", "-"], capture_output=True, text=True, check=True).stdout.strip()
+
+        first, _ = run("first")
+        reuse_video.fetch = lambda url, path, opener: shutil.copy(first, path)  # no network in a test
+        second, report = run("second", reuse_video="https://example.invalid/v.mp4",
+                             sfx=[{"at": 1.2, "name": "impact"}])
+        assert "audio-only replace: picture reused" in report, report
+        assert not (tmp / "second" / "chunks").exists(), "frames were rendered again"
+        assert stream_md5(first, "v") == stream_md5(second, "v"), "picture changed"
+        assert stream_md5(first, "a") != stream_md5(second, "a"), "sound did not change"
     print("test_reuse_video: ok")
 
 
