@@ -72,14 +72,16 @@
   {
    "title": "Documentary: নদী দূষণ (river pollution, Bangla)",
    "date": "2026-12-25",
-   "status": "making",
+   "status": "done",
    "items": [
     {
      "type": "word",
      "value": "river pollution"
     }
    ],
-   "better": "All on-screen text dark-backed and high contrast (no faint text); detailed pictures with layered motion"
+   "better": "All on-screen text dark-backed and high contrast (no faint text); detailed pictures with layered motion",
+   "job_id": "78b9ca0c994945968af8a11c04aa756e",
+   "improve": "More realistic 3D models and water; keep the boat fully in frame during the second line"
   }
  ],
  "used": [
@@ -578,6 +580,10 @@
   {
    "type": "phrase",
    "value": "make a mistake"
+  },
+  {
+   "type": "word",
+   "value": "river pollution"
   }
  ]
 }
