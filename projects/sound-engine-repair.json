@@ -4,7 +4,7 @@
  "goal": "Make every video's sound right from the engine itself: stable level, balanced sounds, correct timing with visuals, and checks that stop a bad video before the full render. Sajib approved start on 12-25.",
  "status": "active",
  "created": "2026-12-25T05:46:31.130Z",
- "updated": "2026-12-25T06:51:04.566Z",
+ "updated": "2026-12-25T06:52:06.463Z",
  "tasks": [
   {
    "id": 1,
@@ -34,12 +34,12 @@
   {
    "id": 6,
    "title": "Fix uneven synth lowpass/limiter and 10 ms limiter delay",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 7,
    "title": "Audio-only replace without re-rendering frames",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 8,
@@ -65,8 +65,8 @@
  "decisions": [
   "Recorded effects leveled at runtime (not stored in catalog), loudest 100 ms: ui -24, foley -20, transition/music -18, impact -17, atmosphere -38; why: peak cap limits short clicks. recorded_music keeps load(). Taste values, not ear-checked."
  ],
- "next": "T6: uneven synth lowpass 7500/limiter 0.35 and 10 ms limiter delay. READ: scripts/render_html.py:495-660. DO: same filter for recorded/synth; measure delay first, then fix. TEST: test_sound_assets, sound_gate, final_level.",
- "last_sha": "7663247dce3699c7df9759bead4b8db087733fd6",
+ "next": "T7: audio-only replace without re-rendering frames. READ: repo_search final|silent|mux in scripts/render_html.py, render_stages.py, render workflow. DO: find where silent video is kept; reuse it for a new mux. TRAP: don't redo existing staged render. TEST: unit + docker.",
+ "last_sha": "fd0f18101c445ab079d26626721584745739f23f",
  "log": [
   "12-25T05:47 auto: commit 7533f16 to dev: sound T1: one constant final gain instead of single-pass loudnorm, with test",
   "12-25T05:47 auto: run_command 243a19b9: set -e",
@@ -105,7 +105,8 @@
   "12-25T06:49 auto: run_command 25c6b07e: cat > /tmp/d.py <<'E'",
   "12-25T06:49 auto: run_command 176cfa35: cat > /tmp/d.py <<'E'",
   "12-25T06:50 auto: commit fd0f181 to dev: sound T6: same effects chain for synth and recorded; every alimiter compensates ",
-  "12-25T06:51 auto: run_command 7d884cd4: git log -1 --format=%h; docker run --rm -v \"$PWD\":/w -w /w --entrypoint sh ghcr.io/hmsojibol999-comm"
+  "12-25T06:51 auto: run_command 7d884cd4: git log -1 --format=%h; docker run --rm -v \"$PWD\":/w -w /w --entrypoint sh ghcr.io/hmsojibol999-comm",
+  "12-25T06:52 T6 done fd0f181: one effects chain, alimiter latency=1 (9.93 ms -> 0). docker tests pass (job 7d884cd4). Not ear-checked."
  ],
  "notes": [
   "12-25 Sajib: final sound test disappointed him; fix the ENGINE, he will make all kinds of videos with it.",
