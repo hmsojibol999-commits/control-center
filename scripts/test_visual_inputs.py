@@ -182,6 +182,14 @@ def main():
         plain, _ = open_page(browser, "<html></html>")
         page_ready.wait_ready(plain, 500)
         check("no READY: nothing changes", True)
+        plain, _ = open_page(browser, "<html><body><div id=t>A much longer headline that must wrap inside the box</div></body></html>")
+        plain.add_script_tag(path=str(HERE / "toolbox.js"))
+        big, small, none = plain.evaluate("""() => { const el = document.getElementById('t');
+            const run = (o) => ({ ...FX.fitText(el, o), sw: el.scrollWidth, oh: el.offsetHeight });
+            return [run({ w: 500, h: 300 }), run({ w: 200, h: 100 }), run({ w: 40, h: 10 })]; }""")
+        check("fitText: text stays inside the box, smaller box gives smaller type",
+              big["fits"] and big["sw"] <= 500 and big["oh"] <= 300 and small["fits"] and small["size"] < big["size"], [big, small])
+        check("fitText: reports when even the smallest size does not fit", not none["fits"], none)
         browser.close()
 
         def shots(order, name="clip.webm", opts=None, times=(0, 7 / 30, 0.5, 1.0, 59 / 30, 2.1, 3.3)):
