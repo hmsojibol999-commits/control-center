@@ -1,0 +1,28 @@
+import os
+import sys
+
+import numpy as np
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import visual_qa as q  # noqa: E402
+
+
+def solid(v):
+    return np.full((192, 108, 3), v, dtype=np.uint8)
+
+
+def boxed(bg, fg):
+    a = solid(bg)
+    a[60:130, 20:90] = fg
+    return a
+
+
+assert q.findings(solid(0)) == ["dark", "near_empty"]
+assert q.findings(solid(128)) == ["near_empty"]
+assert q.findings(boxed(120, 140)) == ["flat"]
+assert q.findings(boxed(20, 230)) == []          # dark background with a bright subject is fine
+assert q.findings(boxed(255, 40)) == []          # white page, subject covers over 40%
+assert q.findings(boxed(10, 45)) == ["dark", "flat"]
+assert "no dark" in q.report([(0.5, boxed(20, 230))])[0]
+assert q.report([(1.0, solid(128))]) == ["visual qa (warning): near_empty at 1.0s"]
+print("visual_qa PASS")
