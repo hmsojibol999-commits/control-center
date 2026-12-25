@@ -181,7 +181,7 @@ const RAW: Record<string, string[]> = {
   "best-video": [
     "BEST-VIDEO. The quality bar for any video from a script. Apply it without being asked.",
     "0 READ FIRST, no asking: skill:make-video:full, video-direction, director, script-direction, the genre skill, voice-direction, sound-direction, camera-shots, creative-craft (skip only what the video lacks). 1 EVERY scene: pick an HTML/FX graphic, chart, icon, picture or a mix, and write why. 2 Per 10 s: 2+ visual events, 1 layered detail, an FX.sfx on every motion. 3 No static hold over 2 s except a planned quiet beat.",
-    "4 Hook in 3 s, peak in the last third. 5 Before the preview, upgrade the 2 weakest scenes. 6 After the render: analyze_media with ear:basic, report numbers; the user's eye and ear decide. 7 Decide alone; ask only if the script is missing.",
+    "4 Hook in 3 s, peak in the last third. 5 Before the preview, upgrade the 2 weakest scenes. 6 After the render: analyze_media with ear:basic, report numbers; the user's eye and ear decide. 7 A base idea is enough: write the script yourself; ask only if there is no idea or script.",
     "Numbers are starting points, not verified. Full text: all rules above in detail.",
   ],
 };
