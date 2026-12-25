@@ -4,7 +4,7 @@
  "goal": "Make every video's sound right from the engine itself: stable level, balanced sounds, correct timing with visuals, and checks that stop a bad video before the full render. Sajib approved start on 12-25.",
  "status": "active",
  "created": "2026-12-25T05:46:31.130Z",
- "updated": "2026-12-25T09:03:53.795Z",
+ "updated": "2026-12-25T09:07:31.151Z",
  "tasks": [
   {
    "id": 1,
@@ -70,7 +70,6 @@
  "next": "T9: final 5a06de24f768426ebfed83d085111ce7 link sent to Sajib. WAIT for his good/bad report (by scene number/time), fix sound with reuse_video if picture unchanged (needs ship) or ask. Then T10 docs.",
  "last_sha": "642fc03dc9c66881781dc4deb750d1994a6ca016",
  "log": [
-  "12-25T06:48 T11 verified: test_sound_assets ok (job 2a15c16b), only 'hat' -3.3 dB by peak cap; CI green on 7663247",
   "12-25T06:49 auto: run_command 25c6b07e: cat > /tmp/d.py <<'E'",
   "12-25T06:49 auto: run_command 176cfa35: cat > /tmp/d.py <<'E'",
   "12-25T06:50 auto: commit fd0f181 to dev: sound T6: same effects chain for synth and recorded; every alimiter compensates ",
@@ -109,7 +108,8 @@
   "12-25T08:37 auto: render_html job d03f6117610249948dc62cea32d27409 (preview)",
   "12-25T08:37 first preview PASS; 3D dim and wind/rain quiet fixed, second preview not yet checked",
   "12-25T08:47 auto: render_html job 5a06de24f768426ebfed83d085111ce7",
-  "12-25T08:47 second preview PASS, 3D verified brighter; full render started"
+  "12-25T08:47 second preview PASS, 3D verified brighter; full render started",
+  "12-25T09:07 auto: commit 2c2bd4d to dev: sound T10: record what the sound engine proved, and reuse_video"
  ],
  "notes": [
   "12-25 Sajib: final sound test disappointed him; fix the ENGINE, he will make all kinds of videos with it.",
