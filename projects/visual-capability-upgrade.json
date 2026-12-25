@@ -4,7 +4,7 @@
  "goal": "Make control-center's visual engine able to produce a much wider range of original videos, without templates and without reducing Claude's creative freedom. Sajib's full English brief given 2026-12-25; on his word it is a project.",
  "status": "active",
  "created": "2026-12-25T10:25:09.788Z",
- "updated": "2026-12-25T11:06:37.086Z",
+ "updated": "2026-12-25T11:06:59.636Z",
  "tasks": [
   {
    "id": 1,
@@ -65,15 +65,41 @@
    "id": 12,
    "title": "T12 acceptance: scenes of several types (character action, machine, nature, explainer, kinetic text, photo/footage) pass from a fresh chat without reminders",
    "status": "todo"
+  },
+  {
+   "id": 13,
+   "title": "Q1 visual gate, all video types: dense frames at action moments + close-ups; agent must review before delivering; final render blocked without it",
+   "status": "todo"
+  },
+  {
+   "id": 14,
+   "title": "Q2 engine checks (contact, facing, overlap; text off-frame/overlap, static hold): fail blocks final",
+   "status": "todo"
+  },
+  {
+   "id": 15,
+   "title": "Q3 helpers, no templates: face target, hand attach, animated human model, textures; 2D/text layout safety",
+   "status": "todo"
+  },
+  {
+   "id": 16,
+   "title": "Q4 agent rules: one base-idea command -> agent decides script/design/sound, no detail questions; update skills + PROFILE video rule",
+   "status": "todo"
+  },
+  {
+   "id": 17,
+   "title": "Q5 proof: new chat, one-line command; human action, machine, nature, explainer, 2D/motion scenes pass without reminders",
+   "status": "todo"
   }
  ],
  "decisions": [
   "Start without a second OK: the brief orders implementation and Sajib said the running work is fine.",
   "T4 dropped: s.key.shadow.camera and s.camera are already exposed by FX.stage3d, so pages can already set shadow area/far. T5 goes ahead (probe proved blob video is pure).",
   "GL flags suspicion was wrong (webgl2 works without them): reverted. No new npm package needed.",
-  "Sajib said start (12-25): scope is every video type, not only 3D. Why: faults seen are from no visual verification, which affects all types."
+  "Sajib said start (12-25): scope is every video type, not only 3D. Why: faults seen are from no visual verification, which affects all types.",
+  "Sajib 12-25 said start: quality work covers ALL video types, inside this project (no new one). Replaces the 'ask video details first' rule: agent decides. Test A video is not to be patched."
  ],
- "next": "T8: read scripts/render_html.py preview path (ref dev), add dense frames at page-declared moments; then T9. T6 test B preview job 8b7674fb65c94f4f9cae70079b6d1d7c still to check.",
+ "next": "Q1: read render_html.py preview path (ref dev) + TRAPS lines for it; add review-frames gate with unit test. Then Q2. T6 preview job 8b7674fb65c94f4f9cae70079b6d1d7c and T7 after Q-tasks.",
  "last_sha": "199b8d6811a4583ca45896bf854a51977d8c2280",
  "log": [
   "12-25T10:25 auto: run_command 3c00d1b8: set -e",
