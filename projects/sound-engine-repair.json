@@ -4,7 +4,7 @@
  "goal": "Make every video's sound right from the engine itself: stable level, balanced sounds, correct timing with visuals, and checks that stop a bad video before the full render. Sajib approved start on 12-25.",
  "status": "active",
  "created": "2026-12-25T05:46:31.130Z",
- "updated": "2026-12-25T05:56:38.784Z",
+ "updated": "2026-12-25T05:57:15.733Z",
  "tasks": [
   {
    "id": 1,
@@ -78,7 +78,8 @@
   "12-25T05:52 auto: run_command a3242e0f: set -e",
   "12-25T05:53 auto: run_command 8e6233a8: set -e",
   "12-25T05:54 auto: commit 88881be to dev: sound T2: per-category loudness for recorded effects; room tone loops to fill it",
-  "12-25T05:55 auto: run_command 2e174d60: set -e"
+  "12-25T05:55 auto: run_command 2e174d60: set -e",
+  "12-25T05:57 auto: run_command 5938064d: set -e"
  ],
  "notes": [
   "12-25 Sajib: final sound test disappointed him; fix the ENGINE, he will make all kinds of videos with it.",
