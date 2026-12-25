@@ -2,14 +2,14 @@
  "slug": "visual-engine-v2",
  "name": "visual-engine-v2",
  "goal": "Push the current Three.js engine to its limit: automated Visual QA, procedural 3D modeling, advanced animation, so Claude can invent new visual solutions, not only copy references. No Babylon or other renderer.",
- "status": "planning",
+ "status": "active",
  "created": "2026-12-25T18:25:47.959Z",
- "updated": "2026-12-25T18:25:47.959Z",
+ "updated": "2026-12-25T18:25:53.632Z",
  "tasks": [
   {
    "id": 1,
    "title": "A1 visual_qa.py pure frame metrics + unit test",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 2,
@@ -57,8 +57,10 @@
    "status": "todo"
   }
  ],
- "decisions": [],
- "next": "Agree the plan with the user, then checkpoint status active",
+ "decisions": [
+  "Sajib 12-26 'gather all, make project, start work' = yes. Visual QA first, report-only before any blocking (thresholds need a measured baseline)."
+ ],
+ "next": "A1: scripts/visual_qa.py + scripts/test_visual_qa.py on dev",
  "last_sha": "8eeb0bbff1bbb1fd2cf4870fecf8af683ce4f633",
  "log": [],
  "notes": [
