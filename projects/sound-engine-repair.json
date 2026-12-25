@@ -4,7 +4,7 @@
  "goal": "Make every video's sound right from the engine itself: stable level, balanced sounds, correct timing with visuals, and checks that stop a bad video before the full render. Sajib approved start on 12-25.",
  "status": "active",
  "created": "2026-12-25T05:46:31.130Z",
- "updated": "2026-12-25T06:56:45.603Z",
+ "updated": "2026-12-25T06:57:51.872Z",
  "tasks": [
   {
    "id": 1,
@@ -68,7 +68,6 @@
  "next": "T7: audio-only replace without re-rendering frames. READ: repo_search final|silent|mux in scripts/render_html.py, render_stages.py, render workflow. DO: find where silent video is kept; reuse it for a new mux. TRAP: don't redo existing staged render. TEST: unit + docker.",
  "last_sha": "fd0f18101c445ab079d26626721584745739f23f",
  "log": [
-  "12-25T05:52 T1 verified in render image (job f86f0ce4): gain spread 0.0 dB at 6 points, preset wiring ok",
   "12-25T05:52 auto: run_command a3242e0f: set -e",
   "12-25T05:53 auto: run_command 8e6233a8: set -e",
   "12-25T05:54 auto: commit 88881be to dev: sound T2: per-category loudness for recorded effects; room tone loops to fill it",
@@ -107,7 +106,8 @@
   "12-25T06:54 auto: run_command 78dc69a5: git log -1 --format=%h; docker run --rm -v \"$PWD\":/w -w /w --entrypoint sh ghcr.io/hmsojibol999-comm",
   "12-25T06:55 auto: commit 682138c to dev: sound T7: test guards its main for the frame worker processes",
   "12-25T06:55 auto: run_command 3450dd23: git log -1 --format=%h; docker run --rm -v \"$PWD\":/w -w /w --entrypoint sh ghcr.io/hmsojibol999-comm",
-  "12-25T06:56 auto: run_command 0c87cf2f: cat > diag.py <<'E'"
+  "12-25T06:56 auto: run_command 0c87cf2f: cat > diag.py <<'E'",
+  "12-25T06:57 auto: commit 034e6dc to dev: sound T7: check frames are scaled like the renderer; threshold from measured val"
  ],
  "notes": [
   "12-25 Sajib: final sound test disappointed him; fix the ENGINE, he will make all kinds of videos with it.",
