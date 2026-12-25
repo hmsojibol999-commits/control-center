@@ -4,7 +4,7 @@
  "goal": "Upgrade control-center's existing audio subsystem into a professional event-driven sound engine (recorded asset catalog, sound director plan, peak-aligned events, stereo multibus mix, sound sync QA, VELA A/B/C). Zero budget, no rebuild.",
  "status": "active",
  "created": "2026-12-24T17:14:41.506Z",
- "updated": "2026-12-25T05:42:39.555Z",
+ "updated": "2026-12-25T05:44:38.926Z",
  "tasks": [
   {
    "id": 1,
@@ -83,7 +83,6 @@
  "next": "Sajib reads SOUND_ENGINE_REPORT.md. On his OK start step C1 (final level: static gain instead of single-pass loudnorm) with unit test + audio measurement. No render until the report steps pass.",
  "last_sha": "b0657f240b180758c98b08d3c349f6911cacf2eb",
  "log": [
-  "12-24T19:30 auto: commit 4700bac to dev: docs: record the licences of the 35 recorded sounds (S8)",
   "12-24T19:33 auto: commit 1e95eac to dev: S8/S4 fix: sharded render handles recorded stereo sounds, ducking and report; ex",
   "12-24T19:34 auto: run_command 7bb63e27: set -e",
   "12-24T19:34 1e95eac: sharded duck/recorded/report + stereo sync_report crash fix; preset without env. Now testing; next write examples/sound/sound-test-60s.html.",
@@ -122,7 +121,8 @@
   "12-25T05:24 auto: run_command 8921f3b2: printf '\\n- 12-25 sound test: set room tone volume 0.5 without checking its level (stem -25.2 dB, lo",
   "12-25T05:24 auto: commit 16ca559 to dev: docs: sound engine report (verified problems, check of two outside opinions, fix",
   "12-25T05:24 auto: commit af8c88e to dev: docs: sound report, make the bass drum swell finding exact",
-  "12-25T05:37 auto: commit b0657f2 to dev: docs: sound report, usage rules are not checked for page cues"
+  "12-25T05:37 auto: commit b0657f2 to dev: docs: sound report, usage rules are not checked for page cues",
+  "12-25T05:44 auto: run_command a2db4c5e: grep -niE \"\\bear\\b|clap|aesthetic|audio[- ]?(judge|model|tag)|listen|ear=|ear:\" CAPABILITIES.md GAPS"
  ],
  "notes": [
   "12-24 23:14 Sajib confirmed: the attached prompt is the real one (the other message was GPT's opinion). Start authorised.",
