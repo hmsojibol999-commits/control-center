@@ -57,7 +57,7 @@ def main():
     started = time.time()
     with sync_playwright() as p:
         browser = p.chromium.launch(args=["--proxy-server=http://127.0.0.1:9",
-                                          "--force-webrtc-ip-handling-policy=disable_non_proxied_udp", *rh.GL_ARGS])
+                                          "--force-webrtc-ip-handling-policy=disable_non_proxied_udp"])
         context = browser.new_context(viewport={"width": width, "height": height},
                                       device_scale_factor=args.scale, service_workers="block")
         context.route("**/*", route)

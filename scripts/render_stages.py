@@ -191,7 +191,7 @@ def stage_timeline():
     errors = []
     with sync_playwright() as p:
         browser = p.chromium.launch(args=["--proxy-server=http://127.0.0.1:9",
-                                          "--force-webrtc-ip-handling-policy=disable_non_proxied_udp", *rh.GL_ARGS])
+                                          "--force-webrtc-ip-handling-policy=disable_non_proxied_udp"])
         context = browser.new_context(viewport={"width": spec["width"], "height": spec["height"]},
                                       device_scale_factor=1, service_workers="block")
         context.route("**/*", make_route(html, page_libs(), assets, allowed))
