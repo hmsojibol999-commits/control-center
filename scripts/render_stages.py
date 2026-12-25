@@ -70,6 +70,8 @@ def stage_plan():
     spec = load()
     if spec.get("preview"):
         sys.exit("Preview runs use render-html.yml, not the sharded workflow")
+    if spec.get("reuse_video"):
+        sys.exit("Audio-only replace uses render-html.yml, not the sharded workflow")
     import voice_chatterbox as cb
     lines = spec["voiceover"]
     weights = [len(cb.split_sentences(l["text"])) if is_chatterbox(spec, l) else 0.3 for l in lines]
@@ -204,6 +206,10 @@ def stage_timeline():
             sys.exit(f"HTML must define DURATION (0-{rh.MAX_SECONDS}) and seek(t). Page errors: {errors[:3]}")
         duration = info["duration"]
         cues = spec.get("sfx", []) + page.evaluate("() => Array.isArray(window.SFX) ? window.SFX : []")
+        import sound_plan  # cues with peak_at get their start time here
+        cues = sound_plan.resolve(cues, rh.effect, rh.SR)
+        choice = rh.music_choice(spec["music"],
+                                 page.evaluate("() => typeof window.MUSIC === 'string' ? window.MUSIC : ''"))
         browser.close()
 
     draft = bool(spec.get("draft"))
@@ -227,8 +233,13 @@ def stage_timeline():
     (OUT / "timeline.json").write_text(json.dumps({
         "clips": [[str(c[0]), c[1], c[2]] for c in clips], "timings": timings, "voice_end": voice_end,
         "duration": duration, "total": total, "frames": frames, "fps": fps, "draft": draft,
-        "cues": cues, "chunks": chunks, "report": report}), encoding="utf-8")
+        "cues": cues, "music": choice, "chunks": chunks, "report": report}), encoding="utf-8")
     print("\n".join(report), flush=True)
+    import sound_gate  # before the frame runners start
+    gate = sound_gate.run(rh, cues, total, clips, choice, spec, OUT / "gate")
+    if gate["fails"]:
+        sys.exit(sound_gate.line(gate["fails"], gate["warns"]))
+    print(sound_gate.line([], gate["warns"]), flush=True)
     set_output("frame_shards", json.dumps(list(range(shards))))
 
 
@@ -248,18 +259,16 @@ def stage_frames(k, count):
 
 def sync_report(cues):
     """Which sound starts when, and how long after its start the loudest part lands (lag vs the motion start)."""
-    import numpy as np
+    import sound_plan
     lags, lines = {}, []
     for cue in sorted(cues, key=lambda c: float(c.get("at", 0)))[:300]:
         name = str(cue.get("name"))
         if name not in lags:
             sound = rh.effect(name)
-            if sound is None:
+            if sound is None or len(sound) > 6.5 * rh.SR:  # a long bed has no hit to time
                 lags[name] = None
                 continue
-            win = max(1, int(0.02 * rh.SR))
-            env = np.convolve(np.abs(sound), np.ones(win) / win, mode="same")
-            lags[name] = float(np.argmax(env)) / rh.SR
+            lags[name] = sound_plan.lag(sound, rh.SR)  # also reads stereo recordings
         if lags[name] is not None and len(lines) < 40:
             at = float(cue["at"])
             lines.append(f"sfx {name:<9} start {at:6.2f}s  loudest {at + lags[name]:6.2f}s  lag {lags[name]:.2f}s")
@@ -271,6 +280,7 @@ def sync_report(cues):
 
 def stage_final():
     spec = load()
+    rh.apply_preset(spec)  # same as render_html.main; no change unless the spec names a sound_preset
     tl, html = read_timeline()
     got = len(list((OUT / "chunks").glob("*_[0-9][0-9][0-9][0-9].mp4")))
     if got < tl["chunks"]:
@@ -281,27 +291,29 @@ def stage_final():
     rh.render_frames(html, page_libs(), OUT / "assets", allowed, spec, tl["frames"], tl["fps"], tl["duration"],
                      silent, tl["draft"])
     total = tl["total"]
-    music = None
-    if spec["music"] == "default":
-        rh.default_music(total, OUT / "music.wav")
-        music = (OUT / "music.wav", "wav")
-    elif spec["music"] in ("happy", "sad", "tense", "epic", "calm", "funny", "romantic"):
-        rh.mood_music(spec["music"], total, OUT / "music.wav")
-        music = (OUT / "music.wav", "wav")
-    elif spec["music"] != "none":
-        suffix = pathlib.Path(spec["music"].split("?")[0]).suffix.lower()
-        if suffix not in rh.AUDIO_FORMATS:
-            sys.exit("Music URL must end in .mp3, .wav, .ogg or .m4a")
-        path = OUT / f"music{suffix}"
-        rh.download(spec["music"], path)
-        music = (path, rh.AUDIO_FORMATS[suffix])
+    music, bed, music_note = rh.music_track(tl.get("music") or spec["music"], total, OUT)
     effects = OUT / "sfx.wav" if rh.sfx_track(tl["cues"], total, OUT / "sfx.wav") else None
+    import sound_gate  # this may be another runner than the gate's: a download can still fail here
+    lost = sound_gate.problems(tl["cues"], total, rh.effect)
+    if lost:
+        sys.exit(sound_gate.line(lost))
     clips = [(pathlib.Path(p), s, t) for p, s, t in tl["clips"]]
-    rh.mux(silent, OUT / "video.mp4", total, clips, music, spec["music_volume"], effects)
+    level_note = rh.mux(silent, OUT / "video.mp4", total, clips, music, spec["music_volume"], effects,
+           bed=bed, **rh.sfx_mix_options(tl["cues"], clips))
     print(f"Done: out/video.mp4 ({total:.2f}s)", flush=True)
-    report = "\n".join(tl["report"])[:3000]
+    warns = sound_gate.quality(tl["cues"], rh.effect)[1]
+    note = "\n".join(x for x in (level_note, music_note, rh.recorded_note(),
+                                 sound_gate.line([], warns) if warns else "") if x)
+    if note:
+        print(note, flush=True)
+    report = "\n".join(tl["report"] + ([note] if note else []))[:3000]  # early: release notes are cut short
     report += sync_report(tl["cues"])
     summary = rh.audio_report(OUT / "video.mp4")
+    if effects:
+        import sound_qa
+        synced = sound_qa.summary(OUT / "video.mp4", tl["cues"], effects, rh.effect,
+                                  **rh.qa_music(music, bed, spec["music_volume"]))
+        summary = "\n".join(x for x in (summary, synced) if x)
     extra = release_notes.extra_lines(OUT / "video.mp4", total, os.environ.get("HTML_PAYLOAD", ""), html)  # flags OFF = ""
     (OUT / "report.txt").write_text(report + ("\n" + summary if summary else "") + ("\n" + extra if extra else ""),
                                     encoding="utf-8")

@@ -1,0 +1,14 @@
+{
+ "identity": "B cinematic tech: build, wide movement, one big hit",
+ "music": "epic",
+ "music_volume": 0.24,
+ "silence": [],
+ "events": [
+  {"event": "ring lights up", "sfx": "riser", "at": 0.25, "volume": 0.3, "layer": "bed", "reverb": 0.3},
+  {"event": "camera pulls back", "sfx": "whoosh", "peak_at": 2.1, "volume": 0.3, "pan": -0.6, "pan_to": 0.6},
+  {"event": "headline two", "sfx": "swish", "peak_at": 2.8, "volume": 0.22, "pan": -0.4},
+  {"event": "side speakers slide in", "sfx": "whoosh_long", "at": 4.7, "volume": 0.3, "bus": "atmosphere", "pan": 0.5, "pan_to": -0.5},
+  {"event": "speakers close in", "sfx": "riser", "at": 6.2, "volume": 0.22, "layer": "bed", "fade_out": 0.1},
+  {"event": "logo hit", "sfx": "impact", "peak_at": 7.35, "volume": 0.42, "layer": "lead", "bus": "impacts", "reverb": 0.3}
+ ]
+}

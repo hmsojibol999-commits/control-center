@@ -84,3 +84,8 @@ Task 6 (naturalness score) is still open. Task 12 (Bangla) is postponed.
 - Sine music at 0.2: -15.5 / -20.5 / -14.8 / -16.5; -16.5 LUFS.
 - Sad vs angry (job af6ba0c4, raw clips): pitch 186 vs 200 Hz (normal 204), spoken 3.04 vs 2.36 s.
 - Not checked: by ear, real music/sfx, Chatterbox lines.
+
+## pro-audio-engine S8/S9 (2026-12-25, dev)
+- VCSL file names are not the real pitch (measured: vibes an octave up, kalimba not tempered): midi table in `recorded_music.py`.
+- Test mix (8 s, luxury bed + 3 effects): -17.1 LUFS, true peak -1.5 dBTP, stereo correlation 0.79 (job ff56dc28fb144fe98de7f6558fffc44d).
+- Not checked: by ear, a real video render, sharded workflow with recordings.

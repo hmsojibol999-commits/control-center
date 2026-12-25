@@ -32,7 +32,7 @@ const RAW: Record<string, string[]> = {
   "sound-direction": [
     "SOUND DIRECTION. Strict: every effect needs a visible event; adds nothing = leave it out; no clutter; one lead effect at a time; music stays under.",
     "Cue map first (time, event, sfx, volume). One-shots 0.15-0.4; at most 3 sounds at once; short silence before a big hit.",
-    "Timing by peak: start = event time - lag from 'sound sync' (measured once: swell 1.65 s, whoosh_long 0.49 s, pop 0.02 s, impact 0.01 s).",
+    "Timing by peak: in window.SFX give peak_at (the engine sets the start); in the sfx list start = event time - lag from 'sound sync' (measured once: swell 1.65 s, whoosh_long 0.49 s, pop 0.02 s, impact 0.01 s).",
     "Not verified by ear: ask the user to listen. Full numbers: full text.",
   ],
   "video-qa": [

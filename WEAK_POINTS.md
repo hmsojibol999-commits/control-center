@@ -31,3 +31,6 @@ Rule for agents: when you notice your OWN weakness during work (you guessed, for
 - 2026-12-18: noticed my own slips but did not write them here in the same turn (Sajib had to ask). Next time: write the WEAK_POINTS line in the turn where I notice it.
 - 2026-12-19: planned the control-center architecture BEFORE reading the think-first, agent-efficiency and mcp-tools skills, so the plan needed rework (no test layer, too many steps). Next time: read the skills the task card names first, then plan, then show the plan.
 - 2026-12-20: worked on Syrvexa-Core (tests, polish) because the NEXT line said so, although Sajib's 12-19 decision says finish control-center setup first. Next time: compare NEXT with DECISIONS before starting; if they conflict, follow the newest user decision and fix NEXT.
+- 2026-12-25: Sajib asked for a new 1-minute sound test video without saying when; I took it as 'now' and started a preview, but he meant the final test after all coding. Next time: if a test or render request has no time in it, ask one short line or keep it for the end.
+
+- 12-25 sound test: set room tone volume 0.5 without checking its level (stem -25.2 dB, louder than the music bed -29 dB), did not flag it from the dry run, and did not check page visuals against sound start before rendering.

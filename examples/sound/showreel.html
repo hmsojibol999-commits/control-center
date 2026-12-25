@@ -1,0 +1,106 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+html,body{margin:0;width:100vw;height:100vh;overflow:hidden;background:#0b0e16}
+canvas{position:absolute;left:0;top:0;width:100%;height:100%}
+</style></head><body><canvas id="bg" width="1080" height="1920"></canvas><canvas id="d3" width="1080" height="1920"></canvas><canvas id="fg" width="1080" height="1920"></canvas>
+<script>
+// Sound proof: every picture event and its sound share one time. No voice.
+var DURATION = 60;
+window.MUSIC = 'rec_cinematic';
+const hit = (t, name, volume, pan) => { window.SFX.push({peak_at: t, name, volume, pan: pan || 0}); return t; };
+const bed = (t, name, volume) => window.SFX.push({at: t, name, volume});
+const cards = [1.0, 2.2, 3.4].map((t, i) => hit(t, 'rec_whoosh_mid', 0.3, i - 1));
+const pops = [4.6, 5.1, 5.6, 6.1].map(t => hit(t, 'rec_pop_real', 0.35));
+const clicks = [7.0, 7.8].map(t => hit(t, 'rec_click_real', 0.4));
+hit(8.6, 'kenney_ui_confirmation_001', 0.35); hit(9.8, 'rec_swipe', 0.3);
+const bounce = [11.0, 12.2, 13.0, 13.55];
+bounce.forEach((t, i) => hit(t, 'ball_bounce', 0.4 - i * 0.07));
+hit(15.0, 'rec_whoosh_air', 0.3); const smash = hit(15.6, 'glass', 0.4); hit(17.0, 'knock', 0.4); hit(18.2, 'kenney_ui_error_001', 0.35);
+const fly = hit(20.9, 'rec_whoosh_long', 0.35, -0.5); const land = hit(22.0, 'rec_impact_tight', 0.45);
+const drops = [23.6, 24.6, 25.6]; drops.forEach((t, i) => hit(t, 'rec_impact_soft', 0.4, i - 1));
+hit(27.4, 'rec_swoosh_small', 0.3, 0.6); const roll = hit(28.6, 'rec_tick_knock', 0.4);
+const jumps = [31.0, 33.0, 35.0]; jumps.forEach(t => { hit(t, 'boing', 0.25); hit(t + 0.8, 'footstep', 0.4); });
+const coins = [31.4, 33.4, 35.4]; coins.forEach(t => hit(t, 'coin', 0.3));
+const laser = hit(36.8, 'laser', 0.3); const boom = hit(37.2, 'explosion', 0.35); hit(38.6, 'levelup', 0.3);
+bed(40, 'wind', 0.4); bed(41, 'rain', 0.4); bed(43.5, 'rain', 0.4); bed(45.8, 'rain', 0.33);
+const bolt = 43.0; hit(bolt + 0.25, 'thunder', 0.4);
+const drip = [46.2, 46.9, 47.6]; drip.forEach(t => hit(t, 'drip', 0.35));
+hit(50.8, 'rec_riser', 0.35); const BIG = hit(51.0, 'rec_impact_cinema', 0.5); hit(51.0, 'rec_sub_boom', 0.35);
+const stars = [53.0, 53.6, 54.2]; stars.forEach(t => hit(t, 'rec_triangle', 0.25));
+hit(56.4, 'rec_cymbal_swell', 0.3); const END = hit(56.5, 'rec_impact_drama', 0.45); hit(58.0, 'tada', 0.25);
+
+const bg = document.getElementById('bg').getContext('2d'), c = document.getElementById('fg').getContext('2d'), d3 = document.getElementById('d3');
+const cl = x => Math.max(0, Math.min(1, x)), out = x => 1 - Math.pow(1 - cl(x), 3);
+const rnd = n => { const x = Math.sin(n * 91.7 + 13.1) * 43758.5453; return x - Math.floor(x); };
+const box = (x, y, w, h, col) => { c.fillStyle = col; c.fillRect(x, y, w, h); };
+const dot = (x, y, r, col) => { c.fillStyle = col; c.beginPath(); c.arc(x, y, Math.max(0, r), 0, 7); c.fill(); };
+const text = (s, x, y, size, col) => { c.fillStyle = col; c.font = '700 ' + size + 'px Montserrat, sans-serif'; c.textAlign = 'center'; c.fillText(s, x, y); };
+const burst = (t, at, x, y, n, col, sp, g) => { const a = t - at; if (a < 0 || a > 1.4) return; for (let i = 0; i < n; i++) { const d = rnd(i) * 6.283, v = sp * (0.3 + rnd(i + 99)); c.globalAlpha = cl(1 - a / 1.4); box(x + Math.cos(d) * v * a, y + Math.sin(d) * v * a + g * a * a, 18, 18, col); } c.globalAlpha = 1; };
+const ring = (t, at, x, y, col, max) => { const a = (t - at) / 0.6; if (a < 0 || a > 1) return; c.globalAlpha = 1 - a; c.strokeStyle = col; c.lineWidth = 10; c.beginPath(); c.ellipse(x, y, max * out(a), max * out(a) * 0.35, 0, 0, 7); c.stroke(); c.globalAlpha = 1; };
+// fall that touches y1 exactly at time h
+const fall = (t, h, y0, y1, d) => y0 + (y1 - y0) * Math.pow(cl((t - (h - d)) / d), 2);
+
+function motion(t) {
+  cards.forEach((h, i) => { const k = out((t - h + 0.35) / 0.55), x = 140 + (i - 1 || 0) * 0 + (i % 2 ? 1 : -1) * 1100 * (1 - k); box(x, 330 + i * 260, 800, 200, ['#4da3ff', '#ffc24b', '#ff6b81'][i]); });
+  pops.forEach((h, i) => { const a = (t - h) / 0.3; if (a >= 0) dot(195 + i * 230, 1250, 80 * (out(a) + 0.25 * Math.sin(cl(a) * 3.14)), '#5ce1a6'); });
+  clicks.forEach((h, i) => { const down = t >= h && t < h + 0.12; box(120 + i * 450, 1450 + (down ? 14 : 0), 390, 140, t >= h ? '#8a6bff' : '#2a3350'); ring(t, h, 315 + i * 450, 1520, '#fff', 260); });
+  if (t >= 8.6) { c.strokeStyle = '#5ce1a6'; c.lineWidth = 36; c.beginPath(); c.moveTo(400, 1730); c.lineTo(500, 1820); c.lineTo(700, 1650); c.stroke(); }
+}
+function action(t) {
+  box(0, 1500, 1080, 20, '#56607f');
+  let y = 1440, x = 180 + (Math.min(t, 13.55) - 11) * 180;
+  if (t < bounce[0]) y = fall(t, bounce[0], 200, 1440, 0.8);
+  else for (let i = 0; i < 3; i++) { const a = bounce[i], b = bounce[i + 1]; if (t >= a && t < b) { const p = (t - a) / (b - a); y = 1440 - 4 * p * (1 - p) * (b - a) * (b - a) * 520; } }
+  if (t < 15) dot(x, y, 60, '#ff6b81');
+  bounce.forEach(h => ring(t, h, 180 + (h - 11) * 180, 1500, '#ff6b81', 150));
+  if (t >= 14.6 && t < smash) dot(-100 + 800 * cl((t - 14.6) / (smash - 14.6)), 800, 55, '#ffc24b');
+  if (t < smash) box(700, 560, 60, 480, 'rgba(160,220,255,.6)');
+  burst(t, smash, 730, 800, 60, '#a0dcff', 600, 500);
+  if (t >= 16.2) { box(330, 620, 420, 880, '#7a5236'); dot(680, 1070, 24, '#ffc24b'); const a = t - 17; const px = a < 0 ? 900 - 120 * cl((t - 16.6) / 0.4) : 780 + 120 * cl(a / 0.3); dot(px, 1000, 60, '#f0c8a0'); ring(t, 17, 720, 1000, '#fff', 200); }
+  if (t >= 18.2) { c.strokeStyle = '#ff4b4b'; c.lineWidth = 40; c.beginPath(); c.moveTo(380, 260); c.lineTo(700, 520); c.moveTo(700, 260); c.lineTo(380, 520); c.stroke(); }
+}
+function three(t) {
+  const k = out((t - (fly - 0.9)) / 1.8), cy = fall(t, land, 4.5, 0.75, 0.55);
+  const objs = [{geo: ['box', 1.5, 1.5, 1.5], pos: [-7 * (1 - k), cy, 0], rot: [0, 360 * (1 - cl((t - 20) / 2)), 0], mat: {color: '#4da3ff', shine: 0.6}}];
+  drops.forEach((h, i) => objs.push({geo: ['sphere', 0.55], pos: [(i - 1) * 2.1, fall(t, h, 8, 0.55, 0.7), 1.8], mat: {color: ['#ff6b81', '#ffc24b', '#5ce1a6'][i], shine: 0.7}}));
+  const s = cl((t - 26.8) / 1.8); objs.push({geo: ['torus', 0.9, 0.28], pos: [7 - 5 * s, 1.2, -2], rot: [60, t * 90, 0], mat: {color: '#8a6bff', metal: 0.6}});
+  if (t >= roll) objs.push({geo: ['box', 0.5, 0.5, 0.5], pos: [2, 2.3, -2], rot: [0, t * 120, 45], mat: {color: '#fff', glow: 0.5}});
+  const q = t - land, sh = q >= 0 && q < 0.35 ? Math.sin(q * 60) * 0.12 * (1 - q / 0.35) : 0;
+  FX.d3.draw(d3, t, {camera: {pos: [sh, 5.5, 11], target: [0, 1.2 + sh, 0], fov: 55}, lights: [{dir: [-0.4, -1, -0.6], i: 1}, {dir: [0.4, 1, 0.6], i: 0.6}], ambient: 0.6, floor: {y: 0, shadow: 0.5}, objects: objs});
+  box(60, 1250, 960, 6, '#56607f'); ring(t, land, 540, 1240, '#fff', 450);
+}
+function pixel(t) {
+  for (let i = 0; i < 18; i++) box(i * 60, 1440, 56, 56, i % 2 ? '#3f9b4f' : '#4fb862');
+  let y = 1280; jumps.forEach(j => { const p = (t - j) / 0.8; if (p > 0 && p < 1) y -= 4 * p * (1 - p) * 420; });
+  const P = 20, spr = ['..rrrr..', '.rrrrrr.', '.ssksk..', '.ssssss.', '..bbbb..', '.bbbbbb.', '..b..b..', '.kk..kk.'];
+  spr.forEach((row, j) => [...row].forEach((ch, i) => { if (ch !== '.') box(200 + i * P, y + j * P, P, P, {r: '#e5484d', s: '#f2c49b', k: '#222', b: '#3b6fe0'}[ch]); }));
+  coins.forEach(h => { if (t < h) box(250, 760, 60, 60, '#ffd23f'); burst(t, h, 280, 790, 14, '#ffd23f', 260, 0); });
+  if (t < boom) { box(820, 1300, 140, 140, '#8b3fbf'); box(850, 1340, 30, 30, '#fff'); box(910, 1340, 30, 30, '#fff'); }
+  if (t >= laser && t < boom) box(360, 1360, 480 * cl((t - laser) / (boom - laser)), 20, '#ff3b6b');
+  burst(t, boom, 890, 1370, 90, '#ff9f1c', 700, 300); burst(t, boom, 890, 1370, 40, '#fff', 400, 300);
+  if (t >= 38.6) text('LEVEL UP!', 540, 500, 110, '#ffd23f');
+}
+function nature(t) {
+  box(0, 0, 1080, 1920, '#141c30');
+  for (let i = 0; i < 10; i++) dot(((i * 170 + t * 60) % 1400) - 150, 260 + rnd(i) * 160, 120, '#2b3652');
+  if (t >= 41 && t < 48) { c.strokeStyle = 'rgba(150,190,255,.6)'; c.lineWidth = 3; for (let i = 0; i < 220; i++) { const x = rnd(i) * 1150, y = (rnd(i + 7) * 1500 + t * 1600) % 1500 + 300; c.beginPath(); c.moveTo(x, y); c.lineTo(x - 10, y + 45); c.stroke(); } }
+  const a = t - bolt; if (a >= 0 && a < 0.5) { box(0, 0, 1080, 1920, 'rgba(255,255,255,' + 0.7 * (1 - a / 0.5) + ')'); c.strokeStyle = '#ffe98a'; c.lineWidth = 16; c.beginPath(); c.moveTo(640, 350); c.lineTo(520, 800); c.lineTo(660, 820); c.lineTo(480, 1500); c.stroke(); }
+  box(0, 1560, 1080, 360, '#1d3b5c');
+  drip.forEach(h => { if (t > h - 0.6 && t < h) dot(540, fall(t, h, 700, 1620, 0.6), 22, '#9fd4ff'); ring(t, h, 540, 1620, '#9fd4ff', 260); });
+}
+function cinema(t) {
+  if (t < BIG) { const k = cl((t - 48) / 3); for (let i = 0; i < 120; i++) { const d = rnd(i) * 6.283, r = (1 - k * k) * (300 + rnd(i + 3) * 900); dot(540 + Math.cos(d) * r, 960 + Math.sin(d) * r, 7, '#ffc24b'); } dot(540, 960, 20 + 120 * k * k, '#fff'); return; }
+  burst(t, BIG, 540, 960, 160, '#ffc24b', 1000, 200); ring(t, BIG, 540, 960, '#fff', 900);
+  stars.forEach((h, i) => { if (t >= h) { dot(300 + i * 240, 1300, 40 * out((t - h) / 0.3), '#fff3b0'); ring(t, h, 300 + i * 240, 1300, '#fff3b0', 120); } });
+  if (t < END) text('CINEMATIC', 540, 900, 130, '#fff');
+  else { ring(t, END, 540, 1000, '#4da3ff', 900); burst(t, END, 540, 960, 100, '#4da3ff', 800, 100); text('SOUND TEST', 540, 940, 120, '#fff'); text('END', 540, 1100, 90, '#ffc24b'); }
+  const a = t - BIG; if (a < 0.4) box(0, 0, 1080, 1920, 'rgba(255,255,255,' + (1 - a / 0.4) + ')');
+}
+const SCENES = [[0, motion, '1  MOTION GRAPHICS'], [10, action, '2  2D ACTION'], [20, three, '3  3D'], [30, pixel, '4  PIXEL'], [40, nature, '5  WEATHER'], [48, cinema, '6  CINEMATIC']];
+function seek(t) {
+  let s = SCENES[0]; for (const x of SCENES) if (t >= x[0]) s = x;
+  c.clearRect(0, 0, 1080, 1920); d3.style.display = s[1] === three ? 'block' : 'none';
+  const g = bg.createLinearGradient(0, 0, 0, 1920); g.addColorStop(0, '#0b0e16'); g.addColorStop(1, '#1b2238'); bg.fillStyle = g; bg.fillRect(0, 0, 1080, 1920);
+  s[1](t); text(s[2], 540, 140, 48, '#8fa3c8');
+}
+</script></body></html>

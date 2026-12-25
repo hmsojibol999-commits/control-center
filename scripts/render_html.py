@@ -218,7 +218,7 @@ def make_voice(lines, voice, rate, engine="chatterbox", prepared=None):
 
 def write_wav(path, samples):
     with wave.open(str(path), "wb") as out:
-        out.setnchannels(1)
+        out.setnchannels(1 if samples.ndim == 1 else samples.shape[1])
         out.setsampwidth(2)
         out.setframerate(SR)
         out.writeframes((np.clip(samples, -1, 1) * 32767).astype(np.int16).tobytes())
@@ -226,6 +226,21 @@ def write_wav(path, samples):
 
 def effect(name):
     """Synthesize one sound effect. All are soft: slow attacks, no bright hiss, low peak level."""
+    import sound_assets
+    if name in sound_assets.items():  # a recorded sound from the catalog
+        sound = sound_assets.leveled(name)
+        if sound is not None:
+            return sound
+        entry = sound_assets.items()[name]
+        print(f"WARNING sfx '{name}': synth '{entry['fallback']}' plays instead, {sound_assets.NOTES[name]}", flush=True)
+        return effect(entry["fallback"])
+    sound = synth(name)
+    return None if sound is None else sound_assets.level(sound, sound_assets.synth_category(name))
+
+
+def synth(name):
+    """The code-made sound as written, before its category loudness."""
+
     def sine(freq, length, decay):
         t = np.arange(int(length * SR)) / SR
         return np.sin(2 * np.pi * freq * t) * np.exp(-decay * t) * np.minimum(1, t / 0.008)
@@ -297,7 +312,15 @@ def effect(name):
 
 
 def sfx_track(cues, seconds, path):
-    mix = np.zeros(int(seconds * SR) + 1)
+    import sound_assets
+    import sound_stereo
+    catalog = sound_assets.items()
+    stereo = sound_stereo.wants_stereo(cues[:300]) or any(  # pan or a stereo recording: two channels
+        isinstance(c, dict) and catalog.get(str(c.get("name")), {}).get("channels") == 2 for c in cues[:300])
+    silence = np.zeros((int(seconds * SR) + 1, 2) if stereo else int(seconds * SR) + 1)
+    stems = {"": silence}  # "" is the plain effects stem; a cue with a bus gets its own
+    for bus in sound_stereo.BUSES:  # a stem left by an earlier render must not be mixed in
+        sound_stereo.bus_path(path, bus).unlink(missing_ok=True)
     cache, used = {}, 0
     for cue in cues[:300]:
         try:
@@ -321,18 +344,36 @@ def sfx_track(cues, seconds, path):
                     pass
             continue
         i = int(at * SR)
-        seg = sound[: len(mix) - i]
+        seg = sound_stereo.shape(sound, cue, SR)
+        if stereo:
+            seg = sound_stereo.place(seg, cue)
+        bus = sound_stereo.bus_of(cue)
+        if cue.get("bus") and not bus:
+            print(f"WARNING sfx bus '{cue['bus']}' is not known: used the plain effects stem", flush=True)
+        if bus not in stems:
+            stems[bus] = np.zeros_like(silence)
+        mix = stems[bus]
+        if len(seg) > len(mix) - i:  # cut by the end of the video: fade out, do not chop
+            seg = np.array(seg[: len(mix) - i], float)
+            k = min(len(seg), int(0.5 * SR))
+            ramp = np.linspace(1, 0, k)
+            seg[len(seg) - k:] *= ramp if seg.ndim == 1 else ramp[:, None]
         mix[i:i + len(seg)] += seg * min(1.0, max(0.0, volume))
         used += 1
     if used:
-        if PRESET:  # SOUND_PRESET=1: sfx gain and reverb tail from the preset (duck is not wired yet)
+        if PRESET:  # sfx gain and reverb tail from the preset
             import sound_presets
-            n = len(mix)
-            mix = sound_presets.reverb(mix * PRESET["sfx_gain"], PRESET["reverb_mix"], PRESET["reverb_decay"])[:n]
-        peak = float(np.max(np.abs(mix)))
-        if peak > 0.9:  # stacked effects must not hard-clip before the mix chain
-            mix = mix * (0.9 / peak)
-        write_wav(path, mix)
+            n = len(silence)
+            for bus, mix in stems.items():
+                sides = [mix[:, c] for c in (0, 1)] if stereo else [mix]
+                sides = [sound_presets.reverb(x * PRESET["sfx_gain"], PRESET["reverb_mix"], PRESET["reverb_decay"])[:n]
+                         for x in sides]
+                stems[bus] = np.stack(sides, axis=1) if stereo else sides[0]
+        # one gain for all stems, so their balance stays; stacked effects must not hard-clip
+        peak = max(float(np.max(np.abs(x))) for x in [sum(stems.values()), *stems.values()])
+        gain = 0.9 / peak if peak > 0.9 else 1.0
+        for bus, mix in stems.items():
+            write_wav(sound_stereo.bus_path(path, bus) if bus else path, mix * gain)
     return used
 
 
@@ -372,21 +413,66 @@ def default_music(seconds, path):
     write_wav(path, mix[: int(seconds * SR)])
 
 
+RECORDED_MUSIC = ("rec_minimal", "rec_cinematic", "rec_tactile", "rec_ambient", "rec_energetic", "rec_luxury")
+
+
+def music_choice(asked, page_music):
+    """A page may pick a recorded bed with window.MUSIC, but only when the request left music at its default."""
+    return page_music if asked == "default" and page_music in RECORDED_MUSIC else asked
+
+
+def music_track(choice, total, folder=None):
+    """-> ((path, format) or None, bed, note). bed: a stereo mix of recordings, kept free of the synth filters."""
+    if choice == "none":
+        return None, False, ""
+    folder, note = folder or OUT, ""
+    path = folder / "music.wav"
+    if choice in RECORDED_MUSIC:
+        try:
+            import recorded_music
+            write_wav(path, recorded_music.make(choice[4:], total))
+            return (path, "wav"), True, ""
+        except Exception as error:
+            note = f"WARNING music {choice}: synth 'calm' plays instead, {str(error)[:120]}"
+            print(note, flush=True)
+            choice = "calm"
+    if choice == "default":
+        default_music(total, path)
+    elif choice in ("happy", "sad", "tense", "epic", "calm", "funny", "romantic"):
+        mood_music(choice, total, path)
+    else:
+        suffix = pathlib.Path(choice.split("?")[0]).suffix.lower()
+        if suffix not in AUDIO_FORMATS:
+            sys.exit("Music URL must end in .mp3, .wav, .ogg or .m4a")
+        path = folder / f"music{suffix}"
+        download(choice, path)
+        return (path, AUDIO_FORMATS[suffix]), False, note
+    return (path, "wav"), False, note
+
+
+def qa_music(music, bed, volume):
+    """For sound_qa: a recorded bed goes in as written, so its level can be compared with the effects."""
+    if not bed or volume <= 0:
+        return {}
+    return {"music": music[0], "music_gain_db": 20 * float(np.log10(volume / MUSIC_BASE_VOLUME))}
+
+
 def mix_v2_on():
     """MIX_V2=1 turns on the extra voice processing (level match per line, EQ, de-esser). Off by default."""
     return os.environ.get("MIX_V2") == "1"
 
 
-PRESET = None  # set by apply_preset when SOUND_PRESET=1 and the spec names a sound_preset
+PRESET = None  # set by apply_preset when the spec names a sound_preset
 
 
 def sound_preset_on():
-    """SOUND_PRESET=1 lets spec['sound_preset'] (clean, punchy, cinematic, calm) set music level, sfx gain and sfx reverb. Off by default."""
-    return os.environ.get("SOUND_PRESET") == "1"
+    """spec['sound_preset'] (clean, punchy, cinematic, calm) sets music level, sfx gain and sfx reverb.
+    A spec without it changes nothing. SOUND_PRESET=0 turns presets off."""
+    return os.environ.get("SOUND_PRESET") != "0"
 
 
 def apply_preset(spec):
-    """Flag off or no sound_preset in the spec: change nothing and return None. Otherwise set music_volume and PRESET."""
+    """Turned off or no sound_preset in the spec: change nothing and return None. Otherwise set music_volume and PRESET."""
     global PRESET
     PRESET = None
     if not sound_preset_on() or not spec.get("sound_preset"):
@@ -395,6 +481,11 @@ def apply_preset(spec):
     PRESET = sound_presets.preset(str(spec["sound_preset"]))
     spec["music_volume"] = PRESET["music_volume"]
     return PRESET
+
+
+def duck_ratio():
+    """Music ducking ratio under speech: 6 without a preset, else 10 * preset duck (clean 0.60 gives 6)."""
+    return round(10 * PRESET["duck"], 2) if PRESET else 6
 
 
 def line_gain_db(path, target):
@@ -409,7 +500,7 @@ def line_gain_db(path, target):
 
 def voice_line_filter(index, n, tempo, start, v2, gain_db=0.0):
     """Filter text for one voice line. v2 adds a per-line level match so quiet and loud lines sit together."""
-    level = f"volume={gain_db:.2f}dB,alimiter=limit=0.84:level=false," if v2 else ""
+    level = f"volume={gain_db:.2f}dB,alimiter=limit=0.84:level=false:latency=1," if v2 else ""
     return (f"[{index}:a]atempo={tempo:.3f},{level}adelay={int(start * 1000)}:all=1,"
             f"aresample={SR}[v{n}]")
 
@@ -422,16 +513,38 @@ def voice_eq_filter(v2):
             "deesser=i=0.4:m=0.5:f=0.5,")
 
 
-def mux(silent, final, total, clips, music, music_volume, effects):
+def wav_channels(path):
+    with wave.open(str(path), "rb") as handle:
+        return handle.getnchannels()
+
+
+def sfx_mix_options(cues, clips):
+    """For mux: hits marked duck dip the music when nobody speaks."""
+    duck = [] if clips else [c.get("peak_at", c.get("at")) for c in cues if isinstance(c, dict) and c.get("duck")]
+    return {"duck": duck}
+
+
+def recorded_note():
+    """One short report line: how many catalog sounds played, and each one that fell back to synth."""
+    import sound_assets
+    if not sound_assets.NOTES:
+        return ""
+    bad = [f"{k}={v}" for k, v in sorted(sound_assets.NOTES.items()) if v != "recorded"]
+    good = len(sound_assets.NOTES) - len(bad)
+    return f"recorded sounds: {good} played, {len(bad)} synth fallback" + (": " + "; ".join(bad[:8]) if bad else "")
+
+
+def mux(silent, final, total, clips, music, music_volume, effects, duck=(), bed=False):
     """Mix voice, music and effects as separate stems, then set the final loudness.
 
     Voice: join lines, remove rumble, even out the level, set to VOICE_LUFS.
     Music: filtered, set to MUSIC_LUFS (scaled by music_volume), ducked while someone speaks.
-    Effects: softened, peak-limited, ducked a little under speech.
+    Effects: peak-limited, ducked a little under speech. Synth and recorded get the same chain, because
+    both are already leveled per category; a lower limit would undo that.
     """
     if not clips and not music and not effects:
         silent.replace(final)
-        return
+        return ""
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", str(silent)]
     graph, mix, index = [], [], 1
     voices = []
@@ -443,9 +556,15 @@ def mux(silent, final, total, clips, music, music_volume, effects):
         graph.append(voice_line_filter(index, n, tempo, start, mix_v2_on(), gain))
         voices.append(f"[v{n}]")
         index += 1
-    keys = int(bool(music)) + int(bool(effects)) if voices else 0
+    stems = []  # effect stems as (file, ducking); the plain one first, then any bus stems
+    if effects:
+        import sound_stereo
+        stems = [(effects, sound_stereo.PLAIN_DUCK)]
+        stems += [(sound_stereo.bus_path(effects, bus), duck) for bus, duck in sound_stereo.BUSES.items()
+                  if sound_stereo.bus_path(effects, bus).exists()]
+    keys = int(bool(music)) + len(stems) if voices else 0
     if voices:
-        dynamics = ("alimiter=limit=0.84:level=false" if mix_v2_on() else
+        dynamics = ("alimiter=limit=0.84:level=false:latency=1" if mix_v2_on() else
                     "acompressor=threshold=0.125:ratio=3:attack=8:release=120:makeup=1.5,"
                     f"loudnorm=I={VOICE_LUFS}:TP=-2:LRA=7")
         chain = (f"{''.join(voices)}amix=inputs={len(voices)}:duration=longest:normalize=0,apad,"
@@ -461,20 +580,38 @@ def mux(silent, final, total, clips, music, music_volume, effects):
     if music:
         path, fmt = music
         cmd += ["-protocol_whitelist", "file", "-stream_loop", "-1", "-f", fmt, "-i", str(path)]
-        graph.append(f"[{index}:a]aresample={SR},atrim=0:{total:.3f},asetpts=PTS-STARTPTS,"
-                     f"highpass=f=60,lowpass=f=9000,loudnorm=I={MUSIC_LUFS}:TP=-3:LRA=7,"
-                     f"volume={music_volume / MUSIC_BASE_VOLUME:.3f},"
+        import sound_stereo
+        # a bed of recordings already has its level: no low-pass, no dynamic loudness pass
+        shaping = "highpass=f=35," if bed else f"highpass=f=60,lowpass=f=9000,loudnorm=I={MUSIC_LUFS}:TP=-3:LRA=7,"
+        graph.append(f"[{index}:a]aresample={SR},atrim=0:{total:.3f},asetpts=PTS-STARTPTS,{shaping}"
+                     f"volume={music_volume / MUSIC_BASE_VOLUME:.3f},{sound_stereo.duck_filter(duck)}"
                      f"afade=t=out:st={max(0, total - 1):.3f}:d=1[m]")
         index += 1
         if voices:  # lower the music while someone is speaking
-            graph.append(f"[m][k{key}]sidechaincompress=threshold=0.02:ratio=6:attack=20:release=400[m2]")
+            graph.append(f"[m][k{key}]sidechaincompress=threshold=0.02:ratio={duck_ratio():g}:attack=20:release=400[m2]")
             key += 1
             mix.append("[m2]")
         else:
             mix.append("[m]")
-    if effects:
+    if len(stems) > 1:  # buses: duck each stem its own way, then one filter and limiter for all effects
+        parts = []
+        for j, (path, (threshold, ratio, attack, release)) in enumerate(stems):
+            cmd += ["-i", str(path)]
+            graph.append(f"[{index}:a]aresample={SR}[s{j}]")
+            index += 1
+            if voices:
+                graph.append(f"[s{j}][k{key}]sidechaincompress=threshold={threshold}:ratio={ratio}:"
+                             f"attack={attack}:release={release}[d{j}]")
+                key += 1
+                parts.append(f"[d{j}]")
+            else:
+                parts.append(f"[s{j}]")
+        graph.append(f"{''.join(parts)}amix=inputs={len(parts)}:duration=longest:normalize=0,"
+                     + "alimiter=limit=0.9:level=false:latency=1[fx]")
+        mix.append("[fx]")
+    elif effects:
         cmd += ["-i", str(effects)]
-        graph.append(f"[{index}:a]aresample={SR},lowpass=f=7500,alimiter=limit=0.35:level=false[s]")
+        graph.append(f"[{index}:a]aresample={SR},alimiter=limit=0.9:level=false:latency=1[s]")
         index += 1
         if voices:
             graph.append(f"[s][k{key}]sidechaincompress=threshold=0.03:ratio=3:attack=10:release=250[s2]")
@@ -482,14 +619,55 @@ def mux(silent, final, total, clips, music, music_volume, effects):
             mix.append("[s2]")
         else:
             mix.append("[s]")
+    if bed or (effects and wav_channels(effects) == 2):  # bring every stem to stereo at the same level
+        import sound_stereo
+        for k, label in enumerate(mix):
+            graph.append(f"{label}{sound_stereo.UPMIX}[w{k}]")
+            mix[k] = f"[w{k}]"
+    joined = f"{''.join(mix)}amix=inputs={len(mix)}:duration=longest:normalize=0"
+    encode = ["-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", f"{total:.3f}", str(final)]
     # v2 with voice: levels are already set, only limit peaks, so quiet lines are not lifted again
-    final_level = ("alimiter=limit=0.84:level=false" if mix_v2_on() and voices else
-                   f"alimiter=limit=0.95:level=false,loudnorm=I={VOICE_LUFS}:TP=-1.5:LRA=11")
-    graph.append(f"{''.join(mix)}amix=inputs={len(mix)}:duration=longest:normalize=0,"
-                 f"{final_level},aresample=48000,apad[a]")
-    cmd += ["-filter_complex", ";".join(graph), "-map", "0:v", "-map", "[a]", "-c:v", "copy",
-            "-c:a", "aac", "-b:a", "192k", "-t", f"{total:.3f}", str(final)]
-    subprocess.run(cmd, check=True)
+    if mix_v2_on() and voices:
+        graph.append(f"{joined},alimiter=limit=0.84:level=false:latency=1,aresample=48000,apad[a]")
+        subprocess.run(cmd + ["-filter_complex", ";".join(graph), "-map", "0:v", "-map", "[a]"] + encode, check=True)
+        return ""
+    # Otherwise: mix to a file, measure it, then apply ONE gain to the whole video. A single-pass loudnorm
+    # here changed the gain over time and erased the difference between quiet and loud sounds.
+    premix = pathlib.Path(final).with_name("premix.wav")
+    graph.append(f"{joined},aresample=48000,apad,atrim=0:{total:.3f}[a]")
+    subprocess.run(cmd + ["-filter_complex", ";".join(graph), "-map", "[a]", "-c:a", "pcm_f32le", str(premix)],
+                   check=True)
+    lufs, peak = measure_level(premix)
+    gain = final_gain_db(lufs, peak)
+    level = (f"[1:a]volume={gain:.2f}dB,aresample=192000,alimiter=limit={10 ** (FINAL_CEIL_DB / 20):.3f}:"
+             "level=false:latency=1,aresample=48000,apad[a]")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(silent), "-i", str(premix),
+                    "-filter_complex", level, "-map", "0:v", "-map", "[a]"] + encode, check=True)
+    premix.unlink(missing_ok=True)
+    held = lufs is not None and lufs > -60 and gain < VOICE_LUFS - lufs - 0.05
+    return f"final level: constant {gain:+.1f} dB" + (" (held back so peaks are not crushed)" if held else "")
+
+
+FINAL_CEIL_DB = -2.0  # highest sample the final limiter lets through
+FINAL_LIMIT_DB = 6.0  # the limiter may take at most this much off the highest peaks
+FINAL_MAX_GAIN_DB = 20.0
+
+
+def final_gain_db(lufs, peak_db):
+    """The one gain for the finished mix: towards VOICE_LUFS, but never so much that peaks get crushed."""
+    if lufs is None or peak_db is None or lufs <= -60:
+        return 0.0
+    return round(min(VOICE_LUFS - lufs, FINAL_CEIL_DB - peak_db + FINAL_LIMIT_DB, FINAL_MAX_GAIN_DB), 2)
+
+
+def measure_level(path):
+    """-> (integrated LUFS, true peak dBFS), or (None, None) when ffmpeg gives no numbers."""
+    text = subprocess.run(["ffmpeg", "-nostats", "-i", str(path), "-af", "ebur128=peak=true", "-f", "null", "-"],
+                          capture_output=True, text=True).stderr
+    summary = text[text.rfind("Summary:"):]
+    loud = re.search(r"I:\s+(-?[\d.]+) LUFS", summary)
+    peak = re.search(r"Peak:\s+(-?[\d.]+) dBFS", summary)
+    return (float(loud.group(1)), float(peak.group(1))) if loud and peak else (None, None)
 
 
 def audio_report(path):
@@ -782,6 +960,7 @@ def main():
     fps = min(spec["fps"], 30) if draft else spec["fps"]
     preview = bool(spec.get("preview"))
     silent = OUT / "silent.mp4"
+    reused = ""  # report line when the picture of an earlier render is kept
     errors = []
     with sync_playwright() as p:
         # The dead proxy blocks any network traffic that request routing does not catch.
@@ -804,6 +983,9 @@ def main():
             sys.exit(f"HTML must define DURATION (0-{MAX_SECONDS}) and seek(t). Page errors: {errors[:3]}")
         duration = info["duration"]
         cues = spec.get("sfx", []) + page.evaluate("() => Array.isArray(window.SFX) ? window.SFX : []")
+        import sound_plan  # cues with peak_at get their start time here
+        cues = sound_plan.resolve(cues, effect, SR)
+        choice = music_choice(spec["music"], page.evaluate("() => typeof window.MUSIC === 'string' ? window.MUSIC : ''"))
 
         total = max(duration, voice_end + 0.3)  # hold the last frame while the voice finishes
         if total > MAX_SECONDS:
@@ -844,11 +1026,30 @@ def main():
             browser.close()
             contact_sheet(len(times), spec["width"], spec["height"])
             motion_strip(8, spec["width"], spec["height"])
+            import sound_gate  # the preview reports what would stop the full render
+            gate = sound_gate.run(sys.modules[__name__], cues, total, clips, choice, spec, OUT / "gate")
+            scan_lines.insert(0, sound_gate.line(gate["fails"], gate["warns"]))
         else:
-            browser.close()  # each worker opens its own browser
             frames = round(total * fps)
             total = frames / fps
-            render_frames(html, libs, assets, allowed, spec, frames, fps, duration, silent, draft)
+            if spec.get("reuse_video"):  # audio-only replace: check the picture while the page is open
+                import reuse_video
+                try:
+                    opener = urllib.request.build_opener(HttpsOnlyRedirect)
+                    reuse_video.fetch(spec["reuse_video"], OUT / "old.mp4", opener)
+                    reused = reuse_video.prepare(OUT / "old.mp4", silent, spec["width"], spec["height"], fps, total,
+                                                 lambda at: frame(at, True))
+                except (ValueError, OSError, subprocess.CalledProcessError) as error:
+                    sys.exit(f"audio-only replace: {error}")
+                print(reused, flush=True)
+            browser.close()  # each worker opens its own browser
+            import sound_gate  # all audio before any frame: a problem stops here, not after the long render
+            gate = sound_gate.run(sys.modules[__name__], cues, total, clips, choice, spec, OUT)
+            if gate["fails"]:
+                sys.exit(sound_gate.line(gate["fails"], gate["warns"]))
+            print(sound_gate.line([], gate["warns"]), flush=True)
+            if not reused:
+                render_frames(html, libs, assets, allowed, spec, frames, fps, duration, silent, draft)
 
     report = [f"duration={total:.2f}s"]
     report.append(f"output: {spec['width']}x{spec['height']} at {fps} fps"
@@ -858,36 +1059,35 @@ def main():
         report.append("frames at: " + ", ".join(f"{t:.2f}" for t in times))
         report.append(f"motion strip: 8 frames from {motion_at:.2f}s, every 0.2s (default = biggest change found by the scan; set motion_at to inspect another moment)")
         report += scan_lines
-    report += CUT_NOTES
+    report += CUT_NOTES + ([reused] if reused else [])
     report += [f"page error: {e}" for e in errors[:5]] + [f"blocked: {u}" for u in blocked[:5]]
     (OUT / "report.txt").write_text("\n".join(report)[:3000], encoding="utf-8")
     print("\n".join(report))
     if preview:
         return
 
-    music = None
-    if spec["music"] == "default":
-        default_music(total, OUT / "music.wav")
-        music = (OUT / "music.wav", "wav")
-    elif spec["music"] in ("happy", "sad", "tense", "epic", "calm", "funny", "romantic"):
-        mood_music(spec["music"], total, OUT / "music.wav")
-        music = (OUT / "music.wav", "wav")
-    elif spec["music"] != "none":
-        suffix = pathlib.Path(spec["music"].split("?")[0]).suffix.lower()
-        if suffix not in AUDIO_FORMATS:
-            sys.exit("Music URL must end in .mp3, .wav, .ogg or .m4a")
-        path = OUT / f"music{suffix}"
-        download(spec["music"], path)
-        music = (path, AUDIO_FORMATS[suffix])
-
-    effects = OUT / "sfx.wav" if sfx_track(cues, total, OUT / "sfx.wav") else None
-    mux(silent, OUT / "video.mp4", total, clips, music, spec["music_volume"], effects)
+    music, bed, music_note, effects = (gate[k] for k in ("music", "bed", "music_note", "effects"))
+    level_note = mux(silent, OUT / "video.mp4", total, clips, music, spec["music_volume"], effects,
+                     bed=bed, **sfx_mix_options(cues, clips))
+    note = "\n".join(x for x in (level_note, music_note, recorded_note(),
+                                 sound_gate.line([], gate["warns"]) if gate["warns"] else "") if x)
+    if note:
+        with open(OUT / "report.txt", "a", encoding="utf-8") as handle:
+            handle.write("\n" + note)
+        print(note)
     print(f"Done: out/video.mp4 ({total:.2f}s)")
     summary = audio_report(OUT / "video.mp4")
     if summary:
         with open(OUT / "report.txt", "a", encoding="utf-8") as handle:
             handle.write("\n" + summary)
         print(summary)
+    if effects:
+        import sound_qa
+        synced = sound_qa.summary(OUT / "video.mp4", cues, effects, effect,
+                                  **qa_music(music, bed, spec["music_volume"]))
+        with open(OUT / "report.txt", "a", encoding="utf-8") as handle:
+            handle.write("\n" + synced)
+        print(synced)
     import release_notes  # flags REPORT_V2 / MEDIA_CHECK, OFF by default
     extra = release_notes.extra_lines(OUT / "video.mp4", total, os.environ.get("HTML_PAYLOAD", ""), html)
     if extra:

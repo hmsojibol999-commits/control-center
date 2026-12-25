@@ -27,6 +27,9 @@ const VOICE_SET: ReadonlySet<string> = new Set(HTML_VOICES);
 const voiceName = z.string().refine((v) => VOICE_SET.has(v), { message: `Unknown voice. Use one of: ${HTML_VOICES.join(", ")}` });
 const sfxName = z.string().refine((v) => SFX_SET.has(v), { message: "Unknown sound name. All valid names are listed in list_toolbox." });
 const rate = z.number().int().min(-50).max(50);
+const MUSIC_WORD = /^(default|none|happy|sad|tense|epic|calm|funny|romantic|rec_(minimal|cinematic|tactile|ambient|energetic|luxury))$/;
+const musicName = z.string().refine((v) => MUSIC_WORD.test(v) || httpsUrl.safeParse(v).success,
+  { message: "music: default, none, a mood, rec_<style> or an https:// URL" });
 
 const EMOTION_NAMES: ReadonlySet<string> = new Set(["hook", "teach", "example", "calm", "cta", "happy", "excited", "sad", "tender", "angry", "scared", "whisper", "serious", "funny", "tired"]);
 const styleName = z.string().refine((v) => {
@@ -37,6 +40,7 @@ const styleName = z.string().refine((v) => {
 const SPEAKER_SET: ReadonlySet<string> = new Set(["man", "woman", "boy", "girl", "old_man", "old_woman"]);
 const speakerName = z.string().refine((v) => SPEAKER_SET.has(v), { message: "Unknown speaker. Use: man woman boy girl old_man old_woman" });
 
+// sfx items use passthrough to keep pan, pan_to, fade_in, fade_out, pitch, reverb, bus (checked in scripts/sound_stereo.py).
 export const HtmlSpecShape = {
   html: z.string().min(1).describe("Complete self-contained HTML. Must define DURATION (seconds) and seek(t)."),
   voiceover: z.array(z.object({
@@ -57,7 +61,7 @@ export const HtmlSpecShape = {
     at: z.number().min(0).max(600),
     name: sfxName,
     volume: z.number().min(0).max(1).optional(),
-  })).max(200).default([]).describe("Sound names: see list_toolbox."),
+  }).passthrough()).max(200).default([]).describe("Sound names: see list_toolbox."),
   draft: z.boolean().default(false).describe("true = quick check only (30 fps). Never for the final video"),
   preview: z.boolean().default(false).describe("true = only a contact sheet of frames, returned by check_render"),
   preview_times: z.array(z.number().min(0).max(600)).max(9).default([]),
@@ -67,9 +71,11 @@ export const HtmlSpecShape = {
   width: z.number().int().min(240).max(1920).refine(even, "must be even").default(1920),
   height: z.number().int().min(240).max(1920).refine(even, "must be even").default(1080),
   fps: z.number().int().min(10).max(60).default(60),
-  music: z.union([z.enum(["default", "none", "happy", "sad", "tense", "epic", "calm", "funny", "romantic"]), httpsUrl]).default("default")
-    .describe('"default", "none", a mood, or an https mp3/wav/ogg/m4a URL'),
+  music: musicName.default("default")
+    .describe('"default", "none", a mood, rec_<style>, or https mp3/wav/ogg/m4a URL'),
   music_volume: z.number().min(0).max(1).default(0.35),
+  sound_preset: z.enum(["clean", "punchy", "cinematic", "calm"]).optional(),
+  reuse_video: httpsUrl.optional().describe("Earlier video_url: remix sound only."),
   assets: z.array(z.object({
     name: z.string().regex(/^[A-Za-z0-9_-][A-Za-z0-9._-]{0,79}$/, "plain file name only"),
     url: httpsUrl,

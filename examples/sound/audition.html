@@ -1,0 +1,21 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+html,body{margin:0;width:100vw;height:100vh;background:#0b0e16;color:#fff;font-family:sans-serif;overflow:hidden}
+div{position:absolute;left:0;width:100%;text-align:center}
+#n{top:28%;font-size:260px;font-weight:700;color:#ffc24b}#name{top:56%;font-size:40px}#cat{top:63%;font-size:32px;color:#8fa3c8}
+#top{top:8%;font-size:34px;color:#8fa3c8}#bar{top:72%;left:10%;height:14px;background:#4da3ff}
+</style></head><body><div id="top"></div><div id="n"></div><div id="name"></div><div id="cat"></div><div id="bar"></div>
+<script>
+// Audition: one recorded sound at a time, numbered, no music and no voice.
+var DURATION = 193.0;
+const ROWS = [[1,"kenney_ui_click_001","ui",0.0,2.0],[2,"kenney_ui_click_002","ui",2.0,2.0],[3,"kenney_ui_select_001","ui",4.0,2.0],[4,"kenney_ui_select_002","ui",6.0,2.0],[5,"kenney_ui_switch_001","ui",8.0,2.0],[6,"kenney_ui_switch_002","ui",10.0,2.0],[7,"kenney_ui_tick_001","ui",12.0,2.0],[8,"kenney_ui_tick_002","ui",14.0,2.0],[9,"kenney_ui_confirmation_001","ui",16.0,2.0],[10,"kenney_ui_confirmation_002","ui",18.0,2.0],[11,"kenney_ui_error_001","ui",20.0,2.0],[12,"kenney_ui_error_002","ui",22.0,2.0],[13,"kenney_ui_drop_001","ui",24.0,2.0],[14,"kenney_ui_drop_002","ui",26.0,2.0],[15,"rec_triangle","ui",28.0,4.5],[16,"rec_impact_soft","foley",32.5,2.0],[17,"rec_click_real","foley",34.5,2.0],[18,"rec_pop_real","foley",36.5,2.0],[19,"rec_tick_soft","foley",38.5,2.0],[20,"rec_tick_knock","foley",40.5,2.0],[21,"kenney_ui_maximize_001","transition",42.5,2.0],[22,"kenney_ui_minimize_001","transition",44.5,2.0],[23,"rec_whoosh_air","transition",46.5,2.0],[24,"rec_whoosh_mid","transition",48.5,2.0],[25,"rec_whoosh_long","transition",50.5,2.0],[26,"rec_swoosh_small","transition",52.5,2.0],[27,"rec_swipe","transition",54.5,2.0],[28,"rec_riser","transition",56.5,3.0],[29,"rec_impact_tight","impact",59.5,2.0],[30,"rec_impact_small","impact",61.5,2.0],[31,"rec_impact_cinema","impact",63.5,5.0],[32,"rec_impact_drama","impact",68.5,5.0],[33,"rec_sub_boom","impact",73.5,2.0],[34,"rec_vibes_c3","music",75.5,7.0],[35,"rec_vibes_e3","music",82.5,7.0],[36,"rec_vibes_b3","music",89.5,7.0],[37,"rec_vibes_d4","music",96.5,7.0],[38,"rec_vibes_a4","music",103.5,7.0],[39,"rec_vibes_c5","music",110.5,4.6],[40,"rec_piano_g2","music",115.1,7.0],[41,"rec_kalimba_b3","music",122.1,5.9],[42,"rec_kalimba_a4","music",128.0,4.3],[43,"rec_kalimba_b4","music",132.3,4.3],[44,"rec_marimba_c2","music",136.6,7.0],[45,"rec_marimba_c4","music",143.6,4.5],[46,"rec_marimba_b4","music",148.1,2.9],[47,"rec_cymbal_swell","music",151.0,7.0],[48,"rec_cymbal_soft","music",158.0,7.0],[49,"rec_bass_drum","music",165.0,7.0],[50,"rec_bass_drum_swell","music",172.0,7.0],[51,"rec_shaker","music",179.0,2.0],[52,"rec_room_apartment","atmosphere",181.0,4.0],[53,"rec_room_quiet","atmosphere",185.0,4.0],[54,"rec_room_bedroom","atmosphere",189.0,4.0]];
+for (const r of ROWS) window.SFX.push({at: +(r[3] + 0.4).toFixed(2), name: r[1]});
+const el = id => document.getElementById(id);
+function seek(t) {
+  let r = ROWS[0];
+  for (const x of ROWS) if (t >= x[3]) r = x;
+  el('top').textContent = 'SOUND CHECK  ' + r[0] + ' / ' + ROWS.length;
+  el('n').textContent = r[0]; el('name').textContent = r[1]; el('cat').textContent = r[2];
+  el('bar').style.width = (80 * Math.min(1, (t - r[3]) / r[4])) + '%';
+}
+</script></body></html>
