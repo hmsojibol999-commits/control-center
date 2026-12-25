@@ -4,7 +4,7 @@
  "goal": "Make every video's sound right from the engine itself: stable level, balanced sounds, correct timing with visuals, and checks that stop a bad video before the full render. Sajib approved start on 12-25.",
  "status": "active",
  "created": "2026-12-25T05:46:31.130Z",
- "updated": "2026-12-25T07:13:40.575Z",
+ "updated": "2026-12-25T07:15:04.345Z",
  "tasks": [
   {
    "id": 1,
@@ -66,10 +66,9 @@
   "Recorded effects leveled at runtime (not stored in catalog), loudest 100 ms: ui -24, foley -20, transition/music -18, impact -17, atmosphere -38; why: peak cap limits short clicks. recorded_music keeps load(). Taste values, not ear-checked.",
   "Audio-only replace checks size/fps/length + 12 sample frames (worst 16x16 block <=12; same page 1.9-3.0, changed >100). A change only between samples can slip through."
  ],
- "next": "T8: numbered audition (one sound at a time, no music) for Sajib's ear. Find existing sound test page in examples/; preview first (gate), then ONE render with engine_ref dev, give link; record approved list.",
- "last_sha": "907dafba2cbbba435452d3b136e2ff7712ac0ac5",
+ "next": "T8: check_render 998a693c7cfd4831b63c8f8de0ef9603 (preview of examples/sound/audition.html, engine_ref dev, 720x1280, fps 10). Gate PASS -> same call preview:false, ONE render, give link, wait for Sajib's approved numbers.",
+ "last_sha": "bfd3da105699094f4d4bea8c5c2a4add907affea",
  "log": [
-  "12-25T06:32 auto: run_command 74223baf: set -e",
   "12-25T06:33 auto: run_command 963c4312: set -e",
   "12-25T06:34 auto: commit f5e691a to dev: sound T5: gate checks each cue alone (timing) and together (loudness, crowding)",
   "12-25T06:34 auto: run_command 7949dfcb: set -e",
@@ -108,7 +107,8 @@
   "12-25T07:12 auto: run_command 6c4691b7: ls examples | grep -i -E 'sound|sfx|audition'; git log --diff-filter=A --name-only --format='%h %s' ",
   "12-25T07:12 auto: run_command 6d39c769: ls scripts/*timing* ; python3 - <<'E'",
   "12-25T07:13 auto: run_command 29d683ae: cat > /tmp/gen.py <<'E'",
-  "12-25T07:13 auto: render_html job 998a693c7cfd4831b63c8f8de0ef9603 (preview)"
+  "12-25T07:13 auto: render_html job 998a693c7cfd4831b63c8f8de0ef9603 (preview)",
+  "12-25T07:15 Audition page + audition-list.txt committed: 54 recorded sounds, 193 s. Preview job 998a693c7cfd4831b63c8f8de0ef9603 running; full render not started."
  ],
  "notes": [
   "12-25 Sajib: final sound test disappointed him; fix the ENGINE, he will make all kinds of videos with it.",
@@ -118,5 +118,5 @@
   "12-25 Sajib: no repeated renders. Agent fixes everything first, engine checks before frames, ONE render at the end, then give the download link."
  ],
  "plan": "Basis: SOUND_ENGINE_REPORT.md (dev), sections A, C, D. Work on dev only, no ship without Sajib. Each step: unit test + audio-only measurement; no video render until the steps pass.\nPass rules: final stage keeps level differences (<=1 dB); same sound type within +-3 dB, room tone under music; struck sounds: visual and onset within 17 ms; isolated sync 100%.\nDelivery rules: audio mix + gates + a few frames before frame rendering; FAIL = no render, no link; one full render; audio-only fixes reuse frames; 10-15 s sample before a big video; ear-approved sound list (Sajib).\nLimit: no tool judges whether effects/music sound nice (analyze_media ear is speech only).",
- "report": "T1-T4 done on dev (cad4133). Gate: audio+trial mix before frames; unknown/missing/out-of-range sound or mix error stops render; preview reports it. Render image: single and sharded-stage PASS/FAIL paths ok, preview FAIL line ok, 34/34 python tests ok. Not verified: real GitHub render workflow, by ear. No ship."
+ "report": "DONE: T1-T7, T11 on dev. T6: one effects chain for synth+recorded, alimiter latency=1 (9.93 ms -> 0). T7: render_html reuse_video=<earlier video_url> mixes only sound; picture checked (12 frames); docker e2e pass, check + CI green at 907dafb. DOING T8: audition page, preview running. LEFT: T8 approval by ear, T9 sample + full video, T10 docs, ship. NOT VERIFIED: nothing ear-checked; real GitHub render with new code (preview is the first try); audio-only replace through the MCP tool (needs ship + connector refresh)."
 }
