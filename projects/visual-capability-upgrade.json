@@ -4,7 +4,7 @@
  "goal": "Make control-center's visual engine able to produce a much wider range of original videos, without templates and without reducing Claude's creative freedom. Sajib's full English brief given 2026-12-25; on his word it is a project.",
  "status": "active",
  "created": "2026-12-25T10:25:09.788Z",
- "updated": "2026-12-25T11:56:55.229Z",
+ "updated": "2026-12-25T11:58:38.262Z",
  "tasks": [
   {
    "id": 1,
@@ -102,7 +102,6 @@
  "next": "Nature + explainer preview scenes (engine_ref dev, window.CHECKS where action); then final report (T7); ask before ship; new-chat proof. Test B final MP4 not verified.",
  "last_sha": "3a1f2f9b6b8cbe7c1865b3c9227bf501ec804af3",
  "log": [
-  "12-25T10:36 auto: run_command 33175f4a: cat > /tmp/q.py <<'EOF'",
   "12-25T10:36 auto: commit 30d2850 to dev: visual T6: capability test A (3D mechanical garden; a test scene, not a template",
   "12-25T10:37 auto: render_html job 050254dcfbbb449e9e4089967b1f8deb (preview)",
   "12-25T10:41 auto: render_html job b17b36082bfc449e9bd9d6d0ceb50476",
@@ -141,7 +140,8 @@
   "12-25T11:53 Test B preview 8b7674fb viewed OK: photo, text, 3D count, footage, transitions; 7 safe-area warnings. No final MP4 viewed.",
   "12-25T11:55 auto: commit 3a1f2f9 to dev: docs: 3D modules, READY, footage, FX.act, FX.surface (libs doc, CAPABILITIES, LI",
   "12-25T11:56 3a1f2f9: 4 docs updated on dev, typecheck/build/test PASS. T7 left: final report.",
-  "12-25T11:56 auto: render_html job b9926f5c9596462c9feb972ca715ed7c (preview)"
+  "12-25T11:56 auto: render_html job b9926f5c9596462c9feb972ca715ed7c (preview)",
+  "12-25T11:58 auto: render_html job 2a0751aeeb4a466283ea67831b0d3b7d (preview)"
  ],
  "notes": [
   "12-25 brief = project; work only on dev; no ship/main without his clear yes.",
