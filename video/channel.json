@@ -93,7 +93,8 @@
      "value": "human heart"
     }
    ],
-   "better": "detailed cutaway 3D model with chambers, valves and blood flow"
+   "better": "detailed cutaway 3D model with chambers, valves and blood flow",
+   "next": "videos/heart-bn.html (dev afe328e): check preview job 5632483fd0204230a238928fa67945df, fix, final render (bn-BD-Nabanita, calm, 1080x1920), analyze_media."
   }
  ],
  "used": [
