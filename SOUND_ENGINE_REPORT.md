@@ -24,7 +24,7 @@ Room tone-ও peak 0.7-এ তোলা হয় (400 ms মাপে -12.5 থ
 ঠিক করা: catalog-এ প্রতি সাউন্ডে anchor = onset বা peak।
 
 ### P0-5. দৃশ্য সাউন্ডের timing জানে না
-Page পায় VOICE ও খালি SFX; সাউন্ড কখন শুরু বা peak তা পায় না, তাই test page-এ হাতে লেখা সংখ্যা। ফল (সাউন্ড বনাম animation): whoosh_air 0.36 s দেরি, whoosh_mid 0.35, whoosh_long 0.30, swoosh_small 0.21 s দেরি; vibes_c3 0.40 s আগে; bass_drum_swell শুরু 42.75 s-এ অথচ bar আসে 46.4 s-এ (3.65 s দেরি)।
+Page পায় VOICE ও খালি SFX; সাউন্ড কখন শুরু বা peak তা পায় না, তাই test page-এ হাতে লেখা সংখ্যা। ফল (সাউন্ড বনাম animation): whoosh_air 0.36 s দেরি, whoosh_mid 0.35, whoosh_long 0.30, swoosh_small 0.21 s দেরি; vibes_c3 0.40 s আগে; bass_drum_swell শুরু 42.75 s-এ (drum-এর আলো তখনই শুরু হয়), কিন্তু progress bar আসে 46.4 s-এ (3.65 s দেরি)।
 ঠিক করা: engine page-এ `window.SOUNDS` {name: onset, peak, length} দেবে; animation ওখান থেকে চলবে।
 
 ### P1
