@@ -4,7 +4,7 @@
  "goal": "Make every video's sound right from the engine itself: stable level, balanced sounds, correct timing with visuals, and checks that stop a bad video before the full render. Sajib approved start on 12-25.",
  "status": "active",
  "created": "2026-12-25T05:46:31.130Z",
- "updated": "2026-12-25T07:07:14.786Z",
+ "updated": "2026-12-25T07:07:19.161Z",
  "tasks": [
   {
    "id": 1,
@@ -68,7 +68,6 @@
  "next": "T7 WIP: test_reuse_video fails at 0.07s (block 29). Suspect ffmpeg -ss rounding in reuse_video.old_frame picks next frame: measure, fix. Then tool option in cloudflare/htmlspec.ts + worker.ts.",
  "last_sha": "034e6dc0fa2708eefb4c60c511cbddafb6ffe071",
  "log": [
-  "12-25T05:57 auto: run_command 5938064d: set -e",
   "12-25T05:57 auto: run_command 67ce23d2: sed -n 10,75p examples/sound/sound-test-60s.html; echo ---; grep -nE \"\\b(L|LAG|SFXT|T)\\[|peak_at|SFX",
   "12-25T05:58 auto: run_command 434ac1c0: grep -nE \"c\\.lag|\\.lag\\b|c\\.len|\\.synth|INFO\" examples/sound/sound-test-60s.html | head -30; grep -n",
   "12-25T05:59 auto: commit 1d4d626 to dev: sound T3 (WIP, timing table next): anchor onset or peak per sound; table builder",
@@ -107,7 +106,8 @@
   "12-25T06:57 auto: run_command 301bd068: git log -1 --format=%h; docker run --rm -v \"$PWD\":/w -w /w --entrypoint sh ghcr.io/hmsojibol999-comm",
   "12-25T07:06 T7 engine committed to 034e6dc, test FAILING in docker; CI not checked; code comment about 29 is unverified",
   "12-25T07:06 auto: run_command 22947cbe: cat > diag.py <<'E'",
-  "12-25T07:07 auto: commit dcfa19f to dev: sound T7: take the right frame from the earlier video (seek half a frame early)"
+  "12-25T07:07 auto: commit dcfa19f to dev: sound T7: take the right frame from the earlier video (seek half a frame early)",
+  "12-25T07:07 auto: run_command e8f5cfbe: git log -1 --format=%h; docker run --rm -v \"$PWD\":/w -w /w --entrypoint sh ghcr.io/hmsojibol999-comm"
  ],
  "notes": [
   "12-25 Sajib: final sound test disappointed him; fix the ENGINE, he will make all kinds of videos with it.",
