@@ -138,10 +138,10 @@ async function dispatchHtmlWorkflow(env: Env, workflowFile: string, jobId: strin
   });
 }
 
-// Final renders run on the sharded workflow (many runners at once); previews and any
-// sharded dispatch failure fall back to the legacy single-runner workflow.
-async function dispatchHtmlRender(env: Env, jobId: string, payload: string, preview = false, engineRef?: string): Promise<void> {
-  if (!preview) {
+// Final renders run on the sharded workflow (many runners at once); previews, audio-only replaces and any
+// sharded dispatch failure use the single-runner workflow.
+async function dispatchHtmlRender(env: Env, jobId: string, payload: string, single = false, engineRef?: string): Promise<void> {
+  if (!single) {
     try {
       await dispatchHtmlWorkflow(env, HTML_SHARDED_WORKFLOW_FILE, jobId, payload, engineRef);
       return;
@@ -277,7 +277,7 @@ function buildServer(controlEnv: Env, origin: string): McpServer {
         });
       }
       const jobId = crypto.randomUUID().replaceAll("-", "");
-      await dispatchHtmlRender(env, jobId, payload, args.preview === true, engine_ref);
+      await dispatchHtmlRender(env, jobId, payload, args.preview === true || !!args.reuse_video, engine_ref);
       remember(STARTED_RENDERS, key, jobId, Date.now());
       await autoLog(controlEnv, `render_html job ${jobId}${args.preview === true ? " (preview)" : ""}`);
       return textResult({
