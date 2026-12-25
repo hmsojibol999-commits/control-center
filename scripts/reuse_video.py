@@ -11,8 +11,8 @@ from PIL import Image
 
 MAX_VIDEO = 1024 * 1024 * 1024
 BLOCK = 16
-# Worst 16x16 block, mean grey difference. Measured (640x480, x264 crf 18): same page 1.9, changed word or moved
-# box above 100. The page frame must be scaled with Lanczos like the renderer, or sharp edges alone reach 29.
+# Worst 16x16 block, mean grey difference. Measured (640x480, x264 crf 18): same page 1.9 to 3.0, changed word or
+# moved box above 100.
 MAX_BLOCK_DIFF = 12.0
 
 
@@ -70,7 +70,8 @@ def prepare(old, silent, width, height, fps, total, frame, samples=12):
     worst = 0.0
     for i in range(samples):
         at = int(total * fps * (i + 0.5) / samples) / fps  # exactly on a frame
-        diff = block_diff(grey(frame(at), (width, height)), grey(old_frame(old, at)))
+        # seek half a frame early: a rounded timestamp just past the frame makes ffmpeg return the next one
+        diff = block_diff(grey(frame(at), (width, height)), grey(old_frame(old, max(0.0, at - 0.5 / fps))))
         if diff > MAX_BLOCK_DIFF:
             raise ValueError(f"picture differs at {at:.2f}s (block difference {diff:.0f}): a full render is needed")
         worst = max(worst, diff)
