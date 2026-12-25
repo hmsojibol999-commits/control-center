@@ -16,6 +16,7 @@ import time
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import render_html as rh  # noqa: E402
+import page_ready  # noqa: E402
 import release_notes  # noqa: E402
 from playwright.sync_api import sync_playwright  # noqa: E402
 
@@ -190,7 +191,7 @@ def stage_timeline():
     errors = []
     with sync_playwright() as p:
         browser = p.chromium.launch(args=["--proxy-server=http://127.0.0.1:9",
-                                          "--force-webrtc-ip-handling-policy=disable_non_proxied_udp"])
+                                          "--force-webrtc-ip-handling-policy=disable_non_proxied_udp", *rh.GL_ARGS])
         context = browser.new_context(viewport={"width": spec["width"], "height": spec["height"]},
                                       device_scale_factor=1, service_workers="block")
         context.route("**/*", make_route(html, page_libs(), assets, allowed))
@@ -199,6 +200,7 @@ def stage_timeline():
         page.on("pageerror", lambda e: errors.append(str(e)[:200]))
         page.goto(rh.ORIGIN, wait_until="load")
         page.evaluate("() => document.fonts.ready.then(() => true)")
+        page_ready.wait_ready(page)
         info = page.evaluate("""() => ({
             duration: typeof DURATION === 'number' ? DURATION : null,
             seek: typeof seek === 'function' })""")

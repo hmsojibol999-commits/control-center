@@ -57,7 +57,7 @@ def main():
     started = time.time()
     with sync_playwright() as p:
         browser = p.chromium.launch(args=["--proxy-server=http://127.0.0.1:9",
-                                          "--force-webrtc-ip-handling-policy=disable_non_proxied_udp"])
+                                          "--force-webrtc-ip-handling-policy=disable_non_proxied_udp", *rh.GL_ARGS])
         context = browser.new_context(viewport={"width": width, "height": height},
                                       device_scale_factor=args.scale, service_workers="block")
         context.route("**/*", route)
@@ -67,6 +67,7 @@ def main():
         page.goto(rh.ORIGIN, wait_until="load")
         page.add_style_tag(content="html,body{background:transparent!important}[data-render-hide]{display:none!important}")
         page.evaluate("() => document.fonts.ready.then(() => true)")
+        rh.page_ready.wait_ready(page)
         info = page.evaluate("() => ({d: typeof DURATION === 'number' ? DURATION : null, s: typeof seek === 'function'})")
         if not info["s"] or not info["d"] or not 0 < info["d"] <= MAX_SECONDS:
             sys.exit(f"page must define DURATION (0-{MAX_SECONDS}) and seek(t). Page errors: {errors[:3]}")

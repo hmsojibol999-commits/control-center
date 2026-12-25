@@ -710,6 +710,7 @@ def extra_libs():
         found[f"lib/{wrapper.stem}.js"] = wrapper
     base = os.environ.get("LIBS_DIR")
     if base:
+        found.update(page_ready.three_libs(base))
         manifest = json.loads((here / "libs.json").read_text(encoding="utf-8"))
         for name, rel in manifest.items():
             path = pathlib.Path(base) / rel
@@ -725,6 +726,7 @@ def inject(html, timings):
             f'<script src="{ORIGIN}lib/toolbox.js"></script>')
     if os.environ.get("GSAP_JS"):
         tags += f'<script src="{ORIGIN}lib/gsap.js"></script>'
+    tags += page_ready.importmap(html, ORIGIN)
     for pattern in (r"<head[^>]*>", r"<html[^>]*>", r"<!doctype[^>]*>"):
         found = re.search(pattern, html, re.IGNORECASE)
         if found:
@@ -849,6 +851,7 @@ def _chunk_worker(job):
         page.goto(ORIGIN, wait_until="load")
         page.add_style_tag(content="[data-render-hide]{display:none!important}")
         page.evaluate("() => document.fonts.ready.then(() => true)")
+        page_ready.wait_ready(page)
         ffmpeg = subprocess.Popen(
             ["ffmpeg", "-y", "-loglevel", "error", "-f", "image2pipe", "-c:v", "png", "-framerate", str(fps), "-i", "-",
              "-vf", f"scale={width}:{height}:flags=lanczos", "-threads", str(threads)] + enc + [part],
@@ -976,11 +979,15 @@ def main():
         page.goto(ORIGIN, wait_until="load")
         page.add_style_tag(content="[data-render-hide]{display:none!important}")
         page.evaluate("() => document.fonts.ready.then(() => true)")
+        try:
+            page_ready.wait_ready(page)
+        except Exception as error:
+            sys.exit(f"{str(error)[:300]}. Page errors: {errors[:3]} blocked: {blocked[:3]}")
         info = page.evaluate("""() => ({
             duration: typeof DURATION === 'number' ? DURATION : null,
             seek: typeof seek === 'function' })""")
         if not info["seek"] or not info["duration"] or not 0 < info["duration"] <= MAX_SECONDS:
-            sys.exit(f"HTML must define DURATION (0-{MAX_SECONDS}) and seek(t). Page errors: {errors[:3]}")
+            sys.exit(f"HTML must define DURATION (0-{MAX_SECONDS}) and seek(t). Page errors: {errors[:3]} blocked: {blocked[:3]}")
         duration = info["duration"]
         cues = spec.get("sfx", []) + page.evaluate("() => Array.isArray(window.SFX) ? window.SFX : []")
         import sound_plan  # cues with peak_at get their start time here

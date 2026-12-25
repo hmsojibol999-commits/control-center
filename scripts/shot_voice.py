@@ -9,6 +9,10 @@ import json
 import os
 import pathlib
 import re
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).parent))
+import page_ready  # noqa: E402
 
 HERE = pathlib.Path(__file__).parent
 NOTE = "voice stub injected (made-up timings: 4 lines x 6 words, 0.45 s a word; real timing is NOT checked)"
@@ -40,6 +44,8 @@ def libs(env=None):
         found[f"lib/{wrapper.stem}.js"] = wrapper
     base = env.get("LIBS_DIR")
     manifest = HERE / "libs.json"
+    if base:
+        found.update(page_ready.three_libs(base))
     if base and manifest.is_file():
         for name, rel in json.loads(manifest.read_text(encoding="utf-8")).items():
             path = pathlib.Path(base) / rel
@@ -55,6 +61,7 @@ def inject(html, origin, gsap=False, voice=None):
             f'<script src="{origin}lib/toolbox.js"></script>')
     if gsap:
         tags += f'<script src="{origin}lib/gsap.js"></script>'
+    tags += page_ready.importmap(html, origin)
     for pattern in (r"<head[^>]*>", r"<html[^>]*>", r"<!doctype[^>]*>"):
         found = re.search(pattern, html, re.IGNORECASE)
         if found:
