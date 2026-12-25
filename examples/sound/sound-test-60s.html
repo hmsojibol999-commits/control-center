@@ -517,7 +517,7 @@ function instruments(t) {
     bar(170 + k * 92, 230, 74, 300 - k * 24, 'vibes_' + n, '#c9d6ee', t, n.toUpperCase());
     box(180 + k * 92, 545 - k * 24, 54, 110, 8, '#4a5270');
   });
-  text('VIBRAPHONE', 420, 690, 28, '#c58bff', 'center', 700, 'JetBrains Mono');
+  text('VIBRAPHONE', 420, 672, 28, '#c58bff', 'center', 700, 'JetBrains Mono');
   ['c2','c4','b4'].forEach((n, k) => bar(800 + k * 104, 230, 84, 340 - k * 50, 'marimba_' + n, '#c98a52', t, n.toUpperCase()));
   text('MARIMBA', 950, 620, 28, '#c58bff', 'center', 700, 'JetBrains Mono');
   // kalimba
@@ -538,7 +538,7 @@ function instruments(t) {
   for (let k = 1; k < 5; k++) { g.beginPath(); g.ellipse(0, 0, 170 - k * 34, 42 - k * 8, 0, 0, 7); g.strokeStyle = '#a97e2c'; g.lineWidth = 2; g.stroke(); }
   g.restore();
   glow(400, 778, 260, '#ffd978', Math.max(cy, sw) * .8);
-  text(NUM.rec_cymbal_soft + ' soft  |  ' + NUM.rec_cymbal_swell + ' swell', 400, 704, 22, '#ffffff', 'center', 600, 'JetBrains Mono');
+  text(NUM.rec_cymbal_soft + ' soft  |  ' + NUM.rec_cymbal_swell + ' swell', 400, 718, 22, '#ffffff', 'center', 600, 'JetBrains Mono');
   // bass drum
   const de = Math.max(lastHit('bass_drum', t), env({T: 48.15, lag: 5.4, len: 2, volume: 1}, t));
   circ(960, 758, 108 + 14 * de, '#2a2030', '#ff6fb1', 12); circ(960, 758, 76 + 10 * de, '#e9e2d8');
