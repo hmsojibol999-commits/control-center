@@ -4,7 +4,7 @@
  "goal": "Make every video's sound right from the engine itself: stable level, balanced sounds, correct timing with visuals, and checks that stop a bad video before the full render. Sajib approved start on 12-25.",
  "status": "active",
  "created": "2026-12-25T05:46:31.130Z",
- "updated": "2026-12-25T05:55:30.099Z",
+ "updated": "2026-12-25T05:56:38.784Z",
  "tasks": [
   {
    "id": 1,
@@ -14,7 +14,7 @@
   {
    "id": 2,
    "title": "C2 per-sound loudness gain in catalog, low atmosphere target, apartment tone gap",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 3,
@@ -55,11 +55,18 @@
    "id": 10,
    "title": "Docs: CAPABILITIES, sound skill, report results",
    "status": "todo"
+  },
+  {
+   "id": 11,
+   "title": "Level synth effects too (report P0-2: -39.8 to -11.4 dB); only recorded sounds are leveled so far",
+   "status": "todo"
   }
  ],
- "decisions": [],
- "next": "T2: per-sound loudness gain (scripts/sound_assets.py prepare), low atmosphere target, apartment room-tone gap; test + measure in render image. TRAP: short clicks read low on 400 ms window; test measures baseline first.",
- "last_sha": "311080ea25a696f182f917cf46657852a89ffb8d",
+ "decisions": [
+  "Recorded effects leveled at runtime (not stored in catalog), loudest 100 ms: ui -24, foley -20, transition/music -18, impact -17, atmosphere -38; why: peak cap limits short clicks. recorded_music keeps load(). Taste values, not ear-checked."
+ ],
+ "next": "T3: anchor = onset or peak per sound (scripts/sound_plan.py lag/resolve, sound_catalog.json) + window.SOUNDS to the page; sound test page uses it. TRAP: riser/swell/impact_cinema stay peak-anchored.",
+ "last_sha": "88881be90d68af2a485af25ec4a858ddf1231e74",
  "log": [
   "12-25T05:47 auto: commit 7533f16 to dev: sound T1: one constant final gain instead of single-pass loudnorm, with test",
   "12-25T05:47 auto: run_command 243a19b9: set -e",
@@ -79,5 +86,6 @@
   "12-25 Sajib: hates repeated big renders; one full render, errors caught before it.",
   "Reply in simple short Bangla."
  ],
- "plan": "Basis: SOUND_ENGINE_REPORT.md (dev), sections A, C, D. Work on dev only, no ship without Sajib. Each step: unit test + audio-only measurement; no video render until the steps pass.\nPass rules: final stage keeps level differences (<=1 dB); same sound type within +-3 dB, room tone under music; struck sounds: visual and onset within 17 ms; isolated sync 100%.\nDelivery rules: audio mix + gates + a few frames before frame rendering; FAIL = no render, no link; one full render; audio-only fixes reuse frames; 10-15 s sample before a big video; ear-approved sound list (Sajib).\nLimit: no tool judges whether effects/music sound nice (analyze_media ear is speech only)."
+ "plan": "Basis: SOUND_ENGINE_REPORT.md (dev), sections A, C, D. Work on dev only, no ship without Sajib. Each step: unit test + audio-only measurement; no video render until the steps pass.\nPass rules: final stage keeps level differences (<=1 dB); same sound type within +-3 dB, room tone under music; struck sounds: visual and onset within 17 ms; isolated sync 100%.\nDelivery rules: audio mix + gates + a few frames before frame rendering; FAIL = no render, no link; one full render; audio-only fixes reuse frames; 10-15 s sample before a big video; ear-approved sound list (Sajib).\nLimit: no tool judges whether effects/music sound nice (analyze_media ear is speech only).",
+ "report": "Done: T1 constant final gain (render image: spread 0.0 dB). T2 recorded effect loudness + room tone loop (commit 88881be; check pass; 54/54 within +-3 dB, room tone 20 s). Not verified: by ear, with real voice+music, synth effects not leveled. Left: T3-T10, synth leveling. Nothing on main."
 }
