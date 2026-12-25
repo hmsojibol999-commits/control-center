@@ -4,7 +4,7 @@
  "goal": "Make control-center's visual engine able to produce a much wider range of original videos, without templates and without reducing Claude's creative freedom. Sajib's full English brief given 2026-12-25; on his word it is a project.",
  "status": "active",
  "created": "2026-12-25T10:25:09.788Z",
- "updated": "2026-12-25T12:08:23.858Z",
+ "updated": "2026-12-25T12:08:28.348Z",
  "tasks": [
   {
    "id": 1,
@@ -39,7 +39,7 @@
   {
    "id": 7,
    "title": "T7 docs (libs doc, CAPABILITIES, LIBRARY_MAP, HANDOFF) + final report",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 8,
@@ -99,10 +99,9 @@
   "Sajib said start (12-25): scope is every video type, not only 3D. Why: faults seen are from no visual verification, which affects all types.",
   "Sajib 12-25 said start: quality work covers ALL video types, inside this project (no new one). Replaces the 'ask video details first' rule: agent decides. Test A video is not to be patched."
  ],
- "next": "Check render 98dfb6e4acdd4b65a6328821cc308bb7 (engine_ref dev): no VISUAL GATE FAIL on 2D page. Then final report (T7); ask before ship; new-chat proof.",
- "last_sha": "36a2cf9b416451175ee2d51389b583cda83a1fca",
+ "next": "Ask Sajib before ship (dev -> main). After ship + connector refresh: new-chat one-line proof (T12). Left: T10 helpers, T11 agent rule.",
+ "last_sha": "e0c69c9efc15c635c82cf6a8742dee9474902000",
  "log": [
-  "12-25T10:46 auto: run_command 1076ced7: curl -sS -A 'docuvideo/1.0 (https://github.com/hmsojibol999-commits/control-center)' 'https://common",
   "12-25T10:47 auto: run_command 26dd3feb: curl -sS -A 'docuvideo/1.0 (https://github.com/hmsojibol999-commits/control-center)' 'https://common",
   "12-25T10:47 auto: render_html job 8b7674fb65c94f4f9cae70079b6d1d7c (preview)",
   "12-25T10:49 Test A video done (job b17b36082bfc449e9bd9d6d0ceb50476, no audio stream as expected). Test B assets: Commons First_flight2.jpg 1280px thumb + test A video.mp4.",
@@ -141,7 +140,8 @@
   "12-25T12:04 auto: run_command 7073d59e: cd scripts && python3 test_visual_gate.py",
   "12-25T12:05 auto: render_html job 98dfb6e4acdd4b65a6328821cc308bb7 (preview)",
   "12-25T12:06 36a2cf9 fixed 2D pages failing visual gate (importmap). Unit+check PASS. Nature b9926f5c, explainer 2a0751ae previews viewed; explainer rain overlaps label 3 (test page).",
-  "12-25T12:08 auto: commit e0c69c9 to dev: docs: final report for the visual engine work"
+  "12-25T12:08 auto: commit e0c69c9 to dev: docs: final report for the visual engine work",
+  "12-25T12:08 e0c69c9 final report in HANDOFF. 2D gate fix verified on render 98dfb6e4 (no FAIL)."
  ],
  "notes": [
   "12-25 brief = project; work only on dev; no ship/main without his clear yes.",
