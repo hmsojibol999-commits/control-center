@@ -102,6 +102,11 @@ Read `CAPABILITIES.md` first. Section A lists only what a real test proved, so d
 - Flow: a gap or idea becomes one line in `GAPS.md` -> check the Fit rules and verify the library in `LIBRARY_MAP.md` -> the user picks a batch -> add an `FX.<name>` wrapper (lazy-loaded from the libs manifest), one doc line in `LIBS_DOC` (read with `list_toolbox({topic:'libs'})`), one test in `scripts/test_toolbox_libs.py`, a real render preview, then checkpoint.
 - Batch 1 (Lottie, GSAP SplitText/DrawSVG, gl-transitions) is the working example: `examples/libs-test.html`.
 
+## Visual inputs (project visual-capability-upgrade, dev only)
+
+- Loader shared by all renderers: `scripts/page_ready.py` (READY, three importmap). Page helpers: `scripts/fx-clip.js`, `fx-act.js`, `fx-surface.js`.
+- Tests: `scripts/test_visual_inputs.py`; example pages `examples/visual-3d-test.html`, `examples/visual-mixed-test.html`. Proof: CAPABILITIES A20.
+
 ## Skills library (project skills-addition)
 
 - Skills live in the MCP, not in the Claude app (the user switches accounts). Design and rules: `SKILLS_ARCHITECTURE.md`; code: `cloudflare/skills.ts`; test: `src/__tests__/skills.test.ts`.
