@@ -27,6 +27,9 @@ const VOICE_SET: ReadonlySet<string> = new Set(HTML_VOICES);
 const voiceName = z.string().refine((v) => VOICE_SET.has(v), { message: `Unknown voice. Use one of: ${HTML_VOICES.join(", ")}` });
 const sfxName = z.string().refine((v) => SFX_SET.has(v), { message: "Unknown sound name. All valid names are listed in list_toolbox." });
 const rate = z.number().int().min(-50).max(50);
+const MUSIC_WORD = /^(default|none|happy|sad|tense|epic|calm|funny|romantic|rec_(minimal|cinematic|tactile|ambient|energetic|luxury))$/;
+const musicName = z.string().refine((v) => MUSIC_WORD.test(v) || httpsUrl.safeParse(v).success,
+  { message: "music: default, none, a mood, rec_<style> or an https:// URL" });
 
 const EMOTION_NAMES: ReadonlySet<string> = new Set(["hook", "teach", "example", "calm", "cta", "happy", "excited", "sad", "tender", "angry", "scared", "whisper", "serious", "funny", "tired"]);
 const styleName = z.string().refine((v) => {
@@ -68,8 +71,7 @@ export const HtmlSpecShape = {
   width: z.number().int().min(240).max(1920).refine(even, "must be even").default(1920),
   height: z.number().int().min(240).max(1920).refine(even, "must be even").default(1080),
   fps: z.number().int().min(10).max(60).default(60),
-  music: z.union([z.enum(["default", "none", "happy", "sad", "tense", "epic", "calm", "funny", "romantic"]),
-    z.string().refine((v) => /^rec_(minimal|cinematic|tactile|ambient|energetic|luxury)$/.test(v) || httpsUrl.safeParse(v).success)]).default("default")
+  music: musicName.default("default")
     .describe('"default", "none", a mood, rec_<style>, or https mp3/wav/ogg/m4a URL'),
   music_volume: z.number().min(0).max(1).default(0.35),
   sound_preset: z.enum(["clean", "punchy", "cinematic", "calm"]).optional(),
