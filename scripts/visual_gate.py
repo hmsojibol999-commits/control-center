@@ -64,6 +64,8 @@ EVAL = """async (i) => {
 def run(page, seek, duration, html=""):
     """-> (fails, moments). seek(t) draws the frame at t."""
     page.evaluate(HELPERS)
+    # the renderer's own importmap names lib/three in EVERY page: it says nothing about what the page uses
+    html = re.sub(r'<script type="importmap">.*?</script>', "", html, flags=re.S)
     fails, moments = [], []
     if USES_3D.search(html) and not page.evaluate(DECLARED):
         fails.append("3D page without window.CHECKS (add contact/facing/apart checks for each action)")

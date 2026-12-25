@@ -31,4 +31,7 @@ assert "passed" in gate.line(*run([{"name": "ok", "at": [1]}], {}))
 three = "import * as THREE from 'three';"
 assert gate.run(Page([], {}), None, 8, three)[0]
 assert not gate.run(Page([], {}), None, 8, "<h1>2D</h1>")[0]
+import page_ready  # noqa: E402
+assert not gate.run(Page([], {}), None, 8, page_ready.importmap("<h1>2D</h1>", "http://x/") + "<h1>2D</h1>")[0]
+assert gate.run(Page([], {}), None, 8, page_ready.importmap(three, "http://x/") + three)[0]
 print("visual gate: all tests passed")
