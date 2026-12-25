@@ -4,7 +4,7 @@
  "goal": "Make control-center's visual engine able to produce a much wider range of original videos, without templates and without reducing Claude's creative freedom. Sajib's full English brief given 2026-12-25; on his word it is a project.",
  "status": "active",
  "created": "2026-12-25T10:25:09.788Z",
- "updated": "2026-12-25T11:33:57.651Z",
+ "updated": "2026-12-25T11:35:30.782Z",
  "tasks": [
   {
    "id": 1,
@@ -99,8 +99,8 @@
   "Sajib said start (12-25): scope is every video type, not only 3D. Why: faults seen are from no visual verification, which affects all types.",
   "Sajib 12-25 said start: quality work covers ALL video types, inside this project (no new one). Replaces the 'ask video details first' rule: agent decides. Test A video is not to be patched."
  ],
- "next": "Check preview 9881a0af679442c484b304f85663c0c2 (expect only 'a into b' FAIL). Then Q3 helpers (face target, hand attach, animated human), then Q5 proof in new chat; T6/T7 after.",
- "last_sha": "b972e00c056649f62e672dca45114d5df2b36c52",
+ "next": "Check preview d2034d7f326b45d7bfb526b91e5c683f (fx-act: expect visual gate passes; view frames). Then animated CC0 human model (check licence + load), textures/detail; then Q5 new-chat proof; T6/T7.",
+ "last_sha": "e6dda52a4696069eb85f88e3c33435ead5b03fa7",
  "log": [
   "12-25T10:25 auto: run_command 3c00d1b8: set -e",
   "12-25T10:26 auto: run_command 411b850e: set -e",
@@ -138,7 +138,8 @@
   "12-25T11:20 auto: commit b972e00 to dev: PROFILE: one-command video rule (Sajib 12-25)",
   "12-25T11:23 d848efe: 3D page needs CHECKS + CHECK.apart; b972e00: PROFILE one-command rule. check PASS; apart browser proof pending.",
   "12-25T11:33 auto: commit e6dda52 to dev: fx-act: face a target and two-bone reach (hand really holds the thing), for any ",
-  "12-25T11:33 auto: render_html job d2034d7f326b45d7bfb526b91e5c683f (preview)"
+  "12-25T11:33 auto: render_html job d2034d7f326b45d7bfb526b91e5c683f (preview)",
+  "12-25T11:35 e6dda52: scripts/fx-act.js (face, reach) + skill line; check PASS; browser proof pending. CHECK.apart proven (9881a0af679442c484b304f85663c0c2)."
  ],
  "notes": [
   "12-25 brief = project; work only on dev; no ship/main without his clear yes.",
