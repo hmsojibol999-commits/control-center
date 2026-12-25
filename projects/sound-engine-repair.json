@@ -4,7 +4,7 @@
  "goal": "Make every video's sound right from the engine itself: stable level, balanced sounds, correct timing with visuals, and checks that stop a bad video before the full render. Sajib approved start on 12-25.",
  "status": "active",
  "created": "2026-12-25T05:46:31.130Z",
- "updated": "2026-12-25T07:21:28.567Z",
+ "updated": "2026-12-25T07:21:38.448Z",
  "tasks": [
   {
    "id": 1,
@@ -69,7 +69,6 @@
  "next": "T8: check_render 998a693c7cfd4831b63c8f8de0ef9603 (preview of examples/sound/audition.html, engine_ref dev, 720x1280, fps 10). Gate PASS -> same call preview:false, ONE render, give link, wait for Sajib's approved numbers.",
  "last_sha": "bfd3da105699094f4d4bea8c5c2a4add907affea",
  "log": [
-  "12-25T06:34 auto: commit f5e691a to dev: sound T5: gate checks each cue alone (timing) and together (loudness, crowding)",
   "12-25T06:34 auto: run_command 7949dfcb: set -e",
   "12-25T06:38 T5 code committed f5e691a, verification job 7949dfcb25964c2d82291ca0a06ab54e running (gate test, sound-test page preview, peak offsets, CI list). Read it, then mark T5 done or fix.",
   "12-25T06:44 T5 verified (job 7949dfcb): test page PASS; warns synth whoosh +15 dB, impact +10 dB. Offsets: swipe/cinema are mono-vs-stereo measuring; whoosh_mid only partly explained.",
@@ -108,7 +107,8 @@
   "12-25T07:13 auto: run_command 29d683ae: cat > /tmp/gen.py <<'E'",
   "12-25T07:13 auto: render_html job 998a693c7cfd4831b63c8f8de0ef9603 (preview)",
   "12-25T07:15 Audition page + audition-list.txt committed: 54 recorded sounds, 193 s. Preview job 998a693c7cfd4831b63c8f8de0ef9603 running; full render not started.",
-  "12-25T07:19 auto: run_command ea43a0ed: echo '--- budget'; grep -rn -E '22[_,]?000|token budget' src cloudflare --include=*.ts | head -10; e"
+  "12-25T07:19 auto: run_command ea43a0ed: echo '--- budget'; grep -rn -E '22[_,]?000|token budget' src cloudflare --include=*.ts | head -10; e",
+  "12-25T07:21 auto: render_html job 28e61e04cc8c483c8d5acf9c06db25f2"
  ],
  "notes": [
   "12-25 Sajib: final sound test disappointed him; fix the ENGINE, he will make all kinds of videos with it.",
