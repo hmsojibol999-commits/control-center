@@ -82,7 +82,7 @@ No templates: mix blocks. If an idea is not in the toolbox, custom HTML is alway
 6. Look: few colors per chapter, a clear color change between chapters, little text, thin data lines and labels as detail on top of big pictures.
 7. Sound: a continuous bed under everything; FX.sfx on transitions and reveals (rise before, hit on arrival, soft ticks for typing); swell at the big moments, drop before them. Keep true peak under -1 dB.
 8. Preview frames inside transitions too, not only shot middles. Fix weak ones before the final render.
-Limits: photoreal 3D (animals, cars, water) is not realistic here; keep the movement idea and use graphic, particle or simple 3D forms. Product or hard-surface 3D: lib/three.js + lib/fx-stage3d.js (engine_ref dev until shipped); choose lights and colours per project. Do not copy a reference shot for shot or use its brand.`,
+Limits: photoreal 3D (animals, cars, water) is not realistic here; keep the movement idea and use graphic, particle or simple 3D forms. Product or hard-surface 3D: lib/three.js + lib/fx-stage3d.js; choose lights and colours per project. Do not copy a reference shot for shot or use its brand.`,
   },
   "motion-styles": {
     when: "Choosing the look of a motion video: a wide pool of styles, how to pick a fresh one, and the professional finish bar.",
