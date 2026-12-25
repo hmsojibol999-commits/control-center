@@ -4,7 +4,7 @@
  "goal": "Make every video's sound right from the engine itself: stable level, balanced sounds, correct timing with visuals, and checks that stop a bad video before the full render. Sajib approved start on 12-25.",
  "status": "active",
  "created": "2026-12-25T05:46:31.130Z",
- "updated": "2026-12-25T06:30:30.266Z",
+ "updated": "2026-12-25T06:30:44.578Z",
  "tasks": [
   {
    "id": 1,
@@ -87,7 +87,8 @@
   "12-25T06:16 auto: run_command d6cd4570: set -e",
   "12-25T06:28 auto: run_command 6ead9ee4: set -e",
   "12-25T06:29 auto: run_command 094e81fd: set -e",
-  "12-25T06:30 auto: commit cad4133 to dev: sound T4: audio and trial mix before frames; a sound problem stops the render"
+  "12-25T06:30 auto: commit cad4133 to dev: sound T4: audio and trial mix before frames; a sound problem stops the render",
+  "12-25T06:30 auto: run_command 5783b576: set -e"
  ],
  "notes": [
   "12-25 Sajib: final sound test disappointed him; fix the ENGINE, he will make all kinds of videos with it.",
