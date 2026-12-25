@@ -4,7 +4,7 @@
  "goal": "Make every video's sound right from the engine itself: stable level, balanced sounds, correct timing with visuals, and checks that stop a bad video before the full render. Sajib approved start on 12-25.",
  "status": "active",
  "created": "2026-12-25T05:46:31.130Z",
- "updated": "2026-12-25T07:12:04.716Z",
+ "updated": "2026-12-25T07:12:29.460Z",
  "tasks": [
   {
    "id": 1,
@@ -69,7 +69,6 @@
  "next": "T8: numbered audition (one sound at a time, no music) for Sajib's ear. Find existing sound test page in examples/; preview first (gate), then ONE render with engine_ref dev, give link; record approved list.",
  "last_sha": "907dafba2cbbba435452d3b136e2ff7712ac0ac5",
  "log": [
-  "12-25T06:29 auto: run_command 094e81fd: set -e",
   "12-25T06:30 auto: commit cad4133 to dev: sound T4: audio and trial mix before frames; a sound problem stops the render",
   "12-25T06:30 auto: run_command 5783b576: set -e",
   "12-25T06:32 auto: run_command 74223baf: set -e",
@@ -108,7 +107,8 @@
   "12-25T07:10 auto: commit 907dafb to dev: sound T7: end-to-end test, second render changes only the sound",
   "12-25T07:10 auto: run_command 79a32402: git log -1 --format=%h; docker run --rm -v \"$PWD\":/w -w /w --entrypoint sh ghcr.io/hmsojibol999-comm",
   "12-25T07:12 T7 done (907dafb, CI green): render_html reuse_video = earlier video_url, sound only. Docker e2e pass. Works from main only after ship + connector refresh.",
-  "12-25T07:12 auto: run_command 6c4691b7: ls examples | grep -i -E 'sound|sfx|audition'; git log --diff-filter=A --name-only --format='%h %s' "
+  "12-25T07:12 auto: run_command 6c4691b7: ls examples | grep -i -E 'sound|sfx|audition'; git log --diff-filter=A --name-only --format='%h %s' ",
+  "12-25T07:12 auto: run_command 6d39c769: ls scripts/*timing* ; python3 - <<'E'"
  ],
  "notes": [
   "12-25 Sajib: final sound test disappointed him; fix the ENGINE, he will make all kinds of videos with it.",
