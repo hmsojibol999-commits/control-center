@@ -68,8 +68,9 @@ export const HtmlSpecShape = {
   width: z.number().int().min(240).max(1920).refine(even, "must be even").default(1920),
   height: z.number().int().min(240).max(1920).refine(even, "must be even").default(1080),
   fps: z.number().int().min(10).max(60).default(60),
-  music: z.union([z.enum(["default", "none", "happy", "sad", "tense", "epic", "calm", "funny", "romantic"]), httpsUrl]).default("default")
-    .describe('"default", "none", a mood, or an https mp3/wav/ogg/m4a URL'),
+  music: z.union([z.enum(["default", "none", "happy", "sad", "tense", "epic", "calm", "funny", "romantic",
+    "rec_minimal", "rec_cinematic", "rec_tactile", "rec_ambient", "rec_energetic", "rec_luxury"]), httpsUrl]).default("default")
+    .describe('"default", "none", a mood, rec_<style> (recorded instruments), or an https mp3/wav/ogg/m4a URL'),
   music_volume: z.number().min(0).max(1).default(0.35),
   sound_preset: z.enum(["clean", "punchy", "cinematic", "calm"]).optional(),
   assets: z.array(z.object({

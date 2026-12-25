@@ -206,6 +206,8 @@ def stage_timeline():
         cues = spec.get("sfx", []) + page.evaluate("() => Array.isArray(window.SFX) ? window.SFX : []")
         import sound_plan  # cues with peak_at get their start time here
         cues = sound_plan.resolve(cues, rh.effect, rh.SR)
+        choice = rh.music_choice(spec["music"],
+                                 page.evaluate("() => typeof window.MUSIC === 'string' ? window.MUSIC : ''"))
         browser.close()
 
     draft = bool(spec.get("draft"))
@@ -229,7 +231,7 @@ def stage_timeline():
     (OUT / "timeline.json").write_text(json.dumps({
         "clips": [[str(c[0]), c[1], c[2]] for c in clips], "timings": timings, "voice_end": voice_end,
         "duration": duration, "total": total, "frames": frames, "fps": fps, "draft": draft,
-        "cues": cues, "chunks": chunks, "report": report}), encoding="utf-8")
+        "cues": cues, "music": choice, "chunks": chunks, "report": report}), encoding="utf-8")
     print("\n".join(report), flush=True)
     set_output("frame_shards", json.dumps(list(range(shards))))
 
@@ -282,26 +284,13 @@ def stage_final():
     rh.render_frames(html, page_libs(), OUT / "assets", allowed, spec, tl["frames"], tl["fps"], tl["duration"],
                      silent, tl["draft"])
     total = tl["total"]
-    music = None
-    if spec["music"] == "default":
-        rh.default_music(total, OUT / "music.wav")
-        music = (OUT / "music.wav", "wav")
-    elif spec["music"] in ("happy", "sad", "tense", "epic", "calm", "funny", "romantic"):
-        rh.mood_music(spec["music"], total, OUT / "music.wav")
-        music = (OUT / "music.wav", "wav")
-    elif spec["music"] != "none":
-        suffix = pathlib.Path(spec["music"].split("?")[0]).suffix.lower()
-        if suffix not in rh.AUDIO_FORMATS:
-            sys.exit("Music URL must end in .mp3, .wav, .ogg or .m4a")
-        path = OUT / f"music{suffix}"
-        rh.download(spec["music"], path)
-        music = (path, rh.AUDIO_FORMATS[suffix])
+    music, bed, music_note = rh.music_track(tl.get("music") or spec["music"], total, OUT)
     effects = OUT / "sfx.wav" if rh.sfx_track(tl["cues"], total, OUT / "sfx.wav") else None
     clips = [(pathlib.Path(p), s, t) for p, s, t in tl["clips"]]
     rh.mux(silent, OUT / "video.mp4", total, clips, music, spec["music_volume"], effects,
-           **rh.sfx_mix_options(tl["cues"], clips))
+           bed=bed, **rh.sfx_mix_options(tl["cues"], clips))
     print(f"Done: out/video.mp4 ({total:.2f}s)", flush=True)
-    note = rh.recorded_note()
+    note = "\n".join(x for x in (music_note, rh.recorded_note()) if x)
     if note:
         print(note, flush=True)
     report = "\n".join(tl["report"] + ([note] if note else []))[:3000]  # early: release notes are cut short

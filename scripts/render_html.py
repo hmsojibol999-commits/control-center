@@ -403,6 +403,43 @@ def default_music(seconds, path):
     write_wav(path, mix[: int(seconds * SR)])
 
 
+RECORDED_MUSIC = ("rec_minimal", "rec_cinematic", "rec_tactile", "rec_ambient", "rec_energetic", "rec_luxury")
+
+
+def music_choice(asked, page_music):
+    """A page may pick a recorded bed with window.MUSIC, but only when the request left music at its default."""
+    return page_music if asked == "default" and page_music in RECORDED_MUSIC else asked
+
+
+def music_track(choice, total, folder=None):
+    """-> ((path, format) or None, bed, note). bed: a stereo mix of recordings, kept free of the synth filters."""
+    if choice == "none":
+        return None, False, ""
+    folder, note = folder or OUT, ""
+    path = folder / "music.wav"
+    if choice in RECORDED_MUSIC:
+        try:
+            import recorded_music
+            write_wav(path, recorded_music.make(choice[4:], total))
+            return (path, "wav"), True, ""
+        except Exception as error:
+            note = f"WARNING music {choice}: synth 'calm' plays instead, {str(error)[:120]}"
+            print(note, flush=True)
+            choice = "calm"
+    if choice == "default":
+        default_music(total, path)
+    elif choice in ("happy", "sad", "tense", "epic", "calm", "funny", "romantic"):
+        mood_music(choice, total, path)
+    else:
+        suffix = pathlib.Path(choice.split("?")[0]).suffix.lower()
+        if suffix not in AUDIO_FORMATS:
+            sys.exit("Music URL must end in .mp3, .wav, .ogg or .m4a")
+        path = folder / f"music{suffix}"
+        download(choice, path)
+        return (path, AUDIO_FORMATS[suffix]), False, note
+    return (path, "wav"), False, note
+
+
 def mix_v2_on():
     """MIX_V2=1 turns on the extra voice processing (level match per line, EQ, de-esser). Off by default."""
     return os.environ.get("MIX_V2") == "1"
@@ -468,7 +505,8 @@ def sfx_mix_options(cues, clips):
     """For mux: recorded effects keep their highs; hits marked duck dip the music when nobody speaks."""
     import sound_assets
     duck = [] if clips else [c.get("peak_at", c.get("at")) for c in cues if isinstance(c, dict) and c.get("duck")]
-    return {"duck": duck, "recorded": "recorded" in sound_assets.NOTES.values()}
+    recorded = any(sound_assets.NOTES.get(str(c.get("name"))) == "recorded" for c in cues if isinstance(c, dict))
+    return {"duck": duck, "recorded": recorded}  # effects only: a recorded music bed says nothing about them
 
 
 def recorded_note():
@@ -481,7 +519,7 @@ def recorded_note():
     return f"recorded sounds: {good} played, {len(bad)} synth fallback" + (": " + "; ".join(bad[:8]) if bad else "")
 
 
-def mux(silent, final, total, clips, music, music_volume, effects, duck=(), recorded=False):
+def mux(silent, final, total, clips, music, music_volume, effects, duck=(), recorded=False, bed=False):
     """Mix voice, music and effects as separate stems, then set the final loudness.
 
     Voice: join lines, remove rumble, even out the level, set to VOICE_LUFS.
@@ -527,8 +565,9 @@ def mux(silent, final, total, clips, music, music_volume, effects, duck=(), reco
         path, fmt = music
         cmd += ["-protocol_whitelist", "file", "-stream_loop", "-1", "-f", fmt, "-i", str(path)]
         import sound_stereo
-        graph.append(f"[{index}:a]aresample={SR},atrim=0:{total:.3f},asetpts=PTS-STARTPTS,"
-                     f"highpass=f=60,lowpass=f=9000,loudnorm=I={MUSIC_LUFS}:TP=-3:LRA=7,"
+        # a bed of recordings already has its level: no low-pass, no dynamic loudness pass
+        shaping = "highpass=f=35," if bed else f"highpass=f=60,lowpass=f=9000,loudnorm=I={MUSIC_LUFS}:TP=-3:LRA=7,"
+        graph.append(f"[{index}:a]aresample={SR},atrim=0:{total:.3f},asetpts=PTS-STARTPTS,{shaping}"
                      f"volume={music_volume / MUSIC_BASE_VOLUME:.3f},{sound_stereo.duck_filter(duck)}"
                      f"afade=t=out:st={max(0, total - 1):.3f}:d=1[m]")
         index += 1
@@ -567,9 +606,9 @@ def mux(silent, final, total, clips, music, music_volume, effects, duck=(), reco
             mix.append("[s2]")
         else:
             mix.append("[s]")
-    if effects and wav_channels(effects) == 2:  # a panned cue: bring voice and music to stereo at the same level
+    if bed or (effects and wav_channels(effects) == 2):  # bring every stem to stereo at the same level
         import sound_stereo
-        for k, label in enumerate(mix[:-1]):  # the effects stem is always last
+        for k, label in enumerate(mix):
             graph.append(f"{label}{sound_stereo.UPMIX}[w{k}]")
             mix[k] = f"[w{k}]"
     # v2 with voice: levels are already set, only limit peaks, so quiet lines are not lifted again
@@ -896,6 +935,7 @@ def main():
         cues = spec.get("sfx", []) + page.evaluate("() => Array.isArray(window.SFX) ? window.SFX : []")
         import sound_plan  # cues with peak_at get their start time here
         cues = sound_plan.resolve(cues, effect, SR)
+        choice = music_choice(spec["music"], page.evaluate("() => typeof window.MUSIC === 'string' ? window.MUSIC : ''"))
 
         total = max(duration, voice_end + 0.3)  # hold the last frame while the voice finishes
         if total > MAX_SECONDS:
@@ -957,25 +997,12 @@ def main():
     if preview:
         return
 
-    music = None
-    if spec["music"] == "default":
-        default_music(total, OUT / "music.wav")
-        music = (OUT / "music.wav", "wav")
-    elif spec["music"] in ("happy", "sad", "tense", "epic", "calm", "funny", "romantic"):
-        mood_music(spec["music"], total, OUT / "music.wav")
-        music = (OUT / "music.wav", "wav")
-    elif spec["music"] != "none":
-        suffix = pathlib.Path(spec["music"].split("?")[0]).suffix.lower()
-        if suffix not in AUDIO_FORMATS:
-            sys.exit("Music URL must end in .mp3, .wav, .ogg or .m4a")
-        path = OUT / f"music{suffix}"
-        download(spec["music"], path)
-        music = (path, AUDIO_FORMATS[suffix])
+    music, bed, music_note = music_track(choice, total)
 
     effects = OUT / "sfx.wav" if sfx_track(cues, total, OUT / "sfx.wav") else None
     mux(silent, OUT / "video.mp4", total, clips, music, spec["music_volume"], effects,
-        **sfx_mix_options(cues, clips))
-    note = recorded_note()
+        bed=bed, **sfx_mix_options(cues, clips))
+    note = "\n".join(x for x in (music_note, recorded_note()) if x)
     if note:
         with open(OUT / "report.txt", "a", encoding="utf-8") as handle:
             handle.write("\n" + note)

@@ -69,15 +69,15 @@ def decode(path, channels):
     return x.reshape(-1, 2) if channels == 2 else x
 
 
-def prepare(x):
+def prepare(x, seconds=MAX_SECONDS):
     """Cut leading silence, cap the length, set the peak, fade the end."""
     level = np.abs(x) if x.ndim == 1 else np.abs(x).max(axis=1)
     peak = float(level.max()) if level.size else 0.0
     if not peak:
         raise ValueError("silent file")
     x = x[int(np.argmax(level > peak * 0.01)):]
-    cut = len(x) > int(MAX_SECONDS * SR)
-    x = x[:int(MAX_SECONDS * SR)] * (PEAK / peak)
+    cut = len(x) > int(seconds * SR)
+    x = x[:int(seconds * SR)] * (PEAK / peak)
     k = max(1, min(len(x), int((0.6 if cut else 0.005) * SR)))
     ramp = np.linspace(1, 0, k)
     x[-k:] *= ramp if x.ndim == 1 else ramp[:, None]
@@ -88,7 +88,8 @@ def load(name):
     if name not in _sounds:
         entry = items()[name]
         try:
-            _sounds[name] = prepare(decode(fetch(entry), entry["channels"]))
+            _sounds[name] = prepare(decode(fetch(entry), entry["channels"]),
+                                    entry.get("max_seconds", MAX_SECONDS))
             NOTES[name] = "recorded"
         except Exception as error:
             _sounds[name] = None

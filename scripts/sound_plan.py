@@ -87,9 +87,11 @@ def compile_plan(plan, effect, catalog=(), rate=SR):
             end = start + len(sound) / rate / sound_stereo.speed(e) + sound_stereo.tail(e)
             if any(start < b and end > a for a, b in silence):
                 warnings.append(f"{tag}: plays during a planned silence")
-            rows.append((start, end, layer, tag,
-                         {"at": round(start, 3), "name": name, "volume": volume,
-                          **{k: e[k] for k in ("pan", "pan_to", "fade_in", "fade_out", "pitch", "reverb", "bus", "duck") if k in e}}))
+            cue = {"at": round(start, 3), "name": name, "volume": volume,
+                   **{k: e[k] for k in ("pan", "pan_to", "fade_in", "fade_out", "pitch", "reverb", "bus") if k in e}}
+            if e.get("duck", layer == "lead"):  # the music makes room for lead hits, not for every click
+                cue["duck"] = True
+            rows.append((start, end, layer, tag, cue))
     rows.sort(key=lambda r: r[0])
     for start, _, layer, tag, _cue in rows:
         live = [r for r in rows if r[0] <= start < r[1]]

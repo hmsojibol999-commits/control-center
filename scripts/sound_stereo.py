@@ -94,6 +94,11 @@ def place(sound, cue):
 
 def duck_filter(times, depth=0.55):
     """ffmpeg filters (each ends with a comma) that dip the music around important hits when nobody speaks."""
-    return "".join(
-        f"volume=eval=frame:volume='1-{depth}*clip(min((t-{t - 0.12:.3f})/0.1,({t + 0.6:.3f}-t)/0.35),0,1)',"
-        for t in times if isinstance(t, (int, float)))
+    spans = []  # hits close together share one dip, so the music is not pushed down twice
+    for t in sorted(t for t in times if isinstance(t, (int, float))):
+        if spans and t - 0.12 <= spans[-1][1]:
+            spans[-1][1] = max(spans[-1][1], t + 0.6)
+        else:
+            spans.append([t - 0.12, t + 0.6])
+    return "".join(f"volume=eval=frame:volume='1-{depth}*clip(min((t-{a:.3f})/0.1,({b:.3f}-t)/0.35),0,1)',"
+                   for a, b in spans)
