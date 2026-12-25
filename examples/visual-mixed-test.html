@@ -1,0 +1,95 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#1c1b3a;font-family:Inter,sans-serif;color:#231f35}
+.layer{position:absolute;inset:0;overflow:hidden}
+#s1,#s3{background:#efe5cf}
+.card{position:absolute;background:#fffaf0;padding:14px 14px 40px;box-shadow:0 18px 40px #0005}
+.card img{display:block;width:100%;filter:sepia(.35) contrast(1.08)}
+.tape{position:absolute;width:130px;height:34px;background:#e5a63ccc;top:-14px;left:40%;transform:rotate(-4deg)}
+.big{position:absolute;font-family:'Bebas Neue',sans-serif;line-height:.92;white-space:nowrap}
+svg{position:absolute;left:0;top:0}
+#num{position:absolute;left:60px;top:40px;font:400 170px 'Bebas Neue',sans-serif;color:#f2b441}
+#sub{position:absolute;left:66px;top:215px;font:600 30px Inter,sans-serif;color:#efe5cf}
+</style></head><body>
+<!-- CAPABILITY TEST, not a template. Assets: flight.jpg (Wikimedia Commons, public domain, 1903), clip.mp4 (footage: the render of test A). -->
+<div class="layer" id="s1">
+  <div class="card" id="c1" style="left:600px;top:90px;width:590px"><div class="tape"></div><img src="assets/flight.jpg"></div>
+  <div class="big" id="n12" style="left:70px;top:80px;font-size:360px;color:#c65a2e">12</div>
+  <div class="big" id="sec" style="left:76px;top:420px;font-size:150px">SECONDS</div>
+  <div class="big" id="date" style="left:80px;top:600px;font:600 30px Inter,sans-serif">Kitty Hawk · 17 December 1903</div>
+  <svg width="1280" height="720"><path id="ink" d="M78 570 C190 550 330 590 500 562" fill="none" stroke="#c65a2e" stroke-width="8" stroke-linecap="round"/></svg>
+</div>
+<div class="layer" id="s2"><canvas id="gl"></canvas><div id="num">0 ft</div><div id="sub"></div></div>
+<div class="layer" id="s3">
+  <div class="card" id="c2" style="left:60px;top:70px;width:760px"><canvas id="film" width="760" height="428" style="display:block"></canvas></div>
+  <div class="card" id="c3" style="left:860px;top:330px;width:340px"><div class="tape"></div><img src="assets/flight.jpg"></div>
+  <div class="big" style="left:860px;top:90px;font-size:100px">ARCHIVE<br><span style="color:#c65a2e">+ FOOTAGE</span></div>
+  <div class="big" style="left:74px;top:600px;font:600 28px Inter,sans-serif">Test footage: the 3D render from test A</div>
+</div>
+<script src="lib/gsap-splittext.js"></script><script src="lib/fx-clip.js"></script>
+<script type="module">
+import * as THREE from 'three';
+window.DURATION = 8;
+const $ = (id) => document.getElementById(id);
+const clamp = (v) => Math.min(1, Math.max(0, v));
+const smooth = (v) => { v = clamp(v); return v * v * (3 - 2 * v); };
+
+gsap.registerPlugin(SplitText);
+await document.fonts.load('150px "Bebas Neue"');
+const letters = SplitText.create('#sec', {type: 'chars'}).chars;
+const tl = gsap.timeline({paused: true});
+tl.from('#n12', {scale: 1.8, opacity: 0, duration: 0.6, ease: 'back.out(1.4)'}, 0.2)
+  .from(letters, {y: 90, rotation: 12, opacity: 0, stagger: 0.06, duration: 0.45, ease: 'power3.out'}, 0.5)
+  .from('#c1', {x: 700, rotation: 14, duration: 0.8, ease: 'power3.out'}, 0.1)
+  .from('#date', {opacity: 0, x: -30, duration: 0.4}, 1.2);
+const ink = $('ink'), inkLen = ink.getTotalLength();
+ink.style.strokeDasharray = inkLen;
+
+// 852 feet = 852 spheres (71 columns x 12 rows); the first flight was 120 of them
+const renderer = new THREE.WebGLRenderer({canvas: $('gl'), antialias: true, preserveDrawingBuffer: true});
+renderer.setSize(innerWidth, innerHeight);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#1c1b3a');
+const camera = new THREE.PerspectiveCamera(34, innerWidth / innerHeight, 0.1, 300);
+scene.add(new THREE.HemisphereLight('#ffffff', '#2a2050', 1.6));
+const sun = new THREE.DirectionalLight('#ffffff', 1.8); sun.position.set(-20, 40, 25); scene.add(sun);
+const COLS = 71, ROWS = 12, TOTAL = COLS * ROWS;
+const balls = new THREE.InstancedMesh(new THREE.SphereGeometry(0.34, 16, 12), new THREE.MeshStandardMaterial({roughness: 0.35}), TOTAL);
+scene.add(balls);
+const dummy = new THREE.Object3D(), dim = new THREE.Color('#4b4880'), amber = new THREE.Color('#f2b441'), cream = new THREE.Color('#efe5cf');
+function field(t) {
+  const first = Math.round(120 * smooth((t - 3.4) / 0.9)), all = first + Math.round((TOTAL - 120) * smooth((t - 4.8) / 1.0));
+  const count = t < 4.8 ? first : all;
+  for (let i = 0; i < TOTAL; i++) {
+    const col = Math.floor(i / ROWS), row = i % ROWS, on = i < count;
+    const lift = on ? 0.5 + 0.12 * Math.sin(t * 5 - col * 0.3) : 0;
+    dummy.position.set((col - (COLS - 1) / 2) * 0.82, lift, (row - (ROWS - 1) / 2) * 0.82);
+    dummy.updateMatrix(); balls.setMatrixAt(i, dummy.matrix);
+    balls.setColorAt(i, on ? (i < 120 ? amber : cream) : dim);
+  }
+  balls.instanceMatrix.needsUpdate = true; balls.instanceColor.needsUpdate = true;
+  const k = smooth((t - 3) / 2.6);
+  camera.position.set(-16 * (1 - k), 30 - 8 * k, 14 + 46 * k);
+  camera.lookAt(-18 * (1 - k), 0, -2);
+  $('num').textContent = count + ' ft';
+  $('sub').textContent = t < 4.8 ? 'the first flight: 12 seconds' : 'the fourth flight, same day: 59 seconds';
+  renderer.render(scene, camera);
+}
+
+const clip = FX.clip('assets/clip.mp4');
+window.READY = clip.ready;
+window.seek = async (t) => {
+  tl.time(t, false);
+  ink.style.strokeDashoffset = inkLen * (1 - smooth((t - 1.4) / 0.6));
+  $('c1').style.scale = 1 + 0.02 * t;
+  // diagonal wipe into the sphere field, then a circle opens onto the collage
+  const a = smooth((t - 2.7) / 0.6) * 130;
+  $('s2').style.clipPath = `polygon(0 0, ${a}% 0, ${a - 30}% 100%, 0 100%)`;
+  $('s3').style.clipPath = `circle(${smooth((t - 6.1) / 0.6) * 80}% at 50% 50%)`;
+  if (t > 2.6 && t < 6.8) field(t);
+  if (t > 6) {
+    $('c2').style.transform = `rotate(${-2 + (t - 6) * 0.4}deg)`;
+    $('c3').style.transform = `rotate(5deg) translateY(${(1 - smooth((t - 6.4) / 0.5)) * 420}px)`;
+    await clip.draw($('film'), t, {at: 6, from: 2});
+  }
+};
+</script></body></html>
