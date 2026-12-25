@@ -4,7 +4,7 @@
  "goal": "Upgrade control-center's existing audio subsystem into a professional event-driven sound engine (recorded asset catalog, sound director plan, peak-aligned events, stereo multibus mix, sound sync QA, VELA A/B/C). Zero budget, no rebuild.",
  "status": "active",
  "created": "2026-12-24T17:14:41.506Z",
- "updated": "2026-12-25T04:07:27.532Z",
+ "updated": "2026-12-25T04:07:29.072Z",
  "tasks": [
   {
    "id": 1,
@@ -78,10 +78,9 @@
   "Sound test video defaults: 1920x1080, no voice, on-screen English sound names, on dev. Why: voice would mask sounds; names let Sajib judge each one.",
   "Order: remaining code (S8 leftovers, S9, mixer, QA, docs) with unit tests only; final video test last. Why: Sajib's instruction 12-25 01:42."
  ],
- "next": "Read the run_command job; fix fails; SOUND_LICENSES row for 3 room tones; then QA per stem (sec 9), docs (sec 11). Final video test last.",
- "last_sha": "23f0f4a62325ef243c84fa75177be27ef9b1ba19",
+ "next": "Read end-to-end job; then docs (sec 11: CAPABILITIES, GAPS, HANDOFF, ENGINE_SOUNDS_LOG, sound skill, list_toolbox names rec_ music). Final video test last.",
+ "last_sha": "bf18160bbfb573a41ebfa79ae8869ecfb42dbb1b",
  "log": [
-  "12-24T18:38 S6 plans done: examples/sound/vela-{a,b,c}.json, scripts/test_vela_plans.py (0b7fcf2), job cd3639ac417a4025a025fd635e5de7f2 ok. No render yet.",
   "12-24T18:41 auto: commit dbea343 to dev: S6: script that renders VELA once and mixes sound plans A/B/C",
   "12-24T18:41 auto: commit 63d3fb4 to dev: S6: read video length from the render report",
   "12-24T18:41 S6: scripts/vela_previews.py committed on dev; starting the render job now",
@@ -120,7 +119,8 @@
   "12-25T04:05 auto: commit 147adbe to dev: fix: rec_ music names validated without growing the tool schema",
   "12-25T04:06 auto: run_command 1e768002: set -e",
   "12-25T04:06 auto: commit bf18160 to dev: fix: define the music name check outside the schema, like sfx and voice names (t",
-  "12-25T04:07 auto: run_command ff56dc28: cat > /tmp/e2e.py <<'EOF'"
+  "12-25T04:07 auto: run_command ff56dc28: cat > /tmp/e2e.py <<'EOF'",
+  "12-25T04:07 S9 + QA levels committed through bf18160; check (typecheck/build/test) PASS. Re-running python + short mux end-to-end."
  ],
  "notes": [
   "12-24 23:14 Sajib confirmed: the attached prompt is the real one (the other message was GPT's opinion). Start authorised.",
