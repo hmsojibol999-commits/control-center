@@ -4,7 +4,7 @@
  "goal": "Make control-center's visual engine able to produce a much wider range of original videos, without templates and without reducing Claude's creative freedom. Sajib's full English brief given 2026-12-25; on his word it is a project.",
  "status": "active",
  "created": "2026-12-25T10:25:09.788Z",
- "updated": "2026-12-25T15:08:27.230Z",
+ "updated": "2026-12-25T15:18:21.540Z",
  "tasks": [
   {
    "id": 1,
@@ -104,7 +104,6 @@
  "next": "T12: fresh chat, one-line base idea, scenes of several types pass without reminders; review frames. Fix engine/skill for any fault, not the one video. First: Sajib refreshes connector.",
  "last_sha": "0da8028412a88a6af4fa26a6f3dfad76d81d7807",
  "log": [
-  "12-25T11:53 Test B preview 8b7674fb viewed OK: photo, text, 3D count, footage, transitions; 7 safe-area warnings. No final MP4 viewed.",
   "12-25T11:55 auto: commit 3a1f2f9 to dev: docs: 3D modules, READY, footage, FX.act, FX.surface (libs doc, CAPABILITIES, LI",
   "12-25T11:56 3a1f2f9: 4 docs updated on dev, typecheck/build/test PASS. T7 left: final report.",
   "12-25T11:56 auto: render_html job b9926f5c9596462c9feb972ca715ed7c (preview)",
@@ -143,7 +142,8 @@
   "12-25T14:46 auto: render_html job ab03f46b175345379148195fd7e928ac (preview)",
   "12-25T15:08 auto: commit 0da8028 to dev: video heart: English labels and cues, wider camera, valve timing, window.CHECKS",
   "12-25T15:08 auto: render_html job 35e81cd9fb36470290e9cb970e98ff45 (preview)",
-  "12-25T15:08 Heart video is ENGLISH now. videos/heart-bn.html 0da8028. Preview job 35e81cd9fb36470290e9cb970e98ff45: review frames + voice line 8, then final render + analyze_media."
+  "12-25T15:08 Heart video is ENGLISH now. videos/heart-bn.html 0da8028. Preview job 35e81cd9fb36470290e9cb970e98ff45: review frames + voice line 8, then final render + analyze_media.",
+  "12-25T15:18 auto: commit 8eeb0bb to dev: video heart: captions fit two lines inside the safe area"
  ],
  "notes": [
   "12-25 brief = project; work only on dev; no ship/main without his clear yes.",
