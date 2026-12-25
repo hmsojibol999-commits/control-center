@@ -4,7 +4,7 @@
  "goal": "Make every video's sound right from the engine itself: stable level, balanced sounds, correct timing with visuals, and checks that stop a bad video before the full render. Sajib approved start on 12-25.",
  "status": "active",
  "created": "2026-12-25T05:46:31.130Z",
- "updated": "2026-12-25T05:47:16.634Z",
+ "updated": "2026-12-25T05:48:13.117Z",
  "tasks": [
   {
    "id": 1,
@@ -62,7 +62,8 @@
  "last_sha": "8394b594fc603ed338bc9cbdcaf4adac644999f1",
  "log": [
   "12-25T05:47 auto: commit 7533f16 to dev: sound T1: one constant final gain instead of single-pass loudnorm, with test",
-  "12-25T05:47 auto: run_command 243a19b9: set -e"
+  "12-25T05:47 auto: run_command 243a19b9: set -e",
+  "12-25T05:48 auto: run_command 079171bc: grep -n \"mux(\\|recorded_note\\|music_note\\|def stage_final\\|sound_qa\\|sfx_track\\|music_track\\|def sta"
  ],
  "notes": [
   "12-25 Sajib: final sound test disappointed him; fix the ENGINE, he will make all kinds of videos with it.",
