@@ -28,9 +28,9 @@ def check_duck():
         for name, ratio in (("clean", "6"), ("punchy", "7"), ("cinematic", "5.5")):
             run(True, {"sound_preset": name})
             seen = []
-            r.subprocess.run = lambda cmd, **kw: seen.append(" ".join(cmd))
+            r.subprocess.run = lambda cmd, **kw: (seen.append(" ".join(cmd)), type("Done", (), {"stderr": ""}))[1]
             r.mux(pathlib.Path("s.mp4"), pathlib.Path("f.mp4"), 2.0, [("v.wav", 0, 1.0)], ("m.wav", "wav"), 0.2, None)
-            assert f"ratio={ratio}:attack=20" in seen[-1], (name, seen)
+            assert any(f"ratio={ratio}:attack=20" in cmd for cmd in seen), (name, seen)
     finally:
         r.subprocess.run = real
 

@@ -287,10 +287,10 @@ def stage_final():
     music, bed, music_note = rh.music_track(tl.get("music") or spec["music"], total, OUT)
     effects = OUT / "sfx.wav" if rh.sfx_track(tl["cues"], total, OUT / "sfx.wav") else None
     clips = [(pathlib.Path(p), s, t) for p, s, t in tl["clips"]]
-    rh.mux(silent, OUT / "video.mp4", total, clips, music, spec["music_volume"], effects,
+    level_note = rh.mux(silent, OUT / "video.mp4", total, clips, music, spec["music_volume"], effects,
            bed=bed, **rh.sfx_mix_options(tl["cues"], clips))
     print(f"Done: out/video.mp4 ({total:.2f}s)", flush=True)
-    note = "\n".join(x for x in (music_note, rh.recorded_note()) if x)
+    note = "\n".join(x for x in (level_note, music_note, rh.recorded_note()) if x)
     if note:
         print(note, flush=True)
     report = "\n".join(tl["report"] + ([note] if note else []))[:3000]  # early: release notes are cut short

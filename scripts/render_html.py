@@ -641,7 +641,7 @@ def mux(silent, final, total, clips, music, music_volume, effects, duck=(), reco
              "level=false:latency=1,aresample=48000,apad[a]")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(silent), "-i", str(premix),
                     "-filter_complex", level, "-map", "0:v", "-map", "[a]"] + encode, check=True)
-    premix.unlink()
+    premix.unlink(missing_ok=True)
     held = lufs is not None and lufs > -60 and gain < VOICE_LUFS - lufs - 0.05
     return f"final level: constant {gain:+.1f} dB" + (" (held back so peaks are not crushed)" if held else "")
 
