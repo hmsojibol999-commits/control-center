@@ -1007,8 +1007,17 @@ def main():
                 return page.screenshot(type="png")
             return page.screenshot(type="jpeg", quality=92, scale="css")
 
+        import visual_gate  # the page's contact/facing checks, before any video frame
+        fails, moments = visual_gate.run(page, lambda at: page.evaluate("t => seek(t)", at), duration)
+        visual = visual_gate.line(fails, moments)
+        print(visual, flush=True)
+        if fails and not preview:
+            sys.exit(visual)
+
         if preview:
             times = preview_times(spec, timings, duration, total)
+            if moments and not spec.get("preview_times"):  # action moments first, then the usual spread
+                times = sorted(set(moments[:6] + times))[:9] if len(moments) < 9 else moments[:9]
             for n, at in enumerate(times):
                 try:
                     shot = frame(at)
@@ -1039,6 +1048,7 @@ def main():
             import sound_gate  # the preview reports what would stop the full render
             gate = sound_gate.run(sys.modules[__name__], cues, total, clips, choice, spec, OUT / "gate")
             scan_lines.insert(0, sound_gate.line(gate["fails"], gate["warns"]))
+            scan_lines.insert(0, visual)
         else:
             frames = round(total * fps)
             total = frames / fps
