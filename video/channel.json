@@ -82,6 +82,18 @@
    "better": "All on-screen text dark-backed and high contrast (no faint text); detailed pictures with layered motion",
    "job_id": "78b9ca0c994945968af8a11c04aa756e",
    "improve": "More realistic 3D models and water; keep the boat fully in frame during the second line"
+  },
+  {
+   "title": "Science: হৃদপিণ্ড কীভাবে কাজ করে (heart cutaway, Bangla)",
+   "date": "2026-12-25",
+   "status": "making",
+   "items": [
+    {
+     "type": "word",
+     "value": "human heart"
+    }
+   ],
+   "better": "detailed cutaway 3D model with chambers, valves and blood flow"
   }
  ],
  "used": [
