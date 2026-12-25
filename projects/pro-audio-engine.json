@@ -4,7 +4,7 @@
  "goal": "Upgrade control-center's existing audio subsystem into a professional event-driven sound engine (recorded asset catalog, sound director plan, peak-aligned events, stereo multibus mix, sound sync QA, VELA A/B/C). Zero budget, no rebuild.",
  "status": "active",
  "created": "2026-12-24T17:14:41.506Z",
- "updated": "2026-12-25T05:24:57.793Z",
+ "updated": "2026-12-25T05:25:01.671Z",
  "tasks": [
   {
    "id": 1,
@@ -77,10 +77,11 @@
   "AUDIO_SECOND_PASS.md holds the full original spec. Why: the 29-line summary dropped details (CI download cache, render-pipeline test, acceptance criteria).",
   "Sound test video defaults: 1920x1080, no voice, on-screen English sound names, on dev. Why: voice would mask sounds; names let Sajib judge each one.",
   "Order: remaining code (S8 leftovers, S9, mixer, QA, docs) with unit tests only; final video test last. Why: Sajib's instruction 12-25 01:42.",
-  "Test video uses one bed, rec_minimal; other 5 beds not in it. Why: engine plays one bed per video, and minimal masks single sounds least."
+  "Test video uses one bed, rec_minimal; other 5 beds not in it. Why: engine plays one bed per video, and minimal masks single sounds least.",
+  "Engine work follows SOUND_ENGINE_REPORT.md (dev), section C order. Why: Sajib asked for a verified report first and work according to it."
  ],
- "next": "Write engine audit report (dev) from verified evidence only. No render, no engine change until Sajib OKs the report.",
- "last_sha": "15e1ba4284fff71d6b592fa9ae5430884e908d44",
+ "next": "Sajib reads SOUND_ENGINE_REPORT.md. On his OK start step C1 (final level: static gain instead of single-pass loudnorm) with unit test + audio measurement. No render until the report steps pass.",
+ "last_sha": "af8c88e9cb5e7f715941b0ca598f62bd0e0f643e",
  "log": [
   "12-24T19:28 Job 60c6: sound_assets test failed + 6/51 got HTTP 429. Fixed in 0c299e5; re-verifying.",
   "12-24T19:30 auto: commit 4700bac to dev: docs: record the licences of the 35 recorded sounds (S8)",
@@ -136,5 +137,5 @@
   "12-25 Sajib: final test video disappointed him. No new render now. Verify DeepSeek + GPT opinions against code, keep only true points, write a report; engine work follows that report. All sound types must be good."
  ],
  "plan": "Source: Sajib's master prompt 12-24 'Advanced Professional Audio Engine' (14 parts). Work on dev, never main; NO merge to main without Sajib's approval.\nOrder: S0 audit main (verify the 10 listed gaps; no code before it ends) -> S1 finish preset activation + htmlspec schema + tests + test_sound_preset_wire in CI -> S2 asset catalog (id, file, category, desc, tags, source URL, license, duration, rate, channels, loudness, peak, transient, use cases) + private import (check existing private storage before R2; no raw licensed audio in public repo; no paid service) + license check Sonniss GDC 2026 (hosted multi-user use!), Mixkit, Pixabay, Freesound (CC0 first, no NC) + small curated set -> S3 improve skill sound-direction: compact Sound Design Plan (identity, music, events, assets, layers, start/peak/end, gain, pan, fx, silence); no new overlapping skill -> S4 extend existing mixer: stereo, per-event pan/movement/gain/fade/pitch/reverb, buses (music, atmosphere, foley, UI, impacts), ducking incl. voice without touching voice engine, limiter, mono-safe; old cue format keeps working -> S5 QA: LUFS, TP, LRA, RMS, spectrum, clipping, stereo corr/width, silence, tails, overlaps, missing cues, per-event Sync Report (ms); human ear is final -> S6 VELA ad: A luxury minimal, B cinematic tech, C tactile product; different arrangements; reuse rendered frames -> S7 docs: CAPABILITIES, GAPS, HANDOFF, AGENT_CARD, sound docs.\nUpgrades the old M6 sound task of creative-engine-upgrade (that project's other tasks stay as they are).",
- "report": "12-25: sound test video delivered (job ace0d7f7130f4ab48c6c2856c3c70b06). analyze_media: 60 s, 1080p60, -14.9 LUFS, TP -1.3, no 0.5 s silences. Found: rec_room_apartment is 17.3 s, so 17.3-20 s has no room tone; its spectrogram shows a constant line near 15.7 kHz. Not verified: ear. main untouched."
+ "report": "12-25: SOUND_ENGINE_REPORT.md on dev (af8c88e). Measured: final loudnorm pumps levels (quiet tone +21.8 to -2.7 dB), asset loudness spread ~27 dB, room tone louder than music, peak anchor wrong for struck sounds, page gets no sound timing. No A/V drift (constant 10 ms). No engine code changed. Not verified: ear, voice mix."
 }
