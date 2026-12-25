@@ -4,7 +4,7 @@
  "goal": "Make control-center's visual engine able to produce a much wider range of original videos, without templates and without reducing Claude's creative freedom. Sajib's full English brief given 2026-12-25; on his word it is a project.",
  "status": "active",
  "created": "2026-12-25T10:25:09.788Z",
- "updated": "2026-12-25T13:20:43.007Z",
+ "updated": "2026-12-25T13:21:29.896Z",
  "tasks": [
   {
    "id": 1,
@@ -103,7 +103,6 @@
  "next": "New-chat one-line proof (T12) by Sajib. Fix stale 'dev only / engine_ref dev' wording in libs doc + skills. Then T10, T11.",
  "last_sha": "e0c69c9efc15c635c82cf6a8742dee9474902000",
  "log": [
-  "12-25T11:33 auto: commit e6dda52 to dev: fx-act: face a target and two-bone reach (hand really holds the thing), for any ",
   "12-25T11:33 auto: render_html job d2034d7f326b45d7bfb526b91e5c683f (preview)",
   "12-25T11:35 e6dda52: scripts/fx-act.js (face, reach) + skill line; check PASS; browser proof pending. CHECK.apart proven (9881a0af679442c484b304f85663c0c2).",
   "12-25T11:41 auto: run_command f72e53fa: R=KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0",
@@ -142,7 +141,8 @@
   "12-25T13:16 auto: run_command 7d4eba2b: set -e",
   "12-25T13:18 auto: commit 832db9a to dev: fx-clip: wait for the presented frame after a seek (h264 stale frame); test decl",
   "12-25T13:19 auto: run_command 517d7247: npm ci --silent >/dev/null 2>&1; npm test > /tmp/t.txt 2>&1; echo exit $?; grep -nE \"^ *not ok|^# (p",
-  "12-25T13:20 auto: commit d7bb879 to dev: skills: shorten best-video rule 7 to fit the size limit"
+  "12-25T13:20 auto: commit d7bb879 to dev: skills: shorten best-video rule 7 to fit the size limit",
+  "12-25T13:21 auto: run_command af8ad2dc: npm ci --silent >/dev/null 2>&1; npm test > /tmp/t.txt 2>&1; echo exit $?; grep -E \"^# (pass|fail)\" "
  ],
  "notes": [
   "12-25 brief = project; work only on dev; no ship/main without his clear yes.",
