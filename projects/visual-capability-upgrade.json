@@ -4,7 +4,7 @@
  "goal": "Make control-center's visual engine able to produce a much wider range of original videos, without templates and without reducing Claude's creative freedom. Sajib's full English brief given 2026-12-25; on his word it is a project.",
  "status": "active",
  "created": "2026-12-25T10:25:09.788Z",
- "updated": "2026-12-25T10:28:42.173Z",
+ "updated": "2026-12-25T10:29:35.508Z",
  "tasks": [
   {
    "id": 1,
@@ -50,7 +50,8 @@
  "last_sha": "2c2bd4dbc5a80c56cd63c3c9079ea71f2785d873",
  "log": [
   "12-25T10:25 auto: run_command 3c00d1b8: set -e",
-  "12-25T10:26 auto: run_command 411b850e: set -e"
+  "12-25T10:26 auto: run_command 411b850e: set -e",
+  "12-25T10:29 auto: commit 28f89a2 to dev: visual T2+T3: window.READY is awaited by every page loader; three.module + all a"
  ],
  "notes": [
   "12-25 Sajib: take this brief as a project.",
