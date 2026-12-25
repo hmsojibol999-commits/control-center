@@ -4,7 +4,7 @@
  "goal": "Make every video's sound right from the engine itself: stable level, balanced sounds, correct timing with visuals, and checks that stop a bad video before the full render. Sajib approved start on 12-25.",
  "status": "active",
  "created": "2026-12-25T05:46:31.130Z",
- "updated": "2026-12-25T06:47:56.965Z",
+ "updated": "2026-12-25T06:48:33.198Z",
  "tasks": [
   {
    "id": 1,
@@ -34,7 +34,7 @@
   {
    "id": 6,
    "title": "Fix uneven synth lowpass/limiter and 10 ms limiter delay",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 7,
@@ -59,14 +59,14 @@
   {
    "id": 11,
    "title": "Level synth effects too (report P0-2: -39.8 to -11.4 dB); only recorded sounds are leveled so far",
-   "status": "doing"
+   "status": "done"
   }
  ],
  "decisions": [
   "Recorded effects leveled at runtime (not stored in catalog), loudest 100 ms: ui -24, foley -20, transition/music -18, impact -17, atmosphere -38; why: peak cap limits short clicks. recorded_music keeps load(). Taste values, not ear-checked."
  ],
- "next": "T5: QA per cue: isolated sync, onset, loudness balance, crowd rules for window.SFX; check peak-anchored offsets (whoosh_mid -32, swipe +21, cinema +82 ms). Add failures to sound_gate. Skills must tell agents: preview first, fix sound gate FAIL, then one render.",
- "last_sha": "f5e691ae8c418c13c56c95b5c26bb1aac010dd02",
+ "next": "T6: uneven synth lowpass 7500/limiter 0.35 and 10 ms limiter delay. READ: scripts/render_html.py:495-660. DO: same filter for recorded/synth; measure delay first, then fix. TEST: test_sound_assets, sound_gate, final_level.",
+ "last_sha": "7663247dce3699c7df9759bead4b8db087733fd6",
  "log": [
   "12-25T05:47 auto: commit 7533f16 to dev: sound T1: one constant final gain instead of single-pass loudnorm, with test",
   "12-25T05:47 auto: run_command 243a19b9: set -e",
@@ -100,7 +100,8 @@
   "12-25T06:45 auto: commit 7663247 to dev: sound: synth effects leveled to the same category targets as recordings",
   "12-25T06:46 auto: run_command 8e7a47d7: git fetch -q --depth=20 origin dev && git show --stat --format='%h %s' 7663247 && git show 7663247 -",
   "12-25T06:47 auto: run_command b43d2018: set -e; sed -n 25,55p .github/workflows/ci.yml; pip install -q numpy 2>&1 | tail -1; which ffmpeg ||",
-  "12-25T06:47 auto: run_command 2a15c16b: set -e; pip install -q numpy pyyaml pillow playwright 2>&1 | grep -v notice || true; python3 scripts"
+  "12-25T06:47 auto: run_command 2a15c16b: set -e; pip install -q numpy pyyaml pillow playwright 2>&1 | grep -v notice || true; python3 scripts",
+  "12-25T06:48 T11 verified: test_sound_assets ok (job 2a15c16b), only 'hat' -3.3 dB by peak cap; CI green on 7663247"
  ],
  "notes": [
   "12-25 Sajib: final sound test disappointed him; fix the ENGINE, he will make all kinds of videos with it.",
