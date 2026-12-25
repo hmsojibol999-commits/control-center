@@ -42,7 +42,7 @@ def main():
 
                 def frame(at):
                     page.evaluate("t => seek(t)", at)
-                    return page.screenshot(type="jpeg", quality=92, scale="css")
+                    return page.screenshot(type="png")
 
                 try:
                     return reuse_video.prepare(old, tmp / "silent.mp4", W, H, FPS, TOTAL, frame)

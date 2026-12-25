@@ -1038,7 +1038,7 @@ def main():
                     opener = urllib.request.build_opener(HttpsOnlyRedirect)
                     reuse_video.fetch(spec["reuse_video"], OUT / "old.mp4", opener)
                     reused = reuse_video.prepare(OUT / "old.mp4", silent, spec["width"], spec["height"], fps, total,
-                                                 frame)
+                                                 lambda at: frame(at, True))
                 except (ValueError, OSError, subprocess.CalledProcessError) as error:
                     sys.exit(f"audio-only replace: {error}")
                 print(reused, flush=True)

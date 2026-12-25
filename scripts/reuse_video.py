@@ -11,8 +11,9 @@ from PIL import Image
 
 MAX_VIDEO = 1024 * 1024 * 1024
 BLOCK = 16
-# Worst 16x16 block, mean grey difference. Encoding noise stays far below; a changed word or shape goes above.
-MAX_BLOCK_DIFF = 24.0
+# Worst 16x16 block, mean grey difference. Measured (640x480, x264 crf 18): same page 1.9, changed word or moved
+# box above 100. The page frame must be scaled with Lanczos like the renderer, or sharp edges alone reach 29.
+MAX_BLOCK_DIFF = 12.0
 
 
 def fetch(url, path, opener):
@@ -38,8 +39,11 @@ def probe(path):
     return int(info["width"]), int(info["height"]), float(top) / float(bottom), float(info["duration"])
 
 
-def grey(data):
-    return np.asarray(Image.open(io.BytesIO(data)).convert("L"), dtype=float)
+def grey(data, size=None):
+    image = Image.open(io.BytesIO(data)).convert("RGB")
+    if size and image.size != size:
+        image = image.resize(size, Image.LANCZOS)
+    return np.asarray(image.convert("L"), dtype=float)
 
 
 def old_frame(path, at):
@@ -56,7 +60,8 @@ def block_diff(a, b):
 def prepare(old, silent, width, height, fps, total, frame, samples=12):
     """Check `old` against the current page and write its picture, without sound, to `silent`.
 
-    frame(t) returns an image of the page at time t in video size. Returns a report line; raises ValueError.
+    frame(t) returns a lossless screenshot of the page at time t, at any supersampling. Returns a report line;
+    raises ValueError.
     """
     w, h, rate, seconds = probe(old)
     if (w, h) != (width, height) or abs(rate - fps) > 0.01 or abs(seconds - total) > 1.5 / fps:
@@ -65,7 +70,7 @@ def prepare(old, silent, width, height, fps, total, frame, samples=12):
     worst = 0.0
     for i in range(samples):
         at = int(total * fps * (i + 0.5) / samples) / fps  # exactly on a frame
-        diff = block_diff(grey(frame(at)), grey(old_frame(old, at)))
+        diff = block_diff(grey(frame(at), (width, height)), grey(old_frame(old, at)))
         if diff > MAX_BLOCK_DIFF:
             raise ValueError(f"picture differs at {at:.2f}s (block difference {diff:.0f}): a full render is needed")
         worst = max(worst, diff)
