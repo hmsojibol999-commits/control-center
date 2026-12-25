@@ -500,7 +500,7 @@ def line_gain_db(path, target):
 
 def voice_line_filter(index, n, tempo, start, v2, gain_db=0.0):
     """Filter text for one voice line. v2 adds a per-line level match so quiet and loud lines sit together."""
-    level = f"volume={gain_db:.2f}dB,alimiter=limit=0.84:level=false," if v2 else ""
+    level = f"volume={gain_db:.2f}dB,alimiter=limit=0.84:level=false:latency=1," if v2 else ""
     return (f"[{index}:a]atempo={tempo:.3f},{level}adelay={int(start * 1000)}:all=1,"
             f"aresample={SR}[v{n}]")
 
@@ -519,11 +519,9 @@ def wav_channels(path):
 
 
 def sfx_mix_options(cues, clips):
-    """For mux: recorded effects keep their highs; hits marked duck dip the music when nobody speaks."""
-    import sound_assets
+    """For mux: hits marked duck dip the music when nobody speaks."""
     duck = [] if clips else [c.get("peak_at", c.get("at")) for c in cues if isinstance(c, dict) and c.get("duck")]
-    recorded = any(sound_assets.NOTES.get(str(c.get("name"))) == "recorded" for c in cues if isinstance(c, dict))
-    return {"duck": duck, "recorded": recorded}  # effects only: a recorded music bed says nothing about them
+    return {"duck": duck}
 
 
 def recorded_note():
@@ -536,12 +534,13 @@ def recorded_note():
     return f"recorded sounds: {good} played, {len(bad)} synth fallback" + (": " + "; ".join(bad[:8]) if bad else "")
 
 
-def mux(silent, final, total, clips, music, music_volume, effects, duck=(), recorded=False, bed=False):
+def mux(silent, final, total, clips, music, music_volume, effects, duck=(), bed=False):
     """Mix voice, music and effects as separate stems, then set the final loudness.
 
     Voice: join lines, remove rumble, even out the level, set to VOICE_LUFS.
     Music: filtered, set to MUSIC_LUFS (scaled by music_volume), ducked while someone speaks.
-    Effects: softened, peak-limited, ducked a little under speech.
+    Effects: peak-limited, ducked a little under speech. Synth and recorded get the same chain, because
+    both are already leveled per category; a lower limit would undo that.
     """
     if not clips and not music and not effects:
         silent.replace(final)
@@ -565,7 +564,7 @@ def mux(silent, final, total, clips, music, music_volume, effects, duck=(), reco
                   if sound_stereo.bus_path(effects, bus).exists()]
     keys = int(bool(music)) + len(stems) if voices else 0
     if voices:
-        dynamics = ("alimiter=limit=0.84:level=false" if mix_v2_on() else
+        dynamics = ("alimiter=limit=0.84:level=false:latency=1" if mix_v2_on() else
                     "acompressor=threshold=0.125:ratio=3:attack=8:release=120:makeup=1.5,"
                     f"loudnorm=I={VOICE_LUFS}:TP=-2:LRA=7")
         chain = (f"{''.join(voices)}amix=inputs={len(voices)}:duration=longest:normalize=0,apad,"
@@ -608,14 +607,11 @@ def mux(silent, final, total, clips, music, music_volume, effects, duck=(), reco
             else:
                 parts.append(f"[s{j}]")
         graph.append(f"{''.join(parts)}amix=inputs={len(parts)}:duration=longest:normalize=0,"
-                     + ("alimiter=limit=0.9:level=false[fx]" if recorded else
-                        "lowpass=f=7500,alimiter=limit=0.35:level=false[fx]"))
+                     + "alimiter=limit=0.9:level=false:latency=1[fx]")
         mix.append("[fx]")
     elif effects:
         cmd += ["-i", str(effects)]
-        clean = ("alimiter=limit=0.9:level=false" if recorded else  # keep the hit of real recordings
-                 "lowpass=f=7500,alimiter=limit=0.35:level=false")
-        graph.append(f"[{index}:a]aresample={SR},{clean}[s]")
+        graph.append(f"[{index}:a]aresample={SR},alimiter=limit=0.9:level=false:latency=1[s]")
         index += 1
         if voices:
             graph.append(f"[s][k{key}]sidechaincompress=threshold=0.03:ratio=3:attack=10:release=250[s2]")
@@ -632,7 +628,7 @@ def mux(silent, final, total, clips, music, music_volume, effects, duck=(), reco
     encode = ["-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", f"{total:.3f}", str(final)]
     # v2 with voice: levels are already set, only limit peaks, so quiet lines are not lifted again
     if mix_v2_on() and voices:
-        graph.append(f"{joined},alimiter=limit=0.84:level=false,aresample=48000,apad[a]")
+        graph.append(f"{joined},alimiter=limit=0.84:level=false:latency=1,aresample=48000,apad[a]")
         subprocess.run(cmd + ["-filter_complex", ";".join(graph), "-map", "0:v", "-map", "[a]"] + encode, check=True)
         return ""
     # Otherwise: mix to a file, measure it, then apply ONE gain to the whole video. A single-pass loudnorm
