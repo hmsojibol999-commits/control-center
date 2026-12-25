@@ -81,6 +81,7 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {RGBELoader} from 'three/addons/loaders/RGBELoader.js';
 window.THREE = THREE;
 window.DURATION = 4;
+window.CHECKS = [];  // nothing acts here; the gate wants it declared on 3D pages
 const S = FX.stage3d(document.getElementById('gl'), {width: 640, height: 180, background: '#000000'});
 const clip = FX.clip('assets/' + (window.CLIP_NAME || 'clip.webm'));
 const state = window.state = {meshes: 0, multi: 0, hdr: 0, mixer: null};
