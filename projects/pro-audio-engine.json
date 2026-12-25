@@ -4,7 +4,7 @@
  "goal": "Upgrade control-center's existing audio subsystem into a professional event-driven sound engine (recorded asset catalog, sound director plan, peak-aligned events, stereo multibus mix, sound sync QA, VELA A/B/C). Zero budget, no rebuild.",
  "status": "active",
  "created": "2026-12-24T17:14:41.506Z",
- "updated": "2026-12-25T04:42:22.192Z",
+ "updated": "2026-12-25T04:43:40.704Z",
  "tasks": [
   {
    "id": 1,
@@ -82,7 +82,6 @@
  "next": "All planned code is in. Only the ONE final combined video test is left (task 12): render examples/sound/sound-test-60s.html (engine_ref dev), maybe add window.MUSIC + atmosphere cues + duck first; then analyze_media, deliver, Sajib's ear; then docs results. Ask/let him say when.",
  "last_sha": "2678704f1ea5619ae974a3695f7c2832e3a551df",
  "log": [
-  "12-24T19:15 auto: commit 636e525 to dev: S8: play recorded catalog sounds (download, sha256, decode, stereo), report fall",
   "12-24T19:16 auto: commit 0f54d98 to dev: S8: builder that verifies CC0, hashes, measures and adds recorded sounds to the ",
   "12-24T19:16 auto: run_command 01bbe9bf: set -e",
   "12-24T19:23 S8 recovery: verifying 636e525, 0f54d98, ea008e5 (no CI run on dev head). Then SOUND_LICENSES.md.",
@@ -121,7 +120,8 @@
   "12-25T04:41 auto: run_command c49097ae: set -e",
   "12-25T04:42 Editing examples/sound/sound-test-60s.html (rec_minimal bed, 3 room tones, impact duck). Then audio dry-run, one render.",
   "12-25T04:42 auto: commit d72dfc4 to dev: examples: sound test gets the rec_minimal bed, three room tones and ducking on t",
-  "12-25T04:42 auto: run_command 9841adf9: set -e"
+  "12-25T04:42 auto: run_command 9841adf9: set -e",
+  "12-25T04:43 auto: commit 15e1ba4 to dev: examples: stop two instrument labels overlapping in the sound test"
  ],
  "notes": [
   "12-24 23:14 Sajib confirmed: the attached prompt is the real one (the other message was GPT's opinion). Start authorised.",
