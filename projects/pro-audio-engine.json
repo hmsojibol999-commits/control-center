@@ -2,9 +2,9 @@
  "slug": "pro-audio-engine",
  "name": "pro-audio-engine",
  "goal": "Upgrade control-center's existing audio subsystem into a professional event-driven sound engine (recorded asset catalog, sound director plan, peak-aligned events, stereo multibus mix, sound sync QA, VELA A/B/C). Zero budget, no rebuild.",
- "status": "active",
+ "status": "paused",
  "created": "2026-12-24T17:14:41.506Z",
- "updated": "2026-12-25T05:46:20.476Z",
+ "updated": "2026-12-25T05:46:23.124Z",
  "tasks": [
   {
    "id": 1,
@@ -81,9 +81,8 @@
   "Engine work follows SOUND_ENGINE_REPORT.md (dev), section C order. Why: Sajib asked for a verified report first and work according to it."
  ],
  "next": "Sajib reads SOUND_ENGINE_REPORT.md. On his OK start step C1 (final level: static gain instead of single-pass loudnorm) with unit test + audio measurement. No render until the report steps pass.",
- "last_sha": "b0657f240b180758c98b08d3c349f6911cacf2eb",
+ "last_sha": "8394b594fc603ed338bc9cbdcaf4adac644999f1",
  "log": [
-  "12-24T19:34 1e95eac: sharded duck/recorded/report + stereo sync_report crash fix; preset without env. Now testing; next write examples/sound/sound-test-60s.html.",
   "12-24T19:37 auto: commit 7902219 to dev: examples: 60 s sound test video (every catalog sound numbered on screen, plus sy",
   "12-24T19:38 auto: render_html job ecc43ae52eae4231ae13aca93e5917ec (preview)",
   "12-24T19:39 Sound test HTML committed 7902219. PREVIEW job ecc43ae52eae4231ae13aca93e5917ec (engine_ref dev, music none) running.",
@@ -122,7 +121,8 @@
   "12-25T05:37 auto: commit b0657f2 to dev: docs: sound report, usage rules are not checked for page cues",
   "12-25T05:44 auto: run_command a2db4c5e: grep -niE \"\\bear\\b|clap|aesthetic|audio[- ]?(judge|model|tag)|listen|ear=|ear:\" CAPABILITIES.md GAPS",
   "12-25T05:45 auto: run_command c2750cbb: ls .github/workflows; grep -n \"test_\" .github/workflows/*.yml | head -20; grep -n \"mux(\\|def audio_r",
-  "12-25T05:46 auto: commit 8394b59 to dev: docs: sound report, delivery rules (one full render, gates before frames, ear ap"
+  "12-25T05:46 auto: commit 8394b59 to dev: docs: sound report, delivery rules (one full render, gates before frames, ear ap",
+  "12-25T05:46 Paused 12-25: engine repair continues as project sound-engine-repair (basis: SOUND_ENGINE_REPORT.md on dev)."
  ],
  "notes": [
   "12-24 23:14 Sajib confirmed: the attached prompt is the real one (the other message was GPT's opinion). Start authorised.",
