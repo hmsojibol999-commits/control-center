@@ -4,7 +4,7 @@
  "goal": "Upgrade control-center's existing audio subsystem into a professional event-driven sound engine (recorded asset catalog, sound director plan, peak-aligned events, stereo multibus mix, sound sync QA, VELA A/B/C). Zero budget, no rebuild.",
  "status": "active",
  "created": "2026-12-24T17:14:41.506Z",
- "updated": "2026-12-25T04:08:51.513Z",
+ "updated": "2026-12-25T04:09:43.844Z",
  "tasks": [
   {
    "id": 1,
@@ -81,7 +81,6 @@
  "next": "Read end-to-end job; then docs (sec 11: CAPABILITIES, GAPS, HANDOFF, ENGINE_SOUNDS_LOG, sound skill, list_toolbox names rec_ music). Final video test last.",
  "last_sha": "bf18160bbfb573a41ebfa79ae8869ecfb42dbb1b",
  "log": [
-  "12-24T18:41 auto: commit 63d3fb4 to dev: S6: read video length from the render report",
   "12-24T18:41 S6: scripts/vela_previews.py committed on dev; starting the render job now",
   "12-24T18:41 auto: run_command 30b8e63d: set -e",
   "12-24T18:42 S6 render running: run_command job 30b8e63d4d784d5484af883f00e567c4 (63d3fb4). Read it with command_result.",
@@ -120,7 +119,8 @@
   "12-25T04:06 auto: commit bf18160 to dev: fix: define the music name check outside the schema, like sfx and voice names (t",
   "12-25T04:07 auto: run_command ff56dc28: cat > /tmp/e2e.py <<'EOF'",
   "12-25T04:07 S9 + QA levels committed through bf18160; check (typecheck/build/test) PASS. Re-running python + short mux end-to-end.",
-  "12-25T04:08 auto: commit f80b8f2 to dev: QA: long room tones are not timed as hits; sounds cut by the video end fade out;"
+  "12-25T04:08 auto: commit f80b8f2 to dev: QA: long room tones are not timed as hits; sounds cut by the video end fade out;",
+  "12-25T04:09 auto: run_command 3e654707: docker run --rm -v \"$PWD\":/w -w /w -e PYTHONDONTWRITEBYTECODE=1 ghcr.io/hmsojibol999-commits/docuvid"
  ],
  "notes": [
   "12-24 23:14 Sajib confirmed: the attached prompt is the real one (the other message was GPT's opinion). Start authorised.",
