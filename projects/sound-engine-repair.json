@@ -4,7 +4,7 @@
  "goal": "Make every video's sound right from the engine itself: stable level, balanced sounds, correct timing with visuals, and checks that stop a bad video before the full render. Sajib approved start on 12-25.",
  "status": "active",
  "created": "2026-12-25T05:46:31.130Z",
- "updated": "2026-12-25T05:47:11.629Z",
+ "updated": "2026-12-25T05:47:16.634Z",
  "tasks": [
   {
    "id": 1,
@@ -61,7 +61,8 @@
  "next": "T1: in scripts/render_html.py mux (non-v2 path) replace final loudnorm with measured static gain + limiter (latency=1); scripts/test_final_level.py; add to ci.yml python list; run in render image.",
  "last_sha": "8394b594fc603ed338bc9cbdcaf4adac644999f1",
  "log": [
-  "12-25T05:47 auto: commit 7533f16 to dev: sound T1: one constant final gain instead of single-pass loudnorm, with test"
+  "12-25T05:47 auto: commit 7533f16 to dev: sound T1: one constant final gain instead of single-pass loudnorm, with test",
+  "12-25T05:47 auto: run_command 243a19b9: set -e"
  ],
  "notes": [
   "12-25 Sajib: final sound test disappointed him; fix the ENGINE, he will make all kinds of videos with it.",
