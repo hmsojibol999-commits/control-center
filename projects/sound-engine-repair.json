@@ -4,7 +4,7 @@
  "goal": "Make every video's sound right from the engine itself: stable level, balanced sounds, correct timing with visuals, and checks that stop a bad video before the full render. Sajib approved start on 12-25.",
  "status": "active",
  "created": "2026-12-25T05:46:31.130Z",
- "updated": "2026-12-25T08:37:22.129Z",
+ "updated": "2026-12-25T08:37:26.686Z",
  "tasks": [
   {
    "id": 1,
@@ -67,10 +67,9 @@
   "Audio-only replace checks size/fps/length + 12 sample frames (worst 16x16 block <=12; same page 1.9-3.0, changed >100). A change only between samples can slip through.",
   "T9 becomes a 60 s no-voice sound proof video (replaces voice+music+sfx short test); why: Sajib asked 12-25. Start without waiting for audition numbers."
  ],
- "next": "T9: examples/sound/showreel.html (cf3bdcf). Preview job 61fadb397f2740c28d587ee5332a9d4a running. check_render it: read gate + sync report, inspect frames, fix, then ONE full render (engine_ref dev, 1080x1920), analyze_media. Then T10.",
- "last_sha": "cf3bdcf37d4ccb0192c70696aea048595d34f7d7",
+ "next": "T9: fixes in 642fc03. Preview job d03f6117610249948dc62cea32d27409: check_render, verify 3D + gate, then ONE full render (engine_ref dev, 1080x1920, showreel.html), analyze_media, link to Sajib. Then T10.",
+ "last_sha": "642fc03dc9c66881781dc4deb750d1994a6ca016",
  "log": [
-  "12-25T06:46 auto: run_command 8e7a47d7: git fetch -q --depth=20 origin dev && git show --stat --format='%h %s' 7663247 && git show 7663247 -",
   "12-25T06:47 auto: run_command b43d2018: set -e; sed -n 25,55p .github/workflows/ci.yml; pip install -q numpy 2>&1 | tail -1; which ffmpeg ||",
   "12-25T06:47 auto: run_command 2a15c16b: set -e; pip install -q numpy pyyaml pillow playwright 2>&1 | grep -v notice || true; python3 scripts",
   "12-25T06:48 T11 verified: test_sound_assets ok (job 2a15c16b), only 'hat' -3.3 dB by peak cap; CI green on 7663247",
@@ -109,7 +108,8 @@
   "12-25T08:14 auto: render_html job 61fadb397f2740c28d587ee5332a9d4a (preview)",
   "12-25T08:16 showreel preview queued, not yet verified",
   "12-25T08:37 auto: commit 642fc03 to dev: sound T9: brighter 3D, floor line, louder wind and rain",
-  "12-25T08:37 auto: render_html job d03f6117610249948dc62cea32d27409 (preview)"
+  "12-25T08:37 auto: render_html job d03f6117610249948dc62cea32d27409 (preview)",
+  "12-25T08:37 first preview PASS; 3D dim and wind/rain quiet fixed, second preview not yet checked"
  ],
  "notes": [
   "12-25 Sajib: final sound test disappointed him; fix the ENGINE, he will make all kinds of videos with it.",
