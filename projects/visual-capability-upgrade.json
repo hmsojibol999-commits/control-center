@@ -4,7 +4,7 @@
  "goal": "Make control-center's visual engine able to produce a much wider range of original videos, without templates and without reducing Claude's creative freedom. Sajib's full English brief given 2026-12-25; on his word it is a project.",
  "status": "active",
  "created": "2026-12-25T10:25:09.788Z",
- "updated": "2026-12-25T11:14:50.131Z",
+ "updated": "2026-12-25T11:15:38.169Z",
  "tasks": [
   {
    "id": 1,
@@ -99,8 +99,8 @@
   "Sajib said start (12-25): scope is every video type, not only 3D. Why: faults seen are from no visual verification, which affects all types.",
   "Sajib 12-25 said start: quality work covers ALL video types, inside this project (no new one). Replaces the 'ask video details first' rule: agent decides. Test A video is not to be patched."
  ],
- "next": "Check preview 4d5df796721543509b354da230a2f129 (expect VISUAL GATE FAIL: faces lever + gap) and CI on 90638c9. Then: verify sharded full render path also runs visual_gate; overlap check; force CHECKS/review via agent rule + best-video skill.",
- "last_sha": "90638c9aa8b7646f061ff4565fc1e451aff2b68a",
+ "next": "Q2: make CHECKS hard to skip + overlap check. Q4: PROFILE rule (no detail questions, use best-video). Then Q3 helpers (face, hand attach, animated human). T6/T7 after.",
+ "last_sha": "af4070f9b4c9c430d664e85c559efcb71fc44044",
  "log": [
   "12-25T10:25 auto: run_command 3c00d1b8: set -e",
   "12-25T10:26 auto: run_command 411b850e: set -e",
@@ -131,7 +131,8 @@
   "12-25T11:10 Commit 90638c9: scripts/visual_gate.py + test; check (typecheck/build/test) PASS; Python CI and browser proof not verified yet.",
   "12-25T11:13 auto: commit 0f1ce47 to dev: visual gate also runs in the sharded plan stage (render_stages)",
   "12-25T11:13 auto: render_html job 5290eed1b4284f218974966b8f6de2fa",
-  "12-25T11:14 auto: commit af4070f to dev: skill best-video: mandatory CHECKS + viewing frames before delivery, all video t"
+  "12-25T11:14 auto: commit af4070f to dev: skill best-video: mandatory CHECKS + viewing frames before delivery, all video t",
+  "12-25T11:15 Gate proven: preview FAIL shown (4d5df796721543509b354da230a2f129), full render blocked (5290eed1b4284f218974966b8f6de2fa). 0f1ce47, af4070f; CI green. Skill text live only after ship."
  ],
  "notes": [
   "12-25 brief = project; work only on dev; no ship/main without his clear yes.",
