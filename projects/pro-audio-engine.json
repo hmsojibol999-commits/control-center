@@ -4,7 +4,7 @@
  "goal": "Upgrade control-center's existing audio subsystem into a professional event-driven sound engine (recorded asset catalog, sound director plan, peak-aligned events, stereo multibus mix, sound sync QA, VELA A/B/C). Zero budget, no rebuild.",
  "status": "active",
  "created": "2026-12-24T17:14:41.506Z",
- "updated": "2026-12-25T04:09:58.700Z",
+ "updated": "2026-12-25T04:11:35.017Z",
  "tasks": [
   {
    "id": 1,
@@ -54,7 +54,7 @@
   {
    "id": 10,
    "title": "S9 recorded music beds, event ducking without voice, keep stereo, preset in all render paths",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 11,
@@ -78,8 +78,8 @@
   "Sound test video defaults: 1920x1080, no voice, on-screen English sound names, on dev. Why: voice would mask sounds; names let Sajib judge each one.",
   "Order: remaining code (S8 leftovers, S9, mixer, QA, docs) with unit tests only; final video test last. Why: Sajib's instruction 12-25 01:42."
  ],
- "next": "Read end-to-end job; then docs (sec 11: CAPABILITIES, GAPS, HANDOFF, ENGINE_SOUNDS_LOG, sound skill, list_toolbox names rec_ music). Final video test last.",
- "last_sha": "bf18160bbfb573a41ebfa79ae8869ecfb42dbb1b",
+ "next": "All planned code is in. Only the ONE final combined video test is left (task 12): render examples/sound/sound-test-60s.html (engine_ref dev), maybe add window.MUSIC + atmosphere cues + duck first; then analyze_media, deliver, Sajib's ear; then docs results. Ask/let him say when.",
+ "last_sha": "2678704f1ea5619ae974a3695f7c2832e3a551df",
  "log": [
   "12-24T18:41 auto: run_command 30b8e63d: set -e",
   "12-24T18:42 S6 render running: run_command job 30b8e63d4d784d5484af883f00e567c4 (63d3fb4). Read it with command_result.",
@@ -134,5 +134,5 @@
   "12-25 01:42 Sajib: finish ALL coding first; only at the very end ONE combined test (new 1-min sound video, not VELA), then the project is done. No test video/final render before that. examples/sound/sound-test-60s.html is kept for it."
  ],
  "plan": "Source: Sajib's master prompt 12-24 'Advanced Professional Audio Engine' (14 parts). Work on dev, never main; NO merge to main without Sajib's approval.\nOrder: S0 audit main (verify the 10 listed gaps; no code before it ends) -> S1 finish preset activation + htmlspec schema + tests + test_sound_preset_wire in CI -> S2 asset catalog (id, file, category, desc, tags, source URL, license, duration, rate, channels, loudness, peak, transient, use cases) + private import (check existing private storage before R2; no raw licensed audio in public repo; no paid service) + license check Sonniss GDC 2026 (hosted multi-user use!), Mixkit, Pixabay, Freesound (CC0 first, no NC) + small curated set -> S3 improve skill sound-direction: compact Sound Design Plan (identity, music, events, assets, layers, start/peak/end, gain, pan, fx, silence); no new overlapping skill -> S4 extend existing mixer: stereo, per-event pan/movement/gain/fade/pitch/reverb, buses (music, atmosphere, foley, UI, impacts), ducking incl. voice without touching voice engine, limiter, mono-safe; old cue format keeps working -> S5 QA: LUFS, TP, LRA, RMS, spectrum, clipping, stereo corr/width, silence, tails, overlaps, missing cues, per-event Sync Report (ms); human ear is final -> S6 VELA ad: A luxury minimal, B cinematic tech, C tactile product; different arrangements; reuse rendered frames -> S7 docs: CAPABILITIES, GAPS, HANDOFF, AGENT_CARD, sound docs.\nUpgrades the old M6 sound task of creative-engine-upgrade (that project's other tasks stay as they are).",
- "report": "12-25 01:50: Code fixes through 1b4e3f2 (sharded render, preset w/o env, plan keeps recordings, download cache). Unit tests pass. Left: music beds, atmosphere recordings, priority ducking, per-bus QA, render-path/ffmpeg tests, docs, then ONE final video test (examples/sound/sound-test-60s.html). Nothing ear-checked. main untouched."
+ "report": "12-25 10:30: S9 + QA + docs done on dev (2678704). 54 CC0 sounds, 6 recorded music beds, lead-hit ducking (6.7 dB in test mix), QA stem levels. typecheck/build/test PASS; 16/16 sound Python tests PASS (at f80b8f2). Left: final combined video test. Not verified: ear, a full video render with recordings/beds, sharded path, download cache. Limits: room tones only, no recorded loops. main untouched."
 }
