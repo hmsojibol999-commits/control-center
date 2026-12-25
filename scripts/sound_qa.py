@@ -20,6 +20,7 @@ SR = am.SR
 SEARCH = 0.15      # s on each side of the planned peak
 QUIET_DB = -60     # nothing louder than this in the window: the cue is missing
 OFF_MS = 40        # a peak further than this from its plan is reported
+BED_SECONDS = 6.5  # longer sounds (and the atmosphere bus) are beds: they have no hit to time
 
 
 def db(value):
@@ -77,8 +78,9 @@ def levels(stems, music=None, music_gain_db=0.0, rate=SR):
     out = {bus or "sfx": active_db(x, rate) for bus, x in stems.items()}
     if stems:
         total = np.zeros((max(len(x) for x in stems.values()), max(x.shape[1] for x in stems.values())))
-        for x in stems.values():
-            total[:len(x)] += x
+        for bus, x in stems.items():
+            if bus != "atmosphere":  # a long quiet bed would hide how loud the effects are
+                total[:len(x)] += x
         effects = active_db(total, rate)
         bed = None if music is None else active_db(music, rate)
         if bed is not None:
@@ -90,12 +92,17 @@ def levels(stems, music=None, music_gain_db=0.0, rate=SR):
 
 def sync(cues, stems, effect, rate=SR):
     """One row per cue. stems: {bus name or "": (n, channels) audio}."""
-    lags, planned = {}, []
+    lags, longs, planned = {}, set(), []
     for cue in cues[:300]:
         name = str(cue.get("name"))
         if name not in lags:
             sound = effect(name)
             lags[name] = None if sound is None else sound_plan.lag(sound)
+            if sound is not None and len(sound) > BED_SECONDS * sound_plan.SR:
+                longs.add(name)
+        if sound_stereo.bus_of(cue) == "atmosphere" or name in longs:
+            planned.append((name, "atmosphere", None))
+            continue
         want = cue.get("peak_at")
         if not isinstance(want, (int, float)) and lags[name] is not None:
             want = float(cue["at"]) + lags[name] / sound_stereo.speed(cue)
@@ -105,6 +112,8 @@ def sync(cues, stems, effect, rate=SR):
         row = {"name": name, "bus": bus, "planned_s": None, "measured_s": None, "error_ms": None,
                "status": "unknown sound"}
         rows.append(row)
+        if want is None and lags[name] is not None:
+            row["status"] = "bed, not timed"
         if want is None:
             continue
         row.update(planned_s=round(want, 3), status="missing")
@@ -165,7 +174,7 @@ def summary(mix, cues, stem, effect, music=None, music_gain_db=0.0):
         return ""
     try:
         result = report(mix, cues, stem, effect, music, music_gain_db)
-        rows = result["sync"]
+        rows = [r for r in result["sync"] if not r["status"].startswith("bed")]
         ok = sum(r["status"] == "ok" for r in rows)
         unsure = sum(r["status"].startswith("unsure") for r in rows)
         errors = [abs(r["error_ms"]) for r in rows if r["status"] in ("ok", "off")]

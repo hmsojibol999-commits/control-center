@@ -347,7 +347,11 @@ def sfx_track(cues, seconds, path):
         if bus not in stems:
             stems[bus] = np.zeros_like(silence)
         mix = stems[bus]
-        seg = seg[: len(mix) - i]
+        if len(seg) > len(mix) - i:  # cut by the end of the video: fade out, do not chop
+            seg = np.array(seg[: len(mix) - i], float)
+            k = min(len(seg), int(0.5 * SR))
+            ramp = np.linspace(1, 0, k)
+            seg[len(seg) - k:] *= ramp if seg.ndim == 1 else ramp[:, None]
         mix[i:i + len(seg)] += seg * min(1.0, max(0.0, volume))
         used += 1
     if used:

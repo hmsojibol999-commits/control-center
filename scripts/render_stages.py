@@ -258,7 +258,7 @@ def sync_report(cues):
         name = str(cue.get("name"))
         if name not in lags:
             sound = rh.effect(name)
-            if sound is None:
+            if sound is None or len(sound) > 6.5 * rh.SR:  # a long bed has no hit to time
                 lags[name] = None
                 continue
             lags[name] = sound_plan.lag(sound, rh.SR)  # also reads stereo recordings
