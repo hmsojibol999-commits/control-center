@@ -4,7 +4,7 @@
  "goal": "Make control-center's visual engine able to produce a much wider range of original videos, without templates and without reducing Claude's creative freedom. Sajib's full English brief given 2026-12-25; on his word it is a project.",
  "status": "active",
  "created": "2026-12-25T10:25:09.788Z",
- "updated": "2026-12-25T10:47:17.183Z",
+ "updated": "2026-12-25T10:47:46.947Z",
  "tasks": [
   {
    "id": 1,
@@ -68,7 +68,8 @@
   "12-25T10:42 auto: commit 199b8d6 to dev: visual T6: capability test B (mixed media: archive photo, footage, kinetic type,",
   "12-25T10:46 auto: run_command b17c1ced: curl -s -A 'docuvideo/1.0' 'https://commons.wikimedia.org/w/api.php?action=query&format=json&generat",
   "12-25T10:46 auto: run_command 1076ced7: curl -sS -A 'docuvideo/1.0 (https://github.com/hmsojibol999-commits/control-center)' 'https://common",
-  "12-25T10:47 auto: run_command 26dd3feb: curl -sS -A 'docuvideo/1.0 (https://github.com/hmsojibol999-commits/control-center)' 'https://common"
+  "12-25T10:47 auto: run_command 26dd3feb: curl -sS -A 'docuvideo/1.0 (https://github.com/hmsojibol999-commits/control-center)' 'https://common",
+  "12-25T10:47 auto: render_html job 8b7674fb65c94f4f9cae70079b6d1d7c (preview)"
  ],
  "notes": [
   "12-25 Sajib: take this brief as a project.",
