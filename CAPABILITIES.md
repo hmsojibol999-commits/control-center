@@ -237,11 +237,14 @@ engine-final, not verified (2026-12-17):
 - Gateway through the deployed Worker: not shipped, not tried live.
 - `test_ear_levels`, `test_ear_onsets`, `test_sound_preset_wire` are not in the CI Python list; not run today.
 
-## Sound engine (dev only, 2026-12-25; not shipped, not ear-checked)
+## Sound engine (2026-12-25; effects not judged by a tool)
 - 54 CC0 catalog sounds (`scripts/sound_catalog.json`): downloaded, sha256-checked and decoded on a runner; a failed one plays synth and the report says so.
 - Recorded music beds `rec_<style>` (6) from instrument notes (`scripts/recorded_music.py`); synth `calm` only as a reported fallback.
 - Lead hits dip the music without voice (6.7 dB measured in a short ffmpeg test mix). QA prints stem levels and music/effects balance.
-- Not proven: a full video render with these, the sharded workflow with them, the sound download cache.
+- Full renders proven: 54-sound audition (job 28e61e04) and 60 s no-voice showreel, 1080x1920 60 fps (job 5a06de24, -16.0 LUFS, TP -1.9, 26 recorded, 0 fallback). `examples/sound/showreel.html`.
+- A cue may say `peak_at` = the time of the seen event; the engine sets the start (`scripts/sound_plan.py`).
+- `render_html` `reuse_video`: replace only the sound of an earlier render with the same picture (tested in unit/docker tests; not yet run through the MCP tool).
+- Sajib replied OK after the showreel link (12-25); no per-sound list was given.
 
 ## D. Update log
 
