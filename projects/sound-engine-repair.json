@@ -4,7 +4,7 @@
  "goal": "Make every video's sound right from the engine itself: stable level, balanced sounds, correct timing with visuals, and checks that stop a bad video before the full render. Sajib approved start on 12-25.",
  "status": "active",
  "created": "2026-12-25T05:46:31.130Z",
- "updated": "2026-12-25T05:59:22.498Z",
+ "updated": "2026-12-25T06:04:57.681Z",
  "tasks": [
   {
    "id": 1,
@@ -19,7 +19,7 @@
   {
    "id": 3,
    "title": "C3 anchor onset/peak per sound + window.SOUNDS to the page; sound test page uses it",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 4,
@@ -65,8 +65,8 @@
  "decisions": [
   "Recorded effects leveled at runtime (not stored in catalog), loudest 100 ms: ui -24, foley -20, transition/music -18, impact -17, atmosphere -38; why: peak cap limits short clicks. recorded_music keeps load(). Taste values, not ear-checked."
  ],
- "next": "T3: anchor = onset or peak per sound (scripts/sound_plan.py lag/resolve, sound_catalog.json) + window.SOUNDS to the page; sound test page uses it. TRAP: riser/swell/impact_cinema stay peak-anchored.",
- "last_sha": "88881be90d68af2a485af25ec4a858ddf1231e74",
+ "next": "Finish T3: run check (approval timed out 12-25); add scripts/test_sound_timing.py to package.json test (ci.yml has it); measure visual vs onset <=17 ms through real mux. Then T4 pre-render mix + gates.",
+ "last_sha": "1d4d626ba129e3091627219eea38d09eb28f6e05",
  "log": [
   "12-25T05:47 auto: commit 7533f16 to dev: sound T1: one constant final gain instead of single-pass loudnorm, with test",
   "12-25T05:47 auto: run_command 243a19b9: set -e",
@@ -92,5 +92,5 @@
   "Reply in simple short Bangla."
  ],
  "plan": "Basis: SOUND_ENGINE_REPORT.md (dev), sections A, C, D. Work on dev only, no ship without Sajib. Each step: unit test + audio-only measurement; no video render until the steps pass.\nPass rules: final stage keeps level differences (<=1 dB); same sound type within +-3 dB, room tone under music; struck sounds: visual and onset within 17 ms; isolated sync 100%.\nDelivery rules: audio mix + gates + a few frames before frame rendering; FAIL = no render, no link; one full render; audio-only fixes reuse frames; 10-15 s sample before a big video; ear-approved sound list (Sajib).\nLimit: no tool judges whether effects/music sound nice (analyze_media ear is speech only).",
- "report": "Done: T1 constant final gain (render image: spread 0.0 dB). T2 recorded effect loudness + room tone loop (commit 88881be; check pass; 54/54 within +-3 dB, room tone 20 s). Not verified: by ear, with real voice+music, synth effects not leveled. Left: T3-T10, synth leveling. Nothing on main."
+ "report": "T1, T2 done. T3 code on dev (1d4d626 + run_command commit): onset/peak anchor, window.SOUNDS (193 sounds), test page uses it. In render image: sound_timing, sound_qa, sound_assets, shot_voice, final_level tests ok. Not verified: full check/CI after last commit, mux timing, by ear. T10 docs: peak_at now means the event moment (sound-direction skill still says loudest)."
 }
