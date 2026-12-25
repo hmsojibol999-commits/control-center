@@ -1033,6 +1033,12 @@ def main():
                                                [total * (i + 0.5) / 12 for i in range(12)])
             except Exception as error:
                 scan_lines.append(f"layout scan: skipped ({str(error)[:120]})")
+            try:
+                import visual_qa
+                scan_lines += visual_qa.scan(page, lambda at: page.evaluate("t => seek(t)", min(at, duration - 0.001)), frame,
+                                             [total * (i + 0.5) / 12 for i in range(12)], layout_scan.DOM_JS)
+            except Exception as error:
+                scan_lines.append(f"visual qa: skipped ({str(error)[:120]})")
             if motion_at is None:
                 motion_at = max(0.0, peak_at - 0.4) if peak_at is not None else (max(0.0, timings[1]["start"] - 0.4) if len(timings) > 1 else 0.0)
             for n in range(8):

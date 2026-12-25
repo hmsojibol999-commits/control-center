@@ -3,6 +3,8 @@
 Pure numpy on an HxWx3 uint8 frame. Thresholds are first guesses, NOT yet measured on real videos:
 report only, never block a render on them until the baseline (task A3) is done. It does not judge beauty.
 """
+import io
+
 import numpy as np
 
 DARK_MEAN = 30       # mean brightness (0-255) below this, with no bright detail = dark
@@ -33,6 +35,65 @@ def findings(rgb):
     elif m["range"] < FLAT_RANGE:
         out.append("flat")
     return out
+
+
+MIN_CONTRAST = 3.0    # WCAG ratio for large text; first guess, warning only
+OVERLAP_SHARE = 0.25  # of the smaller text box
+
+
+def contrast(rgb):
+    """Best-case contrast inside a text box: darkest vs brightest pixels (2nd and 98th percentile)."""
+    c = np.asarray(rgb, dtype=np.float64) / 255
+    c = np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
+    lum = 0.2126 * c[..., 0] + 0.7152 * c[..., 1] + 0.0722 * c[..., 2]
+    low, high = np.percentile(lum, [2, 98])
+    return float((high + 0.05) / (low + 0.05))
+
+
+def overlaps(boxes):
+    """boxes: [{id,up,text,x,y,w,h}] -> text pairs that cover each other. Parent/child and same-text layers are skipped."""
+    out = []
+    for i, a in enumerate(boxes):
+        for b in boxes[i + 1:]:
+            if a["text"] == b["text"] or a["id"] in b.get("up", []) or b["id"] in a.get("up", []):
+                continue
+            w = min(a["x"] + a["w"], b["x"] + b["w"]) - max(a["x"], b["x"])
+            h = min(a["y"] + a["h"], b["y"] + b["h"]) - max(a["y"], b["y"])
+            if w > 0 and h > 0 and w * h > OVERLAP_SHARE * min(a["w"] * a["h"], b["w"] * b["h"]):
+                out.append((a["text"], b["text"]))
+    return out
+
+
+def text_lines(moments):
+    """moments: [(seconds, rgb, boxes)] -> report lines. A finding counts only if seen twice (fades are not faults)."""
+    hits = {}
+    for t, rgb, boxes in moments:
+        for b in boxes:
+            crop = rgb[max(0, int(b["y"])):max(0, int(b["y"] + b["h"])), max(0, int(b["x"])):max(0, int(b["x"] + b["w"]))]
+            if crop.size and contrast(crop) < MIN_CONTRAST:
+                hits.setdefault(f"low text contrast '{b['text'][:30]}'", []).append(t)
+        for one, two in overlaps(boxes):
+            hits.setdefault(f"text overlap '{one[:20]}' / '{two[:20]}'", []).append(t)
+    seen = [(k, ts) for k, ts in sorted(hits.items()) if len(ts) > 1]
+    if not seen:
+        return ["visual qa text: no repeated low contrast or overlap (canvas text is not checked)"]
+    return [f"visual qa (warning): {k} at {ts[0]:.1f}-{ts[-1]:.1f}s" for k, ts in seen[:6]]
+
+
+def scan(page, seek, shot, times, dom_js):
+    """Preview step: seek, take a css-scale screenshot (bytes) and the DOM text boxes. Never raises."""
+    try:
+        from PIL import Image
+        frames, moments = [], []
+        for t in times:
+            seek(t)
+            boxes = page.evaluate(dom_js)["boxes"]
+            rgb = np.asarray(Image.open(io.BytesIO(shot(t))).convert("RGB"))
+            frames.append((t, rgb))
+            moments.append((t, rgb, boxes))
+        return report(frames) + text_lines(moments)
+    except Exception as error:
+        return [f"visual qa: skipped ({str(error)[:120]})"]
 
 
 def report(frames):
