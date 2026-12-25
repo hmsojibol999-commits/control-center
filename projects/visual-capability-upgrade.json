@@ -4,7 +4,7 @@
  "goal": "Make control-center's visual engine able to produce a much wider range of original videos, without templates and without reducing Claude's creative freedom. Sajib's full English brief given 2026-12-25; on his word it is a project.",
  "status": "active",
  "created": "2026-12-25T10:25:09.788Z",
- "updated": "2026-12-25T14:37:33.853Z",
+ "updated": "2026-12-25T14:37:40.713Z",
  "tasks": [
   {
    "id": 1,
@@ -104,7 +104,6 @@
  "next": "T12: fresh chat, one-line base idea, scenes of several types pass without reminders; review frames. Fix engine/skill for any fault, not the one video. First: Sajib refreshes connector.",
  "last_sha": "e2f86475c8e6b807c12069d627a1c1ff090c6bd5",
  "log": [
-  "12-25T11:47 auto: run_command 9652cf60: for id in wood_planks brick_wall_001 aerial_grass_rock; do for m in diff nor_gl rough; do u=https://",
   "12-25T11:48 auto: commit add6803 to dev: fx-surface: one-line CC0 textured materials, awaited by READY",
   "12-25T11:49 auto: render_html job 3e2bc69777484252b89ca129817d3ed3 (preview)",
   "12-25T11:50 KayKit walk+reach PASSED (5856d0ee876f4af3b6178a3248fc1db1, viewed). add6803: scripts/fx-surface.js + skill line; check PASS; browser proof pending.",
@@ -143,7 +142,8 @@
   "12-25T13:26 auto: ship dev -> main a1932e8",
   "12-25T14:25 auto: commit afe328e to dev: video: Bangla heart cutaway explainer (3D)",
   "12-25T14:25 auto: render_html job 5632483fd0204230a238928fa67945df (preview)",
-  "12-25T14:37 auto: commit dc629bb to dev: video heart: vessels stop at chambers, valve rings, heart higher, captions insid"
+  "12-25T14:37 auto: commit dc629bb to dev: video heart: vessels stop at chambers, valve rings, heart higher, captions insid",
+  "12-25T14:37 auto: render_html job 0c98d6546cba4afeb37869d11b31493d (preview)"
  ],
  "notes": [
   "12-25 brief = project; work only on dev; no ship/main without his clear yes.",
