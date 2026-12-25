@@ -4,7 +4,7 @@
  "goal": "Make control-center's visual engine able to produce a much wider range of original videos, without templates and without reducing Claude's creative freedom. Sajib's full English brief given 2026-12-25; on his word it is a project.",
  "status": "active",
  "created": "2026-12-25T10:25:09.788Z",
- "updated": "2026-12-25T11:47:28.154Z",
+ "updated": "2026-12-25T11:48:27.176Z",
  "tasks": [
   {
    "id": 1,
@@ -102,7 +102,6 @@
  "next": "Check preview 5856d0ee876f4af3b6178a3248fc1db1 (KayKit Knight walk + reach; view frames). Then textures/detail, skill/toolbox note for the human model, Q5 new-chat proof, T6/T7.",
  "last_sha": "c5ec8670e3b70968fd0fa99def131883fb2d6911",
  "log": [
-  "12-25T10:29 auto: commit 2db1214 to dev: visual T2: render_html imports page_ready",
   "12-25T10:30 auto: commit a89ccc2 to dev: visual: tests for window.READY, three addons, importmap and FX.clip (unit + end-",
   "12-25T10:30 auto: run_command 73a1f11e: docker run --rm -v \"$PWD\":/w -w /w ghcr.io/hmsojibol999-commits/docuvideo-render:dev sh -c 'python3 ",
   "12-25T10:33 auto: commit 624e6ee to dev: visual: revert GL flags in sharded timeline and overlay (measured: WebGL works w",
@@ -141,7 +140,8 @@
   "12-25T11:41 auto: commit c5ec867 to dev: fx-act: posed option for animated rigs; note the CC0 animated character pack",
   "12-25T11:42 auto: render_html job 5856d0ee876f4af3b6178a3248fc1db1 (preview)",
   "12-25T11:44 fx-act browser result d2034d7f326b45d7bfb526b91e5c683f: holds when in reach, gate caught out-of-reach. c5ec867: posed option + CC0 KayKit note.",
-  "12-25T11:47 auto: run_command 9652cf60: for id in wood_planks brick_wall_001 aerial_grass_rock; do for m in diff nor_gl rough; do u=https://"
+  "12-25T11:47 auto: run_command 9652cf60: for id in wood_planks brick_wall_001 aerial_grass_rock; do for m in diff nor_gl rough; do u=https://",
+  "12-25T11:48 auto: commit add6803 to dev: fx-surface: one-line CC0 textured materials, awaited by READY"
  ],
  "notes": [
   "12-25 brief = project; work only on dev; no ship/main without his clear yes.",
