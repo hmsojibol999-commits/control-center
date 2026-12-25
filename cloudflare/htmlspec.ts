@@ -75,7 +75,7 @@ export const HtmlSpecShape = {
     .describe('"default", "none", a mood, rec_<style>, or https mp3/wav/ogg/m4a URL'),
   music_volume: z.number().min(0).max(1).default(0.35),
   sound_preset: z.enum(["clean", "punchy", "cinematic", "calm"]).optional(),
-  reuse_video: httpsUrl.optional().describe("Audio-only change: video_url of an earlier render of this same page. Only the sound is mixed again, no frame rendering. Refused if size, length or picture differ."),
+  reuse_video: httpsUrl.optional().describe("Earlier video_url: remix sound only."),
   assets: z.array(z.object({
     name: z.string().regex(/^[A-Za-z0-9_-][A-Za-z0-9._-]{0,79}$/, "plain file name only"),
     url: httpsUrl,
