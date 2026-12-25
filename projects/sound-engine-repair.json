@@ -4,7 +4,7 @@
  "goal": "Make every video's sound right from the engine itself: stable level, balanced sounds, correct timing with visuals, and checks that stop a bad video before the full render. Sajib approved start on 12-25.",
  "status": "active",
  "created": "2026-12-25T05:46:31.130Z",
- "updated": "2026-12-25T06:49:08.188Z",
+ "updated": "2026-12-25T06:49:38.654Z",
  "tasks": [
   {
    "id": 1,
@@ -102,7 +102,8 @@
   "12-25T06:47 auto: run_command b43d2018: set -e; sed -n 25,55p .github/workflows/ci.yml; pip install -q numpy 2>&1 | tail -1; which ffmpeg ||",
   "12-25T06:47 auto: run_command 2a15c16b: set -e; pip install -q numpy pyyaml pillow playwright 2>&1 | grep -v notice || true; python3 scripts",
   "12-25T06:48 T11 verified: test_sound_assets ok (job 2a15c16b), only 'hat' -3.3 dB by peak cap; CI green on 7663247",
-  "12-25T06:49 auto: run_command 25c6b07e: cat > /tmp/d.py <<'E'"
+  "12-25T06:49 auto: run_command 25c6b07e: cat > /tmp/d.py <<'E'",
+  "12-25T06:49 auto: run_command 176cfa35: cat > /tmp/d.py <<'E'"
  ],
  "notes": [
   "12-25 Sajib: final sound test disappointed him; fix the ENGINE, he will make all kinds of videos with it.",
