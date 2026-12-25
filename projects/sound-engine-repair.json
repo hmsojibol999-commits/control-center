@@ -2,14 +2,14 @@
  "slug": "sound-engine-repair",
  "name": "sound-engine-repair",
  "goal": "Make every video's sound right from the engine itself: stable level, balanced sounds, correct timing with visuals, and checks that stop a bad video before the full render. Sajib approved start on 12-25.",
- "status": "planning",
+ "status": "active",
  "created": "2026-12-25T05:46:31.130Z",
- "updated": "2026-12-25T05:46:31.130Z",
+ "updated": "2026-12-25T05:46:35.323Z",
  "tasks": [
   {
    "id": 1,
    "title": "C1 final level: static gain + limiter instead of single-pass loudnorm; test + docker measurement",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 2,
@@ -58,7 +58,7 @@
   }
  ],
  "decisions": [],
- "next": "Agree the plan with the user, then checkpoint status active",
+ "next": "T1: in scripts/render_html.py mux (non-v2 path) replace final loudnorm with measured static gain + limiter (latency=1); scripts/test_final_level.py; add to ci.yml python list; run in render image.",
  "last_sha": "8394b594fc603ed338bc9cbdcaf4adac644999f1",
  "log": [],
  "notes": [
