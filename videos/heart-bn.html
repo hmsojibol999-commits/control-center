@@ -1,10 +1,10 @@
 <!doctype html><html><head><meta charset="utf-8"><style>
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:radial-gradient(circle at 50% 42%,#1b2a4a,#070b17 70%);font-family:'Noto Sans Bengali',sans-serif}
 canvas#gl{position:absolute;inset:0}
-.tag{position:absolute;transform:translate(-50%,-50%);color:#fff;font-size:44px;font-weight:700;background:rgba(8,12,24,.82);border:2px solid rgba(255,255,255,.55);border-radius:18px;padding:6px 26px;opacity:0;white-space:nowrap}
+.tag{position:absolute;transform:translate(-50%,-50%);color:#fff;font-size:38px;font-weight:700;text-align:center;line-height:1.15;background:rgba(8,12,24,.82);border:2px solid rgba(255,255,255,.55);border-radius:18px;padding:6px 26px;opacity:0;white-space:nowrap}
 #cap{position:absolute;left:140px;right:140px;top:1420px;text-align:center;font-size:58px;color:#fff;line-height:1.45}
 </style></head><body><canvas id="gl" width="1080" height="1920"></canvas>
-<div class="tag" id="a1">অলিন্দ</div><div class="tag" id="a2">অলিন্দ</div><div class="tag" id="v1">নিলয়</div><div class="tag" id="v2">নিলয়</div><div id="cap"></div>
+<div class="tag" id="a1">Right<br>atrium</div><div class="tag" id="a2">Left<br>atrium</div><div class="tag" id="v1">Right<br>ventricle</div><div class="tag" id="v2">Left<br>ventricle</div><div id="cap"></div>
 <script>window.DURATION=VOICE[VOICE.length-1].end+1.8;window.CHECKS=[];window.seek=()=>{};let done;window.READY=new Promise(r=>done=r);window.__done=done;</script>
 <script type="module">
 import * as THREE from 'three';
@@ -31,16 +31,16 @@ function valve(x,y,w){const g=new THREE.Group();g.position.set(x,y,.9);const f=[
 const avL=[valve(-1.0,.25,.9),valve(1.08,.35,.9)],avO=[valve(-.25,.15,.6),valve(.5,.05,.65)];
 const ray=V(0,0,0),dm=new THREE.Object3D();
 const W=(i,word)=>{const l=VOICE[i],w=l.words.find(w=>w.text.includes(word));return w?w.start:l.start;};
-const tags=[['a1',RA,W(2,'অলিন্দ')],['a2',LA,W(2,'অলিন্দ')],['v1',RV,W(2,'নিলয়')],['v2',LV,W(2,'নিলয়')]];
+const tags=[['a1',RA,W(2,'atria')],['a2',LA,W(2,'atria')],['v1',RV,W(2,'ventricles')],['v2',LV,W(2,'ventricles')]];
 tags.forEach(t=>FX.sfx(t[2],'pop',.25));
 VOICE.forEach((l,i)=>{if(i)FX.sfx(l.start-.15,'swoosh_up',.14);});
 for(let t=.3;t<DURATION-.8;t+=1.6)FX.sfx(t,'heartbeat',t>VOICE[7].start?.3:.12);
-FX.sfx(W(6,'দরজার'),'click',.3);FX.sfx(W(5,'ঠেলে'),'impact',.2);
+FX.sfx(W(6,'doors'),'click',.3);FX.sfx(W(5,'pushes'),'impact',.2);
 const sm=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x);};
 const win=(t,a,b)=>sm((t-a)/.4)*(1-sm((t-b)/.4));
 const on=(t,i,j=i)=>win(t,VOICE[i].start-.2,VOICE[j].end+.1);
 const pulse=(p,a,b)=>p>a&&p<b?Math.sin((p-a)/(b-a)*Math.PI):0;
-const keys=[[0,0,.6,25,-.5],[VOICE[1].start,0,.5,21,0],[VOICE[2].start,0,.2,18,.05],[VOICE[3].start,-.5,1.0,19,.12],[VOICE[4].start,.5,1.0,19,-.12],[VOICE[5].start,.4,.6,20,-.18],[VOICE[6].start,0,.2,12.5,0],[VOICE[7].start,0,.6,20,.1],[DURATION,0,.6,22,-.15]];
+const keys=[[0,0,.6,25,-.5],[VOICE[1].start,0,.6,23,0],[VOICE[2].start,0,.5,21.5,.05],[VOICE[3].start,-.15,.7,21.5,.1],[VOICE[4].start,.15,.7,21.5,-.1],[VOICE[5].start,.1,.6,22,-.14],[VOICE[6].start,0,.4,19.5,0],[VOICE[7].start,0,.6,22,.1],[DURATION,0,.6,23,-.12]];
 function cam(t){let i=0;while(i<keys.length-2&&t>=keys[i+1][0])i++;const a=keys[i],b=keys[i+1],u=sm((t-b[0]+ (b[0]-a[0]>1.2?1.2:b[0]-a[0]))/Math.min(1.2,b[0]-a[0]));const q=i?keys[i-1]:a;const from=a,to=i?a:a;const s=sm((t-a[0])/1.1);const P=j=>q[j]+(a[j]-q[j])*s;const d=P(3)*(1-.03*sm((t-a[0])/4));const yaw=P(4)+.05*Math.sin(t*.7);const x=P(1),y=P(2);C.position.set(x+Math.sin(yaw)*d,y-.9,Math.cos(yaw)*d);C.lookAt(x,y-.9,0);}
 function proj(o){const p=o.getWorldPosition(new THREE.Vector3());p.z+=.8;p.project(C);return[(p.x+1)*540,(1-p.y)*960];}
 const cap=document.getElementById('cap');
@@ -52,12 +52,16 @@ const beatN=Math.floor(t/beat),prog=beatN+sm((ph-.05)/.6);
 const intro=1-sm((t-VOICE[3].start+.3)/.5),finale=sm((t-VOICE[7].start)/.5);
 const foc={inA:on(t,3),toLung:on(t,3),fromLung:on(t,4),toLV:Math.max(on(t,4),on(t,5)),out:on(t,5)};
 for(const [n,p] of Object.entries({inA,toLung,fromLung,toLV,out})){const f=Math.max(foc[n],finale,.6*on(t,6));const vis=Math.max(f,.22*intro+.12);p.tube.material.opacity=.14+.3*Math.max(f,intro*.5);for(let i=0;i<p.n;i++){const u=((i/p.n)+prog*.16)%1;p.cur.getPointAt(u,ray);dm.position.copy(ray);dm.scale.setScalar((.35+.75*f+.2*intro)*(vis>.15?1:.6));dm.updateMatrix();p.dots.setMatrixAt(i,dm.matrix);}p.dots.instanceMatrix.needsUpdate=true;}
-const hi=[[RA,Math.max(on(t,3),win(t,W(2,'অলিন্দ'),W(2,'নিলয়')))],[RV,Math.max(on(t,3),win(t,W(2,'নিলয়'),VOICE[2].end))],[LA,Math.max(on(t,4),win(t,W(2,'অলিন্দ'),W(2,'নিলয়')))],[LV,Math.max(on(t,4),on(t,5),win(t,W(2,'নিলয়'),VOICE[2].end))]];
+const hi=[[RA,Math.max(on(t,3),win(t,W(2,'atria'),W(2,'ventricles')))],[RV,Math.max(on(t,3),win(t,W(2,'ventricles'),VOICE[2].end))],[LA,Math.max(on(t,4),win(t,W(2,'atria'),W(2,'ventricles')))],[LV,Math.max(on(t,4),on(t,5),win(t,W(2,'ventricles'),VOICE[2].end))]];
 for(const [c,v] of hi)c.userData.m.emissiveIntensity=.08+.55*v;
-for(const v of avL){const o=1-sm(ve*3);for(const f of v)f.h.rotation.z=-f.s*1.25*o;}
-for(const v of avO){const o=sm(ve*3);for(const f of v)f.h.rotation.z=f.s*1.25*o;}
+for(const v of avL){const o=1-sm(ve*6);for(const f of v)f.h.rotation.z=-f.s*1.25*o;}
+for(const v of avO){const o=sm(ve*6-1);for(const f of v)f.h.rotation.z=f.s*1.25*o;}
 R.render(S,C);
 for(const [id,c,a] of tags){const e=document.getElementById(id),p=proj(c);e.style.left=p[0]+'px';e.style.top=p[1]+'px';const v=win(t,a,VOICE[2].end+.2);e.style.opacity=v;e.style.scale=.7+.3*v;}
 let i=0;while(i<VOICE.length-1&&t>=VOICE[i+1].start-.2)i++;FX.captions(cap,t,i,{color:'#ffd166',scale:1});};
+const mids=VOICE.map(l=>(l.start+l.end)/2);
+window.CHECKS.push({name:'vessels in frame',at:mids,test:()=>{H.updateMatrixWorld();C.updateMatrixWorld();const bad=[V(-1.7,4.5),V(-3.1,3),V(3.2,1.9),V(.7,4.1),V(3,2.5)].map(p=>(H.localToWorld(p).project(C).x+1)*540).filter(x=>x<0||x>1080);return bad.length?'vessel off frame x='+bad.map(Math.round):true;}});
+window.CHECKS.push({name:'valves never both open',at:[...mids,VOICE[6].start+.5,VOICE[6].start+1.1],test:()=>Math.min(Math.abs(avL[0][0].h.rotation.z),Math.abs(avO[0][0].h.rotation.z))<.05||'inflow and outflow both open'});
+window.CHECKS.push({name:'labels apart',at:[VOICE[2].end-.2],test:()=>{const r=tags.map(t=>document.getElementById(t[0]).getBoundingClientRect());for(let i=0;i<4;i++)for(let j=i+1;j<4;j++){const a=r[i],b=r[j];if(a.left<b.right&&b.left<a.right&&a.top<b.bottom&&b.top<a.bottom)return 'labels overlap';}return true;}});
 window.seek(0);window.__done();
 </script></body></html>
