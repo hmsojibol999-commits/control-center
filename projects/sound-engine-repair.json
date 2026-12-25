@@ -4,7 +4,7 @@
  "goal": "Make every video's sound right from the engine itself: stable level, balanced sounds, correct timing with visuals, and checks that stop a bad video before the full render. Sajib approved start on 12-25.",
  "status": "active",
  "created": "2026-12-25T05:46:31.130Z",
- "updated": "2026-12-25T06:53:21.687Z",
+ "updated": "2026-12-25T06:54:22.531Z",
  "tasks": [
   {
    "id": 1,
@@ -68,7 +68,6 @@
  "next": "T7: audio-only replace without re-rendering frames. READ: repo_search final|silent|mux in scripts/render_html.py, render_stages.py, render workflow. DO: find where silent video is kept; reuse it for a new mux. TRAP: don't redo existing staged render. TEST: unit + docker.",
  "last_sha": "fd0f18101c445ab079d26626721584745739f23f",
  "log": [
-  "12-25T05:47 auto: run_command 243a19b9: set -e",
   "12-25T05:48 auto: run_command 079171bc: grep -n \"mux(\\|recorded_note\\|music_note\\|def stage_final\\|sound_qa\\|sfx_track\\|music_track\\|def sta",
   "12-25T05:48 auto: commit 311080e to dev: sound T1: sharded renders report the final gain too; preset wiring test follows ",
   "12-25T05:48 auto: run_command db9d8940: list=$(grep -oE \"for t in [a-z_ ]+; do\" .github/workflows/ci.yml | sed 's/for t in //;s/; do//')",
@@ -107,7 +106,8 @@
   "12-25T06:51 auto: run_command 7d884cd4: git log -1 --format=%h; docker run --rm -v \"$PWD\":/w -w /w --entrypoint sh ghcr.io/hmsojibol999-comm",
   "12-25T06:52 T6 done fd0f181: one effects chain, alimiter latency=1 (9.93 ms -> 0). docker tests pass (job 7d884cd4). Not ear-checked.",
   "12-25T06:53 auto: commit 173ebe9 to dev: sound T7 (engine part): spec reuse_video mixes new audio onto an earlier picture",
-  "12-25T06:53 auto: run_command 11c828b6: git log -1 --format=%h; docker run --rm -v \"$PWD\":/w -w /w --entrypoint sh ghcr.io/hmsojibol999-comm"
+  "12-25T06:53 auto: run_command 11c828b6: git log -1 --format=%h; docker run --rm -v \"$PWD\":/w -w /w --entrypoint sh ghcr.io/hmsojibol999-comm",
+  "12-25T06:54 auto: commit e0b2ec5 to dev: sound T7: test writes chunks inside its temp folder"
  ],
  "notes": [
   "12-25 Sajib: final sound test disappointed him; fix the ENGINE, he will make all kinds of videos with it.",
