@@ -4,7 +4,7 @@
  "goal": "Make control-center's visual engine able to produce a much wider range of original videos, without templates and without reducing Claude's creative freedom. Sajib's full English brief given 2026-12-25; on his word it is a project.",
  "status": "active",
  "created": "2026-12-25T10:25:09.788Z",
- "updated": "2026-12-25T11:13:47.939Z",
+ "updated": "2026-12-25T11:14:50.131Z",
  "tasks": [
   {
    "id": 1,
@@ -130,7 +130,8 @@
   "12-25T11:09 auto: render_html job 4d5df796721543509b354da230a2f129 (preview)",
   "12-25T11:10 Commit 90638c9: scripts/visual_gate.py + test; check (typecheck/build/test) PASS; Python CI and browser proof not verified yet.",
   "12-25T11:13 auto: commit 0f1ce47 to dev: visual gate also runs in the sharded plan stage (render_stages)",
-  "12-25T11:13 auto: render_html job 5290eed1b4284f218974966b8f6de2fa"
+  "12-25T11:13 auto: render_html job 5290eed1b4284f218974966b8f6de2fa",
+  "12-25T11:14 auto: commit af4070f to dev: skill best-video: mandatory CHECKS + viewing frames before delivery, all video t"
  ],
  "notes": [
   "12-25 brief = project; work only on dev; no ship/main without his clear yes.",
