@@ -4,7 +4,7 @@
  "goal": "Make every video's sound right from the engine itself: stable level, balanced sounds, correct timing with visuals, and checks that stop a bad video before the full render. Sajib approved start on 12-25.",
  "status": "active",
  "created": "2026-12-25T05:46:31.130Z",
- "updated": "2026-12-25T05:58:23.217Z",
+ "updated": "2026-12-25T05:59:11.994Z",
  "tasks": [
   {
    "id": 1,
@@ -81,7 +81,8 @@
   "12-25T05:55 auto: run_command 2e174d60: set -e",
   "12-25T05:57 auto: run_command 5938064d: set -e",
   "12-25T05:57 auto: run_command 67ce23d2: sed -n 10,75p examples/sound/sound-test-60s.html; echo ---; grep -nE \"\\b(L|LAG|SFXT|T)\\[|peak_at|SFX",
-  "12-25T05:58 auto: run_command 434ac1c0: grep -nE \"c\\.lag|\\.lag\\b|c\\.len|\\.synth|INFO\" examples/sound/sound-test-60s.html | head -30; grep -n"
+  "12-25T05:58 auto: run_command 434ac1c0: grep -nE \"c\\.lag|\\.lag\\b|c\\.len|\\.synth|INFO\" examples/sound/sound-test-60s.html | head -30; grep -n",
+  "12-25T05:59 auto: commit 1d4d626 to dev: sound T3 (WIP, timing table next): anchor onset or peak per sound; table builder"
  ],
  "notes": [
   "12-25 Sajib: final sound test disappointed him; fix the ENGINE, he will make all kinds of videos with it.",
