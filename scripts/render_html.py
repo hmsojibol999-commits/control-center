@@ -539,7 +539,7 @@ def mux(silent, final, total, clips, music, music_volume, effects, duck=(), reco
     """
     if not clips and not music and not effects:
         silent.replace(final)
-        return
+        return ""
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", str(silent)]
     graph, mix, index = [], [], 1
     voices = []
@@ -622,14 +622,50 @@ def mux(silent, final, total, clips, music, music_volume, effects, duck=(), reco
         for k, label in enumerate(mix):
             graph.append(f"{label}{sound_stereo.UPMIX}[w{k}]")
             mix[k] = f"[w{k}]"
+    joined = f"{''.join(mix)}amix=inputs={len(mix)}:duration=longest:normalize=0"
+    encode = ["-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", f"{total:.3f}", str(final)]
     # v2 with voice: levels are already set, only limit peaks, so quiet lines are not lifted again
-    final_level = ("alimiter=limit=0.84:level=false" if mix_v2_on() and voices else
-                   f"alimiter=limit=0.95:level=false,loudnorm=I={VOICE_LUFS}:TP=-1.5:LRA=11")
-    graph.append(f"{''.join(mix)}amix=inputs={len(mix)}:duration=longest:normalize=0,"
-                 f"{final_level},aresample=48000,apad[a]")
-    cmd += ["-filter_complex", ";".join(graph), "-map", "0:v", "-map", "[a]", "-c:v", "copy",
-            "-c:a", "aac", "-b:a", "192k", "-t", f"{total:.3f}", str(final)]
-    subprocess.run(cmd, check=True)
+    if mix_v2_on() and voices:
+        graph.append(f"{joined},alimiter=limit=0.84:level=false,aresample=48000,apad[a]")
+        subprocess.run(cmd + ["-filter_complex", ";".join(graph), "-map", "0:v", "-map", "[a]"] + encode, check=True)
+        return ""
+    # Otherwise: mix to a file, measure it, then apply ONE gain to the whole video. A single-pass loudnorm
+    # here changed the gain over time and erased the difference between quiet and loud sounds.
+    premix = pathlib.Path(final).with_name("premix.wav")
+    graph.append(f"{joined},aresample=48000,apad,atrim=0:{total:.3f}[a]")
+    subprocess.run(cmd + ["-filter_complex", ";".join(graph), "-map", "[a]", "-c:a", "pcm_f32le", str(premix)],
+                   check=True)
+    lufs, peak = measure_level(premix)
+    gain = final_gain_db(lufs, peak)
+    level = (f"[1:a]volume={gain:.2f}dB,aresample=192000,alimiter=limit={10 ** (FINAL_CEIL_DB / 20):.3f}:"
+             "level=false:latency=1,aresample=48000,apad[a]")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(silent), "-i", str(premix),
+                    "-filter_complex", level, "-map", "0:v", "-map", "[a]"] + encode, check=True)
+    premix.unlink()
+    held = lufs is not None and lufs > -60 and gain < VOICE_LUFS - lufs - 0.05
+    return f"final level: constant {gain:+.1f} dB" + (" (held back so peaks are not crushed)" if held else "")
+
+
+FINAL_CEIL_DB = -2.0  # highest sample the final limiter lets through
+FINAL_LIMIT_DB = 6.0  # the limiter may take at most this much off the highest peaks
+FINAL_MAX_GAIN_DB = 20.0
+
+
+def final_gain_db(lufs, peak_db):
+    """The one gain for the finished mix: towards VOICE_LUFS, but never so much that peaks get crushed."""
+    if lufs is None or peak_db is None or lufs <= -60:
+        return 0.0
+    return round(min(VOICE_LUFS - lufs, FINAL_CEIL_DB - peak_db + FINAL_LIMIT_DB, FINAL_MAX_GAIN_DB), 2)
+
+
+def measure_level(path):
+    """-> (integrated LUFS, true peak dBFS), or (None, None) when ffmpeg gives no numbers."""
+    text = subprocess.run(["ffmpeg", "-nostats", "-i", str(path), "-af", "ebur128=peak=true", "-f", "null", "-"],
+                          capture_output=True, text=True).stderr
+    summary = text[text.rfind("Summary:"):]
+    loud = re.search(r"I:\s+(-?[\d.]+) LUFS", summary)
+    peak = re.search(r"Peak:\s+(-?[\d.]+) dBFS", summary)
+    return (float(loud.group(1)), float(peak.group(1))) if loud and peak else (None, None)
 
 
 def audio_report(path):
@@ -1011,9 +1047,9 @@ def main():
     music, bed, music_note = music_track(choice, total)
 
     effects = OUT / "sfx.wav" if sfx_track(cues, total, OUT / "sfx.wav") else None
-    mux(silent, OUT / "video.mp4", total, clips, music, spec["music_volume"], effects,
-        bed=bed, **sfx_mix_options(cues, clips))
-    note = "\n".join(x for x in (music_note, recorded_note()) if x)
+    level_note = mux(silent, OUT / "video.mp4", total, clips, music, spec["music_volume"], effects,
+                     bed=bed, **sfx_mix_options(cues, clips))
+    note = "\n".join(x for x in (level_note, music_note, recorded_note()) if x)
     if note:
         with open(OUT / "report.txt", "a", encoding="utf-8") as handle:
             handle.write("\n" + note)
