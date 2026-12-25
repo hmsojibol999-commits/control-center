@@ -28,6 +28,7 @@ W, H, FPS, TOTAL = 640, 480, 30, 2.0
 with tempfile.TemporaryDirectory() as tmp:
     tmp = pathlib.Path(tmp)
     old = tmp / "old.mp4"
+    rh.OUT = tmp
     spec = {"width": W, "height": H}
     rh.render_frames(PAGE, {}, tmp, set(), spec, int(TOTAL * FPS), FPS, TOTAL, old, False)
 
