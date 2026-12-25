@@ -212,6 +212,12 @@ def stage_timeline():
         cues = sound_plan.resolve(cues, rh.effect, rh.SR)
         choice = rh.music_choice(spec["music"],
                                  page.evaluate("() => typeof window.MUSIC === 'string' ? window.MUSIC : ''"))
+        import visual_gate  # the page's contact/facing checks, before any frame runner starts
+        fails, moments = visual_gate.run(page, lambda at: page.evaluate("t => seek(t)", at), duration)
+        visual = visual_gate.line(fails, moments)
+        print(visual, flush=True)
+        if fails:
+            sys.exit(visual)
         browser.close()
 
     draft = bool(spec.get("draft"))
@@ -230,6 +236,7 @@ def stage_timeline():
     if seconds:
         report.append(f"voice engine: sharded over {len(seconds)} runners, slowest {max(seconds)}s")
     report += notes[:8]
+    report.append(visual)
     report += [f"page error: {e}" for e in errors[:5]]
     (OUT / "page.html").write_text(html, encoding="utf-8")
     (OUT / "timeline.json").write_text(json.dumps({
