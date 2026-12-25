@@ -233,6 +233,11 @@ def stage_timeline():
         "duration": duration, "total": total, "frames": frames, "fps": fps, "draft": draft,
         "cues": cues, "music": choice, "chunks": chunks, "report": report}), encoding="utf-8")
     print("\n".join(report), flush=True)
+    import sound_gate  # before the frame runners start
+    gate = sound_gate.run(rh, cues, total, clips, choice, spec, OUT / "gate")
+    if gate["fails"]:
+        sys.exit(sound_gate.line(gate["fails"]))
+    print(sound_gate.line([]), flush=True)
     set_output("frame_shards", json.dumps(list(range(shards))))
 
 
@@ -286,6 +291,10 @@ def stage_final():
     total = tl["total"]
     music, bed, music_note = rh.music_track(tl.get("music") or spec["music"], total, OUT)
     effects = OUT / "sfx.wav" if rh.sfx_track(tl["cues"], total, OUT / "sfx.wav") else None
+    import sound_gate  # this may be another runner than the gate's: a download can still fail here
+    lost = sound_gate.problems(tl["cues"], total, rh.effect)
+    if lost:
+        sys.exit(sound_gate.line(lost))
     clips = [(pathlib.Path(p), s, t) for p, s, t in tl["clips"]]
     level_note = rh.mux(silent, OUT / "video.mp4", total, clips, music, spec["music_volume"], effects,
            bed=bed, **rh.sfx_mix_options(tl["cues"], clips))
