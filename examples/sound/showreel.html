@@ -22,7 +22,7 @@ hit(27.4, 'rec_swoosh_small', 0.3, 0.6); const roll = hit(28.6, 'rec_tick_knock'
 const jumps = [31.0, 33.0, 35.0]; jumps.forEach(t => { hit(t, 'boing', 0.25); hit(t + 0.8, 'footstep', 0.4); });
 const coins = [31.4, 33.4, 35.4]; coins.forEach(t => hit(t, 'coin', 0.3));
 const laser = hit(36.8, 'laser', 0.3); const boom = hit(37.2, 'explosion', 0.35); hit(38.6, 'levelup', 0.3);
-bed(40, 'wind', 0.12); bed(41, 'rain', 0.12); bed(43.5, 'rain', 0.12); bed(45.8, 'rain', 0.1);
+bed(40, 'wind', 0.4); bed(41, 'rain', 0.4); bed(43.5, 'rain', 0.4); bed(45.8, 'rain', 0.33);
 const bolt = 43.0; hit(bolt + 0.25, 'thunder', 0.4);
 const drip = [46.2, 46.9, 47.6]; drip.forEach(t => hit(t, 'drip', 0.35));
 hit(50.8, 'rec_riser', 0.35); const BIG = hit(51.0, 'rec_impact_cinema', 0.5); hit(51.0, 'rec_sub_boom', 0.35);
@@ -66,8 +66,8 @@ function three(t) {
   const s = cl((t - 26.8) / 1.8); objs.push({geo: ['torus', 0.9, 0.28], pos: [7 - 5 * s, 1.2, -2], rot: [60, t * 90, 0], mat: {color: '#8a6bff', metal: 0.6}});
   if (t >= roll) objs.push({geo: ['box', 0.5, 0.5, 0.5], pos: [2, 2.3, -2], rot: [0, t * 120, 45], mat: {color: '#fff', glow: 0.5}});
   const q = t - land, sh = q >= 0 && q < 0.35 ? Math.sin(q * 60) * 0.12 * (1 - q / 0.35) : 0;
-  FX.d3.draw(d3, t, {camera: {pos: [sh, 5.5, 11], target: [0, 1.2 + sh, 0], fov: 55}, lights: [{dir: [0.4, 1, 0.6], i: 1}], ambient: 0.45, floor: {y: 0, shadow: 0.5}, objects: objs});
-  ring(t, land, 540, 1180, '#fff', 450);
+  FX.d3.draw(d3, t, {camera: {pos: [sh, 5.5, 11], target: [0, 1.2 + sh, 0], fov: 55}, lights: [{dir: [-0.4, -1, -0.6], i: 1}, {dir: [0.4, 1, 0.6], i: 0.6}], ambient: 0.6, floor: {y: 0, shadow: 0.5}, objects: objs});
+  box(60, 1250, 960, 6, '#56607f'); ring(t, land, 540, 1240, '#fff', 450);
 }
 function pixel(t) {
   for (let i = 0; i < 18; i++) box(i * 60, 1440, 56, 56, i % 2 ? '#3f9b4f' : '#4fb862');
