@@ -97,7 +97,7 @@ def sync(cues, stems, effect, rate=SR):
         name = str(cue.get("name"))
         if name not in lags:
             sound = effect(name)
-            lags[name] = None if sound is None else sound_plan.lag(sound)
+            lags[name] = None if sound is None else sound_plan.anchor_lag(name, sound)
             if sound is not None and len(sound) > BED_SECONDS * sound_plan.SR:
                 longs.add(name)
         if sound_stereo.bus_of(cue) == "atmosphere" or name in longs:
@@ -124,7 +124,7 @@ def sync(cues, stems, effect, rate=SR):
         part = np.abs(stem[start:int((want + SEARCH) * rate)]).max(axis=1)
         if not part.size or db(part.max()) <= QUIET_DB:
             continue
-        got = start / rate + sound_plan.lag(part, rate)
+        got = start / rate + sound_plan.anchor_lag(name, part, rate)
         error = round((got - want) * 1000)
         near = any(j != i and b == bus and w is not None and abs(w - want) < SEARCH
                    for j, (_, b, w) in enumerate(planned))

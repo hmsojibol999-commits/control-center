@@ -1,7 +1,8 @@
 """Sound Design Plan and peak alignment (pure; the caller gives effect(name) -> samples or None).
 
-A cue keeps the old form {at, name, volume}. A cue may say peak_at instead of at: the moment its loudest
-part must land. resolve() turns that into at = peak_at - lag, so old cues are not touched.
+A cue keeps the old form {at, name, volume}. A cue may say peak_at instead of at: the moment of the seen
+event. A struck sound puts its onset there; a swell or motion sound (and every synth) its loudest part.
+resolve() turns that into at = peak_at - anchor_lag, so old cues are not touched.
 
 Plan: {identity, music, silence: [[from, to]],
        events: [{event: what is seen, sfx: name, peak_at or at, layer: lead|support|bed, volume, pan, fx}]}
@@ -27,6 +28,28 @@ def lag(sound, rate=SR):
     return float(np.argmax(env)) / rate
 
 
+# recorded sounds that build up or move: their loudest part is the moment. All other recordings are struck.
+PEAK_ANCHORED = {"rec_riser", "rec_whoosh_air", "rec_whoosh_mid", "rec_whoosh_long", "rec_swoosh_small", "rec_swipe",
+                 "rec_impact_cinema", "rec_cymbal_swell", "rec_bass_drum_swell"}
+
+
+def anchor(name):
+    """'onset' or 'peak': which moment of the sound belongs on the event."""
+    return "onset" if name.startswith(("rec_", "kenney_")) and name not in PEAK_ANCHORED else "peak"
+
+
+def onset(sound, rate=SR):
+    """Seconds to the first 5 ms frame within 20 dB of the sound's peak."""
+    level = np.abs(sound) if np.ndim(sound) == 1 else np.abs(sound).max(axis=1)
+    step = max(1, int(0.005 * rate))
+    frames = np.maximum.reduceat(level, np.arange(0, len(level), step))
+    return int(np.argmax(frames >= frames.max() * 0.1)) * step / rate
+
+
+def anchor_lag(name, sound, rate=SR):
+    return onset(sound, rate) if anchor(name) == "onset" else lag(sound, rate)
+
+
 def _num(v):
     return isinstance(v, (int, float)) and not isinstance(v, bool)
 
@@ -41,7 +64,7 @@ def resolve(cues, effect, rate=SR):
         name = str(cue.get("name"))
         if name not in lags:
             sound = effect(name)
-            lags[name] = 0.0 if sound is None else lag(sound, rate)
+            lags[name] = 0.0 if sound is None else anchor_lag(name, sound, rate)
         late = lags[name] / sound_stereo.speed(cue)
         out.append(dict(cue, at=round(max(0.0, cue["peak_at"] - late), 3)))
     return out
@@ -80,7 +103,7 @@ def compile_plan(plan, effect, catalog=(), rate=SR):
         elif "bus" in e and sound_stereo.bus_of(e) != e["bus"]:
             errors.append(f"{tag}: bus {'/'.join(sound_stereo.BUSES)}")
         else:
-            late = lag(sound, rate) / sound_stereo.speed(e) if "peak_at" in e else 0.0
+            late = anchor_lag(name, sound, rate) / sound_stereo.speed(e) if "peak_at" in e else 0.0
             start = max(0.0, peak - late)
             if peak < late:
                 warnings.append(f"{tag}: too close to 0 s, the peak lands {late - peak:.2f}s late")
