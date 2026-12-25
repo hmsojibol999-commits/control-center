@@ -4,7 +4,7 @@
  "goal": "Make every video's sound right from the engine itself: stable level, balanced sounds, correct timing with visuals, and checks that stop a bad video before the full render. Sajib approved start on 12-25.",
  "status": "active",
  "created": "2026-12-25T05:46:31.130Z",
- "updated": "2026-12-25T06:45:44.529Z",
+ "updated": "2026-12-25T06:46:42.745Z",
  "tasks": [
   {
    "id": 1,
@@ -97,7 +97,8 @@
   "12-25T06:44 T5 verified (job 7949dfcb): test page PASS; warns synth whoosh +15 dB, impact +10 dB. Offsets: swipe/cinema are mono-vs-stereo measuring; whoosh_mid only partly explained.",
   "12-25T06:44 auto: run_command a62f4085: python3 - <<'E'",
   "12-25T06:45 auto: run_command 1530c02c: python3 -c \"",
-  "12-25T06:45 auto: commit 7663247 to dev: sound: synth effects leveled to the same category targets as recordings"
+  "12-25T06:45 auto: commit 7663247 to dev: sound: synth effects leveled to the same category targets as recordings",
+  "12-25T06:46 auto: run_command 8e7a47d7: git fetch -q --depth=20 origin dev && git show --stat --format='%h %s' 7663247 && git show 7663247 -"
  ],
  "notes": [
   "12-25 Sajib: final sound test disappointed him; fix the ENGINE, he will make all kinds of videos with it.",
