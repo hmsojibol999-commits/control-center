@@ -68,4 +68,15 @@ assert a.NOTES["x"].startswith("fallback")
 
 assert s.duck_filter([]) == ""
 assert s.duck_filter([1.0]).count("volume=eval=frame") == 1
+# same category -> same loudness, whatever the file level; peaks stay under the cap
+tone = np.sin(2 * np.pi * 440 * np.arange(a.SR) / a.SR)
+loud, quiet = a.level(tone * 0.7, "impact"), a.level(tone * 0.05, "impact")
+assert abs(a.loudness(loud) - a.LOUDNESS["impact"]) < 0.1 and abs(a.loudness(quiet) - a.loudness(loud)) < 0.1
+click = np.zeros(a.SR)
+click[0] = 0.7
+assert abs(np.abs(a.level(click, "impact")).max() - a.MAX_PEAK) < 1e-9
+assert a.level(tone, None) is tone
+# a short room tone is repeated to the full length with no silent hole
+room = a.prepare(np.random.default_rng(1).standard_normal((3 * a.SR, 2)) * 0.1, 5.0, repeat=True)
+assert len(room) == 5 * a.SR and min(np.abs(room[i:i + 4410]).max() for i in range(0, 4 * a.SR, 4410)) > 0.1
 print("sound_assets: ok")

@@ -228,7 +228,7 @@ def effect(name):
     """Synthesize one sound effect. All are soft: slow attacks, no bright hiss, low peak level."""
     import sound_assets
     if name in sound_assets.items():  # a recorded sound from the catalog
-        sound = sound_assets.load(name)
+        sound = sound_assets.leveled(name)
         if sound is not None:
             return sound
         entry = sound_assets.items()[name]

@@ -19,6 +19,11 @@ SR = 44100
 MAX_SECONDS = 6.0
 PEAK = 0.7  # every recording gets this peak, so cue volumes mean the same for all of them
 MAX_BYTES = 25 * 1024 * 1024
+# Effect cues: loudest 100 ms (RMS, dBFS) per category, so one cue volume means the same loudness.
+# Short clicks cannot reach a high target under MAX_PEAK, so ui sits lowest. Not ear-checked.
+LOUDNESS = {"ui": -24.0, "foley": -20.0, "transition": -18.0, "impact": -17.0, "music": -18.0, "atmosphere": -38.0}
+MAX_PEAK = 0.9
+_leveled = {}
 NOTES = {}  # name -> "recorded" or "fallback: reason"
 _items, _sounds = None, {}
 
@@ -69,13 +74,44 @@ def decode(path, channels):
     return x.reshape(-1, 2) if channels == 2 else x
 
 
-def prepare(x, seconds=MAX_SECONDS):
-    """Cut leading silence, cap the length, set the peak, fade the end."""
+def loudness(x, window=0.1):
+    """dBFS of the loudest window; a shorter sound counts the missing part as silence."""
+    power = x ** 2 if x.ndim == 1 else (x ** 2).mean(axis=1)
+    n = int(window * SR)
+    total = np.concatenate([[0.0], np.cumsum(np.pad(power, (0, max(0, n - len(power)))))])
+    return float(10 * np.log10(max((total[n:] - total[:-n]).max() / n, 1e-20)))
+
+
+def level(x, category):
+    """One gain to the category target, held back so the peak stays under MAX_PEAK."""
+    if category not in LOUDNESS:
+        return x
+    gain = 10 ** ((LOUDNESS[category] - loudness(x)) / 20)
+    return x * min(gain, MAX_PEAK / float(np.abs(x).max()))
+
+
+def loop(x, length, fade=SR):
+    """Repeat with an equal-power crossfade until there are at least `length` samples."""
+    fade = min(fade, len(x) // 4)
+    ramp = np.linspace(0, np.pi / 2, fade)
+    up, down = np.sin(ramp), np.cos(ramp)
+    if x.ndim == 2:
+        up, down = up[:, None], down[:, None]
+    out = x
+    while fade and len(out) < length:
+        out = np.concatenate([out[:-fade], out[-fade:] * down + x[:fade] * up, x[fade:]])
+    return out
+
+
+def prepare(x, seconds=MAX_SECONDS, repeat=False):
+    """Cut leading silence, repeat a room tone, cap the length, set the peak, fade the end."""
     level = np.abs(x) if x.ndim == 1 else np.abs(x).max(axis=1)
     peak = float(level.max()) if level.size else 0.0
     if not peak:
         raise ValueError("silent file")
     x = x[int(np.argmax(level > peak * 0.01)):]
+    if repeat:
+        x = loop(x, int(seconds * SR))
     cut = len(x) > int(seconds * SR)
     x = x[:int(seconds * SR)] * (PEAK / peak)
     k = max(1, min(len(x), int((0.6 if cut else 0.005) * SR)))
@@ -89,9 +125,19 @@ def load(name):
         entry = items()[name]
         try:
             _sounds[name] = prepare(decode(fetch(entry), entry["channels"]),
-                                    entry.get("max_seconds", MAX_SECONDS))
+                                    entry.get("max_seconds", MAX_SECONDS), entry.get("category") == "atmosphere")
             NOTES[name] = "recorded"
         except Exception as error:
             _sounds[name] = None
             NOTES[name] = f"fallback: {str(error)[:120]}"
     return _sounds[name]
+
+
+def leveled(name):
+    """load() at its category loudness, for effect cues. Instruments in recorded_music keep load()."""
+    if name not in _leveled:
+        sound = load(name)
+        if sound is None:
+            return None
+        _leveled[name] = level(sound, items()[name].get("category"))
+    return _leveled[name]
