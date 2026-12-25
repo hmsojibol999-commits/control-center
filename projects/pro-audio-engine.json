@@ -4,7 +4,7 @@
  "goal": "Upgrade control-center's existing audio subsystem into a professional event-driven sound engine (recorded asset catalog, sound director plan, peak-aligned events, stereo multibus mix, sound sync QA, VELA A/B/C). Zero budget, no rebuild.",
  "status": "active",
  "created": "2026-12-24T17:14:41.506Z",
- "updated": "2026-12-25T05:20:02.197Z",
+ "updated": "2026-12-25T05:20:24.956Z",
  "tasks": [
   {
    "id": 1,
@@ -82,7 +82,6 @@
  "next": "Write engine audit report (dev) from verified evidence only. No render, no engine change until Sajib OKs the report.",
  "last_sha": "15e1ba4284fff71d6b592fa9ae5430884e908d44",
  "log": [
-  "12-24T19:23 auto: run_command 60c6115a: set -e",
   "12-24T19:25 Verify job 60c6115a430243f09926959f1a8a423b running (tests + load 51 catalog sounds + VCSL LICENSE).",
   "12-24T19:28 auto: commit f17482e to dev: docs: store Sajib's full audio second pass spec verbatim (replaces the 29-line s",
   "12-24T19:28 auto: commit 0c299e5 to dev: S8 fix: unchanged stereo sound keeps the same array; retry sound downloads on 42",
@@ -121,7 +120,8 @@
   "12-25T04:43 auto: commit 15e1ba4 to dev: examples: stop two instrument labels overlapping in the sound test",
   "12-25T04:43 auto: render_html job ace0d7f7130f4ab48c6c2856c3c70b06",
   "12-25T04:43 render ace0d7f7130f4ab48c6c2856c3c70b06 started once; do not start again.",
-  "12-25T05:03 auto: run_command 8814b427: python3 - <<'EOF'"
+  "12-25T05:03 auto: run_command 8814b427: python3 - <<'EOF'",
+  "12-25T05:20 auto: run_command 53c0ee0f: cd scripts; grep -nE \"^def (sfx_track|effect|write_wav|tone)\\b|^MUSIC_LUFS|^VOICE_LUFS|^SR|^MUSIC_BA"
  ],
  "notes": [
   "12-24 23:14 Sajib confirmed: the attached prompt is the real one (the other message was GPT's opinion). Start authorised.",
