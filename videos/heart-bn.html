@@ -1,0 +1,63 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:radial-gradient(circle at 50% 42%,#1b2a4a,#070b17 70%);font-family:'Noto Sans Bengali',sans-serif}
+canvas#gl{position:absolute;inset:0}
+.tag{position:absolute;transform:translate(-50%,-50%);color:#fff;font-size:44px;font-weight:700;background:rgba(8,12,24,.82);border:2px solid rgba(255,255,255,.55);border-radius:18px;padding:6px 26px;opacity:0;white-space:nowrap}
+#cap{position:absolute;left:70px;right:70px;top:1490px;text-align:center;font-size:58px;color:#fff;line-height:1.45}
+</style></head><body><canvas id="gl" width="1080" height="1920"></canvas>
+<div class="tag" id="a1">অলিন্দ</div><div class="tag" id="a2">অলিন্দ</div><div class="tag" id="v1">নিলয়</div><div class="tag" id="v2">নিলয়</div><div id="cap"></div>
+<script>window.DURATION=VOICE[VOICE.length-1].end+1.8;window.CHECKS=[];window.seek=()=>{};let done;window.READY=new Promise(r=>done=r);window.__done=done;</script>
+<script type="module">
+import * as THREE from 'three';
+const R=new THREE.WebGLRenderer({canvas:document.getElementById('gl'),antialias:true,alpha:true,preserveDrawingBuffer:true});R.setSize(1080,1920,false);
+const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(35,1080/1920,.1,100);
+S.add(new THREE.HemisphereLight(0xdde8ff,0x301018,1.6));const k=new THREE.DirectionalLight(0xffffff,2.2);k.position.set(4,6,9);S.add(k);const rim=new THREE.PointLight(0xff6070,30,30);rim.position.set(-5,-2,4);S.add(rim);
+const H=new THREE.Group();S.add(H);
+const V=(x,y,z=0)=>new THREE.Vector3(x,y,z);
+const mat=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.42,metalness:.05,side:THREE.DoubleSide,...o});
+function shape(g,sx,sy,sz){const p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i);const d=Math.max(0,-y);const t=1-.55*Math.pow(d,1.5);const lump=1+.025*Math.sin(x*9+y*7)*Math.sin(y*11+z*5);p.setXYZ(i,(x*t*sx+.6*d*d)*lump,y*sy*lump,z*t*sz*lump);}g.computeVertexNormals();return g;}
+const shell=new THREE.Mesh(shape(new THREE.SphereGeometry(1,96,72,Math.PI,Math.PI),2.55,2.9,1.7),mat(0x9c2f3c,{roughness:.55}));H.add(shell);
+const edge=[];for(let i=0;i<=120;i++){const a=i/120*Math.PI*2,x=Math.cos(a),y=Math.sin(a),d=Math.max(0,-y),t=1-.55*Math.pow(d,1.5);edge.push(V(x*t*2.55+.6*d*d,y*2.9,.05));}
+H.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(edge,true),200,.2,16,true),mat(0xc94a55)));
+function chamber(x,y,rx,ry,c){const g=new THREE.Group();g.position.set(x,y,.1);const m=mat(c,{emissive:c,emissiveIntensity:.08,roughness:.35});g.add(new THREE.Mesh(new THREE.SphereGeometry(1,48,32,Math.PI,Math.PI),m));const r=new THREE.Mesh(new THREE.TorusGeometry(1,.09,14,72),mat(0xe4707a));g.add(r);g.scale.set(rx,ry,.7);for(let i=0;i<9;i++){const a=i*2.4,q=.25+.55*((i*37)%10)/10;const s=new THREE.Mesh(new THREE.TorusGeometry(.14,.025,8,20,Math.PI*1.3),mat(0xe4707a,{transparent:true,opacity:.45}));s.position.set(Math.cos(a)*q,Math.sin(a)*q,-Math.sqrt(Math.max(0,1-q*q))+.06);s.rotation.z=a;g.add(s);}g.userData={m,rx,ry};H.add(g);return g;}
+const RA=chamber(-1.15,1.15,.95,.8,0x2b4d9e),LA=chamber(1.15,1.25,.9,.75,0xb3242f),RV=chamber(-.85,-.8,.8,1.1,0x223f86),LV=chamber(1.0,-.8,.85,1.3,0x9a1c28);
+function path(pts,c,n,rad){const cur=new THREE.CatmullRomCurve3(pts);const tube=new THREE.Mesh(new THREE.TubeGeometry(cur,120,rad,24,false),mat(c,{transparent:true,opacity:.34,depthWrite:false}));H.add(tube);for(const e of [0,1]){const p=cur.getPointAt(e),d=cur.getTangentAt(e);const ring=new THREE.Mesh(new THREE.TorusGeometry(rad,.05,10,32),mat(c));ring.position.copy(p);ring.quaternion.setFromUnitVectors(V(0,0,1),d);H.add(ring);}const dots=new THREE.InstancedMesh(new THREE.SphereGeometry(.115,14,10),mat(c,{emissive:c,emissiveIntensity:.7}),n);dots.frustumCulled=false;H.add(dots);return{cur,tube,dots,n};}
+const BLUE=0x4f8dff,RED=0xff4655;
+const inA=path([V(-1.7,4.5,.3),V(-1.6,2.8,.5),V(-1.15,1.2,.65),V(-1.0,.2,.75),V(-.85,-.9,.7)],BLUE,26,.3);
+const toLung=path([V(-.85,-.9,.8),V(-.3,-.1,1.0),V(-.2,1.6,1.05),V(-.7,2.8,.8),V(-2.0,3.1,.3),V(-3.1,3.0,0)],BLUE,28,.3);
+const fromLung=path([V(3.2,1.9,0),V(2.3,1.55,.35),V(1.15,1.25,.65)],RED,14,.28);
+const toLV=path([V(1.15,1.25,.65),V(1.0,.2,.75),V(1.0,-1.1,.7)],RED,13,.2);
+const out=path([V(1.0,-1.1,.7),V(.4,-.1,.7),V(.35,2.2,.6),V(.7,3.8,.35),V(1.8,4.1,0),V(2.8,3.3,-.2),V(3.0,2.5,-.3)],RED,34,.36);
+function valve(x,y,w){const g=new THREE.Group();g.position.set(x,y,.9);const f=[-1,1].map(s=>{const h=new THREE.Group();h.position.x=s*w/2;const sh=new THREE.Shape();sh.moveTo(0,.06);sh.quadraticCurveTo(-s*w*.3,.16,-s*w*.52,0);sh.quadraticCurveTo(-s*w*.3,-.12,0,-.06);h.add(new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:.1,bevelEnabled:false}),mat(0xffe3c2,{emissive:0xffb070,emissiveIntensity:.15})));g.add(h);return{h,s};});H.add(g);return f;}
+const avL=[valve(-1.0,.25,.9),valve(1.08,.35,.9)],avO=[valve(-.25,.15,.6),valve(.5,.05,.65)];
+const ray=V(0,0,0),dm=new THREE.Object3D();
+const W=(i,word)=>{const l=VOICE[i],w=l.words.find(w=>w.text.includes(word));return w?w.start:l.start;};
+const tags=[['a1',RA,W(2,'অলিন্দ')],['a2',LA,W(2,'অলিন্দ')],['v1',RV,W(2,'নিলয়')],['v2',LV,W(2,'নিলয়')]];
+tags.forEach(t=>FX.sfx(t[2],'pop',.25));
+VOICE.forEach((l,i)=>{if(i)FX.sfx(l.start-.15,'swoosh_up',.14);});
+for(let t=.3;t<DURATION-.8;t+=1.6)FX.sfx(t,'heartbeat',t>VOICE[7].start?.3:.12);
+FX.sfx(W(6,'দরজার'),'click',.3);FX.sfx(W(5,'ঠেলে'),'impact',.2);
+const sm=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x);};
+const win=(t,a,b)=>sm((t-a)/.4)*(1-sm((t-b)/.4));
+const on=(t,i,j=i)=>win(t,VOICE[i].start-.2,VOICE[j].end+.1);
+const pulse=(p,a,b)=>p>a&&p<b?Math.sin((p-a)/(b-a)*Math.PI):0;
+const keys=[[0,0,.6,25,-.5],[VOICE[1].start,0,.5,21,0],[VOICE[2].start,0,.2,18,.05],[VOICE[3].start,-.5,1.0,19,.12],[VOICE[4].start,.5,1.0,19,-.12],[VOICE[5].start,.4,.6,20,-.18],[VOICE[6].start,0,.2,12.5,0],[VOICE[7].start,0,.6,20,.1],[DURATION,0,.6,22,-.15]];
+function cam(t){let i=0;while(i<keys.length-2&&t>=keys[i+1][0])i++;const a=keys[i],b=keys[i+1],u=sm((t-b[0]+ (b[0]-a[0]>1.2?1.2:b[0]-a[0]))/Math.min(1.2,b[0]-a[0]));const q=i?keys[i-1]:a;const from=a,to=i?a:a;const s=sm((t-a[0])/1.1);const P=j=>q[j]+(a[j]-q[j])*s;const d=P(3)*(1-.03*sm((t-a[0])/4));const yaw=P(4)+.05*Math.sin(t*.7);const x=P(1),y=P(2);C.position.set(x+Math.sin(yaw)*d,y,Math.cos(yaw)*d);C.lookAt(x,y,0);}
+function proj(o){const p=o.getWorldPosition(new THREE.Vector3());p.z+=.8;p.project(C);return[(p.x+1)*540,(1-p.y)*960];}
+const cap=document.getElementById('cap');
+window.seek=t=>{const beat=.8,ph=(t%beat)/beat,at=pulse(ph,0,.25),ve=pulse(ph,.25,.6);
+cam(t);H.rotation.y=.06*Math.sin(t*.5);const s=1-.025*ve;H.scale.set(s,s,s);
+for(const c of [RA,LA]){const q=1-.14*at;c.scale.set(c.userData.rx*q,c.userData.ry*q,.7);}
+for(const c of [RV,LV]){const q=1-.13*ve*(c===LV?1+.6*on(t,5):1);c.scale.set(c.userData.rx*q,c.userData.ry*q,.7);}
+const beatN=Math.floor(t/beat),prog=beatN+sm((ph-.05)/.6);
+const intro=1-sm((t-VOICE[3].start+.3)/.5),finale=sm((t-VOICE[7].start)/.5);
+const foc={inA:on(t,3),toLung:on(t,3),fromLung:on(t,4),toLV:Math.max(on(t,4),on(t,5)),out:on(t,5)};
+for(const [n,p] of Object.entries({inA,toLung,fromLung,toLV,out})){const f=Math.max(foc[n],finale,.6*on(t,6));const vis=Math.max(f,.22*intro+.12);p.tube.material.opacity=.14+.3*Math.max(f,intro*.5);for(let i=0;i<p.n;i++){const u=((i/p.n)+prog*.16)%1;p.cur.getPointAt(u,ray);dm.position.copy(ray);dm.scale.setScalar((.35+.75*f+.2*intro)*(vis>.15?1:.6));dm.updateMatrix();p.dots.setMatrixAt(i,dm.matrix);}p.dots.instanceMatrix.needsUpdate=true;}
+const hi=[[RA,Math.max(on(t,3),win(t,W(2,'অলিন্দ'),W(2,'নিলয়')))],[RV,Math.max(on(t,3),win(t,W(2,'নিলয়'),VOICE[2].end))],[LA,Math.max(on(t,4),win(t,W(2,'অলিন্দ'),W(2,'নিলয়')))],[LV,Math.max(on(t,4),on(t,5),win(t,W(2,'নিলয়'),VOICE[2].end))]];
+for(const [c,v] of hi)c.userData.m.emissiveIntensity=.08+.55*v;
+for(const v of avL){const o=1-sm(ve*3);for(const f of v)f.h.rotation.z=-f.s*1.25*o;}
+for(const v of avO){const o=sm(ve*3);for(const f of v)f.h.rotation.z=f.s*1.25*o;}
+R.render(S,C);
+for(const [id,c,a] of tags){const e=document.getElementById(id),p=proj(c);e.style.left=p[0]+'px';e.style.top=p[1]+'px';const v=win(t,a,VOICE[2].end+.2);e.style.opacity=v;e.style.scale=.7+.3*v;}
+let i=0;while(i<VOICE.length-1&&t>=VOICE[i+1].start-.2)i++;FX.captions(cap,t,i,{color:'#ffd166',scale:1});};
+window.seek(0);window.__done();
+</script></body></html>
