@@ -1008,7 +1008,7 @@ def main():
             return page.screenshot(type="jpeg", quality=92, scale="css")
 
         import visual_gate  # the page's contact/facing checks, before any video frame
-        fails, moments = visual_gate.run(page, lambda at: page.evaluate("t => seek(t)", at), duration)
+        fails, moments = visual_gate.run(page, lambda at: page.evaluate("t => seek(t)", at), duration, html)
         visual = visual_gate.line(fails, moments)
         print(visual, flush=True)
         if fails and not preview:
