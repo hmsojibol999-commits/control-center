@@ -4,7 +4,7 @@
  "goal": "Make control-center's visual engine able to produce a much wider range of original videos, without templates and without reducing Claude's creative freedom. Sajib's full English brief given 2026-12-25; on his word it is a project.",
  "status": "active",
  "created": "2026-12-25T10:25:09.788Z",
- "updated": "2026-12-25T11:19:53.675Z",
+ "updated": "2026-12-25T11:20:46.749Z",
  "tasks": [
   {
    "id": 1,
@@ -133,7 +133,8 @@
   "12-25T11:13 auto: render_html job 5290eed1b4284f218974966b8f6de2fa",
   "12-25T11:14 auto: commit af4070f to dev: skill best-video: mandatory CHECKS + viewing frames before delivery, all video t",
   "12-25T11:15 Gate proven: preview FAIL shown (4d5df796721543509b354da230a2f129), full render blocked (5290eed1b4284f218974966b8f6de2fa). 0f1ce47, af4070f; CI green. Skill text live only after ship.",
-  "12-25T11:19 auto: commit d848efe to dev: visual gate: 3D pages must declare CHECKS; CHECK.apart finds things inside each "
+  "12-25T11:19 auto: commit d848efe to dev: visual gate: 3D pages must declare CHECKS; CHECK.apart finds things inside each ",
+  "12-25T11:20 auto: render_html job 9881a0af679442c484b304f85663c0c2 (preview)"
  ],
  "notes": [
   "12-25 brief = project; work only on dev; no ship/main without his clear yes.",
