@@ -4,7 +4,7 @@
  "goal": "Push the current Three.js engine to its limit: automated Visual QA, procedural 3D modeling, advanced animation, so Claude can invent new visual solutions, not only copy references. No Babylon or other renderer.",
  "status": "active",
  "created": "2026-12-25T18:25:47.959Z",
- "updated": "2026-12-25T18:26:13.764Z",
+ "updated": "2026-12-25T18:26:22.433Z",
  "tasks": [
   {
    "id": 1,
@@ -63,7 +63,8 @@
  "next": "A1: scripts/visual_qa.py + scripts/test_visual_qa.py on dev",
  "last_sha": "8eeb0bbff1bbb1fd2cf4870fecf8af683ce4f633",
  "log": [
-  "12-25T18:26 auto: commit 5bf681e to dev: visual_qa A1: pure frame checks (dark, blown, flat, near-empty) + unit test; not"
+  "12-25T18:26 auto: commit 5bf681e to dev: visual_qa A1: pure frame checks (dark, blown, flat, near-empty) + unit test; not",
+  "12-25T18:26 auto: run_command 13af8ad1: set -e"
  ],
  "notes": [
   "12-26 Sajib: gather all remaining work and reports into one project and start.",
