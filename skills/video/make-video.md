@@ -15,7 +15,7 @@ MAKE-VIDEO. User gives a script or only a base idea (then write the script). Run
 2. PLAN: storyboard rows (skill:director). Check the spec: python scripts/storyboard_validate.py file.json (optional).
 3. ASSETS: list each one with source, licence and a fallback. Mix is the default: HTML/FX graphics, charts, icons, pictures (make_image, find_asset) and user clips, together in one video or one scene as each line needs; procedural FX is the fallback if a picture fails. Check: python scripts/asset_manifest.py manifest.json. No photoreal people, no generated video.
 4. VOICE: per-line emotion, voices per speaker; words feed captions (FX.words). Bangla and English mixed lines: see video-editing notes.
-5. BUILD: one HTML file, committed to dev at once (repo_commit). Palette and safe area: python scripts/design_check.py.
+5. BUILD: one HTML file, in parts: first commit the skeleton (DURATION, seek, one TODO line per scene, storyboard and intake answers as a comment), then one commit per scene (repo_commit), then checkpoint. A new session continues at the first TODO. Palette and safe area: python scripts/design_check.py.
 6. PREVIEW: render_html preview:true, width 1080 height 1920. Read the report: motion scan, layout scan (OFF SCREEN, CUT TEXT, outside safe area), placeholder text. Fix, then preview again.
 7. RENDER: draft:true first; the final render only when the preview is clean. A render of 2-3 min or more: start once, give the job_id, do not poll.
 8. QC: analyze_media with the full 32-hex job_id and the script: words 100 percent, no black, frozen, clipping, jump, long silence. Optional: python scripts/script_check.py script.txt narration.txt.
