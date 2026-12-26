@@ -4,7 +4,7 @@
  "goal": "Push the current Three.js engine to its limit: automated Visual QA, procedural 3D modeling, advanced animation, so Claude can invent new visual solutions, not only copy references. No Babylon or other renderer.",
  "status": "active",
  "created": "2026-12-25T18:25:47.959Z",
- "updated": "2026-12-26T11:25:44.745Z",
+ "updated": "2026-12-26T11:25:49.950Z",
  "tasks": [
   {
    "id": 1,
@@ -84,7 +84,7 @@
   "Sajib 12-26 12:35: do all remaining (G1, G2, G3, 3-ideas in intake), then ship when check passes. No further ship question needed."
  ],
  "next": "Shipped 11ef10d (G1, G2, G3, 3 ideas). Left: task 7 Sajib's judgement on D1 drafts, task 9 audit points 2-4 from him, task 10 docs. Backlog: detail check part count misses loop-built parts (false warning on examples/look-test.html).",
- "last_sha": "769afb4fc6c7b2de0ca6e1c666184cb67334b47b",
+ "last_sha": "4a3ab0a2aa5330d5f5aef0d18abef8776926c9c1",
  "log": [
   "12-26T04:52 auto: render_html job 5e90f94bde734769a6c73d1b956873de",
   "12-26T04:52 auto: render_html job 9ad588da10b0454c9ee26cbea12bedd4",
@@ -133,7 +133,8 @@
   "WAITING.md projects are listed as backlog only; not started.",
   "12-26 Sajib: drop Kaggle GPU and voice-research; do not propose them again.",
   "12-26 Sajib: 'ship koro' -> dev shipped to main (090f2e4).",
-  "12-26 D1 drafts delivered: ad, cinema, science, arch, abstract (silent, 30fps, videos/d1/*.html). Not judged by Sajib yet."
+  "12-26 D1 drafts delivered: ad, cinema, science, arch, abstract (silent, 30fps, videos/d1/*.html). Not judged by Sajib yet.",
+  "12-26 tea stall test video: videos/tea-stall-bn.html (dev 4a3ab0a), preview job 86a411c573c042318711a14ff98c0ec5. Next: view, fix, then video with voice. video_memory start blocked by unfinished heart video (ask him to drop or finish)."
  ],
  "plan": "SOURCES: GPT report 12-26 (no new renderer; procedural modeling + advanced animation + auto visual QA). Audit report point 1 (gate runs only developer CHECKS; looks not judged). Audit points 2-4 NOT received yet. Open items of visual-capability-upgrade (T12 fresh-chat proof, Q5).\n\nRULES: dev only; no merge/ship without Sajib's yes; no paid/GPU/large model; no templates; seek(t) purity; audio engine untouched; old pages unchanged.\n\nORDER:\nA. Visual QA first (needed to measure the rest). scripts/visual_qa.py: runs on every preview without CHECKS: dark/blown/flat/near-empty frames, text contrast from pixels, text overlap. Report-only first; measure baseline on real pages; only then block clear faults in the final render, with a written override reason. Aesthetic review rubric by the agent (composition, lighting, colour, hierarchy); it is self-review, not independent proof.\nB. Procedural modeling (lib/fx-model): sweep along curve, array/scatter, noise deform, CSG (only if possible without a new package, else decide), bevelled parts.\nC. Animation (lib/fx-rig): timeline, path follow, IK, gear/linkage motion, secondary motion (pure per t).\nD. Proof: 5 briefs without reference (product ad, cinematic 3D, science, architecture, abstract motion) from a fresh chat; Sajib judges frames. Fix engine, not one video.\n\nLATER BACKLOG (WAITING.md, not started here): Kaggle GPU, upload/web testing, voice research, engine-final leftovers. Heart video: final job f1befbf96047421dad53f5809b5e230e still to check and deliver.",
  "report": "G1-G3 + 3-ideas shipped 11ef10d. Verified: tests PASS, FX.look frames and both new preview lines in a dev preview. Not verified: deploy finished, a fresh chat follows the new rules, a real video made with FX.look. Known: part count gives a false warning when parts come from loops."
