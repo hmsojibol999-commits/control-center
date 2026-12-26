@@ -4,7 +4,7 @@
  "goal": "Push the current Three.js engine to its limit: automated Visual QA, procedural 3D modeling, advanced animation, so Claude can invent new visual solutions, not only copy references. No Babylon or other renderer.",
  "status": "active",
  "created": "2026-12-25T18:25:47.959Z",
- "updated": "2026-12-26T05:48:29.466Z",
+ "updated": "2026-12-26T05:49:21.383Z",
  "tasks": [
   {
    "id": 1,
@@ -62,10 +62,11 @@
   "Sajib 12-26: Kaggle, GPU and voice research are dropped (bad). Remove them from this project's backlog.",
   "A3: block final render only if near_empty in >=6 of 12 frames (override: window.QA_OVERRIDE='reason'); dark/flat/blown/contrast/overlap stay warnings. WHY: baseline dark/flat hits are often intended dark themes or intros; no baseline page reaches 6 near_empty.",
   "A4: rubric 5c written only in skills/video/best-video.md (file wins). WHY: built-in body in skills.ts is near its 2400 cap. Fallback lacks 5c; export-skills --force would overwrite it.",
-  "B1: no CSG (would need a new package or a fragile hand-written one; rule: no new dependency)."
+  "B1: no CSG (would need a new package or a fragile hand-written one; rule: no new dependency).",
+  "Sajib 12-26: headphone video is NOT to be remade now. Detail floor rule added to best-video 5a for every type (dev d025b05)."
  ],
- "next": "D1: waiting for Sajib's judgement of 5 draft videos (all rendered, links given 12-26 11:33). Fix engine/page per his feedback, then mark task 7; then task 9 (audit points 2-4 from Sajib), task 10.",
- "last_sha": "8e047178be13a486f52000868409b278c978cc5e",
+ "next": "Ask Sajib to ship dev (d025b05) so the detail floor is served. Then wait for his judgement on D1 drafts; task 9 (audit points 2-4), task 10. videos/d1/ad.html detail pass is committed but never rendered.",
+ "last_sha": "d025b056bd9ac3d0eaa5767755d3b07e8f8ccdbb",
  "log": [
   "12-26T03:09 auto: run_command 0dee0450: set -e",
   "12-26T03:09 Fixed baseline handler bug (0d94879); job 03cc4313 results invalid (nothing injected). Rerun: 0dee04509bc54d988cfc498ecde647c5",
