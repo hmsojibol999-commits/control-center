@@ -4,7 +4,7 @@
  "goal": "Push the current Three.js engine to its limit: automated Visual QA, procedural 3D modeling, advanced animation, so Claude can invent new visual solutions, not only copy references. No Babylon or other renderer.",
  "status": "active",
  "created": "2026-12-25T18:25:47.959Z",
- "updated": "2026-12-26T11:17:37.251Z",
+ "updated": "2026-12-26T11:25:25.497Z",
  "tasks": [
   {
    "id": 1,
@@ -86,7 +86,6 @@
  "next": "Shipped 11ef10d (G1, G2, G3, 3 ideas). Left: task 7 Sajib's judgement on D1 drafts, task 9 audit points 2-4 from him, task 10 docs. Backlog: detail check part count misses loop-built parts (false warning on examples/look-test.html).",
  "last_sha": "769afb4fc6c7b2de0ca6e1c666184cb67334b47b",
  "log": [
-  "12-26T04:34 auto: commit 77383f8 to dev: C1: rig.path uses centripetal Catmull-Rom (uniform one backtracked on uneven poi",
   "12-26T04:40 auto: commit 5457440 to dev: skills: procedural-3d (FX.model, FX.rig), pointed to from best-video 5b",
   "12-26T04:49 auto: render_html job 4148a416890444a0ad4677fb2ffd3413",
   "12-26T04:51 auto: commit 54ea87d to dev: visual_qa gate also in render_stages (the sharded path real renders take); GL ar",
@@ -125,7 +124,8 @@
   "12-26T10:58 auto: commit 769afb4 to dev: G3: preview reports all detail gaps and plainest moments at once; intake shows 3",
   "12-26T10:58 auto: run_command 613c7274: set -e; pip install -q numpy pyyaml pillow playwright; python -m py_compile scripts/render_html.py s",
   "12-26T11:07 auto: render_html job 6aa261eabbb846afad34eb8e9d058d92 (preview)",
-  "12-26T11:17 auto: ship dev -> main 11ef10d"
+  "12-26T11:17 auto: ship dev -> main 11ef10d",
+  "12-26T11:25 auto: commit 67660ba to dev: tea stall video, part 1: skeleton and set\n\nCo-Authored-By: Claude Sonnet 5.6 <no"
  ],
  "notes": [
   "12-26 Sajib: gather all remaining work and reports into one project and start.",
