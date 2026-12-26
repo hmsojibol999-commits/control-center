@@ -4,7 +4,7 @@
  "goal": "Push the current Three.js engine to its limit: automated Visual QA, procedural 3D modeling, advanced animation, so Claude can invent new visual solutions, not only copy references. No Babylon or other renderer.",
  "status": "active",
  "created": "2026-12-25T18:25:47.959Z",
- "updated": "2026-12-26T05:00:06.624Z",
+ "updated": "2026-12-26T05:00:13.136Z",
  "tasks": [
   {
    "id": 1,
@@ -39,7 +39,7 @@
   {
    "id": 7,
    "title": "D1 five no-reference briefs, fresh chat (includes old T12/Q5)",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 8,
@@ -64,8 +64,8 @@
   "A4: rubric 5c written only in skills/video/best-video.md (file wins). WHY: built-in body in skills.ts is near its 2400 cap. Fallback lacks 5c; export-skills --force would overwrite it.",
   "B1: no CSG (would need a new package or a fragile hand-written one; rule: no new dependency)."
  ],
- "next": "Task 7 (D1): FRESH chat, five no-reference briefs (product ad, cinematic 3D, science, architecture, abstract motion); first confirm list_toolbox skill:procedural-3d is served; Sajib judges frames. Then task 9 (audit points 2-4 from Sajib), task 10.",
- "last_sha": "9b1304951721124a40f9ce6a8bbc7eed9a977b4e",
+ "next": "D1: check preview jobs ad 594f00fc57d946319fe97839d8ac943a, cinema 9b4dcce94ca145548cf1174b835a1c64, science 2a14b5d903e146898674a98058446cbc, arch ecd93468792f4465a1df66d7b6e8fa0c, abstract f4d148e0470d4914b70176d798c0f21a; view, fix videos/d1/*.html, show Sajib.",
+ "last_sha": "4d41262ddeeb08aef02b3877831ef5d7d264d065",
  "log": [
   "12-25T18:26 auto: commit 5bf681e to dev: visual_qa A1: pure frame checks (dark, blown, flat, near-empty) + unit test; not",
   "12-25T18:26 auto: run_command 13af8ad1: set -e",
@@ -100,7 +100,8 @@
   "12-26T04:59 auto: render_html job 9b4dcce94ca145548cf1174b835a1c64 (preview)",
   "12-26T05:00 auto: render_html job 2a14b5d903e146898674a98058446cbc (preview)",
   "12-26T05:00 auto: render_html job ecd93468792f4465a1df66d7b6e8fa0c (preview)",
-  "12-26T05:00 auto: render_html job f4d148e0470d4914b70176d798c0f21a (preview)"
+  "12-26T05:00 auto: render_html job f4d148e0470d4914b70176d798c0f21a (preview)",
+  "12-26T05:00 D1 pages committed 4d41262; skill:procedural-3d confirmed served in fresh chat"
  ],
  "notes": [
   "12-26 Sajib: gather all remaining work and reports into one project and start.",
