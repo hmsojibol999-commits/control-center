@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000}canvas{position:absolute;left:0;top:0}</style></head><body>
+<canvas id="bg" width="1080" height="1920"></canvas><canvas id="gl"></canvas>
+<script src="lib/three.js"></script><script src="lib/fx-stage3d.js"></script><script src="lib/fx-look.js"></script><script>
+// Capability test for FX.look (not a template): every material on one ball.
+window.DURATION=4;window.CHECKS=[];
+const S=FX.stage3d(document.getElementById('gl'),{width:1080,height:1920,dpr:1.5,...FX.look.studio('product')});
+const L=FX.look(THREE,S),T=THREE;
+const names=['leather','fabric','grille','brushed','plastic','paint','rubber','wood','stone','ceramic'];
+const colors=['#6b4a36','#3b6ea5','#c9ced4','#d5d9de','#e8e4da','#b5413c','#2a2f36','#a9744a','#8a8f98','#f2efe8'];
+const balls=names.map((n,i)=>{const b=new T.Mesh(new T.SphereGeometry(.62,96,64),L.mat(n,colors[i]));b.position.set((i%2)*1.6-.8,3.2-Math.floor(i/2)*1.45,0);S.add(b);return b});
+L.base(-3.9,{radius:2});
+window.seek=t=>{FX.look.backdrop(document.getElementById('bg'),t);balls.forEach((b,i)=>b.rotation.y=t*.6+i);
+ S.cam([{t:0,pos:[0,.6,19],look:[0,-.2,0],fov:30}],t);S.render()};
+</script></body></html>
