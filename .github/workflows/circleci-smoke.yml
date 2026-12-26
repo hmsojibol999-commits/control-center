@@ -1,0 +1,56 @@
+name: CircleCI smoke
+on:
+  push:
+    branches: [test-circle]
+    paths: ['.circleci/**', '.github/workflows/circleci-smoke.yml']
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - env:
+          T: ${{ secrets.CIRCLECI_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, time, urllib.request, urllib.error
+          B = 'https://circleci.com/api/v2'
+          P = 'gh/hmsojibol999-commits/control-center'
+          def api(path, data=None):
+              req = urllib.request.Request(B + path, data=None if data is None else json.dumps(data).encode(),
+                  headers={'Circle-Token': os.environ['T'], 'Content-Type': 'application/json'})
+              try:
+                  return json.load(urllib.request.urlopen(req, timeout=30))
+              except urllib.error.HTTPError as e:
+                  print('HTTP', e.code, path, e.read()[:300]); return None
+          sha = os.environ['GITHUB_SHA']
+          def find():
+              r = api(f'/project/{P}/pipeline?branch=test-circle') or {}
+              return next((x for x in r.get('items', []) if x.get('vcs', {}).get('revision') == sha), None)
+          time.sleep(30)
+          p = find()
+          print('auto pipeline' if p else 'no auto pipeline, triggering')
+          if not p:
+              p = api(f'/project/{P}/pipeline', {'branch': 'test-circle'})
+          if not p:
+              raise SystemExit('RESULT cannot start a pipeline')
+          jobs = []
+          for i in range(48):
+              time.sleep(10)
+              info = api(f"/pipeline/{p['id']}") or {}
+              if info.get('errors'):
+                  print('errors', info['errors']); break
+              wf = (api(f"/pipeline/{p['id']}/workflow") or {}).get('items', [])
+              if wf:
+                  jobs = (api(f"/workflow/{wf[0]['id']}/job") or {}).get('items', [])
+                  print(wf[0]['status'], {s: sum(j['status'] == s for j in jobs) for s in {j['status'] for j in jobs}}, flush=True)
+                  if wf[0]['status'] not in ('running', 'not_run', 'on_hold', 'failing'):
+                      break
+          from datetime import datetime as D
+          t = lambda s: D.fromisoformat(s.replace('Z', '+00:00')).timestamp()
+          done = [(t(j['started_at']), t(j['stopped_at'])) for j in jobs if j.get('started_at') and j.get('stopped_at')]
+          if done:
+              peak = max(sum(a <= s < b for a, b in done) for s, _ in done)
+              print(f'RESULT jobs={len(done)} peak_parallel={peak} wall={max(b for _, b in done) - min(a for a, _ in done):.0f}s')
+          else:
+              print('RESULT no finished jobs')
+          PY
