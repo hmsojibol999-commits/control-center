@@ -21,12 +21,22 @@ FX.rig.spring(target, t, {freq, damping, settle}) -> value that follows target(t
 
   function path(points, o = {}) {
     const n = points.length, closed = !!o.closed, segs = closed ? n : n - 1;
-    const get = (i) => points[closed ? (i + n) % n : Math.max(0, Math.min(n - 1, i))];
+    const get = (i) => {
+      if (closed) return points[(i + n) % n];
+      if (i < 0) return points[0].map((v, k) => 2 * v - points[1][k]);  // mirrored end points
+      if (i >= n) return points[n - 1].map((v, k) => 2 * v - points[n - 2][k]);
+      return points[i];
+    };
+    const gapOf = (a, b) => Math.max(1e-6, Math.sqrt(Math.hypot(...b.map((v, k) => v - a[k]))));  // centripetal: no loops or backtracking
     const curve = (s) => {
       const i = Math.min(segs - 1, Math.floor(s)), p = s - i;
       const [a, b, c, d] = [get(i - 1), get(i), get(i + 1), get(i + 2)];
-      return b.map((v, k) => 0.5 * (2 * v + (c[k] - a[k]) * p + (2 * a[k] - 5 * v + 4 * c[k] - d[k]) * p * p
-        + (3 * v - a[k] - 3 * c[k] + d[k]) * p * p * p));
+      const u = gapOf(a, b), v = gapOf(b, c), w = gapOf(c, d);
+      return b.map((x, k) => {
+        const m1 = v * ((x - a[k]) / u - (c[k] - a[k]) / (u + v) + (c[k] - x) / v);
+        const m2 = v * ((c[k] - x) / v - (d[k] - x) / (v + w) + (d[k] - c[k]) / w);
+        return x + m1 * p + (3 * (c[k] - x) - 2 * m1 - m2) * p * p + (2 * (x - c[k]) + m1 + m2) * p * p * p;
+      });
     };
     const table = [curve(0)], length = [0];
     for (let i = 1; i <= segs * 100; i++) {
