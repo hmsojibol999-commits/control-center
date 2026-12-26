@@ -35,4 +35,5 @@ assert q.contrast(boxed(0, 255)) > 20
 faint = boxed(120, 135)
 assert "low text contrast" in q.text_lines([(1.0, faint, [one]), (2.0, faint, [one])])[0]
 assert "no repeated" in q.text_lines([(1.0, faint, [one])])[0]
+assert "no repeated" in q.text_lines([(1.0, faint, [one, {**one, "id": 99}])])[0]  # stacked layers, one moment
 print("visual_qa PASS")

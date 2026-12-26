@@ -74,7 +74,7 @@ def text_lines(moments):
                 hits.setdefault(f"low text contrast '{b['text'][:30]}'", []).append(t)
         for one, two in overlaps(boxes):
             hits.setdefault(f"text overlap '{one[:20]}' / '{two[:20]}'", []).append(t)
-    seen = [(k, ts) for k, ts in sorted(hits.items()) if len(ts) > 1]
+    seen = [(k, ts) for k, ts in sorted(hits.items()) if len(set(ts)) > 1]  # two moments, not two layers in one frame
     if not seen:
         return ["visual qa text: no repeated low contrast or overlap (canvas text is not checked)"]
     return [f"visual qa (warning): {k} at {ts[0]:.1f}-{ts[-1]:.1f}s" for k, ts in seen[:6]]
