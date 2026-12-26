@@ -74,5 +74,50 @@ lathe([[0,-1.86],[.34,-1.86],[.34,-1.72],[.18,-1.68],[0,-1.68]],tin,lantern);
 mesh(new T.SphereGeometry(.24,32,24),new T.MeshBasicMaterial({color:'#ffd98a',transparent:true,opacity:.92}),0,-1.42,0,lantern).scale.y=1.25;
 for(let i=0;i<4;i++){const a=i*Math.PI/2+.4;mesh(new T.CylinderGeometry(.018,.018,.7,8),brass,Math.cos(a)*.31,-1.42,Math.sin(a)*.31,lantern)}
 const lamp=new T.PointLight('#ffc46b',26,11);lamp.position.set(1.5,3,.2);S.scene.add(lamp);
-// TODO part 3: rain, steam, pour, camera, captions, sound, seek, checks
+// rain behind and beside the stall
+const rain=new T.InstancedMesh(new T.BoxGeometry(.012,.5,.012),new T.MeshBasicMaterial({color:'#9fc0e8',transparent:true,opacity:.38}),700),dm=new T.Object3D();rain.frustumCulled=false;S.scene.add(rain);
+// soft steam sprites
+const puff=document.createElement('canvas');puff.width=puff.height=128;{const g=puff.getContext('2d'),r=g.createRadialGradient(64,64,0,64,64,64);r.addColorStop(0,'rgba(255,255,255,.9)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,128,128)}
+const puffT=new T.CanvasTexture(puff);
+const steam=(n)=>Array.from({length:n},()=>{const s=new T.Sprite(new T.SpriteMaterial({map:puffT,transparent:true,depthWrite:false,opacity:0}));S.scene.add(s);return s});
+const kSteam=steam(14),gSteam=steam(14);
+const rise=(list,t,x,y,z,amt)=>list.forEach((s,i)=>{const p=(t*.32+i/list.length)%1;s.position.set(x+Math.sin(p*7+i)*.18*p,y+p*1.5,z+Math.cos(p*5+i)*.1*p);s.scale.setScalar(.18+p*.65);s.material.opacity=amt*.3*Math.sin(p*Math.PI)});
+const stream=new T.Mesh(new T.BufferGeometry(),teaM);stream.frustumCulled=false;S.scene.add(stream);
+const clamp=v=>Math.max(0,Math.min(1,v)),sm=v=>{v=clamp(v);return v*v*(3-2*v)};
+const V=i=>VOICE[i]||{start:i*4.6+.3,end:i*4.6+4.3};
+window.DURATION=V(3).end+1.8;
+const P0=V(2).start-.5,P1=V(2).start+.35,P2=V(2).end-.1,P3=V(2).end+.6; // lift, pour from, pour to, back
+for(let t=0;t<DURATION-1;t+=2.6)FX.sfx(t,'rain',.09);
+FX.sfx(V(1).start,'bubbles',.2);FX.sfx(P1,'splash',.14);FX.sfx(P1+1.1,'bubbles',.14);FX.sfx(V(3).start,'chime',.18);
+const cap=document.getElementById('cap');
+window.seek=t=>{
+ FX.look.backdrop(document.getElementById('bg'),t,{colors:['#27365c','#070a14','#ffb060'],seed:5});
+ for(let i=0;i<700;i++){const side=i%5===0,x=side?(i%2?1:-1)*(4.6+FX.rand(i)*4):(FX.rand(i)-.5)*18,z=side?FX.rand(i+1)*3-1:-2.2-FX.rand(i+1)*9,y=8-((FX.rand(i+2)*10.5+t*(7+FX.rand(i+3)*3))%10.5);dm.position.set(x,y,z);dm.rotation.z=.08;dm.updateMatrix();rain.setMatrixAt(i,dm.matrix)}rain.instanceMatrix.needsUpdate=true;
+ flames.forEach((f,i)=>{const k=.75+.25*Math.sin(t*13+i*2.3)*Math.sin(t*7+i);f.scale.set(1,k,1);f.position.y=.8+.21*k});fire.intensity=13+3*Math.sin(t*11)*Math.sin(t*5);
+ lantern.rotation.z=.045*Math.sin(t*1.7);lamp.intensity=26+2*Math.sin(t*9)*Math.sin(t*3.7);
+ // kettle: on the stove, lifted over the glass, tilted, back
+ const go=sm((t-P0)/(P1-P0))*(1-sm((t-P2)/(P3-P2))),boil=(1-go)*sm((t-V(1).start)/.6);
+ const tilt=sm((t-P1+.3)/.45)*(1-sm((t-P2)/.35));
+ kettle.position.set(-2.1+1.05*go,.86+1.85*go+.012*boil*Math.sin(t*38),.1+.35*go);kettle.rotation.z=-.62*tilt+.012*boil*Math.sin(t*31);kettle.updateMatrixWorld(true);
+ // glass fills while the stream runs
+ const fill=sm((t-P1)/(P2-P1)),h=.03+.92*fill,y0=.09,rBot=.31,rTop=.31+.12*h/1.1;
+ tea.scale.set((rBot+rTop)/2,h,(rBot+rTop)/2);tea.position.set(GX,y0+h/2,GZ);
+ foam.scale.set(rTop,1,rTop);foam.position.set(GX,y0+h+.03,GZ);foam.visible=fill>.05;
+ for(let i=0;i<60;i++){const a=i*2.4,r=Math.sqrt(FX.rand(i+4))*rTop*.9;dm.rotation.set(0,0,0);dm.position.set(GX+Math.cos(a)*r,y0+h+.07,GZ+Math.sin(a)*r);dm.scale.setScalar(fill>.05?(.5+FX.rand(i+8))*sm(fill*3):0);dm.updateMatrix();bubbles.setMatrixAt(i,dm.matrix)}bubbles.instanceMatrix.needsUpdate=true;dm.scale.setScalar(1);
+ const on=t>P1&&t<P2+.25;stream.visible=on;
+ if(on){const a=tip.clone().applyMatrix4(kettle.matrixWorld),head=sm((t-P1)/.25),tail=sm((t-P2)/.25),end=new T.Vector3(GX,y0+h+.05,GZ),pts=[];
+  for(let j=0;j<=12;j++){const u=tail+(head-tail)*j/12;pts.push([a.x+(end.x-a.x)*(1-(1-u)*(1-u))+.008*Math.sin(u*20-t*30),a.y+(end.y-a.y)*(u*.55+u*u*.45),a.z+(end.z-a.z)*u])}
+  stream.geometry.dispose();stream.geometry=head-tail>.02?m.sweep(pts,{radius:u=>.05-.018*u,segments:40,radial:10}):new T.BufferGeometry()}
+ const top=tip.clone().applyMatrix4(kettle.matrixWorld);rise(kSteam,t,top.x,top.y,top.z,boil);rise(gSteam,t,GX,y0+h+.15,GZ,sm(fill*2));
+ const a=V(1).start,b=V(2).start,c=V(3).start;
+ S.cam([{t:0,pos:[1.2,3.2,21],look:[0,1.5,0],fov:32},{t:a-.5,pos:[.3,2.6,17.5],look:[-.2,1.3,0],fov:32},
+  {t:a+.8,pos:[-1.1,2.2,8.6],look:[-1.95,1.15,0],fov:32},{t:b-.6,pos:[-2.3,2,8],look:[-1.9,1.2,0],fov:32},
+  {t:b+.5,pos:[.9,2.4,10.2],look:[0,1.55,.3],fov:32},{t:P2,pos:[.6,1.9,7],look:[.3,.95,.45],fov:32},
+  {t:c+.6,pos:[2.6,2.1,9.6],look:[1.15,.75,0],fov:32},{t:DURATION,pos:[1.4,2.8,13.5],look:[.8,1.2,0],fov:32}],t);
+ S.render();
+ let k=-1;for(let i=0;i<VOICE.length;i++)if(t>=VOICE[i].start-.05)k=i;
+ if(k>=0&&t<VOICE[k].end+.5){cap.style.display='block';FX.captions(cap,t,k,{color:'#ffc46b'})}else cap.style.display='none';
+};
+window.CHECKS=[{name:'kettle is back on the stove',at:[1,V(3).start+.5],test:()=>Math.abs(kettle.position.x+2.1)<.02?true:'kettle not on the stove'},
+ {name:'kettle spout is above the glass while pouring',at:[V(2).start+1],test:()=>{const p=tip.clone().applyMatrix4(kettle.matrixWorld);return Math.abs(p.x-GX)<.6&&p.y>1.8?true:'spout at '+p.x.toFixed(2)+','+p.y.toFixed(2)}}];
 </script></body></html>
