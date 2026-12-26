@@ -16,6 +16,16 @@ Rule for agents: when the user says he will do a project, add its name and one l
 
 - Leftovers from engine-final (shipped 2026-12-17, merge 0d2b906; not started): Ep02; Bangla voice; own-voice training; deterministic frame test; persistent job state; private delivery; LICENSE file.
 
+- `builder-library` (added by Sajib 2026-12-26; his next project, NOT started; start after visual-engine-v2 is complete; see also `engine-detail-upgrade` above, merge overlaps when planning). Goal: give any script, Claude builds rich detailed creative video using the engine's full power. User calls these templates; meaning = parametric builders with many looks, not fixed copies.
+  1. Humans: rig, face + expressions, mouth, hands with fingers, clothes, hair, body types; walk/sit/run.
+  2. Animals: horse, birds, pets, cattle; rigged.
+  3. Nature: tree kinds, plants, grass, flowers, rocks, water, sky/clouds, weather.
+  4. Buildings: house styles; door, window, roof, wall variants; old/new/broken.
+  5. Roads and places: road, path, bridge, fence, village, city.
+  6. Props: bags, furniture, utensils, tools, vehicles.
+  7. Story-special objects stay hand-written per video.
+  8. Make Claude actually use it: close-up approval of characters/props before the full video; a check that reports unused engine tools and primitive-only figures (today's checks do not judge looks; owl-creek loaded fx-model and never used it).
+
 ## Dropped
 
 - 2026-12-26, Sajib: the Kaggle GPU line and `voice-research` above are dropped. Do not propose or start them.
