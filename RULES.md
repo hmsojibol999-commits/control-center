@@ -91,3 +91,11 @@ Short version: `AGENT_CARD.md`.
 - Free tools by default. In the audio project: no credit card, no paid service, no Google Gemini API.
 - English audio or video work: run the analysis yourself, do not say you cannot hear.
 - He switches chats and Gmail accounts often because of the free limit. Work so that any session can stop at any moment: small steps, checkpoint each one.
+
+## Worker use (Sajib 12-27): every render source
+Applies to GitHub, CircleCI and every compute source added later.
+- No worker sits idle: each job gets as many chunks as it has workers (workers = its usable cores).
+- No overload: never run more workers than cores, and give no extra work beyond the worker count.
+- So: compute chunk length and job count from total frames, workers per job and the source's job limit. Short video = fewer jobs, not idle cores.
+- Count the job's real CPU allowance, not the host's core count (a container can report the host's).
+- Status 12-27: rule only; the render code still uses fixed 2.5 s chunks (not changed yet).
