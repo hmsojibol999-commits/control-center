@@ -4,7 +4,7 @@
  "goal": "Push the current Three.js engine to its limit: automated Visual QA, procedural 3D modeling, advanced animation, so Claude can invent new visual solutions, not only copy references. No Babylon or other renderer.",
  "status": "active",
  "created": "2026-12-25T18:25:47.959Z",
- "updated": "2026-12-26T06:32:40.443Z",
+ "updated": "2026-12-26T06:32:48.735Z",
  "tasks": [
   {
    "id": 1,
@@ -82,7 +82,7 @@
   "Sajib 12-26: before every NEW video ask him once for enough info (best-video 7), replaces 12-25 no-questions. Best quality by default from engine and agent. WHY: his order.",
   "Sajib 12-26: work must survive a limit: commit skeleton then small parts (AGENT_CARD), video page one commit per scene (make-video 5). Dev d67ebdf."
  ],
- "next": "Ask Sajib to ship dev d67ebdf (intake rule + small-parts rule, check PASS). Then G1, G2, G3. Waiting: D1 judgement, audit points 2-4.",
+ "next": "Shipped b952c5e (intake, small-parts, detail floor). Next: G1 rich defaults, G2 static detail check, G3 full gap list (not built). Waiting: D1 judgement, audit points 2-4. Refresh connector for new server instructions.",
  "last_sha": "d67ebdf36db6241ca1a3bdcb87c1ff075e9a06fb",
  "log": [
   "12-26T03:39 auto: run_command 7a03ffc9: set -e",
