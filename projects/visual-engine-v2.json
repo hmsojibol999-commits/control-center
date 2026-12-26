@@ -4,7 +4,7 @@
  "goal": "Push the current Three.js engine to its limit: automated Visual QA, procedural 3D modeling, advanced animation, so Claude can invent new visual solutions, not only copy references. No Babylon or other renderer.",
  "status": "active",
  "created": "2026-12-25T18:25:47.959Z",
- "updated": "2026-12-26T03:42:29.837Z",
+ "updated": "2026-12-26T03:42:34.238Z",
  "tasks": [
   {
    "id": 1,
@@ -19,7 +19,7 @@
   {
    "id": 3,
    "title": "A3 baseline on real pages; set thresholds; block clear faults with override",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 4,
@@ -62,8 +62,8 @@
   "Sajib 12-26: Kaggle, GPU and voice research are dropped (bad). Remove them from this project's backlog.",
   "A3: block final render only if near_empty in >=6 of 12 frames (override: window.QA_OVERRIDE='reason'); dark/flat/blown/contrast/overlap stay warnings. WHY: baseline dark/flat hits are often intended dark themes or intros; no baseline page reaches 6 near_empty."
  ],
- "next": "A3: add blocking() to scripts/visual_qa.py + unit test, wire into final render (read render_html.py ~1000-1060, visual_gate.py). TRAP: preview must still only warn; stub-voice baseline is not real timing. TEST: check.",
- "last_sha": "ad70765d2c299ce27b4bffdbe0b002958820802d",
+ "next": "Task 4 (A4): aesthetic review rubric (composition, lighting, colour, hierarchy; self-review) in skill best-video. READ: list_toolbox skill:best-video:full. TRAP: not independent proof. COMMIT: skill file.",
+ "last_sha": "4e34e5ae47f616ccb2f717bdf2ccfc44224e260e",
  "log": [
   "12-25T18:26 auto: commit 5bf681e to dev: visual_qa A1: pure frame checks (dark, blown, flat, near-empty) + unit test; not",
   "12-25T18:26 auto: run_command 13af8ad1: set -e",
@@ -89,5 +89,5 @@
   "12-26 Sajib: drop Kaggle GPU and voice-research; do not propose them again."
  ],
  "plan": "SOURCES: GPT report 12-26 (no new renderer; procedural modeling + advanced animation + auto visual QA). Audit report point 1 (gate runs only developer CHECKS; looks not judged). Audit points 2-4 NOT received yet. Open items of visual-capability-upgrade (T12 fresh-chat proof, Q5).\n\nRULES: dev only; no merge/ship without Sajib's yes; no paid/GPU/large model; no templates; seek(t) purity; audio engine untouched; old pages unchanged.\n\nORDER:\nA. Visual QA first (needed to measure the rest). scripts/visual_qa.py: runs on every preview without CHECKS: dark/blown/flat/near-empty frames, text contrast from pixels, text overlap. Report-only first; measure baseline on real pages; only then block clear faults in the final render, with a written override reason. Aesthetic review rubric by the agent (composition, lighting, colour, hierarchy); it is self-review, not independent proof.\nB. Procedural modeling (lib/fx-model): sweep along curve, array/scatter, noise deform, CSG (only if possible without a new package, else decide), bevelled parts.\nC. Animation (lib/fx-rig): timeline, path follow, IK, gear/linkage motion, secondary motion (pure per t).\nD. Proof: 5 briefs without reference (product ad, cinematic 3D, science, architecture, abstract motion) from a fresh chat; Sajib judges frames. Fix engine, not one video.\n\nLATER BACKLOG (WAITING.md, not started here): Kaggle GPU, upload/web testing, voice research, engine-final leftovers. Heart video: final job f1befbf96047421dad53f5809b5e230e still to check and deliver.",
- "report": "A1+A2 on dev. A3: baseline ran (job 0dee0450; many pages scanned, some skipped by page errors, cause not checked; stub voice). Fixed same-moment double count (ad70765, check PASS). Threshold decided, blocking NOT coded. Not verified: full render_html preview, real video."
+ "report": "A done (A1-A3) on dev: frame/text warnings in preview; full render stops when >=6/12 frames near empty, override window.QA_OVERRIDE. Verified: unit test, browser test of gate(), check PASS. Not verified: full end-to-end render with the gate, render_html preview lines, real voice timing. Some baseline pages skipped by page errors (cause not checked)."
 }
