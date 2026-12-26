@@ -1,9 +1,9 @@
-<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;overflow:hidden;background:#0b1620}canvas{display:block}</style></head><body><canvas id="gl"></canvas>
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(circle at 50% 46%,#24465c,#0b1620 58%,#05090e)}canvas{display:block}</style></head><body><canvas id="gl"></canvas>
 <script src="lib/three.js"></script><script src="lib/fx-stage3d.js"></script><script src="lib/fx-model.js"></script><script src="lib/fx-rig.js"></script>
 <script>
 // D1 brief 1: product ad, over-ear headphones assemble and play. No reference.
 window.DURATION=6;const T=THREE,m=FX.model(T);
-const S=FX.stage3d(document.getElementById('gl'),{width:1080,height:1920,background:'#0b1620',exposure:1.05,key:2.6,ambient:'#27333f'});
+const S=FX.stage3d(document.getElementById('gl'),{width:1080,height:1920,exposure:1.05,key:2.6,ambient:'#27333f'});
 const shell=S.mat('satin','#d9dde3',{roughness:.34}),soft=S.mat('matte','#20262d'),acc=S.mat('gloss','#ff7a3d');
 const clamp=v=>Math.max(0,Math.min(1,v)),sm=v=>{v=clamp(v);return v*v*(3-2*v)};
 const rig=new T.Group();S.scene.add(rig);
@@ -14,6 +14,7 @@ band.add(new T.Mesh(m.sweep([[-.7,1.33,0],[0,1.57,0],[.7,1.33,0]],{radius:u=>.05
 function cup(side){const g=new T.Group();
  const body=S.lathe([[0,-.24],[.46,-.23],[.62,-.13],[.66,.04],[.58,.2],[.3,.27],[0,.28]],shell);body.rotation.z=-side*Math.PI/2;g.add(body);
  const pad=new T.Mesh(new T.TorusGeometry(.47,.17,32,96),soft);pad.rotation.y=Math.PI/2;pad.position.x=-side*.3;g.add(pad);
+ const disc=new T.Mesh(new T.CircleGeometry(.34,64),soft);disc.rotation.y=-side*Math.PI/2;disc.position.x=-side*.285;g.add(disc);
  const ring=new T.Mesh(new T.TorusGeometry(.34,.028,16,96),acc);ring.rotation.y=Math.PI/2;ring.position.x=side*.285;g.add(ring);
  g.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});rig.add(g);return g}
 const L=cup(-1),R=cup(1);
@@ -25,6 +26,6 @@ window.seek=t=>{const s=tl(t),c=1-Math.pow(1-s.cups,3);
  band.position.y=FX.rig.spring(x=>x<.9?3.6:0,t,{freq:1.6,damping:.45});
  waves.forEach((w,i)=>{const side=i<3?-1:1,p=((t*.8+(i%3)/3)%1),on=sm((t-2.3)/.5);w.position.set(side*(1.5+p*.9),-.25,0);w.scale.setScalar(.3+p*.55);w.material.opacity=on*(1-p)*.8});
  rig.rotation.y=-.75+1.35*sm((t-1.6)/4.2);rig.position.y=.04*Math.sin(t*2);
- S.cam([{t:0,pos:[0,2.4,17],look:[0,.3,0],fov:30},{t:2.4,pos:[0,1.6,14],look:[0,.3,0],fov:30},{t:4,pos:[2.6,.9,11],look:[.3,0,0],fov:30},{t:6,pos:[0,1.8,15],look:[0,.3,0],fov:30}],t);S.render()};
-window.CHECKS=[{name:'cups sit on the band ends',at:[3,6],test:()=>Math.abs(band.position.y)<.08&&Math.abs(R.position.x-1.12)<.01?true:'band or cup not seated'}];
+ S.cam([{t:0,pos:[0,2.6,21],look:[0,.4,0],fov:30},{t:2.4,pos:[0,1.8,18],look:[0,.3,0],fov:30},{t:4,pos:[2.8,1.1,15.5],look:[0,.2,0],fov:30},{t:6,pos:[0,2,18.5],look:[0,.3,0],fov:30}],t);S.render()};
+window.CHECKS=[{name:'cups sit on the band ends',at:[3,5.9],test:()=>Math.abs(band.position.y)<.08&&Math.abs(R.position.x-1.12)<.01?true:'band or cup not seated'}];
 </script></body></html>

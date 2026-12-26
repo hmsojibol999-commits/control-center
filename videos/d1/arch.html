@@ -17,7 +17,7 @@ for(let i=0;i<8;i++){const g=new T.Group(),k=1-i*.035;
   for(let c=0;c<n;c++){const u=(c+.5)/n,w=new T.Mesh(new T.BoxGeometry(len/n*.9,FH-.2,.05),FX.rand(i*97+j*13+c)>.78?lit:glass);w.position.set((a[0]+dx*u)*.82,FH/2,(a[1]+dz*u)*.82);w.rotation.y=-Math.atan2(dz,dx);w.castShadow=true;g.add(w)}
   const col=new T.Mesh(new T.CylinderGeometry(.05,.05,FH,12),wood);col.position.set(a[0]*.95,FH/2,a[1]*.95);col.castShadow=true;g.add(col)});
  g.scale.set(k,1,k);S.scene.add(g);floors.push(g)}
-const roof=new T.Group();const top=new T.Mesh(m.bevel(outline,{depth:.2,bevel:.06}),slabM);top.rotation.x=Math.PI/2;top.castShadow=true;roof.add(top);
+const roof=new T.Group();const lid=new T.Mesh(m.bevel(outline,{depth:.2,bevel:.06}),slabM);lid.rotation.x=Math.PI/2;lid.castShadow=true;roof.add(lid);
 const leaf=m.deform(new T.IcosahedronGeometry(.3,2),{amp:.09,freq:5,seed:4}),leafM=S.mat('matte','#5f8a4e',{flatShading:true});
 for(let i=0;i<9;i++){const b=new T.Mesh(leaf,leafM);b.position.set((FX.rand(i)-.5)*2.2,.25,(FX.rand(i+50)-.5)*2);b.scale.setScalar(.6+FX.rand(i+9)*.6);b.castShadow=true;roof.add(b)}
 roof.scale.set(.74,1,.74);S.scene.add(roof);
