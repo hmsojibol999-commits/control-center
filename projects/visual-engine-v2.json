@@ -4,7 +4,7 @@
  "goal": "Push the current Three.js engine to its limit: automated Visual QA, procedural 3D modeling, advanced animation, so Claude can invent new visual solutions, not only copy references. No Babylon or other renderer.",
  "status": "active",
  "created": "2026-12-25T18:25:47.959Z",
- "updated": "2026-12-26T10:58:52.955Z",
+ "updated": "2026-12-26T11:01:40.242Z",
  "tasks": [
   {
    "id": 1,
@@ -83,8 +83,8 @@
   "Sajib 12-26: work must survive a limit: commit skeleton then small parts (AGENT_CARD), video page one commit per scene (make-video 5). Dev d67ebdf.",
   "Sajib 12-26 12:35: do all remaining (G1, G2, G3, 3-ideas in intake), then ship when check passes. No further ship question needed."
  ],
- "next": "G1 lib/fx-look.js (textures, materials, studio light) -> G2 scripts/detail_check.py -> G3 report in preview (render_html.py) -> intake 3 ideas -> check -> ship. Small commits.",
- "last_sha": "d67ebdf36db6241ca1a3bdcb87c1ff075e9a06fb",
+ "next": "G1 ab7e1a5, G2 902307c, G3+3 ideas 769afb4 on dev; check PASS, python tests PASS (run 613c7274). Check look-test preview 1642b30064f64552802784eaa987754c (engine dev): view, confirm report has DETAIL GAPS + plainest lines (rerun if not), then ship (already approved 12-26) and mark 11,12,13.",
+ "last_sha": "769afb4fc6c7b2de0ca6e1c666184cb67334b47b",
  "log": [
   "12-26T03:59 auto: run_command ef208ad3: set -e",
   "12-26T04:33 auto: commit b928729 to dev: C1: FX.rig motion helpers (timeline, path, gear, crank, spring) + node test; IK ",
@@ -136,5 +136,5 @@
   "12-26 D1 drafts delivered: ad, cinema, science, arch, abstract (silent, 30fps, videos/d1/*.html). Not judged by Sajib yet."
  ],
  "plan": "SOURCES: GPT report 12-26 (no new renderer; procedural modeling + advanced animation + auto visual QA). Audit report point 1 (gate runs only developer CHECKS; looks not judged). Audit points 2-4 NOT received yet. Open items of visual-capability-upgrade (T12 fresh-chat proof, Q5).\n\nRULES: dev only; no merge/ship without Sajib's yes; no paid/GPU/large model; no templates; seek(t) purity; audio engine untouched; old pages unchanged.\n\nORDER:\nA. Visual QA first (needed to measure the rest). scripts/visual_qa.py: runs on every preview without CHECKS: dark/blown/flat/near-empty frames, text contrast from pixels, text overlap. Report-only first; measure baseline on real pages; only then block clear faults in the final render, with a written override reason. Aesthetic review rubric by the agent (composition, lighting, colour, hierarchy); it is self-review, not independent proof.\nB. Procedural modeling (lib/fx-model): sweep along curve, array/scatter, noise deform, CSG (only if possible without a new package, else decide), bevelled parts.\nC. Animation (lib/fx-rig): timeline, path follow, IK, gear/linkage motion, secondary motion (pure per t).\nD. Proof: 5 briefs without reference (product ad, cinematic 3D, science, architecture, abstract motion) from a fresh chat; Sajib judges frames. Fix engine, not one video.\n\nLATER BACKLOG (WAITING.md, not started here): Kaggle GPU, upload/web testing, voice research, engine-final leftovers. Heart video: final job f1befbf96047421dad53f5809b5e230e still to check and deliver.",
- "report": "D1: 5 no-reference draft videos delivered (headphone judged 'sundor' but less realistic than Vela speaker; others not judged). Detail floor rule (best-video 5a, all types incl 2D, every scene) shipped 8aa76b9, check PASS, served. It is a written rule, no automatic check. Not verified: a fresh chat follows it; new ad.html never rendered."
+ "report": "G1 FX.look, G2 detail_check, G3 preview lines, 3-ideas intake: coded and committed on dev, tests PASS. Not verified: FX.look frames in browser, new report lines in a real preview. Not shipped."
 }
