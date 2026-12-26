@@ -4,7 +4,7 @@
  "goal": "Push the current Three.js engine to its limit: automated Visual QA, procedural 3D modeling, advanced animation, so Claude can invent new visual solutions, not only copy references. No Babylon or other renderer.",
  "status": "active",
  "created": "2026-12-25T18:25:47.959Z",
- "updated": "2026-12-26T05:23:41.833Z",
+ "updated": "2026-12-26T05:33:57.840Z",
  "tasks": [
   {
    "id": 1,
@@ -64,7 +64,7 @@
   "A4: rubric 5c written only in skills/video/best-video.md (file wins). WHY: built-in body in skills.ts is near its 2400 cap. Fallback lacks 5c; export-skills --force would overwrite it.",
   "B1: no CSG (would need a new package or a fragile hand-written one; rule: no new dependency)."
  ],
- "next": "D1 drafts (dev 8e04717): ad 6a6501d32f2b463dab01a9c6266d4786, cinema ef9beced4ee941e6871c91c59c4c942e, science 824a20b676ca4885b4664e99c9fa2132, arch 8265d13fd682439c9fe1f289def0aecd, abstract 72190cbb9d5b4e36b28a2f864e09e6ec. check_render, give Sajib the video links to judge. Then task 9, 10.",
+ "next": "D1: waiting for Sajib's judgement of 5 draft videos (all rendered, links given 12-26 11:33). Fix engine/page per his feedback, then mark task 7; then task 9 (audit points 2-4 from Sajib), task 10.",
  "last_sha": "8e047178be13a486f52000868409b278c978cc5e",
  "log": [
   "12-25T18:34 A3 baseline running: job 03cc431324b44e8bb7d3d0f3dc0694dd (script commit 4cb54b5)",
@@ -113,7 +113,8 @@
   "Audit points 2-4 not received yet.",
   "WAITING.md projects are listed as backlog only; not started.",
   "12-26 Sajib: drop Kaggle GPU and voice-research; do not propose them again.",
-  "12-26 Sajib: 'ship koro' -> dev shipped to main (090f2e4)."
+  "12-26 Sajib: 'ship koro' -> dev shipped to main (090f2e4).",
+  "12-26 D1 drafts delivered: ad, cinema, science, arch, abstract (silent, 30fps, videos/d1/*.html). Not judged by Sajib yet."
  ],
  "plan": "SOURCES: GPT report 12-26 (no new renderer; procedural modeling + advanced animation + auto visual QA). Audit report point 1 (gate runs only developer CHECKS; looks not judged). Audit points 2-4 NOT received yet. Open items of visual-capability-upgrade (T12 fresh-chat proof, Q5).\n\nRULES: dev only; no merge/ship without Sajib's yes; no paid/GPU/large model; no templates; seek(t) purity; audio engine untouched; old pages unchanged.\n\nORDER:\nA. Visual QA first (needed to measure the rest). scripts/visual_qa.py: runs on every preview without CHECKS: dark/blown/flat/near-empty frames, text contrast from pixels, text overlap. Report-only first; measure baseline on real pages; only then block clear faults in the final render, with a written override reason. Aesthetic review rubric by the agent (composition, lighting, colour, hierarchy); it is self-review, not independent proof.\nB. Procedural modeling (lib/fx-model): sweep along curve, array/scatter, noise deform, CSG (only if possible without a new package, else decide), bevelled parts.\nC. Animation (lib/fx-rig): timeline, path follow, IK, gear/linkage motion, secondary motion (pure per t).\nD. Proof: 5 briefs without reference (product ad, cinematic 3D, science, architecture, abstract motion) from a fresh chat; Sajib judges frames. Fix engine, not one video.\n\nLATER BACKLOG (WAITING.md, not started here): Kaggle GPU, upload/web testing, voice research, engine-final leftovers. Heart video: final job f1befbf96047421dad53f5809b5e230e still to check and deliver.",
  "report": "D1: 5 no-reference pages in videos/d1 (8e04717). skill:procedural-3d served in a fresh chat. Previews viewed: all 5 render, gates pass where declared (cinema, abstract have none). Arch first run failed (const top), fixed. Draft videos started, not yet viewed. Not verified: Sajib's judgement, motion in video, sound (silent)."
