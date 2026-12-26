@@ -81,10 +81,10 @@ const weeds=Array.from({length:90},(_,i)=>{const g=new T.Group();g.position.set(
 const swim=person(deep,man);
 const bubM=new T.MeshPhysicalMaterial({color:'#cdefff',transparent:true,opacity:.45,roughness:.05,clearcoat:1,depthWrite:false});
 const bubs=Array.from({length:110},(_,i)=>mesh(new T.SphereGeometry(.03+R(i)*.08,10,8),bubM,deep));
-const shots=Array.from({length:7},(_,i)=>{const g=new T.Group();deep.add(g);cyl(.03,.03,.18,brass,g,0,0,0);cyl(.012,.03,2,bubM,g,0,1.1,0);return g});
+const shots=Array.from({length:7},(_,i)=>{const g=new T.Group();deep.add(g);cyl(.06,.06,.32,brass,g,0,0,0);cyl(.012,.03,2,bubM,g,0,1.1,0);return g});
 // FOREST (also river bank)
 const woods=set();box(90,.2,172,grass,woods,0,-.1,-74);box(2.6,.04,172,mud,woods,0,.02,-74);box(90,.2,60,mud,woods,0,-1.6,42);
-for(let i=0;i<300;i++)tree(woods,(i%2?1:-1)*(2.4+R(i)*13),16-R(i+1)*130,.9+R(i+2)*1.1,i);
+for(let i=0;i<300;i++)tree(woods,(i%2?1:-1)*(2.4+R(i)*13),6-R(i+1)*120,.9+R(i+2)*1.1,i);
 for(let i=0;i<260;i++){const b=mesh(new T.IcosahedronGeometry(.12+R(i)*.28,0),i%3?leafB:stone,woods,(i%2?1:-1)*(1.4+R(i+7)*4),.12,14-R(i+8)*120)}
 const shore=water(woods,-.05,90,16,'#1d4a57');shore.position.z=20;
 const run=person(woods,man);
