@@ -4,7 +4,7 @@
  "goal": "Push the current Three.js engine to its limit: automated Visual QA, procedural 3D modeling, advanced animation, so Claude can invent new visual solutions, not only copy references. No Babylon or other renderer.",
  "status": "active",
  "created": "2026-12-25T18:25:47.959Z",
- "updated": "2026-12-26T11:07:27.216Z",
+ "updated": "2026-12-26T11:09:05.808Z",
  "tasks": [
   {
    "id": 1,
@@ -83,7 +83,7 @@
   "Sajib 12-26: work must survive a limit: commit skeleton then small parts (AGENT_CARD), video page one commit per scene (make-video 5). Dev d67ebdf.",
   "Sajib 12-26 12:35: do all remaining (G1, G2, G3, 3-ideas in intake), then ship when check passes. No further ship question needed."
  ],
- "next": "G1 ab7e1a5, G2 902307c, G3+3 ideas 769afb4 on dev; check PASS, python tests PASS (run 613c7274). Check look-test preview 1642b30064f64552802784eaa987754c (engine dev): view, confirm report has DETAIL GAPS + plainest lines (rerun if not), then ship (already approved 12-26) and mark 11,12,13.",
+ "next": "FX.look frames verified (preview 1642b30064f64552802784eaa987754c). Check preview 6aa261eabbb846afad34eb8e9d058d92: report must show 'plainest moments' and 'detail check/DETAIL GAPS' lines; then ship (approved 12-26), mark tasks 11,12,13 done.",
  "last_sha": "769afb4fc6c7b2de0ca6e1c666184cb67334b47b",
  "log": [
   "12-26T04:33 auto: commit b928729 to dev: C1: FX.rig motion helpers (timeline, path, gear, crank, spring) + node test; IK ",
