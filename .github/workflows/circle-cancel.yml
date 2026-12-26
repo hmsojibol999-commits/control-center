@@ -1,0 +1,25 @@
+name: CircleCI cancel
+on:
+  push:
+    branches: [test-circle-chunk]
+jobs:
+  cancel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - env:
+          T: ${{ secrets.CIRCLECI_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+          B = 'https://circleci.com/api/v2'
+          def api(path, method='GET'):
+              req = urllib.request.Request(B + path, method=method, headers={'Circle-Token': os.environ['T']})
+              return json.load(urllib.request.urlopen(req, timeout=30))
+          for p in api('/project/gh/hmsojibol999-commits/control-center/pipeline?branch=test-circle-chunk')['items']:
+              for w in api(f"/pipeline/{p['id']}/workflow")['items']:
+                  print('RESULT before', w['status'])
+                  if w['status'] in ('running', 'failing', 'on_hold'):
+                      api(f"/workflow/{w['id']}/cancel", 'POST')
+                      print('RESULT cancel sent')
+          PY
