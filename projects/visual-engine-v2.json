@@ -4,7 +4,7 @@
  "goal": "Push the current Three.js engine to its limit: automated Visual QA, procedural 3D modeling, advanced animation, so Claude can invent new visual solutions, not only copy references. No Babylon or other renderer.",
  "status": "active",
  "created": "2026-12-25T18:25:47.959Z",
- "updated": "2026-12-26T17:02:16.127Z",
+ "updated": "2026-12-26T17:10:10.502Z",
  "tasks": [
   {
    "id": 1,
@@ -86,7 +86,6 @@
  "next": "Shipped 11ef10d (G1, G2, G3, 3 ideas). Left: task 7 Sajib's judgement on D1 drafts, task 9 audit points 2-4 from him, task 10 docs. Backlog: detail check part count misses loop-built parts (false warning on examples/look-test.html).",
  "last_sha": "abfe70143e787f69b0f95eab32d6df3e7d8aa256",
  "log": [
-  "12-26T05:14 D1 v1 frames viewed; 4 pages fixed; arch failure cause (const top) not yet confirmed by preview",
   "12-26T05:23 auto: render_html job 6a6501d32f2b463dab01a9c6266d4786",
   "12-26T05:23 auto: render_html job ef9beced4ee941e6871c91c59c4c942e",
   "12-26T05:23 auto: render_html job 824a20b676ca4885b4664e99c9fa2132",
@@ -125,7 +124,8 @@
   "12-26T15:43 auto: run_command ed76e212: curl -sL -H \"Authorization: Bearer ${GH_TOKEN:-$GITHUB_TOKEN}\" https://api.github.com/repos/hmsojibo",
   "12-26T15:44 auto: commit abfe701 to dev: owl creek: cache materials so the page loads fast (render shards hit 30 s goto t",
   "12-26T15:44 auto: render_html job 557e9097699845249e2447d3e91d760b",
-  "12-26T17:02 auto: commit 387b202 to dev: WAITING: add builder-library project (Sajib 12-26, not started)"
+  "12-26T17:02 auto: commit 387b202 to dev: WAITING: add builder-library project (Sajib 12-26, not started)",
+  "12-26T17:10 auto: commit 5154596 to dev: render: MAX_FRAME_SHARDS 8 -> 16 (speed test)"
  ],
  "notes": [
   "12-26 Sajib: gather all remaining work and reports into one project and start.",
