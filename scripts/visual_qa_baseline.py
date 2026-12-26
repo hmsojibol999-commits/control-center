@@ -19,9 +19,9 @@ with sync_playwright() as p:
             html = (root / name).read_text(encoding="utf-8")
             wide = bool(re.search(r"width\s*:\s*1920px", html))
             size = {"width": 1920, "height": 1080} if wide else {"width": 1080, "height": 1920}
-            url = base + name
+            url = base + "__qa_page__.html"  # at root, so relative lib/ paths resolve as in the render
             body = shot_voice.inject(html, base, gsap="lib/gsap.js" in libs)
-            def handle(route, url=url, body=body):
+            def handle(route):  # one parameter only: Playwright passes the request as a second one; url/body are read during this iteration
                 req = route.request.url.split("#")[0]
                 key = req[len(base):].split("?")[0]
                 if req == url:
