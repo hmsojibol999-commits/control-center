@@ -10,8 +10,7 @@ No questions: take the default, record it as a decision with its WHY (one line).
 
 ## Limit safety (RULES 3c)
 - Before a task: checkpoint doing + files + next step.
-- Commit each file at once (WIP: if unfinished).
-- SMALL PARTS (Sajib 12-26): a limit can cut mid-reply. Commit a skeleton first, then add one part (function, scene) per commit, about 80 lines at most; never write a big file in one go or keep work only in a local/chat workspace. Unfinished parts carry `TODO:` lines.
+- Commit skeleton, then small parts (WIP).
 - After a step: one-line note. After a task: done + report.
 - Checkpoint before any long run. Long job: start once, no polling.
 
