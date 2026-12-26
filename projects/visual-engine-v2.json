@@ -4,7 +4,7 @@
  "goal": "Push the current Three.js engine to its limit: automated Visual QA, procedural 3D modeling, advanced animation, so Claude can invent new visual solutions, not only copy references. No Babylon or other renderer.",
  "status": "active",
  "created": "2026-12-25T18:25:47.959Z",
- "updated": "2026-12-26T06:32:48.735Z",
+ "updated": "2026-12-26T06:35:54.368Z",
  "tasks": [
   {
    "id": 1,
@@ -59,17 +59,17 @@
   {
    "id": 11,
    "title": "G1 rich defaults: ready materials, textures, studio light helpers in engine (not templates)",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 12,
    "title": "G2 pre-render static detail check of page code (seconds, warning only)",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 13,
    "title": "G3 preview report lists all detail gaps per scene at once; max 2 fix rounds, then deliver with note",
-   "status": "todo"
+   "status": "doing"
   }
  ],
  "decisions": [
@@ -80,9 +80,10 @@
   "B1: no CSG (would need a new package or a fragile hand-written one; rule: no new dependency).",
   "Sajib 12-26: headphone video is NOT to be remade now. Detail floor rule added to best-video 5a for every type (dev d025b05).",
   "Sajib 12-26: before every NEW video ask him once for enough info (best-video 7), replaces 12-25 no-questions. Best quality by default from engine and agent. WHY: his order.",
-  "Sajib 12-26: work must survive a limit: commit skeleton then small parts (AGENT_CARD), video page one commit per scene (make-video 5). Dev d67ebdf."
+  "Sajib 12-26: work must survive a limit: commit skeleton then small parts (AGENT_CARD), video page one commit per scene (make-video 5). Dev d67ebdf.",
+  "Sajib 12-26 12:35: do all remaining (G1, G2, G3, 3-ideas in intake), then ship when check passes. No further ship question needed."
  ],
- "next": "Shipped b952c5e (intake, small-parts, detail floor). Next: G1 rich defaults, G2 static detail check, G3 full gap list (not built). Waiting: D1 judgement, audit points 2-4. Refresh connector for new server instructions.",
+ "next": "G1 lib/fx-look.js (textures, materials, studio light) -> G2 scripts/detail_check.py -> G3 report in preview (render_html.py) -> intake 3 ideas -> check -> ship. Small commits.",
  "last_sha": "d67ebdf36db6241ca1a3bdcb87c1ff075e9a06fb",
  "log": [
   "12-26T03:39 auto: run_command 7a03ffc9: set -e",
