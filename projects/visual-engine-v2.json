@@ -4,7 +4,7 @@
  "goal": "Push the current Three.js engine to its limit: automated Visual QA, procedural 3D modeling, advanced animation, so Claude can invent new visual solutions, not only copy references. No Babylon or other renderer.",
  "status": "active",
  "created": "2026-12-25T18:25:47.959Z",
- "updated": "2026-12-26T11:25:49.950Z",
+ "updated": "2026-12-26T11:39:22.751Z",
  "tasks": [
   {
    "id": 1,
@@ -86,7 +86,6 @@
  "next": "Shipped 11ef10d (G1, G2, G3, 3 ideas). Left: task 7 Sajib's judgement on D1 drafts, task 9 audit points 2-4 from him, task 10 docs. Backlog: detail check part count misses loop-built parts (false warning on examples/look-test.html).",
  "last_sha": "4a3ab0a2aa5330d5f5aef0d18abef8776926c9c1",
  "log": [
-  "12-26T04:52 auto: render_html job 5e90f94bde734769a6c73d1b956873de",
   "12-26T04:52 auto: render_html job 9ad588da10b0454c9ee26cbea12bedd4",
   "12-26T04:54 auto: commit 9b13049 to dev: WEAK_POINTS: gate must be proven on the real render path",
   "12-26T04:54 auto: ship dev -> main 090f2e4",
@@ -125,7 +124,8 @@
   "12-26T11:25 auto: commit 67660ba to dev: tea stall video, part 1: skeleton and set\n\nCo-Authored-By: Claude Sonnet 5.6 <no",
   "12-26T11:25 auto: commit 5bb977e to dev: tea stall video, part 2: stove, kettle, glass, jar, lantern\n\nCo-Authored-By: Cla",
   "12-26T11:25 auto: commit 4a3ab0a to dev: tea stall video, part 3: rain, steam, pour, camera, captions, sound, checks\n\nCo-",
-  "12-26T11:25 auto: render_html job 86a411c573c042318711a14ff98c0ec5 (preview)"
+  "12-26T11:25 auto: render_html job 86a411c573c042318711a14ff98c0ec5 (preview)",
+  "12-26T11:39 auto: commit 35f489c to dev: tea stall: captions inside safe area, pour framing, flame and lantern look, sfx "
  ],
  "notes": [
   "12-26 Sajib: gather all remaining work and reports into one project and start.",
