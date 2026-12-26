@@ -4,7 +4,7 @@
  "goal": "Push the current Three.js engine to its limit: automated Visual QA, procedural 3D modeling, advanced animation, so Claude can invent new visual solutions, not only copy references. No Babylon or other renderer.",
  "status": "active",
  "created": "2026-12-25T18:25:47.959Z",
- "updated": "2026-12-26T05:51:22.818Z",
+ "updated": "2026-12-26T06:03:38.414Z",
  "tasks": [
   {
    "id": 1,
@@ -68,7 +68,6 @@
  "next": "Shipped 8aa76b9 (detail floor served, confirmed via list_toolbox). Wait for Sajib's judgement on D1 drafts (task 7); task 9 (audit points 2-4 from him), task 10. ad.html detail pass committed, unrendered; he said not to remake it now.",
  "last_sha": "d025b056bd9ac3d0eaa5767755d3b07e8f8ccdbb",
  "log": [
-  "12-26T03:09 Fixed baseline handler bug (0d94879); job 03cc4313 results invalid (nothing injected). Rerun: 0dee04509bc54d988cfc498ecde647c5",
   "12-26T03:34 auto: commit ad70765 to dev: visual_qa A3: a text finding needs two different moments (stacked text layers co",
   "12-26T03:37 auto: commit e41a457 to dev: visual_qa A3: block the full render when half the frames are near empty; written",
   "12-26T03:38 auto: run_command 8d3124b1: set -e",
@@ -107,7 +106,8 @@
   "12-26T05:23 auto: render_html job 72190cbb9d5b4e36b28a2f864e09e6ec",
   "12-26T05:46 auto: commit 46a4a43 to dev: D1 ad: detail pass (grille, leather, stitching, knurl, yokes, stand, lights); sk",
   "12-26T05:48 auto: commit d025b05 to dev: skill best-video: detail floor covers 2D and every scene of multi-scene videos\n\n",
-  "12-26T05:51 auto: ship dev -> main 8aa76b9"
+  "12-26T05:51 auto: ship dev -> main 8aa76b9",
+  "12-26T06:03 auto: commit cf72310 to dev: Video intake: ask Sajib once before any new video, remember answers (replaces 12"
  ],
  "notes": [
   "12-26 Sajib: gather all remaining work and reports into one project and start.",
