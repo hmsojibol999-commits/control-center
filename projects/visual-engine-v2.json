@@ -4,7 +4,7 @@
  "goal": "Push the current Three.js engine to its limit: automated Visual QA, procedural 3D modeling, advanced animation, so Claude can invent new visual solutions, not only copy references. No Babylon or other renderer.",
  "status": "active",
  "created": "2026-12-25T18:25:47.959Z",
- "updated": "2026-12-26T04:49:44.210Z",
+ "updated": "2026-12-26T04:51:27.091Z",
  "tasks": [
   {
    "id": 1,
@@ -89,7 +89,8 @@
   "12-26T04:33 auto: commit b928729 to dev: C1: FX.rig motion helpers (timeline, path, gear, crank, spring) + node test; IK ",
   "12-26T04:34 auto: commit 77383f8 to dev: C1: rig.path uses centripetal Catmull-Rom (uniform one backtracked on uneven poi",
   "12-26T04:40 auto: commit 5457440 to dev: skills: procedural-3d (FX.model, FX.rig), pointed to from best-video 5b",
-  "12-26T04:49 auto: render_html job 4148a416890444a0ad4677fb2ffd3413"
+  "12-26T04:49 auto: render_html job 4148a416890444a0ad4677fb2ffd3413",
+  "12-26T04:51 auto: commit 54ea87d to dev: visual_qa gate also in render_stages (the sharded path real renders take); GL ar"
  ],
  "notes": [
   "12-26 Sajib: gather all remaining work and reports into one project and start.",
