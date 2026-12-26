@@ -4,7 +4,7 @@
  "goal": "Push the current Three.js engine to its limit: automated Visual QA, procedural 3D modeling, advanced animation, so Claude can invent new visual solutions, not only copy references. No Babylon or other renderer.",
  "status": "active",
  "created": "2026-12-25T18:25:47.959Z",
- "updated": "2026-12-26T18:05:15.722Z",
+ "updated": "2026-12-26T18:10:30.773Z",
  "tasks": [
   {
    "id": 1,
@@ -86,7 +86,6 @@
  "next": "Shipped 11ef10d (G1, G2, G3, 3 ideas). Left: task 7 Sajib's judgement on D1 drafts, task 9 audit points 2-4 from him, task 10 docs. Backlog: detail check part count misses loop-built parts (false warning on examples/look-test.html).",
  "last_sha": "5154596b6520789cf5c86c0175cac515913e0391",
  "log": [
-  "12-26T10:57 auto: commit 902307c to dev: G2: static detail check of page code (warnings only) + test\n\nCo-Authored-By: Cla",
   "12-26T10:58 auto: commit 769afb4 to dev: G3: preview reports all detail gaps and plainest moments at once; intake shows 3",
   "12-26T10:58 auto: run_command 613c7274: set -e; pip install -q numpy pyyaml pillow playwright; python -m py_compile scripts/render_html.py s",
   "12-26T11:07 auto: render_html job 6aa261eabbb846afad34eb8e9d058d92 (preview)",
@@ -125,7 +124,8 @@
   "12-26T17:36 auto: run_command b7b26623: A=\"Authorization: Bearer ${GH_TOKEN:-$GITHUB_TOKEN}\"; R=https://api.github.com/repos/hmsojibol999-co",
   "12-26T17:56 auto: commit fb69e4a to test-16-jobs: test: check CircleCI token (no render change)",
   "12-26T17:56 auto: run_command 00bb0cfd: sleep 40; A=\"Authorization: Bearer ${GH_TOKEN:-$GITHUB_TOKEN}\"; R=https://api.github.com/repos/hmsoj",
-  "12-26T18:03 auto: commit d7087e4 to test-circle: test: CircleCI 30-job concurrency smoke test (throwaway branch)"
+  "12-26T18:03 auto: commit d7087e4 to test-circle: test: CircleCI 30-job concurrency smoke test (throwaway branch)",
+  "12-26T18:10 auto: commit 1c89b0e to test-circle: test: add CircleCI deploy key (approved by Sajib), rerun 30-job smoke test\n\nCo-A"
  ],
  "notes": [
   "12-26 Sajib: gather all remaining work and reports into one project and start.",
