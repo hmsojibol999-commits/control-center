@@ -4,7 +4,7 @@
  "goal": "Push the current Three.js engine to its limit: automated Visual QA, procedural 3D modeling, advanced animation, so Claude can invent new visual solutions, not only copy references. No Babylon or other renderer.",
  "status": "active",
  "created": "2026-12-25T18:25:47.959Z",
- "updated": "2026-12-26T04:54:58.952Z",
+ "updated": "2026-12-26T04:55:02.791Z",
  "tasks": [
   {
    "id": 1,
@@ -64,8 +64,8 @@
   "A4: rubric 5c written only in skills/video/best-video.md (file wins). WHY: built-in body in skills.ts is near its 2400 cap. Fallback lacks 5c; export-skills --force would overwrite it.",
   "B1: no CSG (would need a new package or a fragile hand-written one; rule: no new dependency)."
  ],
- "next": "Ask Sajib: ship dev to main? (needed so a fresh chat sees FX.model/rig + skill procedural-3d, then task 7). Before ship: check CI green on dev head. Heart: job f1befbf9 is ENGLISH; Bangla heart-bn (video_memory, job 5632483f) still unfinished?",
- "last_sha": "54574407f4846560c7a42f1eefd60ad9587bf5ae",
+ "next": "Task 7 (D1): FRESH chat, five no-reference briefs (product ad, cinematic 3D, science, architecture, abstract motion); first confirm list_toolbox skill:procedural-3d is served; Sajib judges frames. Then task 9 (audit points 2-4 from Sajib), task 10.",
+ "last_sha": "9b1304951721124a40f9ce6a8bbc7eed9a977b4e",
  "log": [
   "12-25T18:26 auto: commit 5bf681e to dev: visual_qa A1: pure frame checks (dark, blown, flat, near-empty) + unit test; not",
   "12-25T18:26 auto: run_command 13af8ad1: set -e",
@@ -100,8 +100,9 @@
   "12-26 Sajib: gather all remaining work and reports into one project and start.",
   "Audit points 2-4 not received yet.",
   "WAITING.md projects are listed as backlog only; not started.",
-  "12-26 Sajib: drop Kaggle GPU and voice-research; do not propose them again."
+  "12-26 Sajib: drop Kaggle GPU and voice-research; do not propose them again.",
+  "12-26 Sajib: 'ship koro' -> dev shipped to main (090f2e4)."
  ],
  "plan": "SOURCES: GPT report 12-26 (no new renderer; procedural modeling + advanced animation + auto visual QA). Audit report point 1 (gate runs only developer CHECKS; looks not judged). Audit points 2-4 NOT received yet. Open items of visual-capability-upgrade (T12 fresh-chat proof, Q5).\n\nRULES: dev only; no merge/ship without Sajib's yes; no paid/GPU/large model; no templates; seek(t) purity; audio engine untouched; old pages unchanged.\n\nORDER:\nA. Visual QA first (needed to measure the rest). scripts/visual_qa.py: runs on every preview without CHECKS: dark/blown/flat/near-empty frames, text contrast from pixels, text overlap. Report-only first; measure baseline on real pages; only then block clear faults in the final render, with a written override reason. Aesthetic review rubric by the agent (composition, lighting, colour, hierarchy); it is self-review, not independent proof.\nB. Procedural modeling (lib/fx-model): sweep along curve, array/scatter, noise deform, CSG (only if possible without a new package, else decide), bevelled parts.\nC. Animation (lib/fx-rig): timeline, path follow, IK, gear/linkage motion, secondary motion (pure per t).\nD. Proof: 5 briefs without reference (product ad, cinematic 3D, science, architecture, abstract motion) from a fresh chat; Sajib judges frames. Fix engine, not one video.\n\nLATER BACKLOG (WAITING.md, not started here): Kaggle GPU, upload/web testing, voice research, engine-final leftovers. Heart video: final job f1befbf96047421dad53f5809b5e230e still to check and deliver.",
- "report": "Tasks 1-6, 8 done. 5457440: skill procedural-3d (check PASS; not visible until shipped). f1befbf9 delivered: 33.6 s, -16 LUFS, no full-scale samples; ear check failed (missing spectrogram.jpg); English, not Bangla."
+ "report": "Shipped 090f2e4. Gate proven on real render path (blank blocked, text page passed, engine dev). Not verified: deploy finished, skill visible in a fresh chat, gate with a real 3D video. Heart f1befbf9 is English; Bangla heart-bn still unfinished."
 }
