@@ -99,3 +99,8 @@ Applies to GitHub, CircleCI and every compute source added later.
 - So: compute chunk length and job count from total frames, workers per job and the source's job limit. Short video = fewer jobs, not idle cores.
 - Count the job's real CPU allowance, not the host's core count (a container can report the host's).
 - Status 12-27: rule only; the render code still uses fixed 2.5 s chunks (not changed yet).
+
+## CircleCI: PAUSED (Sajib 12-27)
+- Do not start CircleCI pipelines or add it to a render unless Sajib asks. Reason: save the monthly free credits.
+- Keep the setup: repo secret CIRCLECI_TOKEN, the CircleCI deploy key, branches test-circle, test-circle-data, test-circle-chunk. Delete none of them.
+- Test notes: 30 jobs ran at once; pipeline is test code only (test-circle: scripts/circle_test.py).
