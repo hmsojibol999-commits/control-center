@@ -22,6 +22,12 @@ jobs:
                   return json.load(urllib.request.urlopen(req, timeout=30))
               except urllib.error.HTTPError as e:
                   print('HTTP', e.code, path, e.read()[:300]); return None
+          keys = api(f'/project/{P}/checkout-key')
+          have = [k.get('type') for k in (keys or {}).get('items', [])]
+          print('RESULT keys before', have)
+          if 'deploy-key' not in have:
+              k = api(f'/project/{P}/checkout-key', {'type': 'deploy-key'})
+              print('RESULT deploy key added' if k else 'RESULT deploy key NOT added')
           sha = os.environ['GITHUB_SHA']
           def find():
               r = api(f'/project/{P}/pipeline?branch=test-circle') or {}
