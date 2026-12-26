@@ -34,3 +34,6 @@ Rule for agents: when you notice your OWN weakness during work (you guessed, for
 - 2026-12-25: Sajib asked for a new 1-minute sound test video without saying when; I took it as 'now' and started a preview, but he meant the final test after all coding. Next time: if a test or render request has no time in it, ask one short line or keep it for the end.
 
 - 12-25 sound test: set room tone volume 0.5 without checking its level (stem -25.2 dB, louder than the music bed -29 dB), did not flag it from the dry run, and did not check page visuals against sound start before rendering.
+
+- 2026-12-26: added a python test to npm test without first reading ci.yml (its python job already ran it); reverted. Read the CI file before changing test lists.
+- 2026-12-26: put the visual QA gate only in render_html.py and told Sajib final renders would stop; real renders go through render_stages.py (fixed in 54ea87d before ship). Next time: trace the production render path and prove a new gate with a real render before claiming it.

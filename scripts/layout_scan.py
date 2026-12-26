@@ -23,7 +23,10 @@ DOM_JS = """() => {
     const r = el.getBoundingClientRect();
     if (r.width < 2 || r.height < 2) continue;
     const clipped = (cs.overflow !== 'visible') && (el.scrollWidth > el.clientWidth + 2 || el.scrollHeight > el.clientHeight + 2);
-    out.push({text: own.slice(0, 40), x: r.left, y: r.top, w: r.width, h: r.height, clipped});
+    const up = [];
+    for (let p = el.parentElement; p; p = p.parentElement) if (p.__vq !== undefined) up.push(p.__vq);
+    el.__vq = out.length;
+    out.push({id: out.length, up, text: own.slice(0, 40), x: r.left, y: r.top, w: r.width, h: r.height, clipped});
   }
   return {W, H, boxes: out};
 }"""

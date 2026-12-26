@@ -16,6 +16,10 @@ Rule for agents: when the user says he will do a project, add its name and one l
 
 - Leftovers from engine-final (shipped 2026-12-17, merge 0d2b906; not started): Ep02; Bangla voice; own-voice training; deterministic frame test; persistent job state; private delivery; LICENSE file.
 
+## Dropped
+
+- 2026-12-26, Sajib: the Kaggle GPU line and `voice-research` above are dropped. Do not propose or start them.
+
 ## Note
 
 - Only these two were found in the repo files (checked 2026-12-13). Other projects the user listed elsewhere are not here yet (not verified): he will tell them and an agent adds them.

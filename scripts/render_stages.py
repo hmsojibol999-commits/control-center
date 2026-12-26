@@ -191,7 +191,7 @@ def stage_timeline():
     errors = []
     with sync_playwright() as p:
         browser = p.chromium.launch(args=["--proxy-server=http://127.0.0.1:9",
-                                          "--force-webrtc-ip-handling-policy=disable_non_proxied_udp"])
+                                          "--force-webrtc-ip-handling-policy=disable_non_proxied_udp", *rh.GL_ARGS])  # WebGL, or 3D screenshots can be blank
         context = browser.new_context(viewport={"width": spec["width"], "height": spec["height"]},
                                       device_scale_factor=1, service_workers="block")
         context.route("**/*", make_route(html, page_libs(), assets, allowed))
@@ -218,6 +218,14 @@ def stage_timeline():
         print(visual, flush=True)
         if fails:
             sys.exit(visual)
+        import visual_qa  # near-empty picture gate (same as render_html; this is the path real renders take)
+        span = max(duration, voice_end + 0.3)
+        stop, qa_line = visual_qa.gate(page, lambda at: page.evaluate("t => seek(t)", min(at, duration - 0.001)),
+                                       lambda at: page.screenshot(type="jpeg", quality=92),
+                                       [span * (i + 0.5) / 12 for i in range(12)])
+        print(qa_line, flush=True)
+        if stop:
+            sys.exit(qa_line)
         browser.close()
 
     draft = bool(spec.get("draft"))
@@ -237,6 +245,7 @@ def stage_timeline():
         report.append(f"voice engine: sharded over {len(seconds)} runners, slowest {max(seconds)}s")
     report += notes[:8]
     report.append(visual)
+    report.append(qa_line)
     report += [f"page error: {e}" for e in errors[:5]]
     (OUT / "page.html").write_text(html, encoding="utf-8")
     (OUT / "timeline.json").write_text(json.dumps({
