@@ -4,7 +4,7 @@
  "goal": "Push the current Three.js engine to its limit: automated Visual QA, procedural 3D modeling, advanced animation, so Claude can invent new visual solutions, not only copy references. No Babylon or other renderer.",
  "status": "active",
  "created": "2026-12-25T18:25:47.959Z",
- "updated": "2026-12-26T14:49:44.913Z",
+ "updated": "2026-12-26T14:50:54.417Z",
  "tasks": [
   {
    "id": 1,
@@ -86,7 +86,6 @@
  "next": "Shipped 11ef10d (G1, G2, G3, 3 ideas). Left: task 7 Sajib's judgement on D1 drafts, task 9 audit points 2-4 from him, task 10 docs. Backlog: detail check part count misses loop-built parts (false warning on examples/look-test.html).",
  "last_sha": "89e7d62826d50e2a4b7360c451159a2a70590f8b",
  "log": [
-  "12-26T05:00 auto: render_html job 2a14b5d903e146898674a98058446cbc (preview)",
   "12-26T05:00 auto: render_html job ecd93468792f4465a1df66d7b6e8fa0c (preview)",
   "12-26T05:00 auto: render_html job f4d148e0470d4914b70176d798c0f21a (preview)",
   "12-26T05:00 D1 pages committed 4d41262; skill:procedural-3d confirmed served in fresh chat",
@@ -125,7 +124,8 @@
   "12-26T12:16 auto: render_html job 996235db742949948cb935a2ff54b5b0",
   "12-26T12:58 auto: commit 89e7d62 to dev: GAPS: analyze_media fails with missing spectrogram.jpg\n\nCo-Authored-By: Claude S",
   "12-26T14:49 auto: commit e19bef8 to dev: owl creek video: narration (44 lines, 2 voices) and storyboard",
-  "12-26T14:49 auto: commit ad96ea8 to dev: owl creek video: 3D page, all scenes first pass"
+  "12-26T14:49 auto: commit ad96ea8 to dev: owl creek video: 3D page, all scenes first pass",
+  "12-26T14:50 auto: render_html job 9e77dbf64ba64421b8ae69e17b52112e (preview)"
  ],
  "notes": [
   "12-26 Sajib: gather all remaining work and reports into one project and start.",
