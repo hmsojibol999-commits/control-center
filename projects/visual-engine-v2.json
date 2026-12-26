@@ -4,7 +4,7 @@
  "goal": "Push the current Three.js engine to its limit: automated Visual QA, procedural 3D modeling, advanced animation, so Claude can invent new visual solutions, not only copy references. No Babylon or other renderer.",
  "status": "active",
  "created": "2026-12-25T18:25:47.959Z",
- "updated": "2026-12-26T06:04:34.882Z",
+ "updated": "2026-12-26T06:27:47.332Z",
  "tasks": [
   {
    "id": 1,
@@ -84,7 +84,6 @@
  "next": "Intake rule committed dev cf72310 (check PASS); ask Sajib to ship. Then task G1 (rich defaults), G2, G3. Also waiting: his judgement on D1 drafts, audit points 2-4.",
  "last_sha": "cf7231080eaae22a81c532165b86e1b8aac011ee",
  "log": [
-  "12-26T03:34 auto: commit ad70765 to dev: visual_qa A3: a text finding needs two different moments (stacked text layers co",
   "12-26T03:37 auto: commit e41a457 to dev: visual_qa A3: block the full render when half the frames are near empty; written",
   "12-26T03:38 auto: run_command 8d3124b1: set -e",
   "12-26T03:39 auto: run_command 7a03ffc9: set -e",
@@ -123,7 +122,8 @@
   "12-26T05:46 auto: commit 46a4a43 to dev: D1 ad: detail pass (grille, leather, stitching, knurl, yokes, stand, lights); sk",
   "12-26T05:48 auto: commit d025b05 to dev: skill best-video: detail floor covers 2D and every scene of multi-scene videos\n\n",
   "12-26T05:51 auto: ship dev -> main 8aa76b9",
-  "12-26T06:03 auto: commit cf72310 to dev: Video intake: ask Sajib once before any new video, remember answers (replaces 12"
+  "12-26T06:03 auto: commit cf72310 to dev: Video intake: ask Sajib once before any new video, remember answers (replaces 12",
+  "12-26T06:27 auto: commit dd59921 to dev: Limit safety: save code and video pages in small parts so a new session can cont"
  ],
  "notes": [
   "12-26 Sajib: gather all remaining work and reports into one project and start.",
