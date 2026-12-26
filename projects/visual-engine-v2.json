@@ -4,7 +4,7 @@
  "goal": "Push the current Three.js engine to its limit: automated Visual QA, procedural 3D modeling, advanced animation, so Claude can invent new visual solutions, not only copy references. No Babylon or other renderer.",
  "status": "active",
  "created": "2026-12-25T18:25:47.959Z",
- "updated": "2026-12-26T06:28:52.760Z",
+ "updated": "2026-12-26T06:29:41.741Z",
  "tasks": [
   {
    "id": 1,
@@ -79,10 +79,11 @@
   "A4: rubric 5c written only in skills/video/best-video.md (file wins). WHY: built-in body in skills.ts is near its 2400 cap. Fallback lacks 5c; export-skills --force would overwrite it.",
   "B1: no CSG (would need a new package or a fragile hand-written one; rule: no new dependency).",
   "Sajib 12-26: headphone video is NOT to be remade now. Detail floor rule added to best-video 5a for every type (dev d025b05).",
-  "Sajib 12-26: before every NEW video ask him once for enough info (best-video 7), replaces 12-25 no-questions. Best quality by default from engine and agent. WHY: his order."
+  "Sajib 12-26: before every NEW video ask him once for enough info (best-video 7), replaces 12-25 no-questions. Best quality by default from engine and agent. WHY: his order.",
+  "Sajib 12-26: work must survive a limit: commit skeleton then small parts (AGENT_CARD), video page one commit per scene (make-video 5). Dev d67ebdf."
  ],
- "next": "Intake rule committed dev cf72310 (check PASS); ask Sajib to ship. Then task G1 (rich defaults), G2, G3. Also waiting: his judgement on D1 drafts, audit points 2-4.",
- "last_sha": "cf7231080eaae22a81c532165b86e1b8aac011ee",
+ "next": "Ask Sajib to ship dev d67ebdf (intake rule + small-parts rule, check PASS). Then G1, G2, G3. Waiting: D1 judgement, audit points 2-4.",
+ "last_sha": "d67ebdf36db6241ca1a3bdcb87c1ff075e9a06fb",
  "log": [
   "12-26T03:38 auto: run_command 8d3124b1: set -e",
   "12-26T03:39 auto: run_command 7a03ffc9: set -e",
