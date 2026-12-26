@@ -4,7 +4,7 @@
  "goal": "Push the current Three.js engine to its limit: automated Visual QA, procedural 3D modeling, advanced animation, so Claude can invent new visual solutions, not only copy references. No Babylon or other renderer.",
  "status": "active",
  "created": "2026-12-25T18:25:47.959Z",
- "updated": "2026-12-26T10:57:47.976Z",
+ "updated": "2026-12-26T10:58:07.018Z",
  "tasks": [
   {
    "id": 1,
@@ -86,7 +86,6 @@
  "next": "G1 lib/fx-look.js (textures, materials, studio light) -> G2 scripts/detail_check.py -> G3 report in preview (render_html.py) -> intake 3 ideas -> check -> ship. Small commits.",
  "last_sha": "d67ebdf36db6241ca1a3bdcb87c1ff075e9a06fb",
  "log": [
-  "12-26T03:57 auto: commit 18bebec to dev: skill best-video: 5c looks review rubric (A4); edited in the skill file, which w",
   "12-26T03:59 auto: commit f9fa9f4 to dev: B1: FX.model (sweep, array, scatter, deform, bevel) + browser test (not yet run)",
   "12-26T03:59 auto: run_command ef208ad3: set -e",
   "12-26T04:33 auto: commit b928729 to dev: C1: FX.rig motion helpers (timeline, path, gear, crank, spring) + node test; IK ",
@@ -125,7 +124,8 @@
   "12-26T06:32 auto: ship dev -> main b952c5e",
   "12-26T06:36 auto: commit ab7e1a5 to dev: G1: FX.look rich defaults (textures, materials, studio light, base, 2D backdrop)",
   "12-26T10:57 auto: render_html job 1642b30064f64552802784eaa987754c (preview)",
-  "12-26T10:57 auto: commit 902307c to dev: G2: static detail check of page code (warnings only) + test\n\nCo-Authored-By: Cla"
+  "12-26T10:57 auto: commit 902307c to dev: G2: static detail check of page code (warnings only) + test\n\nCo-Authored-By: Cla",
+  "12-26T10:58 auto: commit 769afb4 to dev: G3: preview reports all detail gaps and plainest moments at once; intake shows 3"
  ],
  "notes": [
   "12-26 Sajib: gather all remaining work and reports into one project and start.",
