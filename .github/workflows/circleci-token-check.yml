@@ -1,0 +1,16 @@
+name: CircleCI token check
+on:
+  push:
+    branches: [test-16-jobs]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - env:
+          CIRCLE_TOKEN: ${{ secrets.CIRCLECI_TOKEN }}
+        run: |
+          if [ -z "$CIRCLE_TOKEN" ]; then echo "RESULT secret=missing"; exit 0; fi
+          me=$(curl -s -o /dev/null -w '%{http_code}' -H "Circle-Token: $CIRCLE_TOKEN" https://circleci.com/api/v2/me)
+          prj=$(curl -s -o /dev/null -w '%{http_code}' -H "Circle-Token: $CIRCLE_TOKEN" https://circleci.com/api/v2/project/gh/hmsojibol999-commits/control-center)
+          echo "RESULT secret=present me=$me project=$prj"
