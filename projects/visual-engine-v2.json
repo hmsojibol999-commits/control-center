@@ -4,7 +4,7 @@
  "goal": "Push the current Three.js engine to its limit: automated Visual QA, procedural 3D modeling, advanced animation, so Claude can invent new visual solutions, not only copy references. No Babylon or other renderer.",
  "status": "active",
  "created": "2026-12-25T18:25:47.959Z",
- "updated": "2026-12-26T03:42:34.238Z",
+ "updated": "2026-12-26T03:57:16.192Z",
  "tasks": [
   {
    "id": 1,
@@ -80,7 +80,8 @@
   "12-26T03:38 auto: run_command 8d3124b1: set -e",
   "12-26T03:39 auto: run_command 7a03ffc9: set -e",
   "12-26T03:41 auto: commit 4e34e5a to dev: revert 5ccd25d: python tests already run in the ci.yml python job; npm test has ",
-  "12-26T03:42 auto: run_command 891cb13d: printf '\\n- 2026-12-26: added a python test to npm test without first reading ci.yml (its python job"
+  "12-26T03:42 auto: run_command 891cb13d: printf '\\n- 2026-12-26: added a python test to npm test without first reading ci.yml (its python job",
+  "12-26T03:57 auto: commit 18bebec to dev: skill best-video: 5c looks review rubric (A4); edited in the skill file, which w"
  ],
  "notes": [
   "12-26 Sajib: gather all remaining work and reports into one project and start.",
