@@ -1,0 +1,37 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#0b0f1c;font-family:'Noto Sans Bengali',sans-serif}canvas{position:absolute;left:0;top:0}
+#cap{position:absolute;left:90px;right:90px;top:1440px;text-align:center;font-size:56px;font-weight:700;line-height:1.45;color:#fff;text-shadow:0 3px 14px #000}</style></head><body>
+<canvas id="bg" width="1080" height="1920"></canvas><canvas id="gl"></canvas><div id="cap"></div>
+<script src="lib/three.js"></script><script src="lib/fx-stage3d.js"></script><script src="lib/fx-look.js"></script><script src="lib/fx-model.js"></script><script>
+// STORY: rainy evening at a corner tea stall. 9:16, bn-BD-PradeepNeural rate -8, music calm. No people.
+// VOICE 0 বৃষ্টির সন্ধ্যা। মোড়ের দোকানে বাতি জ্বলছে।  (wide)
+// VOICE 1 চুলায় কেটলি ফুটছে, ভেতরে দুধ আর চা পাতা।  (kettle close)
+// VOICE 2 উপর থেকে ধার নামে, আর গ্লাস ভরে ওঠে ফেনায়।  (pour, peak)
+// VOICE 3 এক কাপ চা, আর একটুখানি থেমে থাকা।  (glass, biscuits, end)
+const T=THREE,m=FX.model(T);
+const S=FX.stage3d(document.getElementById('gl'),{width:1080,height:1920,dpr:1.5,exposure:1.1,...FX.look.studio('night')});
+const L=FX.look(T,S);
+S.scene.fog=new T.Fog('#0b1022',20,48);S.key.position.set(-5,8,7);S.key.shadow.mapSize.set(2048,2048);
+Object.assign(S.key.shadow.camera,{left:-8,right:8,top:8,bottom:-6,far:30});S.key.shadow.camera.updateProjectionMatrix();
+const put=(o,x,y,z,p=S.scene)=>{o.position.set(x,y,z);o.traverse(c=>{if(c.isMesh){c.castShadow=true;c.receiveShadow=true}});p.add(o);return o};
+const mesh=(g,mat,x=0,y=0,z=0,p=S.scene)=>put(new T.Mesh(g,mat),x,y,z,p);
+const wood=L.mat('wood','#9a6a42'),woodDark=L.mat('wood','#5c3d28'),brass=L.mat('brushed','#d8a24e'),steel=L.mat('brushed','#c8ccd2'),
+ clay=L.mat('stone','#a2553a'),tin=L.mat('brushed','#6f8a8c',{roughness:.45}),dark=L.mat('rubber','#1c1a1a');
+// counter: planks on top and front, brass edge and nails
+for(let i=0;i<4;i++)mesh(new T.BoxGeometry(8.4,.16,.56),i%2?wood:woodDark,0,-.08,-.84+i*.57);
+for(let i=0;i<12;i++)mesh(new T.BoxGeometry(.66,2.4,.1),i%3?woodDark:wood,-3.85+i*.7,-1.36,1.12);
+mesh(new T.BoxGeometry(8.5,.07,.07),brass,0,-.17,1.19);
+S.scene.add(m.array(new T.SphereGeometry(.03,12,8),brass,24,(o,i)=>o.position.set(-3.85+(i>>1)*.7,i%2?-2.3:-.42,1.19)));
+// posts, beam, corrugated tin awning
+for(const x of [-4.1,4.1]){mesh(new T.CylinderGeometry(.13,.15,7.4,20),woodDark,x,1.1,-1.1);for(const y of [-.3,3.2])mesh(new T.TorusGeometry(.16,.035,10,32),steel,x,y,-1.1).rotation.x=Math.PI/2}
+mesh(new T.BoxGeometry(8.6,.2,.2),woodDark,0,4.55,-1.1);
+const roofG=new T.PlaneGeometry(9.4,3.4,188,1),rp=roofG.attributes.position;for(let i=0;i<rp.count;i++)rp.setZ(i,.07*Math.sin(rp.getX(i)*18));roofG.computeVertexNormals();
+const roofM=tin.clone();roofM.side=T.DoubleSide;const roof=mesh(roofG,roofM,0,4.95,-.2);roof.rotation.x=-Math.PI/2+.22;
+// back shelf with tins
+for(const y of [1.5,2.7]){mesh(new T.BoxGeometry(7.6,.1,.6),woodDark,0,y,-1.45);
+ for(let i=0;i<9;i++){const x=-3.4+i*.85,h=.45+FX.rand(i+y*7)*.35,c=['#b5413c','#3b6ea5','#c9a227','#4f7a52','#d9d3c4'][(i+Math.round(y))%5];
+  mesh(new T.CylinderGeometry(.24,.24,h,32),L.mat('paint',c),x,y+.05+h/2,-1.45);mesh(new T.CylinderGeometry(.25,.25,.07,32),steel,x,y+.09+h,-1.45);mesh(new T.TorusGeometry(.243,.012,8,40),brass,x,y+.05+h*.3,-1.45).rotation.x=Math.PI/2}}
+// wet ground
+const ground=mesh(new T.PlaneGeometry(60,60),L.mat('stone','#1b2130',{roughness:.32,metalness:.35}),0,-2.56,0);ground.rotation.x=-Math.PI/2;
+// TODO part 2: stove, flame, kettle, glass, biscuit jar, lantern
+// TODO part 3: rain, steam, pour, camera, captions, sound, seek, checks
+</script></body></html>
