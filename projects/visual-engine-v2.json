@@ -4,7 +4,7 @@
  "goal": "Push the current Three.js engine to its limit: automated Visual QA, procedural 3D modeling, advanced animation, so Claude can invent new visual solutions, not only copy references. No Babylon or other renderer.",
  "status": "active",
  "created": "2026-12-25T18:25:47.959Z",
- "updated": "2026-12-26T06:03:38.414Z",
+ "updated": "2026-12-26T06:04:34.882Z",
  "tasks": [
   {
    "id": 1,
@@ -55,6 +55,21 @@
    "id": 10,
    "title": "F1 docs, check, ask Sajib before ship",
    "status": "todo"
+  },
+  {
+   "id": 11,
+   "title": "G1 rich defaults: ready materials, textures, studio light helpers in engine (not templates)",
+   "status": "todo"
+  },
+  {
+   "id": 12,
+   "title": "G2 pre-render static detail check of page code (seconds, warning only)",
+   "status": "todo"
+  },
+  {
+   "id": 13,
+   "title": "G3 preview report lists all detail gaps per scene at once; max 2 fix rounds, then deliver with note",
+   "status": "todo"
   }
  ],
  "decisions": [
@@ -63,10 +78,11 @@
   "A3: block final render only if near_empty in >=6 of 12 frames (override: window.QA_OVERRIDE='reason'); dark/flat/blown/contrast/overlap stay warnings. WHY: baseline dark/flat hits are often intended dark themes or intros; no baseline page reaches 6 near_empty.",
   "A4: rubric 5c written only in skills/video/best-video.md (file wins). WHY: built-in body in skills.ts is near its 2400 cap. Fallback lacks 5c; export-skills --force would overwrite it.",
   "B1: no CSG (would need a new package or a fragile hand-written one; rule: no new dependency).",
-  "Sajib 12-26: headphone video is NOT to be remade now. Detail floor rule added to best-video 5a for every type (dev d025b05)."
+  "Sajib 12-26: headphone video is NOT to be remade now. Detail floor rule added to best-video 5a for every type (dev d025b05).",
+  "Sajib 12-26: before every NEW video ask him once for enough info (best-video 7), replaces 12-25 no-questions. Best quality by default from engine and agent. WHY: his order."
  ],
- "next": "Shipped 8aa76b9 (detail floor served, confirmed via list_toolbox). Wait for Sajib's judgement on D1 drafts (task 7); task 9 (audit points 2-4 from him), task 10. ad.html detail pass committed, unrendered; he said not to remake it now.",
- "last_sha": "d025b056bd9ac3d0eaa5767755d3b07e8f8ccdbb",
+ "next": "Intake rule committed dev cf72310 (check PASS); ask Sajib to ship. Then task G1 (rich defaults), G2, G3. Also waiting: his judgement on D1 drafts, audit points 2-4.",
+ "last_sha": "cf7231080eaae22a81c532165b86e1b8aac011ee",
  "log": [
   "12-26T03:34 auto: commit ad70765 to dev: visual_qa A3: a text finding needs two different moments (stacked text layers co",
   "12-26T03:37 auto: commit e41a457 to dev: visual_qa A3: block the full render when half the frames are near empty; written",
