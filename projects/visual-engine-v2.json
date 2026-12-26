@@ -4,7 +4,7 @@
  "goal": "Push the current Three.js engine to its limit: automated Visual QA, procedural 3D modeling, advanced animation, so Claude can invent new visual solutions, not only copy references. No Babylon or other renderer.",
  "status": "active",
  "created": "2026-12-25T18:25:47.959Z",
- "updated": "2026-12-26T03:59:44.961Z",
+ "updated": "2026-12-26T04:00:40.206Z",
  "tasks": [
   {
    "id": 1,
@@ -29,7 +29,7 @@
   {
    "id": 5,
    "title": "B1 procedural modeling helpers + browser test",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": 6,
@@ -61,10 +61,11 @@
   "Sajib 12-26 'gather all, make project, start work' = yes. Visual QA first, report-only before any blocking (thresholds need a measured baseline).",
   "Sajib 12-26: Kaggle, GPU and voice research are dropped (bad). Remove them from this project's backlog.",
   "A3: block final render only if near_empty in >=6 of 12 frames (override: window.QA_OVERRIDE='reason'); dark/flat/blown/contrast/overlap stay warnings. WHY: baseline dark/flat hits are often intended dark themes or intros; no baseline page reaches 6 near_empty.",
-  "A4: rubric 5c written only in skills/video/best-video.md (file wins). WHY: built-in body in skills.ts is near its 2400 cap. Fallback lacks 5c; export-skills --force would overwrite it."
+  "A4: rubric 5c written only in skills/video/best-video.md (file wins). WHY: built-in body in skills.ts is near its 2400 cap. Fallback lacks 5c; export-skills --force would overwrite it.",
+  "B1: no CSG (would need a new package or a fragile hand-written one; rule: no new dependency)."
  ],
- "next": "Task 5 (B1): lib/fx-model helpers (sweep, array/scatter, noise deform, bevel; CSG only without new package) + browser test. READ: scripts/fx-stage3d.js, visual_gate.py USES_3D. TRAP: seek purity, seeded random only. COMMIT: scripts/fx-model.js.",
- "last_sha": "18bebec8a57313a075f256c17075eb26ee5ebf90",
+ "next": "Task 6 (C1): scripts/fx-rig.js pure per t (timeline, path follow, two-bone IK: reuse fx-act.js, gear/linkage, secondary motion) + browser test like test_fx_model.py. TRAP: no state between frames. Task 10 must document FX.model in toolbox/skills.",
+ "last_sha": "f9fa9f4a4a28cd4613d8e6829d2bb976071037e1",
  "log": [
   "12-25T18:26 auto: commit 5bf681e to dev: visual_qa A1: pure frame checks (dark, blown, flat, near-empty) + unit test; not",
   "12-25T18:26 auto: run_command 13af8ad1: set -e",
@@ -93,5 +94,5 @@
   "12-26 Sajib: drop Kaggle GPU and voice-research; do not propose them again."
  ],
  "plan": "SOURCES: GPT report 12-26 (no new renderer; procedural modeling + advanced animation + auto visual QA). Audit report point 1 (gate runs only developer CHECKS; looks not judged). Audit points 2-4 NOT received yet. Open items of visual-capability-upgrade (T12 fresh-chat proof, Q5).\n\nRULES: dev only; no merge/ship without Sajib's yes; no paid/GPU/large model; no templates; seek(t) purity; audio engine untouched; old pages unchanged.\n\nORDER:\nA. Visual QA first (needed to measure the rest). scripts/visual_qa.py: runs on every preview without CHECKS: dark/blown/flat/near-empty frames, text contrast from pixels, text overlap. Report-only first; measure baseline on real pages; only then block clear faults in the final render, with a written override reason. Aesthetic review rubric by the agent (composition, lighting, colour, hierarchy); it is self-review, not independent proof.\nB. Procedural modeling (lib/fx-model): sweep along curve, array/scatter, noise deform, CSG (only if possible without a new package, else decide), bevelled parts.\nC. Animation (lib/fx-rig): timeline, path follow, IK, gear/linkage motion, secondary motion (pure per t).\nD. Proof: 5 briefs without reference (product ad, cinematic 3D, science, architecture, abstract motion) from a fresh chat; Sajib judges frames. Fix engine, not one video.\n\nLATER BACKLOG (WAITING.md, not started here): Kaggle GPU, upload/web testing, voice research, engine-final leftovers. Heart video: final job f1befbf96047421dad53f5809b5e230e still to check and deliver.",
- "report": "Tasks 1-4 done on dev. A4: 5c self-review rubric in skill file (check PASS; not tried on a real video; live for list_toolbox only after ship if it reads main: unsure). Gate not tested in a full render."
+ "report": "Tasks 1-5 done on dev. B1 FX.model browser test PASS in render image (job ef208ad3), frame viewed. Not yet documented for list_toolbox; not used in a real video. Gate still not tested in a full render."
 }
