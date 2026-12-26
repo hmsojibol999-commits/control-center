@@ -4,7 +4,7 @@
  "goal": "Push the current Three.js engine to its limit: automated Visual QA, procedural 3D modeling, advanced animation, so Claude can invent new visual solutions, not only copy references. No Babylon or other renderer.",
  "status": "active",
  "created": "2026-12-25T18:25:47.959Z",
- "updated": "2026-12-26T05:51:01.875Z",
+ "updated": "2026-12-26T05:51:22.818Z",
  "tasks": [
   {
    "id": 1,
@@ -65,7 +65,7 @@
   "B1: no CSG (would need a new package or a fragile hand-written one; rule: no new dependency).",
   "Sajib 12-26: headphone video is NOT to be remade now. Detail floor rule added to best-video 5a for every type (dev d025b05)."
  ],
- "next": "Ask Sajib to ship dev (d025b05) so the detail floor is served. Then wait for his judgement on D1 drafts; task 9 (audit points 2-4), task 10. videos/d1/ad.html detail pass is committed but never rendered.",
+ "next": "Shipped 8aa76b9 (detail floor served, confirmed via list_toolbox). Wait for Sajib's judgement on D1 drafts (task 7); task 9 (audit points 2-4 from him), task 10. ad.html detail pass committed, unrendered; he said not to remake it now.",
  "last_sha": "d025b056bd9ac3d0eaa5767755d3b07e8f8ccdbb",
  "log": [
   "12-26T03:09 Fixed baseline handler bug (0d94879); job 03cc4313 results invalid (nothing injected). Rerun: 0dee04509bc54d988cfc498ecde647c5",
@@ -118,5 +118,5 @@
   "12-26 D1 drafts delivered: ad, cinema, science, arch, abstract (silent, 30fps, videos/d1/*.html). Not judged by Sajib yet."
  ],
  "plan": "SOURCES: GPT report 12-26 (no new renderer; procedural modeling + advanced animation + auto visual QA). Audit report point 1 (gate runs only developer CHECKS; looks not judged). Audit points 2-4 NOT received yet. Open items of visual-capability-upgrade (T12 fresh-chat proof, Q5).\n\nRULES: dev only; no merge/ship without Sajib's yes; no paid/GPU/large model; no templates; seek(t) purity; audio engine untouched; old pages unchanged.\n\nORDER:\nA. Visual QA first (needed to measure the rest). scripts/visual_qa.py: runs on every preview without CHECKS: dark/blown/flat/near-empty frames, text contrast from pixels, text overlap. Report-only first; measure baseline on real pages; only then block clear faults in the final render, with a written override reason. Aesthetic review rubric by the agent (composition, lighting, colour, hierarchy); it is self-review, not independent proof.\nB. Procedural modeling (lib/fx-model): sweep along curve, array/scatter, noise deform, CSG (only if possible without a new package, else decide), bevelled parts.\nC. Animation (lib/fx-rig): timeline, path follow, IK, gear/linkage motion, secondary motion (pure per t).\nD. Proof: 5 briefs without reference (product ad, cinematic 3D, science, architecture, abstract motion) from a fresh chat; Sajib judges frames. Fix engine, not one video.\n\nLATER BACKLOG (WAITING.md, not started here): Kaggle GPU, upload/web testing, voice research, engine-final leftovers. Heart video: final job f1befbf96047421dad53f5809b5e230e still to check and deliver.",
- "report": "D1: 5 no-reference pages in videos/d1 (8e04717). skill:procedural-3d served in a fresh chat. Previews viewed: all 5 render, gates pass where declared (cinema, abstract have none). Arch first run failed (const top), fixed. Draft videos started, not yet viewed. Not verified: Sajib's judgement, motion in video, sound (silent)."
+ "report": "D1: 5 no-reference draft videos delivered (headphone judged 'sundor' but less realistic than Vela speaker; others not judged). Detail floor rule (best-video 5a, all types incl 2D, every scene) shipped 8aa76b9, check PASS, served. It is a written rule, no automatic check. Not verified: a fresh chat follows it; new ad.html never rendered."
 }
