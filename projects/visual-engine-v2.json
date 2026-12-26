@@ -4,7 +4,7 @@
  "goal": "Push the current Three.js engine to its limit: automated Visual QA, procedural 3D modeling, advanced animation, so Claude can invent new visual solutions, not only copy references. No Babylon or other renderer.",
  "status": "active",
  "created": "2026-12-25T18:25:47.959Z",
- "updated": "2026-12-26T12:16:03.288Z",
+ "updated": "2026-12-26T12:16:06.087Z",
  "tasks": [
   {
    "id": 1,
@@ -86,7 +86,6 @@
  "next": "Shipped 11ef10d (G1, G2, G3, 3 ideas). Left: task 7 Sajib's judgement on D1 drafts, task 9 audit points 2-4 from him, task 10 docs. Backlog: detail check part count misses loop-built parts (false warning on examples/look-test.html).",
  "last_sha": "35f489c7213c26eb7fa361383184ec5a2e3290dd",
  "log": [
-  "12-26T04:54 auto: ship dev -> main 090f2e4",
   "12-26T04:59 auto: commit 4d41262 to dev: D1: five no-reference brief pages (first pass, preview only)",
   "12-26T04:59 auto: render_html job 594f00fc57d946319fe97839d8ac943a (preview)",
   "12-26T04:59 auto: render_html job 9b4dcce94ca145548cf1174b835a1c64 (preview)",
@@ -125,7 +124,8 @@
   "12-26T11:25 auto: render_html job 86a411c573c042318711a14ff98c0ec5 (preview)",
   "12-26T11:39 auto: commit 35f489c to dev: tea stall: captions inside safe area, pour framing, flame and lantern look, sfx ",
   "12-26T11:39 auto: render_html job 900b8c1403a641fe93d9760788e9bcc6 (preview)",
-  "12-26T12:16 auto: commit 9cc7990 to dev: tea stall: kettle headroom while pouring, lower flame when kettle is away\n\nCo-Au"
+  "12-26T12:16 auto: commit 9cc7990 to dev: tea stall: kettle headroom while pouring, lower flame when kettle is away\n\nCo-Au",
+  "12-26T12:16 auto: render_html job 996235db742949948cb935a2ff54b5b0"
  ],
  "notes": [
   "12-26 Sajib: gather all remaining work and reports into one project and start.",
