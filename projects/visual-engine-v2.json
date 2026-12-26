@@ -4,7 +4,7 @@
  "goal": "Push the current Three.js engine to its limit: automated Visual QA, procedural 3D modeling, advanced animation, so Claude can invent new visual solutions, not only copy references. No Babylon or other renderer.",
  "status": "active",
  "created": "2026-12-25T18:25:47.959Z",
- "updated": "2026-12-26T11:17:32.553Z",
+ "updated": "2026-12-26T11:17:37.251Z",
  "tasks": [
   {
    "id": 1,
@@ -59,17 +59,17 @@
   {
    "id": 11,
    "title": "G1 rich defaults: ready materials, textures, studio light helpers in engine (not templates)",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 12,
    "title": "G2 pre-render static detail check of page code (seconds, warning only)",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 13,
    "title": "G3 preview report lists all detail gaps per scene at once; max 2 fix rounds, then deliver with note",
-   "status": "doing"
+   "status": "done"
   }
  ],
  "decisions": [
@@ -83,7 +83,7 @@
   "Sajib 12-26: work must survive a limit: commit skeleton then small parts (AGENT_CARD), video page one commit per scene (make-video 5). Dev d67ebdf.",
   "Sajib 12-26 12:35: do all remaining (G1, G2, G3, 3-ideas in intake), then ship when check passes. No further ship question needed."
  ],
- "next": "FX.look frames verified (preview 1642b30064f64552802784eaa987754c). Check preview 6aa261eabbb846afad34eb8e9d058d92: report must show 'plainest moments' and 'detail check/DETAIL GAPS' lines; then ship (approved 12-26), mark tasks 11,12,13 done.",
+ "next": "Shipped 11ef10d (G1, G2, G3, 3 ideas). Left: task 7 Sajib's judgement on D1 drafts, task 9 audit points 2-4 from him, task 10 docs. Backlog: detail check part count misses loop-built parts (false warning on examples/look-test.html).",
  "last_sha": "769afb4fc6c7b2de0ca6e1c666184cb67334b47b",
  "log": [
   "12-26T04:34 auto: commit 77383f8 to dev: C1: rig.path uses centripetal Catmull-Rom (uniform one backtracked on uneven poi",
@@ -136,5 +136,5 @@
   "12-26 D1 drafts delivered: ad, cinema, science, arch, abstract (silent, 30fps, videos/d1/*.html). Not judged by Sajib yet."
  ],
  "plan": "SOURCES: GPT report 12-26 (no new renderer; procedural modeling + advanced animation + auto visual QA). Audit report point 1 (gate runs only developer CHECKS; looks not judged). Audit points 2-4 NOT received yet. Open items of visual-capability-upgrade (T12 fresh-chat proof, Q5).\n\nRULES: dev only; no merge/ship without Sajib's yes; no paid/GPU/large model; no templates; seek(t) purity; audio engine untouched; old pages unchanged.\n\nORDER:\nA. Visual QA first (needed to measure the rest). scripts/visual_qa.py: runs on every preview without CHECKS: dark/blown/flat/near-empty frames, text contrast from pixels, text overlap. Report-only first; measure baseline on real pages; only then block clear faults in the final render, with a written override reason. Aesthetic review rubric by the agent (composition, lighting, colour, hierarchy); it is self-review, not independent proof.\nB. Procedural modeling (lib/fx-model): sweep along curve, array/scatter, noise deform, CSG (only if possible without a new package, else decide), bevelled parts.\nC. Animation (lib/fx-rig): timeline, path follow, IK, gear/linkage motion, secondary motion (pure per t).\nD. Proof: 5 briefs without reference (product ad, cinematic 3D, science, architecture, abstract motion) from a fresh chat; Sajib judges frames. Fix engine, not one video.\n\nLATER BACKLOG (WAITING.md, not started here): Kaggle GPU, upload/web testing, voice research, engine-final leftovers. Heart video: final job f1befbf96047421dad53f5809b5e230e still to check and deliver.",
- "report": "G1 FX.look, G2 detail_check, G3 preview lines, 3-ideas intake: coded and committed on dev, tests PASS. Not verified: FX.look frames in browser, new report lines in a real preview. Not shipped."
+ "report": "G1-G3 + 3-ideas shipped 11ef10d. Verified: tests PASS, FX.look frames and both new preview lines in a dev preview. Not verified: deploy finished, a fresh chat follows the new rules, a real video made with FX.look. Known: part count gives a false warning when parts come from loops."
 }
