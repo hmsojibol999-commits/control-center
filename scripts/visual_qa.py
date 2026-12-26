@@ -80,6 +80,35 @@ def text_lines(moments):
     return [f"visual qa (warning): {k} at {ts[0]:.1f}-{ts[-1]:.1f}s" for k, ts in seen[:6]]
 
 
+def blocking(frames):
+    """-> message when at least half of the frames are near empty (a broken or blank picture), else None.
+    Only this blocks: dark/flat/blown/text findings are often intended and stay warnings."""
+    empty = [t for t, rgb in frames if "near_empty" in findings(rgb)]
+    if not frames or len(empty) * 2 < len(frames):
+        return None
+    return (f"VISUAL QA FAIL: {len(empty)} of {len(frames)} frames are near empty (at "
+            + ", ".join(f"{t:.1f}s" for t in empty[:6]) + "); if intended, set window.QA_OVERRIDE='reason'")
+
+
+def gate(page, seek, shot, times):
+    """Full render step -> (stop, line). A written window.QA_OVERRIDE lets it pass. A scan error never stops a render."""
+    try:
+        from PIL import Image
+        frames = []
+        for t in times:
+            seek(t)
+            frames.append((t, np.asarray(Image.open(io.BytesIO(shot(t))).convert("RGB"))))
+        message = blocking(frames)
+        if not message:
+            return False, "visual qa gate: passed (only near-empty video is blocked; looks are not judged)"
+        reason = str(page.evaluate("() => typeof window.QA_OVERRIDE === 'string' ? window.QA_OVERRIDE : ''")).strip()
+        if reason:
+            return False, f"visual qa gate: overridden ({reason[:200]}) | {message}"
+        return True, message
+    except Exception as error:
+        return False, f"visual qa gate: skipped ({str(error)[:120]})"
+
+
 def scan(page, seek, shot, times, dom_js):
     """Preview step: seek, take a css-scale screenshot (bytes) and the DOM text boxes. Never raises."""
     try:
@@ -91,7 +120,8 @@ def scan(page, seek, shot, times, dom_js):
             rgb = np.asarray(Image.open(io.BytesIO(shot(t))).convert("RGB"))
             frames.append((t, rgb))
             moments.append((t, rgb, boxes))
-        return report(frames) + text_lines(moments)
+        stop = blocking(frames)
+        return ([stop] if stop else []) + report(frames) + text_lines(moments)
     except Exception as error:
         return [f"visual qa: skipped ({str(error)[:120]})"]
 

@@ -36,4 +36,8 @@ faint = boxed(120, 135)
 assert "low text contrast" in q.text_lines([(1.0, faint, [one]), (2.0, faint, [one])])[0]
 assert "no repeated" in q.text_lines([(1.0, faint, [one])])[0]
 assert "no repeated" in q.text_lines([(1.0, faint, [one, {**one, "id": 99}])])[0]  # stacked layers, one moment
+empty, full = solid(128), boxed(20, 230)
+assert q.blocking([(i, empty if i < 6 else full) for i in range(12)]).startswith("VISUAL QA FAIL: 6 of 12")
+assert q.blocking([(i, empty if i < 5 else full) for i in range(12)]) is None
+assert q.blocking([]) is None
 print("visual_qa PASS")

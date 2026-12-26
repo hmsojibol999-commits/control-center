@@ -1014,6 +1014,14 @@ def main():
         if fails and not preview:
             sys.exit(visual)
 
+        if not preview:  # the preview reports the same fault in its visual qa lines
+            import visual_qa
+            stop, qa_line = visual_qa.gate(page, lambda at: page.evaluate("t => seek(t)", min(at, duration - 0.001)), frame,
+                                           [total * (i + 0.5) / 12 for i in range(12)])
+            print(qa_line, flush=True)
+            if stop:
+                sys.exit(qa_line)
+
         if preview:
             times = preview_times(spec, timings, duration, total)
             if moments and not spec.get("preview_times"):  # action moments first, then the usual spread
