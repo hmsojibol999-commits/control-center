@@ -121,9 +121,22 @@ def scan(page, seek, shot, times, dom_js):
             frames.append((t, rgb))
             moments.append((t, rgb, boxes))
         stop = blocking(frames)
-        return ([stop] if stop else []) + report(frames) + text_lines(moments)
+        return ([stop] if stop else []) + report(frames) + [plainest(frames)] + text_lines(moments)
     except Exception as error:
         return [f"visual qa: skipped ({str(error)[:120]})"]
+
+
+def edge_share(rgb):
+    """Share of pixels with a clear brightness step to a neighbour: a rough sign of visible detail."""
+    y = np.asarray(rgb, dtype=np.float64)[..., :3].mean(axis=2)
+    step = np.maximum(np.abs(np.diff(y, axis=0))[:, :-1], np.abs(np.diff(y, axis=1))[:-1, :])
+    return float((step > 8).mean())
+
+
+def plainest(frames, count=3):
+    """A ranking, not a verdict (no measured threshold): the frames to open and enrich first."""
+    ranked = sorted((edge_share(rgb), t) for t, rgb in frames)[:count]
+    return "plainest moments (look at these first): " + ", ".join(f"{t:.1f}s ({share * 100:.1f}% edges)" for share, t in ranked)
 
 
 def report(frames):

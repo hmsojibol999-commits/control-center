@@ -1047,6 +1047,11 @@ def main():
                                              [total * (i + 0.5) / 12 for i in range(12)], layout_scan.DOM_JS)
             except Exception as error:
                 scan_lines.append(f"visual qa: skipped ({str(error)[:120]})")
+            try:
+                import detail_check  # all code-level detail gaps at once; warning only
+                scan_lines.append(detail_check.line(html))
+            except Exception as error:
+                scan_lines.append(f"detail check: skipped ({str(error)[:120]})")
             if motion_at is None:
                 motion_at = max(0.0, peak_at - 0.4) if peak_at is not None else (max(0.0, timings[1]["start"] - 0.4) if len(timings) > 1 else 0.0)
             for n in range(8):
