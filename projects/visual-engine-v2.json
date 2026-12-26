@@ -4,7 +4,7 @@
  "goal": "Push the current Three.js engine to its limit: automated Visual QA, procedural 3D modeling, advanced animation, so Claude can invent new visual solutions, not only copy references. No Babylon or other renderer.",
  "status": "active",
  "created": "2026-12-25T18:25:47.959Z",
- "updated": "2026-12-26T04:52:19.833Z",
+ "updated": "2026-12-26T04:52:24.214Z",
  "tasks": [
   {
    "id": 1,
@@ -91,7 +91,8 @@
   "12-26T04:40 auto: commit 5457440 to dev: skills: procedural-3d (FX.model, FX.rig), pointed to from best-video 5b",
   "12-26T04:49 auto: render_html job 4148a416890444a0ad4677fb2ffd3413",
   "12-26T04:51 auto: commit 54ea87d to dev: visual_qa gate also in render_stages (the sharded path real renders take); GL ar",
-  "12-26T04:52 auto: render_html job 5e90f94bde734769a6c73d1b956873de"
+  "12-26T04:52 auto: render_html job 5e90f94bde734769a6c73d1b956873de",
+  "12-26T04:52 auto: render_html job 9ad588da10b0454c9ee26cbea12bedd4"
  ],
  "notes": [
   "12-26 Sajib: gather all remaining work and reports into one project and start.",
