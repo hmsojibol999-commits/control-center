@@ -2,7 +2,7 @@
 #cap{position:absolute;left:200px;right:200px;bottom:70px;text-align:center;font-size:46px;font-weight:700;line-height:1.5;color:#fff;text-shadow:0 3px 12px #000,0 0 4px #000}</style></head><body>
 <canvas id="gl"></canvas><div id="fx"></div><div id="cap"></div>
 <script src="lib/three.js"></script><script src="lib/fx-stage3d.js"></script><script src="lib/fx-look.js"></script><script src="lib/fx-model.js"></script><script>
-const T=THREE,m=FX.model(T),S=FX.stage3d(document.getElementById('gl'),{width:1920,height:1080,dpr:1,background:'#223',exposure:1.1,...FX.look.studio('day')}),L=FX.look(T,S);
+const T=THREE,m=FX.model(T),S=FX.stage3d(document.getElementById('gl'),{width:1920,height:1080,dpr:1,background:'#223',exposure:1.1,...FX.look.studio('day')}),L0=FX.look(T,S),MC={},L={mat:(n,c)=>MC[n+c]||(MC[n+c]=L0.mat(n,c))};
 S.scene.fog=new T.Fog('#223',30,90);
 const hemi=new T.HemisphereLight('#bcd0ff','#2a2418',.6);S.scene.add(hemi);
 S.key.shadow.mapSize.set(2048,2048);Object.assign(S.key.shadow.camera,{left:-20,right:20,top:20,bottom:-20,far:70});S.key.shadow.camera.updateProjectionMatrix();
