@@ -4,7 +4,7 @@
  "goal": "Push the current Three.js engine to its limit: automated Visual QA, procedural 3D modeling, advanced animation, so Claude can invent new visual solutions, not only copy references. No Babylon or other renderer.",
  "status": "active",
  "created": "2026-12-25T18:25:47.959Z",
- "updated": "2026-12-26T15:24:06.998Z",
+ "updated": "2026-12-26T15:24:09.724Z",
  "tasks": [
   {
    "id": 1,
@@ -86,7 +86,6 @@
  "next": "Shipped 11ef10d (G1, G2, G3, 3 ideas). Left: task 7 Sajib's judgement on D1 drafts, task 9 audit points 2-4 from him, task 10 docs. Backlog: detail check part count misses loop-built parts (false warning on examples/look-test.html).",
  "last_sha": "ad96ea80392260feeede0eb14ee57b416e848966",
  "log": [
-  "12-26T05:14 auto: commit 8e04717 to dev: D1: fix arch crash (const top), ad framing, lighthouse beam/light, abstract came",
   "12-26T05:14 auto: render_html job d67ecaee8d1946a8a56510af5625b8f6 (preview)",
   "12-26T05:14 auto: render_html job 99a6991dbce646c9b0f945446511ccde (preview)",
   "12-26T05:14 auto: render_html job 616c89e4c0b74664a02a05e3490754bb (preview)",
@@ -125,7 +124,8 @@
   "12-26T14:50 auto: render_html job 9e77dbf64ba64421b8ae69e17b52112e (preview)",
   "12-26T15:11 auto: commit 0eb02bf to dev: owl creek: fix horse overlap, watch framing, night capture, water glare, shore, ",
   "12-26T15:11 auto: render_html job 5d5bd0de3986418589cff47ce4b6a454 (preview)",
-  "12-26T15:24 auto: commit 2271b91 to dev: owl creek: clear trees from bank shot, thicker bullets"
+  "12-26T15:24 auto: commit 2271b91 to dev: owl creek: clear trees from bank shot, thicker bullets",
+  "12-26T15:24 auto: render_html job 23944068cda547dca7af17ce630c844b"
  ],
  "notes": [
   "12-26 Sajib: gather all remaining work and reports into one project and start.",
