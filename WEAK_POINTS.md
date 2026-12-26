@@ -38,3 +38,4 @@ Rule for agents: when you notice your OWN weakness during work (you guessed, for
 - 2026-12-26: added a python test to npm test without first reading ci.yml (its python job already ran it); reverted. Read the CI file before changing test lists.
 - 2026-12-26: put the visual QA gate only in render_html.py and told Sajib final renders would stop; real renders go through render_stages.py (fixed in 54ea87d before ship). Next time: trace the production render path and prove a new gate with a real render before claiming it.
 - 2026-12-26: named a top-level `const top` in a page script (clashes with window.top; D1 arch render failed). Next time: avoid window names (top, name, status) for page globals.
+- 2026-12-26: first D1 pass used plain smooth shapes and default light, far below the Vela ad; Sajib had to ask. Next time: meet the detail floor (best-video 5a) before the first preview.
