@@ -1,0 +1,34 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;overflow:hidden;background:#0c1222}canvas{display:block}</style></head><body><canvas id="gl"></canvas>
+<script src="lib/three.js"></script><script src="lib/fx-stage3d.js"></script><script src="lib/fx-model.js"></script>
+<script>
+// D1 brief 3: science, DNA unzips and new partner bases arrive. Schematic, not to molecular scale. No reference.
+window.DURATION=7;const T=THREE,m=FX.model(T);
+const S=FX.stage3d(document.getElementById('gl'),{width:1080,height:1920,background:'#0c1222',exposure:1.1,key:2.4,ambient:'#2b3450'});
+const clamp=v=>Math.max(0,Math.min(1,v)),sm=v=>{v=clamp(v);return v*v*(3-2*v)};
+const N=26,H=8.4,R=1;
+const bone=S.mat('satin','#9fb4d8',{roughness:.35,metalness:.3}),fresh=S.mat('gloss','#ffd166');
+const col=['#ef476f','#06d6a0','#118ab2','#f4a261'].map(c=>S.mat('gloss',c)),pair=[1,0,3,2];
+const rod=new T.CylinderGeometry(.085,.085,1,16);rod.rotateZ(Math.PI/2);
+const root=new T.Group();S.scene.add(root);
+const strands=[0,1].map(()=>{const o=new T.Mesh(new T.BufferGeometry(),bone);o.castShadow=true;o.frustumCulled=false;root.add(o);return o});
+const news=[0,1].map(()=>{const o=new T.Mesh(new T.BufferGeometry(),fresh);o.frustumCulled=false;root.add(o);return o});
+const bases=[];for(let i=0;i<N;i++){const k=Math.floor(FX.rand(i+3)*4);for(const s of [0,1]){const old=new T.Mesh(rod,col[s?pair[k]:k]),nw=new T.Mesh(rod,col[s?k:pair[k]]),dot=new T.Mesh(new T.SphereGeometry(.17,20,14),bone),nd=new T.Mesh(new T.SphereGeometry(.14,16,12),fresh);root.add(old,nw,dot,nd);bases.push({i,s,old,nw,dot,nd})}}
+const yOf=i=>H/2-i*H/(N-1);
+const fork=t=>H/2+1.2-(H+.2)*sm((t-1.2)/5.2)*.72;
+const sep=(y,f)=>1.35*sm((y-f)/2.2);
+const at=(y,s,t,f)=>{const a=y*1.35+t*.55+s*Math.PI,q=sep(y,f);return new T.Vector3(Math.cos(a)*R*(1-.45*q/1.35)+(s?q:-q),y,Math.sin(a)*R*(1-.45*q/1.35))};
+window.seek=t=>{const f=fork(t);
+ strands.forEach((o,s)=>{const pts=[];for(let j=0;j<=44;j++){const y=-H/2+j*H/44;pts.push(at(y,s,t,f).toArray())}o.geometry.dispose();o.geometry=m.sweep(pts,{radius:.13,segments:176,radial:12})});
+ const made=[[],[]];
+ for(const b of bases){const y=yOf(b.i),p=at(y,b.s,t,f),o=at(y,1-b.s,t,f),q=sep(y,f)/1.35;
+  const dirPair=o.clone().sub(p).normalize(),a=y*1.35+t*.55+b.s*Math.PI,own=new T.Vector3(-Math.cos(a),0,-Math.sin(a));
+  const dir=dirPair.lerp(own,sm(q*1.6)).normalize(),len=(p.distanceTo(o)/2)*(1-q)+.55*q;
+  b.dot.position.copy(p);b.old.position.copy(p).addScaledVector(dir,len/2);b.old.scale.x=len;b.old.quaternion.setFromUnitVectors(new T.Vector3(1,0,0),dir);
+  const born=sm((y-f-1.1)/1.1),tip=p.clone().addScaledVector(dir,len),end=tip.clone().addScaledVector(dir,.55);
+  const off=new T.Vector3((b.s?-1:1)*1.6*(1-born),.6*(1-born),1.8*(1-born));
+  b.nw.visible=b.nd.visible=born>0;b.nw.position.copy(tip).addScaledVector(dir,.28).add(off);b.nw.scale.x=.55;b.nw.quaternion.copy(b.old.quaternion);b.nd.position.copy(end).add(off);
+  if(born>=.999)made[b.s].push(end.toArray())}
+ news.forEach((o,s)=>{o.geometry.dispose();o.visible=made[s].length>2;o.geometry=o.visible?m.sweep(made[s],{radius:.09,segments:made[s].length*6,radial:10}):new T.BufferGeometry()});
+ S.cam([{t:0,pos:[0,0,19],look:[0,0,0],fov:30},{t:2,pos:[0,1.6,15],look:[0,1.4,0],fov:30},{t:4.5,pos:[3,1,17],look:[0,.6,0],fov:30},{t:7,pos:[0,0,21],look:[0,0,0],fov:30}],t);S.render()};
+window.CHECKS=[{name:'strands stay joined below the fork',at:[0,3,6],test:()=>sep(-H/2,fork(3))<.01?true:'bottom already open'}];
+</script></body></html>

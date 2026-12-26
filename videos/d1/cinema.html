@@ -1,0 +1,33 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;overflow:hidden;background:#0a1026}canvas{display:block}</style></head><body><canvas id="gl"></canvas>
+<script src="lib/three.js"></script><script src="lib/fx-stage3d.js"></script><script src="lib/fx-model.js"></script>
+<script>
+// D1 brief 2: cinematic night, a lighthouse on a rock in a moving sea. No reference.
+window.DURATION=7;const T=THREE,m=FX.model(T);
+const S=FX.stage3d(document.getElementById('gl'),{width:1080,height:1920,background:'#0a1026',exposure:1.15,key:1.5,keyColor:'#9db8ff',ambient:'#1a2444',softboxes:[{pos:[-7,5,-4],size:[4,8],color:'#6f8fe0',power:2.5},{pos:[0,9,0],size:[8,8],color:'#8fa6e8',power:.8}]});
+S.scene.fog=new T.Fog('#0a1026',22,60);S.key.position.set(-6,7,-3);
+const hemi=new T.HemisphereLight('#7f97d8','#0a0d18',.6);S.scene.add(hemi);
+const warm=new T.DirectionalLight('#ffd2a6',1.1);warm.position.set(8,5,10);S.scene.add(warm);
+const seaGeo=new T.PlaneGeometry(90,90,180,180);seaGeo.rotateX(-Math.PI/2);
+const sea=new T.Mesh(seaGeo,S.mat('satin','#14305a',{roughness:.3,metalness:.45}));sea.receiveShadow=true;S.scene.add(sea);
+const rockMat=S.mat('matte','#3a3f52',{flatShading:true});
+const base=new T.IcosahedronGeometry(1,4);
+[[0,.1,0,2.3,1.1,2,3],[1.7,-.1,.8,1.1,.8,1,5],[-1.8,-.2,.3,1.3,.7,1.1,8],[.3,-.25,1.9,.8,.6,.8,11],[-5,-.3,-6,1.4,.9,1.2,13]].forEach(([x,y,z,a,b,c,seed])=>{const r=new T.Mesh(m.deform(base,{amp:.28,freq:2.2,seed}),rockMat);r.position.set(x,y,z);r.scale.set(a,b,c);S.add(r)});
+const white=S.mat('matte','#e8e4da'),red=S.mat('matte','#b5413c'),dark=S.mat('satin','#2a2f3a');
+const cyl=(r1,r2,h,mat,y,n=48)=>{const o=new T.Mesh(new T.CylinderGeometry(r1,r2,h,n),mat);o.position.y=y;S.add(o);return o};
+for(let i=0;i<5;i++){const h=.82,y=1.1+i*h+h/2,r=k=>.82-.075*k;cyl(r(i+1),r(i),h,i%2?red:white,y)}
+cyl(.66,.66,.14,dark,5.27);cyl(.34,.34,.62,new T.MeshBasicMaterial({color:'#ffdd8a'}),5.65);cyl(.02,.5,.45,red,6.18);
+m.array(new T.BoxGeometry(.04,.3,.04),dark,18,(o,i)=>{const a=i/18*Math.PI*2;o.position.set(Math.cos(a)*.62,5.49,Math.sin(a)*.62)});
+const posts=m.array(new T.BoxGeometry(.04,.3,.04),dark,18,(o,i)=>{const a=i/18*Math.PI*2;o.position.set(Math.cos(a)*.62,5.49,Math.sin(a)*.62)});S.scene.add(posts);
+const door=new T.Mesh(new T.BoxGeometry(.26,.44,.06),new T.MeshBasicMaterial({color:'#ffc66b'}));door.position.set(0,1.45,.8);S.scene.add(door);
+const beam=new T.Group();beam.position.y=5.65;S.scene.add(beam);
+for(const s of [1,-1])for(const [w,o] of [[1.5,.1],[.9,.13],[.45,.18]]){const g=new T.ConeGeometry(w,15,48,24,true);g.translate(0,-7.5,0);const q=g.attributes.position,shade=[];for(let i=0;i<q.count;i++){const k=Math.pow(Math.max(0,1+q.getY(i)/15),1.6);shade.push(k,k,k)}g.setAttribute('color',new T.Float32BufferAttribute(shade,3));g.rotateZ(s*Math.PI/2);beam.add(new T.Mesh(g,new T.MeshBasicMaterial({color:'#ffe7a8',vertexColors:true,transparent:true,opacity:o,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide,fog:false})))}
+const lamp=new T.PointLight('#ffc66b',18,14);lamp.position.set(0,5.7,0);S.scene.add(lamp);
+const moon=new T.Mesh(new T.SphereGeometry(1.3,48,32),new T.MeshBasicMaterial({color:'#eef2ff',fog:false}));moon.position.set(-9,17,-40);S.scene.add(moon);
+for(const [r,o] of [[1.7,.1],[2.3,.05],[3.2,.025]]){const h=new T.Mesh(new T.SphereGeometry(r,48,32),new T.MeshBasicMaterial({color:'#9fb4ff',transparent:true,opacity:o,blending:T.AdditiveBlending,depthWrite:false,fog:false}));h.position.copy(moon.position);S.scene.add(h)}
+const stars=m.array(new T.SphereGeometry(.07,6,4),new T.MeshBasicMaterial({color:'#cdd8ff',fog:false}),260,(o,i)=>{o.position.set((FX.rand(i+1)-.5)*70,6+FX.rand(i+400)*34,-45);o.scale.setScalar(.4+FX.rand(i+900))});S.scene.add(stars);
+const p=seaGeo.attributes.position;
+window.seek=t=>{for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i);p.setY(i,.17*Math.sin(x*.9+t*1.7+z*.3)+.11*Math.sin(z*1.7-t*2.1)+.05*Math.sin((x+z)*3.1+t*3))}p.needsUpdate=true;seaGeo.computeVertexNormals();
+ beam.rotation.y=-1.2+t*.85;
+ S.cam([{t:0,pos:[9,1.3,20],look:[0,4,0],fov:36},{t:3.5,pos:[3,2.6,17],look:[0,4,0],fov:36},{t:7,pos:[-4,5,15],look:[0,4.4,0],fov:36}],t);S.render()};
+window.CHECKS=[];
+</script></body></html>
