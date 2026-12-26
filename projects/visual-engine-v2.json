@@ -4,7 +4,7 @@
  "goal": "Push the current Three.js engine to its limit: automated Visual QA, procedural 3D modeling, advanced animation, so Claude can invent new visual solutions, not only copy references. No Babylon or other renderer.",
  "status": "active",
  "created": "2026-12-25T18:25:47.959Z",
- "updated": "2026-12-26T18:14:29.351Z",
+ "updated": "2026-12-26T18:31:48.822Z",
  "tasks": [
   {
    "id": 1,
@@ -86,7 +86,6 @@
  "next": "Shipped 11ef10d (G1, G2, G3, 3 ideas). Left: task 7 Sajib's judgement on D1 drafts, task 9 audit points 2-4 from him, task 10 docs. Backlog: detail check part count misses loop-built parts (false warning on examples/look-test.html).",
  "last_sha": "5154596b6520789cf5c86c0175cac515913e0391",
  "log": [
-  "12-26T11:07 auto: render_html job 6aa261eabbb846afad34eb8e9d058d92 (preview)",
   "12-26T11:17 auto: ship dev -> main 11ef10d",
   "12-26T11:25 auto: commit 67660ba to dev: tea stall video, part 1: skeleton and set\n\nCo-Authored-By: Claude Sonnet 5.6 <no",
   "12-26T11:25 auto: commit 5bb977e to dev: tea stall video, part 2: stove, kettle, glass, jar, lantern\n\nCo-Authored-By: Cla",
@@ -125,7 +124,8 @@
   "12-26T18:03 auto: commit d7087e4 to test-circle: test: CircleCI 30-job concurrency smoke test (throwaway branch)",
   "12-26T18:10 auto: commit 1c89b0e to test-circle: test: add CircleCI deploy key (approved by Sajib), rerun 30-job smoke test\n\nCo-A",
   "12-26T18:12 auto: run_command c28b4e59: python3 -c \"",
-  "12-26T18:14 auto: commit 2ad3197 to test-circle: test: render one video on GitHub 16 + CircleCI 30 jobs (throwaway branch)\n\nCo-Au"
+  "12-26T18:14 auto: commit 2ad3197 to test-circle: test: render one video on GitHub 16 + CircleCI 30 jobs (throwaway branch)\n\nCo-Au",
+  "12-26T18:31 auto: run_command 050ad6c3: cat > /tmp/r.py <<'PY'"
  ],
  "notes": [
   "12-26 Sajib: gather all remaining work and reports into one project and start.",
