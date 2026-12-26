@@ -4,7 +4,7 @@
  "goal": "Push the current Three.js engine to its limit: automated Visual QA, procedural 3D modeling, advanced animation, so Claude can invent new visual solutions, not only copy references. No Babylon or other renderer.",
  "status": "active",
  "created": "2026-12-25T18:25:47.959Z",
- "updated": "2026-12-26T17:21:30.808Z",
+ "updated": "2026-12-26T17:23:22.980Z",
  "tasks": [
   {
    "id": 1,
@@ -86,7 +86,6 @@
  "next": "Shipped 11ef10d (G1, G2, G3, 3 ideas). Left: task 7 Sajib's judgement on D1 drafts, task 9 audit points 2-4 from him, task 10 docs. Backlog: detail check part count misses loop-built parts (false warning on examples/look-test.html).",
  "last_sha": "abfe70143e787f69b0f95eab32d6df3e7d8aa256",
  "log": [
-  "12-26T05:51 auto: ship dev -> main 8aa76b9",
   "12-26T06:03 auto: commit cf72310 to dev: Video intake: ask Sajib once before any new video, remember answers (replaces 12",
   "12-26T06:27 auto: commit dd59921 to dev: Limit safety: save code and video pages in small parts so a new session can cont",
   "12-26T06:28 auto: commit d67ebdf to dev: AGENT_CARD: keep the small-parts rule within the size budget\n\nCo-Authored-By: Cl",
@@ -125,7 +124,8 @@
   "12-26T17:19 auto: render_html job ced0fbeb47534ded88c5bf137dc12c09",
   "12-26T17:20 auto: run_command e7b4f6a7: R=https://api.github.com/repos/hmsojibol999-commits/control-center; A=\"Authorization: Bearer ${GH_TO",
   "12-26T17:21 auto: run_command fa29b409: curl -sL -H \"Authorization: Bearer ${GH_TOKEN:-$GITHUB_TOKEN}\" https://api.github.com/repos/hmsojibo",
-  "12-26T17:21 auto: render_html job 9656e2c15e9443669432e129ca4a2fee"
+  "12-26T17:21 auto: render_html job 9656e2c15e9443669432e129ca4a2fee",
+  "12-26T17:23 auto: run_command 1c8a7271: sleep 20; curl -s -H \"Authorization: Bearer ${GH_TOKEN:-$GITHUB_TOKEN}\" \"https://api.github.com/repo"
  ],
  "notes": [
   "12-26 Sajib: gather all remaining work and reports into one project and start.",
