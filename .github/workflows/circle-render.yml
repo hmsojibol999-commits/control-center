@@ -1,0 +1,89 @@
+name: Circle render test
+on:
+  push:
+    branches: [test-circle]
+    paths: ['.circle-test.json']
+env:
+  PREBUILT: 'true'
+jobs:
+  prep:
+    name: Prep
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions: {contents: write, packages: read}
+    container: {image: 'ghcr.io/hmsojibol999-commits/docuvideo-render:dev', credentials: {username: '${{ github.actor }}', password: '${{ github.token }}'}}
+    outputs:
+      shards: ${{ steps.n.outputs.shards }}
+      total: ${{ steps.n.outputs.total }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      - id: n
+        run: |
+          python -c "import json;c=json.load(open('.circle-test.json'));print('shards='+json.dumps(list(range(c['gh']))));print('total=%d'%(c['gh']+c['cc']))" >> "$GITHUB_OUTPUT"
+      - run: python scripts/circle_test.py prep
+      - uses: actions/upload-artifact@v7
+        with:
+          name: timeline
+          path: |
+            out/timeline.json
+            out/page.html
+            out/assets
+            out/parts
+            out/payload.b64
+          retention-days: 1
+  frames:
+    name: Frames ${{ matrix.shard }}
+    needs: prep
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions: {contents: read, packages: read}
+    container: {image: 'ghcr.io/hmsojibol999-commits/docuvideo-render:dev', credentials: {username: '${{ github.actor }}', password: '${{ github.token }}'}}
+    strategy:
+      matrix:
+        shard: ${{ fromJSON(needs.prep.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with: {name: timeline, path: out}
+      - run: HTML_PAYLOAD=$(cat out/payload.b64) python scripts/render_stages.py frames ${{ matrix.shard }} ${{ needs.prep.outputs.total }}
+      - uses: actions/upload-artifact@v7
+        with: {name: 'chunks-${{ matrix.shard }}', path: out/chunks, retention-days: 1}
+  circle:
+    name: CircleCI
+    needs: prep
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v7
+      - id: cfg
+        run: echo "cc=$(python3 -c "import json;print(json.load(open('.circle-test.json'))['cc'])")" >> "$GITHUB_OUTPUT"
+      - if: steps.cfg.outputs.cc != '0'
+        env:
+          T: ${{ secrets.CIRCLECI_TOKEN }}
+        run: python3 scripts/circle_test.py circle
+      - if: steps.cfg.outputs.cc != '0'
+        uses: actions/upload-artifact@v7
+        with: {name: chunks-circle, path: out/chunks, retention-days: 1}
+  final:
+    name: Join and publish
+    needs: [prep, frames, circle]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions: {contents: write, packages: read, actions: read}
+    container: {image: 'ghcr.io/hmsojibol999-commits/docuvideo-render:dev', credentials: {username: '${{ github.actor }}', password: '${{ github.token }}'}}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with: {name: timeline, path: out}
+      - uses: actions/download-artifact@v8
+        with: {pattern: 'chunks-*', merge-multiple: true, path: out/chunks}
+      - run: HTML_PAYLOAD=$(cat out/payload.b64) python scripts/render_stages.py final
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python scripts/circle_test.py times
+          JOB=$(printf '%032x' "$GITHUB_RUN_ID")
+          curl -sL https://github.com/cli/cli/releases/download/v2.63.2/gh_2.63.2_linux_amd64.tar.gz | tar xz -C /tmp
+          cd out && /tmp/gh_2.63.2_linux_amd64/bin/gh release create "docuvideo-$JOB" video.mp4 timeline.json -R "$GITHUB_REPOSITORY" --title "DocuVideo render $JOB" --notes-file report.txt --target "$GITHUB_SHA"
+          echo "RESULT job_id=$JOB"
