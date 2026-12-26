@@ -4,7 +4,7 @@
  "goal": "Push the current Three.js engine to its limit: automated Visual QA, procedural 3D modeling, advanced animation, so Claude can invent new visual solutions, not only copy references. No Babylon or other renderer.",
  "status": "active",
  "created": "2026-12-25T18:25:47.959Z",
- "updated": "2026-12-26T03:09:47.182Z",
+ "updated": "2026-12-26T03:09:51.469Z",
  "tasks": [
   {
    "id": 1,
@@ -61,8 +61,8 @@
   "Sajib 12-26 'gather all, make project, start work' = yes. Visual QA first, report-only before any blocking (thresholds need a measured baseline).",
   "Sajib 12-26: Kaggle, GPU and voice research are dropped (bad). Remove them from this project's backlog."
  ],
- "next": "A3: command_result 03cc431324b44e8bb7d3d0f3dc0694dd (baseline.jpg + lines); judge false alarms, then set thresholds and blocking with written override. Files: scripts/visual_qa.py",
- "last_sha": "4cb54b529c4a964103b4ca13b23741170ebe6116",
+ "next": "A3: command_result 0dee04509bc54d988cfc498ecde647c5 (fixed baseline); judge false alarms from baseline.jpg, then thresholds + blocking with written override in scripts/visual_qa.py",
+ "last_sha": "0d94879169d82a04f20624e5219bc99e84758dab",
  "log": [
   "12-25T18:26 auto: commit 5bf681e to dev: visual_qa A1: pure frame checks (dark, blown, flat, near-empty) + unit test; not",
   "12-25T18:26 auto: run_command 13af8ad1: set -e",
@@ -72,7 +72,8 @@
   "12-25T18:33 auto: run_command 03cc4313: set -e",
   "12-25T18:34 A3 baseline running: job 03cc431324b44e8bb7d3d0f3dc0694dd (script commit 4cb54b5)",
   "12-26T03:09 auto: commit 0d94879 to dev: visual_qa A3: fix baseline route handler (Playwright passed request as url, noth",
-  "12-26T03:09 auto: run_command 0dee0450: set -e"
+  "12-26T03:09 auto: run_command 0dee0450: set -e",
+  "12-26T03:09 Fixed baseline handler bug (0d94879); job 03cc4313 results invalid (nothing injected). Rerun: 0dee04509bc54d988cfc498ecde647c5"
  ],
  "notes": [
   "12-26 Sajib: gather all remaining work and reports into one project and start.",
@@ -81,5 +82,5 @@
   "12-26 Sajib: drop Kaggle GPU and voice-research; do not propose them again."
  ],
  "plan": "SOURCES: GPT report 12-26 (no new renderer; procedural modeling + advanced animation + auto visual QA). Audit report point 1 (gate runs only developer CHECKS; looks not judged). Audit points 2-4 NOT received yet. Open items of visual-capability-upgrade (T12 fresh-chat proof, Q5).\n\nRULES: dev only; no merge/ship without Sajib's yes; no paid/GPU/large model; no templates; seek(t) purity; audio engine untouched; old pages unchanged.\n\nORDER:\nA. Visual QA first (needed to measure the rest). scripts/visual_qa.py: runs on every preview without CHECKS: dark/blown/flat/near-empty frames, text contrast from pixels, text overlap. Report-only first; measure baseline on real pages; only then block clear faults in the final render, with a written override reason. Aesthetic review rubric by the agent (composition, lighting, colour, hierarchy); it is self-review, not independent proof.\nB. Procedural modeling (lib/fx-model): sweep along curve, array/scatter, noise deform, CSG (only if possible without a new package, else decide), bevelled parts.\nC. Animation (lib/fx-rig): timeline, path follow, IK, gear/linkage motion, secondary motion (pure per t).\nD. Proof: 5 briefs without reference (product ad, cinematic 3D, science, architecture, abstract motion) from a fresh chat; Sajib judges frames. Fix engine, not one video.\n\nLATER BACKLOG (WAITING.md, not started here): Kaggle GPU, upload/web testing, voice research, engine-final leftovers. Heart video: final job f1befbf96047421dad53f5809b5e230e still to check and deliver.",
- "report": "A1+A2 done on dev (b26022f): frame checks + text contrast/overlap, wired into render_html preview, warnings only. Verified: unit test PASS (A1 version, job 13af8ad1); browser test in render image on a bad and a good synthetic page as expected (job 5da50b8b). Not verified: CI result of b26022f, a full render_html preview with the new lines, any real video. Kaggle GPU + voice research dropped."
+ "report": "A1+A2 on dev (b26022f), warnings only. A3: first baseline run invalid (script bug: no FX/voice injected), fixed in 0d94879; rerun pending. Not verified: the fix, CI, full render_html preview, any real video."
 }
