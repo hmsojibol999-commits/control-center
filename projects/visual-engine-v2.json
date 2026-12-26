@@ -4,7 +4,7 @@
  "goal": "Push the current Three.js engine to its limit: automated Visual QA, procedural 3D modeling, advanced animation, so Claude can invent new visual solutions, not only copy references. No Babylon or other renderer.",
  "status": "active",
  "created": "2026-12-25T18:25:47.959Z",
- "updated": "2026-12-26T11:01:40.242Z",
+ "updated": "2026-12-26T11:07:27.216Z",
  "tasks": [
   {
    "id": 1,
@@ -86,7 +86,6 @@
  "next": "G1 ab7e1a5, G2 902307c, G3+3 ideas 769afb4 on dev; check PASS, python tests PASS (run 613c7274). Check look-test preview 1642b30064f64552802784eaa987754c (engine dev): view, confirm report has DETAIL GAPS + plainest lines (rerun if not), then ship (already approved 12-26) and mark 11,12,13.",
  "last_sha": "769afb4fc6c7b2de0ca6e1c666184cb67334b47b",
  "log": [
-  "12-26T03:59 auto: run_command ef208ad3: set -e",
   "12-26T04:33 auto: commit b928729 to dev: C1: FX.rig motion helpers (timeline, path, gear, crank, spring) + node test; IK ",
   "12-26T04:34 auto: commit 77383f8 to dev: C1: rig.path uses centripetal Catmull-Rom (uniform one backtracked on uneven poi",
   "12-26T04:40 auto: commit 5457440 to dev: skills: procedural-3d (FX.model, FX.rig), pointed to from best-video 5b",
@@ -125,7 +124,8 @@
   "12-26T10:57 auto: render_html job 1642b30064f64552802784eaa987754c (preview)",
   "12-26T10:57 auto: commit 902307c to dev: G2: static detail check of page code (warnings only) + test\n\nCo-Authored-By: Cla",
   "12-26T10:58 auto: commit 769afb4 to dev: G3: preview reports all detail gaps and plainest moments at once; intake shows 3",
-  "12-26T10:58 auto: run_command 613c7274: set -e; pip install -q numpy pyyaml pillow playwright; python -m py_compile scripts/render_html.py s"
+  "12-26T10:58 auto: run_command 613c7274: set -e; pip install -q numpy pyyaml pillow playwright; python -m py_compile scripts/render_html.py s",
+  "12-26T11:07 auto: render_html job 6aa261eabbb846afad34eb8e9d058d92 (preview)"
  ],
  "notes": [
   "12-26 Sajib: gather all remaining work and reports into one project and start.",
