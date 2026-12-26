@@ -4,7 +4,7 @@
  "goal": "Push the current Three.js engine to its limit: automated Visual QA, procedural 3D modeling, advanced animation, so Claude can invent new visual solutions, not only copy references. No Babylon or other renderer.",
  "status": "active",
  "created": "2026-12-25T18:25:47.959Z",
- "updated": "2026-12-26T04:54:07.825Z",
+ "updated": "2026-12-26T04:54:58.952Z",
  "tasks": [
   {
    "id": 1,
@@ -93,7 +93,8 @@
   "12-26T04:51 auto: commit 54ea87d to dev: visual_qa gate also in render_stages (the sharded path real renders take); GL ar",
   "12-26T04:52 auto: render_html job 5e90f94bde734769a6c73d1b956873de",
   "12-26T04:52 auto: render_html job 9ad588da10b0454c9ee26cbea12bedd4",
-  "12-26T04:54 auto: commit 9b13049 to dev: WEAK_POINTS: gate must be proven on the real render path"
+  "12-26T04:54 auto: commit 9b13049 to dev: WEAK_POINTS: gate must be proven on the real render path",
+  "12-26T04:54 auto: ship dev -> main 090f2e4"
  ],
  "notes": [
   "12-26 Sajib: gather all remaining work and reports into one project and start.",
