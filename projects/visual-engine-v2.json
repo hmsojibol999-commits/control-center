@@ -4,7 +4,7 @@
  "goal": "Push the current Three.js engine to its limit: automated Visual QA, procedural 3D modeling, advanced animation, so Claude can invent new visual solutions, not only copy references. No Babylon or other renderer.",
  "status": "active",
  "created": "2026-12-25T18:25:47.959Z",
- "updated": "2026-12-26T05:23:24.547Z",
+ "updated": "2026-12-26T05:23:27.130Z",
  "tasks": [
   {
    "id": 1,
@@ -67,7 +67,6 @@
  "next": "D1 v2 previews (dev 8e04717): arch d67ecaee8d1946a8a56510af5625b8f6, ad 99a6991dbce646c9b0f945446511ccde, cinema 616c89e4c0b74664a02a05e3490754bb, abstract ceeab5fc05354d249d33bb7aa62697ca; view, then show Sajib. science ok: 2a14b5d903e146898674a98058446cbc.",
  "last_sha": "8e047178be13a486f52000868409b278c978cc5e",
  "log": [
-  "12-25T18:29 auto: commit b26022f to dev: visual_qa A2: pixel text contrast + text overlap, wired into preview report (war",
   "12-25T18:29 auto: run_command 5da50b8b: set -e",
   "12-25T18:31 auto: run_command dbf682d2: set -e",
   "12-25T18:33 auto: run_command 03cc4313: set -e",
@@ -106,7 +105,8 @@
   "12-26T05:14 auto: render_html job 616c89e4c0b74664a02a05e3490754bb (preview)",
   "12-26T05:14 auto: render_html job ceeab5fc05354d249d33bb7aa62697ca (preview)",
   "12-26T05:14 D1 v1 frames viewed; 4 pages fixed; arch failure cause (const top) not yet confirmed by preview",
-  "12-26T05:23 auto: render_html job 6a6501d32f2b463dab01a9c6266d4786"
+  "12-26T05:23 auto: render_html job 6a6501d32f2b463dab01a9c6266d4786",
+  "12-26T05:23 auto: render_html job ef9beced4ee941e6871c91c59c4c942e"
  ],
  "notes": [
   "12-26 Sajib: gather all remaining work and reports into one project and start.",
