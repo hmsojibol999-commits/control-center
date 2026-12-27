@@ -4,7 +4,7 @@
  "goal": "3D videos with rich detail at low token cost: agent picks and arranges ready parts instead of modelling from scratch. See WAITING.md builder-library.",
  "status": "planning",
  "created": "2026-12-27T15:36:04.969Z",
- "updated": "2026-12-27T15:56:18.691Z",
+ "updated": "2026-12-27T16:01:10.846Z",
  "tasks": [
   {
    "id": 1,
@@ -39,5 +39,5 @@
   "1st sample run OOM (route.fulfill); fixed with local http server (efb688a). Running job 19d1b6710ce6443a9d18c9127d009d11 (~6 min). Then view village.jpg, fix, send file to Sajib.",
   "Sample still sent to Sajib (job 19d1b6710ce6443a9d18c9127d009d11). One frame ~249 s on CPU = too slow for video. Missing 3rd man (walk clip name), mud wall dark, paddy pale. Wait for his view."
  ],
- "plan": "Status: planning; only a SAMPLE STILL is authorised (Sajib 12-27 21:35: 'show me a picture of how it will look, must be good'). No engine change before his yes.\nWhy: main goal is 3D; last 3-min video had very little detail.\nHow (proposal): open-source assets for people/nature/textures/sky (Microsoft Rocketbox avatars MIT, Poly Haven CC0), own code for Bangladeshi things (tin-roof house); catalog with thumbnails; short scene list; auto set dressing; lighting/camera presets; emptiness check; test 30 s before long video.\nSample: one village still (house, person, trees, ground, sky) rendered with three.js in the render image (run_command), no repo commit needed."
+ "plan": "Status: planning (no engine change before Sajib's yes). Sample still approved as 'better, needs more' (12-27 22:00): he wants many more 3D things, camera movement, etc.\nOrder (proposed): 1 speed: ~125-250 s/frame now -> few s/frame (LOD/impostor far trees, lighter shadow, no supersample, 30 fps, parallel jobs); measure with a 5 s clip (camera move + walking person). 2 look: walls, paddy, light, pond, small details. 3 motion: walk/sit/talk (face blendshapes), wind, camera. 4 library: people, houses, props, places, animals (source unsure). 5 short scene list for low tokens.\nSample code: branch sample-village, sample/village/. Assets: Microsoft Rocketbox (MIT), Poly Haven (CC0). Kaggle GPU was dropped by him: do not propose."
 }
