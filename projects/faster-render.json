@@ -4,7 +4,7 @@
  "goal": "Cut final render time and re-render pain without lowering final quality: fix in cheap drafts, final once on all 20 GitHub jobs (main account only), re-render only changed parts.",
  "status": "active",
  "created": "2026-12-27T08:37:52.541Z",
- "updated": "2026-12-27T11:01:34.164Z",
+ "updated": "2026-12-27T11:02:54.342Z",
  "tasks": [
   {
    "id": 1,
@@ -77,7 +77,8 @@
   "12-27T10:57 auto: run_command 220a8c33: git log --oneline -40 | grep -i 'owl' | head; ls videos | head -30; grep -ril 'owl creek\\|পেটন' vide",
   "12-27T10:57 auto: run_command 5b16e731: cat > _prof.py <<'EOF'",
   "12-27T11:00 auto: run_command 34177bb4: cat > _prof.py <<'EOF'",
-  "12-27T11:01 auto: run_command 3e094a62: cat > _prof.py <<'EOF'"
+  "12-27T11:01 auto: run_command 3e094a62: cat > _prof.py <<'EOF'",
+  "12-27T11:02 auto: run_command 23697899: grep -n 'VOICE\\|S\\.render\\|S\\.cam\\|function\\|seek' videos/owl-creek-bn.html | cut -c1-220 | head -30"
  ],
  "notes": [
   "12-27 Sajib: fix in fast low drafts; final once, full quality, up to 20 jobs at once; after a fix re-render changed parts only.",
