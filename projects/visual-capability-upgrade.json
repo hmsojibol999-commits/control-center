@@ -2,9 +2,9 @@
  "slug": "visual-capability-upgrade",
  "name": "visual-capability-upgrade",
  "goal": "Make control-center's visual engine able to produce a much wider range of original videos, without templates and without reducing Claude's creative freedom. Sajib's full English brief given 2026-12-25; on his word it is a project.",
- "status": "active",
+ "status": "done",
  "created": "2026-12-25T10:25:09.788Z",
- "updated": "2026-12-25T15:18:28.115Z",
+ "updated": "2026-12-27T14:59:21.157Z",
  "tasks": [
   {
    "id": 1,
@@ -99,10 +99,11 @@
   "Sajib said start (12-25): scope is every video type, not only 3D. Why: faults seen are from no visual verification, which affects all types.",
   "Sajib 12-25 said start: quality work covers ALL video types, inside this project (no new one). Replaces the 'ask video details first' rule: agent decides. Test A video is not to be patched.",
   "Ship done 12-25 because Sajib said 'Ship koro'; check PASS first.",
-  "Ship done 12-25 (main a1932e8) because Sajib said 'Ship koro'; dev e2f8647 CI was green."
+  "Ship done 12-25 (main a1932e8) because Sajib said 'Ship koro'; dev e2f8647 CI was green.",
+  "Sajib 12-27 20:59: remove this project completely from the pending list; remaining tasks dropped, not done."
  ],
  "next": "T12: fresh chat, one-line base idea, scenes of several types pass without reminders; review frames. Fix engine/skill for any fault, not the one video. First: Sajib refreshes connector.",
- "last_sha": "8eeb0bbff1bbb1fd2cf4870fecf8af683ce4f633",
+ "last_sha": "23d029ff41f35aaf162c9ad64075634d25f00441",
  "log": [
   "12-25T11:56 auto: render_html job b9926f5c9596462c9feb972ca715ed7c (preview)",
   "12-25T11:58 auto: render_html job 2a0751aeeb4a466283ea67831b0d3b7d (preview)",
