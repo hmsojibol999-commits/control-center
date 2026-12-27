@@ -4,7 +4,7 @@
  "goal": "Push the current Three.js engine to its limit: automated Visual QA, procedural 3D modeling, advanced animation, so Claude can invent new visual solutions, not only copy references. No Babylon or other renderer.",
  "status": "active",
  "created": "2026-12-25T18:25:47.959Z",
- "updated": "2026-12-27T05:50:34.792Z",
+ "updated": "2026-12-27T05:55:42.080Z",
  "tasks": [
   {
    "id": 1,
@@ -86,7 +86,6 @@
  "next": "Shipped 11ef10d (G1, G2, G3, 3 ideas). Left: task 7 Sajib's judgement on D1 drafts, task 9 audit points 2-4 from him, task 10 docs. Backlog: detail check part count misses loop-built parts (false warning on examples/look-test.html).",
  "last_sha": "5154596b6520789cf5c86c0175cac515913e0391",
  "log": [
-  "12-26T14:49 auto: commit e19bef8 to dev: owl creek video: narration (44 lines, 2 voices) and storyboard",
   "12-26T14:49 auto: commit ad96ea8 to dev: owl creek video: 3D page, all scenes first pass",
   "12-26T14:50 auto: render_html job 9e77dbf64ba64421b8ae69e17b52112e (preview)",
   "12-26T15:11 auto: commit 0eb02bf to dev: owl creek: fix horse overlap, watch framing, night capture, water glare, shore, ",
@@ -125,7 +124,8 @@
   "12-27T05:05 auto: commit 6b23f5b to dev: account tools: trim schema text under the token budget",
   "12-27T05:06 auto: commit cab275f to dev: account tools: shorter descriptions to fit the token budget",
   "12-27T05:47 auto: commit 5f21f13 to dev: account tools: any number of accounts from GH_TOKEN_* secrets, username auto-det",
-  "12-27T05:50 auto: ship dev -> main 21c3d43"
+  "12-27T05:50 auto: ship dev -> main 21c3d43",
+  "12-27T05:55 auto: gh_commit ebf75da to mcp-access-test@main: test: write access and a manual workflow"
  ],
  "notes": [
   "12-26 Sajib: gather all remaining work and reports into one project and start.",
