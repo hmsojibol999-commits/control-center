@@ -4,7 +4,7 @@
  "goal": "Push the current Three.js engine to its limit: automated Visual QA, procedural 3D modeling, advanced animation, so Claude can invent new visual solutions, not only copy references. No Babylon or other renderer.",
  "status": "active",
  "created": "2026-12-25T18:25:47.959Z",
- "updated": "2026-12-27T05:06:36.435Z",
+ "updated": "2026-12-27T05:47:08.882Z",
  "tasks": [
   {
    "id": 1,
@@ -86,7 +86,6 @@
  "next": "Shipped 11ef10d (G1, G2, G3, 3 ideas). Left: task 7 Sajib's judgement on D1 drafts, task 9 audit points 2-4 from him, task 10 docs. Backlog: detail check part count misses loop-built parts (false warning on examples/look-test.html).",
  "last_sha": "5154596b6520789cf5c86c0175cac515913e0391",
  "log": [
-  "12-26T12:16 auto: render_html job 996235db742949948cb935a2ff54b5b0",
   "12-26T12:58 auto: commit 89e7d62 to dev: GAPS: analyze_media fails with missing spectrogram.jpg\n\nCo-Authored-By: Claude S",
   "12-26T14:49 auto: commit e19bef8 to dev: owl creek video: narration (44 lines, 2 voices) and storyboard",
   "12-26T14:49 auto: commit ad96ea8 to dev: owl creek video: 3D page, all scenes first pass",
@@ -125,7 +124,8 @@
   "12-27T05:03 auto: commit 8c11cf9 to dev: account tools: optional account arg for a second GitHub account (GH_TOKEN_2 / GH",
   "12-27T05:04 auto: commit ee8818f to dev: account tools: shorter account text to stay in the token budget",
   "12-27T05:05 auto: commit 6b23f5b to dev: account tools: trim schema text under the token budget",
-  "12-27T05:06 auto: commit cab275f to dev: account tools: shorter descriptions to fit the token budget"
+  "12-27T05:06 auto: commit cab275f to dev: account tools: shorter descriptions to fit the token budget",
+  "12-27T05:47 auto: commit 5f21f13 to dev: account tools: any number of accounts from GH_TOKEN_* secrets, username auto-det"
  ],
  "notes": [
   "12-26 Sajib: gather all remaining work and reports into one project and start.",
