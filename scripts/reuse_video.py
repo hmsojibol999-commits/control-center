@@ -14,6 +14,10 @@ BLOCK = 16
 # Worst 16x16 block, mean grey difference. Measured (640x480, x264 crf 18): same page 1.9 to 3.0, changed word or
 # moved box above 100.
 MAX_BLOCK_DIFF = 12.0
+# Largest shift of one colour channel in a 16x16 block's average. Averaging cancels codec noise, so a tint that barely
+# moves grey still shows. Measured (owl page): same page up to 12.5 (720p draft) and 5.6 (1080p final), a light blue
+# watch face instead of cream 25.6 and up, while its grey difference was as low as 10. A tint under 16 is not seen.
+MAX_COLOUR_SHIFT = 16.0
 
 
 def fetch(url, path, opener):
@@ -46,6 +50,21 @@ def grey(data, size=None):
     return np.asarray(image.convert("L"), dtype=float)
 
 
+def colour_shift(a, b):
+    h, w = (a.shape[0] // BLOCK) * BLOCK, (a.shape[1] // BLOCK) * BLOCK
+    d = (a[:h, :w] - b[:h, :w]).reshape(h // BLOCK, BLOCK, w // BLOCK, BLOCK, 3)
+    return float(np.abs(d.mean(axis=(1, 3))).max())
+
+
+def difference(new, old, size):
+    """(changed, grey block difference, colour shift) of two picture files' bytes, both at `size`."""
+    block = block_diff(grey(new, size), grey(old, size))
+    a, b = (Image.open(io.BytesIO(data)).convert("RGB") for data in (new, old))
+    a, b = (np.asarray(i if i.size == size else i.resize(size, Image.LANCZOS), dtype=float) for i in (a, b))
+    shift = colour_shift(a, b)
+    return block > MAX_BLOCK_DIFF or shift > MAX_COLOUR_SHIFT, block, shift
+
+
 def old_frame(path, at):
     return subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{at:.4f}", "-i", str(path), "-frames:v", "1",
                            "-f", "image2pipe", "-c:v", "png", "-"], capture_output=True, check=True).stdout
@@ -71,9 +90,10 @@ def prepare(old, silent, width, height, fps, total, frame, samples=12):
     for i in range(samples):
         at = int(total * fps * (i + 0.5) / samples) / fps  # exactly on a frame
         # seek half a frame early: a rounded timestamp just past the frame makes ffmpeg return the next one
-        diff = block_diff(grey(frame(at), (width, height)), grey(old_frame(old, max(0.0, at - 0.5 / fps))))
-        if diff > MAX_BLOCK_DIFF:
-            raise ValueError(f"picture differs at {at:.2f}s (block difference {diff:.0f}): a full render is needed")
+        changed, diff, shift = difference(frame(at), old_frame(old, max(0.0, at - 0.5 / fps)), (width, height))
+        if changed:
+            raise ValueError(f"picture differs at {at:.2f}s (block difference {diff:.0f}, colour shift {shift:.0f}): "
+                             "a full render is needed")
         worst = max(worst, diff)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(old), "-map", "0:v", "-c", "copy",
                     str(silent)], check=True)
