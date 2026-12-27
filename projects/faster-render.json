@@ -4,7 +4,7 @@
  "goal": "Cut final render time and re-render pain without lowering final quality: fix in cheap drafts, final once on all 20 GitHub jobs (main account only), re-render only changed parts.",
  "status": "active",
  "created": "2026-12-27T08:37:52.541Z",
- "updated": "2026-12-27T11:05:58.925Z",
+ "updated": "2026-12-27T11:09:32.657Z",
  "tasks": [
   {
    "id": 1,
@@ -47,7 +47,7 @@
   "T6 closed with no page change: WHY: measured on Owl page, shadow 1024 saves only 5%; no-shadow 15% and scale1 22% change the look; Sajib wants final quality unchanged."
  ],
  "next": "T7: real render test on dev (draft:true, engine_ref dev, videos/owl-creek-bn.html + its voice.json) to check 720p/20fps and time; then ask Sajib before ship (patch_video tool field needs ship).",
- "last_sha": "8a9397d9b70f9197ea4818c7f8835fab7bcaeab6",
+ "last_sha": "e32652982bd0b2c1e1e6e8a8fe2d67ae4da29692",
  "log": [
   "12-27T08:38 auto: commit a93316d to dev: faster-render T1: 20 frame jobs, balanced short chunks on sharded renders",
   "12-27T08:38 auto: run_command de6a2857: set -e",
@@ -81,13 +81,16 @@
   "12-27T11:01 auto: run_command 3e094a62: cat > _prof.py <<'EOF'",
   "12-27T11:02 auto: run_command 23697899: grep -n 'VOICE\\|S\\.render\\|S\\.cam\\|function\\|seek' videos/owl-creek-bn.html | cut -c1-220 | head -30",
   "12-27T11:03 auto: run_command 31e1f860: cat > _prof.py <<'EOF'",
-  "12-27T11:05 auto: run_command d68029e9: echo \"- 12-27: profiled a page with untimed VOICE lines and trusted the numbers at first; check the "
+  "12-27T11:05 auto: run_command d68029e9: echo \"- 12-27: profiled a page with untimed VOICE lines and trusted the numbers at first; check the ",
+  "12-27T11:09 Handoff: new session starts at T7"
  ],
  "notes": [
   "12-27 Sajib: fix in fast low drafts; final once, full quality, up to 20 jobs at once; after a fix re-render changed parts only.",
-  "Job 481ef717c670449d943f8cf19e1f63f7 (Owl draft, dev 9e5dbd5) was still running when Sajib changed session. Do NOT start it again.",
-  "Previous run 52084782653: 1481 s, 17 timeout retries. First baseline 51970148813: 2871 s (8 jobs).",
-  "Sajib did not say the 'account suspension' line; removed from WAITING.md. Unconfirmed: whether 'no splitting to other accounts' is his rule.",
+  "12-27 Sajib chose the most beneficial way: fewer full renders (draft-first, then partial re-render).",
+  "Sajib is moving to a new session now. T1-T6 closed; only T7 left. No render job is pending.",
+  "Do not ship without asking Sajib. patch_video/redo need ship before render_html accepts them.",
+  "Open from Owl draft 481ef717: still spans 72-96 s and black 186-202 s not checked by eye.",
+  "Unconfirmed: whether 'no splitting to other accounts' is his rule.",
   "render_html: top-level rate failed as string; put rate per voiceover line."
  ],
  "plan": "Baseline (run 51970148813, 216 s draft, 8 frame jobs): total 2871 s; frame jobs 1221-2502 s (uneven); non-frame about 320 s.\nWorkflow wanted: stills -> fast low draft (fix here) -> full-quality stills -> one final on 20 jobs -> later fixes re-render only changed chunks.\nHow: (1) MAX_FRAME_SHARDS 20, short balanced chunks (jobs x 4 workers x rounds) in sharded path. (2) measure on a draft vs baseline; setup time per job. (3) faster draft (720p/20fps). (4) partial re-render: keep chunks longer than 1 day, detect changed time ranges safely. (5) lighten heavy pages with same look. (6) skill/docs, check, ask before ship.\nRules: dev only; no quality change in final; audio untouched; no splitting to other accounts was NOT confirmed by Sajib as his rule.",
