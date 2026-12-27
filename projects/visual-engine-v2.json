@@ -4,7 +4,7 @@
  "goal": "Push the current Three.js engine to its limit: automated Visual QA, procedural 3D modeling, advanced animation, so Claude can invent new visual solutions, not only copy references. No Babylon or other renderer.",
  "status": "active",
  "created": "2026-12-25T18:25:47.959Z",
- "updated": "2026-12-27T05:57:11.562Z",
+ "updated": "2026-12-27T06:34:07.642Z",
  "tasks": [
   {
    "id": 1,
@@ -86,7 +86,6 @@
  "next": "Shipped 11ef10d (G1, G2, G3, 3 ideas). Left: task 7 Sajib's judgement on D1 drafts, task 9 audit points 2-4 from him, task 10 docs. Backlog: detail check part count misses loop-built parts (false warning on examples/look-test.html).",
  "last_sha": "5154596b6520789cf5c86c0175cac515913e0391",
  "log": [
-  "12-26T15:11 auto: commit 0eb02bf to dev: owl creek: fix horse overlap, watch framing, night capture, water glare, shore, ",
   "12-26T15:11 auto: render_html job 5d5bd0de3986418589cff47ce4b6a454 (preview)",
   "12-26T15:24 auto: commit 2271b91 to dev: owl creek: clear trees from bank shot, thicker bullets",
   "12-26T15:24 auto: render_html job 23944068cda547dca7af17ce630c844b",
@@ -125,7 +124,8 @@
   "12-27T05:50 auto: ship dev -> main 21c3d43",
   "12-27T05:55 auto: gh_commit ebf75da to mcp-access-test@main: test: write access and a manual workflow",
   "12-27T05:55 auto: gh_run_workflow test.yml on mcp-access-test@main",
-  "12-27T05:57 auto: gh_commit 0f4883e to mcp-access-test@main: test: remove the test workflow"
+  "12-27T05:57 auto: gh_commit 0f4883e to mcp-access-test@main: test: remove the test workflow",
+  "12-27T06:34 auto: gh_commit e632d1c to mcp-access-test@main: test: write access and a manual workflow"
  ],
  "notes": [
   "12-26 Sajib: gather all remaining work and reports into one project and start.",
