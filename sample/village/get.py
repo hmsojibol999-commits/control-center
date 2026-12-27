@@ -7,7 +7,7 @@ def get(url, dst=None):
         dst.parent.mkdir(parents=True, exist_ok=True); dst.write_bytes(b)
     return b
 def files(a): return json.loads(get('https://api.polyhaven.com/files/' + a))
-for m in ['jacaranda_tree','island_tree_02','shrub_01','fern_02','brass_pot_01','jug_01','chinese_stool']:
+for m in ['jacaranda_tree','shrub_01','fern_02','brass_pot_01','jug_01','chinese_stool']:
     try:
         g = files(m)['gltf']['1k']['gltf']; get(g['url'], W/'m'/m/'m.gltf')
         for rel, f in g['include'].items(): get(f['url'], W/'m'/m/rel)
