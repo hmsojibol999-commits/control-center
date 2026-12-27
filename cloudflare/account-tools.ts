@@ -72,11 +72,11 @@ type Run = { id: number; name?: string; display_title?: string; status: string; 
 
 export function registerAccountTools(server: McpServer, main: RepoEnv, onEvent?: (text: string) => Promise<void>): void {
   const owner = main.GH_OWNER;
-  const accountField = z.string().max(100).optional().describe(`GitHub account. Default ${owner}.${main.GH_OWNER_2 ? ` Also: ${main.GH_OWNER_2}.` : ""}`);
+  const accountField = z.string().max(100).optional();
   const repoField = z.string().regex(NAME_RE).describe(`Repository name under ${owner} (just the name, no owner).`);
 
   server.registerTool("gh_repos", {
-    description: `List every repository owned by ${owner} (public and private) with the total count.`,
+    description: `List every repository owned by ${owner} (public and private) with the total count.${main.GH_OWNER_2 ? ` All gh_* tools take account: ${main.GH_OWNER_2}.` : ""}`,
     inputSchema: { account: accountField },
   }, async ({ account }) => {
     try {
