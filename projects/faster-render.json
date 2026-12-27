@@ -4,7 +4,7 @@
  "goal": "Cut final render time and re-render pain without lowering final quality: fix in cheap drafts, final once on all 20 GitHub jobs (main account only), re-render only changed parts.",
  "status": "active",
  "created": "2026-12-27T08:37:52.541Z",
- "updated": "2026-12-27T10:10:25.469Z",
+ "updated": "2026-12-27T10:14:34.715Z",
  "tasks": [
   {
    "id": 1,
@@ -42,7 +42,9 @@
    "status": "todo"
   }
  ],
- "decisions": [],
+ "decisions": [
+  "Sajib (12-27): take the most beneficial way. Order: still-first workflow rule (T4), then partial re-render (T5); WHY: fewer and smaller full renders save the most; more parallel jobs gave only ~7% last step."
+ ],
  "next": "T4: video skill rule: stills, 720p/20fps draft, full stills, one final. T3 (9ce41c8) still needs one real draft render to verify.",
  "last_sha": "9ce41c8b2fc99c9d2c6da72cb82e4ff7487efa9f",
  "log": [
