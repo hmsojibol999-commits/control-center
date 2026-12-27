@@ -4,7 +4,7 @@
  "goal": "3D videos with rich detail at low token cost: agent picks and arranges ready parts instead of modelling from scratch. See WAITING.md builder-library.",
  "status": "planning",
  "created": "2026-12-27T15:36:04.969Z",
- "updated": "2026-12-27T15:48:05.341Z",
+ "updated": "2026-12-27T15:48:08.177Z",
  "tasks": [
   {
    "id": 1,
@@ -27,7 +27,8 @@
   "12-27T15:38 auto: run_command 2333aae4: curl -s -A docuvideo-sample 'https://api.polyhaven.com/assets?t=models' | python3 -c \"",
   "12-27T15:40 auto: commit 5e47191 to sample-village: sample only: 3D village still (not engine code)\n\nCo-Authored-By: Claude Sonnet 5",
   "12-27T15:40 auto: run_command 956fba8a: pip install -q pillow 2>/dev/null",
-  "12-27T15:48 auto: commit efb688a to sample-village: sample: serve files over local http (driver ran out of memory), lighter trees, f"
+  "12-27T15:48 auto: commit efb688a to sample-village: sample: serve files over local http (driver ran out of memory), lighter trees, f",
+  "12-27T15:48 auto: run_command 19d1b671: pip install -q pillow 2>/dev/null"
  ],
  "notes": [
   "Sajib 12-27: main goal is 3D video; quality must be good; show a picture before building.",
