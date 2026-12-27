@@ -4,7 +4,7 @@
  "goal": "Make Sonnet (free) turn a short brief into a premium video: visual direction, real 3D, motion, art styles, visual QA. Repo control-center, branch dev. No rewrite, no duplicate tools/skills.",
  "status": "active",
  "created": "2026-12-24T12:25:37.036Z",
- "updated": "2026-12-27T15:28:55.155Z",
+ "updated": "2026-12-27T15:30:35.148Z",
  "tasks": [
   {
    "id": 1,
@@ -47,7 +47,6 @@
  "next": "Wait for Sajib: opinion on chalk video, OK to ship dev to main (run CI check first), which styles next.",
  "last_sha": "4b77acb8cc0a0a3cf3f9250fda7789cd332daeff",
  "log": [
-  "12-24T12:29 auto: commit 778af0b to dev: VELA ad pass 2: plinths, ring colour, lineup depth and framing, larger small tex",
   "12-24T12:29 auto: render_html job ce2e6742ce1b4efc9bcddae58d4a2ba7 (preview)",
   "12-24T12:31 M1 code 55e1c97 + ad pass 2 778af0b. Preview job ce2e6742ce1b4efc9bcddae58d4a2ba7 running (engine_ref dev).",
   "12-24T12:38 auto: commit b70b590 to dev: creative freedom: ORIGINAL/INSPIRED/RECREATE modes and per-project identity in s",
@@ -86,7 +85,8 @@
   "12-27T15:20 auto: render_html job 89a2726636434b76bf9678c99b8daca5",
   "12-27T15:21 chalk fix verified in preview, CI dev success; draft video job 89a2726636434b76bf9678c99b8daca5 running",
   "12-27T15:27 auto: commit 4b77acb to dev: skill motion-styles: say that FX.medium (paper, pixel, blueprint, chalk) is read",
-  "12-27T15:28 FX.medium noted in motion-styles (4b77acb, check PASS); draft video 89a27266 given to Sajib"
+  "12-27T15:28 FX.medium noted in motion-styles (4b77acb, check PASS); draft video 89a27266 given to Sajib",
+  "12-27T15:30 auto: ship dev -> main d46fbf8"
  ],
  "notes": [
   "Sajib 12-24 uploaded the master prompt and said 'Start the project': implementation authorised.",
