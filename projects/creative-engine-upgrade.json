@@ -4,7 +4,7 @@
  "goal": "Make Sonnet (free) turn a short brief into a premium video: visual direction, real 3D, motion, art styles, visual QA. Repo control-center, branch dev. No rewrite, no duplicate tools/skills.",
  "status": "active",
  "created": "2026-12-24T12:25:37.036Z",
- "updated": "2026-12-27T15:09:56.387Z",
+ "updated": "2026-12-27T15:11:55.482Z",
  "tasks": [
   {
    "id": 1,
@@ -44,8 +44,8 @@
   "Sajib 12-24: finish all, render last, then move to main (ship authorised).",
   "Sajib 12-27 21:04: 'start this project'. M4 goes first, one style (chalk) as a sample before more. WHY: M1/M3/M5 already exist on dev; the list of 9 styles is not saved in the repo."
  ],
- "next": "Add 'chalk' to scripts/fx-medium.js, extend examples/medium-test.html, render stills in the render image, show Sajib, ask which styles next. Old 'wait for audio prompt' note is void (sound project dropped by him).",
- "last_sha": "23d029ff41f35aaf162c9ad64075634d25f00441",
+ "next": "check_render 6bc8e4f5e9eb41d2b9a82d07af65432f, view t=0.5 (no dark ghost) and smears; then draft render examples/medium-test.html (engine_ref dev, music none) so Sajib can see it; ask which styles next.",
+ "last_sha": "fd3366283e25fd61476b9e215a965ee65ac2130f",
  "log": [
   "12-24T12:27 auto: commit 55e1c97 to dev: creative engine M1: FX.stage3d (three 0.160.0), WebGL flags in render, VELA ad, ",
   "12-24T12:27 auto: run_command ce2e61f9: set -e",
@@ -83,7 +83,8 @@
   "12-27T15:06 auto: run_command 61b06872: set -e",
   "12-27T15:08 auto: run_command 3dddd5a6: set -e",
   "12-27T15:09 auto: commit fd33662 to dev: FX.medium chalk: erase chalk under a shape instead of painting board colour (no ",
-  "12-27T15:09 auto: render_html job 6bc8e4f5e9eb41d2b9a82d07af65432f (preview)"
+  "12-27T15:09 auto: render_html job 6bc8e4f5e9eb41d2b9a82d07af65432f (preview)",
+  "12-27T15:11 chalk stills checked (job 3dddd5a6); ghost fix fd33662; preview job 6bc8e4f5e9eb41d2b9a82d07af65432f running"
  ],
  "notes": [
   "Sajib 12-24 uploaded the master prompt and said 'Start the project': implementation authorised.",
@@ -96,5 +97,5 @@
   "12-24 23:12: audio-upgrade prompt just sent is a DRAFT: do NOT start it. main verified to hold all dev code (ahead 0). Wait for Sajib's updated final prompt after his agent audits main; this replaces 'start on receipt' for the draft."
  ],
  "plan": "Audit (12-24): many video skills exist (director, motion-design, motion-styles, reference-breakdown, video-qa): upgrade them, do not add copies. FX.d3 is light; no three.js in libs; render_html.py launches Chromium without WebGL flags (screenshot.py has them). render-html.yml installs docker/render/libs/package.json from the engine ref, so engine_ref=dev can test new libs.\nM1: three 0.160.0 (MIT, UMD) in libs + WebGL flags + FX.stage3d (PBR, studio env, shadows, seek-pure camera) + test; benchmark on runner.\nM2: acceptance ad 8-10 s, original product; preview, inspect, fix, render.\nM3: Visual Director: tighten existing director/motion-design skill; reference-breakdown output = compact brief.\nM4: art styles (pixel, paper cutout, blueprint first).\nM5: visual QA contact-sheet checklist in video-qa.",
- "report": "Done: render 754985e6 analyzed; main merged into dev (1995cc7), check PASS, shipped dev->main (89de393). Measured: 9.2s 1080p60, -16.2 LUFS, peak -1.5 dBTP, mono; rim light visible. Swell peak 1.90s matches picture change at 1.9s (report's 'lag' counts from sfx start). Not verified: Cloudflare deploy live, sound by human ear. Left: M3, M5, M4 (3/9 styles), M6 and acceptance by Sajib."
+ "report": "Done: M1, M3, M5. M4 chalk (5c8b8d9) stills OK in render image (seek pure, no page errors); fixed dark ghost during draw-on + smears look like wipes (fd33662). M4 styles 4/9.\nNot verified: fd33662 pictures (preview job 6bc8e4f5e9eb41d2b9a82d07af65432f), CI on fd33662, Sajib has not seen chalk yet.\nLeft: M4 remaining styles, M6, M2 acceptance by Sajib."
 }
