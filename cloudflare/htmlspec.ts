@@ -62,7 +62,7 @@ export const HtmlSpecShape = {
     name: sfxName,
     volume: z.number().min(0).max(1).optional(),
   }).passthrough()).max(200).default([]).describe("Sound names: see list_toolbox."),
-  draft: z.boolean().default(false).describe("true = quick check only (30 fps). Never for the final video"),
+  draft: z.boolean().default(false).describe("true = quick check only (720p, 20 fps). Never for the final video"),
   preview: z.boolean().default(false).describe("true = only a contact sheet of frames, returned by check_render"),
   preview_times: z.array(z.number().min(0).max(600)).max(9).default([]),
   motion_at: z.number().min(0).max(600).optional().describe("preview only: start of the 8-frame motion strip (0.2 s apart). Default: before the 2nd voice line"),

@@ -229,7 +229,7 @@ def stage_timeline():
         browser.close()
 
     draft = bool(spec.get("draft"))
-    fps = min(spec["fps"], 30) if draft else spec["fps"]
+    fps = min(spec["fps"], rh.DRAFT_FPS) if draft else spec["fps"]
     total = max(duration, voice_end + 0.3)
     if total > rh.MAX_SECONDS:
         sys.exit("Voice-over makes the video longer than the limit")

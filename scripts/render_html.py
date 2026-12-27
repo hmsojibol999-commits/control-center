@@ -827,10 +827,21 @@ import chunk_plan
 CHUNK_SECONDS = 2.5  # short chunks so every runner core has a browser to drive (measured 2.1x on 4 CPUs)
 
 
+DRAFT_FPS = 20
+DRAFT_SHORT_SIDE = 720
+
+
+def output_size(width, height, draft):
+    """Encoded picture size. A draft is shrunk so its short side is 720; the page keeps its full viewport,
+    so the layout is the same as in the final."""
+    k = min(1.0, DRAFT_SHORT_SIDE / min(width, height)) if draft else 1.0
+    return round(width * k / 2) * 2, round(height * k / 2) * 2
+
+
 def _chunk_worker(job):
     """Render frames [first, last) in its own browser; lossless PNG goes straight into x264. seek(t) is pure,
     so any chunk can start anywhere and the result equals a one-pass render."""
-    (html, libs, assets_dir, allowed, width, height, fps, duration, first, last, path, scale, enc, threads) = job
+    (html, libs, assets_dir, allowed, width, height, fps, duration, first, last, path, scale, enc, threads, size) = job
     part = str(path) + ".part.mp4"
 
     def route(r):
@@ -860,7 +871,7 @@ def _chunk_worker(job):
         page_ready.wait_ready(page)
         ffmpeg = subprocess.Popen(
             ["ffmpeg", "-y", "-loglevel", "error", "-f", "image2pipe", "-c:v", "png", "-framerate", str(fps), "-i", "-",
-             "-vf", f"scale={width}:{height}:flags=lanczos", "-threads", str(threads)] + enc + [part],
+             "-vf", f"scale={size[0]}:{size[1]}:flags=lanczos", "-threads", str(threads)] + enc + [part],
             stdin=subprocess.PIPE)
         try:
             for n in range(first, last):
@@ -882,14 +893,15 @@ def render_frames(html, libs, assets_dir, allowed, spec, frames, fps, duration, 
     cpus = os.cpu_count() or 2
     workers = max(1, int(os.environ.get("RENDER_WORKERS") or min(4, cpus)))
     threads = max(2, cpus // workers)
+    size = output_size(spec["width"], spec["height"], draft)
     if draft:
-        scale, enc = 1, ["-c:v", "libx264", "-crf", "22", "-preset", "veryfast", "-pix_fmt", "yuv420p"]
+        scale, enc = size[0] / spec["width"], ["-c:v", "libx264", "-crf", "22", "-preset", "veryfast", "-pix_fmt", "yuv420p"]
     else:  # 2x supersampling, lossless frames, x264 slow crf 18 (measured: ~40% smaller than 15, VMAF within 1)
         scale, enc = 2, ["-c:v", "libx264", "-crf", "18", "-preset", "slow", "-profile:v", "high",
                          "-x264-params", "aq-mode=3", "-pix_fmt", "yuv420p"]
     folder = OUT / "chunks"
     folder.mkdir(exist_ok=True)
-    tag = hashlib.sha1(f"{html}|{fps}|{spec['width']}|{spec['height']}|{draft}".encode()).hexdigest()[:10]
+    tag = hashlib.sha1(f"{html}|{fps}|{spec['width']}|{spec['height']}|{draft}|{size}".encode()).hexdigest()[:10]
     bounds = chunk_plan.chunk_bounds(frames, fps, part[1] if part else shards, CHUNK_SECONDS)
     chunks = [(idx, folder / f"{tag}_{idx:04d}.mp4", first, last) for idx, (first, last) in enumerate(bounds)]
     if part is not None:  # sharded run: this runner renders chunk i when i % shards == shard, then stops
@@ -905,7 +917,7 @@ def render_frames(html, libs, assets_dir, allowed, spec, frames, fps, duration, 
                                                     mp_context=multiprocessing.get_context("spawn")) as pool:
             futures = {pool.submit(_chunk_worker, (html, libs_str, str(assets_dir), sorted(allowed), spec["width"],
                                                    spec["height"], fps, duration, c[2], c[3], str(c[1]), scale, enc,
-                                                   threads)): c for c in pending}
+                                                   threads, size)): c for c in pending}
             for future in concurrent.futures.as_completed(futures):
                 c = futures[future]
                 try:
@@ -964,8 +976,8 @@ def main():
         blocked.append(url[:120])
         return r.abort()
 
-    draft = bool(spec.get("draft"))  # quick check only: 30 fps, 1x, fast encode
-    fps = min(spec["fps"], 30) if draft else spec["fps"]
+    draft = bool(spec.get("draft"))  # quick check only: 720p, 20 fps, fast encode
+    fps = min(spec["fps"], DRAFT_FPS) if draft else spec["fps"]
     preview = bool(spec.get("preview"))
     silent = OUT / "silent.mp4"
     reused = ""  # report line when the picture of an earlier render is kept
@@ -1078,7 +1090,7 @@ def main():
                 try:
                     opener = urllib.request.build_opener(HttpsOnlyRedirect)
                     reuse_video.fetch(spec["reuse_video"], OUT / "old.mp4", opener)
-                    reused = reuse_video.prepare(OUT / "old.mp4", silent, spec["width"], spec["height"], fps, total,
+                    reused = reuse_video.prepare(OUT / "old.mp4", silent, *output_size(spec["width"], spec["height"], draft), fps, total,
                                                  lambda at: frame(at, True))
                 except (ValueError, OSError, subprocess.CalledProcessError) as error:
                     sys.exit(f"audio-only replace: {error}")
@@ -1093,7 +1105,7 @@ def main():
                 render_frames(html, libs, assets, allowed, spec, frames, fps, duration, silent, draft)
 
     report = [f"duration={total:.2f}s"]
-    report.append(f"output: {spec['width']}x{spec['height']} at {fps} fps"
+    report.append(f"output: {'x'.join(map(str, output_size(spec['width'], spec['height'], draft)))} at {fps} fps"
                   + (f" (draft: asked {spec['fps']} fps)" if fps != spec["fps"] else ""))
     report += [f"voice[{i}] {v['start']:.2f}-{v['end']:.2f}s words={len(v['words'])}" for i, v in enumerate(timings)]
     if preview:
