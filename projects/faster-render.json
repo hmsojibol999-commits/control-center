@@ -4,7 +4,7 @@
  "goal": "Cut final render time and re-render pain without lowering final quality: fix in cheap drafts, final once on all 20 GitHub jobs (main account only), re-render only changed parts.",
  "status": "active",
  "created": "2026-12-27T08:37:52.541Z",
- "updated": "2026-12-27T10:08:02.012Z",
+ "updated": "2026-12-27T10:08:14.834Z",
  "tasks": [
   {
    "id": 1,
@@ -56,7 +56,8 @@
   "12-27T09:35 auto: render_html job 481ef717c670449d943f8cf19e1f63f7",
   "12-27T10:00 auto: run_command 58678f6a: export GH_TOKEN=\"${GH_TOKEN:-$GITHUB_TOKEN}\"; R=$GITHUB_REPOSITORY; id=52088921995",
   "12-27T10:05 auto: run_command 7be08f17: export GH_TOKEN=\"${GH_TOKEN:-$GITHUB_TOKEN}\"",
-  "12-27T10:08 Job 481ef717 checked; starting T3"
+  "12-27T10:08 Job 481ef717 checked; starting T3",
+  "12-27T10:08 auto: run_command f0f49dd1: sed -n '815,1060p' scripts/render_html.py; echo ----- STAGES; sed -n '150,330p' scripts/render_stage"
  ],
  "notes": [
   "12-27 Sajib: fix in fast low drafts; final once, full quality, up to 20 jobs at once; after a fix re-render changed parts only.",
