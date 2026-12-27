@@ -4,7 +4,7 @@
  "goal": "Cut final render time and re-render pain without lowering final quality: fix in cheap drafts, final once on all 20 GitHub jobs (main account only), re-render only changed parts.",
  "status": "active",
  "created": "2026-12-27T08:37:52.541Z",
- "updated": "2026-12-27T08:37:56.499Z",
+ "updated": "2026-12-27T08:38:28.570Z",
  "tasks": [
   {
    "id": 1,
@@ -45,7 +45,9 @@
  "decisions": [],
  "next": "Task 1: scripts/render_stages.py + render_html.py balanced chunks, MAX_FRAME_SHARDS=20, test.",
  "last_sha": "b3bd9d5e9aeaa098b5c0a39fee06bc80295d1e43",
- "log": [],
+ "log": [
+  "12-27T08:38 auto: commit a93316d to dev: faster-render T1: 20 frame jobs, balanced short chunks on sharded renders"
+ ],
  "notes": [],
  "plan": "Baseline (run 51970148813, 216 s draft, 8 frame jobs): total 2871 s; frame jobs 1221-2502 s (uneven); non-frame about 320 s.\nWorkflow wanted: stills -> fast low draft (fix here) -> full-quality stills -> one final on 20 jobs -> later fixes re-render only changed chunks.\nHow: (1) MAX_FRAME_SHARDS 20, short balanced chunks (jobs x 4 workers x rounds) in sharded path. (2) measure on a draft vs baseline; setup time per job. (3) faster draft (720p/20fps). (4) partial re-render: keep chunks longer than 1 day, detect changed time ranges safely. (5) lighten heavy pages with same look. (6) skill/docs, check, ask before ship.\nRules: dev only; no quality change in final; audio untouched; no splitting to other accounts was NOT confirmed by Sajib as his rule."
 }
