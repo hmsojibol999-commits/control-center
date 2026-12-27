@@ -4,7 +4,7 @@
  "goal": "Cut final render time and re-render pain without lowering final quality: fix in cheap drafts, final once on all 20 GitHub jobs (main account only), re-render only changed parts.",
  "status": "active",
  "created": "2026-12-27T08:37:52.541Z",
- "updated": "2026-12-27T12:59:51.158Z",
+ "updated": "2026-12-27T13:08:21.189Z",
  "tasks": [
   {
    "id": 1,
@@ -55,7 +55,6 @@
  "next": "1) check_render d903d96b29fa453db286bcd5a43f26ae (patch re-test, base f97dd1ce, watch face #cad4de). 2) Look at frames 38-51 s (47.35-50.3 s must be blue). 3) CI on 1211e74 green, 'colour test OK' in log. 4) Ask Sajib before ship.",
  "last_sha": "1211e742b29ccd6a045bb414c7fb7434c40dc7ad",
  "log": [
-  "12-27T10:26 auto: run_command a7fedec6: sed -n '60,95p' scripts/render_stages.py; echo ----; sed -n '1080,1115p' scripts/render_html.py; gre",
   "12-27T10:27 auto: run_command 81e67801: set -e",
   "12-27T10:29 auto: run_command 98aafe94: set -e",
   "12-27T10:30 auto: run_command b29f845a: set -e",
@@ -94,7 +93,8 @@
   "12-27T12:58 auto: run_command 4bbfe3ff: set -e",
   "12-27T12:59 auto: render_html job d903d96b29fa453db286bcd5a43f26ae",
   "12-27T12:59 auto: commit 1211e74 to dev: CI: run test_partial_render.py with the other python tests (it was not run anywh",
-  "12-27T12:59 patch re-test queued d903d96b29fa453db286bcd5a43f26ae; CI list fix 1211e74"
+  "12-27T12:59 patch re-test queued d903d96b29fa453db286bcd5a43f26ae; CI list fix 1211e74",
+  "12-27T13:08 auto: run_command 4b74db0c: set -e"
  ],
  "notes": [
   "12-27 Sajib: fix in fast low drafts; final once, full quality, up to 20 jobs at once; after a fix re-render changed parts only.",
