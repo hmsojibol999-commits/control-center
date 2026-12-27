@@ -4,7 +4,7 @@
  "goal": "Push the current Three.js engine to its limit: automated Visual QA, procedural 3D modeling, advanced animation, so Claude can invent new visual solutions, not only copy references. No Babylon or other renderer.",
  "status": "active",
  "created": "2026-12-25T18:25:47.959Z",
- "updated": "2026-12-27T13:29:31.847Z",
+ "updated": "2026-12-27T13:30:30.099Z",
  "tasks": [
   {
    "id": 1,
@@ -86,7 +86,6 @@
  "next": "Shipped 11ef10d (G1, G2, G3, 3 ideas). Left: task 7 Sajib's judgement on D1 drafts, task 9 audit points 2-4 from him, task 10 docs. Backlog: detail check part count misses loop-built parts (false warning on examples/look-test.html).",
  "last_sha": "b3bd9d5e9aeaa098b5c0a39fee06bc80295d1e43",
  "log": [
-  "12-26T17:21 auto: render_html job 9656e2c15e9443669432e129ca4a2fee",
   "12-26T17:23 auto: run_command 1c8a7271: sleep 20; curl -s -H \"Authorization: Bearer ${GH_TOKEN:-$GITHUB_TOKEN}\" \"https://api.github.com/repo",
   "12-26T17:26 auto: run_command d2f0776e: curl -s -H \"Authorization: Bearer ${GH_TOKEN:-$GITHUB_TOKEN}\" \"https://api.github.com/repos/hmsojibo",
   "12-26T17:26 auto: render_html job fa0bb2d5bf4240b985f058bd447ed5a4",
@@ -125,7 +124,8 @@
   "12-27T13:26 auto: run_command 5752a5e9: ls videos/d1/",
   "12-27T13:26 auto: run_command 8abe0421: echo \"--- which job rendered which d1 page\"",
   "12-27T13:27 auto: run_command f5768116: echo \"--- fx-model browser test\"",
-  "12-27T13:29 auto: run_command 83ff1b9c: set -e"
+  "12-27T13:29 auto: run_command 83ff1b9c: set -e",
+  "12-27T13:30 auto: commit 23d029f to dev: CAPABILITIES: add A21 (visual-engine-v2: visual QA, detail check, fx-model, fx-r"
  ],
  "notes": [
   "12-26 Sajib: gather all remaining work and reports into one project and start.",
