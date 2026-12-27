@@ -4,7 +4,7 @@
  "goal": "Cut final render time and re-render pain without lowering final quality: fix in cheap drafts, final once on all 20 GitHub jobs (main account only), re-render only changed parts.",
  "status": "active",
  "created": "2026-12-27T08:37:52.541Z",
- "updated": "2026-12-27T12:34:28.165Z",
+ "updated": "2026-12-27T12:53:26.834Z",
  "tasks": [
   {
    "id": 1,
@@ -55,7 +55,6 @@
  "next": "command_result 089ce2fe4e1a407eafb4f244abb8688f (grey + block-mean-colour-shift data). Then: add shift check in reuse_video.py/partial_render.py + test, check, re-test, ask before ship.",
  "last_sha": "fcd3c31a5a300401e770d10f32f7308e86dc62fd",
  "log": [
-  "12-27T10:15 auto: run_command 30cda903: sed -n '18,30p;300,314p' cloudflare/skills.ts; echo ----DIGEST; sed -n '17,21p;175,195p' cloudflare/",
   "12-27T10:15 auto: run_command a8eb2bff: set -e",
   "12-27T10:24 auto: run_command ece5a995: cat scripts/chunk_plan.py; cat scripts/reuse_video.py; grep -n 'reuse\\|old.mp4' scripts/render_html.",
   "12-27T10:24 auto: run_command 851afb06: set -e",
@@ -94,7 +93,8 @@
   "12-27T12:14 auto: run_command ff4edcdc: set -e",
   "12-27T12:15 T8 measurement job ff4edcdcf39148ff89c12c964ed40ff8 running (script is inline, not committed).",
   "12-27T12:34 auto: run_command 089ce2fe: set -e",
-  "12-27T12:34 Run 1 (ff4edcdc): kept chunks 32,33 grey 11.5/10.0 <12 = cause. RGB abs diff useless (same page up to 26). Run 2: 089ce2fe (~19 min)."
+  "12-27T12:34 Run 1 (ff4edcdc): kept chunks 32,33 grey 11.5/10.0 <12 = cause. RGB abs diff useless (same page up to 26). Run 2: 089ce2fe (~19 min).",
+  "12-27T12:53 auto: commit fbc789c to dev: patch_video: also compare block average colour, so a light tint is re-rendered ("
  ],
  "notes": [
   "12-27 Sajib: fix in fast low drafts; final once, full quality, up to 20 jobs at once; after a fix re-render changed parts only.",
