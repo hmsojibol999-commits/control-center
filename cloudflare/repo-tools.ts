@@ -12,8 +12,6 @@ export interface RepoEnv {
   GH_OWNER: string;
   GH_REPO: string;
   GH_REF?: string;
-  GH_TOKEN_2?: string;
-  GH_OWNER_2?: string;
 }
 
 import { trimOutput } from "../src/trim-output.js";
