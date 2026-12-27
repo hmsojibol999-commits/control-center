@@ -4,7 +4,7 @@
  "goal": "Cut final render time and re-render pain without lowering final quality: fix in cheap drafts, final once on all 20 GitHub jobs (main account only), re-render only changed parts.",
  "status": "active",
  "created": "2026-12-27T08:37:52.541Z",
- "updated": "2026-12-27T12:09:40.618Z",
+ "updated": "2026-12-27T12:09:44.831Z",
  "tasks": [
   {
    "id": 1,
@@ -40,6 +40,11 @@
    "id": 7,
    "title": "Docs, check, ask Sajib before ship",
    "status": "doing"
+  },
+  {
+   "id": 8,
+   "title": "Fix patch_video stale chunks: compare colour not grey, lower threshold after measuring same-page baseline; re-test on owl watch-colour edit; ask before ship",
+   "status": "todo"
   }
  ],
  "decisions": [
@@ -47,10 +52,9 @@
   "T6 closed with no page change: WHY: measured on Owl page, shadow 1024 saves only 5%; no-shadow 15% and scale1 22% change the look; Sajib wants final quality unchanged.",
   "Sajib said 'ship koro' (12-27): dev shipped to main, merge 20e6067."
  ],
- "next": "check_render ba77d6fbca73471f849484ed265f1f53: log should show 'Partial render: N of M chunks kept'; watch face blue at 39-50 s only; compare time with 15m34s.",
+ "next": "Ask Sajib to fix patch_video (scripts/reuse_video.py MAX_BLOCK_DIFF=12, grey only; partial_render.py). Until fixed do not use patch_video on finals (or pass redo ranges).",
  "last_sha": "fa4307cdd2c42070ed7b80f491bd26db6ae894f1",
  "log": [
-  "12-27T09:34 auto: run_command 309eb71c: set -u",
   "12-27T09:35 auto: render_html job 481ef717c670449d943f8cf19e1f63f7",
   "12-27T10:00 auto: run_command 58678f6a: export GH_TOKEN=\"${GH_TOKEN:-$GITHUB_TOKEN}\"; R=$GITHUB_REPOSITORY; id=52088921995",
   "12-27T10:05 auto: run_command 7be08f17: export GH_TOKEN=\"${GH_TOKEN:-$GITHUB_TOKEN}\"",
@@ -89,7 +93,8 @@
   "12-27T12:03 auto: run_command e67ec95f: gh run view 52103686357 --log 2>&1 | grep -E \"Partial render|gh auth|GH_TOKEN|HTTP\" | cut -c1-220 | ",
   "12-27T12:05 auto: run_command 1f10de42: gh run view 52103686357 --log | grep -E \"Partial render(:| not)\" > p.txt; echo jobs $(wc -l < p.txt)",
   "12-27T12:07 auto: run_command 8ebc9018: set -e",
-  "12-27T12:09 auto: run_command 78263737: echo \"- 2026-12-27: patch_video compare is grey-only with block threshold 12 (scripts/reuse_video.py"
+  "12-27T12:09 auto: run_command 78263737: echo \"- 2026-12-27: patch_video compare is grey-only with block threshold 12 (scripts/reuse_video.py",
+  "12-27T12:09 patch_video bug found; GAPS/WEAK_POINTS line commit via run_command 78263737."
  ],
  "notes": [
   "12-27 Sajib: fix in fast low drafts; final once, full quality, up to 20 jobs at once; after a fix re-render changed parts only.",
@@ -101,5 +106,5 @@
   "render_html: top-level rate failed as string; put rate per voiceover line."
  ],
  "plan": "Baseline (run 51970148813, 216 s draft, 8 frame jobs): total 2871 s; frame jobs 1221-2502 s (uneven); non-frame about 320 s.\nWorkflow wanted: stills -> fast low draft (fix here) -> full-quality stills -> one final on 20 jobs -> later fixes re-render only changed chunks.\nHow: (1) MAX_FRAME_SHARDS 20, short balanced chunks (jobs x 4 workers x rounds) in sharded path. (2) measure on a draft vs baseline; setup time per job. (3) faster draft (720p/20fps). (4) partial re-render: keep chunks longer than 1 day, detect changed time ranges safely. (5) lighten heavy pages with same look. (6) skill/docs, check, ask before ship.\nRules: dev only; no quality change in final; audio untouched; no splitting to other accounts was NOT confirmed by Sajib as his rule.",
- "report": "T7 draft VERIFIED (job f97dd1ce20c042068b63e400dd7e68fd, run 52099755968): 1280x720, 20.0 fps, 225 s video, 15m34s wall (baseline 2871 s, 216 s video, 8 jobs). -16.1 LUFS. Black 186.35-201.7 s = story black with subtitle (sheet). Still picture up to 7.3 s at 88.8 s. check PASS on dev fa4307c. NOT verified: patch_video. Nothing shipped."
+ "report": "patch_video test job ba77d6fbca73471f849484ed265f1f53: 6m16s vs 15m34s, 144/152 chunks kept. BUG: 47.35-50.3 s kept OLD frames (watch face still cream; verified by frame sheet, run_command 8ebc9018). Only 38.45-47.35 s updated. Shipped code on main has this bug. Not fixed."
 }
