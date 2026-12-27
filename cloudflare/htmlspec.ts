@@ -76,6 +76,9 @@ export const HtmlSpecShape = {
   music_volume: z.number().min(0).max(1).default(0.35),
   sound_preset: z.enum(["clean", "punchy", "cinematic", "calm"]).optional(),
   reuse_video: httpsUrl.optional().describe("Earlier video_url: remix sound only."),
+  patch_video: httpsUrl.optional().describe("Earlier video_url of the same length: render only the chunks that changed."),
+  redo: z.array(z.tuple([z.number().min(0), z.number().min(0)])).max(20).optional()
+    .describe("With patch_video: [start,end] seconds to render again even if they look unchanged."),
   assets: z.array(z.object({
     name: z.string().regex(/^[A-Za-z0-9_-][A-Za-z0-9._-]{0,79}$/, "plain file name only"),
     url: httpsUrl,

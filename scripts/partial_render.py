@@ -4,6 +4,7 @@ The final join copies the chunk streams, so every chunk of an earlier video star
 out again without re-encoding. This works only when the chunk bounds are the same as in that render.
 """
 import pathlib
+import shutil
 import subprocess
 
 
@@ -42,3 +43,27 @@ def split_old(old, bounds, folder):
         if not piece.exists() or frame_count(piece) != last - first:
             raise ValueError(f"cannot cut the earlier video at frame {first}: a full render is needed")
     return pieces
+
+
+def keep_unchanged(old, bounds, chunks, fps, size, frame, redo, folder):
+    """Copy every unchanged chunk of `old` to its new path. `chunks` is [(index, path, first, last)] still to
+    render; frame(n) returns a screenshot of frame n of the current page. Returns the indexes kept."""
+    import reuse_video
+    w, h, rate, _ = reuse_video.probe(old)
+    if (w, h) != tuple(size) or abs(rate - fps) > 0.01:
+        raise ValueError(f"earlier video is {w}x{h} {rate:g}fps: a full render is needed")
+    pieces = split_old(old, bounds, folder)
+    forced = forced_chunks(bounds, fps, redo)
+    kept = []
+    for index, path, first, last in chunks:
+        if index in forced:
+            continue
+        for n in sample_frames(first, last):
+            before = reuse_video.old_frame(pieces[index], max(0.0, (n - first - 0.5) / fps))
+            diff = reuse_video.block_diff(reuse_video.grey(frame(n), tuple(size)), reuse_video.grey(before))
+            if diff > reuse_video.MAX_BLOCK_DIFF:
+                break
+        else:
+            shutil.copy(pieces[index], path)
+            kept.append(index)
+    return kept

@@ -838,12 +838,8 @@ def output_size(width, height, draft):
     return round(width * k / 2) * 2, round(height * k / 2) * 2
 
 
-def _chunk_worker(job):
-    """Render frames [first, last) in its own browser; lossless PNG goes straight into x264. seek(t) is pure,
-    so any chunk can start anywhere and the result equals a one-pass render."""
-    (html, libs, assets_dir, allowed, width, height, fps, duration, first, last, path, scale, enc, threads, size) = job
-    part = str(path) + ".part.mp4"
-
+def _open_page(p, html, libs, assets_dir, allowed, width, height, scale):
+    """A browser with the page loaded and ready, set up exactly as for rendering."""
     def route(r):
         url = r.request.url.split("?")[0].split("#")[0]
         if url == ORIGIN:
@@ -856,19 +852,29 @@ def _chunk_worker(job):
             return r.fulfill(path=str(pathlib.Path(assets_dir) / rel[7:]), content_type=kind)
         return r.abort()
 
+    browser = p.chromium.launch(args=["--proxy-server=http://127.0.0.1:9",
+                                      "--force-webrtc-ip-handling-policy=disable_non_proxied_udp", *GL_ARGS])
+    context = browser.new_context(viewport={"width": width, "height": height},
+                                  device_scale_factor=scale, service_workers="block")
+    context.route("**/*", route)
+    context.route_web_socket("**/*", lambda ws: ws.close())
+    page = context.new_page()
+    page.set_default_timeout(120_000)  # heavy pages: 4 browsers loading at once passed 30 s (run 52084782653)
+    page.goto(ORIGIN, wait_until="load")
+    page.add_style_tag(content="[data-render-hide]{display:none!important}")
+    page.evaluate("() => document.fonts.ready.then(() => true)")
+    page_ready.wait_ready(page)
+    return browser, page
+
+
+def _chunk_worker(job):
+    """Render frames [first, last) in its own browser; lossless PNG goes straight into x264. seek(t) is pure,
+    so any chunk can start anywhere and the result equals a one-pass render."""
+    (html, libs, assets_dir, allowed, width, height, fps, duration, first, last, path, scale, enc, threads, size) = job
+    part = str(path) + ".part.mp4"
+
     with sync_playwright() as p:
-        browser = p.chromium.launch(args=["--proxy-server=http://127.0.0.1:9",
-                                          "--force-webrtc-ip-handling-policy=disable_non_proxied_udp", *GL_ARGS])
-        context = browser.new_context(viewport={"width": width, "height": height},
-                                      device_scale_factor=scale, service_workers="block")
-        context.route("**/*", route)
-        context.route_web_socket("**/*", lambda ws: ws.close())
-        page = context.new_page()
-        page.set_default_timeout(120_000)  # heavy pages: 4 browsers loading at once passed 30 s (run 52084782653)
-        page.goto(ORIGIN, wait_until="load")
-        page.add_style_tag(content="[data-render-hide]{display:none!important}")
-        page.evaluate("() => document.fonts.ready.then(() => true)")
-        page_ready.wait_ready(page)
+        browser, page = _open_page(p, html, libs, assets_dir, allowed, width, height, scale)
         ffmpeg = subprocess.Popen(
             ["ffmpeg", "-y", "-loglevel", "error", "-f", "image2pipe", "-c:v", "png", "-framerate", str(fps), "-i", "-",
              "-vf", f"scale={size[0]}:{size[1]}:flags=lanczos", "-threads", str(threads)] + enc + [part],
@@ -884,6 +890,29 @@ def _chunk_worker(job):
         browser.close()
     os.replace(part, path)
     return str(path)
+
+
+def _keep_old_chunks(spec, html, libs, assets_dir, allowed, fps, duration, size, scale, bounds, pending):
+    """patch_video: take unchanged chunks from the earlier video. Any problem means: render everything."""
+    import partial_render
+    import reuse_video
+    try:
+        reuse_video.fetch(spec["patch_video"], OUT / "old.mp4", urllib.request.build_opener(HttpsOnlyRedirect))
+        with sync_playwright() as p:
+            browser, page = _open_page(p, html, libs, assets_dir, allowed, spec["width"], spec["height"], scale)
+
+            def frame(n):
+                page.evaluate("t => seek(t)", min(n / fps, duration - 0.001))
+                return page.screenshot(type="png")
+
+            kept = partial_render.keep_unchanged(OUT / "old.mp4", bounds, pending, fps, size, frame,
+                                                 spec.get("redo") or [], OUT / "old_cut")
+            browser.close()
+    except (ValueError, OSError, subprocess.CalledProcessError) as error:
+        print(f"Partial render not possible, rendering all: {error}", flush=True)
+        return []
+    print(f"Partial render: {len(kept)} of {len(pending)} chunks kept from the earlier video", flush=True)
+    return kept
 
 
 def render_frames(html, libs, assets_dir, allowed, spec, frames, fps, duration, silent, draft, part=None,
@@ -909,6 +938,10 @@ def render_frames(html, libs, assets_dir, allowed, spec, frames, fps, duration, 
     pending = [c for c in chunks if not c[1].exists()]
     print(f"Frames: {frames} in {len(chunks)} chunks, {len(chunks) - len(pending)} reused, {workers} workers", flush=True)
     libs_str = {k: str(v) for k, v in libs.items()}
+    if pending and spec.get("patch_video"):
+        kept = set(_keep_old_chunks(spec, html, libs_str, str(assets_dir), sorted(allowed), fps, duration, size, scale,
+                                    bounds, pending))
+        pending = [c for c in pending if c[0] not in kept]
     for attempt in range(3):
         if not pending:
             break
