@@ -2,9 +2,9 @@
  "slug": "visual-engine-v2",
  "name": "visual-engine-v2",
  "goal": "Push the current Three.js engine to its limit: automated Visual QA, procedural 3D modeling, advanced animation, so Claude can invent new visual solutions, not only copy references. No Babylon or other renderer.",
- "status": "active",
+ "status": "done",
  "created": "2026-12-25T18:25:47.959Z",
- "updated": "2026-12-27T13:30:36.437Z",
+ "updated": "2026-12-27T13:39:56.249Z",
  "tasks": [
   {
    "id": 1,
@@ -81,7 +81,8 @@
   "Sajib 12-26: headphone video is NOT to be remade now. Detail floor rule added to best-video 5a for every type (dev d025b05).",
   "Sajib 12-26: before every NEW video ask him once for enough info (best-video 7), replaces 12-25 no-questions. Best quality by default from engine and agent. WHY: his order.",
   "Sajib 12-26: work must survive a limit: commit skeleton then small parts (AGENT_CARD), video page one commit per scene (make-video 5). Dev d67ebdf.",
-  "Sajib 12-26 12:35: do all remaining (G1, G2, G3, 3-ideas in intake), then ship when check passes. No further ship question needed."
+  "Sajib 12-26 12:35: do all remaining (G1, G2, G3, 3-ideas in intake), then ship when check passes. No further ship question needed.",
+  "Sajib 12-27 19:39: stop this project and treat it as complete; D1 drafts had nothing worth judging. Tasks 7 and 9 dropped, not done."
  ],
  "next": "Wait for Sajib: (7) his judgement of the 5 D1 drafts (sheet sent 12-27), (9) audit points 2-4 or 'drop'. Then fix engine per judgement, CI green, ask ship (dev 23d029f: CAPABILITIES A21).",
  "last_sha": "23d029ff41f35aaf162c9ad64075634d25f00441",
@@ -146,5 +147,5 @@
   "12-27 render plan (Sajib): fix in fast low-quality drafts; final once, full quality, all 20 jobs; after a fix avoid full re-render (changed parts only); chunks balanced. Code change not yet approved."
  ],
  "plan": "SOURCES: GPT report 12-26 (no new renderer; procedural modeling + advanced animation + auto visual QA). Audit report point 1 (gate runs only developer CHECKS; looks not judged). Audit points 2-4 NOT received yet. Open items of visual-capability-upgrade (T12 fresh-chat proof, Q5).\n\nRULES: dev only; no merge/ship without Sajib's yes; no paid/GPU/large model; no templates; seek(t) purity; audio engine untouched; old pages unchanged.\n\nORDER:\nA. Visual QA first (needed to measure the rest). scripts/visual_qa.py: runs on every preview without CHECKS: dark/blown/flat/near-empty frames, text contrast from pixels, text overlap. Report-only first; measure baseline on real pages; only then block clear faults in the final render, with a written override reason. Aesthetic review rubric by the agent (composition, lighting, colour, hierarchy); it is self-review, not independent proof.\nB. Procedural modeling (lib/fx-model): sweep along curve, array/scatter, noise deform, CSG (only if possible without a new package, else decide), bevelled parts.\nC. Animation (lib/fx-rig): timeline, path follow, IK, gear/linkage motion, secondary motion (pure per t).\nD. Proof: 5 briefs without reference (product ad, cinematic 3D, science, architecture, abstract motion) from a fresh chat; Sajib judges frames. Fix engine, not one video.\n\nLATER BACKLOG (WAITING.md, not started here): Kaggle GPU, upload/web testing, voice research, engine-final leftovers. Heart video: final job f1befbf96047421dad53f5809b5e230e still to check and deliver.",
- "report": "12-27: docs done (CAPABILITIES A21, dev 23d029f). fx-model browser test PASS (job f576811649c942bb8a380d366be3f351); CI success on 7825a7c. D1 sheet sent to Sajib: 1 abstract 72190cbb, 2 arch 8265d13f, 3 cinema ef9beced, 4 science 824a20b6, 5 ad 6a6501d3 (made before G1-G3). Not done: Sajib's judgement, audit points 2-4, ship. Backlog: detail check misses loop-built parts."
+ "report": "Closed by Sajib's order. Tasks 7 (D1 judgement) and 9 (audit points 2-4) dropped. Docs in CAPABILITIES A21 (dev 23d029f, not shipped)."
 }
