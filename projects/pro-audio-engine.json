@@ -2,9 +2,9 @@
  "slug": "pro-audio-engine",
  "name": "pro-audio-engine",
  "goal": "Upgrade control-center's existing audio subsystem into a professional event-driven sound engine (recorded asset catalog, sound director plan, peak-aligned events, stereo multibus mix, sound sync QA, VELA A/B/C). Zero budget, no rebuild.",
- "status": "paused",
+ "status": "done",
  "created": "2026-12-24T17:14:41.506Z",
- "updated": "2026-12-25T05:46:23.124Z",
+ "updated": "2026-12-27T15:00:07.238Z",
  "tasks": [
   {
    "id": 1,
@@ -78,10 +78,11 @@
   "Sound test video defaults: 1920x1080, no voice, on-screen English sound names, on dev. Why: voice would mask sounds; names let Sajib judge each one.",
   "Order: remaining code (S8 leftovers, S9, mixer, QA, docs) with unit tests only; final video test last. Why: Sajib's instruction 12-25 01:42.",
   "Test video uses one bed, rec_minimal; other 5 beds not in it. Why: engine plays one bed per video, and minimal masks single sounds least.",
-  "Engine work follows SOUND_ENGINE_REPORT.md (dev), section C order. Why: Sajib asked for a verified report first and work according to it."
+  "Engine work follows SOUND_ENGINE_REPORT.md (dev), section C order. Why: Sajib asked for a verified report first and work according to it.",
+  "Sajib 12-27 21:00: drop this project too; remaining tasks not done."
  ],
  "next": "Sajib reads SOUND_ENGINE_REPORT.md. On his OK start step C1 (final level: static gain instead of single-pass loudnorm) with unit test + audio measurement. No render until the report steps pass.",
- "last_sha": "8394b594fc603ed338bc9cbdcaf4adac644999f1",
+ "last_sha": "23d029ff41f35aaf162c9ad64075634d25f00441",
  "log": [
   "12-24T19:37 auto: commit 7902219 to dev: examples: 60 s sound test video (every catalog sound numbered on screen, plus sy",
   "12-24T19:38 auto: render_html job ecc43ae52eae4231ae13aca93e5917ec (preview)",
