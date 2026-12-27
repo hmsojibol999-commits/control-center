@@ -4,7 +4,7 @@
  "goal": "3D videos with rich detail at low token cost: agent picks and arranges ready parts instead of modelling from scratch. See WAITING.md builder-library.",
  "status": "planning",
  "created": "2026-12-27T15:36:04.969Z",
- "updated": "2026-12-27T15:37:50.341Z",
+ "updated": "2026-12-27T15:38:20.845Z",
  "tasks": [
   {
    "id": 1,
@@ -23,7 +23,8 @@
  "log": [
   "12-27T15:36 auto: run_command 2522ac98: set -e",
   "12-27T15:36 auto: run_command cbd37690: curl -s -A docuvideo-sample 'https://api.polyhaven.com/assets?t=models' > /tmp/m.json",
-  "12-27T15:37 auto: run_command d35a8a9a: curl -s -A docuvideo-sample 'https://api.polyhaven.com/assets?t=models' > /tmp/m.json"
+  "12-27T15:37 auto: run_command d35a8a9a: curl -s -A docuvideo-sample 'https://api.polyhaven.com/assets?t=models' > /tmp/m.json",
+  "12-27T15:38 auto: run_command 2333aae4: curl -s -A docuvideo-sample 'https://api.polyhaven.com/assets?t=models' | python3 -c \""
  ],
  "notes": [
   "Sajib 12-27: main goal is 3D video; quality must be good; show a picture before building.",
