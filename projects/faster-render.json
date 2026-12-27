@@ -4,7 +4,7 @@
  "goal": "Cut final render time and re-render pain without lowering final quality: fix in cheap drafts, final once on all 20 GitHub jobs (main account only), re-render only changed parts.",
  "status": "active",
  "created": "2026-12-27T08:37:52.541Z",
- "updated": "2026-12-27T12:03:36.832Z",
+ "updated": "2026-12-27T12:05:21.531Z",
  "tasks": [
   {
    "id": 1,
@@ -50,7 +50,6 @@
  "next": "check_render ba77d6fbca73471f849484ed265f1f53: log should show 'Partial render: N of M chunks kept'; watch face blue at 39-50 s only; compare time with 15m34s.",
  "last_sha": "fa4307cdd2c42070ed7b80f491bd26db6ae894f1",
  "log": [
-  "12-27T09:24 auto: run_command 6d3d63f9: export GH_TOKEN=\"${GH_TOKEN:-$GITHUB_TOKEN}\"; R=$GITHUB_REPOSITORY; id=52084782653",
   "12-27T09:31 auto: commit 9e5dbd5 to dev: faster-render: 120 s page timeout in chunk workers; up to 40 frame jobs, 20 at o",
   "12-27T09:33 auto: run_command 9f230196: set -euo pipefail",
   "12-27T09:34 auto: run_command 309eb71c: set -u",
@@ -89,7 +88,8 @@
   "12-27T11:41 Shipped 20e6067. Cloudflare deploy not verified. patch_video still untested.",
   "12-27T11:46 auto: render_html job ba77d6fbca73471f849484ed265f1f53",
   "12-27T11:46 patch_video test queued: job ba77d6fbca73471f849484ed265f1f53 (draft, watch face colour edit, not committed, base f97dd1ce).",
-  "12-27T12:03 auto: run_command e67ec95f: gh run view 52103686357 --log 2>&1 | grep -E \"Partial render|gh auth|GH_TOKEN|HTTP\" | cut -c1-220 | "
+  "12-27T12:03 auto: run_command e67ec95f: gh run view 52103686357 --log 2>&1 | grep -E \"Partial render|gh auth|GH_TOKEN|HTTP\" | cut -c1-220 | ",
+  "12-27T12:05 auto: run_command 1f10de42: gh run view 52103686357 --log | grep -E \"Partial render(:| not)\" > p.txt; echo jobs $(wc -l < p.txt)"
  ],
  "notes": [
   "12-27 Sajib: fix in fast low drafts; final once, full quality, up to 20 jobs at once; after a fix re-render changed parts only.",
