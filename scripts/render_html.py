@@ -853,6 +853,7 @@ def _chunk_worker(job):
         context.route("**/*", route)
         context.route_web_socket("**/*", lambda ws: ws.close())
         page = context.new_page()
+        page.set_default_timeout(120_000)  # heavy pages: 4 browsers loading at once passed 30 s (run 52084782653)
         page.goto(ORIGIN, wait_until="load")
         page.add_style_tag(content="[data-render-hide]{display:none!important}")
         page.evaluate("() => document.fonts.ready.then(() => true)")

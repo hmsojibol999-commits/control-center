@@ -23,7 +23,7 @@ from playwright.sync_api import sync_playwright  # noqa: E402
 OUT = rh.OUT
 SENTENCES_PER_SHARD = 6  # about 3-4 minutes of Chatterbox on one runner
 MAX_VOICE_SHARDS = 8
-MAX_FRAME_SHARDS = 20  # free plan runs 20 jobs at once; a final render uses all of them (Sajib 12-27)
+MAX_FRAME_SHARDS = 40  # more jobs than the 20 that run at once, so a free runner always has a next one
 
 
 def set_output(name, value):
@@ -235,8 +235,8 @@ def stage_timeline():
         sys.exit("Voice-over makes the video longer than the limit")
     frames = round(total * fps)
     total = frames / fps
-    # one runner per 10 s of video; each gets several chunks and renders them side by side
-    shards = max(1, min(MAX_FRAME_SHARDS, math.ceil(frames / (fps * 10))))
+    # one job per 6 s of video; each gets several chunks and renders them side by side
+    shards = 1 if frames <= fps * 10 else min(MAX_FRAME_SHARDS, math.ceil(frames / (fps * 6)))
     chunks = len(rh.chunk_plan.chunk_bounds(frames, fps, shards, rh.CHUNK_SECONDS))
 
     report = [f"duration={total:.2f}s"]
