@@ -4,7 +4,7 @@
  "goal": "Make Sonnet (free) turn a short brief into a premium video: visual direction, real 3D, motion, art styles, visual QA. Repo control-center, branch dev. No rewrite, no duplicate tools/skills.",
  "status": "active",
  "created": "2026-12-24T12:25:37.036Z",
- "updated": "2026-12-27T15:06:15.614Z",
+ "updated": "2026-12-27T15:06:22.483Z",
  "tasks": [
   {
    "id": 1,
@@ -79,7 +79,8 @@
   "12-24T16:44 auto: commit f454634 to dev: GAPS: repo_git merge does not start CI",
   "12-24T16:45 auto: ship dev -> main 89de393",
   "12-27T15:05 auto: run_command 39ce9863: git fetch -q origin dev claude-state 2>/dev/null; git fetch -q --unshallow origin 2>/dev/null; git f",
-  "12-27T15:06 auto: commit 5c8b8d9 to dev: WIP FX.medium: chalk (blackboard) style, shown in the medium test page\n\nCo-Autho"
+  "12-27T15:06 auto: commit 5c8b8d9 to dev: WIP FX.medium: chalk (blackboard) style, shown in the medium test page\n\nCo-Autho",
+  "12-27T15:06 auto: run_command 61b06872: set -e"
  ],
  "notes": [
   "Sajib 12-24 uploaded the master prompt and said 'Start the project': implementation authorised.",
