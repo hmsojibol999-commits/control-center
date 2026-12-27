@@ -822,15 +822,24 @@ def motion_strip(count, width, height):
                     "-frames:v", "1", "-q:v", "4", str(OUT / "motion.jpg")], check=True)
 
 
+import chunk_plan
+
 CHUNK_SECONDS = 2.5  # short chunks so every runner core has a browser to drive (measured 2.1x on 4 CPUs)
 
 
-def _chunk_worker(job):
-    """Render frames [first, last) in its own browser; lossless PNG goes straight into x264. seek(t) is pure,
-    so any chunk can start anywhere and the result equals a one-pass render."""
-    (html, libs, assets_dir, allowed, width, height, fps, duration, first, last, path, scale, enc, threads) = job
-    part = str(path) + ".part.mp4"
+DRAFT_FPS = 20
+DRAFT_SHORT_SIDE = 720
 
+
+def output_size(width, height, draft):
+    """Encoded picture size. A draft is shrunk so its short side is 720; the page keeps its full viewport,
+    so the layout is the same as in the final."""
+    k = min(1.0, DRAFT_SHORT_SIDE / min(width, height)) if draft else 1.0
+    return round(width * k / 2) * 2, round(height * k / 2) * 2
+
+
+def _open_page(p, html, libs, assets_dir, allowed, width, height, scale):
+    """A browser with the page loaded and ready, set up exactly as for rendering."""
     def route(r):
         url = r.request.url.split("?")[0].split("#")[0]
         if url == ORIGIN:
@@ -843,21 +852,32 @@ def _chunk_worker(job):
             return r.fulfill(path=str(pathlib.Path(assets_dir) / rel[7:]), content_type=kind)
         return r.abort()
 
+    browser = p.chromium.launch(args=["--proxy-server=http://127.0.0.1:9",
+                                      "--force-webrtc-ip-handling-policy=disable_non_proxied_udp", *GL_ARGS])
+    context = browser.new_context(viewport={"width": width, "height": height},
+                                  device_scale_factor=scale, service_workers="block")
+    context.route("**/*", route)
+    context.route_web_socket("**/*", lambda ws: ws.close())
+    page = context.new_page()
+    page.set_default_timeout(120_000)  # heavy pages: 4 browsers loading at once passed 30 s (run 52084782653)
+    page.goto(ORIGIN, wait_until="load")
+    page.add_style_tag(content="[data-render-hide]{display:none!important}")
+    page.evaluate("() => document.fonts.ready.then(() => true)")
+    page_ready.wait_ready(page)
+    return browser, page
+
+
+def _chunk_worker(job):
+    """Render frames [first, last) in its own browser; lossless PNG goes straight into x264. seek(t) is pure,
+    so any chunk can start anywhere and the result equals a one-pass render."""
+    (html, libs, assets_dir, allowed, width, height, fps, duration, first, last, path, scale, enc, threads, size) = job
+    part = str(path) + ".part.mp4"
+
     with sync_playwright() as p:
-        browser = p.chromium.launch(args=["--proxy-server=http://127.0.0.1:9",
-                                          "--force-webrtc-ip-handling-policy=disable_non_proxied_udp", *GL_ARGS])
-        context = browser.new_context(viewport={"width": width, "height": height},
-                                      device_scale_factor=scale, service_workers="block")
-        context.route("**/*", route)
-        context.route_web_socket("**/*", lambda ws: ws.close())
-        page = context.new_page()
-        page.goto(ORIGIN, wait_until="load")
-        page.add_style_tag(content="[data-render-hide]{display:none!important}")
-        page.evaluate("() => document.fonts.ready.then(() => true)")
-        page_ready.wait_ready(page)
+        browser, page = _open_page(p, html, libs, assets_dir, allowed, width, height, scale)
         ffmpeg = subprocess.Popen(
             ["ffmpeg", "-y", "-loglevel", "error", "-f", "image2pipe", "-c:v", "png", "-framerate", str(fps), "-i", "-",
-             "-vf", f"scale={width}:{height}:flags=lanczos", "-threads", str(threads)] + enc + [part],
+             "-vf", f"scale={size[0]}:{size[1]}:flags=lanczos", "-threads", str(threads)] + enc + [part],
             stdin=subprocess.PIPE)
         try:
             for n in range(first, last):
@@ -872,29 +892,56 @@ def _chunk_worker(job):
     return str(path)
 
 
-def render_frames(html, libs, assets_dir, allowed, spec, frames, fps, duration, silent, draft, part=None):
+def _keep_old_chunks(spec, html, libs, assets_dir, allowed, fps, duration, size, scale, bounds, pending):
+    """patch_video: take unchanged chunks from the earlier video. Any problem means: render everything."""
+    import partial_render
+    import reuse_video
+    try:
+        reuse_video.fetch(spec["patch_video"], OUT / "old.mp4", urllib.request.build_opener(HttpsOnlyRedirect))
+        with sync_playwright() as p:
+            browser, page = _open_page(p, html, libs, assets_dir, allowed, spec["width"], spec["height"], scale)
+
+            def frame(n):
+                page.evaluate("t => seek(t)", min(n / fps, duration - 0.001))
+                return page.screenshot(type="png")
+
+            kept = partial_render.keep_unchanged(OUT / "old.mp4", bounds, pending, fps, size, frame,
+                                                 spec.get("redo") or [], OUT / "old_cut")
+            browser.close()
+    except (ValueError, OSError, subprocess.CalledProcessError) as error:
+        print(f"Partial render not possible, rendering all: {error}", flush=True)
+        return []
+    print(f"Partial render: {len(kept)} of {len(pending)} chunks kept from the earlier video", flush=True)
+    return kept
+
+
+def render_frames(html, libs, assets_dir, allowed, spec, frames, fps, duration, silent, draft, part=None,
+                  shards=None):
     """Split the video into CHUNK_SECONDS chunks, render them in parallel browsers (a failed chunk is retried) and
     join them without re-encoding. Chunks already on disk from the same render are reused."""
     cpus = os.cpu_count() or 2
     workers = max(1, int(os.environ.get("RENDER_WORKERS") or min(4, cpus)))
     threads = max(2, cpus // workers)
+    size = output_size(spec["width"], spec["height"], draft)
     if draft:
-        scale, enc = 1, ["-c:v", "libx264", "-crf", "22", "-preset", "veryfast", "-pix_fmt", "yuv420p"]
+        scale, enc = size[0] / spec["width"], ["-c:v", "libx264", "-crf", "22", "-preset", "veryfast", "-pix_fmt", "yuv420p"]
     else:  # 2x supersampling, lossless frames, x264 slow crf 18 (measured: ~40% smaller than 15, VMAF within 1)
         scale, enc = 2, ["-c:v", "libx264", "-crf", "18", "-preset", "slow", "-profile:v", "high",
                          "-x264-params", "aq-mode=3", "-pix_fmt", "yuv420p"]
     folder = OUT / "chunks"
     folder.mkdir(exist_ok=True)
-    tag = hashlib.sha1(f"{html}|{fps}|{spec['width']}|{spec['height']}|{draft}".encode()).hexdigest()[:10]
-    size = int(fps * CHUNK_SECONDS)
-    chunks = []
-    for idx, first in enumerate(range(0, frames, size)):
-        chunks.append((idx, folder / f"{tag}_{idx:04d}.mp4", first, min(frames, first + size)))
+    tag = hashlib.sha1(f"{html}|{fps}|{spec['width']}|{spec['height']}|{draft}|{size}".encode()).hexdigest()[:10]
+    bounds = chunk_plan.chunk_bounds(frames, fps, part[1] if part else shards, CHUNK_SECONDS)
+    chunks = [(idx, folder / f"{tag}_{idx:04d}.mp4", first, last) for idx, (first, last) in enumerate(bounds)]
     if part is not None:  # sharded run: this runner renders chunk i when i % shards == shard, then stops
         chunks = [c for c in chunks if c[0] % part[1] == part[0]]
     pending = [c for c in chunks if not c[1].exists()]
     print(f"Frames: {frames} in {len(chunks)} chunks, {len(chunks) - len(pending)} reused, {workers} workers", flush=True)
     libs_str = {k: str(v) for k, v in libs.items()}
+    if pending and spec.get("patch_video"):
+        kept = set(_keep_old_chunks(spec, html, libs_str, str(assets_dir), sorted(allowed), fps, duration, size, scale,
+                                    bounds, pending))
+        pending = [c for c in pending if c[0] not in kept]
     for attempt in range(3):
         if not pending:
             break
@@ -903,7 +950,7 @@ def render_frames(html, libs, assets_dir, allowed, spec, frames, fps, duration, 
                                                     mp_context=multiprocessing.get_context("spawn")) as pool:
             futures = {pool.submit(_chunk_worker, (html, libs_str, str(assets_dir), sorted(allowed), spec["width"],
                                                    spec["height"], fps, duration, c[2], c[3], str(c[1]), scale, enc,
-                                                   threads)): c for c in pending}
+                                                   threads, size)): c for c in pending}
             for future in concurrent.futures.as_completed(futures):
                 c = futures[future]
                 try:
@@ -962,8 +1009,8 @@ def main():
         blocked.append(url[:120])
         return r.abort()
 
-    draft = bool(spec.get("draft"))  # quick check only: 30 fps, 1x, fast encode
-    fps = min(spec["fps"], 30) if draft else spec["fps"]
+    draft = bool(spec.get("draft"))  # quick check only: 720p, 20 fps, fast encode
+    fps = min(spec["fps"], DRAFT_FPS) if draft else spec["fps"]
     preview = bool(spec.get("preview"))
     silent = OUT / "silent.mp4"
     reused = ""  # report line when the picture of an earlier render is kept
@@ -1076,7 +1123,7 @@ def main():
                 try:
                     opener = urllib.request.build_opener(HttpsOnlyRedirect)
                     reuse_video.fetch(spec["reuse_video"], OUT / "old.mp4", opener)
-                    reused = reuse_video.prepare(OUT / "old.mp4", silent, spec["width"], spec["height"], fps, total,
+                    reused = reuse_video.prepare(OUT / "old.mp4", silent, *output_size(spec["width"], spec["height"], draft), fps, total,
                                                  lambda at: frame(at, True))
                 except (ValueError, OSError, subprocess.CalledProcessError) as error:
                     sys.exit(f"audio-only replace: {error}")
@@ -1091,7 +1138,7 @@ def main():
                 render_frames(html, libs, assets, allowed, spec, frames, fps, duration, silent, draft)
 
     report = [f"duration={total:.2f}s"]
-    report.append(f"output: {spec['width']}x{spec['height']} at {fps} fps"
+    report.append(f"output: {'x'.join(map(str, output_size(spec['width'], spec['height'], draft)))} at {fps} fps"
                   + (f" (draft: asked {spec['fps']} fps)" if fps != spec["fps"] else ""))
     report += [f"voice[{i}] {v['start']:.2f}-{v['end']:.2f}s words={len(v['words'])}" for i, v in enumerate(timings)]
     if preview:

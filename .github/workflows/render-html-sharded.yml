@@ -234,6 +234,7 @@ jobs:
     timeout-minutes: 120
     strategy:
       fail-fast: true
+      max-parallel: 20
       matrix:
         shard: ${{ fromJSON(needs.timeline.outputs.frame_shards) }}
     steps:

@@ -22,7 +22,7 @@ If a frame differs between two previews at the same time, something random or ti
 1. Read list_toolbox once. Write a 4-line brief: mood, colors, fonts, layout and motion.
 1b. Story, people or feeling: read skill:script-direction first (per-line table: emotion, pace, pause, face, music, camera, sfx, colour), then skill:emotion-craft for the peak line and a genre skill (genres-story, genres-info, english-shorts). Build the HTML from the table.
 2. Voice drives timing: use VOICE word times for every animation and sound, never guessed seconds.
-3. Preview: render_html with preview:true and preview_times (6 or fewer). check_render shows a contact sheet and a motion strip. Fix clipped text, overlap, frames that look alike. draft:true is a quick 30 fps check, never the final.
+3. Preview: render_html with preview:true and preview_times (6 or fewer). check_render shows a contact sheet and a motion strip. Fix clipped text, overlap, frames that look alike. Order, to save render time: stills (preview:true) and fix; one draft:true (720p, 20 fps) for motion and voice; stills again at the fixed moments; then ONE final. draft is never the final. Small picture fix after a final of the same length: patch_video:<old video_url> renders only changed chunks; redo:[[start,end]] forces seconds (changes under 1 s can be missed).
 4. Final render: preview:false. Times seen in tests (one run each, so only a guide): about 115 s for a 6 s voice video when its lines are cached, 250-290 s with a new line, about 540 s for a 17 s 1080p video. For a render of 2-3 minutes or more: start render_html once, do not poll in a loop, give the user the job_id.
 5. Before delivering any audio or video: run analyze_media with the full 32-character job_id. Report only what it measured. An UNSURE stays unsure. Fix real faults and render again.
 Limits: page max 500 KB; no internet in the page (use assets, make_image, find_asset); html_path is read from branch ref; engine_ref picks the render engine (default main); edits patches the file in memory without saving it.
@@ -307,7 +307,7 @@ Not verified: the numbers in 2, and that a fresh chat follows this without a rem
 4. VOICE: per-line emotion, voices per speaker; words feed captions (FX.words). Bangla and English mixed lines: see video-editing notes.
 5. BUILD: one HTML file, committed to dev at once (repo_commit). Palette and safe area: python scripts/design_check.py.
 6. PREVIEW: render_html preview:true, width 1080 height 1920. Read the report: motion scan, layout scan (OFF SCREEN, CUT TEXT, outside safe area), placeholder text. Fix, then preview again.
-7. RENDER: draft:true first; the final render only when the preview is clean. A render of 2-3 min or more: start once, give the job_id, do not poll.
+7. RENDER: stills (stage 6) -> one draft:true (720p, 20 fps) -> fix -> stills of the fixed moments (preview_times) -> ONE final. A render of 2-3 min or more: start once, give the job_id, do not poll.
 8. QC: analyze_media with the full 32-hex job_id and the script: words 100 percent, no black, frozen, clipping, jump, long silence. Optional: python scripts/script_check.py script.txt narration.txt.
 RETRY: if a stage fails, fix the cause and rerun that stage only. Maximum 2 retries per stage. Then stop and report: what failed, what was tried, what is left. Never loop.
 FALLBACK: size, fps or a voice not possible = say so in one line and use the nearest (1080x1920 at 30 fps, edge voice). Never claim a result no tool measured.
