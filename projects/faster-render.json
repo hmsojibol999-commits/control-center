@@ -4,7 +4,7 @@
  "goal": "Cut final render time and re-render pain without lowering final quality: fix in cheap drafts, final once on all 20 GitHub jobs (main account only), re-render only changed parts.",
  "status": "active",
  "created": "2026-12-27T08:37:52.541Z",
- "updated": "2026-12-27T13:08:21.189Z",
+ "updated": "2026-12-27T13:09:49.385Z",
  "tasks": [
   {
    "id": 1,
@@ -44,7 +44,7 @@
   {
    "id": 8,
    "title": "Fix patch_video stale chunks: compare colour not grey, lower threshold after measuring same-page baseline; re-test on owl watch-colour edit; ask before ship",
-   "status": "doing"
+   "status": "done"
   }
  ],
  "decisions": [
@@ -52,10 +52,9 @@
   "T6 closed with no page change: WHY: measured on Owl page, shadow 1024 saves only 5%; no-shadow 15% and scale1 22% change the look; Sajib wants final quality unchanged.",
   "Sajib said 'ship koro' (12-27): dev shipped to main, merge 20e6067."
  ],
- "next": "1) check_render d903d96b29fa453db286bcd5a43f26ae (patch re-test, base f97dd1ce, watch face #cad4de). 2) Look at frames 38-51 s (47.35-50.3 s must be blue). 3) CI on 1211e74 green, 'colour test OK' in log. 4) Ask Sajib before ship.",
+ "next": "Ask Sajib to ship dev (1211e74) to main; if yes: ship, then close T7 (status done). No job pending.",
  "last_sha": "1211e742b29ccd6a045bb414c7fb7434c40dc7ad",
  "log": [
-  "12-27T10:27 auto: run_command 81e67801: set -e",
   "12-27T10:29 auto: run_command 98aafe94: set -e",
   "12-27T10:30 auto: run_command b29f845a: set -e",
   "12-27T10:31 auto: run_command e700e3bc: set -e",
@@ -94,7 +93,8 @@
   "12-27T12:59 auto: render_html job d903d96b29fa453db286bcd5a43f26ae",
   "12-27T12:59 auto: commit 1211e74 to dev: CI: run test_partial_render.py with the other python tests (it was not run anywh",
   "12-27T12:59 patch re-test queued d903d96b29fa453db286bcd5a43f26ae; CI list fix 1211e74",
-  "12-27T13:08 auto: run_command 4b74db0c: set -e"
+  "12-27T13:08 auto: run_command 4b74db0c: set -e",
+  "12-27T13:09 patch_video colour fix verified on d903d96b; waiting for ship OK"
  ],
  "notes": [
   "12-27 Sajib: fix in fast low drafts; final once, full quality, up to 20 jobs at once; after a fix re-render changed parts only.",
@@ -106,5 +106,5 @@
   "render_html: top-level rate failed as string; put rate per voiceover line."
  ],
  "plan": "Baseline (run 51970148813, 216 s draft, 8 frame jobs): total 2871 s; frame jobs 1221-2502 s (uneven); non-frame about 320 s.\nWorkflow wanted: stills -> fast low draft (fix here) -> full-quality stills -> one final on 20 jobs -> later fixes re-render only changed chunks.\nHow: (1) MAX_FRAME_SHARDS 20, short balanced chunks (jobs x 4 workers x rounds) in sharded path. (2) measure on a draft vs baseline; setup time per job. (3) faster draft (720p/20fps). (4) partial re-render: keep chunks longer than 1 day, detect changed time ranges safely. (5) lighten heavy pages with same look. (6) skill/docs, check, ask before ship.\nRules: dev only; no quality change in final; audio untouched; no splitting to other accounts was NOT confirmed by Sajib as his rule.",
- "report": "fbc789c (colour shift check): unit test + cut test passed on runner (job 4bbfe3ff). Found: test_partial_render.py was not in CI or package.json, so green CI never ran it; added to ci.yml (1211e74), CI result not verified. Real re-test on owl queued: job d903d96b29fa453db286bcd5a43f26ae (draft, engine_ref dev), result not verified. Known limit: colour tint under 16 is not detected (use redo). Fix is NOT shipped; main still has the bug."
+ "report": "T8 verified on the real owl video: patch re-test d903d96b29fa453db286bcd5a43f26ae vs base f97dd1ce; frame compare 4 fps (run_command 4b74db0cddd141f2b8c5765761e41732): changed span 38.75-49.75 s with no gap, outside 38-51 s shift 0.0; frame sheet shows new blue-grey face up to 49.5 s. CI on 1211e74 green, log has 'colour test OK' (ffmpeg cut test skipped in CI; it passed in run_command 4bbfe3ff). Not done: ship (main still has the bug). Limit: tint shift under 16 not detected; this case measured 18-25 at 360p, so margin is small."
 }
