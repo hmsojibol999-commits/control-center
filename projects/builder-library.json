@@ -1,0 +1,31 @@
+{
+ "slug": "builder-library",
+ "name": "builder-library",
+ "goal": "3D videos with rich detail at low token cost: agent picks and arranges ready parts instead of modelling from scratch. See WAITING.md builder-library.",
+ "status": "planning",
+ "created": "2026-12-27T15:36:04.969Z",
+ "updated": "2026-12-27T15:36:04.969Z",
+ "tasks": [
+  {
+   "id": 1,
+   "title": "Sample village still and show Sajib",
+   "status": "todo"
+  },
+  {
+   "id": 2,
+   "title": "Sajib approves look; then full plan and render-time measure",
+   "status": "todo"
+  }
+ ],
+ "decisions": [],
+ "next": "Agree the plan with the user, then checkpoint status active",
+ "last_sha": "4b77acb8cc0a0a3cf3f9250fda7789cd332daeff",
+ "log": [],
+ "notes": [
+  "Sajib 12-27: main goal is 3D video; quality must be good; show a picture before building.",
+  "Free account: limit ends often; checkpoint often. Reply in simple short Bangla.",
+  "Images returned by command_result are saved as local files: copy and send with SendUserFile to show Sajib.",
+  "creative-engine-upgrade is paused, not dropped: chalk shipped to main d46fbf8; M6, M2 acceptance left."
+ ],
+ "plan": "Status: planning; only a SAMPLE STILL is authorised (Sajib 12-27 21:35: 'show me a picture of how it will look, must be good'). No engine change before his yes.\nWhy: main goal is 3D; last 3-min video had very little detail.\nHow (proposal): open-source assets for people/nature/textures/sky (Microsoft Rocketbox avatars MIT, Poly Haven CC0), own code for Bangladeshi things (tin-roof house); catalog with thumbnails; short scene list; auto set dressing; lighting/camera presets; emptiness check; test 30 s before long video.\nSample: one village still (house, person, trees, ground, sky) rendered with three.js in the render image (run_command), no repo commit needed."
+}
