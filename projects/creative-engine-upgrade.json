@@ -4,12 +4,12 @@
  "goal": "Make Sonnet (free) turn a short brief into a premium video: visual direction, real 3D, motion, art styles, visual QA. Repo control-center, branch dev. No rewrite, no duplicate tools/skills.",
  "status": "active",
  "created": "2026-12-24T12:25:37.036Z",
- "updated": "2026-12-27T15:05:04.572Z",
+ "updated": "2026-12-27T15:05:36.750Z",
  "tasks": [
   {
    "id": 1,
    "title": "M1 three.js + WebGL flags + FX.stage3d + test + benchmark",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 2,
@@ -19,7 +19,7 @@
   {
    "id": 3,
    "title": "M3 Visual Director + reference brief in existing skills",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": 4,
@@ -29,7 +29,7 @@
   {
    "id": 5,
    "title": "M5 visual QA upgrade",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": 6,
@@ -41,10 +41,11 @@
   "User's 'Start the project' + prompt authorise implementation. three 0.160.0 UMD (last with three.min.js, no build step).",
   "Sajib 12-24: references teach technique only. Modes ORIGINAL (default) / INSPIRED / RECREATE (only when asked); each project gets its own identity; stage3d defaults neutral. This upgrade uses references as INSPIRED benchmark.",
   "Sound Director rule (Sajib): every sfx needs a visual event and exact timing; if it adds nothing, leave it out. Applies to M6 and every video.",
-  "Sajib 12-24: finish all, render last, then move to main (ship authorised)."
+  "Sajib 12-24: finish all, render last, then move to main (ship authorised).",
+  "Sajib 12-27 21:04: 'start this project'. M4 goes first, one style (chalk) as a sample before more. WHY: M1/M3/M5 already exist on dev; the list of 9 styles is not saved in the repo."
  ],
- "next": "Wait for the final audio-upgrade prompt, then project_start and begin with main-branch audit.",
- "last_sha": "f4546349f0600750ed357dbffbc5746996df8153",
+ "next": "Add 'chalk' to scripts/fx-medium.js, extend examples/medium-test.html, render stills in the render image, show Sajib, ask which styles next. Old 'wait for audio prompt' note is void (sound project dropped by him).",
+ "last_sha": "23d029ff41f35aaf162c9ad64075634d25f00441",
  "log": [
   "12-24T12:27 auto: commit 55e1c97 to dev: creative engine M1: FX.stage3d (three 0.160.0), WebGL flags in render, VELA ad, ",
   "12-24T12:27 auto: run_command ce2e61f9: set -e",
