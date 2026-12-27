@@ -39,3 +39,4 @@ Rule for agents: when you notice your OWN weakness during work (you guessed, for
 - 2026-12-26: put the visual QA gate only in render_html.py and told Sajib final renders would stop; real renders go through render_stages.py (fixed in 54ea87d before ship). Next time: trace the production render path and prove a new gate with a real render before claiming it.
 - 2026-12-26: named a top-level `const top` in a page script (clashes with window.top; D1 arch render failed). Next time: avoid window names (top, name, status) for page globals.
 - 2026-12-26: first D1 pass used plain smooth shapes and default light, far below the Vela ad; Sajib had to ask. Next time: meet the detail floor (best-video 5a) before the first preview.
+- 12-27: profiled a page with untimed VOICE lines and trusted the numbers at first; check the pictures and page errors before reading a measurement.
