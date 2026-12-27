@@ -4,7 +4,7 @@
  "goal": "Cut final render time and re-render pain without lowering final quality: fix in cheap drafts, final once on all 20 GitHub jobs (main account only), re-render only changed parts.",
  "status": "active",
  "created": "2026-12-27T08:37:52.541Z",
- "updated": "2026-12-27T12:14:13.545Z",
+ "updated": "2026-12-27T12:14:28.081Z",
  "tasks": [
   {
    "id": 1,
@@ -55,7 +55,6 @@
  "next": "Ask Sajib to fix patch_video (scripts/reuse_video.py MAX_BLOCK_DIFF=12, grey only; partial_render.py). Until fixed do not use patch_video on finals (or pass redo ranges).",
  "last_sha": "fcd3c31a5a300401e770d10f32f7308e86dc62fd",
  "log": [
-  "12-27T10:05 auto: run_command 7be08f17: export GH_TOKEN=\"${GH_TOKEN:-$GITHUB_TOKEN}\"",
   "12-27T10:08 Job 481ef717 checked; starting T3",
   "12-27T10:08 auto: run_command f0f49dd1: sed -n '815,1060p' scripts/render_html.py; echo ----- STAGES; sed -n '150,330p' scripts/render_stage",
   "12-27T10:08 auto: run_command 1200f1c0: set -e",
@@ -94,7 +93,8 @@
   "12-27T12:09 auto: run_command 78263737: echo \"- 2026-12-27: patch_video compare is grey-only with block threshold 12 (scripts/reuse_video.py",
   "12-27T12:09 patch_video bug found; GAPS/WEAK_POINTS line commit via run_command 78263737.",
   "12-27T12:10 auto: run_command 17ae0bef: echo \"- 2026-12-27: patch_video compare is grey-only with block threshold 12 (scripts/reuse_video.py",
-  "12-27T12:14 T8: measure RGB block diff on runner, then fix reuse_video.py, partial_render.py, tests. Remove duplicate 12-27 line in GAPS/WEAK_POINTS."
+  "12-27T12:14 T8: measure RGB block diff on runner, then fix reuse_video.py, partial_render.py, tests. Remove duplicate 12-27 line in GAPS/WEAK_POINTS.",
+  "12-27T12:14 auto: run_command ff4edcdc: set -e"
  ],
  "notes": [
   "12-27 Sajib: fix in fast low drafts; final once, full quality, up to 20 jobs at once; after a fix re-render changed parts only.",
