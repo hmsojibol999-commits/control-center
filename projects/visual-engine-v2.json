@@ -4,7 +4,7 @@
  "goal": "Push the current Three.js engine to its limit: automated Visual QA, procedural 3D modeling, advanced animation, so Claude can invent new visual solutions, not only copy references. No Babylon or other renderer.",
  "status": "active",
  "created": "2026-12-25T18:25:47.959Z",
- "updated": "2026-12-27T06:34:34.127Z",
+ "updated": "2026-12-27T06:34:39.060Z",
  "tasks": [
   {
    "id": 1,
@@ -86,7 +86,6 @@
  "next": "Shipped 11ef10d (G1, G2, G3, 3 ideas). Left: task 7 Sajib's judgement on D1 drafts, task 9 audit points 2-4 from him, task 10 docs. Backlog: detail check part count misses loop-built parts (false warning on examples/look-test.html).",
  "last_sha": "5154596b6520789cf5c86c0175cac515913e0391",
  "log": [
-  "12-26T15:44 auto: commit abfe701 to dev: owl creek: cache materials so the page loads fast (render shards hit 30 s goto t",
   "12-26T15:44 auto: render_html job 557e9097699845249e2447d3e91d760b",
   "12-26T17:02 auto: commit 387b202 to dev: WAITING: add builder-library project (Sajib 12-26, not started)",
   "12-26T17:10 auto: commit 5154596 to dev: render: MAX_FRAME_SHARDS 8 -> 16 (speed test)",
@@ -124,6 +123,7 @@
   "12-27T06:34 auto: gh_commit e632d1c to mcp-access-test@main: test: write access and a manual workflow",
   "12-27T06:34 auto: gh_commit 641c9a4 to mcp-access-test@main: test: write access and a manual workflow",
   "12-27T06:34 auto: gh_commit 4de7108 to mcp-access-test@main: test: write access and a manual workflow",
+  "12-27T06:34 auto: gh_run_workflow test.yml on mcp-access-test@main",
   "12-27T06:34 auto: gh_run_workflow test.yml on mcp-access-test@main",
   "12-27T06:34 auto: gh_run_workflow test.yml on mcp-access-test@main"
  ],
