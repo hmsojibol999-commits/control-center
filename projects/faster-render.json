@@ -4,7 +4,7 @@
  "goal": "Cut final render time and re-render pain without lowering final quality: fix in cheap drafts, final once on all 20 GitHub jobs (main account only), re-render only changed parts.",
  "status": "active",
  "created": "2026-12-27T08:37:52.541Z",
- "updated": "2026-12-27T11:46:12.655Z",
+ "updated": "2026-12-27T11:46:15.953Z",
  "tasks": [
   {
    "id": 1,
@@ -47,10 +47,9 @@
   "T6 closed with no page change: WHY: measured on Owl page, shadow 1024 saves only 5%; no-shadow 15% and scale1 22% change the look; Sajib wants final quality unchanged.",
   "Sajib said 'ship koro' (12-27): dev shipped to main, merge 20e6067."
  ],
- "next": "After Sajib refreshes the connector: test patch_video on a small change to videos/owl-creek-bn.html using draft job f97dd1ce20c042068b63e400dd7e68fd (read patch_video schema first; chunks are kept only 1 day, check retention).",
+ "next": "check_render ba77d6fbca73471f849484ed265f1f53: log should show 'Partial render: N of M chunks kept'; watch face blue at 39-50 s only; compare time with 15m34s.",
  "last_sha": "fa4307cdd2c42070ed7b80f491bd26db6ae894f1",
  "log": [
-  "12-27T08:38 auto: run_command de6a2857: set -e",
   "12-27T08:58 auto: render_html job bfa5a4b11bb043679a258d25304e20c0",
   "12-27T09:24 auto: run_command 6d3d63f9: export GH_TOKEN=\"${GH_TOKEN:-$GITHUB_TOKEN}\"; R=$GITHUB_REPOSITORY; id=52084782653",
   "12-27T09:31 auto: commit 9e5dbd5 to dev: faster-render: 120 s page timeout in chunk workers; up to 40 frame jobs, 20 at o",
@@ -89,7 +88,8 @@
   "12-27T11:37 auto: commit fa4307c to dev: WEAK_POINTS: misread baseline 216 s as render time",
   "12-27T11:41 auto: ship dev -> main 20e6067",
   "12-27T11:41 Shipped 20e6067. Cloudflare deploy not verified. patch_video still untested.",
-  "12-27T11:46 auto: render_html job ba77d6fbca73471f849484ed265f1f53"
+  "12-27T11:46 auto: render_html job ba77d6fbca73471f849484ed265f1f53",
+  "12-27T11:46 patch_video test queued: job ba77d6fbca73471f849484ed265f1f53 (draft, watch face colour edit, not committed, base f97dd1ce)."
  ],
  "notes": [
   "12-27 Sajib: fix in fast low drafts; final once, full quality, up to 20 jobs at once; after a fix re-render changed parts only.",
