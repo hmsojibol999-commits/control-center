@@ -59,6 +59,7 @@ const RAW: Record<string, string[]> = {
   ],
   "motion-styles": [
     "MOTION STYLES (a pool, mix or invent): Swiss grid, kinetic type, brutalist, editorial, retro print, flat collage, line art, blueprint, data story, UI story, particle field, liquid, glass, neon night, isometric world, paper cut, chalk or marker, pixel game, cinematic minimal.",
+    "READY CODE (paper cut, pixel, blueprint, chalk): lib/fx-medium.js, FX.medium(canvas,'paper'|'pixel'|'blueprint'|'chalk').draw(shapes,p,boil); you make the shapes (see its header).",
     "MODE: ORIGINAL by default; INSPIRED = techniques only; RECREATE only if asked. PICK: purpose, audience, brand, tone first; 3 different directions; do not repeat recent palette, layout, camera path, scene order (video_memory) unless the brand needs it; then set palette, fonts, motion character, transitions of that style.",
     "FINISH BAR: clear hierarchy, consistent margins and grid, 2 fonts at most, limited palette, eased overlapping motion, small secondary details, sound matched to style, no clipped or colliding text.",
   ],
