@@ -94,7 +94,7 @@ export function registerAccountTools(server: McpServer, main: RepoEnv, onEvent?:
   });
 
   server.registerTool("gh_create_repo", {
-    description: `Create a new repository under ${owner}. Private by default, with an initial README so it has a branch to commit to.`,
+    description: "New repo; private, with README.",
     inputSchema: {
       account: accountField,
       name: repoField,
@@ -121,7 +121,7 @@ export function registerAccountTools(server: McpServer, main: RepoEnv, onEvent?:
       account: accountField,
       repo: repoField,
       path: z.string().max(300).optional(),
-      ref: z.string().max(200).optional().describe("Branch, tag or sha. Default: the repository's default branch."),
+      ref: z.string().max(200).optional(),
       limit: z.number().int().min(1).max(2000).default(400),
     },
   }, async ({ account, repo, path, ref, limit }) => {
@@ -137,7 +137,7 @@ export function registerAccountTools(server: McpServer, main: RepoEnv, onEvent?:
   });
 
   server.registerTool("gh_read", {
-    description: `Read up to 10 files from a repository of ${owner}. Use start/end for line ranges.`,
+    description: "Read up to 10 files; start/end = lines.",
     inputSchema: {
       account: accountField,
       repo: repoField,
@@ -169,7 +169,7 @@ export function registerAccountTools(server: McpServer, main: RepoEnv, onEvent?:
   });
 
   server.registerTool("gh_commit", {
-    description: `Change files in a repository of ${owner} in ONE commit: content or delete:true per file. Default branch unless branch is set.`,
+    description: "One commit: content or delete:true per file.",
     inputSchema: {
       account: accountField,
       repo: repoField,
@@ -228,7 +228,7 @@ export function registerAccountTools(server: McpServer, main: RepoEnv, onEvent?:
       account: accountField,
       repo: repoField,
       workflow: z.string().min(1).max(200).describe("Workflow file name, e.g. ci.yml"),
-      ref: z.string().max(200).optional().describe("Branch. Default: the repository's default branch."),
+      ref: z.string().max(200).optional(),
       inputs: z.record(z.string()).optional(),
     },
   }, async ({ account, repo, workflow, ref, inputs }) => {
