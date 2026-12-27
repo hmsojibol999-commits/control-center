@@ -1,9 +1,10 @@
 <!doctype html>
 <html><head><meta charset="utf-8">
-<style>html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#121016}canvas{position:absolute;top:90px}</style></head><body>
-<canvas id="a" width="600" height="900" style="left:30px"></canvas>
-<canvas id="b" width="600" height="900" style="left:660px"></canvas>
-<canvas id="c" width="600" height="900" style="left:1290px"></canvas>
+<style>html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#121016}canvas{position:absolute;top:195px;width:460px;height:690px}</style></head><body>
+<canvas id="a" width="600" height="900" style="left:16px"></canvas>
+<canvas id="b" width="600" height="900" style="left:492px"></canvas>
+<canvas id="c" width="600" height="900" style="left:968px"></canvas>
+<canvas id="d" width="600" height="900" style="left:1444px"></canvas>
 <script src="lib/fx-medium.js"></script>
 <script>
 var DURATION = 5;
@@ -14,8 +15,9 @@ const views = [
   ['paper', FX.medium(document.getElementById('a'), 'paper')],
   ['pixel', FX.medium(document.getElementById('b'), 'pixel', { cell: 8 })],
   ['blueprint', FX.medium(document.getElementById('c'), 'blueprint')],
+  ['chalk', FX.medium(document.getElementById('d'), 'chalk')],
 ];
-/* one scene, three media: a cat nudges a glass off the table */
+/* one scene, four media: a cat nudges a glass off the table */
 function scene(t) {
   const reach = io((t - 1.2) / 0.8) - io((t - 3.2) / 0.8), push = io((t - 1.8) / 1), fall = clamp((t - 2.8) / 0.8);
   const wag = Math.sin(t * 3.4) * 0.2, blink = t % 2.3 > 2.15 ? 0.15 : 1;
@@ -60,13 +62,18 @@ function set(kind) {
     { pts: B(436, 80, 10, 220), fill: '#6d5b8c' }, { pts: B(330, 186, 220, 10), fill: '#6d5b8c' },
     ...Array.from({ length: 10 }, (_, i) => ({ pts: B(i * 60, 865, 60, 35), fill: i % 2 ? '#4a3f6b' : '#5b4d82' })),
   ];
+  if (kind === 'chalk') return [
+    { pts: E(470, 150, 62, 62), fill: '#f2d650' },
+    ...[0, 1, 2, 3, 4, 5, 6, 7].map((i) => { const a = i * Math.PI / 4; return { pts: [[470 + Math.cos(a) * 80, 150 + Math.sin(a) * 80], [470 + Math.cos(a) * 112, 150 + Math.sin(a) * 112]], open: true, fill: '#f2d650' }; }),
+    { pts: [[0, 884], [600, 884]], open: true, fill: '#e8ece4' },
+  ];
   return [
     { pts: [[0, 866], [600, 866]], open: true, fill: '#dcecff' },
     { pts: B(360, 30, 210, 70), fill: '#123a6b', dim: 'FIG.1 GRAVITY TEST' },
   ];
 }
 window.seek = function (t) {
-  views.forEach(([kind, v]) => v.draw(set(kind).concat(scene(kind === 'blueprint' ? t : M.step(t, kind === 'pixel' ? 10 : 12))), clamp(t / 1.4)));
+  views.forEach(([kind, v]) => v.draw(set(kind).concat(scene(kind === 'blueprint' ? t : M.step(t, kind === 'pixel' ? 10 : 12))), clamp(t / 1.4), Math.floor(t * 8)));
 };
 seek(0);
 </script></body></html>

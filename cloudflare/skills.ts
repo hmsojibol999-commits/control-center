@@ -106,6 +106,7 @@ Limits: photoreal 3D (animals, cars, water) is not realistic here; keep the move
 - Chalk or marker: hand-drawn, boiling lines.
 - Pixel game: sprites, HUD, stepped motion.
 - Cinematic minimal: black, one object, slow camera.
+READY CODE (paper cut, pixel, blueprint, chalk): lib/fx-medium.js, FX.medium(canvas,'paper'|'pixel'|'blueprint'|'chalk').draw(shapes,p,boil); you make the shapes (see its header).
 MODE: ORIGINAL (default, no reference asked) = own design. INSPIRED = borrow only techniques (light, camera, timing, hierarchy). RECREATE = close copy, only when the user explicitly asks.
 IDENTITY: note purpose, audience, brand, tone. Sketch 3 directions that differ in medium, layout and camera, not only colour; keep the one that serves the goal.
 PICK: the topic and mood come first. Check video_memory and session notes: do not repeat recent palette, fonts, layout, camera path or scene order unless a brand requires it. Quality stays; the look changes. Then set palette, fonts, motion character and transitions that belong to that style; each style moves differently.

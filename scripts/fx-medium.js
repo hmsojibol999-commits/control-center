@@ -1,6 +1,7 @@
 /* FX.medium: draw the SAME polygon scene in different real media (not colour filters). Seek-pure: seeded noise, no clocks.
 Load: <script src="lib/fx-medium.js"></script>
-const m = FX.medium(canvas, 'paper'|'pixel'|'blueprint', {bg, ink, cell, seed}); m.draw(shapes, p)
+const m = FX.medium(canvas, 'paper'|'pixel'|'blueprint'|'chalk', {bg, ink, cell, seed}); m.draw(shapes, p, boil)
+chalk: colours are '#rrggbb' (dark fills stay board colour with a chalk outline); p = draw-on 0..1; boil = whole number, e.g. floor(t*8), re-jitters lines.
 shape = {pts:[[x,y],...], fill, z (paper height), open (stroke only), w, dim (blueprint label), dimUp (label above)}; p = blueprint draw-on 0..1.
 Helpers: FX.medium.ellipse(cx,cy,rx,ry,n), .box(x,y,w,h), .move(shape,dx,dy,rot,px,py), .step(t,fps) for stepped motion. */
 (function () {
@@ -118,7 +119,56 @@ Helpers: FX.medium.ellipse(cx,cy,rx,ry,n), .box(x,y,w,h), .move(shape,dx,dy,rot,
       });
     }
 
-    return { draw: (shapes, p) => ({ paper, pixel, blueprint })[kind](shapes, p) };
+    /* chalk: blackboard, hand-jittered outlines and hatched colour, grain eaten out of the chalk layer only */
+    let layer, speck;
+    function chalk(shapes, p, boil) {
+      if (!layer) {
+        layer = document.createElement('canvas'); layer.width = W; layer.height = H;
+        speck = document.createElement('canvas'); speck.width = speck.height = 256;
+        const s = speck.getContext('2d'); s.fillStyle = 'rgba(0,0,0,.75)';
+        for (let i = 0; i < 7000; i++) s.fillRect(rnd(i, seed + 3) * 256, rnd(i, seed + 4) * 256, 1 + rnd(i, seed + 5) * 1.6, 1 + rnd(i, seed + 6) * 1.6);
+      }
+      const board = o.bg || '#1f332c', c = layer.getContext('2d');
+      g.fillStyle = board; g.fillRect(0, 0, W, H);
+      for (let i = 0; i < 14; i++) {
+        const x = rnd(i, seed + 7) * W, y = rnd(i, seed + 8) * H, r = 80 + rnd(i, seed + 9) * 190, smear = g.createRadialGradient(0, 0, 0, 0, 0, r);
+        smear.addColorStop(0, 'rgba(220,232,222,.07)'); smear.addColorStop(1, 'rgba(220,232,222,0)');
+        g.save(); g.translate(x, y); g.rotate((rnd(i, seed + 10) - 0.5) * 0.7); g.scale(1.5, 0.3); g.fillStyle = smear; g.fillRect(-r, -r, r * 2, r * 2); g.restore();
+      }
+      c.clearRect(0, 0, W, H); c.lineCap = c.lineJoin = 'round';
+      shapes.forEach((s, i) => {
+        const k = Math.min(1, Math.max(0, (p === undefined ? 1 : p) * (shapes.length + 3) - i) / 3);
+        if (!k) return;
+        const base = seed * 97 + i * 13 + (boil || 0) * 7919, rgb = [1, 3, 5].map((j) => parseInt(s.fill.slice(j, j + 2), 16));
+        const dark = rgb[0] * 0.3 + rgb[1] * 0.59 + rgb[2] * 0.11 < 70;
+        const ink = dark ? '#e8ece4' : 'rgb(' + rgb.map((v) => Math.round(v + (255 - v) * 0.35)).join(',') + ')';
+        if (!s.open) {
+          c.globalCompositeOperation = 'destination-out'; c.globalAlpha = k; trace(c, s.pts); c.fillStyle = '#000'; c.fill(); c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1;
+          if (!dark) {
+            const xs = s.pts.map((q) => q[0]), ys = s.pts.map((q) => q[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), h = y1 - y0, n = Math.ceil((x1 - x0 + h) / 9);
+            c.save(); trace(c, s.pts); c.clip(); c.strokeStyle = ink; c.lineWidth = 4.5; c.globalAlpha = 0.6;
+            for (let j = 0; j < n * k; j++) {
+              const x = x0 - h + j * 9 + (rnd(j, base) - 0.5) * 5;
+              c.beginPath(); c.moveTo(x, y1 + 4); c.lineTo(x + h + (rnd(j, base + 1) - 0.5) * 9, y0 - 4); c.stroke();
+            }
+            c.restore();
+          }
+        }
+        for (let pass = 0; pass < 2; pass++) {
+          const pts = cut(s.pts, base + pass * 31, s.open), ring = s.open ? pts : pts.concat([pts[0]]);
+          let len = 0;
+          for (let j = 1; j < ring.length; j++) len += Math.hypot(ring[j][0] - ring[j - 1][0], ring[j][1] - ring[j - 1][1]);
+          c.strokeStyle = ink; c.globalAlpha = pass ? 0.55 : 0.95; c.lineWidth = (s.w || 5) * (pass ? 0.6 : 1);
+          c.setLineDash([len * k, len + 1]); trace(c, pts, s.open); c.stroke(); c.setLineDash([]);
+        }
+        c.globalAlpha = 1;
+      });
+      c.globalCompositeOperation = 'destination-out'; c.fillStyle = c.createPattern(speck, 'repeat'); c.fillRect(0, 0, W, H);
+      c.globalCompositeOperation = 'source-over';
+      g.drawImage(layer, 0, 0);
+    }
+
+    return { draw: (shapes, p, boil) => ({ paper, pixel, blueprint, chalk })[kind](shapes, p, boil) };
   };
   FX.medium.ellipse = (cx, cy, rx, ry, n) => Array.from({ length: n || 36 }, (_, i) => { const a = (i / (n || 36)) * Math.PI * 2; return [cx + Math.cos(a) * rx, cy + Math.sin(a) * ry]; });
   FX.medium.box = (x, y, w, h) => [[x, y], [x + w, y], [x + w, y + h], [x, y + h]];

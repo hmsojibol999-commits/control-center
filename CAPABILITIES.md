@@ -20,6 +20,7 @@
 - QC, job safety, sizes: A16
 - Polish round: A17
 - engine-final (unit/CI tested, not shipped): A18
+- Visual QA, detail check, procedural modeling, rig (visual-engine-v2): A21
 - From earlier work, not re-tested: B
 - Cannot or not verified: C
 - Update log: D
@@ -252,6 +253,14 @@ engine-final, not verified (2026-12-17):
 - A cue may say `peak_at` = the time of the seen event; the engine sets the start (`scripts/sound_plan.py`).
 - `render_html` `reuse_video`: replace only the sound of an earlier render with the same picture (tested in unit/docker tests; not yet run through the MCP tool).
 - Sajib replied OK after the showreel link (12-25); no per-sound list was given.
+
+### A21. visual-engine-v2 (checked 2026-12-27 on dev)
+
+- `scripts/visual_qa.py` (preview frame and text checks) and `scripts/detail_check.py`: unit tests in the CI 'Python tests' job (success on dev head 7825a7c).
+- `FX.rig` (`scripts/fx-rig.js`): `src/__tests__/fx-rig.test.ts`, CI 'Typecheck and test' success on 7825a7c.
+- `fx-model` (`scripts/fx-model.js`): `scripts/test_fx_model.py` PASS in the render image (job f576811649c942bb8a380d366be3f351). Not in CI.
+- Not verified: a fresh chat follows the best-video rules; a full video made with `FX.look`; the five `videos/d1` drafts are not judged by Sajib (rendered before G1-G3).
+- Known: the detail check part count misses loop-built parts (false warning on `examples/look-test.html`).
 
 ## D. Update log
 
