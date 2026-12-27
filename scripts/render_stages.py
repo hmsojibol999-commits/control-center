@@ -23,7 +23,7 @@ from playwright.sync_api import sync_playwright  # noqa: E402
 OUT = rh.OUT
 SENTENCES_PER_SHARD = 6  # about 3-4 minutes of Chatterbox on one runner
 MAX_VOICE_SHARDS = 8
-MAX_FRAME_SHARDS = 16  # free plan runs 20 jobs at once; 16 leaves room for other runs
+MAX_FRAME_SHARDS = 20  # free plan runs 20 jobs at once; a final render uses all of them (Sajib 12-27)
 
 
 def set_output(name, value):
@@ -235,9 +235,9 @@ def stage_timeline():
         sys.exit("Voice-over makes the video longer than the limit")
     frames = round(total * fps)
     total = frames / fps
-    chunks = math.ceil(frames / int(fps * rh.CHUNK_SECONDS))
     # one runner per 10 s of video; each gets several chunks and renders them side by side
     shards = max(1, min(MAX_FRAME_SHARDS, math.ceil(frames / (fps * 10))))
+    chunks = len(rh.chunk_plan.chunk_bounds(frames, fps, shards, rh.CHUNK_SECONDS))
 
     report = [f"duration={total:.2f}s"]
     report += [f"voice[{i}] {v['start']:.2f}-{v['end']:.2f}s words={len(v['words'])}" for i, v in enumerate(timings)]
@@ -251,7 +251,7 @@ def stage_timeline():
     (OUT / "timeline.json").write_text(json.dumps({
         "clips": [[str(c[0]), c[1], c[2]] for c in clips], "timings": timings, "voice_end": voice_end,
         "duration": duration, "total": total, "frames": frames, "fps": fps, "draft": draft,
-        "cues": cues, "music": choice, "chunks": chunks, "report": report}), encoding="utf-8")
+        "cues": cues, "music": choice, "chunks": chunks, "shards": shards, "report": report}), encoding="utf-8")
     print("\n".join(report), flush=True)
     import sound_gate  # before the frame runners start
     gate = sound_gate.run(rh, cues, total, clips, choice, spec, OUT / "gate")
@@ -307,7 +307,7 @@ def stage_final():
     silent = OUT / "silent.mp4"
     # Every chunk exists, so this only joins them (no re-encode).
     rh.render_frames(html, page_libs(), OUT / "assets", allowed, spec, tl["frames"], tl["fps"], tl["duration"],
-                     silent, tl["draft"])
+                     silent, tl["draft"], shards=tl.get("shards"))
     total = tl["total"]
     music, bed, music_note = rh.music_track(tl.get("music") or spec["music"], total, OUT)
     effects = OUT / "sfx.wav" if rh.sfx_track(tl["cues"], total, OUT / "sfx.wav") else None

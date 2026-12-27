@@ -822,6 +822,8 @@ def motion_strip(count, width, height):
                     "-frames:v", "1", "-q:v", "4", str(OUT / "motion.jpg")], check=True)
 
 
+import chunk_plan
+
 CHUNK_SECONDS = 2.5  # short chunks so every runner core has a browser to drive (measured 2.1x on 4 CPUs)
 
 
@@ -872,7 +874,8 @@ def _chunk_worker(job):
     return str(path)
 
 
-def render_frames(html, libs, assets_dir, allowed, spec, frames, fps, duration, silent, draft, part=None):
+def render_frames(html, libs, assets_dir, allowed, spec, frames, fps, duration, silent, draft, part=None,
+                  shards=None):
     """Split the video into CHUNK_SECONDS chunks, render them in parallel browsers (a failed chunk is retried) and
     join them without re-encoding. Chunks already on disk from the same render are reused."""
     cpus = os.cpu_count() or 2
@@ -886,10 +889,8 @@ def render_frames(html, libs, assets_dir, allowed, spec, frames, fps, duration, 
     folder = OUT / "chunks"
     folder.mkdir(exist_ok=True)
     tag = hashlib.sha1(f"{html}|{fps}|{spec['width']}|{spec['height']}|{draft}".encode()).hexdigest()[:10]
-    size = int(fps * CHUNK_SECONDS)
-    chunks = []
-    for idx, first in enumerate(range(0, frames, size)):
-        chunks.append((idx, folder / f"{tag}_{idx:04d}.mp4", first, min(frames, first + size)))
+    bounds = chunk_plan.chunk_bounds(frames, fps, part[1] if part else shards, CHUNK_SECONDS)
+    chunks = [(idx, folder / f"{tag}_{idx:04d}.mp4", first, last) for idx, (first, last) in enumerate(bounds)]
     if part is not None:  # sharded run: this runner renders chunk i when i % shards == shard, then stops
         chunks = [c for c in chunks if c[0] % part[1] == part[0]]
     pending = [c for c in chunks if not c[1].exists()]
