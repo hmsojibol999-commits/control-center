@@ -4,7 +4,7 @@
  "goal": "Push the current Three.js engine to its limit: automated Visual QA, procedural 3D modeling, advanced animation, so Claude can invent new visual solutions, not only copy references. No Babylon or other renderer.",
  "status": "active",
  "created": "2026-12-25T18:25:47.959Z",
- "updated": "2026-12-27T07:42:13.678Z",
+ "updated": "2026-12-27T08:25:38.164Z",
  "tasks": [
   {
    "id": 1,
@@ -86,7 +86,6 @@
  "next": "Shipped 11ef10d (G1, G2, G3, 3 ideas). Left: task 7 Sajib's judgement on D1 drafts, task 9 audit points 2-4 from him, task 10 docs. Backlog: detail check part count misses loop-built parts (false warning on examples/look-test.html).",
  "last_sha": "5154596b6520789cf5c86c0175cac515913e0391",
  "log": [
-  "12-26T17:10 auto: commit 5154596 to dev: render: MAX_FRAME_SHARDS 8 -> 16 (speed test)",
   "12-26T17:12 auto: commit c670e92 to test-16-jobs: test: check 16 parallel jobs (throwaway branch)",
   "12-26T17:12 auto: run_command 6db1d4d4: sleep 100; R=https://api.github.com/repos/hmsojibol999-commits/control-center; A=\"Authorization: Bea",
   "12-26T17:18 auto: run_command ee250ce0: git fetch -q --depth=20 origin dev main; git log origin/dev -6 --format='%h %ad %s' --date=iso; echo",
@@ -125,7 +124,8 @@
   "12-27T06:34 auto: gh_run_workflow test.yml on mcp-access-test@main",
   "12-27T06:34 auto: gh_run_workflow test.yml on mcp-access-test@main",
   "12-27T07:41 auto: commit 6044a0f to dev: bench: small CPU benchmark script",
-  "12-27T07:42 auto: run_command a2a237e5: python3 scripts/bench_cpu.py"
+  "12-27T07:42 auto: run_command a2a237e5: python3 scripts/bench_cpu.py",
+  "12-27T08:25 auto: run_command 1312d8d0: cat >> WAITING.md <<'EOF'"
  ],
  "notes": [
   "12-26 Sajib: gather all remaining work and reports into one project and start.",
