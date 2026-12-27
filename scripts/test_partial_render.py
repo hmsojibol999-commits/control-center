@@ -11,6 +11,29 @@ assert forced_chunks(bounds, 30, [[1.4, 3.1]]) == {0, 1, 2}
 assert forced_chunks(bounds, 30, []) == set()
 assert sample_frames(45, 90) == [45, 67, 89] and sample_frames(3, 4) == [3]
 
+try:
+    import io
+
+    import numpy as np
+    from PIL import Image
+
+    import reuse_video
+except ImportError:
+    print("partial_render: colour test SKIPPED (no numpy or Pillow)")
+else:
+    def png(pixels):
+        data = io.BytesIO()
+        Image.fromarray(np.clip(pixels, 0, 255).astype(np.uint8)).save(data, "PNG")
+        return data.getvalue()
+
+    cream = np.full((64, 64, 3), (224, 219, 208), dtype=float)
+    noisy = cream + np.random.default_rng(1).integers(-6, 7, cream.shape)
+    tinted = np.full((64, 64, 3), (202, 212, 222), dtype=float)
+    assert not reuse_video.difference(png(noisy), png(cream), (64, 64))[0], "codec-like noise is not a change"
+    changed, block, shift = reuse_video.difference(png(tinted), png(cream), (64, 64))
+    assert changed and block < reuse_video.MAX_BLOCK_DIFF < shift, (block, shift)
+    print("partial_render: colour test OK")
+
 if not shutil.which("ffmpeg"):
     print("partial_render OK (ffmpeg missing: cut test SKIPPED)")
     raise SystemExit

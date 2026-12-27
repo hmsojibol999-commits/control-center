@@ -60,8 +60,7 @@ def keep_unchanged(old, bounds, chunks, fps, size, frame, redo, folder):
             continue
         for n in sample_frames(first, last):
             before = reuse_video.old_frame(pieces[index], max(0.0, (n - first - 0.5) / fps))
-            diff = reuse_video.block_diff(reuse_video.grey(frame(n), tuple(size)), reuse_video.grey(before))
-            if diff > reuse_video.MAX_BLOCK_DIFF:
+            if reuse_video.difference(frame(n), before, tuple(size))[0]:
                 break
         else:
             shutil.copy(pieces[index], path)
