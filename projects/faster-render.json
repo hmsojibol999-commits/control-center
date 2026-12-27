@@ -4,7 +4,7 @@
  "goal": "Cut final render time and re-render pain without lowering final quality: fix in cheap drafts, final once on all 20 GitHub jobs (main account only), re-render only changed parts.",
  "status": "active",
  "created": "2026-12-27T08:37:52.541Z",
- "updated": "2026-12-27T09:35:08.344Z",
+ "updated": "2026-12-27T09:40:59.569Z",
  "tasks": [
   {
    "id": 1,
@@ -43,7 +43,7 @@
   }
  ],
  "decisions": [],
- "next": "Check job 481ef717c670449d943f8cf19e1f63f7 (dev 9e5dbd5): total and job times vs 1481 s, timeout count; analyze_media. Then task 3.",
+ "next": "Check job 481ef717c670449d943f8cf19e1f63f7: total/job times vs 1481 s, timeout count, analyze_media, give link. Then task 3 (faster draft).",
  "last_sha": "9e5dbd56d1f9d5b33cc401036b80cfb307e0cfb3",
  "log": [
   "12-27T08:38 auto: commit a93316d to dev: faster-render T1: 20 frame jobs, balanced short chunks on sharded renders",
@@ -55,7 +55,13 @@
   "12-27T09:34 auto: run_command 309eb71c: set -u",
   "12-27T09:35 auto: render_html job 481ef717c670449d943f8cf19e1f63f7"
  ],
- "notes": [],
+ "notes": [
+  "12-27 Sajib: fix in fast low drafts; final once, full quality, up to 20 jobs at once; after a fix re-render changed parts only.",
+  "Job 481ef717c670449d943f8cf19e1f63f7 (Owl draft, dev 9e5dbd5) was still running when Sajib changed session. Do NOT start it again.",
+  "Previous run 52084782653: 1481 s, 17 timeout retries. First baseline 51970148813: 2871 s (8 jobs).",
+  "Sajib did not say the 'account suspension' line; removed from WAITING.md. Unconfirmed: whether 'no splitting to other accounts' is his rule.",
+  "render_html: top-level rate failed as string; put rate per voiceover line."
+ ],
  "plan": "Baseline (run 51970148813, 216 s draft, 8 frame jobs): total 2871 s; frame jobs 1221-2502 s (uneven); non-frame about 320 s.\nWorkflow wanted: stills -> fast low draft (fix here) -> full-quality stills -> one final on 20 jobs -> later fixes re-render only changed chunks.\nHow: (1) MAX_FRAME_SHARDS 20, short balanced chunks (jobs x 4 workers x rounds) in sharded path. (2) measure on a draft vs baseline; setup time per job. (3) faster draft (720p/20fps). (4) partial re-render: keep chunks longer than 1 day, detect changed time ranges safely. (5) lighten heavy pages with same look. (6) skill/docs, check, ask before ship.\nRules: dev only; no quality change in final; audio untouched; no splitting to other accounts was NOT confirmed by Sajib as his rule.",
  "report": "9e5dbd5 on dev: page timeout 120 s, up to 40 frame jobs (one per 6 s), max-parallel 20. check PASS. Not verified by a render."
 }
