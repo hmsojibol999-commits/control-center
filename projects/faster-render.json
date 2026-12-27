@@ -4,7 +4,7 @@
  "goal": "Cut final render time and re-render pain without lowering final quality: fix in cheap drafts, final once on all 20 GitHub jobs (main account only), re-render only changed parts.",
  "status": "active",
  "created": "2026-12-27T08:37:52.541Z",
- "updated": "2026-12-27T11:11:03.303Z",
+ "updated": "2026-12-27T11:11:32.074Z",
  "tasks": [
   {
    "id": 1,
@@ -83,7 +83,8 @@
   "12-27T11:03 auto: run_command 31e1f860: cat > _prof.py <<'EOF'",
   "12-27T11:05 auto: run_command d68029e9: echo \"- 12-27: profiled a page with untimed VOICE lines and trusted the numbers at first; check the ",
   "12-27T11:09 Handoff: new session starts at T7",
-  "12-27T11:11 T7 start: draft render videos/owl-creek-bn.html (engine_ref dev, ref dev, voice.json lines, base rate -6). Nothing to commit."
+  "12-27T11:11 T7 start: draft render videos/owl-creek-bn.html (engine_ref dev, ref dev, voice.json lines, base rate -6). Nothing to commit.",
+  "12-27T11:11 auto: render_html job f97dd1ce20c042068b63e400dd7e68fd"
  ],
  "notes": [
   "12-27 Sajib: fix in fast low drafts; final once, full quality, up to 20 jobs at once; after a fix re-render changed parts only.",
