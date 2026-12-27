@@ -4,7 +4,7 @@
  "goal": "Cut final render time and re-render pain without lowering final quality: fix in cheap drafts, final once on all 20 GitHub jobs (main account only), re-render only changed parts.",
  "status": "active",
  "created": "2026-12-27T08:37:52.541Z",
- "updated": "2026-12-27T10:15:54.628Z",
+ "updated": "2026-12-27T10:17:27.794Z",
  "tasks": [
   {
    "id": 1,
@@ -24,7 +24,7 @@
   {
    "id": 4,
    "title": "Workflow rule in video skill: stills, draft, full stills, one final",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": 5,
@@ -45,8 +45,8 @@
  "decisions": [
   "Sajib (12-27): take the most beneficial way. Order: still-first workflow rule (T4), then partial re-render (T5); WHY: fewer and smaller full renders save the most; more parallel jobs gave only ~7% last step."
  ],
- "next": "T4: video skill rule: stills, 720p/20fps draft, full stills, one final. T3 (9ce41c8) still needs one real draft render to verify.",
- "last_sha": "9ce41c8b2fc99c9d2c6da72cb82e4ff7487efa9f",
+ "next": "T5 partial re-render. READ: scripts/reuse_video.py, chunk_plan.py, render_html.py render_frames, render_stages.py, frames workflow. Idea: old video + redo time ranges, sample-check kept chunks. TRAP: tag hashes full html; join needs keyframes.",
+ "last_sha": "32f84c285b7c285885a38bc6e2bff50e96acabb3",
  "log": [
   "12-27T08:38 auto: commit a93316d to dev: faster-render T1: 20 frame jobs, balanced short chunks on sharded renders",
   "12-27T08:38 auto: run_command de6a2857: set -e",
@@ -72,5 +72,5 @@
   "render_html: top-level rate failed as string; put rate per voiceover line."
  ],
  "plan": "Baseline (run 51970148813, 216 s draft, 8 frame jobs): total 2871 s; frame jobs 1221-2502 s (uneven); non-frame about 320 s.\nWorkflow wanted: stills -> fast low draft (fix here) -> full-quality stills -> one final on 20 jobs -> later fixes re-render only changed chunks.\nHow: (1) MAX_FRAME_SHARDS 20, short balanced chunks (jobs x 4 workers x rounds) in sharded path. (2) measure on a draft vs baseline; setup time per job. (3) faster draft (720p/20fps). (4) partial re-render: keep chunks longer than 1 day, detect changed time ranges safely. (5) lighten heavy pages with same look. (6) skill/docs, check, ask before ship.\nRules: dev only; no quality change in final; audio untouched; no splitting to other accounts was NOT confirmed by Sajib as his rule.",
- "report": "481ef717: 1384 s vs 1481 before, 2871 first baseline; 38 frame jobs; timeout/retry lines 0. T3 done: 9ce41c8, draft = 720p/20fps, final unchanged; check PASS; NOT verified by a render. Open: still spans 72-96 s and black 186-202 s in the Owl draft not checked by eye."
+ "report": "481ef717: 1384 s vs 1481 before, 2871 baseline. T3 9ce41c8: draft 720p/20fps. T4 32f84c2: stills→draft→stills→one final in video skills. check PASS. NOT verified by a render; nothing shipped to main."
 }
