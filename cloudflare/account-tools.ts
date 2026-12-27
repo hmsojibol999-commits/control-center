@@ -35,6 +35,15 @@ async function json<T>(env: RepoEnv, endpoint: string, init: RequestInit = {}): 
   return (text ? JSON.parse(text) : undefined) as T;
 }
 
+// Picks the token and owner for one account. No account means the main one.
+// GH_REPO is emptied for the second account: the main-branch lock is only for this project.
+function accountEnv(main: RepoEnv, account?: string): RepoEnv {
+  if (!account || account.toLowerCase() === main.GH_OWNER.toLowerCase()) return main;
+  if (!main.GH_OWNER_2 || account.toLowerCase() !== main.GH_OWNER_2.toLowerCase()) throw new Error(`Unknown account: ${account}`);
+  if (!main.GH_TOKEN_2) throw new Error("GH_TOKEN_2 secret is not set on the Worker.");
+  return { ...main, GH_TOKEN: main.GH_TOKEN_2, GH_OWNER: main.GH_OWNER_2, GH_REPO: "" };
+}
+
 function repoBase(env: RepoEnv, repo: string): string {
   if (!NAME_RE.test(repo)) throw new Error(`Bad repository name: ${repo}`);
   return `/repos/${encodeURIComponent(env.GH_OWNER)}/${encodeURIComponent(repo)}`;
@@ -61,15 +70,17 @@ function checkPath(path: string): string {
 type Repo = { name: string; private: boolean; fork: boolean; archived: boolean; default_branch: string; updated_at: string };
 type Run = { id: number; name?: string; display_title?: string; status: string; conclusion: string | null; head_branch: string | null; html_url: string; created_at: string };
 
-export function registerAccountTools(server: McpServer, env: RepoEnv, onEvent?: (text: string) => Promise<void>): void {
-  const owner = env.GH_OWNER;
+export function registerAccountTools(server: McpServer, main: RepoEnv, onEvent?: (text: string) => Promise<void>): void {
+  const owner = main.GH_OWNER;
+  const accountField = z.string().max(100).optional().describe(`GitHub account. Default ${owner}.${main.GH_OWNER_2 ? ` Also: ${main.GH_OWNER_2}.` : ""}`);
   const repoField = z.string().regex(NAME_RE).describe(`Repository name under ${owner} (just the name, no owner).`);
 
   server.registerTool("gh_repos", {
     description: `List every repository owned by ${owner} (public and private) with the total count.`,
-    inputSchema: {},
-  }, async () => {
+    inputSchema: { account: accountField },
+  }, async ({ account }) => {
     try {
+      const env = accountEnv(main, account);
       const all: Repo[] = [];
       for (let page = 1; page <= 10; page++) {
         const batch = await json<Repo[]>(env, `/user/repos?affiliation=owner&per_page=100&sort=updated&page=${page}`);
@@ -85,15 +96,17 @@ export function registerAccountTools(server: McpServer, env: RepoEnv, onEvent?: 
   server.registerTool("gh_create_repo", {
     description: `Create a new repository under ${owner}. Private by default, with an initial README so it has a branch to commit to.`,
     inputSchema: {
+      account: accountField,
       name: repoField,
       description: z.string().max(350).optional(),
       private: z.boolean().default(true),
       auto_init: z.boolean().default(true),
     },
-  }, async ({ name, description, private: isPrivate, auto_init }) => {
+  }, async ({ account, name, description, private: isPrivate, auto_init }) => {
     try {
+      const env = accountEnv(main, account);
       const me = await json<{ login: string }>(env, "/user");
-      if (me.login.toLowerCase() !== owner.toLowerCase()) throw new Error(`The token belongs to ${me.login}, not ${owner}.`);
+      if (me.login.toLowerCase() !== env.GH_OWNER.toLowerCase()) throw new Error(`The token belongs to ${me.login}, not ${env.GH_OWNER}.`);
       const created = await json<{ full_name: string; html_url: string; private: boolean; default_branch: string }>(env, "/user/repos", {
         method: "POST",
         body: JSON.stringify({ name, description, private: isPrivate, auto_init }),
@@ -105,13 +118,15 @@ export function registerAccountTools(server: McpServer, env: RepoEnv, onEvent?: 
   server.registerTool("gh_tree", {
     description: `List files in a repository of ${owner} (path + size). Optional path prefix.`,
     inputSchema: {
+      account: accountField,
       repo: repoField,
       path: z.string().max(300).optional(),
       ref: z.string().max(200).optional().describe("Branch, tag or sha. Default: the repository's default branch."),
       limit: z.number().int().min(1).max(2000).default(400),
     },
-  }, async ({ repo, path, ref, limit }) => {
+  }, async ({ account, repo, path, ref, limit }) => {
     try {
+      const env = accountEnv(main, account);
       const r = ref || (await defaultBranch(env, repo));
       const data = await json<{ tree: Array<{ path: string; type: string; size?: number }> }>(env, `${repoBase(env, repo)}/git/trees/${encodeURIComponent(r)}?recursive=1`);
       const prefix = (path ?? "").replace(/^\/+/, "");
@@ -124,6 +139,7 @@ export function registerAccountTools(server: McpServer, env: RepoEnv, onEvent?: 
   server.registerTool("gh_read", {
     description: `Read up to 10 files from a repository of ${owner}. Use start/end for line ranges.`,
     inputSchema: {
+      account: accountField,
       repo: repoField,
       files: z.array(z.object({
         path: z.string().min(1).max(300),
@@ -132,8 +148,9 @@ export function registerAccountTools(server: McpServer, env: RepoEnv, onEvent?: 
       })).min(1).max(10),
       ref: z.string().max(200).optional(),
     },
-  }, async ({ repo, files, ref }) => {
+  }, async ({ account, repo, files, ref }) => {
     try {
+      const env = accountEnv(main, account);
       const r = ref || (await defaultBranch(env, repo));
       const texts = await Promise.all(files.map(async (f) => {
         try {
@@ -154,6 +171,7 @@ export function registerAccountTools(server: McpServer, env: RepoEnv, onEvent?: 
   server.registerTool("gh_commit", {
     description: `Change files in a repository of ${owner} in ONE commit: content or delete:true per file. Default branch unless branch is set.`,
     inputSchema: {
+      account: accountField,
       repo: repoField,
       message: z.string().min(1).max(500),
       branch: z.string().max(200).optional(),
@@ -163,8 +181,9 @@ export function registerAccountTools(server: McpServer, env: RepoEnv, onEvent?: 
         delete: z.boolean().optional(),
       })).min(1).max(40),
     },
-  }, async ({ repo, message, branch, changes }) => {
+  }, async ({ account, repo, message, branch, changes }) => {
     try {
+      const env = accountEnv(main, account);
       const b = branch || (await defaultBranch(env, repo));
       assertBranchWritable(env, repo, b);
       const base = repoBase(env, repo);
@@ -188,12 +207,14 @@ export function registerAccountTools(server: McpServer, env: RepoEnv, onEvent?: 
   server.registerTool("gh_runs", {
     description: `List recent GitHub Actions runs of a repository of ${owner}.`,
     inputSchema: {
+      account: accountField,
       repo: repoField,
       branch: z.string().max(200).optional(),
       limit: z.number().int().min(1).max(30).default(10),
     },
-  }, async ({ repo, branch, limit }) => {
+  }, async ({ account, repo, branch, limit }) => {
     try {
+      const env = accountEnv(main, account);
       const q = `per_page=${limit}${branch ? `&branch=${encodeURIComponent(branch)}` : ""}`;
       const data = await json<{ workflow_runs: Run[] }>(env, `${repoBase(env, repo)}/actions/runs?${q}`);
       const lines = data.workflow_runs.map((r) => `${r.id} | ${r.display_title ?? r.name ?? ""} | ${r.status}/${r.conclusion ?? "-"} | ${r.head_branch ?? ""} | ${r.created_at.slice(0, 16)} | ${r.html_url}`);
@@ -204,13 +225,15 @@ export function registerAccountTools(server: McpServer, env: RepoEnv, onEvent?: 
   server.registerTool("gh_run_workflow", {
     description: `Start a workflow (workflow_dispatch) in a repository of ${owner}.`,
     inputSchema: {
+      account: accountField,
       repo: repoField,
       workflow: z.string().min(1).max(200).describe("Workflow file name, e.g. ci.yml"),
       ref: z.string().max(200).optional().describe("Branch. Default: the repository's default branch."),
       inputs: z.record(z.string()).optional(),
     },
-  }, async ({ repo, workflow, ref, inputs }) => {
+  }, async ({ account, repo, workflow, ref, inputs }) => {
     try {
+      const env = accountEnv(main, account);
       const r = ref || (await defaultBranch(env, repo));
       await call(env, `${repoBase(env, repo)}/actions/workflows/${encodeURIComponent(workflow)}/dispatches`, {
         method: "POST",
