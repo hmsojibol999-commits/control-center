@@ -16,7 +16,7 @@ const RAW: Record<string, string[]> = {
   "video-workflow": [
     "VIDEO WORKFLOW (render_html). 1 Read list_toolbox once; 4-line brief (mood, colors, fonts, layout, motion). Story or feeling: skill:script-direction, then skill:emotion-craft and a genre skill.",
     "2 Voice drives timing: VOICE word times, never guessed seconds.",
-    "3 Preview: preview:true, preview_times 6 or fewer; check_render (contact sheet + motion strip); fix clipped text, overlap, look-alike frames. draft:true = quick 30 fps, never final.",
+    "3 Preview: preview:true, preview_times 6 or fewer; check_render (contact sheet + motion strip); fix clipped text, overlap, look-alike frames. Order: stills, one draft:true (720p/20fps), stills of fixed moments, ONE final.",
     "4 Final: preview:false. Seen times (guide only): about 115 s for a 6 s voice video with cached lines, 250-290 s with a new line, about 540 s for 17 s 1080p. Render of 2-3 min or more: start once, no polling, give the job_id.",
     "5 Before delivering: analyze_media with the full 32-char job_id; report only what it measured; UNSURE stays unsure.",
     "Limits: page 500 KB max; no internet in the page; html_path read from branch ref; engine_ref default main. English voice edge or chatterbox, other languages edge only; music:'none' turns music off.",
@@ -173,7 +173,7 @@ const RAW: Record<string, string[]> = {
   ],
   "make-video": [
     "MAKE-VIDEO. Script or base idea in, video out (no script: write it). STEP 0, always and without asking: read skill:best-video:full and the skills it names; the user never names them. Stages in order, no questions, one line per stage: [1/8 understand] done: ...",
-    "1 UNDERSTAND (language, type, mood, length) 2 PLAN (skill:director) 3 ASSETS with source, licence, fallback; mix HTML/FX, charts, icons and pictures per scene; no photoreal people or generated video 4 VOICE per-line emotion 5 BUILD one HTML, commit to dev at once 6 PREVIEW (width 1080 height 1920; read motion and layout scans) 7 RENDER draft first, final only when clean; 2-3 min or more: start once, give job_id, no polling 8 QC analyze_media with full 32-hex job_id and the script.",
+    "1 UNDERSTAND (language, type, mood, length) 2 PLAN (skill:director) 3 ASSETS with source, licence, fallback; mix HTML/FX, charts, icons and pictures per scene; no photoreal people or generated video 4 VOICE per-line emotion 5 BUILD one HTML, commit to dev at once 6 PREVIEW (width 1080 height 1920; read motion and layout scans) 7 RENDER one draft, fix, stills, then ONE final; 2-3 min or more: start once, give job_id, no polling 8 QC analyze_media with full 32-hex job_id and the script.",
     "RETRY: fix the cause, rerun that stage only; max 2 retries per stage, then stop and report what failed, what was tried, what is left. Never loop.",
     "FALLBACK: say it in one line, use nearest (1080x1920, 30 fps, edge voice). Never claim a result no tool measured. Checkpoint after stages 5 and 7.",
     "Script paths (storyboard_validate, asset_manifest, design_check, script_check): full text.",
