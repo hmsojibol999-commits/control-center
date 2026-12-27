@@ -4,7 +4,7 @@
  "goal": "Cut final render time and re-render pain without lowering final quality: fix in cheap drafts, final once on all 20 GitHub jobs (main account only), re-render only changed parts.",
  "status": "active",
  "created": "2026-12-27T08:37:52.541Z",
- "updated": "2026-12-27T12:15:20.262Z",
+ "updated": "2026-12-27T12:34:24.380Z",
  "tasks": [
   {
    "id": 1,
@@ -55,7 +55,6 @@
  "next": "command_result ff4edcdcf39148ff89c12c964ed40ff8 (RGB diff measurement). Pick threshold from it, fix reuse_video.py + partial_render.py + test, check, re-test, ask before ship.",
  "last_sha": "fcd3c31a5a300401e770d10f32f7308e86dc62fd",
  "log": [
-  "12-27T10:08 auto: run_command f0f49dd1: sed -n '815,1060p' scripts/render_html.py; echo ----- STAGES; sed -n '150,330p' scripts/render_stage",
   "12-27T10:08 auto: run_command 1200f1c0: set -e",
   "12-27T10:15 auto: run_command 30cda903: sed -n '18,30p;300,314p' cloudflare/skills.ts; echo ----DIGEST; sed -n '17,21p;175,195p' cloudflare/",
   "12-27T10:15 auto: run_command a8eb2bff: set -e",
@@ -94,7 +93,8 @@
   "12-27T12:10 auto: run_command 17ae0bef: echo \"- 2026-12-27: patch_video compare is grey-only with block threshold 12 (scripts/reuse_video.py",
   "12-27T12:14 T8: measure RGB block diff on runner, then fix reuse_video.py, partial_render.py, tests. Remove duplicate 12-27 line in GAPS/WEAK_POINTS.",
   "12-27T12:14 auto: run_command ff4edcdc: set -e",
-  "12-27T12:15 T8 measurement job ff4edcdcf39148ff89c12c964ed40ff8 running (script is inline, not committed)."
+  "12-27T12:15 T8 measurement job ff4edcdcf39148ff89c12c964ed40ff8 running (script is inline, not committed).",
+  "12-27T12:34 auto: run_command 089ce2fe: set -e"
  ],
  "notes": [
   "12-27 Sajib: fix in fast low drafts; final once, full quality, up to 20 jobs at once; after a fix re-render changed parts only.",
