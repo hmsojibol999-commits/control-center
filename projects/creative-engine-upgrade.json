@@ -4,7 +4,7 @@
  "goal": "Make Sonnet (free) turn a short brief into a premium video: visual direction, real 3D, motion, art styles, visual QA. Repo control-center, branch dev. No rewrite, no duplicate tools/skills.",
  "status": "active",
  "created": "2026-12-24T12:25:37.036Z",
- "updated": "2026-12-27T15:09:47.417Z",
+ "updated": "2026-12-27T15:09:56.387Z",
  "tasks": [
   {
    "id": 1,
@@ -82,7 +82,8 @@
   "12-27T15:06 auto: commit 5c8b8d9 to dev: WIP FX.medium: chalk (blackboard) style, shown in the medium test page\n\nCo-Autho",
   "12-27T15:06 auto: run_command 61b06872: set -e",
   "12-27T15:08 auto: run_command 3dddd5a6: set -e",
-  "12-27T15:09 auto: commit fd33662 to dev: FX.medium chalk: erase chalk under a shape instead of painting board colour (no "
+  "12-27T15:09 auto: commit fd33662 to dev: FX.medium chalk: erase chalk under a shape instead of painting board colour (no ",
+  "12-27T15:09 auto: render_html job 6bc8e4f5e9eb41d2b9a82d07af65432f (preview)"
  ],
  "notes": [
   "Sajib 12-24 uploaded the master prompt and said 'Start the project': implementation authorised.",
