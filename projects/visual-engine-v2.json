@@ -4,7 +4,7 @@
  "goal": "Push the current Three.js engine to its limit: automated Visual QA, procedural 3D modeling, advanced animation, so Claude can invent new visual solutions, not only copy references. No Babylon or other renderer.",
  "status": "active",
  "created": "2026-12-25T18:25:47.959Z",
- "updated": "2026-12-27T08:33:48.198Z",
+ "updated": "2026-12-27T08:36:52.189Z",
  "tasks": [
   {
    "id": 1,
@@ -84,7 +84,7 @@
   "Sajib 12-26 12:35: do all remaining (G1, G2, G3, 3-ideas in intake), then ship when check passes. No further ship question needed."
  ],
  "next": "Shipped 11ef10d (G1, G2, G3, 3 ideas). Left: task 7 Sajib's judgement on D1 drafts, task 9 audit points 2-4 from him, task 10 docs. Backlog: detail check part count misses loop-built parts (false warning on examples/look-test.html).",
- "last_sha": "5154596b6520789cf5c86c0175cac515913e0391",
+ "last_sha": "b3bd9d5e9aeaa098b5c0a39fee06bc80295d1e43",
  "log": [
   "12-26T17:18 auto: run_command ee250ce0: git fetch -q --depth=20 origin dev main; git log origin/dev -6 --format='%h %ad %s' --date=iso; echo",
   "12-26T17:19 auto: render_html job ced0fbeb47534ded88c5bf137dc12c09",
@@ -142,7 +142,8 @@
   "12-26 Owl Creek DRAFT job 23944068cda547dca7af17ce630c844b (2271b91): when done analyze_media, give link, ask Sajib's view, then final. 216 s. Bank-shot fix not viewed. Heart video: ask finish/drop.",
   "12-26 Owl draft 23944068 failed: Page.goto 30 s timeout in frame shards (~300 canvas textures). Fixed by mat cache (abfe701). New draft 557e9097699845249e2447d3e91d760b, fix not verified yet: check, analyze_media, deliver.",
   "12-27: GitHub+CircleCI video test asked. Branch test-circle d7087e4 (30-job smoke). CircleCI trigger 403: project has no SSH key. Waiting for Sajib's yes to add read-only deploy key. 16-job run 51980680679 was sleep only, no video.",
-  "12-27 test run 51988199853 (GitHub16+CircleCI30, large): 1031s vs old GitHub8 draft 557e9097 2870s. Per chunk GH ~175s, CC ~261s. Jobs had 1-2 chunks so 4 workers underused. Credits est ~5000 (unverified). Video 00000000000000000000000c1abcf9ad not analyzed."
+  "12-27 test run 51988199853 (GitHub16+CircleCI30, large): 1031s vs old GitHub8 draft 557e9097 2870s. Per chunk GH ~175s, CC ~261s. Jobs had 1-2 chunks so 4 workers underused. Credits est ~5000 (unverified). Video 00000000000000000000000c1abcf9ad not analyzed.",
+  "12-27 render plan (Sajib): fix in fast low-quality drafts; final once, full quality, all 20 jobs; after a fix avoid full re-render (changed parts only); chunks balanced. Code change not yet approved."
  ],
  "plan": "SOURCES: GPT report 12-26 (no new renderer; procedural modeling + advanced animation + auto visual QA). Audit report point 1 (gate runs only developer CHECKS; looks not judged). Audit points 2-4 NOT received yet. Open items of visual-capability-upgrade (T12 fresh-chat proof, Q5).\n\nRULES: dev only; no merge/ship without Sajib's yes; no paid/GPU/large model; no templates; seek(t) purity; audio engine untouched; old pages unchanged.\n\nORDER:\nA. Visual QA first (needed to measure the rest). scripts/visual_qa.py: runs on every preview without CHECKS: dark/blown/flat/near-empty frames, text contrast from pixels, text overlap. Report-only first; measure baseline on real pages; only then block clear faults in the final render, with a written override reason. Aesthetic review rubric by the agent (composition, lighting, colour, hierarchy); it is self-review, not independent proof.\nB. Procedural modeling (lib/fx-model): sweep along curve, array/scatter, noise deform, CSG (only if possible without a new package, else decide), bevelled parts.\nC. Animation (lib/fx-rig): timeline, path follow, IK, gear/linkage motion, secondary motion (pure per t).\nD. Proof: 5 briefs without reference (product ad, cinematic 3D, science, architecture, abstract motion) from a fresh chat; Sajib judges frames. Fix engine, not one video.\n\nLATER BACKLOG (WAITING.md, not started here): Kaggle GPU, upload/web testing, voice research, engine-final leftovers. Heart video: final job f1befbf96047421dad53f5809b5e230e still to check and deliver.",
  "report": "G1-G3 + 3-ideas shipped 11ef10d. Verified: tests PASS, FX.look frames and both new preview lines in a dev preview. Not verified: deploy finished, a fresh chat follows the new rules, a real video made with FX.look. Known: part count gives a false warning when parts come from loops."
