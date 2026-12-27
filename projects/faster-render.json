@@ -4,7 +4,7 @@
  "goal": "Cut final render time and re-render pain without lowering final quality: fix in cheap drafts, final once on all 20 GitHub jobs (main account only), re-render only changed parts.",
  "status": "active",
  "created": "2026-12-27T08:37:52.541Z",
- "updated": "2026-12-27T13:13:07.632Z",
+ "updated": "2026-12-27T13:13:17.313Z",
  "tasks": [
   {
    "id": 1,
@@ -55,7 +55,6 @@
  "next": "Ask Sajib to ship dev (1211e74) to main; if yes: ship, then close T7 (status done). No job pending.",
  "last_sha": "1211e742b29ccd6a045bb414c7fb7434c40dc7ad",
  "log": [
-  "12-27T10:30 auto: run_command b29f845a: set -e",
   "12-27T10:31 auto: run_command e700e3bc: set -e",
   "12-27T10:33 auto: run_command ec9b0344: echo noop",
   "12-27T10:57 auto: run_command 220a8c33: git log --oneline -40 | grep -i 'owl' | head; ls videos | head -30; grep -ril 'owl creek\\|পেটন' vide",
@@ -94,7 +93,8 @@
   "12-27T12:59 patch re-test queued d903d96b29fa453db286bcd5a43f26ae; CI list fix 1211e74",
   "12-27T13:08 auto: run_command 4b74db0c: set -e",
   "12-27T13:09 patch_video colour fix verified on d903d96b; waiting for ship OK",
-  "12-27T13:13 auto: ship dev -> main 7dd620b"
+  "12-27T13:13 auto: ship dev -> main 7dd620b",
+  "12-27T13:13 auto: commit 7825a7c to dev: GAPS: mark the patch_video light-colour bug fixed\n\nCo-Authored-By: Claude Sonnet"
  ],
  "notes": [
   "12-27 Sajib: fix in fast low drafts; final once, full quality, up to 20 jobs at once; after a fix re-render changed parts only.",
