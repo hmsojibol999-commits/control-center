@@ -4,7 +4,7 @@
  "goal": "Push the current Three.js engine to its limit: automated Visual QA, procedural 3D modeling, advanced animation, so Claude can invent new visual solutions, not only copy references. No Babylon or other renderer.",
  "status": "active",
  "created": "2026-12-25T18:25:47.959Z",
- "updated": "2026-12-27T13:26:05.306Z",
+ "updated": "2026-12-27T13:26:30.471Z",
  "tasks": [
   {
    "id": 1,
@@ -86,7 +86,6 @@
  "next": "Shipped 11ef10d (G1, G2, G3, 3 ideas). Left: task 7 Sajib's judgement on D1 drafts, task 9 audit points 2-4 from him, task 10 docs. Backlog: detail check part count misses loop-built parts (false warning on examples/look-test.html).",
  "last_sha": "b3bd9d5e9aeaa098b5c0a39fee06bc80295d1e43",
  "log": [
-  "12-26T17:19 auto: render_html job ced0fbeb47534ded88c5bf137dc12c09",
   "12-26T17:20 auto: run_command e7b4f6a7: R=https://api.github.com/repos/hmsojibol999-commits/control-center; A=\"Authorization: Bearer ${GH_TO",
   "12-26T17:21 auto: run_command fa29b409: curl -sL -H \"Authorization: Bearer ${GH_TOKEN:-$GITHUB_TOKEN}\" https://api.github.com/repos/hmsojibo",
   "12-26T17:21 auto: render_html job 9656e2c15e9443669432e129ca4a2fee",
@@ -125,7 +124,8 @@
   "12-27T08:25 auto: run_command 1312d8d0: cat >> WAITING.md <<'EOF'",
   "12-27T08:29 auto: commit b3bd9d5 to dev: WAITING: remove account suspension wording (Sajib did not say it)",
   "12-27T08:33 auto: run_command 5385faa6: export GH_TOKEN=\"${GH_TOKEN:-$GITHUB_TOKEN}\"",
-  "12-27T13:26 auto: run_command 5752a5e9: ls videos/d1/"
+  "12-27T13:26 auto: run_command 5752a5e9: ls videos/d1/",
+  "12-27T13:26 auto: run_command 8abe0421: echo \"--- which job rendered which d1 page\""
  ],
  "notes": [
   "12-26 Sajib: gather all remaining work and reports into one project and start.",
