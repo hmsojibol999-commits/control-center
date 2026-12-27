@@ -34,3 +34,10 @@ Rule for agents: when the user says he will do a project, add its name and one l
 
 - Only these two were found in the repo files (checked 2026-12-13). Other projects the user listed elsewhere are not here yet (not verified): he will tell them and an agent adds them.
 - Small tool shortcomings stay in `GAPS.md`, not here.
+
+## Faster render with GitHub Actions (Sajib, 12-27; talk in a NEW session, not started)
+- Goal: use the full GitHub Actions power of ONE account (main) to cut render time. Do not lower quality (no removing shadow/particle/texture).
+- Do not split renders across the other accounts (account suspension risk).
+- Ideas to check: equal work per job, small draft, preview first, up to 20 jobs; measure before changing.
+- Done 12-27: gh_* tools take `account`; secrets GH_TOKEN_2..5 work (shipped 21c3d43). Test repos mcp-access-test in the extra accounts can be deleted by Sajib.
+- CPU test: GitHub runner 4 vCPU, 15.6 GB (scripts/bench_cpu.py on dev). Kaggle run stayed queued.
