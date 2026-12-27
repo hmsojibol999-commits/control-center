@@ -1,0 +1,120 @@
+<!doctype html><meta charset=utf-8><style>html,body{margin:0;overflow:hidden}</style>
+<script type=importmap>{"imports":{"three":"/three/module.js","three/addons/":"/three/addons/"}}</script>
+<script type=module>
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {FBXLoader} from 'three/addons/loaders/FBXLoader.js';
+import {RGBELoader} from 'three/addons/loaders/RGBELoader.js';
+const V=(x,y,z)=>new THREE.Vector3(x,y,z), PI=Math.PI;
+let seed=7; const R=(a=0,b=1)=>{seed=(seed*16807)%2147483647; return a+(b-a)*(seed/2147483647);};
+const ren=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true}); ren.setSize(1920,1080); ren.setPixelRatio(1.5);
+ren.shadowMap.enabled=true; ren.shadowMap.type=THREE.PCFSoftShadowMap; ren.toneMapping=THREE.ACESFilmicToneMapping; ren.toneMappingExposure=1.0; document.body.appendChild(ren.domElement);
+const S=new THREE.Scene(); S.fog=new THREE.Fog(0xcdd8dc,22,75);
+const cam=new THREE.PerspectiveCamera(38,16/9,.1,500); cam.position.set(.6,1.85,10.2); cam.lookAt(-.1,1.55,0);
+const sun=new THREE.DirectionalLight(0xffdcae,3.2); sun.position.set(9,9,7); sun.castShadow=true; sun.shadow.mapSize.set(4096,4096);
+Object.assign(sun.shadow.camera,{left:-14,right:14,top:14,bottom:-14,far:60}); sun.shadow.bias=-.0002; sun.shadow.normalBias=.03; S.add(sun, new THREE.HemisphereLight(0xbcd4ff,0x6b5436,.35));
+const TL=new THREE.TextureLoader();
+function tex(n,rx,ry,srgb){const t=TL.load('t/'+n+'.jpg'); t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(rx,ry); t.anisotropy=8; if(srgb)t.colorSpace=THREE.SRGBColorSpace; return t;}
+const pbr=(n,rx,ry,o={})=>new THREE.MeshStandardMaterial({map:tex(n+'_d',rx,ry,true),normalMap:tex(n+'_n',rx,ry),roughnessMap:tex(n+'_r',rx,ry),...o});
+const mat=(color,o={})=>new THREE.MeshStandardMaterial({color,roughness:.85,...o});
+function add(g,m,x=0,y=0,z=0,p=S){const o=new THREE.Mesh(g,m); o.position.set(x,y,z); o.castShadow=o.receiveShadow=true; p.add(o); return o;}
+const box=(w,h,d,m,x,y,z,p)=>add(new THREE.BoxGeometry(w,h,d),m,x,y,z,p);
+function rod(a,b,r,m,p=S){const d=b.clone().sub(a); const o=add(new THREE.CylinderGeometry(r,r,d.length(),10),m,0,0,0,p); o.position.copy(a).addScaledVector(d,.5); o.quaternion.setFromUnitVectors(V(0,1,0),d.normalize()); return o;}
+function cv(w,h,f){const c=document.createElement('canvas'); c.width=w;c.height=h; f(c.getContext('2d')); const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=8; return t;}
+
+// ground and courtyard
+add(new THREE.PlaneGeometry(200,200),pbr('grass',50,50,{color:0x9fb070})).rotation.x=-PI/2;
+const fade=cv(256,256,g=>{const r=g.createRadialGradient(128,128,70,128,128,128); r.addColorStop(0,'#fff'); r.addColorStop(1,'#000'); g.fillStyle='#000'; g.fillRect(0,0,256,256); g.fillStyle=r; g.fillRect(0,0,256,256);});
+const yard=add(new THREE.PlaneGeometry(13,10),pbr('yard',5,4,{alphaMap:fade,transparent:true,color:0xd9b990}),0,.01,1); yard.rotation.x=-PI/2; yard.castShadow=false;
+
+// house: raised mud base, mud walls, corrugated tin roof
+const H=new THREE.Group(); H.position.set(-2.7,0,-1.9); H.rotation.y=.28; S.add(H);
+const mudW=pbr('mud',2,1,{color:0xcaa078}), wood=pbr('wood',1,1,{color:0x8a6a4c}), dark=mat(0x1a120c), bam=mat(0xb59a5e,{roughness:.6});
+box(5.4,.45,4.4,pbr('mud',3,.4,{color:0xa98461}),0,.22,.4,H); box(1.3,.22,.5,mudW,-.3,.11,2.75,H);
+box(4.6,2.2,2.8,mudW,0,1.55,-.3,H);
+box(1.05,1.85,.05,dark,-.3,1.37,1.12,H); for(const s of [-1,1]) box(.45,1.8,.06,wood,-.3+s*.68,1.37,1.14,H).rotation.y=s*.5; box(1.2,.1,.12,wood,-.3,2.33,1.13,H);
+for(const x of [-1.6,1.3]){box(.8,.75,.05,dark,x,1.6,1.12,H); for(let i=-3;i<=3;i++) rod(V(x+i*.1,1.23,1.16),V(x+i*.1,1.97,1.16),.012,bam,H); for(const y of [1.2,2]) box(.95,.08,.12,wood,x,y,1.14,H);}
+const tin=pbr('tin',3,1.5,{color:0xc9d2d6,metalness:.55,side:THREE.DoubleSide});
+function sheet(a,b,c,d){const g=new THREE.PlaneGeometry(1,1,520,8), p=g.attributes.position, A=V(...a),B=V(...b),C=V(...c),D=V(...d), n=B.clone().sub(A).cross(C.clone().sub(A)).normalize(); if(n.y<0)n.negate(); const len=A.distanceTo(B);
+ for(let i=0;i<p.count;i++){const u=p.getX(i)+.5, v=p.getY(i)+.5; const q=C.clone().lerp(D,u).lerp(A.clone().lerp(B,u),v).addScaledVector(n,Math.sin(u*len/.16*2*PI)*.028); p.setXYZ(i,q.x,q.y,q.z);} g.computeVertexNormals(); add(g,tin,0,0,0,H);}
+sheet([-2.6,3.75,-.3],[2.6,3.75,-.3],[-2.65,2.55,1.5],[2.65,2.55,1.5]); sheet([-2.6,3.75,-.3],[2.6,3.75,-.3],[-2.65,2.5,-2.05],[2.65,2.5,-2.05]);
+sheet([-2.62,2.56,1.45],[2.62,2.56,1.45],[-2.7,2.15,2.75],[2.7,2.15,2.75]);
+rod(V(-2.65,3.78,-.3),V(2.65,3.78,-.3),.06,mat(0x8f979c,{metalness:.6,roughness:.45}),H);
+for(const x of [-2.3,2.3]){const g=new THREE.BufferGeometry().setFromPoints([V(x,2.62,1.1),V(x,2.62,-1.7),V(x,3.68,-.3)]); g.computeVertexNormals(); add(g,mat(0x8d969a,{metalness:.5,side:THREE.DoubleSide}),0,0,0,H);}
+for(const x of [-2.5,-1.25,1,2.5]){rod(V(x,.45,2.5),V(x,2.25,2.5),.055,bam,H); for(const y of [.9,1.45,2]) add(new THREE.TorusGeometry(.058,.01,6,14),wood,x,y,2.5,H).rotation.x=PI/2;}
+rod(V(-2.7,2.18,2.5),V(2.7,2.18,2.5),.05,bam,H);
+
+// coconut palms
+const leafM=mat(0x4d7a22,{side:THREE.DoubleSide,roughness:.6}), leafM2=mat(0x6c9230,{side:THREE.DoubleSide,roughness:.6});
+function tris(a,m,p){const g=new THREE.BufferGeometry().setFromPoints(a); g.computeVertexNormals(); add(g,m,0,0,0,p);}
+function palm(x,z,h,lean){const P=new THREE.Group(); P.position.set(x,0,z); S.add(P); const c=new THREE.CatmullRomCurve3([V(0,0,0),V(lean*.2,h*.35,0),V(lean*.6,h*.7,0),V(lean,h,0)]);
+ add(new THREE.TubeGeometry(c,40,.14,10),mat(0x7d6a4f),0,0,0,P); for(let i=1;i<46;i++){const u=i/46,q=c.getPoint(u); add(new THREE.TorusGeometry(.145,.018,5,12),mat(0x6a583f),q.x,q.y,q.z,P).rotation.x=PI/2;}
+ const top=c.getPoint(1); for(let k=0;k<17;k++){const a=k/17*2*PI+R(-.2,.2), up=R(.1,1.5), L=R(2.2,3); const d=V(Math.cos(a),0,Math.sin(a)); const f=new THREE.QuadraticBezierCurve3(top, top.clone().addScaledVector(d,L*.5).add(V(0,up,0)), top.clone().addScaledVector(d,L).add(V(0,up-1.5,0)));
+  add(new THREE.TubeGeometry(f,14,.022,5),leafM2,0,0,0,P); const t=[]; for(let i=2;i<40;i++){const u=i/40, q=f.getPoint(u), tg=f.getTangent(u), side=tg.clone().cross(V(0,1,0)).normalize(), l=.62*Math.sin(u*PI)+.12; for(const s of [-1,1]){const tip=q.clone().addScaledVector(side,s*l).addScaledVector(tg,l*.5).add(V(0,-l*.45,0)); t.push(q.clone(),q.clone().addScaledVector(tg,.07),tip);}} tris(t,k%3?leafM:leafM2,P);}
+ for(let i=0;i<7;i++) add(new THREE.SphereGeometry(.13,12,10),mat(0x7f8f2a),top.x+R(-.25,.25),top.y-.25+R(-.1,.1),R(-.25,.25),P);}
+palm(3.9,-4.5,5.2,-.8); palm(5.6,-5.5,4.3,.6); palm(-6.6,-5,5.6,.7);
+
+// banana plants
+const banT=cv(256,1024,g=>{g.fillStyle='#4f8a26'; g.fillRect(0,0,256,1024); for(let i=0;i<150;i++){const y=R(0,1024); g.strokeStyle=R()<.5?'rgba(180,215,90,.35)':'rgba(30,70,10,.35)'; g.lineWidth=R(1,4); for(const s of [-1,1]){g.beginPath(); g.moveTo(128,y); g.lineTo(128+s*128,y-55); g.stroke();}} g.fillStyle='#b9cc6a'; g.fillRect(122,0,12,1024);});
+const banM=new THREE.MeshStandardMaterial({map:banT,side:THREE.DoubleSide,roughness:.5});
+function banana(x,z,s){const P=new THREE.Group(); P.position.set(x,0,z); P.scale.setScalar(s); S.add(P); rod(V(0,0,0),V(0,1.7,0),.11,mat(0x8a9a52),P);
+ for(let k=0;k<9;k++){const g=new THREE.PlaneGeometry(.66,1.9,8,28), p=g.attributes.position, lift=R(.5,1.25);
+  for(let i=0;i<p.count;i++){const v=p.getY(i)/1.9+.5, w=Math.sin(Math.min(1,v*.93+.05)*PI)**.6, x0=p.getX(i)*w, along=v*1.9; p.setXYZ(i,x0, along*Math.sin(lift)-v*v*1.15+Math.abs(x0)*.3+((i%9==0||i%9==8)?R(-.05,.02):0), along*Math.cos(lift)*.9+.1);}
+  g.computeVertexNormals(); add(g,banM,0,R(1.2,1.75),0,P).rotation.y=k/9*2*PI+R(-.3,.3);}}
+banana(1.3,-3.6,1.15); banana(2.3,-3.1,.85); banana(-6,-1.4,1.05); banana(6,-1.8,1);
+
+// haystack
+const hay=V(3.5,0,-1.4), straw=mat(0xc9a548,{roughness:1});
+const prof=[[0,0],[.85,0],[1.05,.5],[1,1.1],[.72,1.75],[.32,2.3],[.05,2.55]].map(a=>new THREE.Vector2(...a));
+add(new THREE.LatheGeometry(prof,40),mat(0xa8873a),hay.x,0,hay.z); rod(V(hay.x,2.3,hay.z),V(hay.x,2.95,hay.z),.035,wood);
+const st=new THREE.InstancedMesh(new THREE.CylinderGeometry(.006,.003,.34,3),straw,7000), o=new THREE.Object3D(), col=new THREE.Color();
+const sp=new THREE.SplineCurve(prof.slice(1));
+for(let i=0;i<7000;i++){const q=sp.getPoint(R()), a=R(0,2*PI); o.position.set(hay.x+Math.cos(a)*(q.x+.02),q.y+.03,hay.z+Math.sin(a)*(q.x+.02)); o.rotation.set(Math.sin(a)*-.45+R(-.3,.3),0,Math.cos(a)*.45+R(-.3,.3)); o.updateMatrix(); st.setMatrixAt(i,o.matrix); st.setColorAt(i,col.setHSL(.11+R(-.02,.02),.55,R(.45,.72)));} st.castShadow=st.receiveShadow=true; S.add(st);
+
+// grass tufts and paddy field
+function blades(n,w,h,pick,hue){const g=new THREE.PlaneGeometry(w,h,1,3), p=g.attributes.position; for(let i=0;i<p.count;i++){const v=p.getY(i)/h+.5; p.setXYZ(i,p.getX(i)*(1-v*.85),v*h,v*v*h*.3);} g.computeVertexNormals();
+ const m=new THREE.InstancedMesh(g,mat(0xffffff,{side:THREE.DoubleSide}),n); for(let i=0;i<n;i++){const [x,z]=pick(); o.position.set(x,0,z); o.rotation.set(R(-.3,.3),R(0,2*PI),R(-.3,.3)); o.scale.setScalar(R(.55,1.25)); o.updateMatrix(); m.setMatrixAt(i,o.matrix); m.setColorAt(i,col.setHSL(hue+R(-.03,.03),.55,R(.22,.42)));} o.scale.setScalar(1); m.receiveShadow=true; S.add(m);}
+let cx,cz; const tuft=()=>{for(;;){if(R()<.08||cx===undefined){cx=R(-12,12); cz=R(-6,8);} const x=cx+R(-.25,.25), z=cz+R(-.25,.25); if(((x-.2)/5.6)**2+((z-1.4)/4.2)**2>1 && !(x<.2&&x>-5.8&&z>-4&&z<1.4)) return [x,z]; cx=undefined;}};
+blades(16000,.025,.24,tuft,.24); blades(42000,.03,.55,()=>[R(-32,32),R(-24,-8)],.19);
+
+// clothes line with a checked lungi and a saree
+const cloth=(a,b)=>cv(256,256,g=>{g.fillStyle=a; g.fillRect(0,0,256,256); g.fillStyle=b; for(let i=0;i<256;i+=42){g.fillRect(i,0,10,256); g.fillRect(0,i,256,10);}});
+const L0=V(3.9,0,1.2), L1=V(5.9,0,.2); for(const q of [L0,L1]) rod(q,q.clone().add(V(0,1.85,0)),.04,bam); rod(L0.clone().add(V(0,1.75,0)),L1.clone().add(V(0,1.75,0)),.008,dark);
+[[.3,.7,1,'#1f5c7a','#d8c9a0'],[.72,.55,1.3,'#c2233f','#f2b134']].forEach(([u,w,h,a,b])=>{const g=new THREE.PlaneGeometry(w,h,24,16), p=g.attributes.position; for(let i=0;i<p.count;i++) p.setZ(i,Math.sin(p.getX(i)*22)*.035*(.5-p.getY(i)/h)); g.computeVertexNormals(); const q=L0.clone().lerp(L1,u); add(g,new THREE.MeshStandardMaterial({map:cloth(a,b),side:THREE.DoubleSide,roughness:.9}),q.x,1.75-h/2,q.z).rotation.y=.46;});
+
+// clay pots and firewood
+const clay=mat(0xa5522d,{roughness:.65}), pp=[[0,0],[.14,.01],[.23,.12],[.22,.24],[.11,.33],[.1,.37],[.14,.4]].map(a=>new THREE.Vector2(...a));
+for(const [x,y,z,s] of [[-.45,0,1.25,1],[-.05,0,1.05,.75],[-.3,.4,1.2,.6]]) add(new THREE.LatheGeometry(pp,32),clay,x,y,z).scale.setScalar(s);
+for(let i=0;i<26;i++){const x=1.6+R(-.1,.1)+(i%6)*.13, y=.06+Math.floor(i/6)*.11; rod(V(x,y,-1.5+R(-.1,.1)),V(x+R(-.06,.06),y,-.7+R(-.1,.1)),R(.045,.065),wood);}
+
+async function main(){
+ const gl=new GLTFLoader();
+ async function prop(name,list){try{const g=(await gl.loadAsync('m/'+name+'/m.gltf')).scene; const bb=new THREE.Box3().setFromObject(g), sz=bb.getSize(V(0,0,0));
+  for(const [x,z,h,r,y=0] of list){const c=g.clone(), k=h/sz.y; c.scale.setScalar(k); c.position.set(x,y-bb.min.y*k,z); c.rotation.y=r; c.traverse(m=>{if(m.isMesh){m.castShadow=m.receiveShadow=true; if(m.material.map&&(m.material.transparent||m.material.alphaTest)){m.material.transparent=false; m.material.alphaTest=.4; m.material.side=2;}}}); S.add(c);}}catch(e){console.log('prop fail '+name+' '+e.message);}}
+ await prop('jacaranda_tree',[[-8,-10,6,0],[9,-11,6.5,2],[-15,-22,7,1],[-3,-27,8,4],[7,-26,7,3],[16,-21,7.5,5],[1,-30,6,2],[-22,-26,8,3],[23,-28,8,1]]);
+ await prop('island_tree_02',[[-6.8,-7,5.2,1],[12,-19,6,4]]);
+ await prop('shrub_01',[[-5.6,.9,.8,0],[-5,1.9,.55,2],[5.2,-.6,.8,1],[2.6,-2.6,.9,3],[6.4,1.6,.6,4],[-6.4,3,.7,5]]);
+ await prop('fern_02',[[-4.6,3.4,.4,1],[4.9,3.2,.45,2],[5.8,2.4,.3,4],[-5.4,4.6,.35,0],[1.9,-2,.45,3]]);
+ await prop('brass_pot_01',[[-1.5,.62,.32,0,.45]]);
+ await prop('jug_01',[[2.1,.6,.3,1]]);
+ await prop('chinese_stool',[[1.75,1.5,.45,.4]]);
+ const mgr=new THREE.LoadingManager(); mgr.setURLModifier(u=>/\.(tga|png|jpg|jpeg|bmp|tif)$/i.test(u)&&!/^(blob|data):/.test(u)&&!/\/p\/|^p\//.test(u)?'data:image/gif;base64,R0lGODlhAQABAAAAACw=':u);
+ const fl=new FBXLoader(mgr);
+ async function person(n,x,z,ry,h,time){try{const a=await fl.loadAsync('p/'+n+'.fbx'), an=await fl.loadAsync('p/'+n+'_anim.fbx');
+  const map=(part,ext)=>{const t=TL.load('p/'+n+'_'+part+'.'+ext); t.colorSpace=part.endsWith('color')?THREE.SRGBColorSpace:THREE.NoColorSpace; t.anisotropy=8; return t;};
+  a.traverse(m=>{if(!m.isMesh)return; m.castShadow=m.receiveShadow=true; m.frustumCulled=false; const conv=old=>{const nm=old.name.toLowerCase(); console.log('mat '+n+' '+nm); if(nm.includes('opacity')) return new THREE.MeshStandardMaterial({map:map('opacity_color','png'),alphaTest:.35,side:2,roughness:.8}); const part=nm.includes('head')?'head':'body'; return new THREE.MeshStandardMaterial({map:map(part+'_color','jpg'),normalMap:map(part+'_normal','jpg'),roughness:.72});}; m.material=Array.isArray(m.material)?m.material.map(conv):conv(m.material);});
+  const mx=new THREE.AnimationMixer(a); mx.clipAction(an.animations[0]).play(); mx.setTime(time);
+  const G=new THREE.Group(); G.add(a); S.add(G);
+  const bounds=()=>{G.updateMatrixWorld(true); const b=new THREE.Box3(); a.traverse(q=>{if(q.isBone)b.expandByPoint(q.getWorldPosition(V(0,0,0)));}); return b;};
+  let b=bounds(), s=b.getSize(V(0,0,0)); if(s.z>s.y*1.5){a.rotation.x-=PI/2; b=bounds(); s=b.getSize(V(0,0,0));}
+  console.log('size '+n+' '+[s.x,s.y,s.z].map(v=>v.toFixed(1))); G.scale.setScalar(h/s.y); b=bounds(); const c=b.getCenter(V(0,0,0)); G.position.set(x-c.x,-b.min.y+.02,z-c.z);
+  const piv=new THREE.Group(); piv.position.set(x,0,z); S.add(piv); piv.attach(G); piv.rotation.y=ry;}catch(e){console.log('person fail '+n+' '+e.message+' '+e.stack);}}
+ await person('a',.55,2.6,.15,1.7,1);
+ await person('b',-1.75,.75,.5,1.58,2);
+ await person('c',2.55,1.0,-.9,1.72,.45);
+ const hdr=await new RGBELoader().loadAsync('sky.hdr'); hdr.mapping=THREE.EquirectangularReflectionMapping; S.background=hdr; S.environment=hdr;
+ await new Promise(r=>setTimeout(r,4000));
+ window.draw=()=>ren.render(S,cam); draw(); window.DONE=true;
+}
+main();
+</script>
