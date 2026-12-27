@@ -131,9 +131,9 @@ Helpers: FX.medium.ellipse(cx,cy,rx,ry,n), .box(x,y,w,h), .move(shape,dx,dy,rot,
       const board = o.bg || '#1f332c', c = layer.getContext('2d');
       g.fillStyle = board; g.fillRect(0, 0, W, H);
       for (let i = 0; i < 14; i++) {
-        const x = rnd(i, seed + 7) * W, y = rnd(i, seed + 8) * H, r = 80 + rnd(i, seed + 9) * 190, smear = g.createRadialGradient(x, y, 0, x, y, r);
+        const x = rnd(i, seed + 7) * W, y = rnd(i, seed + 8) * H, r = 80 + rnd(i, seed + 9) * 190, smear = g.createRadialGradient(0, 0, 0, 0, 0, r);
         smear.addColorStop(0, 'rgba(220,232,222,.07)'); smear.addColorStop(1, 'rgba(220,232,222,0)');
-        g.fillStyle = smear; g.fillRect(x - r, y - r, r * 2, r * 2);
+        g.save(); g.translate(x, y); g.rotate((rnd(i, seed + 10) - 0.5) * 0.7); g.scale(1.5, 0.3); g.fillStyle = smear; g.fillRect(-r, -r, r * 2, r * 2); g.restore();
       }
       c.clearRect(0, 0, W, H); c.lineCap = c.lineJoin = 'round';
       shapes.forEach((s, i) => {
@@ -143,7 +143,7 @@ Helpers: FX.medium.ellipse(cx,cy,rx,ry,n), .box(x,y,w,h), .move(shape,dx,dy,rot,
         const dark = rgb[0] * 0.3 + rgb[1] * 0.59 + rgb[2] * 0.11 < 70;
         const ink = dark ? '#e8ece4' : 'rgb(' + rgb.map((v) => Math.round(v + (255 - v) * 0.35)).join(',') + ')';
         if (!s.open) {
-          trace(c, s.pts); c.fillStyle = board; c.fill();
+          c.globalCompositeOperation = 'destination-out'; c.globalAlpha = k; trace(c, s.pts); c.fillStyle = '#000'; c.fill(); c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1;
           if (!dark) {
             const xs = s.pts.map((q) => q[0]), ys = s.pts.map((q) => q[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), h = y1 - y0, n = Math.ceil((x1 - x0 + h) / 9);
             c.save(); trace(c, s.pts); c.clip(); c.strokeStyle = ink; c.lineWidth = 4.5; c.globalAlpha = 0.6;
