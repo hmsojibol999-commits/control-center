@@ -4,7 +4,7 @@
  "goal": "Cut final render time and re-render pain without lowering final quality: fix in cheap drafts, final once on all 20 GitHub jobs (main account only), re-render only changed parts.",
  "status": "active",
  "created": "2026-12-27T08:37:52.541Z",
- "updated": "2026-12-27T12:59:33.183Z",
+ "updated": "2026-12-27T12:59:46.622Z",
  "tasks": [
   {
    "id": 1,
@@ -55,7 +55,6 @@
  "next": "command_result 089ce2fe4e1a407eafb4f244abb8688f (grey + block-mean-colour-shift data). Then: add shift check in reuse_video.py/partial_render.py + test, check, re-test, ask before ship.",
  "last_sha": "fcd3c31a5a300401e770d10f32f7308e86dc62fd",
  "log": [
-  "12-27T10:25 auto: run_command 66b646e3: grep '\"test\"' package.json | grep -oE '.{0,60}(\\.py|python).{0,60}' | head; grep -rn 'test_chunk_pla",
   "12-27T10:26 T5 part 1 committed 74f9447, cut test passed with real ffmpeg",
   "12-27T10:26 auto: run_command a7fedec6: sed -n '60,95p' scripts/render_stages.py; echo ----; sed -n '1080,1115p' scripts/render_html.py; gre",
   "12-27T10:27 auto: run_command 81e67801: set -e",
@@ -94,7 +93,8 @@
   "12-27T12:54 auto: run_command be5532e3: set -e",
   "12-27T12:54 auto: run_command 9e392208: echo \"--- who runs the python tests\"",
   "12-27T12:58 auto: run_command 4bbfe3ff: set -e",
-  "12-27T12:59 auto: render_html job d903d96b29fa453db286bcd5a43f26ae"
+  "12-27T12:59 auto: render_html job d903d96b29fa453db286bcd5a43f26ae",
+  "12-27T12:59 auto: commit 1211e74 to dev: CI: run test_partial_render.py with the other python tests (it was not run anywh"
  ],
  "notes": [
   "12-27 Sajib: fix in fast low drafts; final once, full quality, up to 20 jobs at once; after a fix re-render changed parts only.",
