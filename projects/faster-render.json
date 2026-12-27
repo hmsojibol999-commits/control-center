@@ -4,7 +4,7 @@
  "goal": "Cut final render time and re-render pain without lowering final quality: fix in cheap drafts, final once on all 20 GitHub jobs (main account only), re-render only changed parts.",
  "status": "active",
  "created": "2026-12-27T08:37:52.541Z",
- "updated": "2026-12-27T11:05:54.721Z",
+ "updated": "2026-12-27T11:05:58.925Z",
  "tasks": [
   {
    "id": 1,
@@ -34,7 +34,7 @@
   {
    "id": 6,
    "title": "Lighten heavy pages (cache textures/geometry), same look",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": 7,
@@ -43,9 +43,10 @@
   }
  ],
  "decisions": [
-  "Sajib (12-27): take the most beneficial way. Order: still-first workflow rule (T4), then partial re-render (T5); WHY: fewer and smaller full renders save the most; more parallel jobs gave only ~7% last step."
+  "Sajib (12-27): take the most beneficial way. Order: still-first workflow rule (T4), then partial re-render (T5); WHY: fewer and smaller full renders save the most; more parallel jobs gave only ~7% last step.",
+  "T6 closed with no page change: WHY: measured on Owl page, shadow 1024 saves only 5%; no-shadow 15% and scale1 22% change the look; Sajib wants final quality unchanged."
  ],
- "next": "T6: lighten heavy pages (cache textures/geometry), same look. Then T7: one real render test of 720p draft + patch_video on sharded workflow, ask Sajib before ship.",
+ "next": "T7: real render test on dev (draft:true, engine_ref dev, videos/owl-creek-bn.html + its voice.json) to check 720p/20fps and time; then ask Sajib before ship (patch_video tool field needs ship).",
  "last_sha": "8a9397d9b70f9197ea4818c7f8835fab7bcaeab6",
  "log": [
   "12-27T08:38 auto: commit a93316d to dev: faster-render T1: 20 frame jobs, balanced short chunks on sharded renders",
@@ -90,5 +91,5 @@
   "render_html: top-level rate failed as string; put rate per voiceover line."
  ],
  "plan": "Baseline (run 51970148813, 216 s draft, 8 frame jobs): total 2871 s; frame jobs 1221-2502 s (uneven); non-frame about 320 s.\nWorkflow wanted: stills -> fast low draft (fix here) -> full-quality stills -> one final on 20 jobs -> later fixes re-render only changed chunks.\nHow: (1) MAX_FRAME_SHARDS 20, short balanced chunks (jobs x 4 workers x rounds) in sharded path. (2) measure on a draft vs baseline; setup time per job. (3) faster draft (720p/20fps). (4) partial re-render: keep chunks longer than 1 day, detect changed time ranges safely. (5) lighten heavy pages with same look. (6) skill/docs, check, ask before ship.\nRules: dev only; no quality change in final; audio untouched; no splitting to other accounts was NOT confirmed by Sajib as his rule.",
- "report": "T3 9ce41c8, T4 32f84c2, T5 74f9447+e5dc321+8a9397d on dev. check PASS. T5 local e2e (docker image, single runner path, 6 s page): 2 of 3 chunks kept, output identical to full render (PSNR inf). NOT verified: sharded GitHub workflow, real long video, patch_video via Worker tool (needs ship). Nothing shipped."
+ "report": "T3-T5 done on dev, check PASS. T6 measured (docker, 1080p, s/frame): base 3.14, shadow1024 2.98, noshadow 2.68, scale1 2.44; no change made. NOT verified: sharded workflow with 720p draft or patch_video. Nothing shipped."
 }
