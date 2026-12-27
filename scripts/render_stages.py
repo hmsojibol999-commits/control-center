@@ -23,7 +23,7 @@ from playwright.sync_api import sync_playwright  # noqa: E402
 OUT = rh.OUT
 SENTENCES_PER_SHARD = 6  # about 3-4 minutes of Chatterbox on one runner
 MAX_VOICE_SHARDS = 8
-MAX_FRAME_SHARDS = 8
+MAX_FRAME_SHARDS = 16  # free plan runs 20 jobs at once; 16 leaves room for other runs
 
 
 def set_output(name, value):
