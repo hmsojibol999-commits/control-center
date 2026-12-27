@@ -4,7 +4,7 @@
  "goal": "Make Sonnet (free) turn a short brief into a premium video: visual direction, real 3D, motion, art styles, visual QA. Repo control-center, branch dev. No rewrite, no duplicate tools/skills.",
  "status": "active",
  "created": "2026-12-24T12:25:37.036Z",
- "updated": "2026-12-27T15:32:02.768Z",
+ "updated": "2026-12-27T15:32:06.896Z",
  "tasks": [
   {
    "id": 1,
@@ -45,7 +45,7 @@
   "Sajib 12-27 21:04: 'start this project'. M4 goes first, one style (chalk) as a sample before more. WHY: M1/M3/M5 already exist on dev; the list of 9 styles is not saved in the repo.",
   "Sajib 12-27 21:30: 'tulun' = ship dev -> main. Done: d46fbf8."
  ],
- "next": "Ask Sajib which art styles next (and what he thinks of chalk). Before new work on dev, sync dev with main if behind.",
+ "next": "Ask Sajib: stylized (low-poly/cartoon) 3D OK? If yes, plan builder-library with 3D first: one test scene (house, person, tree) for his approval; more 2D art styles are low priority. No build before his yes.",
  "last_sha": "4b77acb8cc0a0a3cf3f9250fda7789cd332daeff",
  "log": [
   "12-24T12:29 auto: render_html job ce2e6742ce1b4efc9bcddae58d4a2ba7 (preview)",
