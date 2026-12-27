@@ -4,7 +4,7 @@
  "goal": "Make Sonnet (free) turn a short brief into a premium video: visual direction, real 3D, motion, art styles, visual QA. Repo control-center, branch dev. No rewrite, no duplicate tools/skills.",
  "status": "active",
  "created": "2026-12-24T12:25:37.036Z",
- "updated": "2026-12-27T15:21:30.341Z",
+ "updated": "2026-12-27T15:27:54.595Z",
  "tasks": [
   {
    "id": 1,
@@ -47,7 +47,6 @@
  "next": "check_render 89a2726636434b76bf9678c99b8daca5, run analyze_media on it, give Sajib the video_url, ask which styles next.",
  "last_sha": "fd3366283e25fd61476b9e215a965ee65ac2130f",
  "log": [
-  "12-24T12:27 auto: commit 55e1c97 to dev: creative engine M1: FX.stage3d (three 0.160.0), WebGL flags in render, VELA ad, ",
   "12-24T12:27 auto: run_command ce2e61f9: set -e",
   "12-24T12:29 auto: commit 778af0b to dev: VELA ad pass 2: plinths, ring colour, lineup depth and framing, larger small tex",
   "12-24T12:29 auto: render_html job ce2e6742ce1b4efc9bcddae58d4a2ba7 (preview)",
@@ -86,7 +85,8 @@
   "12-27T15:09 auto: render_html job 6bc8e4f5e9eb41d2b9a82d07af65432f (preview)",
   "12-27T15:11 chalk stills checked (job 3dddd5a6); ghost fix fd33662; preview job 6bc8e4f5e9eb41d2b9a82d07af65432f running",
   "12-27T15:20 auto: render_html job 89a2726636434b76bf9678c99b8daca5",
-  "12-27T15:21 chalk fix verified in preview, CI dev success; draft video job 89a2726636434b76bf9678c99b8daca5 running"
+  "12-27T15:21 chalk fix verified in preview, CI dev success; draft video job 89a2726636434b76bf9678c99b8daca5 running",
+  "12-27T15:27 auto: commit 4b77acb to dev: skill motion-styles: say that FX.medium (paper, pixel, blueprint, chalk) is read"
  ],
  "notes": [
   "Sajib 12-24 uploaded the master prompt and said 'Start the project': implementation authorised.",
