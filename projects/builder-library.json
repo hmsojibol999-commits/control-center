@@ -4,7 +4,7 @@
  "goal": "3D videos with rich detail at low token cost: agent picks and arranges ready parts instead of modelling from scratch. See WAITING.md builder-library.",
  "status": "planning",
  "created": "2026-12-27T15:36:04.969Z",
- "updated": "2026-12-27T16:01:10.846Z",
+ "updated": "2026-12-27T16:02:13.013Z",
  "tasks": [
   {
    "id": 1,
@@ -18,7 +18,7 @@
   }
  ],
  "decisions": [],
- "next": "Agree the plan with the user, then checkpoint status active",
+ "next": "DISCUSS ONLY, no coding, until Sajib says start. New session: talk about scope and plan.",
  "last_sha": "4b77acb8cc0a0a3cf3f9250fda7789cd332daeff",
  "log": [
   "12-27T15:36 auto: run_command 2522ac98: set -e",
@@ -37,7 +37,8 @@
   "creative-engine-upgrade is paused, not dropped: chalk shipped to main d46fbf8; M6, M2 acceptance left.",
   "Sample still job 956fba8abcfb43af8c9fd4e97d8d8173 running (branch sample-village, sample/village/*.py|html). Next: command_result, inspect village.jpg, fix, send saved image file to Sajib.",
   "1st sample run OOM (route.fulfill); fixed with local http server (efb688a). Running job 19d1b6710ce6443a9d18c9127d009d11 (~6 min). Then view village.jpg, fix, send file to Sajib.",
-  "Sample still sent to Sajib (job 19d1b6710ce6443a9d18c9127d009d11). One frame ~249 s on CPU = too slow for video. Missing 3rd man (walk clip name), mud wall dark, paddy pale. Wait for his view."
+  "Sample still sent to Sajib (job 19d1b6710ce6443a9d18c9127d009d11). One frame ~249 s on CPU = too slow for video. Missing 3rd man (walk clip name), mud wall dark, paddy pale. Wait for his view.",
+  "Sajib 12-27 22:02: scope is ANY scene (village, city, indoor, anything), not only village. The village still was just a sample. No coding now (limit nearly over); he will discuss more in a new session."
  ],
  "plan": "Status: planning (no engine change before Sajib's yes). Sample still approved as 'better, needs more' (12-27 22:00): he wants many more 3D things, camera movement, etc.\nOrder (proposed): 1 speed: ~125-250 s/frame now -> few s/frame (LOD/impostor far trees, lighter shadow, no supersample, 30 fps, parallel jobs); measure with a 5 s clip (camera move + walking person). 2 look: walls, paddy, light, pond, small details. 3 motion: walk/sit/talk (face blendshapes), wind, camera. 4 library: people, houses, props, places, animals (source unsure). 5 short scene list for low tokens.\nSample code: branch sample-village, sample/village/. Assets: Microsoft Rocketbox (MIT), Poly Haven (CC0). Kaggle GPU was dropped by him: do not propose."
 }
