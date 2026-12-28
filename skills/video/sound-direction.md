@@ -17,4 +17,5 @@ SOUND IS YOUR JOB: the user places no sounds. You decide where, which, when, how
 5 VOICE FIRST: hits go in pauses (VOICE word times); on speech only soft support (under 0.3).
 6 LEVELS: one-shots 0.15-0.4, ambience 0.08-0.2; at most 3 at once, one lead. music_volume 0.35 = about 10 LU under voice; music and effects duck under speech.
 7 CHECK: fix every sound gate warning (early start, long ring, crowding, hit on speech). Say the mix is not ear-checked.
+SHEET (required): window.SHEET = [{t, what, sfx: name or null, why}], one row per element from step 1; a silent row says why; every cue except ambience has a row at its moment. A mismatch stops the render.
 FIELDS: window.SFX {peak_at, name, volume, pan, pan_to, fade_in, fade_out, pitch 0.5..2, reverb 0..1, bus atmosphere|foley|ui|impacts}. Music moods: happy sad tense epic calm funny romantic, default, none or https URL. Names: list_toolbox.

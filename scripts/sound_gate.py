@@ -87,6 +87,41 @@ def quality(cues, effect, speech=()):
     return list(dict.fromkeys(fails)), list(dict.fromkeys(warns))
 
 
+def sheet_check(sheet, cues, total, effect):
+    """Scene sheet [{t, what, sfx: name or None, why}] against the cues. -> fails."""
+    if not isinstance(sheet, list) or not sheet:
+        return ["SHEET must be a non-empty list"]
+    fails, free = [], []
+    for cue in cues[:MAX_CUES]:
+        try:
+            name, at = str(cue["name"]), float(cue["at"])
+        except (KeyError, TypeError, ValueError, AttributeError):
+            continue
+        sound = effect(name)
+        if sound is None or name.startswith("rec_room") or sound_stereo.bus_of(cue) == "atmosphere":
+            continue
+        peak = cue.get("peak_at")
+        if not isinstance(peak, (int, float)):
+            peak = at + sound_plan.anchor_lag(name, sound_stereo.shape(sound, cue, RATE))
+        free.append((peak, name))
+    for i, row in enumerate(sheet):
+        t = row.get("t") if isinstance(row, dict) else None
+        if not isinstance(t, (int, float)) or not 0 <= t <= total or not str(row.get("what") or "").strip():
+            fails.append(f"sheet row {i}: needs t inside the video and what is seen")
+            continue
+        if not row.get("sfx"):
+            if not str(row.get("why") or "").strip():
+                fails.append(f"sheet row {i} ({row['what']}): silent, so say why")
+            continue
+        near = [c for c in free if c[1] == row["sfx"] and abs(c[0] - t) <= 0.1]
+        if near:
+            free.remove(min(near, key=lambda c: abs(c[0] - t)))
+        else:
+            fails.append(f"sheet row {i} ({row['what']}): no {row['sfx']} cue at {t:.2f}s")
+    fails += [f"{name} at {peak:.2f}s is in no sheet row" for peak, name in free]
+    return fails
+
+
 def problems(cues, total, effect):
     """Cues that would be silently dropped or replaced in the video."""
     found = []
@@ -114,6 +149,10 @@ def run(rh, cues, total, clips, choice, spec, folder):
     fails = problems(cues, total, rh.effect)
     timing, warns = quality(cues, rh.effect, spoken(clips))
     fails += timing
+    if spec.get("sheet") is not None:
+        fails += sheet_check(spec["sheet"], cues, total, rh.effect)
+    elif cues:
+        warns.insert(0, "no window.SHEET: sound choices were not checked")
     music, bed, note = rh.music_track(choice, total, folder)
     if note.startswith("WARNING"):
         fails.append(note)

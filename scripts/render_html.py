@@ -1040,6 +1040,7 @@ def main():
             sys.exit(f"HTML must define DURATION (0-{MAX_SECONDS}) and seek(t). Page errors: {errors[:3]} blocked: {blocked[:3]}")
         duration = info["duration"]
         cues = spec.get("sfx", []) + page.evaluate("() => Array.isArray(window.SFX) ? window.SFX : []")
+        spec["sheet"] = page.evaluate("() => window.SHEET === undefined ? null : window.SHEET")
         import sound_plan  # cues with peak_at get their start time here
         cues = sound_plan.resolve(cues, effect, SR)
         choice = music_choice(spec["music"], page.evaluate("() => typeof window.MUSIC === 'string' ? window.MUSIC : ''"))

@@ -43,4 +43,10 @@ cue = [{"at": 0.0, "name": "rec_impact_cinema", "volume": 0.6}]
 noted = " ".join(g.quality(cue, lambda n: slow, [(2.0, 4.0)])[1])
 assert "before its moment" in noted and "rings" in noted and "on top of speech" in noted, noted
 assert "on top of speech" not in " ".join(g.quality(cue, lambda n: slow, [(5.0, 6.0)])[1])
+sheet = [{"t": 1.0, "what": "box lands", "sfx": "click"}, {"t": 2.0, "what": "caption", "sfx": None, "why": "text only"}]
+ok = [{"at": 1.0, "peak_at": 1.0, "name": "click"}]
+assert g.sheet_check(sheet, ok, 5, one) == []
+bad = " ".join(g.sheet_check(sheet + [{"t": 3.0, "what": "logo"}], [{"at": 4.0, "peak_at": 4.0, "name": "click"}], 5, one))
+assert "no click cue" in bad and "say why" in bad and "in no sheet row" in bad, bad
+assert g.sheet_check([], ok, 5, one)
 print("sound_gate: ok")
