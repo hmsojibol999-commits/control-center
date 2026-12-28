@@ -394,16 +394,17 @@ Ask the user to listen; analyze_media cannot judge emotion.`,
   },
   "sound-direction": {
     when: "Planning music, sound effects and levels for a whole video: what plays where and how loud.",
-    body: `SOUND DIRECTION (render_html music, music_volume, sfx). General loudness advice: skill:script-sound.
-SOUND DIRECTOR (strict): every effect needs a visible event; if it adds nothing, leave it out. No clutter. One lead effect at a time; music stays under the effects. For at cues, after the render read 'sound sync' and set start = event time - lag, so the loudest part lands on the event (measured once: swell 1.65 s, whoosh_long 0.49 s, pop 0.02 s, impact 0.01 s).
-ENGINE MIX: voice is set to -16 LUFS; music_volume 0.35 puts music about 10 LU under it, 0.2 about 15 LU under; music and effects duck under speech.
-MUSIC: one track per video: happy sad tense epic calm funny romantic, default, none or an https URL.
-CUE MAP before building, one row per moment: time, event, sfx, volume. One-shots 0.15-0.4, ambience 0.08-0.2 repeated about every 2.6 s, at most 3 sounds at once, short silence before a big hit.
-JOBS: transition = whoosh or slide; word or icon lands = pop; wrong = wrong or strike; right = correct or ding; build-up = riser then impact; feeling = sigh, gasp, sad_sting, heartbeat.
-TIMING: time cues from VOICE words. A sound peaks after its start (whoosh peaks 0.18 s in). In window.SFX give {peak_at, name, volume} = the moment it must be loudest; old {at} cues work as before. The render_html sfx list still needs at, so start it that much early there.
-SOUND DESIGN PLAN, before the cues: identity; music; silence [[from, to]]; events, each with what is seen, sfx, peak_at or at, layer lead|support|bed, volume 0..1, pan -1..1, fx. pan, pan_to, fade_in, fade_out (s), pitch 0.5..2, reverb 0..1, bus atmosphere|foley|ui|impacts (own ducking under voice) also work on cues; fx is a note only.
-Sound names: list_toolbox. Unknown names are skipped and listed in the render report. Prefer recorded sounds (rec_*, kenney_ui_*) and a rec_ music bed over synth when they fit; a person's ear decides, numbers do not.
-Not verified: the mix by ear.`,
+    body: `SOUND IS YOUR JOB: the user places no sounds. You decide where, which, when, how loud, and where to stay silent.
+1 LIST every element after the script (enter, leave, slide and from which side, transition, hit, count, change) and every voice line.
+2 DECIDE each. SOUND: scene change, the key reveal, a real contact, a big or fast motion, the place (quiet ambience). SILENT: small or repeated items (only the first of a group), slow drifts, captions, important words, feeling lines, and when unsure. Short silence before a big hit.
+3 PICK: small UI = tick, click, pop; slide or transition = whoosh sized to the move (pan from its side, pan_to where it goes); landing = impact; one cinematic hit at most; build = riser or swell ending on the reveal; wrong = strike; right = ding; feeling = sigh, gasp, sad_sting, heartbeat. One sound family per video. Prefer rec_*, kenney_ui_* and a rec_ music bed.
+4 TIME: one event list in the page drives animation and peak_at (motion: fastest point; landing: contact frame). Old {at} cues and the sfx list: start = event time - lag from 'sound sync'.
+5 VOICE FIRST: hits go in pauses (VOICE word times); on speech only soft support (under 0.3).
+6 LEVELS: one-shots 0.15-0.4, ambience 0.08-0.2; at most 3 at once, one lead. music_volume 0.35 = about 10 LU under voice; music and effects duck under speech.
+7 CHECK: fix every sound gate warning (early start, long ring, crowding, hit on speech). Say the mix is not ear-checked.
+SHEET (required): window.SHEET = [{t, what, sfx: name or null, why}], one row per element from step 1; a silent row says why; every cue except ambience has a row at its moment. A mismatch stops the render.
+NO WASTED RENDERS: build page, SHEET and cues from one event list; run preview:true first; fix every gate fail and warning in ONE round; full render only after sound gate: PASS.
+FIELDS: window.SFX {peak_at, name, volume, pan, pan_to, fade_in, fade_out, pitch 0.5..2, reverb 0..1, bus atmosphere|foley|ui|impacts}. Music moods: happy sad tense epic calm funny romantic, default, none or https URL. Names: list_toolbox.`,
   },
   "video-direction": {
     when: "Before a video with voice: which skills to read in what order, and the whole-video check across picture, voice and sound.",

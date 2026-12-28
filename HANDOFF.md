@@ -30,7 +30,7 @@ See `TESTING.md`. Skill `make-video` (list_toolbox) is the single-command flow; 
 
 - CRF 18, 2.5 s frame chunks so every runner core works.
 - The plan job runs without the render container.
-- One voice shard: the timeline job speaks the lines. One frame shard (up to 10 s): it also renders and joins.
+- One voice shard: the timeline job speaks the lines. Final renders always use 40 frame jobs, 20 at once (Sajib 12-28). Drafts: one per 6 s; one frame shard (draft up to 10 s) also renders and joins.
 - `render_stages.py cached K` installs the voice stack only when a line is not in the cache.
 - The workflow sets `REPORT_V2=1` and `MEDIA_CHECK=1`: `scripts/release_notes.py` adds engine, HTML ref and a warn-only CHECK line to the release notes.
 - Kaggle GPU rendering (tasks 7-8) is paused; nothing uses the GPU.
