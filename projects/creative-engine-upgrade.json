@@ -4,7 +4,7 @@
  "goal": "Make Sonnet (free) turn a short brief into a premium video: visual direction, real 3D, motion, art styles, visual QA. Repo control-center, branch dev. No rewrite, no duplicate tools/skills.",
  "status": "active",
  "created": "2026-12-24T12:25:37.036Z",
- "updated": "2026-12-28T07:35:38.208Z",
+ "updated": "2026-12-28T07:41:19.990Z",
  "tasks": [
   {
    "id": 1,
@@ -52,7 +52,6 @@
  "next": "M6 on dev (9a737e2): SHEET check verified by preview 42e65054. Left: picture-vs-sound check, voice+music+sfx test via preview first, fresh-agent test, ear check, ship (ask).",
  "last_sha": "d65f7f829423438437226befdbac347903dda2b9",
  "log": [
-  "12-27T15:30 auto: ship dev -> main d46fbf8",
   "12-28T01:36 auto: render_html job 2be5d14d304a45a392885c257559b1cc",
   "12-28T01:43 auto: render_html job 64572443761f47889657bcb28a1550f7",
   "12-28T01:47 auto: run_command 0dad5303: set -e",
@@ -91,7 +90,8 @@
   "12-28T07:20 auto: commit bbc1bd0 to dev: video: vocab-kinetic fill empty word intros, move NOT YET stamp, crisper big wor",
   "12-28T07:20 auto: render_html job 678173251c234e0ebd955152c7bea419",
   "12-28T07:35 auto: commit 14b1c6f to dev: video: fix check mark over text; detailed scale, letter and exam sheets",
-  "12-28T07:35 auto: render_html job 959c9066247341e8bed350cd63523620 (preview)"
+  "12-28T07:35 auto: render_html job 959c9066247341e8bed350cd63523620 (preview)",
+  "12-28T07:41 auto: render_html job 7b9ea86aa3cc4dd393c921281ef313f1"
  ],
  "notes": [
   "Sajib 12-24 uploaded the master prompt and said 'Start the project': implementation authorised.",
