@@ -4,7 +4,7 @@
  "goal": "Make Sonnet (free) turn a short brief into a premium video: visual direction, real 3D, motion, art styles, visual QA. Repo control-center, branch dev. No rewrite, no duplicate tools/skills.",
  "status": "active",
  "created": "2026-12-24T12:25:37.036Z",
- "updated": "2026-12-28T16:01:10.369Z",
+ "updated": "2026-12-28T16:01:22.135Z",
  "tasks": [
   {
    "id": 1,
@@ -52,7 +52,6 @@
  "next": "M6 on dev (9a737e2): SHEET check verified by preview 42e65054. Left: picture-vs-sound check, voice+music+sfx test via preview first, fresh-agent test, ear check, ship (ask).",
  "last_sha": "d65f7f829423438437226befdbac347903dda2b9",
  "log": [
-  "12-28T02:00 auto: run_command 0537c614: set -e",
   "12-28T02:01 auto: render_html job 42e6505462c14ccfa331aa0adbc26fdf (preview)",
   "12-28T02:07 auto: run_command c0335f50: set -e",
   "12-28T02:10 auto: commit d19704c to dev: video: Vocabulary short (reluctant, grateful, curious), with SHEET sound design",
@@ -91,7 +90,8 @@
   "12-28T15:42 auto: commit 9c84ba4 to dev: 1.2.0: play videos in external player (HTTP Range), share all videos, optional P",
   "12-28T15:43 auto: run_command 07e9ae6d: set -e",
   "12-28T15:45 auto: run_command 64e15aae: set -e",
-  "12-28T16:01 auto: ship dev -> main b687e1e"
+  "12-28T16:01 auto: ship dev -> main b687e1e",
+  "12-28T16:01 auto: run_command 21e150f1: cd app/src/main; echo \"== res refs\"; for f in $(find res -type f ! -path '*/values*'); do n=$(basena"
  ],
  "notes": [
   "Sajib 12-24 uploaded the master prompt and said 'Start the project': implementation authorised.",
