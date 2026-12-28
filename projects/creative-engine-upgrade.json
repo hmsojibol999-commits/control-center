@@ -4,7 +4,7 @@
  "goal": "Make Sonnet (free) turn a short brief into a premium video: visual direction, real 3D, motion, art styles, visual QA. Repo control-center, branch dev. No rewrite, no duplicate tools/skills.",
  "status": "active",
  "created": "2026-12-24T12:25:37.036Z",
- "updated": "2026-12-28T01:55:11.849Z",
+ "updated": "2026-12-28T01:56:37.589Z",
  "tasks": [
   {
    "id": 1,
@@ -48,8 +48,8 @@
   "Sajib 12-28: M2 product ad is DONE and closed; no more work on it.",
   "Sajib 12-28: start M6 sound design now, at a fully professional level."
  ],
- "next": "M6: (1) cap long lead-in before peak_at (trim + fade), esp. rec_impact_cinema, with test; (2) add picture-vs-sound check from one shared event list; rerun timing test.",
- "last_sha": "4b77acb8cc0a0a3cf3f9250fda7789cd332daeff",
+ "next": "M6 on dev (63b5b17, 64789e9, check PASS): decision guide + gate warnings. Left: enforce element list/plan per video, picture-vs-sound check, voice+music+sfx render test, Sajib ear check, ship.",
+ "last_sha": "64789e9b253fec757eea16630a378430a8f9c815",
  "log": [
   "12-24T13:15 auto: commit 8820385 to dev: FX.medium: blueprint occlusion; per-medium sets; keep glass in frame",
   "12-24T13:16 auto: render_html job 91ed16cc54204680a6050a2e9c57d1eb (preview)",
@@ -105,8 +105,9 @@
   "Sajib 12-28: close M4 as done; remaining art styles are removed.",
   "12-28 M6 audit: SOUND_ENGINE_REPORT.md fixes (stable level, gate, anchors, timing) appear in code; no sound is ear-checked yet, so audition is next.",
   "12-28 Sajib: M6 main point is sound placed with perfect timing on picture events, not just playing sounds.",
-  "Timing test (job 64572443…): land, slide, pop in step; rec_impact_cinema starts 3 s before its event and masks others; no clear hit at 5.5 s."
+  "Timing test (job 64572443…): land, slide, pop in step; rec_impact_cinema starts 3 s before its event and masks others; no clear hit at 5.5 s.",
+  "Sajib 12-28: M6 = the agent handles ALL sound decisions in every video (where/where not/which/when/voice), guided via MCP skills and enforced by engine; not just timing demos."
  ],
  "plan": "Audit (12-24): many video skills exist (director, motion-design, motion-styles, reference-breakdown, video-qa): upgrade them, do not add copies. FX.d3 is light; no three.js in libs; render_html.py launches Chromium without WebGL flags (screenshot.py has them). render-html.yml installs docker/render/libs/package.json from the engine ref, so engine_ref=dev can test new libs.\nM1: three 0.160.0 (MIT, UMD) in libs + WebGL flags + FX.stage3d (PBR, studio env, shadows, seek-pure camera) + test; benchmark on runner.\nM2: acceptance ad 8-10 s, original product; preview, inspect, fix, render.\nM3: Visual Director: tighten existing director/motion-design skill; reference-breakdown output = compact brief.\nM4: art styles (pixel, paper cutout, blueprint first).\nM5: visual QA contact-sheet checklist in video-qa.",
- "report": "Done: M1, M2 (closed by Sajib 12-28), M3, M4 (closed at 4/9 styles, rest dropped), M5. Chalk shipped to main (d46fbf8).\nNot verified: Cloudflare deploy status; chalk render with engine_ref main after the merge; Sajib's opinion on the chalk look.\nLeft: M6 sound."
+ "report": "Done: M1-M5 closed. M6 part: sound-direction skill is now an agent decision guide; sound gate warns on early start, long ring, hit on speech.\nNot verified: new warnings in a real render; live connector (not shipped to main); any sound by ear.\nLeft: M6 element-list enforcement, picture-vs-sound check, voice+sfx test, ear check, ship."
 }
