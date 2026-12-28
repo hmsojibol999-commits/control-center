@@ -4,7 +4,7 @@
  "goal": "Make Sonnet (free) turn a short brief into a premium video: visual direction, real 3D, motion, art styles, visual QA. Repo control-center, branch dev. No rewrite, no duplicate tools/skills.",
  "status": "active",
  "created": "2026-12-24T12:25:37.036Z",
- "updated": "2026-12-28T01:43:39.059Z",
+ "updated": "2026-12-28T01:45:15.248Z",
  "tasks": [
   {
    "id": 1,
@@ -48,7 +48,7 @@
   "Sajib 12-28: M2 product ad is DONE and closed; no more work on it.",
   "Sajib 12-28: start M6 sound design now, at a fully professional level."
  ],
- "next": "M6: audition render 2be5d14d304a45a392885c257559b1cc (54 numbered sounds). When done: check_render + analyze_media, give Sajib the video; he names bad numbers; replace/remove in sound_catalog.json.",
+ "next": "M6 timing test job 64572443761f47889657bcb28a1550f7 (events 1.0 land, 2.5 slide mid, 4.0 pop, 5.5 logo). Check 'sound sync' + analyze_media vs frames. Gap to close: engine does not verify sound against what is seen.",
  "last_sha": "4b77acb8cc0a0a3cf3f9250fda7789cd332daeff",
  "log": [
   "12-24T12:38 auto: commit b70b590 to dev: creative freedom: ORIGINAL/INSPIRED/RECREATE modes and per-project identity in s",
@@ -103,7 +103,8 @@
   "12-24 23:12: audio-upgrade prompt just sent is a DRAFT: do NOT start it. main verified to hold all dev code (ahead 0). Wait for Sajib's updated final prompt after his agent audits main; this replaces 'start on receipt' for the draft.",
   "Sajib 12-27 21:31: main goal is 3D video. His last 3-min video had very little detail; that is why builder-library (houses, people etc.) is in WAITING.md. Not started yet: wait for his yes; ask which 3D look first.",
   "Sajib 12-28: close M4 as done; remaining art styles are removed.",
-  "12-28 M6 audit: SOUND_ENGINE_REPORT.md fixes (stable level, gate, anchors, timing) appear in code; no sound is ear-checked yet, so audition is next."
+  "12-28 M6 audit: SOUND_ENGINE_REPORT.md fixes (stable level, gate, anchors, timing) appear in code; no sound is ear-checked yet, so audition is next.",
+  "12-28 Sajib: M6 main point is sound placed with perfect timing on picture events, not just playing sounds."
  ],
  "plan": "Audit (12-24): many video skills exist (director, motion-design, motion-styles, reference-breakdown, video-qa): upgrade them, do not add copies. FX.d3 is light; no three.js in libs; render_html.py launches Chromium without WebGL flags (screenshot.py has them). render-html.yml installs docker/render/libs/package.json from the engine ref, so engine_ref=dev can test new libs.\nM1: three 0.160.0 (MIT, UMD) in libs + WebGL flags + FX.stage3d (PBR, studio env, shadows, seek-pure camera) + test; benchmark on runner.\nM2: acceptance ad 8-10 s, original product; preview, inspect, fix, render.\nM3: Visual Director: tighten existing director/motion-design skill; reference-breakdown output = compact brief.\nM4: art styles (pixel, paper cutout, blueprint first).\nM5: visual QA contact-sheet checklist in video-qa.",
  "report": "Done: M1, M2 (closed by Sajib 12-28), M3, M4 (closed at 4/9 styles, rest dropped), M5. Chalk shipped to main (d46fbf8).\nNot verified: Cloudflare deploy status; chalk render with engine_ref main after the merge; Sajib's opinion on the chalk look.\nLeft: M6 sound."
