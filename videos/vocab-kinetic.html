@@ -41,8 +41,10 @@ function sentence(t,i,y,size,acc){const {rows,sp}=layout(i,size,880),ws=V[i].wor
 function bigWord(text,y,size,color,fx){font(HEAD,size);let full=g.measureText(text).width;if(full>960){size*=960/full;font(HEAD,size);full=960}
  let x=540-full/2;g.textAlign='center';g.textBaseline='middle';
  for(let k=0;k<text.length;k++){const m=g.measureText(text[k]).width,[dx,dy,rot,s,a]=fx(k,text.length);
-  if(a>0){g.save();g.globalAlpha=a;g.translate(x+m/2+dx,y+dy);g.rotate(rot);g.scale(s,s);g.shadowColor=color;g.shadowBlur=42;g.fillStyle=color;g.fillText(text[k],0,0);g.shadowBlur=0;g.fillStyle='rgba(255,255,255,.28)';g.fillText(text[k],0,-4);g.restore()}
+  if(a>0){g.save();g.globalAlpha=a;g.translate(x+m/2+dx,y+dy);g.rotate(rot);g.scale(s,s);g.shadowColor='rgba(30,35,80,.28)';g.shadowBlur=14;g.shadowOffsetY=10;g.fillStyle=color;g.fillText(text[k],0,0);g.shadowBlur=0;g.fillStyle='rgba(255,255,255,.28)';g.fillText(text[k],0,-4);g.restore()}
   x+=m}}
+// big number with turning dashed rings while the word is not spoken yet
+function waitNum(t,i,at,n,acc){const p=back((t-T(i))/.4),f=1-cl((t-at+.05)/.25);if(p<=0||f<=0)return;g.save();g.globalAlpha=f;g.translate(540,900);g.scale(p,p);const cs=[acc,'#ffa94d','#20c997','#4c6ef5'];for(let k=0;k<3;k++){g.save();g.rotate(t*(k%2?-1:1)*(1+k*.4));g.strokeStyle=cs[(k+1)%4];g.lineWidth=16-k*3;g.setLineDash([70,40]);g.beginPath();g.arc(0,0,250+k*44,0,7);g.stroke();g.restore()}g.fillStyle=acc;font(HEAD,300);g.textAlign='center';g.textBaseline='middle';g.fillText(n,0,12);g.restore()}
 function label(t,i,y,acc){const p=back((t-T(i))/.45);if(p<=0)return;g.save();g.translate(540,y);g.scale(p,p);font(BODY,46);g.textAlign='center';g.textBaseline='middle';
  const s=V[i].words.slice(0,2).map(o=>o.text.replace(/\.$/,'')).join(' ').toUpperCase(),w=g.measureText(s).width+80;
  g.strokeStyle=acc;g.lineWidth=4;g.beginPath();g.roundRect(-w/2,-46,w,92,46);g.stroke();g.fillStyle=acc;g.fillText(s,0,2);g.restore()}
@@ -59,17 +61,17 @@ function intro(t){const acc='#3b5bdb';backdrop(t,0,0,acc);
  const s=out((t-W(0,'smart'))/.35);if(s>0){g.strokeStyle=acc;g.lineWidth=10;g.shadowColor=acc;g.shadowBlur=30;g.beginPath();g.moveTo(140,1520);g.lineTo(140+800*s,1500-30*s);g.stroke();g.shadowBlur=0}}
 
 function reluct(t){const acc='#e8590c';backdrop(t,'#1a0f0a','#4a2312',acc);
- label(t,1,330,acc);const a=W(1,'reluc');
+ label(t,1,330,acc);const a=W(1,'reluc');waitNum(t,1,a,'1',acc);
  // letters arrive slowly, hang back, then give in
  bigWord('RELUCTANT',610,170,acc,(k,n)=>{const p=cl((t-a-k*.06)/1.1),tug=Math.sin(p*9.4)*(1-p)*70;return [(1-out(p))*340+tug,0,(1-p)*.25,1,cl(p*2.2)]});
  if(t<T(3)){sentence(t,2,1000,70,acc);
-  const q=W(2,'not'),p=cl((t-q)/.28);if(p>0){g.save();g.translate(540,1420);g.rotate(-.08);const s=1+(1-out(p))*1.6;g.scale(s,s);g.globalAlpha=out(p);g.strokeStyle='#ff6b4a';g.lineWidth=14;g.beginPath();g.roundRect(-290,-95,580,190,26);g.stroke();font(HEAD,104);g.fillStyle='#ff6b4a';g.textAlign='center';g.textBaseline='middle';g.fillText('NOT YET',0,6);g.restore()}}
+  const q=W(2,'not'),p=cl((t-q)/.28);if(p>0){g.save();g.translate(540,1560);g.rotate(-.08);const s=1+(1-out(p))*1.6;g.scale(s,s);g.globalAlpha=out(p);g.strokeStyle='#ff6b4a';g.lineWidth=14;g.beginPath();g.roundRect(-290,-95,580,190,26);g.stroke();font(HEAD,104);g.fillStyle='#ff6b4a';g.textAlign='center';g.textBaseline='middle';g.fillText('NOT YET',0,6);g.restore()}}
  else{const p=out((t-T(3))/.5);g.save();g.translate(0,(1-p)*500);g.fillStyle='#fff4e6';g.strokeStyle=acc;g.lineWidth=4;g.beginPath();g.roundRect(70,890,940,430,54);g.fill();g.stroke();g.restore();sentence(t,3,1000,72,acc);
   // send arrow: moves toward sending, pulls back
   const u=t-W(3,'send'),push=u>0?Math.sin(cl(u/1.1)*3.14159)*90:0,sh=u>0?Math.sin(t*38)*5*cl(1-u/1.4):0;phone(p);g.save();g.translate(720+push+sh,1680);g.fillStyle=acc;g.shadowColor=acc;g.shadowBlur=40;g.beginPath();g.arc(0,0,92,0,7);g.fill();g.shadowBlur=0;g.fillStyle='#fff';g.beginPath();g.moveTo(-34,-40);g.lineTo(48,0);g.lineTo(-34,40);g.lineTo(-16,0);g.closePath();g.fill();g.restore()}}
 
 function meticu(t){const acc='#0b8a7e';backdrop(t,'#04161a','#0c3b42',acc);
- label(t,4,330,acc);const a=W(4,'metic');
+ label(t,4,330,acc);const a=W(4,'metic');waitNum(t,4,a,'2',acc);
  bigWord('METICULOUS',610,160,acc,(k,n)=>{const p=back((t-a-k*.05)/.55);return [(rnd(k)-.5)*500*(1-p),(rnd(k+20)-.5)*600*(1-p),(rnd(k+40)-.5)*3*(1-p),1,cl((t-a-k*.05)/.2)]});
  const r=out((t-a-.5)/.8);g.strokeStyle=acc;g.lineWidth=4;g.beginPath();g.moveTo(60,740);g.lineTo(60+960*r,740);g.stroke();for(let i=0;i<=48;i++){if(i/48>r)break;g.beginPath();g.moveTo(60+i*20,740);g.lineTo(60+i*20,740+(i%4?18:38));g.stroke()}
  if(t<T(6)){sentence(t,5,1010,70,acc);
@@ -80,7 +82,7 @@ function meticu(t){const acc='#0b8a7e';backdrop(t,'#04161a','#0c3b42',acc);
   const q=W(6,'twice');mark(t,q,780,1250,true);mark(t,q+.3,890,1330,true)}}
 
 function resil(t){const acc='#7c3aed';backdrop(t,'#100a22','#31155c',acc);
- label(t,7,330,acc);const a=W(7,'resil'),hit=W(8,'knock'),up=W(8,'back');
+ label(t,7,330,acc);const a=W(7,'resil'),hit=W(8,'knock'),up=W(8,'back');waitNum(t,7,a,'3',acc);
  bigWord('RESILIENT',610,180,acc,(k,n)=>{const p=back((t-a-k*.05)/.5),f=cl((t-hit-k*.04)/.4),u=back((t-up-k*.05)/.55),d=f*(1-u);return [0,(1-p)*300+d*d*230*(1+rnd(k)*.4),(rnd(k+7)-.5)*1.6*d,1,cl((t-a-k*.05)/.2)]});
  burst(t,up,540,610,acc,22);
  if(t>=T(8)&&t<T(9)){const u=t-up,h=u>0?Math.abs(Math.sin(u*3.2))*260*Math.exp(-u*.4):260*(1-cl((t-hit)/.5)),sq=h<30?.8:1,y=1620-h;g.fillStyle='rgba(30,35,80,.15)';g.beginPath();g.ellipse(540,1710,120-h*.2,18,0,0,7);g.fill();const r=g.createRadialGradient(505,y-35,10,540,y,95);r.addColorStop(0,'#e5dbff');r.addColorStop(1,acc);g.fillStyle=r;g.beginPath();g.ellipse(540,y,90/sq,90*sq,0,0,7);g.fill()}
