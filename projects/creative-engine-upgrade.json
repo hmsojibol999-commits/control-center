@@ -4,7 +4,7 @@
  "goal": "Make Sonnet (free) turn a short brief into a premium video: visual direction, real 3D, motion, art styles, visual QA. Repo control-center, branch dev. No rewrite, no duplicate tools/skills.",
  "status": "active",
  "created": "2026-12-24T12:25:37.036Z",
- "updated": "2026-12-28T02:43:22.117Z",
+ "updated": "2026-12-28T02:44:07.670Z",
  "tasks": [
   {
    "id": 1,
@@ -51,7 +51,6 @@
  "next": "M6 on dev (9a737e2): SHEET check verified by preview 42e65054. Left: picture-vs-sound check, voice+music+sfx test via preview first, fresh-agent test, ear check, ship (ask).",
  "last_sha": "9a737e284721efab0652e8c0c8ae0f5e106d9a03",
  "log": [
-  "12-24T15:10 auto: render_html job 7bcf3c6a2dd24dd58180e4dc47e7ca5e (preview)",
   "12-24T15:16 auto: render_html job 7597e9092b214bd997b4ec6383eabebb",
   "12-24T15:18 auto: commit 353d6c3 to dev: skills: visual director brief, visual QA checklist, sound peak alignment, FX.sta",
   "12-24T15:56 auto: commit 04f361f to dev: sound: Sound Director rules in sound-direction skill; ad-vela cue map + rim ligh",
@@ -90,7 +89,8 @@
   "12-28T02:18 auto: commit e4aa71b to dev: video: vocab-feelings rebuilt with own drawn scenes, action labels, saved voice ",
   "12-28T02:19 auto: render_html job d8b04c6227284630b19c635f2fda7279 (preview)",
   "12-28T02:28 auto: commit df97e97 to dev: GAPS: preview render is slow (single runner)",
-  "12-28T02:43 auto: run_command 2a8f6a18: python3 -c \""
+  "12-28T02:43 auto: run_command 2a8f6a18: python3 -c \"",
+  "12-28T02:44 auto: commit 3c3f6fb to dev: rules (Sajib 12-28): own drawn labelled visuals only; preview with edge voice; k"
  ],
  "notes": [
   "Sajib 12-24 uploaded the master prompt and said 'Start the project': implementation authorised.",
