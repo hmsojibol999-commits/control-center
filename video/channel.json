@@ -106,7 +106,7 @@
     }
    ],
    "better": "clean light look, detailed icons, very few sounds placed in voice pauses",
-   "next": "Fixes in 2b6c2ac; edge preview 9b09d631180145eab8579b9ef02169f0. If clean: final render (Chatterbox, rate -8, calm music .2). Skill ship of branch video-rules waits for Sajib (no CI)."
+   "next": "FINAL render 7ff26058663c44a6b2f634805e633d2e. After done: analyze_media + view frames (get-up ~14s), give link, then video_memory done. Ship of video-rules waits for Sajib (no CI)."
   }
  ],
  "used": [
