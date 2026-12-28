@@ -395,6 +395,13 @@ Ask the user to listen; analyze_media cannot judge emotion.`,
   "sound-direction": {
     when: "Planning music, sound effects and levels for a whole video: what plays where and how loud.",
     body: `SOUND DIRECTION (render_html music, music_volume, sfx). General loudness advice: skill:script-sound.
+SOUND IS YOUR JOB in every video: the user does not place sounds. You decide where, which, when, how loud, and where to stay silent.
+1 LIST EVERY ELEMENT after the script: what enters, leaves, slides (from which side), transitions, hits, counts, changes; and every voice line.
+2 DECIDE per item. SOUND: a scene change; the one key reveal; a real contact (lands, hits, clicks); a motion big or fast enough to notice; a place (quiet ambience). NO SOUND: small or repeated items (only the first of a group), slow drifts, captions, anything on an important word or a feeling line, and when unsure. Silence just before the key hit makes it stronger.
+3 PICK by material and size: small UI = tick, click, pop; slide or transition = whoosh (long move = long whoosh), pan from the side it comes from and pan_to where it goes; heavy landing = impact; one big reveal per video = cinematic hit; build = riser or swell ending on the reveal. One family of sounds per video.
+4 TIME from one event list in the page: the same number drives the animation and the peak_at. A moving thing peaks at its fastest point; a landing at the contact frame.
+5 VOICE FIRST: put hits in the pauses (use the VOICE word times); on speech only soft support sounds (under 0.3).
+6 CHECK: read the sound gate warnings (early start, long ring, crowding, hit on speech) and fix all before delivering. Tell the user the mix is not ear-checked by you.
 SOUND DIRECTOR (strict): every effect needs a visible event; if it adds nothing, leave it out. No clutter. One lead effect at a time; music stays under the effects. For at cues, after the render read 'sound sync' and set start = event time - lag, so the loudest part lands on the event (measured once: swell 1.65 s, whoosh_long 0.49 s, pop 0.02 s, impact 0.01 s).
 ENGINE MIX: voice is set to -16 LUFS; music_volume 0.35 puts music about 10 LU under it, 0.2 about 15 LU under; music and effects duck under speech.
 MUSIC: one track per video: happy sad tense epic calm funny romantic, default, none or an https URL.

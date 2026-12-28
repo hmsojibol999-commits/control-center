@@ -21,7 +21,20 @@ def audible(sound):
     return float(loud[-1] + 1) / RATE if level.size and level.max() > 0 else 0.0
 
 
-def quality(cues, effect):
+def spoken(clips):
+    """[(start, end)] of every voice line; a line that cannot be measured is left out."""
+    spans = []
+    for path, start, tempo in clips or ():
+        try:
+            out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)],
+                                 capture_output=True, text=True, check=True).stdout
+            spans.append((start, start + float(out) / tempo))
+        except (subprocess.CalledProcessError, OSError, ValueError):
+            continue
+    return spans
+
+
+def quality(cues, effect, speech=()):
     """Each cue on its own, then together. -> (fails, warns). Only struck-sound timing can fail."""
     fails, warns, levels, spans = [], [], [], []
     for cue in cues[:MAX_CUES]:
@@ -42,6 +55,16 @@ def quality(cues, effect):
                 warns.append(text)
         if volume <= 0:
             continue
+        lead = sound_plan.anchor_lag(name, shaped)
+        room = sound_stereo.bus_of(cue) == "atmosphere" or name.startswith("rec_room")
+        if not room:
+            if lead > 1.5 and not ("riser" in name or "swell" in name):
+                warns.append(f"{name} at {at:.2f}s is heard {lead:.1f}s before its moment: use a tighter sound")
+            if audible(shaped) - lead > 2.5 and not cue.get("fade_out"):
+                warns.append(f"{name} at {at:.2f}s rings {audible(shaped) - lead:.1f}s after its moment: add fade_out or pick a shorter one")
+            hit = cue.get("duck") or "impact" in name or "boom" in name
+            if hit and volume >= 0.4 and any(a < at + lead < b for a, b in speech):
+                warns.append(f"{name} at {at + lead:.2f}s hits on top of speech: move it to a pause or lower it")
         level = sound_assets.loudness(shaped) + 20 * np.log10(volume)
         if sound_stereo.bus_of(cue) == "atmosphere" or name.startswith("rec_room"):
             if level > -30:
@@ -89,7 +112,7 @@ def run(rh, cues, total, clips, choice, spec, folder):
     """-> {fails, warns, music, bed, music_note, effects}. Makes music, effect stems and a trial mix."""
     folder.mkdir(parents=True, exist_ok=True)
     fails = problems(cues, total, rh.effect)
-    timing, warns = quality(cues, rh.effect)
+    timing, warns = quality(cues, rh.effect, spoken(clips))
     fails += timing
     music, bed, note = rh.music_track(choice, total, folder)
     if note.startswith("WARNING"):
