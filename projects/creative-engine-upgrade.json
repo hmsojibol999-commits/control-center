@@ -4,7 +4,7 @@
  "goal": "Make Sonnet (free) turn a short brief into a premium video: visual direction, real 3D, motion, art styles, visual QA. Repo control-center, branch dev. No rewrite, no duplicate tools/skills.",
  "status": "active",
  "created": "2026-12-24T12:25:37.036Z",
- "updated": "2026-12-28T06:12:23.053Z",
+ "updated": "2026-12-28T06:12:29.011Z",
  "tasks": [
   {
    "id": 1,
@@ -52,7 +52,6 @@
  "next": "M6 on dev (9a737e2): SHEET check verified by preview 42e65054. Left: picture-vs-sound check, voice+music+sfx test via preview first, fresh-agent test, ear check, ship (ask).",
  "last_sha": "2b87d20ac3987b4fdba4e13e5a950762b7e54e68",
  "log": [
-  "12-27T15:06 auto: commit 5c8b8d9 to dev: WIP FX.medium: chalk (blackboard) style, shown in the medium test page\n\nCo-Autho",
   "12-27T15:06 auto: run_command 61b06872: set -e",
   "12-27T15:08 auto: run_command 3dddd5a6: set -e",
   "12-27T15:09 auto: commit fd33662 to dev: FX.medium chalk: erase chalk under a shape instead of painting board colour (no ",
@@ -91,7 +90,8 @@
   "12-28T05:42 auto: ship dev -> main c246942",
   "12-28T06:03 auto: commit 2b87d20 to dev: video: vocab-mina story short, one full-body character rig (preview, awaiting Sa",
   "12-28T06:03 auto: render_html job 0f332d7a1f154877b13240571b5d189e",
-  "12-28T06:12 auto: commit 70d955e to dev: video: vocab-mina draft frame fixes (bed arms, clock crop, smile, boy overlap, w"
+  "12-28T06:12 auto: commit 70d955e to dev: video: vocab-mina draft frame fixes (bed arms, clock crop, smile, boy overlap, w",
+  "12-28T06:12 auto: render_html job b9da5cb2def74b24bb05b31b24014da9"
  ],
  "notes": [
   "Sajib 12-24 uploaded the master prompt and said 'Start the project': implementation authorised.",
