@@ -173,7 +173,7 @@ def run(rh, cues, total, clips, choice, spec, folder):
 
 
 def line(fails, warns=()):
-    text = "sound gate: PASS" if not fails else "sound gate: FAIL: " + "; ".join(fails[:8])
+    text = "sound gate: PASS" if not fails else "sound gate: FAIL: " + "; ".join(fails[:40])
     if warns:
-        text += " | warnings: " + "; ".join(warns[:5]) + (f"; +{len(warns) - 5} more" if len(warns) > 5 else "")
+        text += " | warnings: " + "; ".join(warns[:20]) + (f"; +{len(warns) - 20} more" if len(warns) > 20 else "")
     return text
