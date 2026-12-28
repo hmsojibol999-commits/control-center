@@ -4,7 +4,7 @@
  "goal": "Make Sonnet (free) turn a short brief into a premium video: visual direction, real 3D, motion, art styles, visual QA. Repo control-center, branch dev. No rewrite, no duplicate tools/skills.",
  "status": "active",
  "created": "2026-12-24T12:25:37.036Z",
- "updated": "2026-12-28T07:20:51.465Z",
+ "updated": "2026-12-28T07:35:35.649Z",
  "tasks": [
   {
    "id": 1,
@@ -52,7 +52,6 @@
  "next": "M6 on dev (9a737e2): SHEET check verified by preview 42e65054. Left: picture-vs-sound check, voice+music+sfx test via preview first, fresh-agent test, ear check, ship (ask).",
  "last_sha": "d65f7f829423438437226befdbac347903dda2b9",
  "log": [
-  "12-27T15:27 auto: commit 4b77acb to dev: skill motion-styles: say that FX.medium (paper, pixel, blueprint, chalk) is read",
   "12-27T15:28 FX.medium noted in motion-styles (4b77acb, check PASS); draft video 89a27266 given to Sajib",
   "12-27T15:30 auto: ship dev -> main d46fbf8",
   "12-28T01:36 auto: render_html job 2be5d14d304a45a392885c257559b1cc",
@@ -91,7 +90,8 @@
   "12-28T07:15 auto: commit 07d760e to dev: video: vocab-kinetic white colourful look, watermark, subscribe end line, male v",
   "12-28T07:15 auto: render_html job d98b476657da4366a2aa1250fe505ec2 (preview)",
   "12-28T07:20 auto: commit bbc1bd0 to dev: video: vocab-kinetic fill empty word intros, move NOT YET stamp, crisper big wor",
-  "12-28T07:20 auto: render_html job 678173251c234e0ebd955152c7bea419"
+  "12-28T07:20 auto: render_html job 678173251c234e0ebd955152c7bea419",
+  "12-28T07:35 auto: commit 14b1c6f to dev: video: fix check mark over text; detailed scale, letter and exam sheets"
  ],
  "notes": [
   "Sajib 12-24 uploaded the master prompt and said 'Start the project': implementation authorised.",
