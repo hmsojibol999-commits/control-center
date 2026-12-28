@@ -106,7 +106,7 @@
     }
    ],
    "better": "clean light look, detailed icons, very few sounds placed in voice pauses",
-   "next": "Test + channel upload. New own-drawn version e4aa71b (voice lines in file). Check preview d8b04c6227284630b19c635f2fda7279, fix frames, then final render."
+   "next": "Fixes in 2b6c2ac; edge preview 9b09d631180145eab8579b9ef02169f0. If clean: final render (Chatterbox, rate -8, calm music .2). Skill ship of branch video-rules waits for Sajib (no CI)."
   }
  ],
  "used": [
