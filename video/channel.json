@@ -18,7 +18,10 @@
   "NO ready-made/stock pictures or clips (Pixabay etc.) in any video: draw and animate our own, custom (Sajib 12-28)",
   "Own visuals must be detailed and label parts, meaning and action so viewers see what shows what (12-28)",
   "Preview/frame checks: render_html engine edge (fast, one machine); final render with Chatterbox (runs parallel) (12-28)",
-  "Keep voice lines and render args inside the video HTML file so a new agent can continue (12-28)"
+  "Keep voice lines and render args inside the video HTML file so a new agent can continue (12-28)",
+  "Dislikes detached floating hands, stray bare feet and floating cartoon eyes; show one full character with face, arms attached to body",
+  "Wants a better explaining script: one connected story with feeling, not dictionary lines",
+  "Picture must match the spoken line exactly (feet said under blanket but drawn outside)"
  ],
  "videos": [
   {
