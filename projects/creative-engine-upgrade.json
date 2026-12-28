@@ -4,7 +4,7 @@
  "goal": "Make Sonnet (free) turn a short brief into a premium video: visual direction, real 3D, motion, art styles, visual QA. Repo control-center, branch dev. No rewrite, no duplicate tools/skills.",
  "status": "active",
  "created": "2026-12-24T12:25:37.036Z",
- "updated": "2026-12-28T07:15:02.817Z",
+ "updated": "2026-12-28T07:15:10.117Z",
  "tasks": [
   {
    "id": 1,
@@ -52,7 +52,6 @@
  "next": "M6 on dev (9a737e2): SHEET check verified by preview 42e65054. Left: picture-vs-sound check, voice+music+sfx test via preview first, fresh-agent test, ear check, ship (ask).",
  "last_sha": "d65f7f829423438437226befdbac347903dda2b9",
  "log": [
-  "12-27T15:11 chalk stills checked (job 3dddd5a6); ghost fix fd33662; preview job 6bc8e4f5e9eb41d2b9a82d07af65432f running",
   "12-27T15:20 auto: render_html job 89a2726636434b76bf9678c99b8daca5",
   "12-27T15:21 chalk fix verified in preview, CI dev success; draft video job 89a2726636434b76bf9678c99b8daca5 running",
   "12-27T15:27 auto: commit 4b77acb to dev: skill motion-styles: say that FX.medium (paper, pixel, blueprint, chalk) is read",
@@ -91,7 +90,8 @@
   "12-28T06:52 auto: commit d65f7f8 to dev: video: kinetic typography vocab short (reluctant, meticulous, resilient), previe",
   "12-28T06:52 auto: render_html job 5caa42e6117846faacdd71512fe64642",
   "12-28T07:01 auto: render_html job 96ace441a28a4cd3ae3c9157b2aa9778 (preview)",
-  "12-28T07:15 auto: commit 07d760e to dev: video: vocab-kinetic white colourful look, watermark, subscribe end line, male v"
+  "12-28T07:15 auto: commit 07d760e to dev: video: vocab-kinetic white colourful look, watermark, subscribe end line, male v",
+  "12-28T07:15 auto: render_html job d98b476657da4366a2aa1250fe505ec2 (preview)"
  ],
  "notes": [
   "Sajib 12-24 uploaded the master prompt and said 'Start the project': implementation authorised.",
