@@ -4,7 +4,7 @@
  "goal": "Make Sonnet (free) turn a short brief into a premium video: visual direction, real 3D, motion, art styles, visual QA. Repo control-center, branch dev. No rewrite, no duplicate tools/skills.",
  "status": "active",
  "created": "2026-12-24T12:25:37.036Z",
- "updated": "2026-12-28T09:12:47.500Z",
+ "updated": "2026-12-28T15:42:54.699Z",
  "tasks": [
   {
    "id": 1,
@@ -52,7 +52,6 @@
  "next": "M6 on dev (9a737e2): SHEET check verified by preview 42e65054. Left: picture-vs-sound check, voice+music+sfx test via preview first, fresh-agent test, ear check, ship (ask).",
  "last_sha": "d65f7f829423438437226befdbac347903dda2b9",
  "log": [
-  "12-28T01:52 auto: run_command 3273e040: set -e",
   "12-28T01:53 auto: run_command e5a17145: npm ci --silent; npm test 2>&1 | grep -B3 -A30 '^ *not ok' | head -50; cat scripts/export-skills.mjs",
   "12-28T01:53 auto: run_command cb521962: set -e",
   "12-28T01:55 auto: run_command bc60fc30: set -e",
@@ -91,7 +90,8 @@
   "12-28T07:48 auto: commit 50bbf38 to dev: video: vocab-kinetic final - faster speech (rate 10, short gap after main word),",
   "12-28T07:48 auto: render_html job dd00c9f6b2d047d2ad6d668ae7d925d4",
   "12-28T08:18 auto: render_html job f5352c3f6e12498f819c25fefc8a2d07",
-  "12-28T09:12 auto: render_html job 607ebdd6fce9441dbfd454b964c76e08"
+  "12-28T09:12 auto: render_html job 607ebdd6fce9441dbfd454b964c76e08",
+  "12-28T15:42 auto: commit 9c84ba4 to dev: 1.2.0: play videos in external player (HTTP Range), share all videos, optional P"
  ],
  "notes": [
   "Sajib 12-24 uploaded the master prompt and said 'Start the project': implementation authorised.",
