@@ -4,7 +4,7 @@
  "goal": "Make Sonnet (free) turn a short brief into a premium video: visual direction, real 3D, motion, art styles, visual QA. Repo control-center, branch dev. No rewrite, no duplicate tools/skills.",
  "status": "active",
  "created": "2026-12-24T12:25:37.036Z",
- "updated": "2026-12-28T16:02:26.693Z",
+ "updated": "2026-12-28T16:04:31.459Z",
  "tasks": [
   {
    "id": 1,
@@ -52,7 +52,6 @@
  "next": "M6 on dev (9a737e2): SHEET check verified by preview 42e65054. Left: picture-vs-sound check, voice+music+sfx test via preview first, fresh-agent test, ear check, ship (ask).",
  "last_sha": "d65f7f829423438437226befdbac347903dda2b9",
  "log": [
-  "12-28T02:10 auto: commit d19704c to dev: video: Vocabulary short (reluctant, grateful, curious), with SHEET sound design",
   "12-28T02:10 auto: render_html job 5c8f81505da84876bd8e878c951223e8 (preview)",
   "12-28T02:18 auto: commit e4aa71b to dev: video: vocab-feelings rebuilt with own drawn scenes, action labels, saved voice ",
   "12-28T02:19 auto: render_html job d8b04c6227284630b19c635f2fda7279 (preview)",
@@ -91,7 +90,8 @@
   "12-28T16:01 auto: ship dev -> main b687e1e",
   "12-28T16:01 auto: run_command 21e150f1: cd app/src/main; echo \"== res refs\"; for f in $(find res -type f ! -path '*/values*'); do n=$(basena",
   "12-28T16:01 auto: commit dad7e39 to dev: chore: remove unused launcher foreground PNGs and empty .env.example",
-  "12-28T16:02 auto: run_command ae1bed61: sleep 100"
+  "12-28T16:02 auto: run_command ae1bed61: sleep 100",
+  "12-28T16:04 auto: ship dev -> main 1858b02"
  ],
  "notes": [
   "Sajib 12-24 uploaded the master prompt and said 'Start the project': implementation authorised.",
