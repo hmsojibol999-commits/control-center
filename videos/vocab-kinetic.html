@@ -1,7 +1,8 @@
 <!doctype html>
 <meta charset="utf-8">
 <!-- Sajib 12-28: premium kinetic typography (NO cartoon), words reluctant / meticulous / resilient. PREVIEW APPROVAL before final.
-     render_html args: width 1080, height 1920, music calm .2, rate -6, final engine chatterbox. 12 voice lines, male: voice en-US-GuyNeural, speaker man. White look, small Lingobits watermark (Sajib 12-28).
+     render_html args: width 1080, height 1920, music calm .2, rate -6, final engine chatterbox. FINAL args: rate 10, pause 0.1 before lines 3, 6, 9; main word lines use a comma (Number one, reluctant.).
+12 voice lines, male: voice en-US-GuyNeural, speaker man. White look, small Lingobits watermark (Sajib 12-28).
 LINES: Three words that will make your English sound smart. | Number one. Reluctant. | Reluctant means you may do it, but your heart is still saying, not yet. | She was reluctant to send that message. | Number two. Meticulous. | Meticulous means you check every tiny detail, so nothing slips through. | He is so meticulous, he reads every email twice. | Number three. Resilient. | Resilient means life knocks you down, but you bounce back. | She failed the exam, stayed resilient, and passed the next time. | Which one sounds most like you? | Follow and subscribe to Lingobits, your next great word is waiting. -->
 <style>html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#fff}canvas{display:block}</style>
 <canvas id="c" width="1080" height="1920"></canvas>
@@ -50,7 +51,7 @@ function bigWord(text,y,size,color,fx){font(HEAD,size);let full=g.measureText(te
 // big number with turning dashed rings while the word is not spoken yet
 function waitNum(t,i,at,n,acc){const p=back((t-T(i))/.4),f=1-cl((t-at+.05)/.25);if(p<=0||f<=0)return;g.save();g.globalAlpha=f;g.translate(540,900);g.scale(p,p);const cs=[acc,'#ffa94d','#20c997','#4c6ef5'];for(let k=0;k<3;k++){g.save();g.rotate(t*(k%2?-1:1)*(1+k*.4));g.strokeStyle=cs[(k+1)%4];g.lineWidth=16-k*3;g.setLineDash([70,40]);g.beginPath();g.arc(0,0,250+k*44,0,7);g.stroke();g.restore()}g.fillStyle=acc;font(HEAD,300);g.textAlign='center';g.textBaseline='middle';g.fillText(n,0,12);g.restore()}
 function label(t,i,y,acc){const p=back((t-T(i))/.45);if(p<=0)return;g.save();g.translate(540,y);g.scale(p,p);font(BODY,46);g.textAlign='center';g.textBaseline='middle';
- const s=V[i].words.slice(0,2).map(o=>o.text.replace(/\.$/,'')).join(' ').toUpperCase(),w=g.measureText(s).width+80;
+ const s=V[i].words.slice(0,2).map(o=>o.text.replace(/[.,]$/,'')).join(' ').toUpperCase(),w=g.measureText(s).width+80;
  g.strokeStyle=acc;g.lineWidth=4;g.beginPath();g.roundRect(-w/2,-46,w,92,46);g.stroke();g.fillStyle=acc;g.fillText(s,0,2);g.restore()}
 function burst(t,at,x,y,acc,n){const p=(t-at)/.9;if(p<=0||p>=1)return;g.save();g.globalAlpha=1-p;g.strokeStyle=acc;g.lineWidth=8;g.lineCap='round';
  for(let i=0;i<n;i++){const a=i/n*6.283+rnd(i),r=60+out(p)*(260+rnd(i+9)*260);g.beginPath();g.moveTo(x+Math.cos(a)*r,y+Math.sin(a)*r);g.lineTo(x+Math.cos(a)*(r+44*(1-p)),y+Math.sin(a)*(r+44*(1-p)));g.stroke()}
