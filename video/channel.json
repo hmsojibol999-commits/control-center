@@ -111,6 +111,22 @@
    "better": "clean light look, detailed icons, very few sounds placed in voice pauses",
    "job_id": "7ff26058663c44a6b2f634805e633d2e",
    "improve": "End card holds still about 1.4 s; add small motion there next time."
+  },
+  {
+   "title": "Vocabulary: reluctant, meticulous, resilient (kinetic text)",
+   "date": "2026-12-28",
+   "status": "making",
+   "items": [
+    {
+     "type": "word",
+     "value": "meticulous"
+    },
+    {
+     "type": "word",
+     "value": "resilient"
+    }
+   ],
+   "better": "Premium kinetic typography, no cartoon, few accents, end card keeps moving."
   }
  ],
  "used": [
