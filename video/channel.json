@@ -16,7 +16,9 @@
   "Dislikes a whoosh/pop SFX on every element; wants few, varied, professional sound design (music-led, accents only on key moments)",
   "Sound tests: a new video each time (not VELA), every kind of sound, rich elements, motion and transitions (Sajib 12-25)",
   "NO ready-made/stock pictures or clips (Pixabay etc.) in any video: draw and animate our own, custom (Sajib 12-28)",
-  "Own visuals must be detailed and label parts, meaning and action so viewers see what shows what (12-28)"
+  "Own visuals must be detailed and label parts, meaning and action so viewers see what shows what (12-28)",
+  "Preview/frame checks: render_html engine edge (fast, one machine); final render with Chatterbox (runs parallel) (12-28)",
+  "Keep voice lines and render args inside the video HTML file so a new agent can continue (12-28)"
  ],
  "videos": [
   {
