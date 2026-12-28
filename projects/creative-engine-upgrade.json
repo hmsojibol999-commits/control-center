@@ -4,7 +4,7 @@
  "goal": "Make Sonnet (free) turn a short brief into a premium video: visual direction, real 3D, motion, art styles, visual QA. Repo control-center, branch dev. No rewrite, no duplicate tools/skills.",
  "status": "active",
  "created": "2026-12-24T12:25:37.036Z",
- "updated": "2026-12-28T02:02:47.149Z",
+ "updated": "2026-12-28T02:07:06.957Z",
  "tasks": [
   {
    "id": 1,
@@ -51,7 +51,6 @@
  "next": "Check preview 42e6505462c14ccfa331aa0adbc26fdf shows 'sound gate: FAIL' for sheet rows 1,2 + unmatched pop. Then picture-vs-sound check, voice+music+sfx test, ear check, ship (ask first).",
  "last_sha": "8034237782b5f28a0fd8882c37bf8b859d7b07c5",
  "log": [
-  "12-24T13:16 auto: run_command 9dd701c7: set -e",
   "12-24T13:45 auto: render_html job 5f3bee873ccb4f83885eca150ea5f507",
   "12-24T13:47 auto: run_command 77c49724: set -e",
   "12-24T14:11 auto: render_html job dd701d1065e241c18b83847c5a53ae33",
@@ -90,7 +89,8 @@
   "12-28T01:53 auto: run_command cb521962: set -e",
   "12-28T01:55 auto: run_command bc60fc30: set -e",
   "12-28T02:00 auto: run_command 0537c614: set -e",
-  "12-28T02:01 auto: render_html job 42e6505462c14ccfa331aa0adbc26fdf (preview)"
+  "12-28T02:01 auto: render_html job 42e6505462c14ccfa331aa0adbc26fdf (preview)",
+  "12-28T02:07 auto: run_command c0335f50: set -e"
  ],
  "notes": [
   "Sajib 12-24 uploaded the master prompt and said 'Start the project': implementation authorised.",
