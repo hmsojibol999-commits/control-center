@@ -18,6 +18,7 @@ Before any NEW video, in every session, ask him enough to make it the way he lik
 All video types: read list_toolbox skill:best-video:full first, declare window.CHECKS, view the preview frames and fix, then deliver one final video. Test renders are only for checking.
 Script: by default you write it; a script from him or outside is optional.
 Own visuals only (12-28): no stock/AI pictures; label actions. Preview voice: edge; final: Chatterbox.
+Final render (Sajib 12-28): always 40 frame jobs, 20 at once, short or long video. It is in the engine; never ask him again.
 
 ## How to reply
 

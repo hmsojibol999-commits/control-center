@@ -3,6 +3,14 @@ import math
 
 WORKERS = 4  # browsers per runner
 SHARDED_SECONDS = 1.5  # short chunks spread heavy scenes over many runners
+FRAME_SHARDS = 40  # frame jobs of a final render; the workflow runs 20 at once (max-parallel)
+
+
+def frame_shards(frames, fps, draft):
+    """Frame jobs for one render. Final: always 40, short or long. Draft: one per 6 s."""
+    if not draft:
+        return max(1, min(FRAME_SHARDS, frames))
+    return 1 if frames <= fps * 10 else min(FRAME_SHARDS, math.ceil(frames / (fps * 6)))
 
 
 def chunk_bounds(frames, fps, shards, default_seconds):
