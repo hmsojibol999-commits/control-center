@@ -17,6 +17,7 @@ This file is the same for every project. Change it only when the user says so.
 Before any NEW video, in every session, ask him enough to make it the way he likes (how: skill best-video 7). One round, then work without more questions. Best quality from the first pass; he must never have to ask for it.
 All video types: read list_toolbox skill:best-video:full first, declare window.CHECKS, view the preview frames and fix, then deliver one final video. Test renders are only for checking.
 Script: by default you write it; a script from him or outside is optional.
+Own visuals only (12-28): no stock/AI pictures; label actions. Preview voice: edge; final: Chatterbox.
 
 ## How to reply
 
