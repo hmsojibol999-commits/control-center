@@ -23,7 +23,9 @@
   "Wants a better explaining script: one connected story with feeling, not dictionary lines",
   "Picture must match the spoken line exactly (feet said under blanket but drawn outside)",
   "Lingobits shorts (12-28): white professional colourful background with details; small non-annoying channel name watermark",
-  "End with one nice follow/subscribe line; final in a professional male voice"
+  "End with one nice follow/subscribe line; final in a professional male voice",
+  "Male voice: use natural en-US-GuyNeural (edge); Chatterbox speaker man pitch-shift sounded broken (12-28)",
+  "Normal speaking speed, only short gap after the main word; rate +10 felt too fast (12-28)"
  ],
  "videos": [
   {
