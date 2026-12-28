@@ -82,6 +82,26 @@
    "better": "All on-screen text dark-backed and high contrast (no faint text); detailed pictures with layered motion",
    "job_id": "78b9ca0c994945968af8a11c04aa756e",
    "improve": "More realistic 3D models and water; keep the boat fully in frame during the second line"
+  },
+  {
+   "title": "Vocabulary: reluctant, grateful, curious",
+   "date": "2026-12-28",
+   "status": "making",
+   "items": [
+    {
+     "type": "word",
+     "value": "reluctant"
+    },
+    {
+     "type": "word",
+     "value": "grateful"
+    },
+    {
+     "type": "word",
+     "value": "curious"
+    }
+   ],
+   "better": "clean light look, detailed icons, very few sounds placed in voice pauses"
   }
  ],
  "used": [
