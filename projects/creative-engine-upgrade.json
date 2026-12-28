@@ -4,7 +4,7 @@
  "goal": "Make Sonnet (free) turn a short brief into a premium video: visual direction, real 3D, motion, art styles, visual QA. Repo control-center, branch dev. No rewrite, no duplicate tools/skills.",
  "status": "active",
  "created": "2026-12-24T12:25:37.036Z",
- "updated": "2026-12-28T01:52:22.132Z",
+ "updated": "2026-12-28T01:53:06.265Z",
  "tasks": [
   {
    "id": 1,
@@ -51,7 +51,6 @@
  "next": "M6: (1) cap long lead-in before peak_at (trim + fade), esp. rec_impact_cinema, with test; (2) add picture-vs-sound check from one shared event list; rerun timing test.",
  "last_sha": "4b77acb8cc0a0a3cf3f9250fda7789cd332daeff",
  "log": [
-  "12-24T12:44 auto: commit 4d0422d to dev: creative engine M4: FX.medium (paper cutout, pixel art, blueprint from one scene",
   "12-24T12:44 auto: render_html job 17d06d230fc7455bb18771cf642dd254 (preview)",
   "12-24T12:46 4d0422d FX.medium. Jobs: ad final ea855f897f55430d8ef780aab7d6352c, medium preview 17d06d230fc7455bb18771cf642dd254.",
   "12-24T13:15 auto: commit 8820385 to dev: FX.medium: blueprint occlusion; per-medium sets; keep glass in frame",
@@ -90,7 +89,8 @@
   "12-28T01:43 auto: render_html job 64572443761f47889657bcb28a1550f7",
   "12-28T01:47 auto: run_command 0dad5303: set -e",
   "12-28T01:47 auto: run_command 88feefd5: set -e",
-  "12-28T01:52 auto: run_command 3273e040: set -e"
+  "12-28T01:52 auto: run_command 3273e040: set -e",
+  "12-28T01:53 auto: run_command e5a17145: npm ci --silent; npm test 2>&1 | grep -B3 -A30 '^ *not ok' | head -50; cat scripts/export-skills.mjs"
  ],
  "notes": [
   "Sajib 12-24 uploaded the master prompt and said 'Start the project': implementation authorised.",
