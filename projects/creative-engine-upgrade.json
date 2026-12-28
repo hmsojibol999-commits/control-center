@@ -4,7 +4,7 @@
  "goal": "Make Sonnet (free) turn a short brief into a premium video: visual direction, real 3D, motion, art styles, visual QA. Repo control-center, branch dev. No rewrite, no duplicate tools/skills.",
  "status": "active",
  "created": "2026-12-24T12:25:37.036Z",
- "updated": "2026-12-28T01:45:15.248Z",
+ "updated": "2026-12-28T01:47:13.363Z",
  "tasks": [
   {
    "id": 1,
@@ -51,7 +51,6 @@
  "next": "M6 timing test job 64572443761f47889657bcb28a1550f7 (events 1.0 land, 2.5 slide mid, 4.0 pop, 5.5 logo). Check 'sound sync' + analyze_media vs frames. Gap to close: engine does not verify sound against what is seen.",
  "last_sha": "4b77acb8cc0a0a3cf3f9250fda7789cd332daeff",
  "log": [
-  "12-24T12:38 auto: commit b70b590 to dev: creative freedom: ORIGINAL/INSPIRED/RECREATE modes and per-project identity in s",
   "12-24T12:39 auto: render_html job ea855f897f55430d8ef780aab7d6352c",
   "12-24T12:39 b70b590 on dev, check PASS. Final ad render job ea855f897f55430d8ef780aab7d6352c. Not shipped.",
   "12-24T12:44 auto: commit 4d0422d to dev: creative engine M4: FX.medium (paper cutout, pixel art, blueprint from one scene",
@@ -90,7 +89,8 @@
   "12-27T15:28 FX.medium noted in motion-styles (4b77acb, check PASS); draft video 89a27266 given to Sajib",
   "12-27T15:30 auto: ship dev -> main d46fbf8",
   "12-28T01:36 auto: render_html job 2be5d14d304a45a392885c257559b1cc",
-  "12-28T01:43 auto: render_html job 64572443761f47889657bcb28a1550f7"
+  "12-28T01:43 auto: render_html job 64572443761f47889657bcb28a1550f7",
+  "12-28T01:47 auto: run_command 0dad5303: set -e"
  ],
  "notes": [
   "Sajib 12-24 uploaded the master prompt and said 'Start the project': implementation authorised.",
