@@ -119,7 +119,7 @@
   {
    "title": "Vocabulary: reluctant, meticulous, resilient (kinetic text)",
    "date": "2026-12-28",
-   "status": "making",
+   "status": "done",
    "items": [
     {
      "type": "word",
@@ -131,7 +131,7 @@
     }
    ],
    "better": "Premium kinetic typography, no cartoon, few accents, end card keeps moving.",
-   "next": "Chatterbox final dd00c9f6 rejected. New final edge Guy, normal speed: see render job after this; send link, then done."
+   "improve": "Check frames and overlaps before sending; keep natural male voice and normal speed (no pitch shift)."
   }
  ],
  "used": [
@@ -646,6 +646,14 @@
   {
    "type": "word",
    "value": "curious"
+  },
+  {
+   "type": "word",
+   "value": "meticulous"
+  },
+  {
+   "type": "word",
+   "value": "resilient"
   }
  ]
 }
