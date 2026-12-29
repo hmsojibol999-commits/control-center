@@ -4,7 +4,7 @@
  "goal": "শুধু প্ল্যানিং নোট: ইঞ্জিনে উচ্চমানের 2D ভিডিও (জীবন্ত চরিত্র, আবেগ, স্বাভাবিক হাত-পা, ডিটেল জিনিস)। Sajib 'প্রজেক্ট চালু করো' না বলা পর্যন্ত কোনো কাজ নয়।",
  "status": "active",
  "created": "2026-12-29T01:30:47.875Z",
- "updated": "2026-12-29T14:13:26.403Z",
+ "updated": "2026-12-29T14:15:07.676Z",
  "tasks": [
   {
    "id": 1,
@@ -44,12 +44,12 @@
   "Sajib 12-29 19:21: ইঞ্জিনে Chatterbox আছে (final voice)। তাই গলা তুলনায় Chatterbox যোগ।",
   "Sajib 12-29 19:25: গল্পের ভিডিওতে একাধিক চরিত্র, প্রত্যেকের আলাদা ভয়েস লাগবে; শুধু English।",
   "Sajib 12-29: ভয়েস ইঞ্জিন বাছাই ও তুলনা সবার শেষে। এখন প্রিভিউ edge English; ভয়েস মডিউল আলাদা রাখো যাতে পরে বদলানো যায়। কেন: ভিডিওর নড়াচড়া/acting আগে।",
-  "Gaze is opt-in (story \"gaze\": true or line \"gaze\"), so old stories render unchanged. Why: keeps the v3 pixel match."
+  "Gaze is opt-in (story \"gaze\": true or line \"gaze\"), so old stories render unchanged. Why: keeps the v3 pixel match.",
+  "main-এ হাত না দিয়ে cartoon-assets-এ push-triggered gaze-stills.yml (run 52538717896)। কেন: run_command-এর claude-exec.yml main-এ লাগে, সেটার অনুমতি চাওয়া হয়েছে।"
  ],
- "next": "cartoon-assets@dev-এ stories/*.json-এ \"gaze\":true দিয়ে scene.py stills; gaze off হলে আগের সাথে পিক্সেল মিল। চালাতে claude-exec.yml দরকার (Sajib-এর হ্যাঁ) বা সে ছবি দেবে।",
+ "next": "Sajib release exec-9a2e...0001 (cartoon-assets)-এর a_eyes.jpg ও b_scene.jpg দেখে মতামত দেবে; ঠিক হলে gaze ভিডিও, তারপর head/nod।",
  "last_sha": "8e6199a4670e0ed7a3d4a68a47edad9d793e2789",
  "log": [
-  "12-29T07:20 auto: commit 929214c to dev: feat: generic cut-out renderer and male_001 config (step 1 test)",
   "12-29T10:13 auto: commit 99de903 to dev: feat: smooth forearm wave layer (config-driven) and elbow fix",
   "12-29T10:16 auto: commit f7921f5 to dev: fix: natural arms-down rest pose",
   "12-29T10:25 auto: commit 0292e81 to dev: test: female_001 runs on the unchanged renderer (config only)",
@@ -88,7 +88,8 @@
   "12-29T14:10 cartoon-assets@dev d695830: gaze hooked into engine/scene.py; not run",
   "12-29T14:11 auto: commit 1152d4f to dev: ci: add claude-exec workflow so run_command works here (Sajib approved)",
   "12-29T14:11 auto: commit 42f6f17 to dev: ci: gaze stills check on dev push (no main change)",
-  "12-29T14:13 auto: commit 5e05339 to dev: ci: print gaze check log"
+  "12-29T14:13 auto: commit 5e05339 to dev: ci: print gaze check log",
+  "12-29T14:15 cartoon-assets@dev 5e05339: gaze-stills.yml runs on push; gaze-off diff 0; images not viewed by agent"
  ],
  "notes": [
   "সহজ ছোট বাংলা; কনফিউজড হলে উপমা দিয়ে।",
@@ -101,5 +102,5 @@
   "run_command cartoon-assets-এ চলে না (claude-exec.yml নেই); workflow কপির প্রস্তাবে Sajib-এর হ্যাঁ বাকি।"
  ],
  "plan": "লক্ষ্য: REFERENCE.md স্টাইলের 2D কাট-আউট ভিডিও; নিজের চরিত্র; গ্রাম, শহর। Sajib স্ক্রিপ্ট দেয়, Claude MCP দিয়ে চালায়, ছবি Sajib GPT-তে বানায়। কাজ চলছে (শুধু প্ল্যানিং অবস্থা আর নয়)।\nনিয়ম: এক রেন্ডারার; নতুন চরিত্র = ছবি + কনফিগ। প্রতি ধাপ: কাজ → টেস্ট → Sajib-এর পছন্দ → done। 16:9 ও 9:16 দুটোই; দৈর্ঘ্য স্ক্রিপ্ট অনুযায়ী।\n\nধাপ ১ চরিত্র প্রমাণ: শেষ।\nধাপ ২ ভয়েস + ঠোঁট: Sajib পিছিয়ে দিয়েছে; পরে।\nএখন acting: gaze → head/nod → listener → body/gesture (ঠোঁট phoneme পরে)।\nধাপ ৩ হাঁটা, বসা-ওঠা, ঘোরা, জিনিস ধরা।\nধাপ ৪ চরিত্র, পোশাক, জায়গা, জিনিসের লাইব্রেরি।\nধাপ ৫ স্ক্রিপ্ট → শট প্ল্যান (json) → দৃশ্য → প্রিভিউ।\nপরে: ফাইনাল রেন্ডার, কন্ট্রোল প্যানেল।\n\nখোলা প্রশ্ন: ফ্ল্যাট ছবি থেকে হাত/মাথা আলাদা স্তর করার সেরা পদ্ধতি।",
- "report": "done: scene.py-তে gaze hook (cartoon-assets@dev d695830), gaze/target যাচাই, HANDOFF আপডেট। left: scene stills, gaze-off পিক্সেল মিল, ভিডিও। not verified: hook একবারও চালানো হয়নি (syntax-ও না); cartoon-assets-এ runner নেই। ভয়েস পিছানো।"
+ "report": "done: gaze hook (d695830); gaze off আগের scene.py-র সাথে পিক্সেল diff 0 (প্রতি ১০ম frame, run 52538717896); gaze-on still ও চোখের crop release-এ। not verified: ছবিগুলো agent দেখেনি; ভিডিও; Sajib-এর পছন্দ। claude-exec.yml dev-এ আছে, main-এ না থাকায় run_command চলে না।"
 }
