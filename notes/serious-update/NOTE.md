@@ -93,3 +93,10 @@ Sajib-এর সিদ্ধান্ত: আগে শরীর (আসল ছ�
 1) One high-resolution sheet, transparent background, same girl as the attached reference and parts sheets, same clean outlines and soft cel shading. Do not redraw any existing part. Draw each item large and separate with clear space, no text: small nose with soft shadow (front); left and right eye whites with eyelids and lashes, without irises; half-closed eyes; wink; sad eyebrows; angry eyebrows; mouths: sad, angry, pout, closed lips; lips in 3 colors; soft cheek blush; tears; sweat drop.
 
 2) One high-resolution sheet, transparent background, same girl as the attached reference and parts sheets, same clean outlines and soft cel shading. Do not redraw any existing part. Draw each item large and separate with clear space, no text: hands with wrists: holding a book, waving, thumbs up, clapping; small pink flower earrings like the reference; 2 other earring pairs; hair clip; bangles; thin necklace; shoulder bag; white dupatta draped around neck and shoulders with soft folds, without the dress or body.
+
+## নড়াচড়ার পদ্ধতি (12-29, Sajib: শুরু থেকেই নড়াচড়ার জন্য পরিকল্পনা)
+- লক্ষ্য: রোবোটিক নয়, অ্যানিমের মতো মসৃণ হাত ও শরীর (আসল অ্যানিমের সমান মানের কথা দেওয়া হয়নি)।
+- হাড় + mesh: হাত ও পা-তে কনুই/হাঁটু mesh-এ বাঁকে; কবজি, গলা, কাঁধ আলাদা অংশ, জোড়ের নিচে বাড়তি আঁকা। চুল, ওড়না, ঘের দেরিতে দোলে। IK, প্রস্তুতি ও রেশ।
+- পাস হওয়া নড়াচড়া motion library-তে জমা হবে। পাস: Sajib-এর চোখে 8+।
+- প্রথম পরীক্ষা: arm-mesh-test.py (৪ সে. হাত নাড়া; 503, 504 শিট)। জানা সমস্যা: কনুইয়ের ভেতরে ছোট খাঁজ, কবজির জোড়, মাথা নেই। Sajib-এর মতামত বাকি।
+- ২-৩ চেষ্টায় পাস না হলে পদ্ধতি বদল (যেমন Rive যাচাই)।
