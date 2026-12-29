@@ -4,7 +4,7 @@
  "goal": "শুধু প্ল্যানিং নোট: ইঞ্জিনে উচ্চমানের 2D ভিডিও (জীবন্ত চরিত্র, আবেগ, স্বাভাবিক হাত-পা, ডিটেল জিনিস)। Sajib 'প্রজেক্ট চালু করো' না বলা পর্যন্ত কোনো কাজ নয়।",
  "status": "active",
  "created": "2026-12-29T01:30:47.875Z",
- "updated": "2026-12-29T12:31:42.614Z",
+ "updated": "2026-12-29T12:32:12.015Z",
  "tasks": [
   {
    "id": 1,
@@ -45,7 +45,6 @@
  "next": "Voice: লগ b104ee2433944c4faa3ed202346c8b07 থেকে Kokoro/Piper নমুনা Sajib-কে দেওয়া, voice.py+voices.json cartoon-assets@dev-এ commit, তার পছন্দ নেওয়া।",
  "last_sha": "40369da48e08b1ef13babba71b9ea3ef9581167a",
  "log": [
-  "12-29T02:32 auto: commit fdb6cf9 to dev: docs: serious update note - v4 proportions matched to reference (planning)\n\nCo-A",
   "12-29T02:34 auto: commit 47c27d7 to dev: docs: serious update note - joint, hair and mouth part prompts for movement (pla",
   "12-29T02:39 auto: commit 9799306 to dev: docs: serious update note - v5 paper-doll rig and first movement test (planning)",
   "12-29T02:44 auto: commit 24592fc to dev: docs: serious update note - body-first decision, v6 base body still, progress su",
@@ -84,7 +83,8 @@
   "12-29T12:28 নতুন সেশন: Kokoro vs Piper টেস্ট হয়ে গেছে (run b104ee24), আবার চালিও না আগে লগ দেখো",
   "12-29T12:30 auto: run_command 0876be8c: set -e",
   "12-29T12:30 voice.py টেস্ট চলছে: run_command 0876be8c29a04ea3ab29d74fdd76e038। mp3 নমুনা Sajib-কে দেওয়া হয়েছে",
-  "12-29T12:31 auto: gh_commit fb5ece8 to cartoon-assets@dev: feat: voice step (story + voices.json -> wav, clips, word timings; kokoro or pip"
+  "12-29T12:31 auto: gh_commit fb5ece8 to cartoon-assets@dev: feat: voice step (story + voices.json -> wav, clips, word timings; kokoro or pip",
+  "12-29T12:32 auto: gh_commit bc52ea9 to cartoon-assets@dev: docs: handoff for voice step\n\nCo-Authored-By: Claude Sonnet 5.6 <noreply@anthrop"
  ],
  "notes": [
   "সহজ ছোট বাংলা; কনফিউজড হলে উপমা দিয়ে।",
