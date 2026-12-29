@@ -4,7 +4,7 @@
  "goal": "শুধু প্ল্যানিং নোট: ইঞ্জিনে উচ্চমানের 2D ভিডিও (জীবন্ত চরিত্র, আবেগ, স্বাভাবিক হাত-পা, ডিটেল জিনিস)। Sajib 'প্রজেক্ট চালু করো' না বলা পর্যন্ত কোনো কাজ নয়।",
  "status": "active",
  "created": "2026-12-29T01:30:47.875Z",
- "updated": "2026-12-29T13:22:04.954Z",
+ "updated": "2026-12-29T13:22:11.247Z",
  "tasks": [
   {
    "id": 1,
@@ -46,7 +46,6 @@
  "next": "run_command bbd545b086b64db6924d8f51a324bc8c (Chatterbox ৬ লাইন, BEGINPACK = cb.ogg)। আগে full.txt নামাও: https://github.com/hmsojibol999-commits/control-center/releases/download/exec-bbd545b086b64db6924d8f51a324bc8c/full.txt ; অন্য run_command দিও না তার আগে (লগ মুছে যায়)।",
  "last_sha": "66f2d0acdeacd9984c7f716cd77753e90b35ebd4",
  "log": [
-  "12-29T03:10 auto: commit 8fdae7d to dev: docs: serious update note - pose-swap liked, wants more frames (planning)",
   "12-29T03:13 auto: commit 89ad5de to dev: docs: serious update note - blink and smear frames, use of separate parts (plann",
   "12-29T03:16 auto: commit a2441dc to dev: docs: serious update note - hair stays fixed in pose swap, full task list (plann",
   "12-29T03:18 auto: commit a930cec to dev: docs: serious update note - arm-only pose swap, hair fixed (planning)",
@@ -85,7 +84,8 @@
   "12-29T12:43 auto: gh_commit 795d23f to cartoon-assets@dev: docs: voice step tested; record install steps\n\nCo-Authored-By: Claude Sonnet 5.6",
   "12-29T12:43 voice টেস্ট পাস (7127850145fa4c6881a4daa31d9483ba); পছন্দ বাকি",
   "12-29T13:22 auto: run_command bbd545b0: set -e",
-  "12-29T13:22 Chatterbox নমুনা চলছে bbd545b086b64db6924d8f51a324bc8c"
+  "12-29T13:22 Chatterbox নমুনা চলছে bbd545b086b64db6924d8f51a324bc8c",
+  "12-29T13:22 auto: commit 8e6199a to dev: docs: weak point - missed the established final voice engine\n\nCo-Authored-By: Cl"
  ],
  "notes": [
   "সহজ ছোট বাংলা; কনফিউজড হলে উপমা দিয়ে।",
