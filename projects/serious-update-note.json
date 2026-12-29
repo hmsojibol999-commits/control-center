@@ -4,7 +4,7 @@
  "goal": "শুধু প্ল্যানিং নোট: ইঞ্জিনে উচ্চমানের 2D ভিডিও (জীবন্ত চরিত্র, আবেগ, স্বাভাবিক হাত-পা, ডিটেল জিনিস)। Sajib 'প্রজেক্ট চালু করো' না বলা পর্যন্ত কোনো কাজ নয়।",
  "status": "active",
  "created": "2026-12-29T01:30:47.875Z",
- "updated": "2026-12-29T13:44:48.576Z",
+ "updated": "2026-12-29T13:48:51.252Z",
  "tasks": [
   {
    "id": 1,
@@ -46,7 +46,7 @@
   "Sajib 12-29: ভয়েস ইঞ্জিন বাছাই ও তুলনা সবার শেষে। এখন প্রিভিউ edge English; ভয়েস মডিউল আলাদা রাখো যাতে পরে বদলানো যায়। কেন: ভিডিওর নড়াচড়া/acting আগে।",
   "Gaze is opt-in (story \"gaze\": true or line \"gaze\"), so old stories render unchanged. Why: keeps the v3 pixel match."
  ],
- "next": "Story শুরু: HANDOFF.md, engine/scene.py, render.py পড়া হয়েছে। scene.py-তে gaze/body এখনো reserved। Sajib-এর কাছে ৫টা ছবি চাওয়া হয়েছে; পেলে gaze যোগ করো (চোখের মণি), stills দেখে ঠিক করো, তারপর head/nod, listener, body।",
+ "next": "gaze: engine/gaze.py (new) + scene.py hook (opt-in) on cartoon-assets@dev; stills with real pictures; then head/nod, listener, body.",
  "last_sha": "8e6199a4670e0ed7a3d4a68a47edad9d793e2789",
  "log": [
   "12-29T03:16 auto: commit a2441dc to dev: docs: serious update note - hair stays fixed in pose swap, full task list (plann",
@@ -102,7 +102,8 @@
   "12-29 18:01 Sajib ছবি cartoon-assets (private) dev-এ upload করবে: characters/female_001 ও male_001-এ pose.png, face.png; root-এ bg.webp। add_repo ব্যর্থ (Claude-এ GitHub link নেই), তাই নতুন সেশন repo থেকে ছবি আনতে পারবে কি না যাচাই বাকি।",
   "12-29 18:04 ৫টা ছবি cartoon-assets@dev-এ upload হয়েছে, নামের ম্যাপ HANDOFF.md-এ। আবার ছবি চাওয়ার আগে repo থেকে আনার চেষ্টা করো (add_repo: GitHub link লাগে; না হলে run_command পরীক্ষা)।",
   "12-29 18:06 run_command cartoon-assets-এ চলে না (claude-exec.yml নেই, 404)। প্রস্তাব: control-center থেকে workflow কপি করে cartoon-assets-এ রাখা, তাহলে ছবি সহ সেখানেই রেন্ডার। Sajib-এর হ্যাঁ বাকি।",
-  "GPT ভয়েস তালিকা (যাচাই হয়নি, ভয়েস ধাপে যাচাই করো): Chatterbox Nano, NeuTTS Mini 1 (লাইসেন্সে আয়ের সীমা), NeuTTS-Air, NeuTTS-2E, Kokoro, Piper, MeloTTS; timing: Piper alignment বা MFA।"
+  "GPT ভয়েস তালিকা (যাচাই হয়নি, ভয়েস ধাপে যাচাই করো): Chatterbox Nano, NeuTTS Mini 1 (লাইসেন্সে আয়ের সীমা), NeuTTS-Air, NeuTTS-2E, Kokoro, Piper, MeloTTS; timing: Piper alignment বা MFA।",
+  "12-29 নতুন সেশন: ৫টা ছবি হাতে পেয়েছি (uploads 1000173592/593/543/548/550)। gaze শুরু: local টেস্ট, তারপর cartoon-assets@dev engine/gaze.py + scene.py commit।"
  ],
  "plan": "প্ল্যান v2 (12-29)। অবস্থা: শুধু প্ল্যানিং; Sajib বলার আগে কোনো কাজ নয়। ফাইনাল রেন্ডারের কাজ পরে।\nলক্ষ্য: রেফারেন্স (REFERENCE.md) স্টাইলের 2D কাট-আউট; নিজের চরিত্র; গ্রাম, শহর। Sajib স্ক্রিপ্ট দেয়, Claude MCP দিয়ে চালায়, ছবি Sajib GPT-তে বানায়।\nনিয়ম: এক রেন্ডারার; নতুন চরিত্র = ছবি + কনফিগ। প্রতি ধাপ: কাজ → টেস্ট → Sajib-এর পছন্দ → done।\n\nধাপ ১ চরিত্র প্রমাণ: শিটের ছক, কনফিগ ফর্ম্যাট, কাটা/ব্যাকগ্রাউন্ড সরানো, পলক, মুখভঙ্গি, হাত, ক্যামেরা, গ্রাম। পাশ: ছোট প্রিভিউ পছন্দ; ২য় চরিত্র শুধু কনফিগে চলে।\nধাপ ২ ভয়েস+ঠোঁট: English edge প্রিভিউ, শব্দের সময় থেকে মুখের আকার, দুই চরিত্রের সংলাপ। পাশ: ঠোঁট মেলে, গলা আলাদা।\nধাপ ৩ নড়াচড়া: পাশ-ভিউ শিট, হাঁটা, বসা-ওঠা, ঘোরা, জিনিস ধরা। পাশ: পা পিছলায় না, জোড়া ভাঙে না।\nধাপ ৪ লাইব্রেরি: চরিত্র-কার্ড, মাস্টার ছবি, পোশাক, জায়গা (দিন/রাত), জিনিস, তালিকা ফাইল। পাশ: নতুন সেশনে খুঁজে পুনরায় ব্যবহার।\nধাপ ৫ অটোমেশন: স্ক্রিপ্ট → শট প্ল্যান (json) → কী নতুন লাগবে + প্রম্পট → দৃশ্য সাজানো → প্রিভিউ → শুধু খারাপ দৃশ্য ঠিক। পাশ: ১ মিনিটের গল্প, হাতে কোড ছাড়া।\nপরে: ফাইনাল রেন্ডার, কন্ট্রোল প্যানেল।\n\nখোলা প্রশ্ন: ছবি রিপোতে রাখা; 16:9 না 9:16; সাধারণ ভিডিও কত লম্বা; ফ্ল্যাট ছবি থেকে হাত/মাথা আলাদা স্তর করার সেরা পদ্ধতি।",
  "report": "voice.py + voices.json + stories/market_v1.json cartoon-assets@dev-এ। টেস্ট 7127850145fa4c6881a4daa31d9483ba: দুই ইঞ্জিনেই ৬/৬ লাইন whisper ঠিক শুনেছে, ভুল actor-এ থামে। torch==2.6.0 + ffmpeg লাগে। বাকি: Sajib-এর পছন্দ; scene.py দিয়ে রেন্ডার যাচাই হয়নি। অস্থায়ী ব্রাঞ্চ মোছা; GAPS.md-এ লগ-মুছে-যাওয়া লেখা।"
