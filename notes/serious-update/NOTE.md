@@ -49,6 +49,8 @@ Fix this parts sheet, keep the same character, style and transparent background.
 - GPT ছবি সীমিত: পরের প্রম্পটে এক ছবিতেই বাকি সব অংশ; আগে বানানো অংশ আবার নয়।
 
 ### বর্তমান প্রম্পট, ২ ছবি (রেফারেন্স + দুই পার্টস শিট সহ; ছবি বাকি)
-1) One sheet, transparent background, same girl, same style and scale as the attached sheets. Do not redraw any existing part. Each item separate with clear space, no text: nose (front); eye whites with eyelids; half-closed eyes; wink; sad and angry eyebrows; sad, angry, pout and closed-lips mouths; lips in 3 colors; cheek blush; tears; sweat drop.
+(Sajib 12-29: v2 ছবি ঠিক আছে, আরও ডিটেল চাই।)
 
-2) One sheet, transparent background, same girl, same style and scale as the attached sheets. Do not redraw any existing part. Each item separate with clear space, no text: hands holding a book, waving, thumbs up, clapping; several earrings; hair clip; bangles; necklace; bag; separate dupatta drape for neck and shoulders.
+1) One high-resolution sheet, transparent background, same girl as the attached reference and parts sheets, same clean outlines and soft cel shading. Do not redraw any existing part. Draw each item large and separate with clear space, no text: small nose with soft shadow (front); left and right eye whites with eyelids and lashes, without irises; half-closed eyes; wink; sad eyebrows; angry eyebrows; mouths: sad, angry, pout, closed lips; lips in 3 colors; soft cheek blush; tears; sweat drop.
+
+2) One high-resolution sheet, transparent background, same girl as the attached reference and parts sheets, same clean outlines and soft cel shading. Do not redraw any existing part. Draw each item large and separate with clear space, no text: hands with wrists: holding a book, waving, thumbs up, clapping; small pink flower earrings like the reference; 2 other earring pairs; hair clip; bangles; thin necklace; shoulder bag; white dupatta draped around neck and shoulders with soft folds, without the dress or body.
