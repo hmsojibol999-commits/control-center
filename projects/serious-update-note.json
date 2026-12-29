@@ -4,7 +4,7 @@
  "goal": "শুধু প্ল্যানিং নোট: ইঞ্জিনে উচ্চমানের 2D ভিডিও (জীবন্ত চরিত্র, আবেগ, স্বাভাবিক হাত-পা, ডিটেল জিনিস)। Sajib 'প্রজেক্ট চালু করো' না বলা পর্যন্ত কোনো কাজ নয়।",
  "status": "planning",
  "created": "2026-12-29T01:30:47.875Z",
- "updated": "2026-12-29T02:14:12.710Z",
+ "updated": "2026-12-29T02:16:20.379Z",
  "tasks": [],
  "decisions": [],
  "next": "প্ল্যানিং। Sajib-এর নম্বর নাও; 8+ হলে মুখের ভাব ও হাত তোলার ছোট পরীক্ষা (নতুন GPT ছবি ছাড়া)।",
@@ -12,7 +12,8 @@
  "log": [
   "12-29T01:51 auto: commit 2f576b8 to dev: docs: serious update note - session discussion and character sample code (planni",
   "12-29T02:09 auto: commit 0a064c2 to dev: docs: serious update note - handoff, references, parts sheet review (planning)",
-  "12-29T02:13 auto: commit 50bce37 to dev: docs: static assembly test of girl parts (planning)"
+  "12-29T02:13 auto: commit 50bce37 to dev: docs: static assembly test of girl parts (planning)",
+  "12-29T02:16 auto: commit 4aeee58 to dev: docs: serious update note - end of session handoff"
  ],
  "notes": [
   "12-29: এখন শুধু প্ল্যানিং ও নোট। প্রজেক্ট চালু হবে কেবল Sajib বললে। আরও আলোচনা বাকি।",
