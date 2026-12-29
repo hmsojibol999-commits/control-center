@@ -30,3 +30,12 @@ Fix this parts sheet, keep the same character, style and transparent background.
 
 ### ছবি ফাইল
 এজেন্ট ছবি রিপোতে তুলতে পারেনি। Sajib GitHub-এ notes/serious-update/refs/ ফোল্ডারে 1000173497.png, 1000173498.jpg, 1000173499.png আপলোড করবে। নতুন সেশনে ফোল্ডার খালি হলে তার কাছে চাও।
+(বাতিল: ছবি রিপোতে লাগবে না; Sajib নতুন সেশনে আপলোড করবে।)
+
+## সেশন শেষ (12-29, লিমিট 94%)
+- assembled-v2 দেখেছে: আরও উন্নতি ও ডিটেল চাই, এখনো যথেষ্ট ডিটেল নয়। নম্বর দেয়নি। v2 মাপ project session notes-এ।
+- সব এক্সট্রা লাইব্রেরিতে: কানের দুল, হাসি/স্মাইল, গাল লাল, ইত্যাদি।
+- GPT ছবি সীমিত: পরের প্রম্পটে এক ছবিতেই বাকি সব অংশ; আগে বানানো অংশ আবার নয়।
+
+### পরের প্রম্পট (রেফারেন্স + পার্টস শিট সহ)
+One sheet, transparent background, same girl, same style and scale. Only NEW parts, each separate with clear space, no text: ears; several earrings; nose (front); lips in 3 colors; mouths with teeth, sad, angry, pout, talking shapes; cheek blush; eye whites with eyelids, half-closed, wink; eyebrows neutral, sad, angry, raised; tears; sweat drop; upper arms without cuff; bare arms; hands holding a book, waving, thumbs up, clapping; hair clip, bangles, necklace, bag; dupatta in two drapes.
