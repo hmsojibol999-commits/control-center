@@ -19,6 +19,18 @@ def mask(top,right):
     m=np.zeros((H,W),np.float32);m[top:600,:right]=1;m[300:440,:185]=1;return m
 A=F[0];B=blend(1,mask(125,165));G=blend(3,mask(155,140))
 m=mask(125,165);m[138:160,180:222]=1;O=blend(2,m)
+# hair/background always stays from pose 1, so hair does not travel with the hand
+def plain(f):
+    v=cv2.cvtColor(f,cv2.COLOR_BGR2HSV)
+    hair=(v[...,2]<135)&((v[...,0]<22)|(v[...,0]>160))&(f[...,2]<135)
+    k=np.ones((5,5),np.uint8)
+    hair=cv2.morphologyEx(cv2.morphologyEx(hair.astype(np.uint8),cv2.MORPH_CLOSE,k),cv2.MORPH_OPEN,k)>0
+    return hair|(f.min(2)>244)
+def keep_hair(out,k):
+    same=(plain(F[0])&plain(F[k])).astype(np.float32);same[345:]=0
+    same=cv2.GaussianBlur(same,(3,3),.7)[...,None]
+    return (out*(1-same)+F[0]*same).astype(np.uint8)
+B=keep_hair(B,1);O=keep_hair(O,2);G=keep_hair(G,3)
 ink=(O.min(2)<238).astype(np.uint8);ink[:120]=0;ink[232:]=0;ink[:,:5]=0;ink[:,97:]=0
 n,l,st,_=cv2.connectedComponentsWithStats(ink)
 HM=cv2.dilate((l==1+np.argmax(st[1:,4])).astype(np.uint8),np.ones((3,3),np.uint8)).astype(np.float32)
@@ -53,6 +65,8 @@ def smear(a,b):
     d=(np.abs(a.astype(int)-b.astype(int)).sum(2)>30).astype(np.uint8)
     m=cv2.GaussianBlur(cv2.dilate(d,np.ones((9,9),np.uint8)).astype(np.float32),(11,11),3)[...,None]
     m[:130]=0;m[:,135:]=0
+    m=m*(~(plain(a)&plain(b)))[...,None]
+    hz=cv2.dilate((F[0].max(2)<135).astype(np.uint8),np.ones((5,5),np.uint8));m=m*(1-hz[...,None])
     k=np.zeros((21,21),np.float32);k[:,10]=1/21
     x=cv2.filter2D(cv2.addWeighted(a,.35,b,.65,0),-1,k)
     return (b*(1-m)+x*m).astype(np.uint8)
@@ -63,6 +77,6 @@ def out(f,i):
     s=1+0.0025*np.sin(2*np.pi*i/75)
     f=cv2.warpAffine(f,np.float32([[1,0,0],[0,s,995*(1-s)]]),(W,H),flags=cv2.INTER_CUBIC,borderValue=(255,255,255))
     return cv2.copyMakeBorder(f,0,0,160,160,cv2.BORDER_CONSTANT,value=(255,255,255))
-p=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','bgr24','-s','720x1024','-r','30','-i','-','-c:v','libx264','-crf','17','-pix_fmt','yuv420p','/mnt/user-data/outputs/pose-wave-test-2.mp4'],stdin=subprocess.PIPE)
+p=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','bgr24','-s','720x1024','-r','30','-i','-','-c:v','libx264','-crf','17','-pix_fmt','yuv420p','/mnt/user-data/outputs/pose-wave-test-3.mp4'],stdin=subprocess.PIPE)
 for i,f in enumerate(seq): p.stdin.write(out(f,i).tobytes())
 p.stdin.close();p.wait()
