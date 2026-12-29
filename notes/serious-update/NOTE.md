@@ -54,6 +54,11 @@ Fix this parts sheet, keep the same character, style and transparent background.
 - assemble-girl-v4.py: ছোট মাথা (K .73), মোটা গলা, দুই হাত একই (mirror), কোডে আঁকা তেরছা ওড়না।
 - বাকি: ওড়না চ্যাপ্টা; হাত এখন এক টুকরা (নড়ানোর আগে কনুই, কবজিতে ভাগ); কামিজের কোমরের সেলাই নেই। Sajib-এর মতামত বাকি।
 
+## নড়াচড়ার অংশের প্রম্পট (12-29, ছবি বাকি; রেফারেন্স শিট সাথে)
+A (শরীর, আগে): Transparent background. Exploded paper-doll parts of the female front view in the attached reference, same proportions, same scale, same outline and shading. Each part separate with space, rounded hidden overlap at every joint, no text: neck; upper dress (bodice) without sleeves; lower skirt of the dress; left and right upper arm with sleeve; left and right forearm; left and right hand relaxed; left and right thigh; left and right lower leg; left and right foot with shoe.
+B (চুল, ওড়না): Transparent background, same girl and style as the reference. Separate parts, no body, no face, no text: back hair; front hair left side; front hair right side; bangs; 4 loose hair locks; dupatta front diagonal piece exactly as worn in the front view; dupatta hanging tail.
+C (কথার মুখ): Transparent background, same girl and style. 10 separate mouth shapes, same size, front view, no text: closed; M B P; A; E; I; O; U; F V; L; smiling talk.
+
 ## সেশন শেষ (12-29, লিমিট 94%)
 - assembled-v2 দেখেছে: আরও উন্নতি ও ডিটেল চাই, এখনো যথেষ্ট ডিটেল নয়। নম্বর দেয়নি। v2 মাপ project session notes-এ।
 - সব এক্সট্রা লাইব্রেরিতে: কানের দুল, হাসি/স্মাইল, গাল লাল, ইত্যাদি।
