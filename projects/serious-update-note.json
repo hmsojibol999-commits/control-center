@@ -4,7 +4,7 @@
  "goal": "শুধু প্ল্যানিং নোট: ইঞ্জিনে উচ্চমানের 2D ভিডিও (জীবন্ত চরিত্র, আবেগ, স্বাভাবিক হাত-পা, ডিটেল জিনিস)। Sajib 'প্রজেক্ট চালু করো' না বলা পর্যন্ত কোনো কাজ নয়।",
  "status": "active",
  "created": "2026-12-29T01:30:47.875Z",
- "updated": "2026-12-29T12:43:11.989Z",
+ "updated": "2026-12-29T12:43:14.824Z",
  "tasks": [
   {
    "id": 1,
@@ -42,10 +42,9 @@
   "Sajib 12-29 18:14: story.json + acting কাজ শুরু। ছবি আনার MCP tool (gh_read_binary) waiting-এ; আপাতত সে প্রতি সেশনে ছবি হাতে দেবে।",
   "Sajib 12-29 18:20 (GPT প্রস্তাব): voice system শুরু। voice.py আলাদা module, voices.json আলাদা; Kokoro বনাম Piper আসল আউটপুটে পরীক্ষা; gaze/body এই ধাপে নয়।"
  ],
- "next": "run_command 0876be8c29a04ea3ab29d74fdd76e038-এর ফল পড়ো (শব্দ যাচাই, voice.py sha256 2b3a05ed…)। তারপর Sajib-এর গলা-পছন্দ (Kokoro/Piper) voices.json-এ বসাও।",
- "last_sha": "40369da48e08b1ef13babba71b9ea3ef9581167a",
+ "next": "Sajib-এর গলা-পছন্দ (Kokoro/Piper) নাও, voices.json-এ বসাও; তারপর ৫টা ছবি নিয়ে voice.py আউটপুট দিয়ে scene.py রেন্ডার (এখনও টেস্ট হয়নি)। ইনস্টল ধাপ cartoon-assets HANDOFF.md-এ।",
+ "last_sha": "66f2d0acdeacd9984c7f716cd77753e90b35ebd4",
  "log": [
-  "12-29T02:59 auto: commit 5c9d91b to dev: docs: serious update note - Sajib feedback log, good/bad A to Z (planning)",
   "12-29T03:03 auto: commit fee5b76 to dev: docs: serious update note - arm clip rejected, image-to-video option (planning)",
   "12-29T03:09 auto: commit 78f400a to dev: docs: serious update note - pose-swap wave test (planning)",
   "12-29T03:10 auto: commit 8fdae7d to dev: docs: serious update note - pose-swap liked, wants more frames (planning)",
@@ -84,7 +83,8 @@
   "12-29T12:40 auto: commit 0abea90 to tmp-voice-test: test: temporary voice step check (branch is deleted afterwards)\n\nCo-Authored-By:",
   "12-29T12:40 auto: run_command 71278501: set -e",
   "12-29T12:42 auto: commit 66f2d0a to dev: docs: gap - run_command logs deleted by the next run\n\nCo-Authored-By: Claude Son",
-  "12-29T12:43 auto: gh_commit 795d23f to cartoon-assets@dev: docs: voice step tested; record install steps\n\nCo-Authored-By: Claude Sonnet 5.6"
+  "12-29T12:43 auto: gh_commit 795d23f to cartoon-assets@dev: docs: voice step tested; record install steps\n\nCo-Authored-By: Claude Sonnet 5.6",
+  "12-29T12:43 voice টেস্ট পাস (7127850145fa4c6881a4daa31d9483ba); পছন্দ বাকি"
  ],
  "notes": [
   "সহজ ছোট বাংলা; কনফিউজড হলে উপমা দিয়ে।",
@@ -100,5 +100,5 @@
   "12-29 18:06 run_command cartoon-assets-এ চলে না (claude-exec.yml নেই, 404)। প্রস্তাব: control-center থেকে workflow কপি করে cartoon-assets-এ রাখা, তাহলে ছবি সহ সেখানেই রেন্ডার। Sajib-এর হ্যাঁ বাকি।"
  ],
  "plan": "প্ল্যান v2 (12-29)। অবস্থা: শুধু প্ল্যানিং; Sajib বলার আগে কোনো কাজ নয়। ফাইনাল রেন্ডারের কাজ পরে।\nলক্ষ্য: রেফারেন্স (REFERENCE.md) স্টাইলের 2D কাট-আউট; নিজের চরিত্র; গ্রাম, শহর। Sajib স্ক্রিপ্ট দেয়, Claude MCP দিয়ে চালায়, ছবি Sajib GPT-তে বানায়।\nনিয়ম: এক রেন্ডারার; নতুন চরিত্র = ছবি + কনফিগ। প্রতি ধাপ: কাজ → টেস্ট → Sajib-এর পছন্দ → done।\n\nধাপ ১ চরিত্র প্রমাণ: শিটের ছক, কনফিগ ফর্ম্যাট, কাটা/ব্যাকগ্রাউন্ড সরানো, পলক, মুখভঙ্গি, হাত, ক্যামেরা, গ্রাম। পাশ: ছোট প্রিভিউ পছন্দ; ২য় চরিত্র শুধু কনফিগে চলে।\nধাপ ২ ভয়েস+ঠোঁট: English edge প্রিভিউ, শব্দের সময় থেকে মুখের আকার, দুই চরিত্রের সংলাপ। পাশ: ঠোঁট মেলে, গলা আলাদা।\nধাপ ৩ নড়াচড়া: পাশ-ভিউ শিট, হাঁটা, বসা-ওঠা, ঘোরা, জিনিস ধরা। পাশ: পা পিছলায় না, জোড়া ভাঙে না।\nধাপ ৪ লাইব্রেরি: চরিত্র-কার্ড, মাস্টার ছবি, পোশাক, জায়গা (দিন/রাত), জিনিস, তালিকা ফাইল। পাশ: নতুন সেশনে খুঁজে পুনরায় ব্যবহার।\nধাপ ৫ অটোমেশন: স্ক্রিপ্ট → শট প্ল্যান (json) → কী নতুন লাগবে + প্রম্পট → দৃশ্য সাজানো → প্রিভিউ → শুধু খারাপ দৃশ্য ঠিক। পাশ: ১ মিনিটের গল্প, হাতে কোড ছাড়া।\nপরে: ফাইনাল রেন্ডার, কন্ট্রোল প্যানেল।\n\nখোলা প্রশ্ন: ছবি রিপোতে রাখা; 16:9 না 9:16; সাধারণ ভিডিও কত লম্বা; ফ্ল্যাট ছবি থেকে হাত/মাথা আলাদা স্তর করার সেরা পদ্ধতি।",
- "report": "voice.py + voices.json + stories/market_v1.json cartoon-assets@dev-এ (fb5ece8), HANDOFF আপডেট (bc52ea9)। Kokoro/Piper mp3 নমুনা Sajib-কে দেওয়া, পছন্দ বাকি। যাচাই: শুধু py_compile; রানার-টেস্ট 0876be8c চলছে, ফল পড়া বাকি। scene.py দিয়ে voice.py আউটপুট রেন্ডার হয়নি (ছবি লাগবে)।"
+ "report": "voice.py + voices.json + stories/market_v1.json cartoon-assets@dev-এ। টেস্ট 7127850145fa4c6881a4daa31d9483ba: দুই ইঞ্জিনেই ৬/৬ লাইন whisper ঠিক শুনেছে, ভুল actor-এ থামে। torch==2.6.0 + ffmpeg লাগে। বাকি: Sajib-এর পছন্দ; scene.py দিয়ে রেন্ডার যাচাই হয়নি। অস্থায়ী ব্রাঞ্চ মোছা; GAPS.md-এ লগ-মুছে-যাওয়া লেখা।"
 }
