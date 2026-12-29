@@ -4,7 +4,7 @@
  "goal": "শুধু প্ল্যানিং নোট: ইঞ্জিনে উচ্চমানের 2D ভিডিও (জীবন্ত চরিত্র, আবেগ, স্বাভাবিক হাত-পা, ডিটেল জিনিস)। Sajib 'প্রজেক্ট চালু করো' না বলা পর্যন্ত কোনো কাজ নয়।",
  "status": "active",
  "created": "2026-12-29T01:30:47.875Z",
- "updated": "2026-12-29T13:58:04.461Z",
+ "updated": "2026-12-29T14:05:12.409Z",
  "tasks": [
   {
    "id": 1,
@@ -49,7 +49,6 @@
  "next": "cartoon-assets@dev-এ gaze commit আছে কি না দেখো; না থাকলে engine/gaze.py + scene.py hook (opt-in), আসল ছবিতে still। তারপর head/nod, listener, body।",
  "last_sha": "8e6199a4670e0ed7a3d4a68a47edad9d793e2789",
  "log": [
-  "12-29T03:18 auto: commit a930cec to dev: docs: serious update note - arm-only pose swap, hair fixed (planning)",
   "12-29T03:32 auto: commit 8ef5a99 to dev: docs: serious update note - handoff for new session (planning)",
   "12-29T04:43 auto: commit 247b472 to dev: feat(serious-update): girl face emotions, talking mouths, layered arm hair fix; ",
   "12-29T04:48 auto: commit 469b210 to dev: feat(serious-update): more acting (fear, shy, think, cry, yes/no, eye look)",
@@ -88,7 +87,8 @@
   "12-29T13:22 Chatterbox নমুনা চলছে bbd545b086b64db6924d8f51a324bc8c",
   "12-29T13:22 auto: commit 8e6199a to dev: docs: weak point - missed the established final voice engine\n\nCo-Authored-By: Cl",
   "12-29T13:44 doing gaze: cartoon-assets@dev engine/gaze.py (new) + engine/scene.py; test on synthetic eyes; then stills with real pictures",
-  "12-29T13:58 Sajib: ভয়েস পিছানো; নোট ছোট করা হয়েছে"
+  "12-29T13:58 Sajib: ভয়েস পিছানো; নোট ছোট করা হয়েছে",
+  "12-29T14:05 শুরু: cartoon-assets@dev engine/gaze.py (new); আসল face ছবিতে test; scene.py hook পরের ধাপ"
  ],
  "notes": [
   "সহজ ছোট বাংলা; কনফিউজড হলে উপমা দিয়ে।",
