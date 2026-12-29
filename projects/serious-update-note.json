@@ -4,12 +4,13 @@
  "goal": "শুধু প্ল্যানিং নোট: ইঞ্জিনে উচ্চমানের 2D ভিডিও (জীবন্ত চরিত্র, আবেগ, স্বাভাবিক হাত-পা, ডিটেল জিনিস)। Sajib 'প্রজেক্ট চালু করো' না বলা পর্যন্ত কোনো কাজ নয়।",
  "status": "active",
  "created": "2026-12-29T01:30:47.875Z",
- "updated": "2026-12-29T05:26:53.349Z",
+ "updated": "2026-12-29T05:30:30.173Z",
  "tasks": [],
  "decisions": [
-  "Sajib 12-29: start work; English voice only; finish girl character for story videos first, boy later."
+  "Sajib 12-29: start work; English voice only; finish girl character for story videos first, boy later.",
+  "Sajib 12-29 রাজি: ১৫ সে. প্রমাণ-ক্লিপ (আগের মেয়ে + নতুন পুরুষ + গ্রাম)। কেন: লাইব্রেরি বানানোর আগে স্টাইল যাচাই।"
  ],
- "next": "Sajib রাজি হলে: চরিত্র-শিটের স্ট্যান্ডার্ড লেআউট ও GPT প্রম্পট লেখো, তারপর ২ চরিত্র + ১ গ্রাম ব্যাকগ্রাউন্ডে ১৫ সে. প্রমাণ-ক্লিপ।",
+ "next": "Sajib আপলোড করবে: 1000173508, 1000173502, পুরুষের ৪-পোজ শিট, মুখ শিট, গ্রাম ব্যাকগ্রাউন্ড। তারপর face_hair.py পদ্ধতিতে ১৫ সে. ক্লিপ।",
  "last_sha": "ad9285ea10f152efc3e452e166cb89f6ed7c8e63",
  "log": [
   "12-29T01:51 auto: commit 2f576b8 to dev: docs: serious update note - session discussion and character sample code (planni",
