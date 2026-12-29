@@ -4,7 +4,7 @@
  "goal": "শুধু প্ল্যানিং নোট: ইঞ্জিনে উচ্চমানের 2D ভিডিও (জীবন্ত চরিত্র, আবেগ, স্বাভাবিক হাত-পা, ডিটেল জিনিস)। Sajib 'প্রজেক্ট চালু করো' না বলা পর্যন্ত কোনো কাজ নয়।",
  "status": "active",
  "created": "2026-12-29T01:30:47.875Z",
- "updated": "2026-12-29T04:43:48.066Z",
+ "updated": "2026-12-29T04:48:36.393Z",
  "tasks": [],
  "decisions": [
   "Sajib 12-29: start work; English voice only; finish girl character for story videos first, boy later."
@@ -34,7 +34,8 @@
   "12-29T03:16 auto: commit a2441dc to dev: docs: serious update note - hair stays fixed in pose swap, full task list (plann",
   "12-29T03:18 auto: commit a930cec to dev: docs: serious update note - arm-only pose swap, hair fixed (planning)",
   "12-29T03:32 auto: commit 8ef5a99 to dev: docs: serious update note - handoff for new session (planning)",
-  "12-29T04:43 auto: commit 247b472 to dev: feat(serious-update): girl face emotions, talking mouths, layered arm hair fix; "
+  "12-29T04:43 auto: commit 247b472 to dev: feat(serious-update): girl face emotions, talking mouths, layered arm hair fix; ",
+  "12-29T04:48 auto: commit 469b210 to dev: feat(serious-update): more acting (fear, shy, think, cry, yes/no, eye look)"
  ],
  "notes": [
   "হ্যান্ডঅফ: dev 8ef5a99 notes/serious-update/NOTE.md-র উপরে; আগে পড়ো।",
