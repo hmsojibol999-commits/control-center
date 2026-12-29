@@ -4,7 +4,7 @@
  "goal": "শুধু প্ল্যানিং নোট: ইঞ্জিনে উচ্চমানের 2D ভিডিও (জীবন্ত চরিত্র, আবেগ, স্বাভাবিক হাত-পা, ডিটেল জিনিস)। Sajib 'প্রজেক্ট চালু করো' না বলা পর্যন্ত কোনো কাজ নয়।",
  "status": "active",
  "created": "2026-12-29T01:30:47.875Z",
- "updated": "2026-12-29T11:48:42.425Z",
+ "updated": "2026-12-29T11:55:59.730Z",
  "tasks": [
   {
    "id": 1,
@@ -77,7 +77,8 @@
   "12-29T10:32 auto: commit 56aaa1d to dev: refactor: one merged renderer with head/body motion; remove patch scripts",
   "12-29T10:46 auto: gh_commit ca7734a to cartoon-assets@dev: feat: renderer v4 - shoulder/elbow/wrist arm rig, spring motion, layered eyes an",
   "12-29T11:01 auto: gh_commit 2ef71e8 to cartoon-assets@dev: feat: scene.py - two characters in one frame, offline English voices, lip sync (",
-  "12-29T11:26 status check: scene.py verified by reading only"
+  "12-29T11:26 status check: scene.py verified by reading only",
+  "12-29T11:55 auto: gh_commit c45694d to cartoon-assets@dev: feat: dialogue v3 acting (speaker gesture, listener nods, blinks, speaker-only m"
  ],
  "notes": [
   "সহজ ছোট বাংলা; কনফিউজড হলে উপমা দিয়ে।",
