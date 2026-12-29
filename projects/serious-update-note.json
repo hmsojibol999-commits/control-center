@@ -4,14 +4,15 @@
  "goal": "শুধু প্ল্যানিং নোট: ইঞ্জিনে উচ্চমানের 2D ভিডিও (জীবন্ত চরিত্র, আবেগ, স্বাভাবিক হাত-পা, ডিটেল জিনিস)। Sajib 'প্রজেক্ট চালু করো' না বলা পর্যন্ত কোনো কাজ নয়।",
  "status": "planning",
  "created": "2026-12-29T01:30:47.875Z",
- "updated": "2026-12-29T02:11:43.316Z",
+ "updated": "2026-12-29T02:13:17.755Z",
  "tasks": [],
  "decisions": [],
  "next": "প্ল্যানিং। নতুন ছবি না চেয়ে আগে 1000173499 + 1000173500 জোড়া লাগিয়ে স্থির পরীক্ষা (Sajib বললে; ছবি আবার আপলোড চাই)। NOTE.md-র 'refs/ আপলোড' ধাপ বাতিল।",
  "last_sha": "0a064c29efb95c3115d25945d3df2010f78324be",
  "log": [
   "12-29T01:51 auto: commit 2f576b8 to dev: docs: serious update note - session discussion and character sample code (planni",
-  "12-29T02:09 auto: commit 0a064c2 to dev: docs: serious update note - handoff, references, parts sheet review (planning)"
+  "12-29T02:09 auto: commit 0a064c2 to dev: docs: serious update note - handoff, references, parts sheet review (planning)",
+  "12-29T02:13 auto: commit 50bce37 to dev: docs: static assembly test of girl parts (planning)"
  ],
  "notes": [
   "12-29: এখন শুধু প্ল্যানিং ও নোট। প্রজেক্ট চালু হবে কেবল Sajib বললে। আরও আলোচনা বাকি।",
