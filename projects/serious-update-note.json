@@ -4,7 +4,7 @@
  "goal": "শুধু প্ল্যানিং নোট: ইঞ্জিনে উচ্চমানের 2D ভিডিও (জীবন্ত চরিত্র, আবেগ, স্বাভাবিক হাত-পা, ডিটেল জিনিস)। Sajib 'প্রজেক্ট চালু করো' না বলা পর্যন্ত কোনো কাজ নয়।",
  "status": "active",
  "created": "2026-12-29T01:30:47.875Z",
- "updated": "2026-12-29T10:38:41.666Z",
+ "updated": "2026-12-29T10:46:28.573Z",
  "tasks": [
   {
    "id": 1,
@@ -73,7 +73,8 @@
   "12-29T10:13 auto: commit 99de903 to dev: feat: smooth forearm wave layer (config-driven) and elbow fix",
   "12-29T10:16 auto: commit f7921f5 to dev: fix: natural arms-down rest pose",
   "12-29T10:25 auto: commit 0292e81 to dev: test: female_001 runs on the unchanged renderer (config only)",
-  "12-29T10:32 auto: commit 56aaa1d to dev: refactor: one merged renderer with head/body motion; remove patch scripts"
+  "12-29T10:32 auto: commit 56aaa1d to dev: refactor: one merged renderer with head/body motion; remove patch scripts",
+  "12-29T10:46 auto: gh_commit ca7734a to cartoon-assets@dev: feat: renderer v4 - shoulder/elbow/wrist arm rig, spring motion, layered eyes an"
  ],
  "notes": [
   "সহজ ছোট বাংলা; কনফিউজড হলে উপমা দিয়ে।",
