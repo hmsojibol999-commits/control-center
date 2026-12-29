@@ -4,7 +4,7 @@
  "goal": "শুধু প্ল্যানিং নোট: ইঞ্জিনে উচ্চমানের 2D ভিডিও (জীবন্ত চরিত্র, আবেগ, স্বাভাবিক হাত-পা, ডিটেল জিনিস)। Sajib 'প্রজেক্ট চালু করো' না বলা পর্যন্ত কোনো কাজ নয়।",
  "status": "planning",
  "created": "2026-12-29T01:30:47.875Z",
- "updated": "2026-12-29T02:59:10.572Z",
+ "updated": "2026-12-29T03:03:20.700Z",
  "tasks": [],
  "decisions": [],
  "next": "প্ল্যানিং। NOTE.md পড়ো। arm-mesh-test.py ক্লিপে Sajib-এর নম্বর নাও; 8+ হলে পুরো শরীরের হাড় ও জোড়, না হলে কনুই/কবজি ঠিক করো।",
@@ -24,7 +24,8 @@
   "12-29T02:46 auto: commit 56a2050 to dev: docs: serious update note - v7 shorter legs and face matched to reference (plann",
   "12-29T02:47 auto: commit fe75d38 to dev: docs: serious update note - master image approach proposed (planning)\n\nCo-Author",
   "12-29T02:55 auto: commit c7ce642 to dev: docs: serious update note - movement method and first arm mesh test (planning)",
-  "12-29T02:59 auto: commit 5c9d91b to dev: docs: serious update note - Sajib feedback log, good/bad A to Z (planning)"
+  "12-29T02:59 auto: commit 5c9d91b to dev: docs: serious update note - Sajib feedback log, good/bad A to Z (planning)",
+  "12-29T03:03 auto: commit fee5b76 to dev: docs: serious update note - arm clip rejected, image-to-video option (planning)"
  ],
  "notes": [
   "12-29: এখন শুধু প্ল্যানিং ও নোট। প্রজেক্ট চালু হবে কেবল Sajib বললে। আরও আলোচনা বাকি।",
