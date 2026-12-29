@@ -4,7 +4,7 @@
  "goal": "শুধু প্ল্যানিং নোট: ইঞ্জিনে উচ্চমানের 2D ভিডিও (জীবন্ত চরিত্র, আবেগ, স্বাভাবিক হাত-পা, ডিটেল জিনিস)। Sajib 'প্রজেক্ট চালু করো' না বলা পর্যন্ত কোনো কাজ নয়।",
  "status": "active",
  "created": "2026-12-29T01:30:47.875Z",
- "updated": "2026-12-29T14:08:51.171Z",
+ "updated": "2026-12-29T14:08:59.900Z",
  "tasks": [
   {
    "id": 1,
@@ -46,7 +46,7 @@
   "Sajib 12-29: ভয়েস ইঞ্জিন বাছাই ও তুলনা সবার শেষে। এখন প্রিভিউ edge English; ভয়েস মডিউল আলাদা রাখো যাতে পরে বদলানো যায়। কেন: ভিডিওর নড়াচড়া/acting আগে।",
   "Gaze is opt-in (story \"gaze\": true or line \"gaze\"), so old stories render unchanged. Why: keeps the v3 pixel match."
  ],
- "next": "cartoon-assets@dev-এ gaze commit আছে কি না দেখো; না থাকলে engine/gaze.py + scene.py hook (opt-in), আসল ছবিতে still। তারপর head/nod, listener, body।",
+ "next": "engine/scene.py-তে hook: import gaze; story \"gaze\": true হলে load()-এ gaze.attach(ns, gaze.track(N,FPS,who,CAST,clips,LINES,seed))। তারপর আসল ছবিতে scene still; gaze off হলে আগের মতো পিক্সেল।",
  "last_sha": "8e6199a4670e0ed7a3d4a68a47edad9d793e2789",
  "log": [
   "12-29T04:43 auto: commit 247b472 to dev: feat(serious-update): girl face emotions, talking mouths, layered arm hair fix; ",
@@ -101,5 +101,5 @@
   "run_command cartoon-assets-এ চলে না (claude-exec.yml নেই); workflow কপির প্রস্তাবে Sajib-এর হ্যাঁ বাকি।"
  ],
  "plan": "লক্ষ্য: REFERENCE.md স্টাইলের 2D কাট-আউট ভিডিও; নিজের চরিত্র; গ্রাম, শহর। Sajib স্ক্রিপ্ট দেয়, Claude MCP দিয়ে চালায়, ছবি Sajib GPT-তে বানায়। কাজ চলছে (শুধু প্ল্যানিং অবস্থা আর নয়)।\nনিয়ম: এক রেন্ডারার; নতুন চরিত্র = ছবি + কনফিগ। প্রতি ধাপ: কাজ → টেস্ট → Sajib-এর পছন্দ → done। 16:9 ও 9:16 দুটোই; দৈর্ঘ্য স্ক্রিপ্ট অনুযায়ী।\n\nধাপ ১ চরিত্র প্রমাণ: শেষ।\nধাপ ২ ভয়েস + ঠোঁট: Sajib পিছিয়ে দিয়েছে; পরে।\nএখন acting: gaze → head/nod → listener → body/gesture (ঠোঁট phoneme পরে)।\nধাপ ৩ হাঁটা, বসা-ওঠা, ঘোরা, জিনিস ধরা।\nধাপ ৪ চরিত্র, পোশাক, জায়গা, জিনিসের লাইব্রেরি।\nধাপ ৫ স্ক্রিপ্ট → শট প্ল্যান (json) → দৃশ্য → প্রিভিউ।\nপরে: ফাইনাল রেন্ডার, কন্ট্রোল প্যানেল।\n\nখোলা প্রশ্ন: ফ্ল্যাট ছবি থেকে হাত/মাথা আলাদা স্তর করার সেরা পদ্ধতি।",
- "report": "done: ধাপ ১ (v4 চরিত্র Sajib 'ভালো' বলেছে)। পিছানো: ভয়েসের কাজ (Sajib)। কোড cartoon-assets@dev-এ আছে। বাকি: acting (gaze থেকে)। not verified: gaze কোড commit হয়েছে কি না।"
+ "report": "done: engine/gaze.py (cartoon-assets@dev f87c980)। local test: দুই চরিত্রের ৫ mood-এ বাঁ/ডান চলে; 'নিচে' দিকে উপরের পাতায় হালকা দাগ। left: scene.py hook, scene still, ভিডিও। not verified: scene-এর ভেতরে; commit করা ফাইল আবার চালানো হয়নি; Sajib-এর পছন্দ। ভয়েস পিছানো।"
 }
