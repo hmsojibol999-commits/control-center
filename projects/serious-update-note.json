@@ -4,7 +4,7 @@
  "goal": "শুধু প্ল্যানিং নোট: ইঞ্জিনে উচ্চমানের 2D ভিডিও (জীবন্ত চরিত্র, আবেগ, স্বাভাবিক হাত-পা, ডিটেল জিনিস)। Sajib 'প্রজেক্ট চালু করো' না বলা পর্যন্ত কোনো কাজ নয়।",
  "status": "active",
  "created": "2026-12-29T01:30:47.875Z",
- "updated": "2026-12-29T14:15:07.676Z",
+ "updated": "2026-12-29T14:18:03.193Z",
  "tasks": [
   {
    "id": 1,
@@ -47,10 +47,9 @@
   "Gaze is opt-in (story \"gaze\": true or line \"gaze\"), so old stories render unchanged. Why: keeps the v3 pixel match.",
   "main-এ হাত না দিয়ে cartoon-assets-এ push-triggered gaze-stills.yml (run 52538717896)। কেন: run_command-এর claude-exec.yml main-এ লাগে, সেটার অনুমতি চাওয়া হয়েছে।"
  ],
- "next": "Sajib release exec-9a2e...0001 (cartoon-assets)-এর a_eyes.jpg ও b_scene.jpg দেখে মতামত দেবে; ঠিক হলে gaze ভিডিও, তারপর head/nod।",
+ "next": "gaze.py ঠিক করা (মণির কালো দাগ, অসমান সরণ), stills আবার, Sajib দেখবে; তারপর gaze ভিডিও, head/nod",
  "last_sha": "8e6199a4670e0ed7a3d4a68a47edad9d793e2789",
  "log": [
-  "12-29T10:13 auto: commit 99de903 to dev: feat: smooth forearm wave layer (config-driven) and elbow fix",
   "12-29T10:16 auto: commit f7921f5 to dev: fix: natural arms-down rest pose",
   "12-29T10:25 auto: commit 0292e81 to dev: test: female_001 runs on the unchanged renderer (config only)",
   "12-29T10:32 auto: commit 56aaa1d to dev: refactor: one merged renderer with head/body motion; remove patch scripts",
@@ -89,7 +88,8 @@
   "12-29T14:11 auto: commit 1152d4f to dev: ci: add claude-exec workflow so run_command works here (Sajib approved)",
   "12-29T14:11 auto: commit 42f6f17 to dev: ci: gaze stills check on dev push (no main change)",
   "12-29T14:13 auto: commit 5e05339 to dev: ci: print gaze check log",
-  "12-29T14:15 cartoon-assets@dev 5e05339: gaze-stills.yml runs on push; gaze-off diff 0; images not viewed by agent"
+  "12-29T14:15 cartoon-assets@dev 5e05339: gaze-stills.yml runs on push; gaze-off diff 0; images not viewed by agent",
+  "12-29T14:18 gaze fix: black notches + uneven iris shift; file cartoon-assets@dev engine/gaze.py; test on Sajib's a_eyes crop"
  ],
  "notes": [
   "সহজ ছোট বাংলা; কনফিউজড হলে উপমা দিয়ে।",
