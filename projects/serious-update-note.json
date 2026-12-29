@@ -4,7 +4,7 @@
  "goal": "শুধু প্ল্যানিং নোট: ইঞ্জিনে উচ্চমানের 2D ভিডিও (জীবন্ত চরিত্র, আবেগ, স্বাভাবিক হাত-পা, ডিটেল জিনিস)। Sajib 'প্রজেক্ট চালু করো' না বলা পর্যন্ত কোনো কাজ নয়।",
  "status": "active",
  "created": "2026-12-29T01:30:47.875Z",
- "updated": "2026-12-29T13:41:04.650Z",
+ "updated": "2026-12-29T13:44:48.576Z",
  "tasks": [
   {
    "id": 1,
@@ -43,12 +43,12 @@
   "Sajib 12-29 18:20 (GPT প্রস্তাব): voice system শুরু। voice.py আলাদা module, voices.json আলাদা; Kokoro বনাম Piper আসল আউটপুটে পরীক্ষা; gaze/body এই ধাপে নয়।",
   "Sajib 12-29 19:21: ইঞ্জিনে Chatterbox আছে (final voice)। তাই গলা তুলনায় Chatterbox যোগ।",
   "Sajib 12-29 19:25: গল্পের ভিডিওতে একাধিক চরিত্র, প্রত্যেকের আলাদা ভয়েস লাগবে; শুধু English।",
-  "Sajib 12-29: ভয়েস ইঞ্জিন বাছাই ও তুলনা সবার শেষে। এখন প্রিভিউ edge English; ভয়েস মডিউল আলাদা রাখো যাতে পরে বদলানো যায়। কেন: ভিডিওর নড়াচড়া/acting আগে।"
+  "Sajib 12-29: ভয়েস ইঞ্জিন বাছাই ও তুলনা সবার শেষে। এখন প্রিভিউ edge English; ভয়েস মডিউল আলাদা রাখো যাতে পরে বদলানো যায়। কেন: ভিডিওর নড়াচড়া/acting আগে।",
+  "Gaze is opt-in (story \"gaze\": true or line \"gaze\"), so old stories render unchanged. Why: keeps the v3 pixel match."
  ],
  "next": "Story শুরু: HANDOFF.md, engine/scene.py, render.py পড়া হয়েছে। scene.py-তে gaze/body এখনো reserved। Sajib-এর কাছে ৫টা ছবি চাওয়া হয়েছে; পেলে gaze যোগ করো (চোখের মণি), stills দেখে ঠিক করো, তারপর head/nod, listener, body।",
  "last_sha": "8e6199a4670e0ed7a3d4a68a47edad9d793e2789",
  "log": [
-  "12-29T03:13 auto: commit 89ad5de to dev: docs: serious update note - blink and smear frames, use of separate parts (plann",
   "12-29T03:16 auto: commit a2441dc to dev: docs: serious update note - hair stays fixed in pose swap, full task list (plann",
   "12-29T03:18 auto: commit a930cec to dev: docs: serious update note - arm-only pose swap, hair fixed (planning)",
   "12-29T03:32 auto: commit 8ef5a99 to dev: docs: serious update note - handoff for new session (planning)",
@@ -87,7 +87,8 @@
   "12-29T12:43 voice টেস্ট পাস (7127850145fa4c6881a4daa31d9483ba); পছন্দ বাকি",
   "12-29T13:22 auto: run_command bbd545b0: set -e",
   "12-29T13:22 Chatterbox নমুনা চলছে bbd545b086b64db6924d8f51a324bc8c",
-  "12-29T13:22 auto: commit 8e6199a to dev: docs: weak point - missed the established final voice engine\n\nCo-Authored-By: Cl"
+  "12-29T13:22 auto: commit 8e6199a to dev: docs: weak point - missed the established final voice engine\n\nCo-Authored-By: Cl",
+  "12-29T13:44 doing gaze: cartoon-assets@dev engine/gaze.py (new) + engine/scene.py; test on synthetic eyes; then stills with real pictures"
  ],
  "notes": [
   "সহজ ছোট বাংলা; কনফিউজড হলে উপমা দিয়ে।",
