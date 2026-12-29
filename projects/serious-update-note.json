@@ -4,7 +4,7 @@
  "goal": "শুধু প্ল্যানিং নোট: ইঞ্জিনে উচ্চমানের 2D ভিডিও (জীবন্ত চরিত্র, আবেগ, স্বাভাবিক হাত-পা, ডিটেল জিনিস)। Sajib 'প্রজেক্ট চালু করো' না বলা পর্যন্ত কোনো কাজ নয়।",
  "status": "planning",
  "created": "2026-12-29T01:30:47.875Z",
- "updated": "2026-12-29T03:09:32.611Z",
+ "updated": "2026-12-29T03:10:17.784Z",
  "tasks": [],
  "decisions": [],
  "next": "প্ল্যানিং। NOTE.md-র খাতা পড়ো। pose-wave-test-এ Sajib-এর মতামত নাও; ভালো হলে মাঝের পোজ, চোখের পলক, নতুন gesture।",
@@ -26,7 +26,8 @@
   "12-29T02:55 auto: commit c7ce642 to dev: docs: serious update note - movement method and first arm mesh test (planning)",
   "12-29T02:59 auto: commit 5c9d91b to dev: docs: serious update note - Sajib feedback log, good/bad A to Z (planning)",
   "12-29T03:03 auto: commit fee5b76 to dev: docs: serious update note - arm clip rejected, image-to-video option (planning)",
-  "12-29T03:09 auto: commit 78f400a to dev: docs: serious update note - pose-swap wave test (planning)"
+  "12-29T03:09 auto: commit 78f400a to dev: docs: serious update note - pose-swap wave test (planning)",
+  "12-29T03:10 auto: commit 8fdae7d to dev: docs: serious update note - pose-swap liked, wants more frames (planning)"
  ],
  "notes": [
   "12-29: এখন শুধু প্ল্যানিং ও নোট। প্রজেক্ট চালু হবে কেবল Sajib বললে। আরও আলোচনা বাকি।",
