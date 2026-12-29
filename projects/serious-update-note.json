@@ -4,7 +4,7 @@
  "goal": "শুধু প্ল্যানিং নোট: ইঞ্জিনে উচ্চমানের 2D ভিডিও (জীবন্ত চরিত্র, আবেগ, স্বাভাবিক হাত-পা, ডিটেল জিনিস)। Sajib 'প্রজেক্ট চালু করো' না বলা পর্যন্ত কোনো কাজ নয়।",
  "status": "active",
  "created": "2026-12-29T01:30:47.875Z",
- "updated": "2026-12-29T12:14:25.556Z",
+ "updated": "2026-12-29T12:14:52.155Z",
  "tasks": [
   {
    "id": 1,
@@ -80,7 +80,8 @@
   "12-29T11:01 auto: gh_commit 2ef71e8 to cartoon-assets@dev: feat: scene.py - two characters in one frame, offline English voices, lip sync (",
   "12-29T11:26 status check: scene.py verified by reading only",
   "12-29T11:55 auto: gh_commit c45694d to cartoon-assets@dev: feat: dialogue v3 acting (speaker gesture, listener nods, blinks, speaker-only m",
-  "12-29T12:05 auto: gh_commit 30ba03d to cartoon-assets@dev: docs: map uploaded image files\n\nCo-Authored-By: Claude Sonnet 5.6 <noreply@anthr"
+  "12-29T12:05 auto: gh_commit 30ba03d to cartoon-assets@dev: docs: map uploaded image files\n\nCo-Authored-By: Claude Sonnet 5.6 <noreply@anthr",
+  "12-29T12:14 auto: commit 40369da to dev: docs: add binary-image tool to WAITING\n\nCo-Authored-By: Claude Sonnet 5.6 <norep"
  ],
  "notes": [
   "সহজ ছোট বাংলা; কনফিউজড হলে উপমা দিয়ে।",
