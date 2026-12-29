@@ -4,7 +4,7 @@
  "goal": "শুধু প্ল্যানিং নোট: ইঞ্জিনে উচ্চমানের 2D ভিডিও (জীবন্ত চরিত্র, আবেগ, স্বাভাবিক হাত-পা, ডিটেল জিনিস)। Sajib 'প্রজেক্ট চালু করো' না বলা পর্যন্ত কোনো কাজ নয়।",
  "status": "planning",
  "created": "2026-12-29T01:30:47.875Z",
- "updated": "2026-12-29T02:32:16.215Z",
+ "updated": "2026-12-29T02:34:18.703Z",
  "tasks": [],
  "decisions": [],
  "next": "প্ল্যানিং। v4-এ Sajib-এর মতামত নাও; তেরছা ওড়নার ছবি পেলে কোডে আঁকা ওড়না বদলাও; তারপর কনুই/কবজি/হাঁটু ভাগ করে নড়াচড়া পরীক্ষা (সে হ্যাঁ বললে)।",
@@ -17,7 +17,8 @@
   "12-29T02:23 auto: commit aec574e to dev: docs: serious update note - Sajib's character rules, rebuilt v2 assembly script,",
   "12-29T02:24 auto: commit ca6705a to dev: docs: serious update note - v2 accepted as base, more detailed parts prompts (pl",
   "12-29T02:28 auto: commit 18403d9 to dev: docs: serious update note - v3 assembly with face/extras sheets and 3 expression",
-  "12-29T02:32 auto: commit fdb6cf9 to dev: docs: serious update note - v4 proportions matched to reference (planning)\n\nCo-A"
+  "12-29T02:32 auto: commit fdb6cf9 to dev: docs: serious update note - v4 proportions matched to reference (planning)\n\nCo-A",
+  "12-29T02:34 auto: commit 47c27d7 to dev: docs: serious update note - joint, hair and mouth part prompts for movement (pla"
  ],
  "notes": [
   "12-29: এখন শুধু প্ল্যানিং ও নোট। প্রজেক্ট চালু হবে কেবল Sajib বললে। আরও আলোচনা বাকি।",
