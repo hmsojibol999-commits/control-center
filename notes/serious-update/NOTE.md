@@ -32,10 +32,23 @@ Fix this parts sheet, keep the same character, style and transparent background.
 এজেন্ট ছবি রিপোতে তুলতে পারেনি। Sajib GitHub-এ notes/serious-update/refs/ ফোল্ডারে 1000173497.png, 1000173498.jpg, 1000173499.png আপলোড করবে। নতুন সেশনে ফোল্ডার খালি হলে তার কাছে চাও।
 (বাতিল: ছবি রিপোতে লাগবে না; Sajib নতুন সেশনে আপলোড করবে।)
 
+## Sajib-এর স্থায়ী নিয়ম (12-29, প্রতি এজেন্ট মানবে)
+- প্রতি ধাপের পর নোট আপডেট: কী করা হলো, কতটুকু, কী বাকি। কোড dev ব্রাঞ্চে রাখো যাতে পরের এজেন্ট সব পায়।
+- Sajib 'ক্যারেক্টার রেডি' না বলা পর্যন্ত ক্যারেক্টার রেডি ধরবে না।
+- প্রতিটি অংশ আলাদা, যাতে সহজে ও মসৃণভাবে নড়ানো যায়।
+- আগে দেওয়া অংশ আবার চাইবে না; শুধু বাকি অংশের প্রম্পট।
+
+## অবস্থা (12-29 সকাল)
+- দুই পার্টস শিট (1000173499, 1000173500) পাওয়া গেছে।
+- v2 কোড আবার বানিয়ে সেভ: assemble-girl-v2.py (স্থির ছবি; নড়াচড়া পরীক্ষা হয়নি)। Sajib-এর মতামত বাকি।
+- নড়াচড়ার জন্য বাকি যাচাই: কবজি, হাঁটু, গোড়ালি কোডে কেটে জোড় ঠিক থাকে কি না; না থাকলে তবেই নতুন অংশ চাও।
+
 ## সেশন শেষ (12-29, লিমিট 94%)
 - assembled-v2 দেখেছে: আরও উন্নতি ও ডিটেল চাই, এখনো যথেষ্ট ডিটেল নয়। নম্বর দেয়নি। v2 মাপ project session notes-এ।
 - সব এক্সট্রা লাইব্রেরিতে: কানের দুল, হাসি/স্মাইল, গাল লাল, ইত্যাদি।
 - GPT ছবি সীমিত: পরের প্রম্পটে এক ছবিতেই বাকি সব অংশ; আগে বানানো অংশ আবার নয়।
 
-### পরের প্রম্পট (রেফারেন্স + পার্টস শিট সহ)
-One sheet, transparent background, same girl, same style and scale. Only NEW parts, each separate with clear space, no text: ears; several earrings; nose (front); lips in 3 colors; mouths with teeth, sad, angry, pout, talking shapes; cheek blush; eye whites with eyelids, half-closed, wink; eyebrows neutral, sad, angry, raised; tears; sweat drop; upper arms without cuff; bare arms; hands holding a book, waving, thumbs up, clapping; hair clip, bangles, necklace, bag; dupatta in two drapes.
+### বর্তমান প্রম্পট, ২ ছবি (রেফারেন্স + দুই পার্টস শিট সহ; ছবি বাকি)
+1) One sheet, transparent background, same girl, same style and scale as the attached sheets. Do not redraw any existing part. Each item separate with clear space, no text: nose (front); eye whites with eyelids; half-closed eyes; wink; sad and angry eyebrows; sad, angry, pout and closed-lips mouths; lips in 3 colors; cheek blush; tears; sweat drop.
+
+2) One sheet, transparent background, same girl, same style and scale as the attached sheets. Do not redraw any existing part. Each item separate with clear space, no text: hands holding a book, waving, thumbs up, clapping; several earrings; hair clip; bangles; necklace; bag; separate dupatta drape for neck and shoulders.
