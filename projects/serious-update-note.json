@@ -4,7 +4,7 @@
  "goal": "শুধু প্ল্যানিং নোট: ইঞ্জিনে উচ্চমানের 2D ভিডিও (জীবন্ত চরিত্র, আবেগ, স্বাভাবিক হাত-পা, ডিটেল জিনিস)। Sajib 'প্রজেক্ট চালু করো' না বলা পর্যন্ত কোনো কাজ নয়।",
  "status": "active",
  "created": "2026-12-29T01:30:47.875Z",
- "updated": "2026-12-29T14:18:03.193Z",
+ "updated": "2026-12-29T14:19:15.319Z",
  "tasks": [
   {
    "id": 1,
@@ -47,7 +47,7 @@
   "Gaze is opt-in (story \"gaze\": true or line \"gaze\"), so old stories render unchanged. Why: keeps the v3 pixel match.",
   "main-এ হাত না দিয়ে cartoon-assets-এ push-triggered gaze-stills.yml (run 52538717896)। কেন: run_command-এর claude-exec.yml main-এ লাগে, সেটার অনুমতি চাওয়া হয়েছে।"
  ],
- "next": "gaze.py ঠিক করা (মণির কালো দাগ, অসমান সরণ), stills আবার, Sajib দেখবে; তারপর gaze ভিডিও, head/nod",
+ "next": "Sajib sheet ছবি দিলে: cell coords-এ eye_shapes মাপা → config + gaze.py (opening-এ sclera রং ভরা, iris sprite বসানো, fill=dark p40, dx থেকে abs(g)*(iris_cx-opening_mid) বাদ) → test",
  "last_sha": "8e6199a4670e0ed7a3d4a68a47edad9d793e2789",
  "log": [
   "12-29T10:16 auto: commit f7921f5 to dev: fix: natural arms-down rest pose",
@@ -96,11 +96,12 @@
   "REFERENCE.md পড়ো; রেফারেন্স ভিডিও আবার চাইবে না। পুরোনো মেয়ের ছবি/কোড নয়।",
   "প্রতিটা কাজের আগে-পরে checkpoint।",
   "Sajib GPT-র মতামত পেস্ট করে; যাচাই করে নিজের মত বলো।",
-  "ভয়েসের কাজ Sajib পিছিয়ে দিয়েছে: সে না বলা পর্যন্ত ভয়েস নয়। পরে: শুধু English, চরিত্রভেদে আলাদা গলা, প্রিভিউ edge, voice module আলাদা।",
+  "ভয়েসের কাজ Sajib পিছিয়ে দিয়েছে: সে না বলা পর্যন্ত ভয়েস নয়। পরে: শুধু English, চরিত্রভেদে আলাদা গলা, প্রিভিউ edge।",
   "Acting ও story JSON একসঙ্গে design; হাঁটা/বসা পরে।",
-  "ছবি private cartoon-assets@dev-এ (নামের ম্যাপ HANDOFF.md)। আনা না গেলে চাও: নারী 1000173592/593, পুরুষ 1000173543/548, গ্রাম 1000173550.webp।",
-  "run_command cartoon-assets-এ চলে না (claude-exec.yml নেই); workflow কপির প্রস্তাবে Sajib-এর হ্যাঁ বাকি।"
+  "ছবি private cartoon-assets@dev-এ। আনা না গেলে চাও: নারী 1000173592/593, পুরুষ 1000173543/548, গ্রাম 1000173550.webp।",
+  "gaze: auto iris detection দাগ রাখে; config-এ মাপা চোখের আকার ভালো (crop test)।",
+  "মেয়ের বন্ধ চোখের নিচে মণি দেখা যায় (gaze ছাড়াও); পরে দেখতে হবে।"
  ],
  "plan": "লক্ষ্য: REFERENCE.md স্টাইলের 2D কাট-আউট ভিডিও; নিজের চরিত্র; গ্রাম, শহর। Sajib স্ক্রিপ্ট দেয়, Claude MCP দিয়ে চালায়, ছবি Sajib GPT-তে বানায়। কাজ চলছে (শুধু প্ল্যানিং অবস্থা আর নয়)।\nনিয়ম: এক রেন্ডারার; নতুন চরিত্র = ছবি + কনফিগ। প্রতি ধাপ: কাজ → টেস্ট → Sajib-এর পছন্দ → done। 16:9 ও 9:16 দুটোই; দৈর্ঘ্য স্ক্রিপ্ট অনুযায়ী।\n\nধাপ ১ চরিত্র প্রমাণ: শেষ।\nধাপ ২ ভয়েস + ঠোঁট: Sajib পিছিয়ে দিয়েছে; পরে।\nএখন acting: gaze → head/nod → listener → body/gesture (ঠোঁট phoneme পরে)।\nধাপ ৩ হাঁটা, বসা-ওঠা, ঘোরা, জিনিস ধরা।\nধাপ ৪ চরিত্র, পোশাক, জায়গা, জিনিসের লাইব্রেরি।\nধাপ ৫ স্ক্রিপ্ট → শট প্ল্যান (json) → দৃশ্য → প্রিভিউ।\nপরে: ফাইনাল রেন্ডার, কন্ট্রোল প্যানেল।\n\nখোলা প্রশ্ন: ফ্ল্যাট ছবি থেকে হাত/মাথা আলাদা স্তর করার সেরা পদ্ধতি।",
- "report": "done: gaze hook (d695830); gaze off আগের scene.py-র সাথে পিক্সেল diff 0 (প্রতি ১০ম frame, run 52538717896); gaze-on still ও চোখের crop release-এ। not verified: ছবিগুলো agent দেখেনি; ভিডিও; Sajib-এর পছন্দ। claude-exec.yml dev-এ আছে, main-এ না থাকায় run_command চলে না।"
+ "report": "done: gaze hook (d695830); Sajib-এর দেওয়া a_eyes ছবি দেখা: কালো দাগ, সমান কাটা, টেরা ভাব। sandbox-এ নতুন পদ্ধতি (প্রতি চোখের opening polygon + iris ellipse) ছবির crop-এ পরিষ্কার ফল। not done: repo-তে কোড বদল নেই। left: আসল sheet থেকে cell coords মাপা, gaze.py বদল, stills, ভিডিও, head/nod।"
 }
