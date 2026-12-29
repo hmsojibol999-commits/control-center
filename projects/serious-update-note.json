@@ -4,7 +4,7 @@
  "goal": "শুধু প্ল্যানিং নোট: ইঞ্জিনে উচ্চমানের 2D ভিডিও (জীবন্ত চরিত্র, আবেগ, স্বাভাবিক হাত-পা, ডিটেল জিনিস)। Sajib 'প্রজেক্ট চালু করো' না বলা পর্যন্ত কোনো কাজ নয়।",
  "status": "active",
  "created": "2026-12-29T01:30:47.875Z",
- "updated": "2026-12-29T13:39:58.198Z",
+ "updated": "2026-12-29T13:41:04.650Z",
  "tasks": [
   {
    "id": 1,
@@ -45,7 +45,7 @@
   "Sajib 12-29 19:25: গল্পের ভিডিওতে একাধিক চরিত্র, প্রত্যেকের আলাদা ভয়েস লাগবে; শুধু English।",
   "Sajib 12-29: ভয়েস ইঞ্জিন বাছাই ও তুলনা সবার শেষে। এখন প্রিভিউ edge English; ভয়েস মডিউল আলাদা রাখো যাতে পরে বদলানো যায়। কেন: ভিডিওর নড়াচড়া/acting আগে।"
  ],
- "next": "ভয়েস পরে। এখন story.json + acting (ক্রম: gaze, head/nod, listener, body/gesture), প্রিভিউ edge English। বর্তমান কোড cartoon-assets@dev HANDOFF.md থেকে শুরু। bbd545b0 আবার চালানোর দরকার নেই।",
+ "next": "Story শুরু: HANDOFF.md, engine/scene.py, render.py পড়া হয়েছে। scene.py-তে gaze/body এখনো reserved। Sajib-এর কাছে ৫টা ছবি চাওয়া হয়েছে; পেলে gaze যোগ করো (চোখের মণি), stills দেখে ঠিক করো, তারপর head/nod, listener, body।",
  "last_sha": "8e6199a4670e0ed7a3d4a68a47edad9d793e2789",
  "log": [
   "12-29T03:13 auto: commit 89ad5de to dev: docs: serious update note - blink and smear frames, use of separate parts (plann",
