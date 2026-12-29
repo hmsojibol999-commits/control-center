@@ -4,7 +4,7 @@
  "goal": "শুধু প্ল্যানিং নোট: ইঞ্জিনে উচ্চমানের 2D ভিডিও (জীবন্ত চরিত্র, আবেগ, স্বাভাবিক হাত-পা, ডিটেল জিনিস)। Sajib 'প্রজেক্ট চালু করো' না বলা পর্যন্ত কোনো কাজ নয়।",
  "status": "active",
  "created": "2026-12-29T01:30:47.875Z",
- "updated": "2026-12-29T07:12:13.955Z",
+ "updated": "2026-12-29T07:20:14.939Z",
  "tasks": [
   {
    "id": 1,
@@ -68,7 +68,8 @@
   "12-29T04:48 auto: commit 469b210 to dev: feat(serious-update): more acting (fear, shy, think, cry, yes/no, eye look)",
   "12-29T05:18 auto: commit ad9285e to dev: docs(serious-update): reference video analysis and automation estimate",
   "12-29T06:41 auto: commit 3d83b47 to dev: chore(serious-update): remove old girl test code and notes on Sajib's request; k",
-  "12-29T07:12 auto: commit 96e22f0 to dev: docs: sheet layout and GPT prompts"
+  "12-29T07:12 auto: commit 96e22f0 to dev: docs: sheet layout and GPT prompts",
+  "12-29T07:20 auto: commit 929214c to dev: feat: generic cut-out renderer and male_001 config (step 1 test)"
  ],
  "notes": [
   "সহজ ছোট বাংলা; কনফিউজড হলে উপমা দিয়ে।",
