@@ -4,7 +4,7 @@
  "goal": "শুধু প্ল্যানিং নোট: ইঞ্জিনে উচ্চমানের 2D ভিডিও (জীবন্ত চরিত্র, আবেগ, স্বাভাবিক হাত-পা, ডিটেল জিনিস)। Sajib 'প্রজেক্ট চালু করো' না বলা পর্যন্ত কোনো কাজ নয়।",
  "status": "active",
  "created": "2026-12-29T01:30:47.875Z",
- "updated": "2026-12-29T14:19:15.319Z",
+ "updated": "2026-12-29T14:23:52.850Z",
  "tasks": [
   {
    "id": 1,
@@ -50,7 +50,6 @@
  "next": "Sajib sheet ছবি দিলে: cell coords-এ eye_shapes মাপা → config + gaze.py (opening-এ sclera রং ভরা, iris sprite বসানো, fill=dark p40, dx থেকে abs(g)*(iris_cx-opening_mid) বাদ) → test",
  "last_sha": "8e6199a4670e0ed7a3d4a68a47edad9d793e2789",
  "log": [
-  "12-29T10:16 auto: commit f7921f5 to dev: fix: natural arms-down rest pose",
   "12-29T10:25 auto: commit 0292e81 to dev: test: female_001 runs on the unchanged renderer (config only)",
   "12-29T10:32 auto: commit 56aaa1d to dev: refactor: one merged renderer with head/body motion; remove patch scripts",
   "12-29T10:46 auto: gh_commit ca7734a to cartoon-assets@dev: feat: renderer v4 - shoulder/elbow/wrist arm rig, spring motion, layered eyes an",
@@ -89,7 +88,8 @@
   "12-29T14:11 auto: commit 42f6f17 to dev: ci: gaze stills check on dev push (no main change)",
   "12-29T14:13 auto: commit 5e05339 to dev: ci: print gaze check log",
   "12-29T14:15 cartoon-assets@dev 5e05339: gaze-stills.yml runs on push; gaze-off diff 0; images not viewed by agent",
-  "12-29T14:18 gaze fix: black notches + uneven iris shift; file cartoon-assets@dev engine/gaze.py; test on Sajib's a_eyes crop"
+  "12-29T14:18 gaze fix: black notches + uneven iris shift; file cartoon-assets@dev engine/gaze.py; test on Sajib's a_eyes crop",
+  "12-29T14:23 gaze fix start: measure eyes from sheets (attached 1000173592/593/543/548), edit cartoon-assets@dev engine/gaze.py + character.json"
  ],
  "notes": [
   "সহজ ছোট বাংলা; কনফিউজড হলে উপমা দিয়ে।",
