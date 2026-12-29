@@ -4,7 +4,7 @@
  "goal": "শুধু প্ল্যানিং নোট: ইঞ্জিনে উচ্চমানের 2D ভিডিও (জীবন্ত চরিত্র, আবেগ, স্বাভাবিক হাত-পা, ডিটেল জিনিস)। Sajib 'প্রজেক্ট চালু করো' না বলা পর্যন্ত কোনো কাজ নয়।",
  "status": "active",
  "created": "2026-12-29T01:30:47.875Z",
- "updated": "2026-12-29T14:11:26.101Z",
+ "updated": "2026-12-29T14:11:56.971Z",
  "tasks": [
   {
    "id": 1,
@@ -49,7 +49,6 @@
  "next": "cartoon-assets@dev-এ stories/*.json-এ \"gaze\":true দিয়ে scene.py stills; gaze off হলে আগের সাথে পিক্সেল মিল। চালাতে claude-exec.yml দরকার (Sajib-এর হ্যাঁ) বা সে ছবি দেবে।",
  "last_sha": "8e6199a4670e0ed7a3d4a68a47edad9d793e2789",
  "log": [
-  "12-29T06:41 auto: commit 3d83b47 to dev: chore(serious-update): remove old girl test code and notes on Sajib's request; k",
   "12-29T07:12 auto: commit 96e22f0 to dev: docs: sheet layout and GPT prompts",
   "12-29T07:20 auto: commit 929214c to dev: feat: generic cut-out renderer and male_001 config (step 1 test)",
   "12-29T10:13 auto: commit 99de903 to dev: feat: smooth forearm wave layer (config-driven) and elbow fix",
@@ -88,7 +87,8 @@
   "12-29T14:08 auto: gh_commit f87c980 to cartoon-assets@dev: engine: add gaze.py (opt-in iris shift + gaze track); not yet hooked into scene.",
   "12-29T14:10 auto: commit d695830 to dev: feat: hook gaze into scene.py (opt-in; not yet run)",
   "12-29T14:10 cartoon-assets@dev d695830: gaze hooked into engine/scene.py; not run",
-  "12-29T14:11 auto: commit 1152d4f to dev: ci: add claude-exec workflow so run_command works here (Sajib approved)"
+  "12-29T14:11 auto: commit 1152d4f to dev: ci: add claude-exec workflow so run_command works here (Sajib approved)",
+  "12-29T14:11 auto: commit 42f6f17 to dev: ci: gaze stills check on dev push (no main change)"
  ],
  "notes": [
   "সহজ ছোট বাংলা; কনফিউজড হলে উপমা দিয়ে।",
