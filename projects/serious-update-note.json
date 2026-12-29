@@ -4,7 +4,7 @@
  "goal": "শুধু প্ল্যানিং নোট: ইঞ্জিনে উচ্চমানের 2D ভিডিও (জীবন্ত চরিত্র, আবেগ, স্বাভাবিক হাত-পা, ডিটেল জিনিস)। Sajib 'প্রজেক্ট চালু করো' না বলা পর্যন্ত কোনো কাজ নয়।",
  "status": "active",
  "created": "2026-12-29T01:30:47.875Z",
- "updated": "2026-12-29T12:28:28.275Z",
+ "updated": "2026-12-29T12:30:02.621Z",
  "tasks": [
   {
    "id": 1,
@@ -45,7 +45,6 @@
  "next": "Voice: লগ b104ee2433944c4faa3ed202346c8b07 থেকে Kokoro/Piper নমুনা Sajib-কে দেওয়া, voice.py+voices.json cartoon-assets@dev-এ commit, তার পছন্দ নেওয়া।",
  "last_sha": "40369da48e08b1ef13babba71b9ea3ef9581167a",
  "log": [
-  "12-29T02:23 auto: commit aec574e to dev: docs: serious update note - Sajib's character rules, rebuilt v2 assembly script,",
   "12-29T02:24 auto: commit ca6705a to dev: docs: serious update note - v2 accepted as base, more detailed parts prompts (pl",
   "12-29T02:28 auto: commit 18403d9 to dev: docs: serious update note - v3 assembly with face/extras sheets and 3 expression",
   "12-29T02:32 auto: commit fdb6cf9 to dev: docs: serious update note - v4 proportions matched to reference (planning)\n\nCo-A",
@@ -84,7 +83,8 @@
   "12-29T12:20 auto: run_command 463c8dde: set -e",
   "12-29T12:22 auto: run_command fd87aa05: set -e",
   "12-29T12:24 auto: run_command b104ee24: set -e",
-  "12-29T12:28 নতুন সেশন: Kokoro vs Piper টেস্ট হয়ে গেছে (run b104ee24), আবার চালিও না আগে লগ দেখো"
+  "12-29T12:28 নতুন সেশন: Kokoro vs Piper টেস্ট হয়ে গেছে (run b104ee24), আবার চালিও না আগে লগ দেখো",
+  "12-29T12:30 auto: run_command 0876be8c: set -e"
  ],
  "notes": [
   "সহজ ছোট বাংলা; কনফিউজড হলে উপমা দিয়ে।",
