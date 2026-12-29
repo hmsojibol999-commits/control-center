@@ -4,7 +4,7 @@
  "goal": "শুধু প্ল্যানিং নোট: ইঞ্জিনে উচ্চমানের 2D ভিডিও (জীবন্ত চরিত্র, আবেগ, স্বাভাবিক হাত-পা, ডিটেল জিনিস)। Sajib 'প্রজেক্ট চালু করো' না বলা পর্যন্ত কোনো কাজ নয়।",
  "status": "active",
  "created": "2026-12-29T01:30:47.875Z",
- "updated": "2026-12-29T12:22:16.184Z",
+ "updated": "2026-12-29T12:24:07.493Z",
  "tasks": [
   {
    "id": 1,
@@ -45,7 +45,6 @@
  "next": "নতুন লেখার ভয়েসের পথ ঠিক করা (এই মেশিনে TTS নেই; edge/GitHub রেন্ডার পরীক্ষা), তারপর gaze। HANDOFF.md পড়ো।",
  "last_sha": "40369da48e08b1ef13babba71b9ea3ef9581167a",
  "log": [
-  "12-29T02:13 auto: commit 50bce37 to dev: docs: static assembly test of girl parts (planning)",
   "12-29T02:16 auto: commit 4aeee58 to dev: docs: serious update note - end of session handoff",
   "12-29T02:23 auto: commit aec574e to dev: docs: serious update note - Sajib's character rules, rebuilt v2 assembly script,",
   "12-29T02:24 auto: commit ca6705a to dev: docs: serious update note - v2 accepted as base, more detailed parts prompts (pl",
@@ -84,7 +83,8 @@
   "12-29T12:16 auto: gh_commit 2d0cd58 to cartoon-assets@dev: feat: story-driven scene (stories/*.json sets cast, lines, gesture, listener, ca",
   "12-29T12:17 auto: gh_commit cfcbbce to cartoon-assets@dev: docs: handoff for story-driven scene\n\nCo-Authored-By: Claude Sonnet 5.6 <noreply",
   "12-29T12:20 auto: run_command 463c8dde: set -e",
-  "12-29T12:22 auto: run_command fd87aa05: set -e"
+  "12-29T12:22 auto: run_command fd87aa05: set -e",
+  "12-29T12:24 auto: run_command b104ee24: set -e"
  ],
  "notes": [
   "সহজ ছোট বাংলা; কনফিউজড হলে উপমা দিয়ে।",
