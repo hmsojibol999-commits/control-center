@@ -77,6 +77,11 @@ Sajib-এর সিদ্ধান্ত: আগে শরীর (আসল ছ�
 - Sajib: v6 বেশি লম্বা, মুখ/চোখ আসলের মতো নয়। body-girl-v7.py: পা ছোট, চোখ ছোট ও গাঢ়, মুখের অংশ রেফারেন্সের মাপে, সামনের চুল এক টুকরা (1000173500)। পাস বাকি।
 - মুখ হুবহু মেলাতে রেফারেন্স মুখের বড় সামনের শিট লাগতে পারে।
 
+## প্রস্তাব (12-29 08:47, Sajib-এর সম্মতি বাকি): এক মাস্টার ছবি থেকে কাটা
+আলাদা জেনারেশনের পার্টস স্টাইলে মেলে না। তাই: মেয়ের সামনের বড় এক ছবি নাও, কোডে সেটাই কেটে লেয়ার করো।
+1) Redraw only the female front view from the attached reference, very large, full body, exactly the same face, hair, proportions, outfit and style. Arms slightly away from the body. Plain transparent background, no text.
+2) Same image, same size and position, but remove only the dupatta. Change nothing else.
+
 ## সেশন শেষ (12-29, লিমিট 94%)
 - assembled-v2 দেখেছে: আরও উন্নতি ও ডিটেল চাই, এখনো যথেষ্ট ডিটেল নয়। নম্বর দেয়নি। v2 মাপ project session notes-এ।
 - সব এক্সট্রা লাইব্রেরিতে: কানের দুল, হাসি/স্মাইল, গাল লাল, ইত্যাদি।
