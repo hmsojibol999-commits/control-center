@@ -4,7 +4,7 @@
  "goal": "শুধু প্ল্যানিং নোট: ইঞ্জিনে উচ্চমানের 2D ভিডিও (জীবন্ত চরিত্র, আবেগ, স্বাভাবিক হাত-পা, ডিটেল জিনিস)। Sajib 'প্রজেক্ট চালু করো' না বলা পর্যন্ত কোনো কাজ নয়।",
  "status": "active",
  "created": "2026-12-29T01:30:47.875Z",
- "updated": "2026-12-29T12:39:03.998Z",
+ "updated": "2026-12-29T12:40:41.712Z",
  "tasks": [
   {
    "id": 1,
@@ -45,7 +45,6 @@
  "next": "run_command 0876be8c29a04ea3ab29d74fdd76e038-এর ফল পড়ো (শব্দ যাচাই, voice.py sha256 2b3a05ed…)। তারপর Sajib-এর গলা-পছন্দ (Kokoro/Piper) voices.json-এ বসাও।",
  "last_sha": "40369da48e08b1ef13babba71b9ea3ef9581167a",
  "log": [
-  "12-29T02:44 auto: commit 24592fc to dev: docs: serious update note - body-first decision, v6 base body still, progress su",
   "12-29T02:46 auto: commit 56a2050 to dev: docs: serious update note - v7 shorter legs and face matched to reference (plann",
   "12-29T02:47 auto: commit fe75d38 to dev: docs: serious update note - master image approach proposed (planning)\n\nCo-Author",
   "12-29T02:55 auto: commit c7ce642 to dev: docs: serious update note - movement method and first arm mesh test (planning)",
@@ -84,7 +83,8 @@
   "12-29T12:31 auto: gh_commit fb5ece8 to cartoon-assets@dev: feat: voice step (story + voices.json -> wav, clips, word timings; kokoro or pip",
   "12-29T12:32 auto: gh_commit bc52ea9 to cartoon-assets@dev: docs: handoff for voice step\n\nCo-Authored-By: Claude Sonnet 5.6 <noreply@anthrop",
   "12-29T12:38 auto: run_command 899d359a: set -e",
-  "12-29T12:39 auto: run_command 296f98cd: set -e"
+  "12-29T12:39 auto: run_command 296f98cd: set -e",
+  "12-29T12:40 auto: commit 0abea90 to tmp-voice-test: test: temporary voice step check (branch is deleted afterwards)\n\nCo-Authored-By:"
  ],
  "notes": [
   "সহজ ছোট বাংলা; কনফিউজড হলে উপমা দিয়ে।",
