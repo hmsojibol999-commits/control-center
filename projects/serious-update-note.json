@@ -4,7 +4,7 @@
  "goal": "শুধু প্ল্যানিং নোট: ইঞ্জিনে উচ্চমানের 2D ভিডিও (জীবন্ত চরিত্র, আবেগ, স্বাভাবিক হাত-পা, ডিটেল জিনিস)। Sajib 'প্রজেক্ট চালু করো' না বলা পর্যন্ত কোনো কাজ নয়।",
  "status": "planning",
  "created": "2026-12-29T01:30:47.875Z",
- "updated": "2026-12-29T02:46:28.439Z",
+ "updated": "2026-12-29T02:47:43.293Z",
  "tasks": [],
  "decisions": [],
  "next": "প্ল্যানিং। NOTE.md পড়ো। body-girl-v7.py (পা ছোট, মুখ ঠিক করা) Sajib-এর পাসের অপেক্ষায়; পাস হলে জোড়/নড়াচড়া, তারপর পোশাক।",
@@ -21,7 +21,8 @@
   "12-29T02:34 auto: commit 47c27d7 to dev: docs: serious update note - joint, hair and mouth part prompts for movement (pla",
   "12-29T02:39 auto: commit 9799306 to dev: docs: serious update note - v5 paper-doll rig and first movement test (planning)",
   "12-29T02:44 auto: commit 24592fc to dev: docs: serious update note - body-first decision, v6 base body still, progress su",
-  "12-29T02:46 auto: commit 56a2050 to dev: docs: serious update note - v7 shorter legs and face matched to reference (plann"
+  "12-29T02:46 auto: commit 56a2050 to dev: docs: serious update note - v7 shorter legs and face matched to reference (plann",
+  "12-29T02:47 auto: commit fe75d38 to dev: docs: serious update note - master image approach proposed (planning)\n\nCo-Author"
  ],
  "notes": [
   "12-29: এখন শুধু প্ল্যানিং ও নোট। প্রজেক্ট চালু হবে কেবল Sajib বললে। আরও আলোচনা বাকি।",
