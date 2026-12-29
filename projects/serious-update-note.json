@@ -4,7 +4,7 @@
  "goal": "শুধু প্ল্যানিং নোট: ইঞ্জিনে উচ্চমানের 2D ভিডিও (জীবন্ত চরিত্র, আবেগ, স্বাভাবিক হাত-পা, ডিটেল জিনিস)। Sajib 'প্রজেক্ট চালু করো' না বলা পর্যন্ত কোনো কাজ নয়।",
  "status": "active",
  "created": "2026-12-29T01:30:47.875Z",
- "updated": "2026-12-29T12:17:01.603Z",
+ "updated": "2026-12-29T12:20:41.761Z",
  "tasks": [
   {
    "id": 1,
@@ -39,7 +39,8 @@
   "Sajib 12-29: পুরোনো মেয়ের কোড ও নোট মোছা (commit 3d83b47), নতুন করে শুরু। REFERENCE.md আছে।",
   "Sajib 12-29: 16:9 ও 9:16 দুটোই; দৈর্ঘ্য স্ক্রিপ্ট অনুযায়ী; ছবি রাখার জায়গা Claude ঠিক করবে; Sajib-এর খাটুনি সবচেয়ে কম। ছবি private রিপোতে (control-center public)।",
   "12-29: Sajib v4 দেখে \"সব স্বাভাবিক, ভালো\" বলেছে; ধাপ ১ done।",
-  "Sajib 12-29 18:14: story.json + acting কাজ শুরু। ছবি আনার MCP tool (gh_read_binary) waiting-এ; আপাতত সে প্রতি সেশনে ছবি হাতে দেবে।"
+  "Sajib 12-29 18:14: story.json + acting কাজ শুরু। ছবি আনার MCP tool (gh_read_binary) waiting-এ; আপাতত সে প্রতি সেশনে ছবি হাতে দেবে।",
+  "Sajib 12-29 18:20 (GPT প্রস্তাব): voice system শুরু। voice.py আলাদা module, voices.json আলাদা; Kokoro বনাম Piper আসল আউটপুটে পরীক্ষা; gaze/body এই ধাপে নয়।"
  ],
  "next": "নতুন লেখার ভয়েসের পথ ঠিক করা (এই মেশিনে TTS নেই; edge/GitHub রেন্ডার পরীক্ষা), তারপর gaze। HANDOFF.md পড়ো।",
  "last_sha": "40369da48e08b1ef13babba71b9ea3ef9581167a",
