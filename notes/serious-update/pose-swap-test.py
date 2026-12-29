@@ -31,7 +31,28 @@ def keep_hair(out,k):
     same=cv2.GaussianBlur(same,(3,3),.7)[...,None]
     return (out*(1-same)+F[0]*same).astype(np.uint8)
 B=keep_hair(B,1);O=keep_hair(O,2);G=keep_hair(G,3)
-ink=(O.min(2)<238).astype(np.uint8);ink[:120]=0;ink[232:]=0;ink[:,:5]=0;ink[:,97:]=0
+# clip 4: swap only arm pixels, all other hair stays from pose 1 (replaces blend/keep_hair above)
+def limb(f):
+    v=cv2.cvtColor(f,cv2.COLOR_BGR2HSV);h,sat,val=[v[...,i].astype(int) for i in range(3)]
+    m=(((f[...,2]>190)&(h<=22)&(sat>35)&(val>170))|(((h>=150)|(h<=5))&(sat>60)&(val>150))).astype(np.uint8)
+    m[:125]=0;m[600:]=0;m[:,175:]=0
+    m=cv2.morphologyEx(m,cv2.MORPH_OPEN,np.ones((3,3),np.uint8))
+    n,l,st,_=cv2.connectedComponentsWithStats(m)
+    m=np.isin(l,[i for i in range(1,n) if st[i,4]>250]).astype(np.uint8)
+    box=((f.min(2)<247)&(val>115)).astype(np.uint8);box[:120]=0;box[236:]=0;box[:,:5]=0;box[:,100:]=0
+    n,l,st,_=cv2.connectedComponentsWithStats(box)
+    for i in range(1,n):
+        if st[i,4]>600: m|=(l==i).astype(np.uint8)
+    c,_=cv2.findContours(m,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE)
+    cv2.drawContours(m,c,-1,1,-1)
+    return cv2.morphologyEx(m,cv2.MORPH_CLOSE,np.ones((9,9),np.uint8))
+def only_arm(k):
+    m=cv2.dilate(limb(F[0])|limb(F[k]),np.ones((9,9),np.uint8)).astype(np.float32)
+    m=cv2.GaussianBlur(m,(5,5),1.2)[...,None]
+    return (F[0]*(1-m)+F[k]*m).astype(np.uint8)
+B,G,O=only_arm(1),only_arm(3),only_arm(2)
+O[138:160,180:222]=F[2][138:160,180:222]
+ink=cv2.dilate((limb(O)>0).astype(np.uint8),np.ones((3,3),np.uint8));ink[:120]=0;ink[232:]=0;ink[:,:5]=0;ink[:,97:]=0
 n,l,st,_=cv2.connectedComponentsWithStats(ink)
 HM=cv2.dilate((l==1+np.argmax(st[1:,4])).astype(np.uint8),np.ones((3,3),np.uint8)).astype(np.float32)
 def wave(a):
@@ -70,13 +91,12 @@ def smear(a,b):
     k=np.zeros((21,21),np.float32);k[:,10]=1/21
     x=cv2.filter2D(cv2.addWeighted(a,.35,b,.65,0),-1,k)
     return (b*(1-m)+x*m).astype(np.uint8)
-seq=[seq[0]]+[smear(p,q) if (np.abs(p.astype(int)-q.astype(int)).sum(2)>30).sum()>6000 else q for p,q in zip(seq,seq[1:])]
 for start in (8,len(seq)-48,len(seq)-13):
     for j,h in enumerate((True,False,False,False,True)): seq[start+j]=blink(seq[start+j],h)
 def out(f,i):
     s=1+0.0025*np.sin(2*np.pi*i/75)
     f=cv2.warpAffine(f,np.float32([[1,0,0],[0,s,995*(1-s)]]),(W,H),flags=cv2.INTER_CUBIC,borderValue=(255,255,255))
     return cv2.copyMakeBorder(f,0,0,160,160,cv2.BORDER_CONSTANT,value=(255,255,255))
-p=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','bgr24','-s','720x1024','-r','30','-i','-','-c:v','libx264','-crf','17','-pix_fmt','yuv420p','/mnt/user-data/outputs/pose-wave-test-3.mp4'],stdin=subprocess.PIPE)
+p=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','bgr24','-s','720x1024','-r','30','-i','-','-c:v','libx264','-crf','17','-pix_fmt','yuv420p','/mnt/user-data/outputs/pose-wave-test-4.mp4'],stdin=subprocess.PIPE)
 for i,f in enumerate(seq): p.stdin.write(out(f,i).tobytes())
 p.stdin.close();p.wait()
