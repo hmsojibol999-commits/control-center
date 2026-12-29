@@ -4,7 +4,7 @@
  "goal": "শুধু প্ল্যানিং নোট: ইঞ্জিনে উচ্চমানের 2D ভিডিও (জীবন্ত চরিত্র, আবেগ, স্বাভাবিক হাত-পা, ডিটেল জিনিস)। Sajib 'প্রজেক্ট চালু করো' না বলা পর্যন্ত কোনো কাজ নয়।",
  "status": "active",
  "created": "2026-12-29T01:30:47.875Z",
- "updated": "2026-12-29T13:22:11.247Z",
+ "updated": "2026-12-29T13:29:17.413Z",
  "tasks": [
   {
    "id": 1,
@@ -41,10 +41,11 @@
   "12-29: Sajib v4 দেখে \"সব স্বাভাবিক, ভালো\" বলেছে; ধাপ ১ done।",
   "Sajib 12-29 18:14: story.json + acting কাজ শুরু। ছবি আনার MCP tool (gh_read_binary) waiting-এ; আপাতত সে প্রতি সেশনে ছবি হাতে দেবে।",
   "Sajib 12-29 18:20 (GPT প্রস্তাব): voice system শুরু। voice.py আলাদা module, voices.json আলাদা; Kokoro বনাম Piper আসল আউটপুটে পরীক্ষা; gaze/body এই ধাপে নয়।",
-  "Sajib 12-29 19:21: ইঞ্জিনে Chatterbox আছে (final voice)। তাই গলা তুলনায় Chatterbox যোগ।"
+  "Sajib 12-29 19:21: ইঞ্জিনে Chatterbox আছে (final voice)। তাই গলা তুলনায় Chatterbox যোগ।",
+  "Sajib 12-29 19:25: গল্পের ভিডিওতে একাধিক চরিত্র, প্রত্যেকের আলাদা ভয়েস লাগবে; শুধু English।"
  ],
- "next": "run_command bbd545b086b64db6924d8f51a324bc8c (Chatterbox ৬ লাইন, BEGINPACK = cb.ogg)। আগে full.txt নামাও: https://github.com/hmsojibol999-commits/control-center/releases/download/exec-bbd545b086b64db6924d8f51a324bc8c/full.txt ; অন্য run_command দিও না তার আগে (লগ মুছে যায়)।",
- "last_sha": "66f2d0acdeacd9984c7f716cd77753e90b35ebd4",
+ "next": "run_command bbd545b086b64db6924d8f51a324bc8c (19:22-এ শুরু, 19:29-এ চলছিল): শেষ হলে full.txt নামাও, তার আগে অন্য run_command নয়। তারপর প্রতি চরিত্রে আলাদা গলা: Chatterbox রেফারেন্স-ক্লিপ পদ্ধতি পরীক্ষা (যাচাই হয়নি)।",
+ "last_sha": "8e6199a4670e0ed7a3d4a68a47edad9d793e2789",
  "log": [
   "12-29T03:13 auto: commit 89ad5de to dev: docs: serious update note - blink and smear frames, use of separate parts (plann",
   "12-29T03:16 auto: commit a2441dc to dev: docs: serious update note - hair stays fixed in pose swap, full task list (plann",
