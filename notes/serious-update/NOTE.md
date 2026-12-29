@@ -59,6 +59,11 @@ A (শরীর, আগে): Transparent background. Exploded paper-doll parts o
 B (চুল, ওড়না): Transparent background, same girl and style as the reference. Separate parts, no body, no face, no text: back hair; front hair left side; front hair right side; bangs; 4 loose hair locks; dupatta front diagonal piece exactly as worn in the front view; dupatta hanging tail.
 C (কথার মুখ): Transparent background, same girl and style. 10 separate mouth shapes, same size, front view, no text: closed; M B P; A; E; I; O; U; F V; L; smiling talk.
 
+## v5 (12-29): জোড়ালাগানো পুতুল + প্রথম নড়াচড়া
+- প্রম্পট A, B, C-র ছবি এসেছে: 1000173504 (শরীর), 505 (চুল, ওড়না), 506 (১০ মুখ)। ছবি রিপোতে নেই; Sajib আবার আপলোড করবে: 1000173497, 499, 500, 502-506।
+- rig-girl-v5.py still|video: কনুই, কবজি, চোখের পলক, মুখ, হাত নাড়া, শ্বাস, চুলের দোল; ৬ সেকেন্ড নীরব ক্লিপ।
+- বাকি: ওড়না U-আকার (রেফারেন্সে তেরছা); হাঁটা/হাঁটু পরীক্ষা হয়নি; মুখ শব্দের সাথে মেলানো নয়; Sajib-এর মতামত বাকি।
+
 ## সেশন শেষ (12-29, লিমিট 94%)
 - assembled-v2 দেখেছে: আরও উন্নতি ও ডিটেল চাই, এখনো যথেষ্ট ডিটেল নয়। নম্বর দেয়নি। v2 মাপ project session notes-এ।
 - সব এক্সট্রা লাইব্রেরিতে: কানের দুল, হাসি/স্মাইল, গাল লাল, ইত্যাদি।
