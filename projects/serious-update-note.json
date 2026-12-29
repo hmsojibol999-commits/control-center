@@ -4,7 +4,7 @@
  "goal": "শুধু প্ল্যানিং নোট: ইঞ্জিনে উচ্চমানের 2D ভিডিও (জীবন্ত চরিত্র, আবেগ, স্বাভাবিক হাত-পা, ডিটেল জিনিস)। Sajib 'প্রজেক্ট চালু করো' না বলা পর্যন্ত কোনো কাজ নয়।",
  "status": "active",
  "created": "2026-12-29T01:30:47.875Z",
- "updated": "2026-12-29T12:42:25.304Z",
+ "updated": "2026-12-29T12:43:11.989Z",
  "tasks": [
   {
    "id": 1,
@@ -45,7 +45,6 @@
  "next": "run_command 0876be8c29a04ea3ab29d74fdd76e038-এর ফল পড়ো (শব্দ যাচাই, voice.py sha256 2b3a05ed…)। তারপর Sajib-এর গলা-পছন্দ (Kokoro/Piper) voices.json-এ বসাও।",
  "last_sha": "40369da48e08b1ef13babba71b9ea3ef9581167a",
  "log": [
-  "12-29T02:55 auto: commit c7ce642 to dev: docs: serious update note - movement method and first arm mesh test (planning)",
   "12-29T02:59 auto: commit 5c9d91b to dev: docs: serious update note - Sajib feedback log, good/bad A to Z (planning)",
   "12-29T03:03 auto: commit fee5b76 to dev: docs: serious update note - arm clip rejected, image-to-video option (planning)",
   "12-29T03:09 auto: commit 78f400a to dev: docs: serious update note - pose-swap wave test (planning)",
@@ -84,7 +83,8 @@
   "12-29T12:39 auto: run_command 296f98cd: set -e",
   "12-29T12:40 auto: commit 0abea90 to tmp-voice-test: test: temporary voice step check (branch is deleted afterwards)\n\nCo-Authored-By:",
   "12-29T12:40 auto: run_command 71278501: set -e",
-  "12-29T12:42 auto: commit 66f2d0a to dev: docs: gap - run_command logs deleted by the next run\n\nCo-Authored-By: Claude Son"
+  "12-29T12:42 auto: commit 66f2d0a to dev: docs: gap - run_command logs deleted by the next run\n\nCo-Authored-By: Claude Son",
+  "12-29T12:43 auto: gh_commit 795d23f to cartoon-assets@dev: docs: voice step tested; record install steps\n\nCo-Authored-By: Claude Sonnet 5.6"
  ],
  "notes": [
   "সহজ ছোট বাংলা; কনফিউজড হলে উপমা দিয়ে।",
