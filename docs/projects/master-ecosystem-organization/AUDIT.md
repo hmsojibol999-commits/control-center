@@ -197,3 +197,25 @@ Read on dev (e6b7958): release-tool.ts (all 43 lines), src/release-view.ts, src/
 
 Related, not counted again: line 29 downloads the whole asset before cutting it although asset.size is known at line 27 (same root as WP2-B 9).
 Safeguards seen: read-only calls; text extensions only; the token is not forwarded on the download redirect (worker.ts 208-210).
+
+## WP2-E1 module 2: cloudflare/kaggle-tool.ts (2026-12-31)
+Read on dev (57023be): kaggle-tool.ts (all 51 lines), .github/workflows/kaggle.yml, scripts/kaggle_job.py (all 83 lines), src/video-repo.ts, wrangler.jsonc, worker.ts 215-217 and 478-490. No test file for this tool or script was found by text search. Nothing executed; no Kaggle call made. kt = cloudflare/kaggle-tool.ts, kj = scripts/kaggle_job.py, ky = kaggle.yml.
+
+Targeting note (also bears on E1-R1): kaggle, analyze and gh_releases use VIDEO_REPO, not GH_REPO (worker.ts 217). Both are control-center today. If they ever differ, gh_releases would no longer see exec- releases, which run_command creates in the control repo (Inferred).
+
+| ID | File:lines | Finding, evidence and impact | Limit | Sev | Status | Direction |
+|---|---|---|---|---|---|---|
+| E1-K1 | kt 27-38; worker.ts 483 | No log entry is made for a started job (no callback wired). The job_id comes back only after up to 85 s of polling; if that reply is lost, it must be found by hand in the workflow run names | Ours | M | Confirmed code; loss Inferred | Record job_id at dispatch, with repo and project |
+| E1-K2 | kt 36 | Every error from the release lookup (auth, rate limit, server) is swallowed and ends as status 'running' | Ours | M | Confirmed | Treat only 404 as pending; report other errors |
+| E1-K3 | kt 24-38; ky 37, 62-74 | The workflow run state is never checked. A failed publish, a cancelled or timed-out run, or a valid-looking but unknown job_id all answer 'running' indefinitely | Ours | M | Confirmed code; not reproduced live | Look up the run and report failed or missing |
+| E1-K4 | kt 40-45 | A result without files is deleted on the first read (delete errors ignored). If that reply is lost, later calls say 'running' and the report is gone. For run, the slug can still be rebuilt as dv- + first 12 of job_id (kj 39). Same pattern as C13 | Ours | M | Confirmed | Keep reports for a fixed retention time |
+| E1-K5 | kj 14, 58-65 | Only files among the first 20 by sorted path and within a running 200 MB total are published; logs and skipped files still count toward both. Nothing says which files were left out | Ours (not a GitHub release limit) | M | Confirmed | Publish a manifest; split or continue large sets |
+| E1-K6 | kj 65 | Files are copied by name only, so equal names in different folders overwrite each other with no notice | Ours | M | Confirmed code; not reproduced | Keep relative paths in names or archive the tree |
+| E1-K7 | kj 19, 57, 66 | The result of 'kernels output' is ignored: a failed download can report ok=True with missing files. A 600 s command timeout drops the run into ok=False with no files | Ours | M | Confirmed code; trigger Inferred | Check the download exit code and verify files |
+| E1-K8 | kj 21, 62, 81; kt 45 | Output keeps 2,500 chars per command and per log tail, 20,000 per report, then only the first 6,000 are returned. No markers; the last part (often the error) is what gets lost. Full logs are not published | Ours | M | Confirmed | Mark cuts; attach full report and logs as files |
+| E1-K9 | kt 14, 17; kj 36, 42-46 | Only one .py file from the repo, script kernel, internet always on, GPU fixed to T4; no datasets, notebooks, extra files or cancel action | Ours (quotas and hardware are Kaggle's) | M | Confirmed | Optional metadata, file list, accelerator and cancel |
+| E1-K10 | kj 44, 62-65; ky 74 | The kernel is private, but its outputs and log tail are republished on a release of a public repository. The description says 'public output links'; there is no private option or secret check | Ours | M | Confirmed | Opt-in publishing; private artifact path |
+| E1-K11 | ky 72 | Cleanup looks only at 100 listed releases. Old kaggle- releases outside that window would stay public; it also runs only when another Kaggle job runs | Ours | L | Confirmed code; trigger Inferred | Page through all releases; scheduled cleanup |
+
+Related, not counted again: D10 (unguarded cleanup can lose the new result).
+Safeguards seen: job_id format check (kt 24, ky 70); script path must stay inside the checkout (kj 35-37); the helper script comes from the dispatch ref, not the caller's ref (ky 39-46, 61).
