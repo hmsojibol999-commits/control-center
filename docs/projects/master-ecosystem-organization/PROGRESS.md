@@ -26,15 +26,16 @@ P1: in progress (WP2 audit). Not started: P2 to P11.
 - WP2-C identity, credentials, permissions: DONE (19 findings).
 - WP2-D workflows and job execution (.github/, wrangler.jsonc): DONE (18 findings).
 - WP2-E1 release, kaggle, analyze tools: DONE. release (5 findings), kaggle (11), analyze (13).
-- WP2-E2 edit, shot, asset, video-memory, images, htmlspec: IN PROGRESS (1/6). edit-tool DONE (14 findings E2-ED1..ED14).
+- WP2-E2 edit, shot, asset, video-memory, images, htmlspec: IN PROGRESS (2/6). edit-tool DONE (14 findings E2-ED1..ED14); shot-tool DONE (16 findings E2-SH1..SH16).
 - WP2-F context loading, limits, support files, checkpoint-size failure: TODO.
 - Outside WP2: video engine internals (engine/, scripts/, other src/) and skill text content.
 
 ## Next work package
-WP2-E2: next module shot-tool, then asset, video-memory, images, htmlspec (save after each). Do not repeat WP2-A to WP2-E1 or E2-ED.
+WP2-E2: next module asset-tool, then video-memory-tool, images, htmlspec (save after each). Do not repeat WP2-A to WP2-E1, E2-ED or E2-SH.
 
 ## Owner attention
-E2-ED1 (High): edit job payloads are printed in Actions logs. If clips were imported by Drive link, set their sharing to Restricted.
+E2-ED1 (High): edit job payloads are printed in Actions logs. Owner (2026-12-31): the 9 Drive source videos were already deleted; no sharing change is needed. No deletion of logs, releases or records is authorized.
+E2-SH1 (High): screenshot urls, pictures and reports are public; do not screenshot private or signed links.
 D1 decided (owner, 2026-12-31): the repo stays PUBLIC; do not propose private. Never put secrets or sensitive personal data in public GitHub files.
 
 ## Blockers
