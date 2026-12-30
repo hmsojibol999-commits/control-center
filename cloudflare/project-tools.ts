@@ -160,7 +160,8 @@ async function summary(env: RepoEnv, slug: string, commits: number): Promise<str
   if (s.report) out.push("", "## REPORT (latest progress report)", s.report);
   out.push("", "## NEXT", `  ${s.next || "(not set)"}`);
   if (s.decisions.length) out.push("", "## DECISIONS", ...s.decisions.slice(-10).map((d) => `  - ${d}`));
-  if (s.log.length) out.push("", "## RECENT LOG", ...s.log.slice(-8).map((l) => `  ${l}`));
+  // Last 3 only to save tokens; the full log stays in the state file.
+  if (s.log.length) out.push("", "## RECENT LOG", ...s.log.slice(-3).map((l) => `  ${l}`));
   out.push("", "## REPO");
   const branch = await headSha(env, "dev").then(() => "dev").catch(() => defRef(env));
   try {
@@ -328,14 +329,21 @@ export function registerProjectTools(server: McpServer, env: RepoEnv): void {
       commits: z.number().int().min(1).max(15).default(5),
     },
   }, async ({ name, commits }) => {
-    const profile = (await activeRepoText(env)) + (await profileText(env)) + (await cardText(env)) + (await powersText(env)) + (await videoText(env));
+    const head = (await activeRepoText(env)) + (await profileText(env));
+    let profile = "";
     try {
       const slug = await resolveSlug(env, name);
+      // A paused project that was not asked for by name gets a short notice, not the whole report.
+      const cur = name ? null : await readJson<State>(env, `projects/${slug}.json`);
+      if (cur?.data.status === "paused") {
+        return ok(`${head}${await videoText(env)}# ${cur.data.name} [paused]\nThe user paused this project: do not work on it, tell him it is paused. Only if he asks for it: project_resume name "${slug}".`);
+      }
+      profile = head + (await cardText(env)) + (await powersText(env)) + (await videoText(env));
       const text = await summary(env, slug, commits);
       if (name) await setActive(env, slug).catch(() => undefined);
       return ok(`${profile}${text}`);
     } catch (e) {
-      if (e instanceof Error && e.message.startsWith("No active project")) return ok(`${profile}${e.message}\nPlanned projects wait in WAITING.md (do not start one unless the user says so).`);
+      if (e instanceof Error && e.message.startsWith("No active project")) return ok(`${head}${await cardText(env)}${await powersText(env)}${await videoText(env)}${e.message}\nPlanned projects wait in WAITING.md (do not start one unless the user says so).`);
       return fail(e);
     }
   });
