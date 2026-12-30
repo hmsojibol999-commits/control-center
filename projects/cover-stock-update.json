@@ -4,7 +4,7 @@
  "goal": "Update repo cover-stock (Flutter, offline Android) into a matching-search-only app for Cover and Glass, then build APK.",
  "status": "active",
  "created": "2026-12-30T07:22:16.063Z",
- "updated": "2026-12-30T13:00:58.807Z",
+ "updated": "2026-12-30T17:51:29.003Z",
  "tasks": [
   {
    "id": 1,
@@ -76,7 +76,8 @@
   "12-30T12:59 auto: run_command aa4a7683: mkdir -p /tmp/x; unzip -oq combo_glass_cover_data*.zip -d /tmp/x; cd /tmp/x/combo_parts_extract/data",
   "12-30T12:59 auto: run_command 8e65515d: mkdir -p /tmp/x; unzip -oq combo_glass_cover_data*.zip -d /tmp/x; grep -h '^CG024' /tmp/x/combo_part",
   "12-30T13:00 auto: run_command 8bea239f: set -e",
-  "12-30T13:00 auto: gh_run_workflow build.yml on cover-stock@dev"
+  "12-30T13:00 auto: gh_run_workflow build.yml on cover-stock@dev",
+  "12-30T17:51 auto: commit 68df696 to dev: docs(master-ecosystem): WP2-A audit of cloudflare/repo-tools.ts; next WP2-B"
  ],
  "notes": [
   "User Sajib writes Bangla in Latin letters; reply simple and short",
