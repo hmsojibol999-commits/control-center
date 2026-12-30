@@ -26,6 +26,8 @@ Rule for agents: when the user says he will do a project, add its name and one l
   7. Story-special objects stay hand-written per video.
   8. Make Claude actually use it: close-up approval of characters/props before the full video; a check that reports unused engine tools and primitive-only figures (today's checks do not judge looks; owl-creek loaded fx-model and never used it).
 
+- `gh-read-binary` (Sajib 12-29, waiting): DocuVideo tool that returns a repo image as base64 (chunked if large) so a session can rebuild it from the saved tool result, no Claude GitHub link needed. Until then Sajib attaches the pictures by hand each session.
+
 ## Dropped
 
 - 2026-12-26, Sajib: the Kaggle GPU line and `voice-research` above are dropped. Do not propose or start them.
