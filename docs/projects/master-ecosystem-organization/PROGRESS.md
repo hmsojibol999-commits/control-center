@@ -19,21 +19,22 @@ The cloudflare/worker.ts inspection was reported by an earlier session and was n
 ## Project pointer
 Owner request: cover-stock-update is paused and the active pointer is master-ecosystem-organization.
 
-## Not started
-P1 (rest of baseline), P2 to P11.
+## Phase status
+P1: in progress (WP2 audit). Not started: P2 to P11.
 
 ## WP2 scope and status (defined 2026-12-31)
 - WP2-C identity, credentials, permissions: DONE (19 findings).
 - WP2-D workflows and job execution (.github/, wrangler.jsonc): DONE (18 findings).
-- WP2-E remaining MCP tools (release, kaggle, analyze, edit, shot, asset, video-memory, images, htmlspec): TODO.
+- WP2-E1 release, kaggle, analyze tools: IN PROGRESS. release DONE (5 findings); kaggle, analyze TODO.
+- WP2-E2 edit, shot, asset, video-memory, images, htmlspec: TODO.
 - WP2-F context loading, limits, support files, checkpoint-size failure: TODO.
 - Outside WP2: video engine internals (engine/, scripts/, other src/) and skill text content.
 
 ## Next work package
-WP2-E. Do not repeat WP2-A to WP2-D.
+WP2-E1 (kaggle, analyze). Do not repeat WP2-A to WP2-D.
 
 ## Owner attention
-D1: the repo is public, so these records and this audit are readable by anyone. Owner decision needed; nothing was changed.
+D1 decided (owner, 2026-12-31): the repo stays PUBLIC; do not propose private. Never put secrets or sensitive personal data in public GitHub files.
 
 ## Blockers
 None for documentation. repo_commit, gh_commit, ship, gh_run_workflow, run_command and render_html call autoLog (HANDOFF.md): check the active pointer before writing.

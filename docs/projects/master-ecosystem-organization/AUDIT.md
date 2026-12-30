@@ -180,3 +180,20 @@ Read in full on dev (b4cb13f): the 13 files in .github/workflows/, .github/actio
 | D18 | wrangler.jsonc 3-15 | One Worker, repo and branch are fixed in vars; there is no staging environment | Design | M | Confirmed |
 
 Safeguards seen: job_id is format-checked before use in publish steps; render-html, screenshot and analyze run with read tokens and publish in a separate job; main is refused by the exec commit step.
+
+## Owner decision on D1 (2026-12-31)
+The repository stays PUBLIC. Do not propose making it private. Never store secrets, tokens, passwords, private keys or sensitive personal data in public GitHub files. D1 above remains as evidence of what is publicly readable.
+
+## WP2-E1 module 1: cloudflare/release-tool.ts (2026-12-31)
+Read on dev (e6b7958): release-tool.ts (all 43 lines), src/release-view.ts, src/__tests__/release-view.test.ts, repo-tools.ts 1-75, worker.ts 90-118 and 195-215. Nothing executed. Tests cover the formatter only, not the tool handler.
+
+| ID | File:lines | Finding, evidence and impact | Limit | Sev | Status | Direction |
+|---|---|---|---|---|---|---|
+| E1-R1 | release-tool.ts 15-24, 35 | No repo argument; every request uses the engine env, so releases of other repos cannot be viewed with this tool | Ours | M | Confirmed | Accept a validated repo (repoEnv) and show it in the output |
+| E1-R2 | release-tool.ts 18, 32, 39 | List returns 20 by default, 50 at most, with no offset or cursor and no sign that more exist; older releases cannot be listed (158 docuvideo releases seen in WP2-D) | Ours | M | Confirmed | Page or cursor, plus total or 'more' flag |
+| E1-R3 | release-tool.ts 34-39 | A prefix search stops after 5 pages (500 releases) without saying so; 'no releases match' could then be false | Ours (page size 100 is GitHub's) | L | Confirmed code; trigger Inferred | Say how far it searched; allow continuing |
+| E1-R4 | release-tool.ts 11, 30 | Text files are cut at 12,000 chars. The cut is marked, but there is no offset, so the rest of a report or log cannot be read through this tool | Ours | M | Confirmed | offset/length arguments |
+| E1-R5 | release-tool.ts 25, 39; release-view.ts 12 | body=true cuts release notes at 600 chars with no marker (release-view.test.ts 17-21 asserts the unmarked cut) | Ours | L | Confirmed | Add a cut marker and a way to read the full body |
+
+Related, not counted again: line 29 downloads the whole asset before cutting it although asset.size is known at line 27 (same root as WP2-B 9).
+Safeguards seen: read-only calls; text extensions only; the token is not forwarded on the download redirect (worker.ts 208-210).
