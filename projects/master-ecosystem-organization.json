@@ -4,7 +4,7 @@
  "goal": "Master Ecosystem Organization System: turn hmsojibol999-commits/control-center into a reliable multi-repository, large-project-capable management and orchestration system. Many sessions; architecture review gate before any structural change.",
  "status": "active",
  "created": "2026-12-30T17:41:14.864Z",
- "updated": "2026-12-30T18:27:19.383Z",
+ "updated": "2026-12-30T18:27:26.010Z",
  "tasks": [
   {
    "id": 1,
@@ -70,8 +70,8 @@
  "decisions": [
   "Owner's 'start now' covers the read-only audit only; status active does not approve any structural change."
  ],
- "next": "WP2-D: audit .github/ workflows + wrangler.jsonc (read-only). WP2-C already done (b4cb13f). Then WP2-E, WP2-F. Do not repeat WP2-A/B/C. See PROGRESS.md on dev.",
- "last_sha": "b4cb13f9ed0d8597dc706e76147efe38e8b0dcf8",
+ "next": "WP2-E: audit cloudflare release, kaggle, analyze, edit, shot, asset, video-memory, images, htmlspec tools. Then WP2-F. Do not repeat WP2-A to D.",
+ "last_sha": "e6b79582f4a2cd37485ad21a1d1c9de378a7b1f4",
  "log": [
   "12-30T17:41 auto: gh_commit e8330a8 to control-center@dev: docs(master-ecosystem): brief, progress and audit WP1 (project write/resume path",
   "12-30T18:21 auto: commit 0c946ce to claude-state: state: pause cover-stock-update (status only, owner request)",
@@ -79,7 +79,8 @@
   "12-30T18:24 auto: commit b4cb13f to dev: docs(master-ecosystem): WP2-C audit (identity, credentials, permissions, destruc",
   "12-30T18:25 WP2-D starting",
   "12-30T18:26 auto: run_command aaea7800: R=$GITHUB_REPOSITORY",
-  "12-30T18:27 auto: commit e6b7958 to dev: docs(master-ecosystem): WP2-D audit (workflows, job execution, wrangler)"
+  "12-30T18:27 auto: commit e6b7958 to dev: docs(master-ecosystem): WP2-D audit (workflows, job execution, wrangler)",
+  "12-30T18:27 WP2-D saved e6b7958, read back"
  ],
  "notes": [
   "Owner requires many-session execution; never try to finish in one session",
@@ -87,5 +88,5 @@
   "Owner paused cover-stock-update and switched the active pointer to master-ecosystem-organization; keep it there"
  ],
  "plan": "Canonical documents (control-center, branch dev, folder docs/projects/master-ecosystem-organization/): BRIEF.md (owner requirements, condensed), PROGRESS.md (phases, next action), AUDIT.md (evidence). Read PROGRESS.md first; do not rely on this field for detail.\n\nHow: one work package per session, evidence from source, save after each. Phases 0-10 are read-only audit and design; phase 11+ is implementation, only after the owner approves the architecture.\n\nRules: no new character/size/count limits; no silent truncation; no deletion, migration, permission or main-branch change without approval. Never set this project status=done before the owner says so (done deletes the state file). project_start/checkpoint move projects/_active.json: restore the previous project afterwards with project_resume name=<previous>.",
- "report": "Done: P0; WP1 (e8330a8); WP2-A repo-tools.ts, 28 rows (68df696); WP2-B worker.ts, 14 reported findings (5ceb35e); WP2-C identity/permissions, 19 rows (b4cb13f). Left: WP2-D workflows/jobs, WP2-E other MCP tools, WP2-F context/limits/support. No code changed. 22k failure and cross-project logging still OPEN."
+ "report": "Done: WP1, WP2-A, B, C (b4cb13f), D (e6b7958, 18 findings: public repo, no branch protection, run_command token and commit-on-failure). Left: WP2-E, WP2-F. No source code changed. 22k failure and cross-project logging OPEN."
 }
