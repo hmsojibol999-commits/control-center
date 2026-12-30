@@ -4,7 +4,7 @@
  "goal": "ইঞ্জিনে উচ্চমানের 2D ভিডিও: জীবন্ত চরিত্র, আবেগ, স্বাভাবিক হাত-পা, ডিটেল জিনিস।",
  "status": "active",
  "created": "2026-12-29T01:30:47.875Z",
- "updated": "2026-12-30T04:59:35.764Z",
+ "updated": "2026-12-30T04:59:39.313Z",
  "tasks": [
   {
    "id": 1,
@@ -38,7 +38,7 @@
   "শুধু English; চরিত্রভেদে আলাদা ভয়েস; ইঞ্জিন বাছাই সবার শেষে (Chatterbox সহ); প্রিভিউ edge; ভয়েস মডিউল আলাদা।",
   "Gaze opt-in (story বা line-এ gaze), যাতে পুরোনো story একই থাকে।"
  ],
- "next": "Sajib ভিডিও (c_gaze.mp4) ভালো বলেছে, gaze + head/nod আপাতত ঠিক। পরের: listener প্রতিক্রিয়া, তারপর body/gesture (হাত শরীরের সামনে স্বাভাবিক কিনা দেখো)। engine/scene.py।",
+ "next": "cartoon-assets@dev fb1f9a1 (listener nod বৈচিত্র্য): Sajib নতুন c_gaze.mp4 দেখে মত দেবে। তারপর body/gesture। gaze-off diff এখন 0 না হওয়া স্বাভাবিক (nod বদলেছে)।",
  "last_sha": "8e6199a4670e0ed7a3d4a68a47edad9d793e2789",
  "log": [
   "12-29T14:25 gh_commit ab691de to cartoon-assets@dev: gaze measured eye shapes",
@@ -58,5 +58,5 @@
   "মেয়ের বন্ধ চোখের নিচে মণি দেখা যায় (gaze ছাড়াও); পরে দেখতে হবে।"
  ],
  "plan": "REFERENCE.md স্টাইলের 2D কাট-আউট ভিডিও; নিজের চরিত্র; গ্রাম, শহর। এক রেন্ডারার; নতুন চরিত্র = ছবি + কনফিগ। প্রতি ধাপ: কাজ → টেস্ট → Sajib-এর পছন্দ → done।\nএখন acting: gaze → head/nod → listener → body/gesture (ঠোঁট phoneme পরে)।\nপরে: ধাপ ৩-৫, ফাইনাল রেন্ডার, কন্ট্রোল প্যানেল।\nখোলা প্রশ্ন: ফ্ল্যাট ছবি থেকে হাত/মাথা আলাদা স্তর করার সেরা পদ্ধতি।",
- "report": "done: gaze (abfb40b), ভিডিও 25e9552; Sajib দেখে বলেছে ভালো। left: head/nod যাচাই, listener, body/gesture; বন্ধ চোখের নিচে মণি।"
+ "report": "done: fb1f9a1 listener nod। not verified: run ও ভিডিও দেখা হয়নি। left: body/gesture, বন্ধ চোখের নিচে মণি।"
 }
