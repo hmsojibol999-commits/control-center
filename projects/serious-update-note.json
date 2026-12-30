@@ -4,7 +4,7 @@
  "goal": "ইঞ্জিনে উচ্চমানের 2D ভিডিও।",
  "status": "paused",
  "created": "2026-12-29T01:30:47.875Z",
- "updated": "2026-12-30T05:45:31.455Z",
+ "updated": "2026-12-30T05:49:32.768Z",
  "tasks": [
   {
    "id": 1,
@@ -36,7 +36,8 @@
  "next": "PAUSED (Sajib 12-30): নিজে থেকে কাজ শুরু করো না।",
  "last_sha": "8e6199a4670e0ed7a3d4a68a47edad9d793e2789",
  "log": [
-  "12-30T05:45 auto: commit 0ba9993 to claude-state: state: pause serious-update-note and drop stale log (Sajib request)"
+  "12-30T05:45 auto: commit 0ba9993 to claude-state: state: pause serious-update-note and drop stale log (Sajib request)",
+  "12-30T05:49 auto: commit 0b84306 to dev: project_resume: short notice for a paused project not asked by name; show last 3"
  ],
  "notes": [
   "PAUSED: 'continue project mcp' বললেও এই প্রজেক্ট resume করো না; Sajib-কে জানাও এটা pause করা।",
