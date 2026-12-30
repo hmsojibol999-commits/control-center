@@ -4,7 +4,7 @@
  "goal": "Update repo cover-stock (Flutter, offline Android) into a matching-search-only app for Cover and Glass, then build APK.",
  "status": "active",
  "created": "2026-12-30T07:22:16.063Z",
- "updated": "2026-12-30T11:04:16.514Z",
+ "updated": "2026-12-30T11:18:01.917Z",
  "tasks": [
   {
    "id": 1,
@@ -56,7 +56,8 @@
   "12-30T07:58 auto: run_command d2384645: sleep 240; id=$(gh run list --workflow build.yml --branch dev -L1 --json databaseId -q '.[0].databas",
   "12-30T08:30 auto: commit b2a7f18 to dev: search filter chips: All / Flat / Curved / Cover",
   "12-30T09:07 auto: commit 52ffee7 to dev: brand short names; comma multi-add; dialog spacing",
-  "12-30T11:04 auto: commit 3df9c9a to dev: search: exact groups + suggestions; fix lost adds after emptied group; confirm d"
+  "12-30T11:04 auto: commit 3df9c9a to dev: search: exact groups + suggestions; fix lost adds after emptied group; confirm d",
+  "12-30T11:18 auto: commit a44f504 to claude-fix: Exact-first search, keep \"+\" models distinct, track stocked parts"
  ],
  "notes": [
   "User Sajib writes Bangla in Latin letters; reply simple and short",
