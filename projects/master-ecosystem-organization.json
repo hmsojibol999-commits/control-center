@@ -1,0 +1,80 @@
+{
+ "slug": "master-ecosystem-organization",
+ "name": "Master Ecosystem Organization",
+ "goal": "Master Ecosystem Organization System: turn hmsojibol999-commits/control-center into a reliable multi-repository, large-project-capable management and orchestration system. Many sessions; architecture review gate before any structural change.",
+ "status": "planning",
+ "created": "2026-12-30T17:41:14.864Z",
+ "updated": "2026-12-30T17:41:14.864Z",
+ "tasks": [
+  {
+   "id": 1,
+   "title": "P0 Initialize project and durable records",
+   "status": "todo"
+  },
+  {
+   "id": 2,
+   "title": "P1 Control Center baseline",
+   "status": "todo"
+  },
+  {
+   "id": 3,
+   "title": "P2 Existing project-state audit",
+   "status": "todo"
+  },
+  {
+   "id": 4,
+   "title": "P3 Repository ecosystem inventory",
+   "status": "todo"
+  },
+  {
+   "id": 5,
+   "title": "P4 Multi-repository isolation",
+   "status": "todo"
+  },
+  {
+   "id": 6,
+   "title": "P5 Large payload and checkpoint reliability",
+   "status": "todo"
+  },
+  {
+   "id": 7,
+   "title": "P6 Security and credentials",
+   "status": "todo"
+  },
+  {
+   "id": 8,
+   "title": "P7 Documentation and context loading",
+   "status": "todo"
+  },
+  {
+   "id": 9,
+   "title": "P8 Job orchestration",
+   "status": "todo"
+  },
+  {
+   "id": 10,
+   "title": "P9 Universal capability architecture",
+   "status": "todo"
+  },
+  {
+   "id": 11,
+   "title": "P10 Final architecture and roadmap; owner review",
+   "status": "todo"
+  },
+  {
+   "id": 12,
+   "title": "P11 Implementation after owner approval",
+   "status": "todo"
+  }
+ ],
+ "decisions": [],
+ "next": "Agree the plan with the user, then checkpoint status active",
+ "last_sha": "0b84306d4b3826404e45436fb3e31f2924f9a6e7",
+ "log": [],
+ "notes": [
+  "Owner requires many-session execution; never try to finish in one session",
+  "First execution phase is read-only for code and existing records",
+  "cover-stock-update was the active project before this one: keep _active.json pointing to it unless the owner switches"
+ ],
+ "plan": "Canonical documents (control-center, branch dev, folder docs/projects/master-ecosystem-organization/): BRIEF.md (owner requirements, condensed), PROGRESS.md (phases, next action), AUDIT.md (evidence). Read PROGRESS.md first; do not rely on this field for detail.\n\nHow: one work package per session, evidence from source, save after each. Phases 0-10 are read-only audit and design; phase 11+ is implementation, only after the owner approves the architecture.\n\nRules: no new character/size/count limits; no silent truncation; no deletion, migration, permission or main-branch change without approval. Never set this project status=done before the owner says so (done deletes the state file). project_start/checkpoint move projects/_active.json: restore the previous project afterwards with project_resume name=<previous>."
+}
