@@ -4,7 +4,7 @@
  "goal": "Master Ecosystem Organization System: turn hmsojibol999-commits/control-center into a reliable multi-repository, large-project-capable management and orchestration system. Many sessions; architecture review gate before any structural change.",
  "status": "active",
  "created": "2026-12-30T17:41:14.864Z",
- "updated": "2026-12-30T18:39:43.515Z",
+ "updated": "2026-12-30T18:39:51.585Z",
  "tasks": [
   {
    "id": 1,
@@ -71,8 +71,8 @@
   "Owner's 'start now' covers the read-only audit only; status active does not approve any structural change.",
   "Owner 2026-12-31: repo stays PUBLIC (do not propose private); never store secrets or sensitive personal data in public GitHub files."
  ],
- "next": "WP2-E1: audit cloudflare/analyze-tool.ts (release 57023be, kaggle 905435c done). Audit only, no code changes.",
- "last_sha": "905435c50c9e638a2d6c66752fbae1362db6e27a",
+ "next": "WP2-E2: audit edit, shot, asset, video-memory, images, htmlspec, one module at a time, save after each. Audit only, no code changes.",
+ "last_sha": "88fdc77216e519ff64cec7ef0a66c02a932cc0a2",
  "log": [
   "12-30T17:41 auto: gh_commit e8330a8 to control-center@dev: docs(master-ecosystem): brief, progress and audit WP1 (project write/resume path",
   "12-30T18:21 auto: commit 0c946ce to claude-state: state: pause cover-stock-update (status only, owner request)",
@@ -86,7 +86,8 @@
   "12-30T18:35 WP2-E1 module 1 (release-tool) saved 57023be, read back; 5 findings E1-R1..R5",
   "12-30T18:35 auto: commit 905435c to dev: docs(master-ecosystem): WP2-E1 module 2 audit (kaggle-tool)",
   "12-30T18:36 WP2-E1 module 2 (kaggle-tool) saved 905435c, read back; 11 findings E1-K1..K11",
-  "12-30T18:39 auto: commit 88fdc77 to dev: docs(master-ecosystem): WP2-E1 module 3 audit (analyze-tool); WP2-E1 done, next "
+  "12-30T18:39 auto: commit 88fdc77 to dev: docs(master-ecosystem): WP2-E1 module 3 audit (analyze-tool); WP2-E1 done, next ",
+  "12-30T18:39 WP2-E1 module 3 (analyze-tool) saved 88fdc77, read back; 13 findings E1-A1..A13; WP2-E1 done"
  ],
  "notes": [
   "Owner requires many-session execution; never try to finish in one session",
@@ -94,5 +95,5 @@
   "Owner paused cover-stock-update and switched the active pointer to master-ecosystem-organization; keep it there"
  ],
  "plan": "Canonical documents (control-center, branch dev, folder docs/projects/master-ecosystem-organization/): BRIEF.md (owner requirements, condensed), PROGRESS.md (phases, next action), AUDIT.md (evidence). Read PROGRESS.md first; do not rely on this field for detail.\n\nHow: one work package per session, evidence from source, save after each. Phases 0-10 are read-only audit and design; phase 11+ is implementation, only after the owner approves the architecture.\n\nRules: no new character/size/count limits; no silent truncation; no deletion, migration, permission or main-branch change without approval. Never set this project status=done before the owner says so (done deletes the state file). project_start/checkpoint move projects/_active.json: restore the previous project afterwards with project_resume name=<previous>.",
- "report": "Done: WP1, WP2-A, B, C (b4cb13f), D (e6b7958, 18 findings: public repo, no branch protection, run_command token and commit-on-failure). Left: WP2-E, WP2-F. No source code changed. 22k failure and cross-project logging OPEN."
+ "report": "Done: WP1, WP2-A, B, C, D, E1 (release 57023be 5 findings; kaggle 905435c 11; analyze 88fdc77 13, H: E1-A1 public exposure, E1-A7 English-only speech check). Left: WP2-E2, WP2-F. No source code changed. Nothing executed for E1. 22k failure and cross-project logging OPEN."
 }
