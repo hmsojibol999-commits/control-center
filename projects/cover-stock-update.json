@@ -4,7 +4,7 @@
  "goal": "Update repo cover-stock (Flutter, offline Android) into a matching-search-only app for Cover and Glass, then build APK.",
  "status": "active",
  "created": "2026-12-30T07:22:16.063Z",
- "updated": "2026-12-30T11:18:40.727Z",
+ "updated": "2026-12-30T11:51:34.876Z",
  "tasks": [
   {
    "id": 1,
@@ -60,7 +60,8 @@
   "12-30T11:18 auto: commit a44f504 to claude-fix: Exact-first search, keep \"+\" models distinct, track stocked parts",
   "12-30T11:18 auto: commit 049b1a1 to claude-fix: Order list only shows stocked parts, exact-first search on other screens, back b",
   "12-30T11:18 auto: commit be7429a to claude-fix: Search screen: exact-first, stock counts, sell, wrong-match, back button",
-  "12-30T11:18 auto: run_command fcd2890b: sleep 400; echo ok"
+  "12-30T11:18 auto: run_command fcd2890b: sleep 400; echo ok",
+  "12-30T11:51 auto: run_command eb081cc6: cat > /tmp/s.py <<'E'"
  ],
  "notes": [
   "User Sajib writes Bangla in Latin letters; reply simple and short",
