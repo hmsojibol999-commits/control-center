@@ -126,3 +126,31 @@ Two master-ecosystem commits are logged in claude-state:projects/cover-stock-upd
     12-30T17:51 auto: commit 05671ed to claude-state: checkpoint(master-ecosystem): WP2-A saved, next WP2-B
 
 The original lines must not be edited or removed. That log keeps only the last 40 entries, so later activity will eventually drop them; this copy preserves them.
+
+## WP2-C: identity, credentials, permissions, destructive operations (2026-12-31)
+Read in full on dev (5ceb35e): cloudflare/account-tools.ts (273 lines), onboard-tool.ts (98), dev-tools.ts (168), gateway-tools.ts (25), upstreams.ts (11), src/gateway.ts (113), src/guard.ts (18), src/onboard-lib.ts (101), registry/repos.json (32).
+Status: Confirmed = read in code (Observed = also seen running); Inferred = follows from code plus platform behavior, untested. Kind: Bug, Design, External. Severity: H/M/L. No failure below was deliberately reproduced.
+
+| ID | File:lines | Finding and impact | Kind | Sev | Status |
+|---|---|---|---|---|---|
+| C1 | account-tools.ts 65-71, 99-101 | Any caller of the server can select any GH_TOKEN_* account on the gh_* tools; no per-project or per-repo restriction | Design | H | Confirmed |
+| C2 | account-tools.ts 82-87; guard.ts 7-11 | Only the default branch of the engine repo is locked. claude-state (all project records and the pointer) is writable by ordinary commit tools. Observed: repo_commit 0c946ce edited a state file | Design | H | Confirmed, Observed |
+| C3 | account-tools.ts 197-231 | gh_commit allows delete:true and whole-file replacement, and writes other repos' default branches, with no server-side owner approval (BRIEF requires it) | Design | H | Confirmed |
+| C4 | dev-tools.ts 125-155 | ship accepts require_ci:false and any base branch; owner approval exists only as description text | Design | H | Confirmed |
+| C5 | onboard-tool.ts 71-77 | exec_on_main, a flag set by the caller, is the only gate for writing another repo's default branch | Design | M | Confirmed |
+| C6 | account-tools.ts 251-269 | gh_run_workflow dispatches any workflow, ref and inputs on any owned repo, with no allowlist | Design | M | Confirmed |
+| C7 | account-tools.ts 228, 268; dev-tools.ts 163 | Log text omits the account for gh_commit and gh_run_workflow, and omits the repo for ship, so entries cannot be attributed reliably (adds to WP2-B 14) | Bug | M | Confirmed |
+| C8 | account-tools.ts 197-227 | gh_commit takes full content but no expected base commit; a change made after the caller read the file is overwritten | Design | M | Confirmed; loss Inferred |
+| C9 | onboard-tool.ts 84-87 | Any error reading context/<repo>.md counts as absent, so a transient failure can overwrite an existing note with the skeleton | Bug | M | Confirmed; trigger Inferred |
+| C10 | onboard-tool.ts 81-89, 21-29 | Registry text is read before the commit parent is chosen; a commit in between can be lost | Bug | L | Inferred |
+| C11 | onboard-tool.ts 51-93 | Onboarding is several separate writes, not atomic; on failure earlier writes remain and no log entry is made (log call is last) | Bug | M | Confirmed |
+| C12 | dev-tools.ts 39-49, 80-90 | check jobs are never logged; an error while polling propagates without returning the job_id | Bug | M | Confirmed |
+| C13 | dev-tools.ts 51-63 | Exec result release and tag are deleted on read; any read error is reported as 'no output published' | Bug | M | Confirmed |
+| C14 | dev-tools.ts 141-142 | ship reads only 50 check runs; a failing run beyond them would be missed | Design | L | Inferred |
+| C15 | registry/repos.json 3, 12-30 | A second global 'active' pointer (active repo); entries carry no account; 17 repos listed while gh_repos showed 20 (cartoon-assets, ninja-runner, video-engine absent) and 'unclassified' is empty | Design | M | Confirmed, Observed |
+| C16 | gateway.ts 9, 20-22, 94, 102 | Upstream replies cut to 6,000 chars with a marker and no continuation; only the first tools/list page is read (noted to caller) | Design | L | Confirmed |
+| C17 | account-tools.ts 111-118, 157-161 | gh_repos stops at 1,000 repos without a flag; gh_tree ignores GitHub's truncated flag | Design | L | Confirmed |
+| C18 | account-tools.ts 13-31; gateway.ts 57-62 | GitHub calls have no retry or timeout (errors cut to 300 chars); the gateway has a 30 s timeout and no retry | Design | L | Confirmed |
+| C19 | account-tools.ts 219-221; onboard-tool.ts 26 | Files are written with mode 100644, dropping an executable bit (same behavior as WP2-A row 8, other tools) | Bug | L | Confirmed |
+
+Safeguards seen: no repo delete tool; ref updates are not forced; gateway takes allowlisted names only, refuses redirects and scrubs its key.
