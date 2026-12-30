@@ -4,7 +4,7 @@
  "goal": "Update repo cover-stock (Flutter, offline Android) into a matching-search-only app for Cover and Glass, then build APK.",
  "status": "active",
  "created": "2026-12-30T07:22:16.063Z",
- "updated": "2026-12-30T07:54:52.360Z",
+ "updated": "2026-12-30T07:58:15.419Z",
  "tasks": [
   {
    "id": 1,
@@ -50,7 +50,8 @@
  "last_sha": "0b84306d4b3826404e45436fb3e31f2924f9a6e7",
  "log": [
   "12-30T07:54 auto: commit f33efcc to dev: v2: matching-search only (Glass Flat/Curved, Cover), owner data only",
-  "12-30T07:54 run 52706955758"
+  "12-30T07:54 run 52706955758",
+  "12-30T07:58 auto: run_command 9b5a2812: gh run view 52706955758 --log-failed 2>&1 | tail -60 || true; if ! gh run view 52706955758 --log-fai"
  ],
  "notes": [
   "User Sajib writes Bangla in Latin letters; reply simple and short",
