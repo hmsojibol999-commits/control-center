@@ -4,7 +4,7 @@
  "goal": "ইঞ্জিনে উচ্চমানের 2D ভিডিও: জীবন্ত চরিত্র, আবেগ, স্বাভাবিক হাত-পা, ডিটেল জিনিস।",
  "status": "active",
  "created": "2026-12-29T01:30:47.875Z",
- "updated": "2026-12-30T04:55:37.891Z",
+ "updated": "2026-12-30T04:56:57.104Z",
  "tasks": [
   {
    "id": 1,
@@ -38,7 +38,7 @@
   "শুধু English; চরিত্রভেদে আলাদা ভয়েস; ইঞ্জিন বাছাই সবার শেষে (Chatterbox সহ); প্রিভিউ edge; ভয়েস মডিউল আলাদা।",
   "Gaze opt-in (story বা line-এ gaze), যাতে পুরোনো story একই থাকে।"
  ],
- "next": "head/nod: cartoon-assets@dev engine/scene.py-তে আগে থেকেই tilt/drop(nod) আছে; c_gaze.mp4-এর মতো ভিডিওতে স্বাভাবিক কিনা Sajib-এর মত নিয়ে ঠিক করো। ভিডিও বানায় tools/gaze_check.py (release)।",
+ "next": "Sajib ভিডিও (c_gaze.mp4) ভালো বলেছে, gaze + head/nod আপাতত ঠিক। পরের: listener প্রতিক্রিয়া, তারপর body/gesture (হাত শরীরের সামনে স্বাভাবিক কিনা দেখো)। engine/scene.py।",
  "last_sha": "8e6199a4670e0ed7a3d4a68a47edad9d793e2789",
  "log": [
   "12-29T14:25 gh_commit ab691de to cartoon-assets@dev: gaze measured eye shapes",
