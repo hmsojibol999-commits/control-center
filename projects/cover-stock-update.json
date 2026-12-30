@@ -4,7 +4,7 @@
  "goal": "Update repo cover-stock (Flutter, offline Android) into a matching-search-only app for Cover and Glass, then build APK.",
  "status": "active",
  "created": "2026-12-30T07:22:16.063Z",
- "updated": "2026-12-30T07:53:45.974Z",
+ "updated": "2026-12-30T07:54:45.417Z",
  "tasks": [
   {
    "id": 1,
@@ -48,7 +48,9 @@
  ],
  "next": "Collect all data until user says 'data sesh'",
  "last_sha": "0b84306d4b3826404e45436fb3e31f2924f9a6e7",
- "log": [],
+ "log": [
+  "12-30T07:54 auto: commit f33efcc to dev: v2: matching-search only (Glass Flat/Curved, Cover), owner data only"
+ ],
  "notes": [
   "User Sajib writes Bangla in Latin letters; reply simple and short",
   "Wants all changes done together after all data is given",
