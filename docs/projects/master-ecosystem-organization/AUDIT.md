@@ -68,3 +68,61 @@ No direct reference to projects/_active.json or project records. Only link: the 
 
 ### Large-file answer
 Reading: works through the raw media type, output capped and pageable by lines. Writing and searching: no reliable fallback (rows 11, 17, 18).
+
+## WP2-B: cloudflare/worker.ts (2026-12-30)
+Source: "cloudflare/worker.ts" on "dev", all 541 lines reportedly inspected on 2026-12-30.
+
+Provenance: these findings were recovered from the project conversation and supplied by the owner on 2026-12-31. The source audit was not independently repeated. "Confirmed" below means confirmed by that reported inspection. Nothing here verifies uninspected files or external transport behavior.
+
+The following 14 findings were reported:
+
+| # | Function / lines | Reported behavior | Type | Status |
+|---|---|---|---|---|
+| 1 | "githubRequest" (94–116) | Error details cut to 220 characters; no retry or timeout; unguarded JSON.parse | Artificial implementation choice | Confirmed by reported inspection |
+| 2 | "errorResult" (74–77) | Errors cut to 500 characters without a truncation flag | Artificial implementation choice | Confirmed by reported inspection |
+| 3 | "make_video" (64, 229–231) | Specs above 32,000 bytes rejected | Artificial implementation choice | Confirmed by reported inspection |
+| 4 | "render_html" (248–255) | "html_path" 300, "ref" 200, edits 50; no HTML size cap in this section. A 500 KB cap is mentioned in a description, but "htmlspec.ts" was not inspected | Artificial implementation choice | Individual code restrictions reported; actual HTML cap unverified |
+| 5 | "dispatchHtmlRender" (143–153) | Sharded dispatch failure falls back silently with console-only logging; possible double dispatch | Artificial implementation choice | Behavior confirmed; double-dispatch consequence inferred |
+| 6 | "STARTED_RENDERS" (118) | Duplicate-render guard stored only in memory | Implementation + platform behavior | Cross-instance duplicate risk inferred |
+| 7 | "findRunIn" (155–163) | Only newest 100 runs searched | Artificial implementation choice | Confirmed by reported inspection |
+| 8 | "check_render", "wait_render" (398, 419, 462) | Reports cut to 2,000 / 800 / 400 characters without truncation flags | Artificial implementation choice | Confirmed by reported inspection |
+| 9 | "readAsset", "check_render" (198–213, 396–397) | Assets loaded entirely into memory without a size check | Implementation + platform behavior | Code behavior reported; actual large-asset failure inferred |
+| 10 | "list_toolbox" (304–309) | Five skills per call, with omissions listed | Artificial implementation choice | Confirmed by reported inspection |
+| 11 | "make_image", "get_html_prompt" (315, 330–331) | Prompt 1,500, steps 8, topic 4,000, language 40 | Artificial implementation choice | Confirmed by reported inspection |
+| 12 | "fetch" (495–539) | No independent request-body limit; relies on SDK and Cloudflare | External dependency | Own limit absent in inspected section; effective transport limit unverified |
+| 13 | "fetch" (520, 537) | API key accepted in URL; raw error message returned on 500 | Implementation choice | Code behavior reported; possible secret exposure in logs inferred |
+| 14 | "autoLog" wiring (282, 478–489) | No project or repository identity passed into logging | Artificial architecture defect | Confirmed by reported inspection |
+
+### Correction to WP2-A (bears on WP2-A row 14)
+The previous audit reported that "autoLog" catches its own errors ("project-tools.ts" 139).
+
+Therefore:
+
+- A logging failure does not necessarily cause the original write operation to fail.
+- However, the failed activity log can be silently lost.
+- The confirmed cross-project logging incident remains an OPEN defect.
+
+A repository search on 2026-12-31 showed the matching try/catch in cloudflare/project-tools.ts (lines 135-139). The WP2-A table above is left as originally written.
+
+### Active-pointer users
+The reported search in "cloudflare/" identified active-pointer functions in "project-tools.ts":
+
+- "resolveSlug"
+- "setActive"
+- "removeProject"
+- "autoLog"
+
+The write-tool callers reported include the relevant repository, account, development, and onboarding tools. Caller details already recorded in WP1 and WP2-A stand unchanged.
+
+### Unresolved
+The previous audit did not reproduce or trace the approximately 22,000-character checkpoint failure. No conclusion is drawn about its root cause.
+
+## Incident: cross-project logging (OPEN)
+autoLog writes to whichever project projects/_active.json names, not the project the work belongs to (WP1 item 6).
+
+Two master-ecosystem commits are logged in claude-state:projects/cover-stock-update.json. Lines as read on 2026-12-31:
+
+    12-30T17:51 auto: commit 68df696 to dev: docs(master-ecosystem): WP2-A audit of cloudflare/repo-tools.ts; next WP2-B
+    12-30T17:51 auto: commit 05671ed to claude-state: checkpoint(master-ecosystem): WP2-A saved, next WP2-B
+
+The original lines must not be edited or removed. That log keeps only the last 40 entries, so later activity will eventually drop them; this copy preserves them.
