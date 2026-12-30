@@ -2,19 +2,19 @@
  "slug": "master-ecosystem-organization",
  "name": "Master Ecosystem Organization",
  "goal": "Master Ecosystem Organization System: turn hmsojibol999-commits/control-center into a reliable multi-repository, large-project-capable management and orchestration system. Many sessions; architecture review gate before any structural change.",
- "status": "planning",
+ "status": "active",
  "created": "2026-12-30T17:41:14.864Z",
- "updated": "2026-12-30T17:41:34.822Z",
+ "updated": "2026-12-30T17:41:39.150Z",
  "tasks": [
   {
    "id": 1,
    "title": "P0 Initialize project and durable records",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": 2,
    "title": "P1 Control Center baseline",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 3,
@@ -67,9 +67,11 @@
    "status": "todo"
   }
  ],
- "decisions": [],
- "next": "Agree the plan with the user, then checkpoint status active",
- "last_sha": "0b84306d4b3826404e45436fb3e31f2924f9a6e7",
+ "decisions": [
+  "Owner's 'start now' covers the read-only audit only; status active does not approve any structural change."
+ ],
+ "next": "WP2: trace limits/truncation in cloudflare/repo-tools.ts (ghJson, reads) and worker.ts; find active-pointer users. Read docs/projects/master-ecosystem-organization/PROGRESS.md on dev.",
+ "last_sha": "e8330a8f2812deea3b933e90faba0f9cb1067482",
  "log": [
   "12-30T17:41 auto: gh_commit e8330a8 to control-center@dev: docs(master-ecosystem): brief, progress and audit WP1 (project write/resume path"
  ],
@@ -78,5 +80,6 @@
   "First execution phase is read-only for code and existing records",
   "cover-stock-update was the active project before this one: keep _active.json pointing to it unless the owner switches"
  ],
- "plan": "Canonical documents (control-center, branch dev, folder docs/projects/master-ecosystem-organization/): BRIEF.md (owner requirements, condensed), PROGRESS.md (phases, next action), AUDIT.md (evidence). Read PROGRESS.md first; do not rely on this field for detail.\n\nHow: one work package per session, evidence from source, save after each. Phases 0-10 are read-only audit and design; phase 11+ is implementation, only after the owner approves the architecture.\n\nRules: no new character/size/count limits; no silent truncation; no deletion, migration, permission or main-branch change without approval. Never set this project status=done before the owner says so (done deletes the state file). project_start/checkpoint move projects/_active.json: restore the previous project afterwards with project_resume name=<previous>."
+ "plan": "Canonical documents (control-center, branch dev, folder docs/projects/master-ecosystem-organization/): BRIEF.md (owner requirements, condensed), PROGRESS.md (phases, next action), AUDIT.md (evidence). Read PROGRESS.md first; do not rely on this field for detail.\n\nHow: one work package per session, evidence from source, save after each. Phases 0-10 are read-only audit and design; phase 11+ is implementation, only after the owner approves the architecture.\n\nRules: no new character/size/count limits; no silent truncation; no deletion, migration, permission or main-branch change without approval. Never set this project status=done before the owner says so (done deletes the state file). project_start/checkpoint move projects/_active.json: restore the previous project afterwards with project_resume name=<previous>.",
+ "report": "Done: P0; WP1 audit of cloudflare/project-tools.ts (read-only). Saved: docs commit e8330a8 on dev (BRIEF, PROGRESS, AUDIT). Not verified: >1 MB state reads, 22k failure, transport limits. No code changed."
 }
