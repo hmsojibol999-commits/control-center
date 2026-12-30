@@ -2,9 +2,9 @@
  "slug": "serious-update-note",
  "name": "serious-update-note (সিরিয়াস আপডেট নোট)",
  "goal": "ইঞ্জিনে উচ্চমানের 2D ভিডিও: জীবন্ত চরিত্র, আবেগ, স্বাভাবিক হাত-পা, ডিটেল জিনিস।",
- "status": "active",
+ "status": "paused",
  "created": "2026-12-29T01:30:47.875Z",
- "updated": "2026-12-30T05:29:28.067Z",
+ "updated": "2026-12-30T05:45:15.887Z",
  "tasks": [
   {
    "id": 1,
@@ -38,7 +38,7 @@
   "শুধু English; চরিত্রভেদে আলাদা ভয়েস; ইঞ্জিন বাছাই সবার শেষে (Chatterbox সহ); প্রিভিউ edge; ভয়েস মডিউল আলাদা।",
   "Gaze opt-in (story বা line-এ gaze), যাতে পুরোনো story একই থাকে।"
  ],
- "next": "cartoon-assets@dev deef2ba: line \"look\" (পরিস্থিতি অনুযায়ী তাকানো); Sajib নতুন c_gaze.mp4 দেখে মত দেবে। চোখের নড়া কম লাগলে gaze.py-র 0.23*ew বাড়াও / সামান্য মাথা ঘোরা tilt যোগ।",
+ "next": "PAUSED (Sajib 12-30): নিজে থেকে কাজ শুরু করো না। Sajib নাম ধরে বললে তবেই: ধাপ ৩ হাঁটা।",
  "last_sha": "8e6199a4670e0ed7a3d4a68a47edad9d793e2789",
  "log": [
   "12-29T14:25 gh_commit ab691de to cartoon-assets@dev: gaze measured eye shapes",
@@ -50,16 +50,9 @@
   "12-30T05:29 auto: commit deef2ba to dev: gaze: per-line \"look\" events (actor, object point, up/down); demo in gaze check;"
  ],
  "notes": [
-  "সহজ ছোট বাংলা; কনফিউজড হলে উপমা দিয়ে।",
-  "REFERENCE.md পড়ো; রেফারেন্স ভিডিও আবার চাইবে না। পুরোনো মেয়ের ছবি/কোড নয়।",
-  "প্রতিটা কাজের আগে-পরে checkpoint; বাতিল তথ্য জমতে দিও না, মুছে ছোট রাখো।",
-  "Sajib GPT-র মতামত পেস্ট করে; যাচাই করে নিজের মত বলো।",
-  "ভয়েসের কাজ Sajib না বলা পর্যন্ত নয়।",
-  "Acting ও story JSON একসঙ্গে design; হাঁটা/বসা পরে।",
-  "ছবি private cartoon-assets@dev-এ। আনা না গেলে শুধু দরকারিটা চাও: নারী 1000173592/593, পুরুষ 1000173543/548, গ্রাম 1000173550.webp।",
-  "মেয়ের বন্ধ চোখের নিচে মণি দেখা যায় (gaze ছাড়াও); পরে দেখতে হবে।",
-  "Sajib: চরিত্ররা শুধু স্ক্রিনে তাকিয়ে থাকবে না; পরিস্থিতি অনুযায়ী একে অপর/জিনিসের দিকে তাকাবে (story line \"look\")।"
+  "PAUSED: 'continue project mcp' বললেও এই প্রজেক্ট resume করো না; Sajib-কে জানাও এটা pause করা।",
+  "চালুর পর: সহজ বাংলা; REFERENCE.md পড়ো; ছবি cartoon-assets@dev-এ; ভয়েস সে না বলা পর্যন্ত নয়।"
  ],
  "plan": "REFERENCE.md স্টাইলের 2D কাট-আউট ভিডিও; নিজের চরিত্র; গ্রাম, শহর। এক রেন্ডারার; নতুন চরিত্র = ছবি + কনফিগ। প্রতি ধাপ: কাজ → টেস্ট → Sajib-এর পছন্দ → done।\nএখন acting: gaze → head/nod → listener → body/gesture (ঠোঁট phoneme পরে)।\nপরে: ধাপ ৩-৫, ফাইনাল রেন্ডার, কন্ট্রোল প্যানেল।\nখোলা প্রশ্ন: ফ্ল্যাট ছবি থেকে হাত/মাথা আলাদা স্তর করার সেরা পদ্ধতি।",
- "report": "done: deef2ba look events + demo। not verified: run ও ভিডিও দেখা হয়নি। left: Sajib-এর মত, তারপর ধাপ ৩ হাঁটা।"
+ "report": "done: ধাপ ১; acting (gaze, nod, gesture, look; cartoon-assets@dev deef2ba)। look-এর ভিডিও নিশ্চিতভাবে যাচাই হয়নি। left: ধাপ ৩-৫, ভয়েস।"
 }
