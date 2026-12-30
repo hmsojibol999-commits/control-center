@@ -4,7 +4,7 @@
  "goal": "Update repo cover-stock (Flutter, offline Android) into a matching-search-only app for Cover and Glass, then build APK.",
  "status": "active",
  "created": "2026-12-30T07:22:16.063Z",
- "updated": "2026-12-30T08:56:32.807Z",
+ "updated": "2026-12-30T09:06:09.160Z",
  "tasks": [
   {
    "id": 1,
@@ -70,7 +70,8 @@
   "BATCH3 cont Oppo: F23 5G,F23 Pro,A58 4G,A98,K11X,A1,A79,A60,A80,A40m,A3,A3 5G,A3X,A3X 5G,A3 Pro 5G,A3 Pro India,12 5G,12X,14X,K12X,K13X,A5 4G/5G,A5 Pro 4G,A5X 4G/5G. OnePlus: Nord CE3 Lite,CE4 Lite,N30,N30 SE",
   "BATCH3 end Vivo: Y38,T3X,Y58,Y29,Y2001(unclear),Y19S,Y19S Pro,T4X,Y39. iQOO Z9X,Z10X. Moto G35,G75. Overlaps batch2: ask if same glass. Sources Sajib gave: combosupport.in , combouniversal.com",
   "combouniversal.com normal glass list checked: has a C55 group close to batch3, keeps Hot50/Spark40 group separate. Y2001 likely Y200i; Oppo 12X/14X likely Realme. Don't merge batch2/3 without Sajib's yes. Don't bulk copy the site. combosupport.in is display combo, not glass.",
-  "CONFIRMED by Sajib: all models on the batch2 card share one glass. He does not know if batch3 (C55 group) is the same glass, so keep batch2 and batch3 as separate groups; common models belong to both."
+  "CONFIRMED by Sajib: all models on the batch2 card share one glass. He does not know if batch3 (C55 group) is the same glass, so keep batch2 and batch3 as separate groups; common models belong to both.",
+  "Pending, build only when Sajib says: (1) comma-separated multi-add + spacing fix in add dialog; (2) brand short names in add and search: RM=Redmi, MI/XMI=Xiaomi, R-ME/RME=Realme, SA=Samsung, VI=Vivo, OP/OPP=Oppo, 1+=OnePlus, INF, TEC, MOT"
  ],
  "plan": "WHAT: Home has two buttons GLASS and COVER plus search. Glass has Curved and Flat. Brand cards (name + colour, no official logos), tap shows models. Searching a model shows all matching models. Manual add/edit/delete of models and matches inside the app.\nREMOVE: Lens and other types, stock count, order list, all current model/match/stock data. Stop the build-time TechAPI catalogue fetch so old data does not return.\nHOW: Put user's data into assets before the APK build. Never guess matches; ask. Work on dev, not main. No code edits until user says yes and says 'data sesh'.\nRAW DATA batch 1 (match group and type Flat/Curved/Cover NOT yet confirmed):\nOPPO: A11,A11X,A15,A15S,A16,A16E,A16K,A16S,A17,A17K,A31,A35,A5 2020,A53S 5G,A55 5G,A56 5G,A57 4G,A57 5G,A57E,A58 5G,A58X,A77 4G,A77 5G,A77S,A78,A8,A9 2020,A97,A18,A38 4G,A49\nREALME: 5,5I,5S,6I,10 5G,10S,10T 5G,C3,C11,C12,C15,C20,C20A,C21,C21Y,C25,C25S,C25Y,C30,C30S,C31,C33,C35,C3I,NARZO 10,NARZO 10A,20,20A,30A,50 5G,50A,50I,V11,V11S,V20,V23,V23I\nSAMSUNG: A12,A13,A13 5G,M13 5G,M23,M32 5G,M33,A02,A02S,A03,A03S,A03 CORE,A04,A04S,A04E,A04 CORE\nINFINIX: HOT8,HOT 12 PRO,HOT 12I,HOT 20I,HOT 30I,SMART7,SMART5,SMART6,SMART6 HD,S18,A60\nONEPLUS: NORD N300\nTECNO: SPARK 10,SPARK 10C,SPARK GO 2023,SPARK 9 PRO,POP7 PRO,SPARK 4,SPARK 4 LITE,SPARK 6 GO,SPARK 7,SPARK 7T,SPARK 8,SPARK 8T,SPARK 9T,POP 5LTE\nVIVO: Y01,Y02,Y02S,Y11S,Y11 2023,Y12A,Y12G,Y12S,Y15A,Y15S,Y16,Y17S,Y20,Y27,Y20A,Y20G,Y20I,Y20S,Y20S(G),Y21,Y21A,Y21E,Y21S,Y21T,Y22,Y22S,Y31,Y32T,Y33S,Y33T,Y35,Y51 2020,Y51A,Y52 5G,Y52S,Y52T,Y53S,Y54S,Y55 5G,Y56,Y72 5G,Y72T,Y74S,Y75 5G,Y76 5G,Y76S,Y77,T1 5G,T1 X,T1X 4G,T2X 5G,Y02T,Y03,Y18,Y18E,Y28\nIQOO: Z3,Z6\nREDMI: A1,A1+,A2,A2+,10 5G,NOTE 11E,11 PRIME,11 PRIME 5G\nPOCO: C3,C31,M4,M5,C50,C51\nMOTOROLA: E13,E22,E22I",
  "report": "Build 52712292845 (b2a7f18, filter chips) SUCCESS. Sajib added no models in app, no backup needed. Not verified: this APK on phone."
