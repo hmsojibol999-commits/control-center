@@ -1,107 +1,38 @@
 {
  "slug": "serious-update-note",
  "name": "serious-update-note (সিরিয়াস আপডেট নোট)",
- "goal": "শুধু প্ল্যানিং নোট: ইঞ্জিনে উচ্চমানের 2D ভিডিও (জীবন্ত চরিত্র, আবেগ, স্বাভাবিক হাত-পা, ডিটেল জিনিস)। Sajib 'প্রজেক্ট চালু করো' না বলা পর্যন্ত কোনো কাজ নয়।",
+ "goal": "ইঞ্জিনে উচ্চমানের 2D ভিডিও: জীবন্ত চরিত্র, আবেগ, স্বাভাবিক হাত-পা, ডিটেল জিনিস।",
  "status": "active",
  "created": "2026-12-29T01:30:47.875Z",
- "updated": "2026-12-29T14:25:49.196Z",
+ "updated": "2026-12-30T00:00:00.000Z",
  "tasks": [
-  {
-   "id": 1,
-   "title": "ধাপ ১: নতুন চরিত্র প্রমাণ (শিট ছক, কনফিগ, পলক, ভঙ্গি, হাত, ক্যামেরা, ২য় চরিত্র শুধু কনফিগে)",
-   "status": "done"
-  },
-  {
-   "id": 2,
-   "title": "ধাপ ২: English ভয়েস + ঠোঁটের মিল, দুই চরিত্রের সংলাপ",
-   "status": "blocked"
-  },
-  {
-   "id": 3,
-   "title": "ধাপ ৩: হাঁটা, বসা-ওঠা, ঘোরা, জিনিস ধরা",
-   "status": "todo"
-  },
-  {
-   "id": 4,
-   "title": "ধাপ ৪: চরিত্র, পোশাক, জায়গা, জিনিসের লাইব্রেরি",
-   "status": "todo"
-  },
-  {
-   "id": 5,
-   "title": "ধাপ ৫: স্ক্রিপ্ট থেকে শট প্ল্যান ও অটোমেশন",
-   "status": "todo"
-  }
+  {"id": 1, "title": "ধাপ ১: নতুন চরিত্র প্রমাণ", "status": "done"},
+  {"id": 2, "title": "ধাপ ২: English ভয়েস + ঠোঁটের মিল, দুই চরিত্রের সংলাপ", "status": "blocked"},
+  {"id": 3, "title": "ধাপ ৩: হাঁটা, বসা-ওঠা, ঘোরা, জিনিস ধরা", "status": "todo"},
+  {"id": 4, "title": "ধাপ ৪: চরিত্র, পোশাক, জায়গা, জিনিসের লাইব্রেরি", "status": "todo"},
+  {"id": 5, "title": "ধাপ ৫: স্ক্রিপ্ট থেকে শট প্ল্যান ও অটোমেশন", "status": "todo"}
  ],
  "decisions": [
-  "Sajib 12-29: start work; English voice only; finish girl character for story videos first, boy later.",
-  "Sajib 12-29 রাজি: ১৫ সে. প্রমাণ-ক্লিপ (আগের মেয়ে + নতুন পুরুষ + গ্রাম)। কেন: লাইব্রেরি বানানোর আগে স্টাইল যাচাই।",
-  "Sajib: সে স্ক্রিপ্ট দেবে, চ্যাটে Claude MCP দিয়ে পুরো প্রোডাকশন চালাবে (আলাদা API লাগবে না)। নতুন ছবি সে GPT-তে বানাবে।",
-  "Sajib 12-29: পুরোনো মেয়ের কোড ও নোট মোছা (commit 3d83b47), নতুন করে শুরু। REFERENCE.md আছে।",
-  "Sajib 12-29: 16:9 ও 9:16 দুটোই; দৈর্ঘ্য স্ক্রিপ্ট অনুযায়ী; ছবি রাখার জায়গা Claude ঠিক করবে; Sajib-এর খাটুনি সবচেয়ে কম। ছবি private রিপোতে (control-center public)।",
-  "12-29: Sajib v4 দেখে \"সব স্বাভাবিক, ভালো\" বলেছে; ধাপ ১ done।",
-  "Sajib 12-29 18:14: story.json + acting কাজ শুরু। ছবি আনার MCP tool (gh_read_binary) waiting-এ; আপাতত সে প্রতি সেশনে ছবি হাতে দেবে।",
-  "Sajib 12-29 18:20 (GPT প্রস্তাব): voice system শুরু। voice.py আলাদা module, voices.json আলাদা; Kokoro বনাম Piper আসল আউটপুটে পরীক্ষা; gaze/body এই ধাপে নয়।",
-  "Sajib 12-29 19:21: ইঞ্জিনে Chatterbox আছে (final voice)। তাই গলা তুলনায় Chatterbox যোগ।",
-  "Sajib 12-29 19:25: গল্পের ভিডিওতে একাধিক চরিত্র, প্রত্যেকের আলাদা ভয়েস লাগবে; শুধু English।",
-  "Sajib 12-29: ভয়েস ইঞ্জিন বাছাই ও তুলনা সবার শেষে। এখন প্রিভিউ edge English; ভয়েস মডিউল আলাদা রাখো যাতে পরে বদলানো যায়। কেন: ভিডিওর নড়াচড়া/acting আগে।",
-  "Gaze is opt-in (story \"gaze\": true or line \"gaze\"), so old stories render unchanged. Why: keeps the v3 pixel match.",
-  "main-এ হাত না দিয়ে cartoon-assets-এ push-triggered gaze-stills.yml (run 52538717896)। কেন: run_command-এর claude-exec.yml main-এ লাগে, সেটার অনুমতি চাওয়া হয়েছে।"
+  "Sajib স্ক্রিপ্ট দেয়, Claude MCP দিয়ে প্রোডাকশন চালায়, নতুন ছবি Sajib GPT-তে বানায়।",
+  "16:9 ও 9:16 দুটোই; দৈর্ঘ্য স্ক্রিপ্ট অনুযায়ী; ছবি private রিপোতে (control-center public)।",
+  "শুধু English; চরিত্রভেদে আলাদা ভয়েস; ইঞ্জিন বাছাই সবার শেষে (Chatterbox সহ); প্রিভিউ edge; ভয়েস মডিউল আলাদা।",
+  "Gaze opt-in (story বা line-এ gaze), যাতে পুরোনো story একই থাকে।"
  ],
- "next": "Sajib sheet ছবি দিলে: cell coords-এ eye_shapes মাপা → config + gaze.py (opening-এ sclera রং ভরা, iris sprite বসানো, fill=dark p40, dx থেকে abs(g)*(iris_cx-opening_mid) বাদ) → test",
+ "next": "cartoon-assets@dev ab691de (মাপা চোখের আকার দিয়ে gaze fix) commit হয়েছে, টেস্টের ফল নথিভুক্ত নেই: আগে কোড পড়ে stills টেস্ট করো, নতুন করে লিখো না। তারপর head/nod।",
  "last_sha": "8e6199a4670e0ed7a3d4a68a47edad9d793e2789",
  "log": [
-  "12-29T10:32 auto: commit 56aaa1d to dev: refactor: one merged renderer with head/body motion; remove patch scripts",
-  "12-29T10:46 auto: gh_commit ca7734a to cartoon-assets@dev: feat: renderer v4 - shoulder/elbow/wrist arm rig, spring motion, layered eyes an",
-  "12-29T11:01 auto: gh_commit 2ef71e8 to cartoon-assets@dev: feat: scene.py - two characters in one frame, offline English voices, lip sync (",
-  "12-29T11:26 status check: scene.py verified by reading only",
-  "12-29T11:55 auto: gh_commit c45694d to cartoon-assets@dev: feat: dialogue v3 acting (speaker gesture, listener nods, blinks, speaker-only m",
-  "12-29T12:05 auto: gh_commit 30ba03d to cartoon-assets@dev: docs: map uploaded image files\n\nCo-Authored-By: Claude Sonnet 5.6 <noreply@anthr",
-  "12-29T12:14 auto: commit 40369da to dev: docs: add binary-image tool to WAITING\n\nCo-Authored-By: Claude Sonnet 5.6 <norep",
-  "12-29T12:16 auto: gh_commit 2d0cd58 to cartoon-assets@dev: feat: story-driven scene (stories/*.json sets cast, lines, gesture, listener, ca",
-  "12-29T12:17 auto: gh_commit cfcbbce to cartoon-assets@dev: docs: handoff for story-driven scene\n\nCo-Authored-By: Claude Sonnet 5.6 <noreply",
-  "12-29T12:20 auto: run_command 463c8dde: set -e",
-  "12-29T12:22 auto: run_command fd87aa05: set -e",
-  "12-29T12:24 auto: run_command b104ee24: set -e",
-  "12-29T12:28 নতুন সেশন: Kokoro vs Piper টেস্ট হয়ে গেছে (run b104ee24), আবার চালিও না আগে লগ দেখো",
-  "12-29T12:30 auto: run_command 0876be8c: set -e",
-  "12-29T12:30 voice.py টেস্ট চলছে: run_command 0876be8c29a04ea3ab29d74fdd76e038। mp3 নমুনা Sajib-কে দেওয়া হয়েছে",
-  "12-29T12:31 auto: gh_commit fb5ece8 to cartoon-assets@dev: feat: voice step (story + voices.json -> wav, clips, word timings; kokoro or pip",
-  "12-29T12:32 auto: gh_commit bc52ea9 to cartoon-assets@dev: docs: handoff for voice step\n\nCo-Authored-By: Claude Sonnet 5.6 <noreply@anthrop",
-  "12-29T12:38 auto: run_command 899d359a: set -e",
-  "12-29T12:39 auto: run_command 296f98cd: set -e",
-  "12-29T12:40 auto: commit 0abea90 to tmp-voice-test: test: temporary voice step check (branch is deleted afterwards)\n\nCo-Authored-By:",
-  "12-29T12:40 auto: run_command 71278501: set -e",
-  "12-29T12:42 auto: commit 66f2d0a to dev: docs: gap - run_command logs deleted by the next run\n\nCo-Authored-By: Claude Son",
-  "12-29T12:43 auto: gh_commit 795d23f to cartoon-assets@dev: docs: voice step tested; record install steps\n\nCo-Authored-By: Claude Sonnet 5.6",
-  "12-29T12:43 voice টেস্ট পাস (7127850145fa4c6881a4daa31d9483ba); পছন্দ বাকি",
-  "12-29T13:22 auto: run_command bbd545b0: set -e",
-  "12-29T13:22 Chatterbox নমুনা চলছে bbd545b086b64db6924d8f51a324bc8c",
-  "12-29T13:22 auto: commit 8e6199a to dev: docs: weak point - missed the established final voice engine\n\nCo-Authored-By: Cl",
-  "12-29T13:44 doing gaze: cartoon-assets@dev engine/gaze.py (new) + engine/scene.py; test on synthetic eyes; then stills with real pictures",
-  "12-29T13:58 Sajib: ভয়েস পিছানো; নোট ছোট করা হয়েছে",
-  "12-29T14:05 শুরু: cartoon-assets@dev engine/gaze.py (new); আসল face ছবিতে test; scene.py hook পরের ধাপ",
-  "12-29T14:08 auto: gh_commit f87c980 to cartoon-assets@dev: engine: add gaze.py (opt-in iris shift + gaze track); not yet hooked into scene.",
-  "12-29T14:10 auto: commit d695830 to dev: feat: hook gaze into scene.py (opt-in; not yet run)",
-  "12-29T14:10 cartoon-assets@dev d695830: gaze hooked into engine/scene.py; not run",
-  "12-29T14:11 auto: commit 1152d4f to dev: ci: add claude-exec workflow so run_command works here (Sajib approved)",
-  "12-29T14:11 auto: commit 42f6f17 to dev: ci: gaze stills check on dev push (no main change)",
-  "12-29T14:13 auto: commit 5e05339 to dev: ci: print gaze check log",
-  "12-29T14:15 cartoon-assets@dev 5e05339: gaze-stills.yml runs on push; gaze-off diff 0; images not viewed by agent",
-  "12-29T14:18 gaze fix: black notches + uneven iris shift; file cartoon-assets@dev engine/gaze.py; test on Sajib's a_eyes crop",
-  "12-29T14:23 gaze fix start: measure eyes from sheets (attached 1000173592/593/543/548), edit cartoon-assets@dev engine/gaze.py + character.json",
-  "12-29T14:25 auto: gh_commit ab691de to cartoon-assets@dev: gaze: measured eye shapes per expression (opening polygon + iris ellipse); no au"
+  "12-29T14:25 gh_commit ab691de to cartoon-assets@dev: gaze measured eye shapes"
  ],
  "notes": [
   "সহজ ছোট বাংলা; কনফিউজড হলে উপমা দিয়ে।",
   "REFERENCE.md পড়ো; রেফারেন্স ভিডিও আবার চাইবে না। পুরোনো মেয়ের ছবি/কোড নয়।",
-  "প্রতিটা কাজের আগে-পরে checkpoint।",
+  "প্রতিটা কাজের আগে-পরে checkpoint; বাতিল তথ্য জমতে দিও না, মুছে ছোট রাখো।",
   "Sajib GPT-র মতামত পেস্ট করে; যাচাই করে নিজের মত বলো।",
-  "ভয়েসের কাজ Sajib পিছিয়ে দিয়েছে: সে না বলা পর্যন্ত ভয়েস নয়। পরে: শুধু English, চরিত্রভেদে আলাদা গলা, প্রিভিউ edge।",
+  "ভয়েসের কাজ Sajib না বলা পর্যন্ত নয়।",
   "Acting ও story JSON একসঙ্গে design; হাঁটা/বসা পরে।",
-  "ছবি private cartoon-assets@dev-এ। আনা না গেলে চাও: নারী 1000173592/593, পুরুষ 1000173543/548, গ্রাম 1000173550.webp।",
-  "gaze: auto iris detection দাগ রাখে; config-এ মাপা চোখের আকার ভালো (crop test)।",
+  "ছবি private cartoon-assets@dev-এ। আনা না গেলে শুধু দরকারিটা চাও: নারী 1000173592/593, পুরুষ 1000173543/548, গ্রাম 1000173550.webp।",
   "মেয়ের বন্ধ চোখের নিচে মণি দেখা যায় (gaze ছাড়াও); পরে দেখতে হবে।"
  ],
- "plan": "লক্ষ্য: REFERENCE.md স্টাইলের 2D কাট-আউট ভিডিও; নিজের চরিত্র; গ্রাম, শহর। Sajib স্ক্রিপ্ট দেয়, Claude MCP দিয়ে চালায়, ছবি Sajib GPT-তে বানায়। কাজ চলছে (শুধু প্ল্যানিং অবস্থা আর নয়)।\nনিয়ম: এক রেন্ডারার; নতুন চরিত্র = ছবি + কনফিগ। প্রতি ধাপ: কাজ → টেস্ট → Sajib-এর পছন্দ → done। 16:9 ও 9:16 দুটোই; দৈর্ঘ্য স্ক্রিপ্ট অনুযায়ী।\n\nধাপ ১ চরিত্র প্রমাণ: শেষ।\nধাপ ২ ভয়েস + ঠোঁট: Sajib পিছিয়ে দিয়েছে; পরে।\nএখন acting: gaze → head/nod → listener → body/gesture (ঠোঁট phoneme পরে)।\nধাপ ৩ হাঁটা, বসা-ওঠা, ঘোরা, জিনিস ধরা।\nধাপ ৪ চরিত্র, পোশাক, জায়গা, জিনিসের লাইব্রেরি।\nধাপ ৫ স্ক্রিপ্ট → শট প্ল্যান (json) → দৃশ্য → প্রিভিউ।\nপরে: ফাইনাল রেন্ডার, কন্ট্রোল প্যানেল।\n\nখোলা প্রশ্ন: ফ্ল্যাট ছবি থেকে হাত/মাথা আলাদা স্তর করার সেরা পদ্ধতি।",
- "report": "done: gaze hook (d695830); Sajib-এর দেওয়া a_eyes ছবি দেখা: কালো দাগ, সমান কাটা, টেরা ভাব। sandbox-এ নতুন পদ্ধতি (প্রতি চোখের opening polygon + iris ellipse) ছবির crop-এ পরিষ্কার ফল। not done: repo-তে কোড বদল নেই। left: আসল sheet থেকে cell coords মাপা, gaze.py বদল, stills, ভিডিও, head/nod।"
+ "plan": "REFERENCE.md স্টাইলের 2D কাট-আউট ভিডিও; নিজের চরিত্র; গ্রাম, শহর। এক রেন্ডারার; নতুন চরিত্র = ছবি + কনফিগ। প্রতি ধাপ: কাজ → টেস্ট → Sajib-এর পছন্দ → done।\nএখন acting: gaze → head/nod → listener → body/gesture (ঠোঁট phoneme পরে)।\nপরে: ধাপ ৩-৫, ফাইনাল রেন্ডার, কন্ট্রোল প্যানেল।\nখোলা প্রশ্ন: ফ্ল্যাট ছবি থেকে হাত/মাথা আলাদা স্তর করার সেরা পদ্ধতি।",
+ "report": "done: ধাপ ১; gaze hook (d695830); gaze fix commit (ab691de)। not verified: ab691de-র ফল। left: gaze টেস্ট, head/nod।"
 }
