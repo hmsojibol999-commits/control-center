@@ -24,13 +24,16 @@ P1 (rest of baseline), P2 to P11.
 
 ## WP2 scope and status (defined 2026-12-31)
 - WP2-C identity, credentials, permissions: DONE (19 findings).
-- WP2-D workflows and job execution (.github/, wrangler.jsonc): TODO.
+- WP2-D workflows and job execution (.github/, wrangler.jsonc): DONE (18 findings).
 - WP2-E remaining MCP tools (release, kaggle, analyze, edit, shot, asset, video-memory, images, htmlspec): TODO.
 - WP2-F context loading, limits, support files, checkpoint-size failure: TODO.
 - Outside WP2: video engine internals (engine/, scripts/, other src/) and skill text content.
 
 ## Next work package
-WP2-D. Do not repeat the worker.ts audit.
+WP2-E. Do not repeat WP2-A to WP2-D.
+
+## Owner attention
+D1: the repo is public, so these records and this audit are readable by anyone. Owner decision needed; nothing was changed.
 
 ## Blockers
 None for documentation. repo_commit, gh_commit, ship, gh_run_workflow, run_command and render_html call autoLog (HANDOFF.md): check the active pointer before writing.

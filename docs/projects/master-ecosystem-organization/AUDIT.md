@@ -154,3 +154,29 @@ Status: Confirmed = read in code (Observed = also seen running); Inferred = foll
 | C19 | account-tools.ts 219-221; onboard-tool.ts 26 | Files are written with mode 100644, dropping an executable bit (same behavior as WP2-A row 8, other tools) | Bug | L | Confirmed |
 
 Safeguards seen: no repo delete tool; ref updates are not forced; gateway takes allowlisted names only, refuses redirects and scrubs its key.
+
+## WP2-D: workflows, job execution, wrangler.jsonc (2026-12-31)
+Read in full on dev (b4cb13f): the 13 files in .github/workflows/, .github/actions/setup-render/action.yml, wrangler.jsonc. Read-only live check: run_command job aaea780072c547f99e8a8d3cb0bf3ba9 (repo visibility, branch protection, release prefixes, delete calls, test list). No failure was reproduced. Scripts called by the workflows were not read. Status, kind and severity as in WP2-C. Paths below omit .github/workflows/.
+
+| ID | File:lines | Finding and impact | Kind | Sev | Status |
+|---|---|---|---|---|---|
+| D1 | repo setting; claude-exec.yml 130-133; render-html-sharded.yml 327-330; edit-media.yml 5-6 | The repo is public. claude-state (profile, project records, user data), command output releases and 158 docuvideo releases are readable by anyone, including notes that concern other repos | Design | H | Confirmed (private=false) |
+| D2 | branch settings | No branch is protected, including main, dev and claude-state. New evidence for WP2-A row 22 and C2: GitHub adds no protection behind the code checks | Design | H | Confirmed |
+| D3 | claude-exec.yml 33-34, 66-72 | The command runs with GH_TOKEN (contents: write), so it can push main or claude-state and delete releases. The main lock (line 89) covers only the commit step; persist-credentials:false (line 51) does not remove the env token | Design | H | Confirmed; push not attempted |
+| D4 | claude-exec.yml 74-83 | The commit step ignores the exit code: a failed or timed-out command still commits and pushes its partial changes | Bug | H | Confirmed by code |
+| D5 | claude-exec.yml 73-80 | The exit code is only written into the notes, so the run shows success when the command failed | Design | M | Confirmed by code |
+| D6 | claude-exec.yml 92-99; no concurrency group except pages.yml 20-22 | Two jobs on one ref can race; the later push is rejected, not retried, and its changes are lost with the runner | Bug | M | Confirmed code; loss Inferred |
+| D7 | claude-exec.yml 118-124 | Notes keep 60+200 lines (marked), 400 chars per line and 60,000 bytes (unmarked); full log cut at 5,000,000 bytes, unmarked | Design | L | Confirmed |
+| D8 | claude-exec.yml 53-58 | setup node with cache:npm likely fails on a repo without a lock file, so the command never runs | Bug | M | Inferred |
+| D9 | claude-exec.yml 40, 77 | Job limit 65 min includes setup; a 60 min command with over 5 min of setup would be killed by the job limit | Design | L | Inferred |
+| D10 | kaggle.yml 69-74; analyze-media.yml 103-109; screenshot.yml 100-105 | Old-release cleanup has no error guard under set -euo pipefail and runs before publishing: one failed delete (e.g. two jobs at once) loses the new result. claude-exec.yml 126 has the guard | Bug | M | Confirmed code; trigger Inferred |
+| D11 | render-video.yml 16-17, 35-36, 60-84 | One job has contents: write, keeps checkout credentials, runs npm install scripts and renders the caller's spec. render-html.yml separates render from publish | Design | M | Confirmed |
+| D12 | edit-media.yml 27-31, 52-54, 86-89, 103-110 | Scripts come from any ref given by the caller and run with a contents: write token | Design | M | Confirmed |
+| D13 | render-html-sharded.yml 95-98, 108-113, 235-238 | fail-fast stops all shards on one failure; no automatic retry; voice shards restore the cache but never save it themselves | Design | M | Confirmed code; lost work Inferred |
+| D14 | workflows render-html*.yml, render-video.yml; delete search in cloudflare, src, scripts | No code found that deletes docuvideo- releases; 158 exist, growth is unbounded | Design | M | Confirmed (search only) |
+| D15 | ci.yml 4-9, 41-45 | CI runs only on dev pushes and PRs to main. The Python test list is hand-written; 11 scripts/test_*.py are not in it (capcut, chunk_plan, ear_levels, ear_onsets, flatness_live, fx_model, sound_timing, speakers_live, stage3d, toolbox_libs, visual_inputs); whether they need ffmpeg or a browser was not checked | Design | M | Confirmed |
+| D16 | media-draft-test.yml 7-10, 148-169 | A test job ends with exit 1 on purpose and runs on a dev push that changes the file, leaving a red check that would block ship | Bug | L | Confirmed code |
+| D17 | render-html-sharded.yml 42-56, setup-render/action.yml 49-70 | A missing or unreadable image falls back to unpinned installs with only a notice, so results can differ between paths | Design | L | Confirmed code; difference Inferred |
+| D18 | wrangler.jsonc 3-15 | One Worker, repo and branch are fixed in vars; there is no staging environment | Design | M | Confirmed |
+
+Safeguards seen: job_id is format-checked before use in publish steps; render-html, screenshot and analyze run with read tokens and publish in a separate job; main is refused by the exec commit step.
