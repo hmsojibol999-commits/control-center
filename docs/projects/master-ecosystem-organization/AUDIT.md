@@ -27,3 +27,44 @@ Source: cloudflare/project-tools.ts on dev (dev head at read time: 0b84306). clo
 
 ### Proposed (not decided)
 Explicit repository + project arguments instead of the global pointer; append-only records with large text in separate files referenced by a manifest.
+
+## WP2-A: cloudflare/repo-tools.ts (2026-12-30)
+Source: dev, all 638 lines read. Not inspected: worker.ts, src/guard.ts, src/trim-output.ts, src/run-times.ts. Nothing was executed.
+Type: A = limit or behavior chosen in this code; E = external platform; A+E = both. Status: C = confirmed by reading code; I = inferred from code plus platform behavior, untested; external numbers marked (mem) are from memory, not re-checked.
+
+| # | Function (lines) | Behavior | Type | Impact | Status |
+|---|---|---|---|---|---|
+| 1 | gh, fail (27, 52-57) | GitHub error detail cut to 300 chars, tool error to 800; status headers (rate limit) not surfaced | A | Harder diagnosis | C |
+| 2 | gh, ghJson (47-64) | No retry, timeout or backoff; bare JSON.parse | A | Transient failures reach the caller | C |
+| 3 | ghJson (38-40, 61-64) | Sends JSON Accept header. GitHub contents API omits content for 1-100 MB files in that mode | E | Callers decoding content fail above 1 MB (bears on WP1 state reads) | I |
+| 4 | cut, ok (23-32) | Tool text cut at 60,000 chars with a marker, no continuation; combined across repo_read files | A | Later files lost; line headers can overstate what was returned; one very long line cannot be paged | C |
+| 5 | repo_read (269, 284) | 10 files; 400 lines when no range, with a note | A | Explicit, recoverable | C |
+| 6 | rawFile, repo_read (66-68, 280) | Raw media type reads large files (to 100 MB); decoded as UTF-8 text | E | Large reads work; binary files come back corrupted | C / I |
+| 7 | repo_commit edits (403-405) | File read as text then rewritten: BOM and non-UTF-8 bytes are not preserved | A | Silent data change | I |
+| 8 | repo_commit (388, 396-408) | Mode is 100644 unless executable:true, for content, edits, base64 and rename | A | Silently drops the executable bit of existing files | C |
+| 9 | repo_commit (386-410) | No duplicate-path check; each edit entry starts from the parent commit | A | Two entries for one path can lose one | I |
+| 10 | repo_commit schema (344-355) | message 500, branch 200, path 300, 40 changes, 50 edits; no size cap on content or base64 | A | Big changes need several commits | C |
+| 11 | repo_commit (399, 405, 408, 412) | Text goes inline in one tree request; only base64 uses separate blobs; no chunking or fallback | A+E | Large writes have no reliable fallback | C (request limit untested) |
+| 12 | repo_commit (365-372) | Missing branch is created before edits are validated | A | A failed commit can leave a new branch | C |
+| 13 | repo_commit (417-421) | force:false (safe); any ref update error reported as 'branch moved' | A | Misleading message; no auto retry | C |
+| 14 | repo_commit (422), run_command (545) | onEvent awaited after the action inside the same try | A | If onEvent throws, a done action is reported failed | I |
+| 15 | repo_tree (253-258) | GitHub truncated flag declared but never checked; limit default 400, max 2000, no offset | A+E | Incomplete listing can look complete | C |
+| 16 | blobSha (375-382) | Recursive tree truncation not checked | A+E | Rename may wrongly say file not found | I |
+| 17 | repo_search (319) | Files over 1,000,000 bytes or containing NUL skipped with no notice | A | False 'no match' | C |
+| 18 | repoFiles (113-119) | Whole archive held in memory; error above 80,000,000 bytes; no fallback. Worker memory (128 MB, mem) may fail first | A+E | Large repos cannot be searched | C / I |
+| 19 | repo_search (299-336) | pattern 500, context 5, results 300 max (flagged); lines cut to 220 chars (not flagged) | A | Partial lines | C |
+| 20 | patchSummary, show, diff (175-187, 448, 480-487) | Patch budget 12,000 default, 50,000 max; later patches dropped; no pagination (GitHub 300-file cap, mem) | A+E | Partial diff can look complete | C / I |
+| 21 | repo_git branches, log (441, 457, 473-476) | 100 branches, no pagination; log 50 max, first message line 120 chars | A+E | Silent omission | C |
+| 22 | repo_git delete_branch (466-470) | Only the default branch is refused; no assertWritable | A | claude-state (project records) or dev could be deleted unless GitHub protects them | C (protection not checked) |
+| 23 | findExecRun (192-193) | Searches only the newest 50 dispatch runs | A | An older job reports 'queued' | C |
+| 24 | run_command schema (522-526) | command 8000, commit_message 300, timeout 60 min | A+E | Long scripts must be committed as files | C |
+| 25 | pickLines (226-233) | Lines cut to 400 chars; max 400 lines, so head above 400 (and grep without tail) is silently capped though schema allows 2000 | A | Missing log output | C |
+| 26 | command_result (582-584) | Full log fetch does not check response.ok | A | An error page could be shown as the log | C |
+| 27 | command_result (597-600) | Runs without full.txt: release and tag deleted on read, output then subject to the 60,000 cut | A | Cut output cannot be fetched again from the release | C |
+| 28 | command_result, jobLogs, actions (196-214, 554, 587, 609-612) | 4 images; 2 jobs; 30 error lines; 300 chars per line; 50 s wait; 30 runs; 400 log lines | A | Partial logs, mostly unflagged | C |
+
+### Active-project state
+No direct reference to projects/_active.json or project records. Only link: the onEvent callback (422, 545), wired outside this file. Its text carries no repository name, so another repo's commit is logged without saying which repo.
+
+### Large-file answer
+Reading: works through the raw media type, output capped and pageable by lines. Writing and searching: no reliable fallback (rows 11, 17, 18).
