@@ -4,7 +4,7 @@
  "goal": "ইঞ্জিনে উচ্চমানের 2D ভিডিও: জীবন্ত চরিত্র, আবেগ, স্বাভাবিক হাত-পা, ডিটেল জিনিস।",
  "status": "active",
  "created": "2026-12-29T01:30:47.875Z",
- "updated": "2026-12-30T03:43:12.607Z",
+ "updated": "2026-12-30T03:57:09.699Z",
  "tasks": [
   {
    "id": 1,
@@ -43,7 +43,8 @@
  "log": [
   "12-29T14:25 gh_commit ab691de to cartoon-assets@dev: gaze measured eye shapes",
   "12-30T03:41 auto: commit 32414e2 to claude-state: state: prune stale log, decisions and notes (Sajib request; history keeps old ve",
-  "12-30T03:43 auto: commit abfb40b to dev: gaze: darken bright pixels on the whole iris rim (ragged edges); not visually ve"
+  "12-30T03:43 auto: commit abfb40b to dev: gaze: darken bright pixels on the whole iris rim (ragged edges); not visually ve",
+  "12-30T03:57 auto: commit 25e9552 to dev: gaze check: add silent video (scene + eye close-up) to the release"
  ],
  "notes": [
   "সহজ ছোট বাংলা; কনফিউজড হলে উপমা দিয়ে।",
