@@ -4,18 +4,40 @@
  "goal": "ইঞ্জিনে উচ্চমানের 2D ভিডিও।",
  "status": "paused",
  "created": "2026-12-29T01:30:47.875Z",
- "updated": "2026-12-30T05:45:00.000Z",
+ "updated": "2026-12-30T05:45:31.455Z",
  "tasks": [
-  {"id": 1, "title": "ধাপ ১: নতুন চরিত্র প্রমাণ", "status": "done"},
-  {"id": 2, "title": "ধাপ ২: English ভয়েস + ঠোঁটের মিল", "status": "blocked"},
-  {"id": 3, "title": "ধাপ ৩: হাঁটা, বসা-ওঠা, ঘোরা, জিনিস ধরা", "status": "todo"},
-  {"id": 4, "title": "ধাপ ৪: চরিত্র, পোশাক, জায়গা, জিনিসের লাইব্রেরি", "status": "todo"},
-  {"id": 5, "title": "ধাপ ৫: স্ক্রিপ্ট থেকে শট প্ল্যান ও অটোমেশন", "status": "todo"}
+  {
+   "id": 1,
+   "title": "ধাপ ১: নতুন চরিত্র প্রমাণ",
+   "status": "done"
+  },
+  {
+   "id": 2,
+   "title": "ধাপ ২: English ভয়েস + ঠোঁটের মিল",
+   "status": "blocked"
+  },
+  {
+   "id": 3,
+   "title": "ধাপ ৩: হাঁটা, বসা-ওঠা, ঘোরা, জিনিস ধরা",
+   "status": "todo"
+  },
+  {
+   "id": 4,
+   "title": "ধাপ ৪: চরিত্র, পোশাক, জায়গা, জিনিসের লাইব্রেরি",
+   "status": "todo"
+  },
+  {
+   "id": 5,
+   "title": "ধাপ ৫: স্ক্রিপ্ট থেকে শট প্ল্যান ও অটোমেশন",
+   "status": "todo"
+  }
  ],
  "decisions": [],
  "next": "PAUSED (Sajib 12-30): নিজে থেকে কাজ শুরু করো না।",
  "last_sha": "8e6199a4670e0ed7a3d4a68a47edad9d793e2789",
- "log": [],
+ "log": [
+  "12-30T05:45 auto: commit 0ba9993 to claude-state: state: pause serious-update-note and drop stale log (Sajib request)"
+ ],
  "notes": [
   "PAUSED: 'continue project mcp' বললেও এই প্রজেক্ট resume করো না; Sajib-কে জানাও এটা pause করা।",
   "Sajib নাম ধরে চালু করতে বললে: ধাপ ৩ হাঁটা; কোড ও ছবি cartoon-assets@dev; REFERENCE.md পড়ো; সহজ বাংলা; শুধু English ভয়েস, সে না বলা পর্যন্ত ভয়েস নয়।"
