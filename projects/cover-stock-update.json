@@ -4,7 +4,7 @@
  "goal": "Update repo cover-stock (Flutter, offline Android) into a matching-search-only app for Cover and Glass, then build APK.",
  "status": "active",
  "created": "2026-12-30T07:22:16.063Z",
- "updated": "2026-12-30T12:59:29.407Z",
+ "updated": "2026-12-30T12:59:58.762Z",
  "tasks": [
   {
    "id": 1,
@@ -73,7 +73,8 @@
   "12-30T12:46 auto: run_command 9f17c801: python3 - <<'E'",
   "12-30T12:46 auto: run_command 73c72074: set -e",
   "12-30T12:47 auto: run_command 0110133b: sleep 75; curl -s \"https://api.github.com/repos/$GITHUB_REPOSITORY/actions/runs?branch=dev&per_page=",
-  "12-30T12:59 auto: run_command aa4a7683: mkdir -p /tmp/x; unzip -oq combo_glass_cover_data*.zip -d /tmp/x; cd /tmp/x/combo_parts_extract/data"
+  "12-30T12:59 auto: run_command aa4a7683: mkdir -p /tmp/x; unzip -oq combo_glass_cover_data*.zip -d /tmp/x; cd /tmp/x/combo_parts_extract/data",
+  "12-30T12:59 auto: run_command 8e65515d: mkdir -p /tmp/x; unzip -oq combo_glass_cover_data*.zip -d /tmp/x; grep -h '^CG024' /tmp/x/combo_part"
  ],
  "notes": [
   "User Sajib writes Bangla in Latin letters; reply simple and short",
