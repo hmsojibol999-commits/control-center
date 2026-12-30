@@ -4,7 +4,7 @@
  "goal": "Update repo cover-stock (Flutter, offline Android) into a matching-search-only app for Cover and Glass, then build APK.",
  "status": "planning",
  "created": "2026-12-30T07:22:16.063Z",
- "updated": "2026-12-30T07:27:23.194Z",
+ "updated": "2026-12-30T07:28:46.195Z",
  "tasks": [
   {
    "id": 1,
@@ -45,7 +45,7 @@
  "decisions": [
   "Until Sajib explicitly says to build the APK, this project is data collection only: no code edits, no build."
  ],
- "next": "Receive more data; batch 1 grouping (one group?) still unconfirmed.",
+ "next": "Receive more data. Unlabelled data = Glass Flat.",
  "last_sha": "0b84306d4b3826404e45436fb3e31f2924f9a6e7",
  "log": [],
  "notes": [
@@ -56,7 +56,8 @@
   "RULE from Sajib (12-30): only collect and save his data until he says build APK. Save every new data batch with a checkpoint.",
   "Duplicates: Claude removes them from Sajib's data, and the app must also block/merge duplicates on manual add or import. Same model name under different brands (e.g. C3) is not a duplicate.",
   "BATCH2 (photo, one card=one group, type unconfirmed): HOT60,HOT60i,HOT50,HOT50i,SMART 9; SPARK GO 1,SPARK GO 2,SPARK 30 5G,SPARK 30C 5G,SPARK40,SPARK40C,POP9; Y19S,Y19S PRO(printed \"Y19S/ PRO\"),Y21D,Y29,Y39; Realme C73,C75,14X,V60PRO; OP A5,K13X",
-  "Sajib 12-30: these are GLASS FLAT; he will say himself which data is Cover or Curved. Do not ask type; unlabelled = Glass Flat. Batch 2 = Flat. Batch 1 taken as Flat (told him); one group or not still unconfirmed."
+  "Sajib 12-30: these are GLASS FLAT; he will say himself which data is Cover or Curved. Do not ask type; unlabelled = Glass Flat. Batch 2 = Flat. Batch 1 taken as Flat (told him); one group or not still unconfirmed.",
+  "CONFIRMED by Sajib: every model in batch 1 takes the same one glass (one group), Glass Flat."
  ],
  "plan": "WHAT: Home has two buttons GLASS and COVER plus search. Glass has Curved and Flat. Brand cards (name + colour, no official logos), tap shows models. Searching a model shows all matching models. Manual add/edit/delete of models and matches inside the app.\nREMOVE: Lens and other types, stock count, order list, all current model/match/stock data. Stop the build-time TechAPI catalogue fetch so old data does not return.\nHOW: Put user's data into assets before the APK build. Never guess matches; ask. Work on dev, not main. No code edits until user says yes and says 'data sesh'.\nRAW DATA batch 1 (match group and type Flat/Curved/Cover NOT yet confirmed):\nOPPO: A11,A11X,A15,A15S,A16,A16E,A16K,A16S,A17,A17K,A31,A35,A5 2020,A53S 5G,A55 5G,A56 5G,A57 4G,A57 5G,A57E,A58 5G,A58X,A77 4G,A77 5G,A77S,A78,A8,A9 2020,A97,A18,A38 4G,A49\nREALME: 5,5I,5S,6I,10 5G,10S,10T 5G,C3,C11,C12,C15,C20,C20A,C21,C21Y,C25,C25S,C25Y,C30,C30S,C31,C33,C35,C3I,NARZO 10,NARZO 10A,20,20A,30A,50 5G,50A,50I,V11,V11S,V20,V23,V23I\nSAMSUNG: A12,A13,A13 5G,M13 5G,M23,M32 5G,M33,A02,A02S,A03,A03S,A03 CORE,A04,A04S,A04E,A04 CORE\nINFINIX: HOT8,HOT 12 PRO,HOT 12I,HOT 20I,HOT 30I,SMART7,SMART5,SMART6,SMART6 HD,S18,A60\nONEPLUS: NORD N300\nTECNO: SPARK 10,SPARK 10C,SPARK GO 2023,SPARK 9 PRO,POP7 PRO,SPARK 4,SPARK 4 LITE,SPARK 6 GO,SPARK 7,SPARK 7T,SPARK 8,SPARK 8T,SPARK 9T,POP 5LTE\nVIVO: Y01,Y02,Y02S,Y11S,Y11 2023,Y12A,Y12G,Y12S,Y15A,Y15S,Y16,Y17S,Y20,Y27,Y20A,Y20G,Y20I,Y20S,Y20S(G),Y21,Y21A,Y21E,Y21S,Y21T,Y22,Y22S,Y31,Y32T,Y33S,Y33T,Y35,Y51 2020,Y51A,Y52 5G,Y52S,Y52T,Y53S,Y54S,Y55 5G,Y56,Y72 5G,Y72T,Y74S,Y75 5G,Y76 5G,Y76S,Y77,T1 5G,T1 X,T1X 4G,T2X 5G,Y02T,Y03,Y18,Y18E,Y28\nIQOO: Z3,Z6\nREDMI: A1,A1+,A2,A2+,10 5G,NOTE 11E,11 PRIME,11 PRIME 5G\nPOCO: C3,C31,M4,M5,C50,C51\nMOTOROLA: E13,E22,E22I"
 }
