@@ -25,13 +25,13 @@ P1: in progress (WP2 audit). Not started: P2 to P11.
 ## WP2 scope and status (defined 2026-12-31)
 - WP2-C identity, credentials, permissions: DONE (19 findings).
 - WP2-D workflows and job execution (.github/, wrangler.jsonc): DONE (18 findings).
-- WP2-E1 release, kaggle, analyze tools: IN PROGRESS. release DONE (5 findings), kaggle DONE (11); analyze TODO.
+- WP2-E1 release, kaggle, analyze tools: DONE. release (5 findings), kaggle (11), analyze (13).
 - WP2-E2 edit, shot, asset, video-memory, images, htmlspec: TODO.
 - WP2-F context loading, limits, support files, checkpoint-size failure: TODO.
 - Outside WP2: video engine internals (engine/, scripts/, other src/) and skill text content.
 
 ## Next work package
-WP2-E1 (analyze). Do not repeat WP2-A to WP2-D.
+WP2-E2: edit, shot, asset, video-memory, images, htmlspec (one module at a time, save after each). Do not repeat WP2-A to WP2-E1.
 
 ## Owner attention
 D1 decided (owner, 2026-12-31): the repo stays PUBLIC; do not propose private. Never put secrets or sensitive personal data in public GitHub files.
