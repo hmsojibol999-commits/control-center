@@ -40,7 +40,6 @@ What has really been tested: [CAPABILITIES.md](CAPABILITIES.md).
 | `examples/` | Sample specs and HTML pages. |
 | `presets/` | `make_video` presets, loaded by `src/presets.ts`. |
 | `projects/<name>/` | Small sites published to GitHub Pages (public). |
-| `videos/` | Script and source of made videos. |
 | `music/` | Optional music for local runs. |
 | `wrangler.jsonc` | Cloudflare Worker and GitHub repository settings. |
 

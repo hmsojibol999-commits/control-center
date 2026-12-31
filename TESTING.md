@@ -13,7 +13,7 @@
 - Not run: `*_live.py`.
 - Sizes: 1920x1080 and 1080x1080 at 30 and 60 fps gave exact size, fps and frame count (2 s clip).
 - Previews of pages that read VOICE (e.g. examples/html/test-short.html): pass the voiceover lines from the .spec.json, else the preview fails (12-16, 3 jobs).
-- Old examples: `en-short-*` and `test-video-2` need voiceover lines (they read VOICE); with lines they render.
+- Old examples: `en-short-ep01-discuss-about` need voiceover lines (they read VOICE); with lines they render.
 
 ## Termux (phone)
 Only `scripts/termux_get.sh` and `scripts/termux_upload.sh` run on the phone (`pkg install jq curl`). Tests on Termux: not verified.
