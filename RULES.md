@@ -49,6 +49,37 @@ Short version: `AGENT_CARD.md`.
 - FIRST LINE of every reply while working on a repo: `<repo> | <branch>`, then who, which project, next step. When the repo changes, the line changes at once. `project_resume` shows `ACTIVE REPO` on top for this.
 - Ask first, as everywhere: ship, money, public links, deleting data. Render autoDeploys Syrvexa-Core `main`.
 
+## 3e. Project and memory rules (Sajib, 12-31; approved)
+
+Project = one running job: plan -> progress -> done. Where this section differs from 3a, this section is what Sajib wants. NOT BUILT marks a part the tools cannot do yet: do not claim it.
+
+| Kind | Memory lives in | At the end |
+|---|---|---|
+| Other-repo project (run from control-center) | plan, checkpoints, notes, progress all in THAT repo, on its `dev`; no list or checkpoint of it piles up in control-center. BUILT on dev (not live until ship + connector refresh): new projects only; control-center keeps just a pointer; old states stay. State file: .project/<slug>.json. NOTE: before this, all state was on control-center `claude-state` | remove project memory |
+| control-center project (engine update or a named job) | control-center | remove project memory |
+| Channel video (English learning) | permanent channel memory (`video_memory`); never two videos with the same word or grammar | keep |
+| Random video | temporary memory. BUILT on dev (not live until ship): `video_memory` with `random:true` | clean it when the video is done |
+| Random talk, work or render (no project) | temporary handoff for another session; when the work is done the agent itself asks to delete it. BUILT on dev (not live until ship): `project_checkpoint` field `handoff` | delete after his yes |
+
+- Project memory = handoff + the important points of the chat for that project only.
+- All note files follow one rule set (below).
+
+### Note files: one rule set
+
+| File | What goes in |
+|---|---|
+| `GAPS.md` | a missing tool or power |
+| `WEAK_POINTS.md` | Claude's own mistake, and what to do next time |
+| `WAITING.md` | a project Sajib plans but has not started (3b) |
+| `TRAPS.md` | what breaks what when a file is changed |
+| `KEPT_NOTES.md` | facts and decisions kept from deleted docs |
+
+- One fact goes in one file only. Write it in the same turn: date, what happened, why it matters.
+- Add new lines; never rewrite old ones. When solved, append `DONE <date> (commit)` to the line.
+- Delete a line only when Sajib says so. Only exception: the started-project line in `WAITING.md` (3b).
+- Read only the lines the task needs.
+- control-center and some other repos are PUBLIC: never put secrets or private facts in notes; deleted text stays in git history.
+
 ## 3b. Waiting list
 
 - `WAITING.md` lists projects the user plans but has NOT started.

@@ -2,13 +2,16 @@
 // Any Claude account connected to this MCP server can call project_resume and continue where the previous one stopped.
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
-import { ok, fail, ghJson, seg, defRef, headSha, type RepoEnv } from "./repo-tools.js";
+import { ok, fail, ghJson, seg, defRef, headSha, repoEnv, type RepoEnv } from "./repo-tools.js";
 import { SKILLS, skillType } from "./skills.js";
 import { openVideoLine, type Channel } from "../src/video-memory-lib.js";
 import { canAutoLog } from "../src/guard.js";
+import { STATE_BRANCH, REPO_DIR, findState, createState, isStateOnly, type Io, type Place } from "../src/project-store.js";
+import { codeHead } from "./dev-tools.js";
 
-const STATE_BRANCH = "claude-state";
 export const VIDEO_STATE = "video/channel.json";
+// Work that belongs to no project: one temporary note for the next session, apart from the active-project pointer.
+const HANDOFF = "handoff.json";
 
 export const INSTRUCTIONS = [
   "DocuVideo MCP: video tools plus GitHub repo tools for the control-center repo. The rules live in files; this text only points to them.",
@@ -68,9 +71,9 @@ async function ensureBranch(env: RepoEnv): Promise<void> {
   branchReady = true;
 }
 
-export async function readJson<T>(env: RepoEnv, path: string): Promise<{ data: T; sha: string } | null> {
+export async function readJson<T>(env: RepoEnv, path: string, branch: string = STATE_BRANCH): Promise<{ data: T; sha: string } | null> {
   try {
-    const f = await ghJson<{ content: string; sha: string }>(env, `/contents/${seg(path)}?ref=${STATE_BRANCH}`);
+    const f = await ghJson<{ content: string; sha: string }>(env, `/contents/${seg(path)}?ref=${branch}`);
     return { data: JSON.parse(b64dec(f.content)) as T, sha: f.sha };
   } catch (e) {
     if (e instanceof Error && e.message.startsWith("GitHub 404")) return null;
@@ -78,22 +81,29 @@ export async function readJson<T>(env: RepoEnv, path: string): Promise<{ data: T
   }
 }
 
-export async function writeJson(env: RepoEnv, path: string, data: unknown, sha: string | undefined, message: string): Promise<void> {
-  await ensureBranch(env);
+export async function writeJson(env: RepoEnv, path: string, data: unknown, sha: string | undefined, message: string, branch: string = STATE_BRANCH): Promise<void> {
+  if (branch === STATE_BRANCH) await ensureBranch(env);
   await ghJson(env, `/contents/${seg(path)}`, {
     method: "PUT",
-    body: JSON.stringify({ message, content: b64enc(JSON.stringify(data, null, 1)), branch: STATE_BRANCH, ...(sha ? { sha } : {}) }),
+    body: JSON.stringify({ message, content: b64enc(JSON.stringify(data, null, 1)), branch, ...(sha ? { sha } : {}) }),
   });
 }
 
+// Commits in another repo carry [skip ci] so saving progress starts no build or deploy there.
+const placeEnv = (env: RepoEnv, p: Place): RepoEnv => repoEnv(env, p.repo);
+const store = (env: RepoEnv): Io => ({
+  read: <T>(p: Place) => readJson<T>(placeEnv(env, p), p.path, p.branch),
+  write: (p, data, sha, message) => writeJson(placeEnv(env, p), p.path, data, sha, p.repo ? `${message} [skip ci]` : message, p.branch),
+});
+
 async function mutate(env: RepoEnv, slug: string, fn: (s: State) => void): Promise<State> {
   for (let attempt = 0; ; attempt++) {
-    const cur = await readJson<State>(env, `projects/${slug}.json`);
+    const cur = await findState<State>(store(env), slug);
     if (!cur) throw new Error(`Project "${slug}" not found. Use project_start first.`);
     fn(cur.data);
     cur.data.updated = new Date().toISOString();
     try {
-      await writeJson(env, `projects/${slug}.json`, cur.data, cur.sha, `state: ${slug}`);
+      await store(env).write(cur.place, cur.data, cur.sha, `state: ${slug}`);
       return cur.data;
     } catch (e) {
       const conflict = e instanceof Error && /GitHub (409|422)/.test(e.message);
@@ -110,6 +120,13 @@ async function setActive(env: RepoEnv, slug: string): Promise<void> {
 /** A finished project is removed so only unfinished work stays in the state branch. */
 async function removeProject(env: RepoEnv, slug: string): Promise<void> {
   const active = await readJson<{ slug: string }>(env, "projects/_active.json");
+  const found = await findState<State>(store(env), slug);
+  if (found?.place.repo) {
+    await ghJson(placeEnv(env, found.place), `/contents/${seg(found.place.path)}`, {
+      method: "DELETE",
+      body: JSON.stringify({ message: `finished: ${slug} [skip ci]`, sha: found.sha, branch: found.place.branch }),
+    });
+  }
   const paths = [`projects/${slug}.json`, ...(active?.data.slug === slug ? ["projects/_active.json"] : [])];
   for (const path of paths) {
     const cur = await readJson<unknown>(env, path);
@@ -142,16 +159,18 @@ export async function autoLog(env: RepoEnv, text: string, repo: string = env.GH_
   try {
     const a = await readJson<{ slug: string }>(env, "projects/_active.json");
     if (!a) return;
-    const p = await readJson<State>(env, `projects/${a.data.slug}.json`);
+    const p = await findState<State>(store(env), a.data.slug);
     if (!p || !canAutoLog(p.data.status, p.data.repo ?? env.GH_REPO, repo)) return;
     await mutate(env, a.data.slug, (s) => pushLog(s, `auto: ${text}`));
   } catch { /* never block the real work */ }
 }
 
 async function summary(env: RepoEnv, slug: string, commits: number): Promise<string> {
-  const cur = await readJson<State>(env, `projects/${slug}.json`);
+  const cur = await findState<State>(store(env), slug);
   if (!cur) throw new Error(`Project "${slug}" not found.`);
   const s = cur.data;
+  const where = cur.place.repo ? `repo ${cur.place.repo}: ${cur.place.path}, ref ${cur.place.branch}` : `${cur.place.path}, ref ${STATE_BRANCH}`;
+  const code = repoEnv(env, s.repo); // commits and CI below come from the project's repo
   const done = s.tasks.filter((t) => t.status === "done").length;
   const mark = (t: Task) => (t.status === "done" ? "[done]" : `[${t.status}]`);
   // Done tasks are cut to 60 chars to save tokens; the full text stays in the state file.
@@ -162,27 +181,30 @@ async function summary(env: RepoEnv, slug: string, commits: number): Promise<str
     cut ||= long;
     return `  ${mark(t)} ${t.id}. ${long ? `${text.slice(0, 60)}...` : text}`;
   });
-  if (cut) all.push(`  (full done-task text: repo_read projects/${slug}.json, ref ${STATE_BRANCH})`);
+  if (cut) all.push(`  (full done-task text: repo_read ${where})`);
   const stage = s.status === "planning" ? ["", "PLANNING STAGE: work has NOT started. Finish the plan with the user; after his yes: project_checkpoint status active."] : [];
   const out = [`# ${s.name} [${s.status}] updated ${s.updated.slice(0, 16)}`, ...stage, "", "## PLAN", `Goal: ${s.goal}`, ...(s.plan ? ["", "What / why / how:", s.plan] : []), "", `## PROGRESS (${done}/${s.tasks.length} done, ${s.tasks.length - done} left)`, ...all];
   out.push("", "## SESSION NOTES (from the last chat with the user; follow them)", ...(s.notes?.length ? s.notes.map((n) => `  - ${n}`) : ["  (none saved)"]));
   if (s.report) out.push("", "## REPORT (latest progress report)", s.report);
   out.push("", "## NEXT", `  ${s.next || "(not set)"}`);
-  if (s.decisions.length) out.push("", "## DECISIONS", ...(s.decisions.length > 30 ? [`  (${s.decisions.length - 30} older: repo_read projects/${slug}.json, ref ${STATE_BRANCH})`] : []), ...s.decisions.slice(-30).map((d) => `  - ${d}`));
+  if (s.decisions.length) out.push("", "## DECISIONS", ...(s.decisions.length > 30 ? [`  (${s.decisions.length - 30} older: repo_read ${where})`] : []), ...s.decisions.slice(-30).map((d) => `  - ${d}`));
   // Last 3 only to save tokens; the full log stays in the state file.
   if (s.log.length) out.push("", "## RECENT LOG", ...s.log.slice(-3).map((l) => `  ${l}`));
-  out.push("", "## REPO");
-  const branch = await headSha(env, "dev").then(() => "dev").catch(() => defRef(env));
+  out.push("", "## REPO" + (s.repo ? ` (${s.repo})` : ""));
+  const branch = await headSha(code, "dev").then(() => "dev").catch(() => defRef(code));
   try {
-    const list = await ghJson<Array<{ sha: string; commit: { message: string } }>>(env, `/commits?sha=${encodeURIComponent(branch)}&per_page=${commits}`);
+    const list = await ghJson<Array<{ sha: string; commit: { message: string } }>>(code, `/commits?sha=${encodeURIComponent(branch)}&per_page=${commits}`);
     out.push(`Latest commits on ${branch}:`, ...list.map((c) => `  ${c.sha.slice(0, 7)} ${c.commit.message.split("\n")[0].slice(0, 90)}`));
     if (s.last_sha && list[0] && !list[0].sha.startsWith(s.last_sha.slice(0, 7))) {
-      const cmp = await ghJson<{ ahead_by: number; files?: Array<{ filename: string; status: string }> }>(env, `/compare/${s.last_sha}...${branch}`);
-      out.push(`Changed since last checkpoint: ${cmp.ahead_by} commits, ${(cmp.files ?? []).length} files`,
-        ...(cmp.files ?? []).slice(0, 15).map((f) => `  ${f.status[0].toUpperCase()} ${f.filename}`));
+      const cmp = await ghJson<{ ahead_by: number; files?: Array<{ filename: string; status: string }> }>(code, `/compare/${s.last_sha}...${branch}`);
+      const all = (cmp.files ?? []).map((f) => f.filename);
+      const changed = (cmp.files ?? []).filter((f) => !f.filename.startsWith(`${REPO_DIR}/`));
+      if (isStateOnly(all)) out.push("No code changes since last checkpoint.");
+      else out.push(`Changed since last checkpoint: ${cmp.ahead_by} commits, ${changed.length} files`,
+        ...changed.slice(0, 15).map((f) => `  ${f.status[0].toUpperCase()} ${f.filename}`));
     } else if (s.last_sha) out.push("No code changes since last checkpoint.");
     if (list[0]) {
-      const cr = await ghJson<{ check_runs: Array<{ name: string; status: string; conclusion: string | null }> }>(env, `/commits/${list[0].sha}/check-runs?per_page=20`);
+      const cr = await ghJson<{ check_runs: Array<{ name: string; status: string; conclusion: string | null }> }>(code, `/commits/${await codeHead(code, list[0].sha)}/check-runs?per_page=20`);
       out.push(`CI on ${branch} head: ${cr.check_runs.map((r) => `${r.name}=${r.conclusion ?? r.status}`).join(", ") || "no runs"}`);
     }
   } catch (e) { out.push(`(live repo check unavailable: ${e instanceof Error ? e.message.slice(0, 120) : e})`); }
@@ -227,6 +249,24 @@ async function activeRepoText(env: RepoEnv): Promise<string> {
   return "";
 }
 
+async function saveHandoff(env: RepoEnv, text: string): Promise<string> {
+  const cur = await readJson<unknown>(env, HANDOFF);
+  if (text.trim()) {
+    await writeJson(env, HANDOFF, { text, updated: new Date().toISOString() }, cur?.sha, "handoff");
+    return "Handoff saved. When that work is finished, ask the user to delete it.";
+  }
+  if (!cur) return "No handoff to delete.";
+  await ghJson(env, `/contents/${seg(HANDOFF)}`, { method: "DELETE", body: JSON.stringify({ message: "handoff done", sha: cur.sha, branch: STATE_BRANCH }) });
+  return "Handoff deleted.";
+}
+
+async function handoffText(env: RepoEnv): Promise<string> {
+  try {
+    const h = await readJson<{ text: string; updated: string }>(env, HANDOFF);
+    return h ? `## HANDOFF (temporary, no project; saved ${h.data.updated.slice(0, 16)})\n${h.data.text}\nIf this work is finished, ask the user to delete it; after his yes: project_checkpoint handoff "".\n\n` : "";
+  } catch { return ""; }
+}
+
 // A half-made video is shown to the next agent too.
 async function videoText(env: RepoEnv): Promise<string> {
   try {
@@ -261,16 +301,16 @@ export function registerProjectTools(server: McpServer, env: RepoEnv): void {
   }, async ({ name, goal, tasks, session_notes, plan, repo }) => {
     try {
       const slug = slugify(name);
-      if (await readJson<State>(env, `projects/${slug}.json`)) throw new Error(`Project "${slug}" already exists. Use project_resume.`);
+      if (await readJson<unknown>(env, `projects/${slug}.json`)) throw new Error(`Project "${slug}" already exists. Use project_resume.`);
       const now = new Date().toISOString();
       const state: State = {
         slug, name, goal, repo: repo || env.GH_REPO, status: "planning", created: now, updated: now,
         tasks: tasks.map((title, i) => ({ id: i + 1, title, status: "todo" as const })),
-        decisions: [], next: "Agree the plan with the user, then checkpoint status active", last_sha: await devSha(env), log: [], notes: session_notes ?? [], plan,
+        decisions: [], next: "Agree the plan with the user, then checkpoint status active", last_sha: await devSha(repoEnv(env, repo)), log: [], notes: session_notes ?? [], plan,
       };
-      await writeJson(env, `projects/${slug}.json`, state, undefined, `start: ${slug}`);
+      const warning = await createState(store(env), slug, state, state.repo, env.GH_REPO);
       await setActive(env, slug);
-      return ok(`Saved plan of "${slug}" (${tasks.length} tasks), stage planning. Do not edit yet: after the user's yes, project_checkpoint status active.`);
+      return ok(`Saved plan of "${slug}" (${tasks.length} tasks), stage planning. Do not edit yet: after the user's yes, project_checkpoint status active.${warning ? ` ${warning}` : ""}`);
     } catch (e) { return fail(e); }
   });
 
@@ -291,11 +331,14 @@ export function registerProjectTools(server: McpServer, env: RepoEnv): void {
       status: z.enum(["planning", "active", "paused", "done"]).optional(),
       plan: z.string().min(1).max(20000).optional().describe("Replaces the plan"),
       repo: z.string().max(100).optional(),
+      handoff: z.string().max(3000).optional().describe("Work with no project: temporary note, all else ignored; \"\" deletes (after user's yes)"),
     },
   }, async (a) => {
     try {
+      if (a.handoff !== undefined) return ok(await saveHandoff(env, a.handoff));
       const slug = await resolveSlug(env, a.name);
-      const sha = await devSha(env);
+      const found = await findState<State>(store(env), slug);
+      const sha = await devSha(repoEnv(env, a.repo || found?.data.repo));
       const missing: number[] = [];
       let notesFull = false;
       const s = await mutate(env, slug, (st) => {
@@ -341,12 +384,12 @@ export function registerProjectTools(server: McpServer, env: RepoEnv): void {
       commits: z.number().int().min(1).max(15).default(5),
     },
   }, async ({ name, commits }) => {
-    const head = (await activeRepoText(env)) + (await profileText(env));
+    const head = (await activeRepoText(env)) + (await profileText(env)) + (await handoffText(env));
     let profile = "";
     try {
       const slug = await resolveSlug(env, name);
       // A paused project that was not asked for by name gets a short notice, not the whole report.
-      const cur = name ? null : await readJson<State>(env, `projects/${slug}.json`);
+      const cur = name ? null : await findState<State>(store(env), slug);
       if (cur?.data.status === "paused") {
         return ok(`${head}${await videoText(env)}# ${cur.data.name} [paused]\nThe user paused this project: do not work on it, tell him it is paused. Only if he asks for it: project_resume name "${slug}".`);
       }

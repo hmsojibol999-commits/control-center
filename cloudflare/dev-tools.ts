@@ -3,6 +3,7 @@
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { ciPassed, shortBranch } from "../src/guard.js";
+import { isStateOnly } from "../src/project-store.js";
 import { ok, fail, gh, ghJson, rawFile, resolveSha, defRef, repoEnv, REPO_ARG, EXEC_WORKFLOW, findExecRun, type RepoEnv } from "./repo-tools.js";
 
 const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
@@ -34,6 +35,17 @@ export function outline(path: string, text: string, max = 150): string {
     out.push(`${i + 1}: ${l.trim().slice(0, 110)}`);
   }
   return `=== ${path} (${lines.length} lines)\n${out.join("\n")}${more ? "\n…[more]" : ""}`;
+}
+
+// Saved project state (.project/ commits, [skip ci]) has no CI run: judge and merge the code commit under it.
+export async function codeHead(env: RepoEnv, head: string): Promise<string> {
+  let sha = head;
+  for (let i = 0; i < 50; i++) {
+    const c = await ghJson<{ parents: Array<{ sha: string }>; files?: Array<{ filename: string }> }>(env, `/commits/${sha}`);
+    if (c.parents.length !== 1 || !isStateOnly((c.files ?? []).map((f) => f.filename))) break;
+    sha = c.parents[0].sha;
+  }
+  return sha;
 }
 
 async function startExec(env: RepoEnv, command: string, ref: string): Promise<string> {
@@ -136,7 +148,7 @@ export function registerDevTools(server: McpServer, baseEnv: RepoEnv, onEvent?: 
     try {
       const env = repoEnv(baseEnv, repo);
       const target = shortBranch(base || defRef(env));
-      const sha = await resolveSha(env, head);
+      const sha = await codeHead(env, await resolveSha(env, head));
       if (require_ci) {
         const read = async () => (await ghJson<{ check_runs: Array<{ name: string; status: string; conclusion: string | null }> }>(
           env, `/commits/${sha}/check-runs?per_page=50`)).check_runs;

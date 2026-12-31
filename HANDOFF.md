@@ -73,7 +73,7 @@ Not done on purpose: a template/JSON video builder (it would make videos look al
 
 - Media in and out (project media-io-and-briefing): `edit_media` action `import` {url: Drive link, name} downloads into a private draft; mode `share` makes a PUBLIC release + tap link (ask Sajib first; remove with action delete, media_id share-...); `result` waits up to 50 s itself (call again if in_progress). The final render is capped at 20 Mbps (GitHub asset limit 2 GiB). Frame sheets include effect and transition middles.
 - Captions: `texts` and `subs` lines with Bangla and English letters are drawn by Chromium (`caption_pngs` in `scripts/edit_run.py`, one browser start), all other lines by drawtext.
-- `POWERS.md` sections 1-2 are shown by `project_resume` (max 2600 chars; section 3 is read on demand): keep them short.
+- `POWERS.md` sections 1-2 are shown by `project_resume` (max 5000 chars; section 3 is read on demand): keep them short.
 
 ## Capabilities
 Read `CAPABILITIES.md` first. Section A lists only what a real test proved, so do not re-test it. Add a line there only after a test; failures and guesses go in section C.
@@ -89,7 +89,7 @@ Read `CAPABILITIES.md` first. Section A lists only what a real test proved, so d
 
 ## Memory layers (project memory-upgrade, 2026-12-13)
 
-- Layer 1 PROFILE: `PROFILE.md` on dev (falls back to main). `project_resume` prints it first (first 2500 chars), also when no project is active; then it points to `WAITING.md`.
+- Layer 1 PROFILE: `PROFILE.md` on dev (falls back to main). `project_resume` prints it first (first 6000 chars), also when no project is active; then it points to `WAITING.md`.
 - Layer 2 PROJECT: state JSON on branch `claude-state` now has `plan` (set by `project_start`) and `report` (set by `project_checkpoint`, replaced each time). `project_resume` shows both.
 - Layer 3 SESSION: `session_notes`, unchanged (replaced at every checkpoint).
 - `WAITING.md`: planned projects, not started. `GAPS.md`: missing tools/features (sure future projects). `WEAK_POINTS.md`: Claude's own weaknesses noticed while working; not projects, the user fills them slowly.
