@@ -4,7 +4,7 @@
  "goal": "Master Ecosystem Organization System: turn hmsojibol999-commits/control-center into a reliable multi-repository, large-project-capable management and orchestration system. Many sessions; architecture review gate before any structural change.",
  "status": "active",
  "created": "2026-12-30T17:41:14.864Z",
- "updated": "2026-12-31T04:23:11.853Z",
+ "updated": "2026-12-31T04:23:22.888Z",
  "tasks": [
   {
    "id": 1,
@@ -19,7 +19,7 @@
   {
    "id": 3,
    "title": "P2 Existing project-state audit",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": 4,
@@ -72,8 +72,8 @@
   "Owner 2026-12-31: repo stays PUBLIC (do not propose private); never store secrets or sensitive personal data in public GitHub files.",
   "Owner 2026-12-31 (E2-AS12): own visuals only for all video generation; no find_asset/make_image for video pictures; do not disable find_asset globally; skill alignment needs separate authorization."
  ],
- "next": "P2: Existing project-state audit (claude-state). Read-only; inspect existing project records, lifecycle statuses, dependencies, stale pointers and consistency. Do not repeat WP1 or WP2-A to WP2-F. No source changes, run_command, workflow dispatch or destructive operations; documentation commits with [skip ci].",
- "last_sha": "384f72c5ed5b4217ccdea0ad27271663206ca312",
+ "next": "P3: Repository ecosystem inventory. Read-only; do not repeat WP1, WP2 or P2. No run_command, workflow dispatch or destructive operations; docs commits with [skip ci]. Read PROGRESS.md first.",
+ "last_sha": "b804259b6b6bc18439056627166c88b515684de1",
  "log": [
   "12-30T17:41 auto: gh_commit e8330a8 to control-center@dev: docs(master-ecosystem): brief, progress and audit WP1 (project write/resume path",
   "12-30T18:21 auto: commit 0c946ce to claude-state: state: pause cover-stock-update (status only, owner request)",
@@ -109,13 +109,13 @@
   "12-31T04:23 auto: commit b804259 to dev: docs(master-ecosystem): P2 read-back fixes (note count, line range), add per-pro"
  ],
  "notes": [
-  "WP2 baseline A-F is complete; do not repeat those audits.",
-  "WP2-F: 16 findings (H1, M8, L7); see AUDIT.md. The ~22,000-character failure remains unexplained.",
-  "No workflow, runner, deployment, large live checkpoint test or source/support-file change was performed.",
-  "Owner decisions remain: control-center repo PUBLIC; no secrets in public files; Own visuals only for all video generation; find_asset remains enabled globally.",
+  "WP2 baseline A-F and P2 are complete; do not repeat those audits.",
+  "P2 findings P2-PS1..PS14 are in AUDIT.md. They suggest actions only; nothing was fixed.",
+  "cover-stock-update and serious-update-note stay paused; never resume them without the owner. Never delete or mark polishing done without his yes.",
+  "Owner decisions remain: control-center repo PUBLIC; no secrets in public files; own visuals only for all video generation; find_asset stays enabled globally.",
   "Active project and repository context must be verified separately; the global active-pointer and cross-project logging defects remain open.",
-  "Next: P2 existing project-state audit on claude-state. Read-only first; do not repeat WP1 or WP2-A through WP2-F."
+  "Next: P3 repository ecosystem inventory, read-only."
  ],
  "plan": "Canonical documents (control-center, branch dev, folder docs/projects/master-ecosystem-organization/): BRIEF.md (owner requirements, condensed), PROGRESS.md (phases, next action), AUDIT.md (evidence). Read PROGRESS.md first; do not rely on this field for detail.\n\nHow: one work package per session, evidence from source, save after each. Phases 0-10 are read-only audit and design; phase 11+ is implementation, only after the owner approves the architecture.\n\nRules: no new character/size/count limits; no silent truncation; no deletion, migration, permission or main-branch change without approval. Never set this project status=done before the owner says so (done deletes the state file). project_start/checkpoint move projects/_active.json: restore the previous project afterwards with project_resume name=<previous>.",
- "report": "P1 / WP2 baseline audit complete: WP2-A through WP2-F documented. WP2-F added 16 findings (H1 M8 L7). project_resume measured 12,829 chars today; task growth can hide NEXT in the 60,000-char reply. 13 of 16 registry repos lack context notes. Support files have stale/conflicting instructions and PROFILE exceeds its 2,500-char loader. The reported ~22,000-character checkpoint failure remains UNEXPLAINED; no reproduction or large write was attempted. WP2-F committed in audit docs (a2631ac); PROGRESS wording corrected in 384f72c. Checkpoint synced to 384f72c. No source/support files changed; no runner, workflow, deploy or live checkpoint stress test. Open: cross-project logging, WP2-B independent re-audit, file-skills.ts, P3 repo inventory, account/connector/model limits in practice."
+ "report": "P2 done: all 8 project records audited. AUDIT.md section P2, findings P2-PS1..PS14 (H1 M6 L7). Docs commits 07f9302, b804259 (only AUDIT.md and PROGRESS.md), read back. All 8 stored SHAs exist on control-center dev history. High: cover-stock-update tasks show 0/7 although build work exists; do not redo work on resume. Owner decisions: cover-stock build permission and pause; password-like string in old public state history; polishing 'remove?'; removed open work in WAITING.md or not. Not verified: live bots, APKs, builds, deploys, renders. No other project record, source, release or workflow changed. Open from before: cross-project logging, WP2-B re-audit, file-skills.ts, unexplained ~22,000-char failure."
 }
