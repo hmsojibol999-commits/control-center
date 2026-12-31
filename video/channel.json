@@ -39,7 +39,8 @@
   "ALT TOOLS benchmark idea: 60s skeleton video with Blender, Three.js, GSAP, Kokoro, WhisperX, FFmpeg",
   "ALT TOOLS extras: PixiJS, OpenSCAD, Vega-Lite, SoX, faster-whisper, Piper (check license), Remotion (alternative to HyperFrames)",
   "ALT TOOLS quality check: FFprobe, OpenCV, FFmpeg, PySceneDetect. Facts from: NCBI/PubMed, OpenAlex, Crossref, Wikimedia, NASA, USGS",
-  "ALT METHOD voice: Kokoro af_heart (female), chosen by Sajib 12-31; main engine voice rules unchanged"
+  "ALT METHOD voice: Kokoro af_heart (female), chosen by Sajib 12-31; main engine voice rules unchanged",
+  "ALT METHOD render (Sajib 12-31): from the next video, render in parallel like the main engine: 40 frame chunks, 20 at once. Must be added to the alt pipeline (not built yet)"
  ],
  "videos": [
   {
