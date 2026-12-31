@@ -10,6 +10,8 @@ import { STATE_BRANCH, REPO_DIR, findState, createState, isStateOnly, type Io, t
 import { codeHead } from "./dev-tools.js";
 
 export const VIDEO_STATE = "video/channel.json";
+// Work that belongs to no project: one temporary note for the next session, apart from the active-project pointer.
+const HANDOFF = "handoff.json";
 
 export const INSTRUCTIONS = [
   "DocuVideo MCP: video tools plus GitHub repo tools for the control-center repo. The rules live in files; this text only points to them.",
@@ -247,6 +249,24 @@ async function activeRepoText(env: RepoEnv): Promise<string> {
   return "";
 }
 
+async function saveHandoff(env: RepoEnv, text: string): Promise<string> {
+  const cur = await readJson<unknown>(env, HANDOFF);
+  if (text.trim()) {
+    await writeJson(env, HANDOFF, { text, updated: new Date().toISOString() }, cur?.sha, "handoff");
+    return "Handoff saved. When that work is finished, ask the user to delete it.";
+  }
+  if (!cur) return "No handoff to delete.";
+  await ghJson(env, `/contents/${seg(HANDOFF)}`, { method: "DELETE", body: JSON.stringify({ message: "handoff done", sha: cur.sha, branch: STATE_BRANCH }) });
+  return "Handoff deleted.";
+}
+
+async function handoffText(env: RepoEnv): Promise<string> {
+  try {
+    const h = await readJson<{ text: string; updated: string }>(env, HANDOFF);
+    return h ? `## HANDOFF (temporary, no project; saved ${h.data.updated.slice(0, 16)})\n${h.data.text}\nIf this work is finished, ask the user to delete it; after his yes: project_checkpoint handoff "".\n\n` : "";
+  } catch { return ""; }
+}
+
 // A half-made video is shown to the next agent too.
 async function videoText(env: RepoEnv): Promise<string> {
   try {
@@ -311,9 +331,11 @@ export function registerProjectTools(server: McpServer, env: RepoEnv): void {
       status: z.enum(["planning", "active", "paused", "done"]).optional(),
       plan: z.string().min(1).max(20000).optional().describe("Replaces the plan"),
       repo: z.string().max(100).optional(),
+      handoff: z.string().max(3000).optional().describe("Work with no project: temporary note, all else ignored; \"\" deletes (after user's yes)"),
     },
   }, async (a) => {
     try {
+      if (a.handoff !== undefined) return ok(await saveHandoff(env, a.handoff));
       const slug = await resolveSlug(env, a.name);
       const found = await findState<State>(store(env), slug);
       const sha = await devSha(repoEnv(env, a.repo || found?.data.repo));
@@ -362,7 +384,7 @@ export function registerProjectTools(server: McpServer, env: RepoEnv): void {
       commits: z.number().int().min(1).max(15).default(5),
     },
   }, async ({ name, commits }) => {
-    const head = (await activeRepoText(env)) + (await profileText(env));
+    const head = (await activeRepoText(env)) + (await profileText(env)) + (await handoffText(env));
     let profile = "";
     try {
       const slug = await resolveSlug(env, name);

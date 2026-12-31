@@ -59,7 +59,7 @@ Project = one running job: plan -> progress -> done. Where this section differs 
 | control-center project (engine update or a named job) | control-center | remove project memory |
 | Channel video (English learning) | permanent channel memory (`video_memory`); never two videos with the same word or grammar | keep |
 | Random video | temporary memory. NOT BUILT as a separate store | clean it when the video is done |
-| Random talk, work or render (no project) | temporary handoff for another session; when the work is done the agent itself asks to delete it. NOT BUILT | delete after his yes |
+| Random talk, work or render (no project) | temporary handoff for another session; when the work is done the agent itself asks to delete it. BUILT on dev (not live until ship): `project_checkpoint` field `handoff` | delete after his yes |
 
 - Project memory = handoff + the important points of the chat for that project only.
 - All note files (WEAK_POINTS, GAPS, WAITING and the others) follow one rule set. NOT WRITTEN YET.
