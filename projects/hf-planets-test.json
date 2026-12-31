@@ -5,10 +5,10 @@
  "repo": "control-center",
  "status": "active",
  "created": "2026-12-31T15:34:59.453Z",
- "updated": "2026-12-31T15:42:52.003Z",
+ "updated": "2026-12-31T15:43:35.502Z",
  "tasks": [],
  "decisions": [],
- "next": "command_result job efcb0a53bf8b447d8d3f644915f35271; if fail fix test/hf-planets on branch test/hf-planets and rerun run.sh; if pass view sheet.jpg, give out.mp4.",
+ "next": "Wait for Sajib's feedback; then fix in test/hf-planets and rerun run.sh.",
  "last_sha": "fa45911eede8b82a26bc00a9f0222e38a8c1f95e",
  "log": [
   "12-31T15:42 auto: run_command d7536452: command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg); ls "
@@ -18,5 +18,5 @@
   "Test video; user chose 'any topic', add narration + info. Reply in simple Bangla (Latin letters)."
  ],
  "plan": "Branch test/hf-planets (from dev), folder test/hf-planets/: make.mjs (tts, whisper, builds index.html), scene.html, run.sh. Render with run_command on GitHub runner (NOT render_html engine). Output out.mp4 committed to the same branch. No ship to main.",
- "report": "Sources committed (97a57c6). First render running (run 52991826413). Not verified yet."
+ "report": "Render OK: test/hf-planets/out.mp4 (commit 0c23768), 38.9s, 720x1280. 8 frames viewed. Left: Neptune overlaps caption in outro; 1 hyperframes lint error not read; flat procedural textures; no music/sfx. Audio not listened/measured (whisper text matched script)."
 }
