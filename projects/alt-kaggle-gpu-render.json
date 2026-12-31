@@ -5,7 +5,7 @@
  "repo": "control-center",
  "status": "active",
  "created": "2026-12-31T18:15:12.680Z",
- "updated": "2026-12-31T18:58:17.469Z",
+ "updated": "2026-12-31T19:05:16.402Z",
  "tasks": [
   {
    "id": 1,
@@ -35,9 +35,10 @@
  ],
  "decisions": [
   "Repo PUBLIC (Sajib 01-01): code removed after each one-time job, so no token for cloning. Use a high-quality natural English voice model on the GPU, and best-quality models generally.",
-  "01-01 Sajib said start: agent picks voice model by public human ratings (no audition needed); agent builds public repo, tests what CPU allows, gives one Kaggle command; Sajib runs the GPU part."
+  "01-01 Sajib said start: agent picks voice model by public human ratings (no audition needed); agent builds public repo, tests what CPU allows, gives one Kaggle command; Sajib runs the GPU part.",
+  "01-01 Sajib's Kaggle flow: he gives a script; agent writes code into a public repo and gives one ready Kaggle command; after the video is done the repo code is deleted. Why: save his time, no token."
  ],
- "next": "Get Sajib's new estimate with GPU denoise; if it works, commit S.cycles.denoising_use_gpu=True into engine-gpu-lab scene.py. Then fix flame look",
+ "next": "Get Sajib's Kaggle result (clone -b dev): estimate line + final.mp4; fix flame; then wait for his script",
  "last_sha": "b14dea67c8e72039c2de418cc65c95a98996a6b4",
  "log": [
   "12-31T18:31 auto: run_command 9fe34c15: set -x; git clone --depth 1 https://github.com/inclusionAI/Ming-3.0-tts /tmp/ming && cd /tmp/ming &&",
@@ -60,7 +61,8 @@
   "Sajib wants a voice better than Chatterbox. Audition: Magpie TTS, Maya1, Qwen3-TTS, Kokoro af_heart baseline. Breeze TTS 2 is non-commercial: excluded. T4 fit not verified.",
   "01-01: stills job 5a339a84 succeeded and shown to Sajib (367/487/610 s per frame, CPU, no denoiser). Agent view: better than octopus but below bar: grain, blob flame/gas, floating cams/pipes. Awaiting his feedback.",
   "01-01 wish: first a 10 s test video on Kaggle GPU via one pasted command from a PUBLIC repo, to measure time. Fix still errors, stronger 3D using GPU, best natural English documentary voice (he picks), strong code. He asked for a short plan first; await yes.",
-  "01-01 Kaggle GPU run works through voice + probe: 307 frames, 33s each, 2 workers, ~84 min. Log: samples done ~11s, frame ends ~32s (likely CPU denoise). Gave sed one-liner setting denoising_use_gpu=True; not verified."
+  "01-01 Kaggle GPU run works through voice + probe: 307 frames, 33s each, 2 workers, ~84 min. Log: samples done ~11s, frame ends ~32s (likely CPU denoise). Gave sed one-liner setting denoising_use_gpu=True; not verified.",
+  "01-01: Sajib wants every time-saving trick applied BEFORE giving the command, no stop/restart. engine-gpu-lab dev bd70202: OptiX denoiser + samples 64 (not verified on GPU). ALT_ENGINE.md says voice Kokoro and never lower quality: ask/reconcile."
  ],
  "plan": "STATUS: planning only. No code until the 3 test stills (GitHub job) are reviewed and Sajib says yes. Main engine code is never changed; follow ALT_ENGINE.md.\nWHY: GPU for better speed/quality; Sajib opens Kaggle by hand (he saw long waits otherwise; not verified). The agent never starts Kaggle itself.\nHOW: separate folder or repo with one entry script. Steps: check GPU -> install pinned Blender + tools -> fetch licensed assets (checksums) -> voice + word timing -> quick test frame with time estimate -> render chunks on both T4 (one Blender process per GPU), CPU used for encode/captions -> resume/skip finished frames -> QC contact sheet + loudness -> final.mp4 in /kaggle/working.\nLIMITS: stay within GPU memory (16 GB per T4) and session/weekly quota; choose samples/model detail by measuring.\nACCESS: private repo needs a read-only fine-grained token kept in Kaggle Secrets; never pasted in chat or code.\nOPEN: delivery method (Output tab download by default); run with tab closed via Save & Run All; Kaggle terms for video rendering not verified."
 }
