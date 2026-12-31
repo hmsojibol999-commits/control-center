@@ -5,13 +5,14 @@
  "repo": "control-center",
  "status": "active",
  "created": "2026-12-31T15:34:59.453Z",
- "updated": "2026-12-31T15:43:35.502Z",
+ "updated": "2026-12-31T15:48:51.206Z",
  "tasks": [],
  "decisions": [],
  "next": "Wait for Sajib's feedback; then fix in test/hf-planets and rerun run.sh.",
  "last_sha": "fa45911eede8b82a26bc00a9f0222e38a8c1f95e",
  "log": [
-  "12-31T15:42 auto: run_command d7536452: command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg); ls "
+  "12-31T15:42 auto: run_command d7536452: command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg); ls ",
+  "12-31T15:48 auto: run_command a7c4aca9: ls; sed -n 1,70p CAPABILITIES.md; grep -rIl ffmpeg --exclude-dir=node_modules --exclude-dir=.git . |"
  ],
  "notes": [
   "User: MCP only for context and running the render; video made only with the 5 tools.",
