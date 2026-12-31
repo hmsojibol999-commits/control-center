@@ -4,7 +4,7 @@
  "goal": "Master Ecosystem Organization System: turn hmsojibol999-commits/control-center into a reliable multi-repository, large-project-capable management and orchestration system. Many sessions; architecture review gate before any structural change.",
  "status": "active",
  "created": "2026-12-30T17:41:14.864Z",
- "updated": "2026-12-31T05:02:40.747Z",
+ "updated": "2026-12-31T05:14:36.127Z",
  "tasks": [
   {
    "id": 1,
@@ -109,7 +109,8 @@
   "12-31T04:22 auto: commit 07f9302 to dev: docs(master-ecosystem): P2 existing project-state audit, 14 findings P2-PS1..PS1",
   "12-31T04:23 auto: commit b804259 to dev: docs(master-ecosystem): P2 read-back fixes (note count, line range), add per-pro",
   "12-31T04:34 auto: commit f8c58c9 to dev: docs(master-ecosystem): P3 repository ecosystem inventory, 9 findings P3-RI1..RI",
-  "12-31T05:02 auto: commit f9efcae to dev: docs(master-ecosystem): record owner decisions after P3 (OD1-OD5); P4 not starte"
+  "12-31T05:02 auto: commit f9efcae to dev: docs(master-ecosystem): record owner decisions after P3 (OD1-OD5); P4 not starte",
+  "12-31T05:14 auto: commit 718b8fe to dev: docs(master-ecosystem): P4 multi-repository isolation design and findings P4-IS1"
  ],
  "notes": [
   "WP2 baseline A-F, P2 and P3 are complete; do not repeat those audits.",
