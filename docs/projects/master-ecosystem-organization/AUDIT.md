@@ -656,6 +656,7 @@ Severity: H1, M6, L7.
 Live bots, APKs, build runs, deployments, render jobs and links; whether old job ids still resolve; cartoon-assets and cover-stock file content; pointer history before 12-11 04:50; every individual historical state write.
 
 ## P3: repository ecosystem inventory (2026-12-31)
+The owner answered questions from this inventory afterwards: see 'Owner decisions after P3' at the end. The findings below are kept as recorded.
 Read at control-center dev b804259, claude-state e49105d. Sources: gh_repos for all five profiles; public GitHub metadata API and read-only clones for the 11 public repos (nothing from them was run); gh_tree, gh_read, repo_git for private repos; registry/repos.json, context/*, WAITING.md, projects/*, wrangler.jsonc, account-tools.ts. No workflow, run_command, build, deploy, setting or source change.
 
 Labels: Confirmed, Observed, Not verified, Proposed. Accounts: MAIN = hmsojibol999-commits. The four extra accounts are written as their profile IDs GH_TOKEN_2..5 (secret names, not values) because their usernames were not found on dev or claude-state and this file is public; gh_repos shows the mapping.
@@ -775,3 +776,16 @@ Severity: H1, M5, L3.
 
 ### P3 limitations and not verified
 For extra accounts: head hashes, commit history, other branches beyond the dev checks above. Private repo descriptions. Full content equality of the duplicate pairs. Collaborator and organization repos. Where NovaArena's own code is. Live deployments, Cloudflare and Render settings, the deployed Worker's VIDEO_REPO, workflow runs, builds, APKs. Private repo content beyond file lists, branch facts and README openings. Classes marked Unknown need the owner.
+
+## Owner decisions after P3 (2026-12-31): owner-confirmed
+These are decisions from the owner, not technical findings. Nothing was re-inspected in the repositories for them. MAIN = hmsojibol999-commits.
+
+| ID | Subject | Owner decision | Relates to | Still not verified or open |
+|---|---|---|---|---|
+| OD1 | Syrvexa | MAIN Syrvexa-Core is authoritative. GH_TOKEN_2/SYRVEXA is a duplicate, not authoritative; keep it, do not delete or modify it | P3-RI1 | Full equality of the two copies; live Render setting. Syrvexa-Core is not in the registry (not changed here) |
+| OD2 | Movie bot | MAIN Syrvexa-Movie-series-Downloader-Bot is authoritative. GH_TOKEN_2/Movie-series-bot is a duplicate, not authoritative; keep it, do not delete or modify it | P3-RI1 | Content equality of the two copies |
+| OD3 | NovaArena | An incomplete game project; do not class it as completed. Do not assume the Sakura Walk README represents the actual NovaArena game | P3-RI3; replaces the class 'Sample' for planning | Where NovaArena's own code is; the registry wording. The README mismatch stays an open finding |
+| OD4 | video-engine | Status: Unused. Do not delete, modify or merge it, and do not start a repository split; keep it for a possible later decision | P3-RI4, P2-PS14; replaces the class 'Unknown' for planning | Deployed VIDEO_REPO value |
+| OD5 | Account profiles | The configured token profiles are different GitHub accounts, not all tokens of MAIN. Repos of GH_TOKEN_2..5 do not belong to MAIN | P3 account overview, P3-RI2 | Extra-account commit history and head hashes |
+
+P4 design inputs: OD1 to OD5. P4 is not authorized and not started.

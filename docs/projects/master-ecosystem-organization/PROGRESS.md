@@ -44,7 +44,16 @@ P2-PS1 (High): reconcile cover-stock-update tasks with its repo before any work 
 
 Incomplete areas: extra-account commit history and head hashes; private repo descriptions; full equality of the duplicate pairs; collaborator or organization repos; where NovaArena's own code is; deployments; 15 repos still classed Unknown.
 
-Owner decisions added: which copy of Syrvexa and of the movie bot is real (RI1); where NovaArena is (RI3); finish or drop video-engine (RI4).
+Owner questions raised by P3: which copy of Syrvexa and of the movie bot is real (RI1); where NovaArena is (RI3); finish or drop video-engine (RI4). Answers so far are below.
+
+## Owner decisions after P3 (2026-12-31): owner-confirmed
+- Syrvexa: MAIN Syrvexa-Core is authoritative. GH_TOKEN_2/SYRVEXA is a non-authoritative duplicate, intentionally retained: do not delete or modify it.
+- Movie bot: MAIN Syrvexa-Movie-series-Downloader-Bot is authoritative. GH_TOKEN_2/Movie-series-bot is a non-authoritative duplicate, intentionally retained: do not delete or modify it.
+- NovaArena: an incomplete game project, not a completed one. The Sakura Walk README is not assumed to describe the actual game.
+- video-engine: Unused. Preserve it; no delete, change, merge or split.
+- GH_TOKEN_2..5 are profiles of other GitHub accounts, separate from MAIN (hmsojibol999-commits).
+- Still open: where NovaArena's own code is and the README mismatch (RI3); content equality of the duplicate pairs; whether video-engine is used again later.
+- These are P4 design inputs (AUDIT.md, OD1 to OD5). P4 is not authorized.
 
 ## Next work package
 P4: multi-repository isolation. Do not start until the owner says so. Read-only and design only; docs commits with [skip ci].
