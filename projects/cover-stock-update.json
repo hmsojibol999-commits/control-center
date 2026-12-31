@@ -76,17 +76,7 @@
   "12-30T12:59 auto: run_command aa4a7683: mkdir -p /tmp/x; unzip -oq combo_glass_cover_data*.zip -d /tmp/x; cd /tmp/x/combo_parts_extract/data",
   "12-30T12:59 auto: run_command 8e65515d: mkdir -p /tmp/x; unzip -oq combo_glass_cover_data*.zip -d /tmp/x; grep -h '^CG024' /tmp/x/combo_part",
   "12-30T13:00 auto: run_command 8bea239f: set -e",
-  "12-30T13:00 auto: gh_run_workflow build.yml on cover-stock@dev",
-  "12-30T17:51 auto: commit 68df696 to dev: docs(master-ecosystem): WP2-A audit of cloudflare/repo-tools.ts; next WP2-B",
-  "12-30T17:51 auto: commit 05671ed to claude-state: checkpoint(master-ecosystem): WP2-A saved, next WP2-B",
-  "12-31T06:24 auto: commit c174512 to test/mcp-restore-check: test: MCP create and push [skip ci]",
-  "12-31T06:24 auto: run_command 40f36ea4: set -e",
-  "12-31T06:30 auto: commit 6fc377a to claude-state: state: remove cancelled project master-ecosystem-organization (owner order 2026-",
-  "12-31T06:34 auto: run_command 94bb9f38: for f in cloudflare/*.ts src/*.ts src/remotion/*.ts* scripts/*.py scripts/*.js scripts/*.mjs scripts",
-  "12-31T06:47 auto: run_command 0139af7a: wc -c PROFILE.md AGENT_CARD.md POWERS.md RULES.md CAPABILITIES.md cloudflare/skills.ts cloudflare/sk",
-  "12-31T06:48 auto: commit dd5ee90 to dev: fix: autoLog writes only to an active project (no log entries into paused/planni",
-  "12-31T06:49 auto: run_command 34764402: set -e",
-  "12-31T06:49 auto: run_command 144c4d98: node -e '"
+  "12-30T13:00 auto: gh_run_workflow build.yml on cover-stock@dev"
  ],
  "notes": [
   "User Sajib writes Bangla in Latin letters; reply simple and short",
