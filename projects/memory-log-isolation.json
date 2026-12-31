@@ -4,17 +4,17 @@
  "goal": "Stop auto log lines going into another project's memory; cut needless guide reading at session start.",
  "status": "active",
  "created": "2026-12-31T06:52:01.332Z",
- "updated": "2026-12-31T06:54:30.233Z",
+ "updated": "2026-12-31T06:54:31.745Z",
  "tasks": [
   {
    "id": 1,
    "title": "Repo-aware auto log + test",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 2,
    "title": "RULES.md: read docs on demand",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": 3,
@@ -23,8 +23,8 @@
   }
  ],
  "decisions": [],
- "next": "Repo-aware auto log + test",
- "last_sha": "dd5ee9085e01b8eea03224177d897e5fa203236f",
+ "next": "Ask Sajib yes/no to ship dev->main, then he refreshes the connector; verify a log goes only to the matching repo",
+ "last_sha": "2b0b3977d84fa674f9e3f03b72f4c7f0951211c5",
  "log": [
   "12-31T06:52 user said: fix these (12-31)",
   "12-31T06:52 auto: commit d33f8a7 to dev: fix: auto log only into an active project of the same repo; RULES: read docs on ",
@@ -33,5 +33,6 @@
   "12-31T06:54 auto: commit 2b0b397 to dev: docs: point to the simple engine map from README, add guide/skill rows [skip ci]"
  ],
  "notes": [],
- "plan": "WHAT: auto log writes only when the active project is 'active' AND works in the same repo as the action. Project stores repo (default control-center). RULES.md session start reads docs on demand, no fact deleted. WHY: user saw foreign entries in a project log; guides use up free limit (his guess). HOW: guard.ts, project-tools.ts, onEvent callers, test, RULES.md. Dev only, no ship without user's yes."
+ "plan": "WHAT: auto log writes only when the active project is 'active' AND works in the same repo as the action. Project stores repo (default control-center). RULES.md session start reads docs on demand, no fact deleted. WHY: user saw foreign entries in a project log; guides use up free limit (his guess). HOW: guard.ts, project-tools.ts, onEvent callers, test, RULES.md. Dev only, no ship without user's yes.",
+ "report": "Done on dev: repo-aware auto log (d33f8a7, 3d68f1e), RULES.md reads docs on demand, README->ENGINE_MAP. check: typecheck, build, test PASS. cover-stock-update repo=cover-stock set. Not verified: live behaviour (not shipped). Limit: two projects in the SAME repo can still mix."
 }
