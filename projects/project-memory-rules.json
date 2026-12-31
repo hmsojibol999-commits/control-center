@@ -5,7 +5,7 @@
  "repo": "control-center",
  "status": "active",
  "created": "2026-12-31T11:48:45.490Z",
- "updated": "2026-12-31T12:21:23.753Z",
+ "updated": "2026-12-31T12:21:27.310Z",
  "tasks": [
   {
    "id": 1,
@@ -42,7 +42,7 @@
   "Public repo-te notes-e kono secret/private tottho na; private jaygay sorano pore Sajib-ke jiggesh kore (notun repo banate hote pare).",
   "Old projects are not moved; only new ones go to the repo (why: no risk of losing state). If the repo/dev cannot be written, state stays in control-center with a warning."
  ],
- "next": "T6: check on dev head + see main..dev, then ask Sajib to ship. After ship: he refreshes the connector, verify T2-T4 live.",
+ "next": "After Sajib refreshes the connector: verify live T2 (other-repo project), T3 (handoff save/show/delete), T4 (video_memory random); clean test data; then T6 done and status done.",
  "last_sha": "fa45911eede8b82a26bc00a9f0222e38a8c1f95e",
  "log": [
   "12-31T12:05 T2 started: src/project-store.ts (new), project-tools.ts, dev-tools.ts (ship must skip state-only commits), test",
@@ -60,8 +60,9 @@
   "Project = plan -> progress -> done; onno repo-r sob memory oi repo-r dev-e.",
   "Video memory 2 rokom: channel (sthayi), random (temporary).",
   "Project chhara kajer temporary handoff, shesh hole agent muchte bolbe.",
-  "Ship-er age Sajib-ke jiggesh."
+  "Ship-er age Sajib-ke jiggesh.",
+  "Sajib 12-31: ship-e yes dilen ('Korun'); merge 61036d4."
  ],
  "plan": "WHAT (Sajib, 12-31):\nProject = ekta cholomaan kaj (plan -> progress -> done).\n1) Onno repo-r project: control-center theke chalano hobe, kintu plan, checkpoint, session notes, progress, end SOB oi repo-tei thakbe; dev branch oi repo-r. control-center-e onno repo-r kajer list/checkpoint jombe na.\n2) Control-center-er nijer project (engine update ba onno nirdisto kaj).\n3) Video memory dui rokom: (a) channel (English learning): sthayi, eki word ba grammar diye dui video na; (b) random video: temporary, video hoye gele muche fela.\n4) Random kotha/kaj/render: project chhara temporary handoff, onno session-e nite parbe; kaj shesh hole agent nije muchte bolbe.\nProject memory: handoff + joruri conversation; done hole muche fela.\n5) WEAK_POINTS, GAPS, WAITING etc sob note file ek niyom-e ana.\n\nWHY: ekhon niyom confusing.\n\nNOW (read 12-31): project state sob control-center claude-state branch-e (onno repo-r-o). done -> state file delete (git history-te thake). Video memory video/channel.json; alada temporary random-video memory dekha jayni (not verified). Project chhara handoff nei. control-center PUBLIC, tai notes public.\n\nHOW: age ek page niyom-er table, Sajib-er yes, tarpor code + RULES.md, test, ship (ask).\nQUESTION OPEN: public repo-te session notes kothay rakha hobe.",
- "report": "Done: T1-T4. T4 (6608f47): video_memory random:true = temporary, removed at done; channel memory unchanged. Verified: typecheck, build, 195/195 tests. Not verified: live behaviour of T2-T4 (no ship). Left: T5, T6 (test + ship, ask)."
+ "report": "Shipped 2026-12-31: merge 61036d4 (T1-T5). Verified before ship: typecheck, build, 195/195 tests. Not verified: Cloudflare deploy finished; live behaviour of T2-T4. Left: live check (T6)."
 }
