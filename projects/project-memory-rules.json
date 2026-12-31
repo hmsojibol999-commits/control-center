@@ -5,7 +5,7 @@
  "repo": "control-center",
  "status": "active",
  "created": "2026-12-31T11:48:45.490Z",
- "updated": "2026-12-31T12:06:30.668Z",
+ "updated": "2026-12-31T12:06:48.866Z",
  "tasks": [
   {
    "id": 1,
@@ -45,7 +45,8 @@
  "last_sha": "3c590bf241ba21c29bd315090100cd433ca4cfac",
  "log": [
   "12-31T12:05 T2 started: src/project-store.ts (new), project-tools.ts, dev-tools.ts (ship must skip state-only commits), test",
-  "12-31T12:06 auto: commit 39478a9 to dev: WIP T2: project-store (where a project's state lives) + test"
+  "12-31T12:06 auto: commit 39478a9 to dev: WIP T2: project-store (where a project's state lives) + test",
+  "12-31T12:06 auto: run_command acce1e69: set -e"
  ],
  "notes": [
   "Sajib 12-31: niyom table approve korechen (korun).",
