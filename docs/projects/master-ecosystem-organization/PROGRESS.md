@@ -26,14 +26,15 @@ P1: in progress (WP2 audit). Not started: P2 to P11.
 - WP2-C identity, credentials, permissions: DONE (19 findings).
 - WP2-D workflows and job execution (.github/, wrangler.jsonc): DONE (18 findings).
 - WP2-E1 release, kaggle, analyze tools: DONE. release (5 findings), kaggle (11), analyze (13).
-- WP2-E2 edit, shot, asset, video-memory, images, htmlspec: IN PROGRESS (5/6). images DONE (7 findings E2-IM1..IM7: M1 L6). edit-tool DONE (14 findings E2-ED1..ED14); shot-tool DONE (16 findings E2-SH1..SH16); asset-tool DONE (13 findings E2-AS1..AS13); video-memory-tool DONE (12 findings E2-VM1..VM12: M7 L5).
+- WP2-E2 edit, shot, asset, video-memory, images, htmlspec: DONE (6/6). htmlspec DONE (12 findings E2-HS1..HS12: H1 M7 L4). images DONE (7 findings E2-IM1..IM7: M1 L6). edit-tool DONE (14 findings E2-ED1..ED14); shot-tool DONE (16 findings E2-SH1..SH16); asset-tool DONE (13 findings E2-AS1..AS13); video-memory-tool DONE (12 findings E2-VM1..VM12: M7 L5).
 - WP2-F context loading, limits, support files, checkpoint-size failure: TODO.
 - Outside WP2: video engine internals (engine/, scripts/, other src/) and skill text content.
 
 ## Next work package
-WP2-E2: next module htmlspec (cloudflare/htmlspec.ts), the last of WP2-E2; then WP2-F. Do not repeat WP2-A to WP2-E1, E2-ED, E2-SH, E2-AS, E2-VM or E2-IM. Lead to check there (not yet counted): the whole render_html payload is a step env value in render-html.yml and render-html-sharded.yml.
+WP2-F: context loading, limits, support files, checkpoint-size failure. Do not repeat WP2-A to WP2-E2. Audit only; no run_command or workflow dispatch; docs commits with [skip ci].
 
 ## Owner attention
+E2-HS1 (High): the whole render_html request (page, script, asset links) is a step env value in public-repo workflows, so run logs are expected to show it (not verified in a render log). Do not put private text or private or signed links in a render request. Nothing was deleted.
 E2-ED1 (High): edit job payloads are printed in Actions logs. Owner (2026-12-31): the 9 Drive source videos were already deleted; no sharing change is needed. No deletion of logs, releases or records is authorized.
 E2-SH1 (High): screenshot urls, pictures and reports are public; do not screenshot private or signed links.
 E2-AS1 (High): live find_asset photo search returned no results for 4 of 4 queries on 2026-12-31; cause not verified, not fixed (audit only).
