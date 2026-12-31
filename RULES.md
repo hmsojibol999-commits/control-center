@@ -62,7 +62,22 @@ Project = one running job: plan -> progress -> done. Where this section differs 
 | Random talk, work or render (no project) | temporary handoff for another session; when the work is done the agent itself asks to delete it. BUILT on dev (not live until ship): `project_checkpoint` field `handoff` | delete after his yes |
 
 - Project memory = handoff + the important points of the chat for that project only.
-- All note files (WEAK_POINTS, GAPS, WAITING and the others) follow one rule set. NOT WRITTEN YET.
+- All note files follow one rule set (below).
+
+### Note files: one rule set
+
+| File | What goes in |
+|---|---|
+| `GAPS.md` | a missing tool or power |
+| `WEAK_POINTS.md` | Claude's own mistake, and what to do next time |
+| `WAITING.md` | a project Sajib plans but has not started (3b) |
+| `TRAPS.md` | what breaks what when a file is changed |
+| `KEPT_NOTES.md` | facts and decisions kept from deleted docs |
+
+- One fact goes in one file only. Write it in the same turn: date, what happened, why it matters.
+- Add new lines; never rewrite old ones. When solved, append `DONE <date> (commit)` to the line.
+- Delete a line only when Sajib says so. Only exception: the started-project line in `WAITING.md` (3b).
+- Read only the lines the task needs.
 - control-center and some other repos are PUBLIC: never put secrets or private facts in notes; deleted text stays in git history.
 
 ## 3b. Waiting list
