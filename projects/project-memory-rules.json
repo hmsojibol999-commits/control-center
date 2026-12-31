@@ -5,7 +5,7 @@
  "repo": "control-center",
  "status": "active",
  "created": "2026-12-31T11:48:45.490Z",
- "updated": "2026-12-31T12:12:59.061Z",
+ "updated": "2026-12-31T12:13:52.918Z",
  "tasks": [
   {
    "id": 1,
@@ -25,7 +25,7 @@
   {
    "id": 4,
    "title": "Video memory: channel sthayi, random temporary",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": 5,
@@ -42,8 +42,8 @@
   "Public repo-te notes-e kono secret/private tottho na; private jaygay sorano pore Sajib-ke jiggesh kore (notun repo banate hote pare).",
   "Old projects are not moved; only new ones go to the repo (why: no risk of losing state). If the repo/dev cannot be written, state stays in control-center with a warning."
  ],
- "next": "T4: video memory: channel sthayi, random video temporary (muchhe fela). READ: cloudflare/video-memory-tool.ts, src/video-memory-lib.ts. TRAP: channel.json er purono data jeno na haray. TEST: npm test.",
- "last_sha": "c8a6d2f6a53178792aa8623ca56f9ebfb152cf32",
+ "next": "T5: note file-gulor ek niyom (RULES.md 3e). READ: WEAK_POINTS.md, GAPS.md, WAITING.md, KEPT_NOTES.md, TRAPS.md (headings + few lines), RULES.md:52-66. TRAP: kono note/fact delete na. TEST: npm test (budget).",
+ "last_sha": "6608f471a56825ebe01ac8630047e4fb34526d4f",
  "log": [
   "12-31T12:05 T2 started: src/project-store.ts (new), project-tools.ts, dev-tools.ts (ship must skip state-only commits), test",
   "12-31T12:06 auto: commit 39478a9 to dev: WIP T2: project-store (where a project's state lives) + test",
@@ -60,5 +60,5 @@
   "Ship-er age Sajib-ke jiggesh."
  ],
  "plan": "WHAT (Sajib, 12-31):\nProject = ekta cholomaan kaj (plan -> progress -> done).\n1) Onno repo-r project: control-center theke chalano hobe, kintu plan, checkpoint, session notes, progress, end SOB oi repo-tei thakbe; dev branch oi repo-r. control-center-e onno repo-r kajer list/checkpoint jombe na.\n2) Control-center-er nijer project (engine update ba onno nirdisto kaj).\n3) Video memory dui rokom: (a) channel (English learning): sthayi, eki word ba grammar diye dui video na; (b) random video: temporary, video hoye gele muche fela.\n4) Random kotha/kaj/render: project chhara temporary handoff, onno session-e nite parbe; kaj shesh hole agent nije muchte bolbe.\nProject memory: handoff + joruri conversation; done hole muche fela.\n5) WEAK_POINTS, GAPS, WAITING etc sob note file ek niyom-e ana.\n\nWHY: ekhon niyom confusing.\n\nNOW (read 12-31): project state sob control-center claude-state branch-e (onno repo-r-o). done -> state file delete (git history-te thake). Video memory video/channel.json; alada temporary random-video memory dekha jayni (not verified). Project chhara handoff nei. control-center PUBLIC, tai notes public.\n\nHOW: age ek page niyom-er table, Sajib-er yes, tarpor code + RULES.md, test, ship (ask).\nQUESTION OPEN: public repo-te session notes kothay rakha hobe.",
- "report": "Done: T1, T2 (872e55f), T3 (c8a6d2f: project_checkpoint handoff, shown in project_resume). Verified: typecheck, build, 193/193 tests. Not verified: live behaviour of T2/T3 (no ship yet); T3 has no own test. Left: T4-T6."
+ "report": "Done: T1-T4. T4 (6608f47): video_memory random:true = temporary, removed at done; channel memory unchanged. Verified: typecheck, build, 195/195 tests. Not verified: live behaviour of T2-T4 (no ship). Left: T5, T6 (test + ship, ask)."
 }
