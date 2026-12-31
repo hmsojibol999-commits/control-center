@@ -4,7 +4,7 @@
  "goal": "Stop auto log lines going into another project's memory; cut needless guide reading at session start.",
  "status": "active",
  "created": "2026-12-31T06:52:01.332Z",
- "updated": "2026-12-31T06:52:28.924Z",
+ "updated": "2026-12-31T06:53:25.807Z",
  "tasks": [
   {
    "id": 1,
@@ -27,7 +27,8 @@
  "last_sha": "dd5ee9085e01b8eea03224177d897e5fa203236f",
  "log": [
   "12-31T06:52 user said: fix these (12-31)",
-  "12-31T06:52 auto: commit d33f8a7 to dev: fix: auto log only into an active project of the same repo; RULES: read docs on "
+  "12-31T06:52 auto: commit d33f8a7 to dev: fix: auto log only into an active project of the same repo; RULES: read docs on ",
+  "12-31T06:53 auto: commit 3d68f1e to dev: shorten project tool text to stay within budget"
  ],
  "notes": [],
  "plan": "WHAT: auto log writes only when the active project is 'active' AND works in the same repo as the action. Project stores repo (default control-center). RULES.md session start reads docs on demand, no fact deleted. WHY: user saw foreign entries in a project log; guides use up free limit (his guess). HOW: guard.ts, project-tools.ts, onEvent callers, test, RULES.md. Dev only, no ship without user's yes."
