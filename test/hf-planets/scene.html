@@ -1,0 +1,79 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<style>
+html,body{margin:0;background:#071a24}
+#root{position:relative;width:720px;height:1280px;overflow:hidden;font-family:Inter,'DejaVu Sans',sans-serif;color:#fff}
+canvas{position:absolute;inset:0}
+#name{position:absolute;left:40px;top:60px;font-size:46px;font-weight:800}
+#num{position:absolute;right:40px;top:52px;font-size:64px;font-weight:800;color:#ffc94a}
+#bar{position:absolute;left:40px;right:40px;top:142px;display:flex;gap:8px}
+#bar i{flex:1;height:6px;background:#ffffff33}
+#cap{position:absolute;left:50px;right:50px;top:940px;text-align:center;font-size:44px;line-height:1.3;font-weight:800;text-shadow:0 3px 14px #000}
+#cap span.on{color:#ffc94a}
+</style></head><body>
+<div id="root" data-composition-id="planets" data-start="0" data-width="720" data-height="1280" data-duration="__DUR__">
+<canvas id="gl" width="720" height="1280"></canvas>
+<div id="name"></div><div id="num"></div><div id="bar"></div><div id="cap"></div>
+<audio id="vo" data-start="0" data-duration="__DUR__" data-track-index="1" data-volume="1" src="voice.wav"></audio>
+</div>
+<script>
+const S=__SCENES__, DUR=__DUR__;
+const R=new THREE.WebGLRenderer({canvas:document.getElementById('gl'),antialias:true,preserveDrawingBuffer:true});
+R.setSize(720,1280,false);
+const sc=new THREE.Scene(); sc.background=new THREE.Color('#071a24');
+const cam=new THREE.PerspectiveCamera(40,720/1280,.1,200);
+sc.add(new THREE.AmbientLight(0xffffff,.35));
+const sun=new THREE.DirectionalLight(0xffffff,2.6); sun.position.set(-5,3,6); sc.add(sun);
+let seed=7; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const pos=[]; for(let i=0;i<1500;i++)pos.push((rnd()-.5)*80,(rnd()-.5)*120,-20-rnd()*30);
+const sg=new THREE.BufferGeometry(); sg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+sc.add(new THREE.Points(sg,new THREE.PointsMaterial({color:0xcfe8ff,size:.12})));
+function tex(cols,banded){const c=document.createElement('canvas');c.width=1024;c.height=512;const g=c.getContext('2d');
+g.fillStyle=cols[0];g.fillRect(0,0,1024,512);
+if(banded){for(let y=0;y<512;){const h=8+rnd()*38;g.globalAlpha=.35+rnd()*.55;g.fillStyle=cols[Math.floor(rnd()*cols.length)];g.fillRect(0,y,1024,h);y+=h*.8}}
+else{for(let i=0;i<650;i++){g.globalAlpha=.12+rnd()*.4;g.fillStyle=cols[1+Math.floor(rnd()*(cols.length-1))];g.beginPath();g.ellipse(rnd()*1024,rnd()*512,4+rnd()*rnd()*70,3+rnd()*rnd()*45,rnd()*3,0,7);g.fill()}}
+const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t}
+const P=[
+['Mercury',['#8d8780','#6b655f','#b5aea5','#55504b'],false,.75],
+['Venus',['#d9a75a','#f0cd8a','#b97f3c','#e8bd72'],true,1.1],
+['Earth',['#1d5fb0','#3f8f4a','#2f7a3c','#eef6ff'],false,1.15],
+['Mars',['#b9522b','#8c3718','#d9784a','#6e2a14'],false,.9],
+['Jupiter',['#d8b48c','#a8734c','#f0dcc0','#8b5a3c'],true,1.75],
+['Saturn',['#dcc08a','#b89860','#f2deb0','#a5875a'],true,1.45],
+['Uranus',['#8fd8de','#9fe2e6','#7ccbd4','#b4ecee'],true,1.3],
+['Neptune',['#2f5fd0','#4a7ee0','#2349a8','#6f9cf0'],true,1.3]];
+const M=P.map((p,i)=>{const g=new THREE.Group();const m=new THREE.Mesh(new THREE.SphereGeometry(p[3],64,48),new THREE.MeshStandardMaterial({map:tex(p[1],p[2]),roughness:.9}));g.add(m);
+if(i==5){[[1.3,1.65,.85],[1.72,2.25,.6]].forEach(r=>{const ring=new THREE.Mesh(new THREE.RingGeometry(p[3]*r[0],p[3]*r[1],96),new THREE.MeshBasicMaterial({color:0xd9c79c,side:THREE.DoubleSide,transparent:true,opacity:r[2]}));ring.rotation.x=-1.25;g.add(ring)})}
+if(i==6)g.rotation.z=1.71;
+g.userData.m=m;sc.add(g);return g});
+const clamp=v=>Math.max(0,Math.min(1,v));
+const ease=gsap.parseEase('power3.inOut'), back=gsap.parseEase('back.out(1.4)');
+const bar=document.getElementById('bar');for(let i=0;i<8;i++)bar.appendChild(document.createElement('i'));
+const $=id=>document.getElementById(id);
+function draw(t){
+let k=0;S.forEach((s,i)=>{if(t>=s.start)k=i});
+const s=S[k], cur=k-1, outro=k==S.length-1, fin=outro?ease(clamp((t-s.start)/1.2)):0;
+M.forEach((g,i)=>{const st=S[i+1].start, a=clamp((t-st)/.9);
+const gone=i<7?ease(clamp((t-S[i+2].start)/.9)):0;
+const hx=(i%2?1:-1)*1.35, hy=4.1-Math.floor(i/2)*2.35-(i%2)*.55;
+let x=(1-back(a))*9*(i%2?-1:1), y=(1-a)*3, z=0, sc0=1;
+x=x*(1-gone)-(i%2?-1:1)*7*gone; z=-6*gone;
+if(outro){x=hx;y=hy;z=0;sc0=.62*fin}
+g.visible=outro||(t>=st&&gone<1);g.position.set(x,y,z);g.scale.setScalar(sc0||.001);
+g.userData.m.rotation.y=t*.45+i});
+if(k==0){const g=M[2];g.visible=true;g.position.set(0,0,0);g.scale.setScalar(1.5-.5*ease(clamp((t-s.start-s.len+.6)/.6)));}
+cam.position.set(0,.2,k==0||outro?17:11.5-clamp((t-s.start)/s.len)*1.2);cam.lookAt(0,0,0);
+$('name').textContent=cur>=0&&!outro?P[cur][0]:'The Solar System';
+$('num').textContent=String(outro?8:Math.max(0,cur+1)).padStart(2,'0')+'/08';
+[...bar.children].forEach((e,i)=>e.style.background=(outro||i<=cur)?'#ffc94a':'#ffffff33');
+const W=s.words;let w=0;W.forEach((x,i)=>{if(t>=x.start)w=i});
+const a=Math.floor(w/5)*5;$('cap').innerHTML=W.slice(a,a+5).map((x,i)=>'<span class="'+(a+i==w?'on':'')+'">'+x.text+'</span>').join(' ');
+R.render(sc,cam)}
+const tl=gsap.timeline({paused:true});
+tl.to({v:0},{v:1,duration:DUR,ease:'none',onUpdate:()=>draw(tl.time())});
+window.__timelines={planets:tl};
+window.addEventListener('hf-seek',e=>draw(e.detail.time));
+draw(0);
+</script></body></html>
