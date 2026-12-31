@@ -5,7 +5,7 @@
  "repo": "control-center",
  "status": "active",
  "created": "2026-12-31T11:48:45.490Z",
- "updated": "2026-12-31T12:07:40.484Z",
+ "updated": "2026-12-31T12:07:45.334Z",
  "tasks": [
   {
    "id": 1,
@@ -15,7 +15,7 @@
   {
    "id": 2,
    "title": "Onno repo-r project state oi repo-r dev-e rakha",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 3,
@@ -39,10 +39,11 @@
   }
  ],
  "decisions": [
-  "Public repo-te notes-e kono secret/private tottho na; private jaygay sorano pore Sajib-ke jiggesh kore (notun repo banate hote pare)."
+  "Public repo-te notes-e kono secret/private tottho na; private jaygay sorano pore Sajib-ke jiggesh kore (notun repo banate hote pare).",
+  "Old projects are not moved; only new ones go to the repo (why: no risk of losing state). If the repo/dev cannot be written, state stays in control-center with a warning."
  ],
- "next": "T2: onno repo-r project state oi repo-r dev-e rakha. READ: cloudflare/project-tools.ts (readJson/writeJson, resolveSlug, project_start/checkpoint/resume), registry/repos.json. TRAP: purono state jeno na haray; claude-state theke pora chalu thakbe. TEST: check.",
- "last_sha": "3c590bf241ba21c29bd315090100cd433ca4cfac",
+ "next": "T3: project chhara temporary handoff + shesh hole muchte bolar reminder. READ: cloudflare/project-tools.ts (store, project_resume, INSTRUCTIONS budget), src/project-store.ts. TRAP: active project pointer o budget.test nosto na kora. TEST: npm test.",
+ "last_sha": "c3bfa6036a9f2c5a20796b6a370aff46edf2df3b",
  "log": [
   "12-31T12:05 T2 started: src/project-store.ts (new), project-tools.ts, dev-tools.ts (ship must skip state-only commits), test",
   "12-31T12:06 auto: commit 39478a9 to dev: WIP T2: project-store (where a project's state lives) + test",
@@ -57,5 +58,5 @@
   "Ship-er age Sajib-ke jiggesh."
  ],
  "plan": "WHAT (Sajib, 12-31):\nProject = ekta cholomaan kaj (plan -> progress -> done).\n1) Onno repo-r project: control-center theke chalano hobe, kintu plan, checkpoint, session notes, progress, end SOB oi repo-tei thakbe; dev branch oi repo-r. control-center-e onno repo-r kajer list/checkpoint jombe na.\n2) Control-center-er nijer project (engine update ba onno nirdisto kaj).\n3) Video memory dui rokom: (a) channel (English learning): sthayi, eki word ba grammar diye dui video na; (b) random video: temporary, video hoye gele muche fela.\n4) Random kotha/kaj/render: project chhara temporary handoff, onno session-e nite parbe; kaj shesh hole agent nije muchte bolbe.\nProject memory: handoff + joruri conversation; done hole muche fela.\n5) WEAK_POINTS, GAPS, WAITING etc sob note file ek niyom-e ana.\n\nWHY: ekhon niyom confusing.\n\nNOW (read 12-31): project state sob control-center claude-state branch-e (onno repo-r-o). done -> state file delete (git history-te thake). Video memory video/channel.json; alada temporary random-video memory dekha jayni (not verified). Project chhara handoff nei. control-center PUBLIC, tai notes public.\n\nHOW: age ek page niyom-er table, Sajib-er yes, tarpor code + RULES.md, test, ship (ask).\nQUESTION OPEN: public repo-te session notes kothay rakha hobe.",
- "report": "Done: RULES.md 3e te niyom likha (dev), unbuilt ongsho NOT BUILT mark kora. Left: T2-T6. Verified: check result commit-e. Not verified: kono notun behaviour, karon code likha hoyni."
+ "report": "Done: T1 (rules), T2 (872e55f: other repo state in its dev .project/, ship skips state-only commits; RULES c3bfa60). Verified: typecheck, build, npm test pass, incl. new project-store tests. Not verified: real GitHub run against another repo (needs ship + connector refresh). Left: T3-T6."
 }
