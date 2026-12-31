@@ -5,12 +5,14 @@
  "repo": "control-center",
  "status": "active",
  "created": "2026-12-31T15:34:59.453Z",
- "updated": "2026-12-31T15:37:25.641Z",
+ "updated": "2026-12-31T15:42:52.003Z",
  "tasks": [],
  "decisions": [],
  "next": "command_result job efcb0a53bf8b447d8d3f644915f35271; if fail fix test/hf-planets on branch test/hf-planets and rerun run.sh; if pass view sheet.jpg, give out.mp4.",
  "last_sha": "fa45911eede8b82a26bc00a9f0222e38a8c1f95e",
- "log": [],
+ "log": [
+  "12-31T15:42 auto: run_command d7536452: command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg); ls "
+ ],
  "notes": [
   "User: MCP only for context and running the render; video made only with the 5 tools.",
   "Test video; user chose 'any topic', add narration + info. Reply in simple Bangla (Latin letters)."
