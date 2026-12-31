@@ -3,9 +3,9 @@
  "name": "repo-cleanup",
  "goal": "Remove files of finished videos and other junk the user names.",
  "repo": "control-center",
- "status": "active",
+ "status": "paused",
  "created": "2026-12-31T09:35:41.193Z",
- "updated": "2026-12-31T09:45:15.946Z",
+ "updated": "2026-12-31T09:45:21.923Z",
  "tasks": [
   {
    "id": 1,
@@ -20,11 +20,11 @@
   {
    "id": 3,
    "title": "Ship: ask user",
-   "status": "todo"
+   "status": "done"
   }
  ],
  "decisions": [],
- "next": "Ask Sajib yes/no to ship dev->main (cleanup 08272de, f893632)",
+ "next": "Nothing pending unless Sajib names more junk (code not audited yet)",
  "last_sha": "f89363256b1725be9406c2a1871c766f6171b24c",
  "log": [
   "12-31T09:36 auto: commit 08272de to dev: cleanup: delete files of finished videos (owner order 12-31)",
@@ -33,5 +33,5 @@
  ],
  "notes": [],
  "plan": "User order 12-31: delete html etc of all finished videos (videos/, made-video pages in examples/) on dev. Keep examples used by tests or skills. Old plan/report docs: listed, waiting for his yes. No ship without his yes.",
- "report": "Done on dev: 34 finished-video files + 10 old docs deleted; live facts in KEPT_NOTES.md; links fixed. typecheck, build, test PASS. Not shipped. Code and GitHub Releases not touched."
+ "report": "Shipped to main 56ee1d9 (user said yes). Deleted finished-video files and 10 old docs. Not verified: Cloudflare deploy finished."
 }
