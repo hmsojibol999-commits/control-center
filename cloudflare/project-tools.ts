@@ -251,7 +251,7 @@ export function registerProjectTools(server: McpServer, env: RepoEnv): void {
       tasks: z.array(z.string().min(1).max(200)).max(40).default([]),
       session_notes: z.array(z.string().min(1).max(300)).max(25).optional().describe("Chat points the tasks do not hold"),
       plan: z.string().min(1).max(6000),
-      repo: z.string().max(100).optional().describe("Repo of the work"),
+      repo: z.string().max(100).optional(),
     },
   }, async ({ name, goal, tasks, session_notes, plan, repo }) => {
     try {
@@ -270,7 +270,7 @@ export function registerProjectTools(server: McpServer, env: RepoEnv): void {
   });
 
   server.registerTool("project_checkpoint", {
-    description: "Save progress: task ids done/doing/blocked, add_tasks, decision, next, report and session_notes (both replace the old ones). Call after each meaningful chunk, not tiny edits.",
+    description: "Save progress. report and session_notes replace the old ones. Call after each meaningful chunk, not tiny edits.",
     inputSchema: {
       name: z.string().max(100).optional().describe("Default: the active project"),
       done: z.array(z.number().int()).optional(),
@@ -280,12 +280,12 @@ export function registerProjectTools(server: McpServer, env: RepoEnv): void {
       decision: z.string().max(300).optional(),
       next: z.string().max(300).optional(),
       note: z.string().max(200).optional(),
-      session_notes: z.array(z.string().min(1).max(300)).max(25).optional().describe("Full list; REPLACES old notes (drop outdated, keep valid, add new)"),
+      session_notes: z.array(z.string().min(1).max(300)).max(25).optional().describe("Full list; REPLACES old notes"),
       report: z.string().max(1500).optional().describe("Progress report; replaces the old one"),
       add_session_note: z.string().min(1).max(300).optional(),
       status: z.enum(["planning", "active", "paused", "done"]).optional(),
       plan: z.string().min(1).max(6000).optional().describe("Replaces the plan"),
-      repo: z.string().max(100).optional().describe("Repo of the work"),
+      repo: z.string().max(100).optional(),
     },
   }, async (a) => {
     try {
