@@ -9,7 +9,7 @@ export interface GuardEnv {
   GRANT?: Grant;
 }
 
-type Meta = { name: string; private: boolean; default_branch: string };
+type Meta = { id?: number; name: string; private: boolean; default_branch: string };
 const cache = new Map<string, { at: number; meta: Meta }>();
 export function clearRepoMeta(): void { cache.clear(); }
 

@@ -5,6 +5,7 @@
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { fail, ok, seg, type RepoEnv } from "./repo-tools.js";
+import type { ToolEvent } from "./project-tools.js";
 
 const API = "https://api.github.com";
 const API_VERSION = "2022-11-28";
@@ -67,7 +68,7 @@ async function accountEnv(main: RepoEnv, account?: string): Promise<RepoEnv> {
   const list = await extraAccounts(main);
   const hit = list.find((a) => a.login.toLowerCase() === account.toLowerCase());
   if (!hit) throw new Error(`Unknown account: ${account}. Extra accounts: ${describeAccounts(list)}`);
-  return { ...main, GH_TOKEN: hit.token, GH_OWNER: hit.login, GH_REPO: "" };
+  return { ...main, GH_TOKEN: hit.token, GH_OWNER: hit.login, GH_REPO: "", ACCOUNT: hit.key };
 }
 
 function repoBase(env: RepoEnv, repo: string): string {
@@ -96,7 +97,7 @@ function checkPath(path: string): string {
 type Repo = { name: string; private: boolean; fork: boolean; archived: boolean; default_branch: string; updated_at: string };
 type Run = { id: number; name?: string; display_title?: string; status: string; conclusion: string | null; head_branch: string | null; html_url: string; created_at: string };
 
-export function registerAccountTools(server: McpServer, main: RepoEnv, onEvent?: (text: string) => Promise<void>): void {
+export function registerAccountTools(server: McpServer, main: RepoEnv, onEvent?: (event: ToolEvent) => Promise<string | void>): void {
   const owner = main.GH_OWNER;
   const accountField = z.string().optional();
   const repoField = z.string().regex(NAME_RE).describe("Repo name, no owner.");
@@ -225,8 +226,8 @@ export function registerAccountTools(server: McpServer, main: RepoEnv, onEvent?:
       const newTree = await json<{ sha: string }>(env, `${base}/git/trees`, { method: "POST", body: JSON.stringify({ base_tree: parent.tree.sha, tree }) });
       const commit = await json<{ sha: string }>(env, `${base}/git/commits`, { method: "POST", body: JSON.stringify({ message, tree: newTree.sha, parents: [head.object.sha] }) });
       await json(env, `${base}/git/refs/heads/${seg(b)}`, { method: "PATCH", body: JSON.stringify({ sha: commit.sha }) });
-      await onEvent?.(`gh_commit ${commit.sha.slice(0, 7)} to ${repo}@${b}: ${message.slice(0, 80)}`);
-      return ok(`Committed ${commit.sha.slice(0, 7)} to ${repo}@${b} (${changes.length} file${changes.length === 1 ? "" : "s"})`);
+      const note = await onEvent?.({ op: "gh_commit", ref: commit.sha.slice(0, 7), branch: b, detail: message.slice(0, 80), target: { ...env, GH_REPO: repo } });
+      return ok(`Committed ${commit.sha.slice(0, 7)} to ${repo}@${b} (${changes.length} file${changes.length === 1 ? "" : "s"})${note ? `\n${note}` : ""}`);
     } catch (e) { return fail(e); }
   });
 
@@ -265,7 +266,7 @@ export function registerAccountTools(server: McpServer, main: RepoEnv, onEvent?:
         method: "POST",
         body: JSON.stringify({ ref: r, ...(inputs ? { inputs } : {}) }),
       });
-      await onEvent?.(`gh_run_workflow ${workflow} on ${repo}@${r}`);
+      await onEvent?.({ op: "gh_run_workflow", branch: r, detail: workflow, target: { ...env, GH_REPO: repo } });
       return ok(`Started ${workflow} on ${repo}@${r}. Use gh_runs to follow it.`);
     } catch (e) { return fail(e); }
   });

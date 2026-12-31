@@ -2,7 +2,10 @@
 // Any Claude account connected to this MCP server can call project_resume and continue where the previous one stopped.
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
-import { ok, fail, ghJson, seg, defRef, headSha, type RepoEnv } from "./repo-tools.js";
+import { ok, fail, ghJson, seg, defRef, headSha, repoEnv, type RepoEnv } from "./repo-tools.js";
+import { repoMeta } from "./github-guard.js";
+import { MAIN } from "../src/policy.js";
+import { bindingsOf, eventText, isBound, pickProject, projectOfBranch, workBranch, type Index, type RepoEvent, type RepoRef } from "../src/routing.js";
 import { SKILLS, skillType } from "./skills.js";
 import { openVideoLine, type Channel } from "../src/video-memory-lib.js";
 
@@ -12,9 +15,9 @@ export const VIDEO_STATE = "video/channel.json";
 export const INSTRUCTIONS = [
   "DocuVideo MCP: video tools plus GitHub repo tools for the control-center repo. The rules live in files; this text only points to them.",
   "EVERY new session: call project_resume first (it shows the user's PROFILE, AGENT_CARD, plan, report, session notes, next step, commits, CI). Follow the card; read RULES.md, CAPABILITIES.md and other docs only by search or line range, as the task needs. Open your first reply with one short line: who the user is, which project, the next step.",
-  "Project = any multi-step job (app, site, video, feature, update), in any repo (gh_create_repo and gh_* tools too). PLAN FIRST: call project_start as soon as planning begins (goal, plan = full what/why/how, tasks, session_notes); it saves stage 'planning'. Update plan by checkpoint. No editing until the user says yes: then checkpoint status active. A 'new repo project' works in a new repo (RULES.md 3a). If the user only says he will do a project later, add its name to WAITING.md and do NOT start it.",
+  "Project = any multi-step job (app, site, video, feature, update), in any repo (gh_create_repo and gh_* tools too). PLAN FIRST: call project_start as soon as planning begins (goal, plan = full what/why/how, tasks, session_notes); it saves stage 'planning'. Update plan by checkpoint. A command to do the work is the yes: checkpoint status active and go. Stop at the plan only if he asked for a plan. A 'new repo project' works in a new repo (RULES.md 3a). If the user only says he will do a project later, add its name to WAITING.md and do NOT start it.",
   "Checkpoint with project_checkpoint after each meaningful chunk of work (about 70% of what fits in one go; not after tiny edits, not one huge block at the end), always before a long run or render and when a limit may hit. Send done ids, decision, next, report (REPLACES the old one: done, left, verified, not verified) and session_notes (REPLACES the old ones: user's wishes, decisions, warnings; short lines, never a transcript).",
-  "Work on dev, never main. Use repo_outline and repo_search before repo_read, repo_commit edits for small changes, check (typecheck+build+test), ship when CI passes.",
+  "Commit each step to branch wip/<project> (repo_commit makes it from dev), check it, merge into dev with repo_git; never main. No approval needed for that. project_checkpoint needs name; project_resume changes nothing. Use repo_outline and repo_search before repo_read, ship only with the user's yes when CI passes.",
   "Do all non-render work and every test you can run first, the real render last. A render of 2-3 minutes or more: start render_html once, do not poll, give the user the job_id and stop. After any audio/video render run analyze_media (full 32-hex job_id) before delivering; report only what it measured, 'unsure' stays unsure.",
   "VIDEO FROM A SCRIPT (or any video request): this is not a project to plan. Do not ask which skills. For a NEW video ask the user once what he wants (skill:best-video item 7), then build without more questions. First list_toolbox topic skill:best-video:full (it names the other skills to read), then follow skill:make-video. Mix HTML/FX graphics, charts, icons, pictures and clips per scene as each line needs; decide alone. The user never has to name a skill or say 'be serious'. Video memory: video_memory get first, start before building, save each step, done after; prefer when he shows a like or dislike.",
   "Recovery: if project_resume shows 'Changed since last checkpoint' or auto: log lines, the last agent stopped early. Verify (check or read the files), checkpoint, then go on; never redo committed work.",
@@ -29,6 +32,7 @@ type State = {
   notes?: string[]; // important points of the last chat with the user; replaced at every checkpoint
   plan?: string; // full what / why / how, written at project_start, replaceable at checkpoint
   report?: string; // latest progress report; replaced at every checkpoint that sends one
+  repos?: RepoRef[]; // repositories of the project; older records use the table in src/routing.ts
 };
 
 function b64enc(text: string): string {
@@ -130,13 +134,65 @@ async function devSha(env: RepoEnv): Promise<string | undefined> {
   try { return await headSha(env, "dev"); } catch { return undefined; }
 }
 
-// Called by repo_commit and run_command so progress is recorded even if Claude forgets to checkpoint.
-export async function autoLog(env: RepoEnv, text: string): Promise<void> {
+// A repository write by a tool. `target` is the env (token, owner, repo) that was written to.
+export type ToolEvent = RepoEvent & { target: RepoEnv };
+
+async function projectIndex(env: RepoEnv): Promise<Index> {
+  const list = await ghJson<Array<{ name: string }>>(env, `/contents/projects?ref=${STATE_BRANCH}`);
+  const index: Index = {};
+  for (const f of list) {
+    if (!f.name.endsWith(".json") || f.name.startsWith("_")) continue;
+    const id = f.name.slice(0, -5);
+    const cur = await readJson<State>(env, `projects/${id}.json`);
+    if (cur) index[id] = { status: cur.data.status, repos: bindingsOf(id, cur.data.repos) };
+  }
+  return index;
+}
+
+// Records tool writes so progress is visible even if Claude forgets to checkpoint. Returns a note when nothing was logged.
+// A repository write goes to the project of its wip/ branch, else to the only open project of that repo, never by the pointer.
+// A plain string is a job without a repository (renders): it still goes to the active project.
+export async function autoLog(env: RepoEnv, event: ToolEvent | string): Promise<string> {
   try {
-    const a = await readJson<{ slug: string }>(env, "projects/_active.json");
-    if (!a) return;
-    await mutate(env, a.data.slug, (s) => pushLog(s, `auto: ${text}`));
-  } catch { /* never block the real work */ }
+    if (typeof event === "string") {
+      const a = await readJson<{ slug: string }>(env, "projects/_active.json");
+      if (a) await mutate(env, a.data.slug, (s) => pushLog(s, `auto: ${event}`));
+      return "";
+    }
+    const { target } = event;
+    const repo: RepoRef = { account: target.ACCOUNT ?? MAIN, repo: target.GH_REPO };
+    const index = await projectIndex(env);
+    const named = projectOfBranch(event.branch);
+    const own = named ? index[named] : undefined;
+    const id = own ? (!own.repos.length || isBound(own.repos, repo) ? named : undefined) : pickProject(index, repo).id;
+    if (!id) return "Not logged to a project (branch wip/<project> attributes it).";
+    const meta = await repoMeta(target, target.GH_OWNER, target.GH_REPO).catch(() => null);
+    await mutate(env, id, (s) => pushLog(s, `auto: ${eventText(event, repo, meta)}`));
+    return "";
+  } catch { return "Project log could not be written."; } // never block the real work
+}
+
+// Unfinished work on wip/<project> in the project's main-account repositories. Read only.
+async function workText(env: RepoEnv, slug: string, repos?: RepoRef[]): Promise<string[]> {
+  const bound = bindingsOf(slug, repos).filter((r) => r.account === MAIN);
+  const targets = bound.length ? bound : [{ account: MAIN, repo: env.GH_REPO }];
+  const branch = workBranch(slug);
+  const out: string[] = [];
+  for (const r of targets) {
+    try {
+      const e = repoEnv(env, r.repo);
+      const head = await headSha(e, branch);
+      const base = await headSha(e, "dev").then(() => "dev", () => defRef(e));
+      const cmp = await ghJson<{ ahead_by: number; files?: Array<{ filename: string; status: string }> }>(e, `/compare/${base}...${head}`);
+      out.push(cmp.ahead_by
+        ? `  ${r.repo} ${branch} @ ${head.slice(0, 7)}: ${cmp.ahead_by} commits not in ${base}`
+        : `  ${r.repo} ${branch} @ ${head.slice(0, 7)}: already in ${base}`,
+        ...(cmp.ahead_by ? (cmp.files ?? []).slice(0, 15).map((f) => `    ${f.status[0].toUpperCase()} ${f.filename}`) : []));
+    } catch (e) {
+      if (!(e instanceof Error && /GitHub 404/.test(e.message))) out.push(`  ${r.repo}: could not check ${branch}`);
+    }
+  }
+  return out.length ? ["", "## WORK BRANCH (continue here before new work)", ...out] : [];
 }
 
 async function summary(env: RepoEnv, slug: string, commits: number): Promise<string> {
@@ -177,6 +233,7 @@ async function summary(env: RepoEnv, slug: string, commits: number): Promise<str
       out.push(`CI on ${branch} head: ${cr.check_runs.map((r) => `${r.name}=${r.conclusion ?? r.status}`).join(", ") || "no runs"}`);
     }
   } catch (e) { out.push(`(live repo check unavailable: ${e instanceof Error ? e.message.slice(0, 120) : e})`); }
+  out.push(...await workText(env, slug, s.repos), "", `Checkpoint with name "${slug}".`);
   return out.join("\n");
 }
 
@@ -256,18 +313,18 @@ export function registerProjectTools(server: McpServer, env: RepoEnv): void {
       const state: State = {
         slug, name, goal, status: "planning", created: now, updated: now,
         tasks: tasks.map((title, i) => ({ id: i + 1, title, status: "todo" as const })),
-        decisions: [], next: "Agree the plan with the user, then checkpoint status active", last_sha: await devSha(env), log: [], notes: session_notes ?? [], plan,
+        decisions: [], next: "If the work was asked for: checkpoint status active. Else agree the plan first", last_sha: await devSha(env), log: [], notes: session_notes ?? [], plan,
       };
       await writeJson(env, `projects/${slug}.json`, state, undefined, `start: ${slug}`);
       await setActive(env, slug);
-      return ok(`Saved plan of "${slug}" (${tasks.length} tasks), stage planning. Do not edit yet: after the user's yes, project_checkpoint status active.`);
+      return ok(`Saved plan of "${slug}" (${tasks.length} tasks), stage planning. If the user asked for the work: project_checkpoint status active and go. If he asked only for a plan: agree it first.`);
     } catch (e) { return fail(e); }
   });
 
   server.registerTool("project_checkpoint", {
     description: "Save progress: task ids done/doing/blocked, add_tasks, decision, next, report and session_notes (both replace the old ones). Call after each meaningful chunk, not tiny edits.",
     inputSchema: {
-      name: z.string().max(100).optional().describe("Default: the active project"),
+      name: z.string().max(100).optional().describe("Required"),
       done: z.array(z.number().int()).optional(),
       doing: z.array(z.number().int()).optional(),
       blocked: z.array(z.number().int()).optional(),
@@ -283,7 +340,11 @@ export function registerProjectTools(server: McpServer, env: RepoEnv): void {
     },
   }, async (a) => {
     try {
-      const slug = await resolveSlug(env, a.name);
+      if (!a.name) {
+        const open = Object.entries(await projectIndex(env).catch((): Index => ({}))).filter(([, p]) => p.status !== "done").map(([id]) => id);
+        throw new Error(`Nothing saved: pass name. Projects: ${open.join(", ") || "see project_resume"}.`);
+      }
+      const slug = slugify(a.name);
       const sha = await devSha(env);
       const missing: number[] = [];
       let notesFull = false;
@@ -316,7 +377,7 @@ export function registerProjectTools(server: McpServer, env: RepoEnv): void {
         await removeProject(env, slug);
         return ok(`Finished ${slug}: state file deleted, only unfinished projects are kept.`);
       }
-      if (a.name) await setActive(env, slug).catch(() => undefined);
+      await setActive(env, slug).catch(() => undefined);
       const done = s.tasks.filter((t) => t.status === "done").length;
       return ok(`Saved ${slug}: ${done}/${s.tasks.length} done. Next: ${s.next || "(not set)"}${missing.length ? `. Unknown task ids ignored: ${missing.join(",")}` : ""}${notesFull ? ". Note NOT added (25 max): send session_notes with the full new list" : ""}`);
     } catch (e) { return fail(e); }
@@ -339,8 +400,8 @@ export function registerProjectTools(server: McpServer, env: RepoEnv): void {
         return ok(`${head}${await videoText(env)}# ${cur.data.name} [paused]\nThe user paused this project: do not work on it, tell him it is paused. Only if he asks for it: project_resume name "${slug}".`);
       }
       profile = head + (await cardText(env)) + (await powersText(env)) + (await videoText(env));
+      // Read only: resuming never moves the pointer or writes anything.
       const text = await summary(env, slug, commits);
-      if (name) await setActive(env, slug).catch(() => undefined);
       return ok(`${profile}${text}`);
     } catch (e) {
       if (e instanceof Error && e.message.startsWith("No active project")) return ok(`${head}${await cardText(env)}${await powersText(env)}${await videoText(env)}${e.message}\nPlanned projects wait in WAITING.md (do not start one unless the user says so).`);

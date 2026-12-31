@@ -4,6 +4,7 @@ import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { ciPassed, shortBranch } from "../src/guard.js";
 import { ok, fail, gh, ghJson, rawFile, resolveSha, defRef, repoEnv, REPO_ARG, EXEC_WORKFLOW, findExecRun, type RepoEnv } from "./repo-tools.js";
+import type { ToolEvent } from "./project-tools.js";
 
 const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 const SKIP = new Set(["if", "for", "while", "switch", "catch", "return", "function", "else", "do", "try", "with", "await", "super"]);
@@ -89,7 +90,7 @@ export async function runCheck(env: RepoEnv, ref: string, steps: string[], waitS
   return JSON.stringify({ job_id: jobId, status: "running", hint: "call command_result with this job_id in about 30 s" });
 }
 
-export function registerDevTools(server: McpServer, baseEnv: RepoEnv, onEvent?: (text: string) => Promise<void>): void {
+export function registerDevTools(server: McpServer, baseEnv: RepoEnv, onEvent?: (event: ToolEvent) => Promise<string | void>): void {
   server.registerTool("repo_outline", {
     description:
       "Cheap file overview: line numbers of functions, classes, types, exports, tool names, markdown headings. Use before repo_read.",
@@ -160,7 +161,7 @@ export function registerDevTools(server: McpServer, baseEnv: RepoEnv, onEvent?: 
       });
       if (res.status === 204) return ok(`Nothing to merge: ${target} already contains ${head}.`);
       const m = (await res.json()) as { sha: string };
-      await onEvent?.(`ship ${head} -> ${target} ${m.sha.slice(0, 7)}`);
+      await onEvent?.({ op: "ship", ref: m.sha.slice(0, 7), branch: head, detail: `${head} -> ${target}`, target: env });
       return ok(`Merged ${head} into ${target}: ${m.sha.slice(0, 7)}${target === defRef(env) && !repo ? ". Cloudflare will deploy it; refresh the connector if tools changed." : ""}`);
     } catch (e) { return fail(e); }
   });

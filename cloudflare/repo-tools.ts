@@ -6,12 +6,15 @@ import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { WORK_BRANCH, assertWritable, shortBranch } from "../src/guard.js";
 import { runTimes, type JobT } from "../src/run-times.js";
+import { WORK_PREFIX } from "../src/routing.js";
+import type { ToolEvent } from "./project-tools.js";
 
 export interface RepoEnv {
   GH_TOKEN: string;
   GH_OWNER: string;
   GH_REPO: string;
   GH_REF?: string;
+  ACCOUNT?: string; // secret name of an extra account; missing = main account
 }
 
 import { trimOutput } from "../src/trim-output.js";
@@ -234,7 +237,7 @@ function pickLines(text: string, grep?: string, tail?: number, head?: number): s
   return `${lines.length} lines in the full log\n${out.join("\n")}`;
 }
 
-export function registerRepoTools(server: McpServer, baseEnv: RepoEnv, onEvent?: (text: string) => Promise<void>, afterCommit?: (branch: string) => Promise<string>, readImage?: (apiUrl: string) => Promise<string>): void {
+export function registerRepoTools(server: McpServer, baseEnv: RepoEnv, onEvent?: (event: ToolEvent) => Promise<string | void>, afterCommit?: (branch: string) => Promise<string>, readImage?: (apiUrl: string) => Promise<string>): void {
   const where = `${baseEnv.GH_OWNER}/${baseEnv.GH_REPO}`;
   const env = baseEnv; // every tool takes an optional repo and shadows env per call
 
@@ -365,7 +368,11 @@ export function registerRepoTools(server: McpServer, baseEnv: RepoEnv, onEvent?:
       try {
         parent = await headSha(env, b);
       } catch (error) {
-        const from = create_branch_from ?? (repo ? defRef(env) : undefined);
+        let from = create_branch_from ?? (repo ? defRef(env) : undefined);
+        // A missing work branch starts from dev (or the default branch) without being asked.
+        if (!create_branch_from && b.startsWith(WORK_PREFIX) && error instanceof Error && /GitHub 404/.test(error.message)) {
+          from = await headSha(env, WORK_BRANCH).then(() => WORK_BRANCH, async () => (await ghJson<{ default_branch: string }>(env, "")).default_branch);
+        }
         if (!from) throw error;
         parent = await resolveSha(env, from);
         await ghJson(env, "/git/refs", { method: "POST", body: JSON.stringify({ ref: `refs/heads/${b}`, sha: parent }) });
@@ -419,13 +426,13 @@ export function registerRepoTools(server: McpServer, baseEnv: RepoEnv, onEvent?:
       } catch (error) {
         throw new Error(`Branch ${b} moved while committing; nothing changed. Retry. (${error instanceof Error ? error.message : error})`);
       }
-      await onEvent?.(`commit ${commit.sha.slice(0, 7)} to ${b}: ${message.slice(0, 80)}`);
+      const note = await onEvent?.({ op: "commit", ref: commit.sha.slice(0, 7), branch: b, detail: message.slice(0, 80), target: env });
       let verdict = check && repo ? `\n--- check NOT run: check:true works only here. Call check with repo "${repo}". ---` : "";
       if (check && afterCommit && !repo) {
         try { verdict = `\n--- check ---\n${await afterCommit(b)}`; }
         catch (error) { verdict = `\n--- check could not run: ${error instanceof Error ? error.message : error}`; }
       }
-      return ok(`Committed ${commit.sha.slice(0, 7)} to ${b}\n${report.join("\n")}${verdict}`);
+      return ok(`Committed ${commit.sha.slice(0, 7)} to ${b}\n${report.join("\n")}${note ? `\n${note}` : ""}${verdict}`);
     } catch (e) { return fail(e); }
   });
 
@@ -542,7 +549,8 @@ export function registerRepoTools(server: McpServer, baseEnv: RepoEnv, onEvent?:
           },
         }),
       });
-      await onEvent?.(`run_command ${jobId.slice(0, 8)}: ${command.split("\n")[0].slice(0, 100)}`);
+      // The command text is never logged: it can name private things.
+      await onEvent?.({ op: "run_command", ref: jobId.slice(0, 8), branch: target, target: env });
       return ok(JSON.stringify({ job_id: jobId, status: "queued", next: "command_result (it waits)" }));
     } catch (e) { return fail(e); }
   });

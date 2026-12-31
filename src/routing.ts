@@ -45,8 +45,17 @@ export function pickProject(index: Index, target: RepoRef): { id?: string; why: 
   return { why: open.length ? `${open.length} open projects use ${refText(target)}; pass project (${open.join(", ")})` : `no open project uses ${refText(target)}` };
 }
 
-// The state branch is public: a private repository's messages and commands never go there.
-export function eventText(op: string, ref: string, target: RepoRef, detail: string | undefined, isPrivate: boolean): string {
-  const head = `${op} ${ref} on ${refText(target)}`;
-  return isPrivate || !detail ? head : `${head}: ${detail}`;
+// Unfinished work of a project lives on wip/<project>, so the branch name says which project it is.
+export const WORK_PREFIX = "wip/";
+export const workBranch = (slug: string): string => `${WORK_PREFIX}${slug}`;
+export const projectOfBranch = (branch?: string): string | undefined => branch?.match(/^wip\/([a-z0-9-]{1,60})$/)?.[1];
+
+export type RepoEvent = { op: string; ref?: string; branch?: string; detail?: string };
+
+// The state branch is public. For a private repository (or unknown visibility) only the operation,
+// the short commit or job id and GitHub's numeric repository id are written: no name, branch or text.
+export function eventText(e: RepoEvent, target: RepoRef, meta: { id?: number; private?: boolean } | null): string {
+  const head = e.ref ? `${e.op} ${e.ref}` : e.op;
+  if (!meta || meta.private !== false) return `${head} on repo#${meta?.id ?? "?"}`;
+  return `${head} on ${refText(target)}${e.branch ? `@${e.branch}` : ""}${e.detail ? `: ${e.detail}` : ""}`;
 }
