@@ -5,7 +5,7 @@ CLI:  python3 scripts/ear_report.py AUDIO lines.json [--sfx STEM.wav cues.json] 
   default      : level, pitch, pace, short-term loudness jumps (+ sfx onsets with --sfx). Needs ffmpeg + numpy only.
   --models     : also emotion (emotion2vec+ base) and naturalness (UTMOS22). Needs torch + funasr, a few minutes on CPU.
 A check is UNSURE when its measured rate is below 0.9, the sample is under 30, or it was never checked on this kind of voice.
-Sources of the numbers: ENGINE_SOUNDS_LOG.md (tasks 3, 4, 5, 10).
+Sources of the numbers: the engine-sounds log, tasks 3, 4, 5, 10 (git history).
 """
 import json
 import pathlib

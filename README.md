@@ -40,7 +40,6 @@ What has really been tested: [CAPABILITIES.md](CAPABILITIES.md).
 | `examples/` | Sample specs and HTML pages. |
 | `presets/` | `make_video` presets, loaded by `src/presets.ts`. |
 | `projects/<name>/` | Small sites published to GitHub Pages (public). |
-| `videos/` | Script and source of made videos. |
 | `music/` | Optional music for local runs. |
 | `wrangler.jsonc` | Cloudflare Worker and GitHub repository settings. |
 
@@ -63,7 +62,7 @@ What has really been tested: [CAPABILITIES.md](CAPABILITIES.md).
 | [TOOLBOX_ARCHITECTURE.md](TOOLBOX_ARCHITECTURE.md) | How libraries reach the render page. |
 | [SKILLS_ARCHITECTURE.md](SKILLS_ARCHITECTURE.md) | Skills inside the MCP. |
 | [LIBRARY_MAP.md](LIBRARY_MAP.md) | Candidate libraries. |
-| [MEDIA_IO_PROBLEMS.md](MEDIA_IO_PROBLEMS.md) | Upload and download problems (history). |
+| [KEPT_NOTES.md](KEPT_NOTES.md) | Facts kept from deleted plan docs. |
 
 ## Stock footage (`make_video`): Pixabay only
 

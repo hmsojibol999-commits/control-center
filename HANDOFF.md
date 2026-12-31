@@ -130,7 +130,7 @@ Read `CAPABILITIES.md` first. Section A lists only what a real test proved, so d
 ## Sound engine (project pro-audio-engine, dev only)
 
 - Path: cues (window.SFX) -> `sound_assets.py` (catalog, sha256, decode) -> `render_html.sfx_track` (stems per bus) -> `mux`. Music: `music_track()`; recorded beds `recorded_music.py`.
-- Spec: `AUDIO_SECOND_PASS.md` (read the section for the step). Licences: `SOUND_LICENSES.md`.
+- Old audio notes: `KEPT_NOTES.md`. Licences: `SOUND_LICENSES.md`.
 - Sajib (12-25): finish all code first; ONE combined video test at the very end (`examples/sound/sound-test-60s.html`).
 
 ## Secrets
