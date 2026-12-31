@@ -20,7 +20,7 @@ The cloudflare/worker.ts inspection was reported by an earlier session and was n
 Owner request: cover-stock-update is paused and the active pointer is master-ecosystem-organization.
 
 ## Phase status
-P1: done (WP2 baseline audit). P2: done (existing project-state audit). P3: done (repository ecosystem inventory). Not started: P4 to P11.
+P1: done (WP2 baseline audit). P2: done (existing project-state audit). P3: done (repository ecosystem inventory). P4: design written, awaiting owner review (not done). Not started: P5 to P11.
 
 ## WP2 scope and status (defined 2026-12-31)
 - WP2-C identity, credentials, permissions: DONE (19 findings).
@@ -53,10 +53,13 @@ Owner questions raised by P3: which copy of Syrvexa and of the movie bot is real
 - video-engine: Unused. Preserve it; no delete, change, merge or split.
 - GH_TOKEN_2..5 are profiles of other GitHub accounts, separate from MAIN (hmsojibol999-commits).
 - Still open: where NovaArena's own code is and the README mismatch (RI3); content equality of the duplicate pairs; whether video-engine is used again later.
-- These are P4 design inputs (AUDIT.md, OD1 to OD5). P4 is not authorized.
+- These are P4 design inputs (AUDIT.md, OD1 to OD5).
+
+## P4 investigation and design (2026-12-31)
+Owner authorized read-only investigation and design. 11 findings P4-IS1..IS11 (H5 M5 L1) in AUDIT.md, main ones reproduced with the real tool code on a fake GitHub; baseline tests 188/188. Design: P4_ISOLATION_DESIGN.md (decisions D1-D7, slices S1-S7, acceptance A1-A10). No code, registry, state schema or workflow change.
 
 ## Next work package
-P4: multi-repository isolation. Do not start until the owner says so. Read-only and design only; docs commits with [skip ci].
+Owner review of P4_ISOLATION_DESIGN.md. No structural change before approval. After approval: slice S1 (guard), then S2 (routing), on dev; ship only with the owner's yes.
 
 ## Owner attention
 E2-HS1 (High): the whole render_html request (page, script, asset links) is a step env value in public-repo workflows, so run logs are expected to show it (not verified in a render log). Do not put private text or private or signed links in a render request. Nothing was deleted.

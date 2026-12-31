@@ -788,4 +788,23 @@ These are decisions from the owner, not technical findings. Nothing was re-inspe
 | OD4 | video-engine | Status: Unused. Do not delete, modify or merge it, and do not start a repository split; keep it for a possible later decision | P3-RI4, P2-PS14; replaces the class 'Unknown' for planning | Deployed VIDEO_REPO value |
 | OD5 | Account profiles | The configured token profiles are different GitHub accounts, not all tokens of MAIN. Repos of GH_TOKEN_2..5 do not belong to MAIN | P3 account overview, P3-RI2 | Extra-account commit history and head hashes |
 
-P4 design inputs: OD1 to OD5. P4 is not authorized and not started.
+P4 design inputs: OD1 to OD5. At the time of recording, P4 was not authorized or started.
+
+## P4: multi-repository isolation investigation (2026-12-31)
+Read at dev f9efcae, claude-state 39fe7b3. Method: source reading, then the real project, account and repo tool code bundled locally and run against an in-memory fake GitHub (no network call to GitHub, no repository code change). Baseline on the same commit: typecheck and build pass, tests 188/188. 'Reproduced' means the code sends or performs it; whether live GitHub accepts it depends on token permissions (not verified). Design: P4_ISOLATION_DESIGN.md.
+
+Severity: H5, M5, L1.
+
+| ID | Where | Finding | Sev | Status | Slice |
+|---|---|---|---|---|---|
+| P4-IS1 | project-tools autoLog | A gh_commit to another repo was logged into the unrelated active project | H | Reproduced | S2 |
+| P4-IS2 | project_resume, project_checkpoint | Resume of B moved the shared pointer; a checkpoint meant for A, without name, landed in B | H | Reproduced | S2 |
+| P4-IS3 | account-tools accountEnv, gh_commit | With another account, a commit to the default branch of SYRVEXA was sent with no guard | H | Reproduced on fake | S1 |
+| P4-IS4 | account-tools assertBranchWritable | gh_commit writes main of MAIN repos other than control-center; repo_commit refuses main | M | Reproduced on fake | S1 |
+| P4-IS5 | repo_git, repo_commit | delete_branch claude-state and a direct overwrite of a state file were both accepted | H | Reproduced on fake | S1 |
+| P4-IS6 | project-tools pushLog, project_checkpoint | Decisions cut to 30 and log to 40, oldest dropped, reply does not say so. creative-engine-upgrade is at 40 log entries. Old state stays in git history | M | Reproduced | S5, P5 |
+| P4-IS7 | project-tools mutate, autoLog | 10 parallel events: 3 saved in the test, the rest lost with no message | M | Reproduced (timing simulated) | S5 |
+| P4-IS8 | project-tools State | No repository field; last_sha and the REPO section always use control-center | M | Confirmed from code | S3 |
+| P4-IS9 | autoLog callers | Commit messages and command first lines of private repos are written to the public state branch | M | Confirmed from code | S2, S7 |
+| P4-IS10 | run_command, command_result | A job id is not stored with its repo; the caller must repeat the repo | L | Confirmed from code | P8 |
+| P4-IS11 | .github/workflows/claude-exec.yml | The 'Run command' step gets a token with contents: write, so the command itself can push; the main refusal covers only the later commit step | H | Confirmed from the workflow file; not executed | S6 |
