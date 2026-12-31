@@ -38,7 +38,8 @@
   "ALT TOOLS render: HyperFrames + existing MCP/GitHub Actions render + FFmpeg",
   "ALT TOOLS benchmark idea: 60s skeleton video with Blender, Three.js, GSAP, Kokoro, WhisperX, FFmpeg",
   "ALT TOOLS extras: PixiJS, OpenSCAD, Vega-Lite, SoX, faster-whisper, Piper (check license), Remotion (alternative to HyperFrames)",
-  "ALT TOOLS quality check: FFprobe, OpenCV, FFmpeg, PySceneDetect. Facts from: NCBI/PubMed, OpenAlex, Crossref, Wikimedia, NASA, USGS"
+  "ALT TOOLS quality check: FFprobe, OpenCV, FFmpeg, PySceneDetect. Facts from: NCBI/PubMed, OpenAlex, Crossref, Wikimedia, NASA, USGS",
+  "ALT METHOD voice: Kokoro af_heart (female), chosen by Sajib 12-31; main engine voice rules unchanged"
  ],
  "videos": [
   {
