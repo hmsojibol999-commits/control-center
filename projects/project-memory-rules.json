@@ -1,0 +1,47 @@
+{
+ "slug": "project-memory-rules",
+ "name": "project-memory-rules",
+ "goal": "Sajib-er bolar moto project ar memory-r niyom sajano, ekta porishkar niyom-e sob note file ana.",
+ "repo": "control-center",
+ "status": "planning",
+ "created": "2026-12-31T11:48:45.490Z",
+ "updated": "2026-12-31T11:48:45.490Z",
+ "tasks": [
+  {
+   "id": 1,
+   "title": "Niyom-er table likhe Sajib-er yes neoa",
+   "status": "todo"
+  },
+  {
+   "id": 2,
+   "title": "Onno repo-r project state oi repo-r dev-e rakha",
+   "status": "todo"
+  },
+  {
+   "id": 3,
+   "title": "Project chhara temporary handoff + muchar reminder",
+   "status": "todo"
+  },
+  {
+   "id": 4,
+   "title": "Video memory: channel sthayi, random temporary",
+   "status": "todo"
+  },
+  {
+   "id": 5,
+   "title": "Note file-gulor ek niyom (RULES.md)",
+   "status": "todo"
+  },
+  {
+   "id": 6,
+   "title": "Test, then ship (ask)",
+   "status": "todo"
+  }
+ ],
+ "decisions": [],
+ "next": "Agree the plan with the user, then checkpoint status active",
+ "last_sha": "33c087da15159d1f4424b0799ce77740e151fea8",
+ "log": [],
+ "notes": [],
+ "plan": "WHAT (Sajib, 12-31):\nProject = ekta cholomaan kaj (plan -> progress -> done).\n1) Onno repo-r project: control-center theke chalano hobe, kintu plan, checkpoint, session notes, progress, end SOB oi repo-tei thakbe; dev branch oi repo-r. control-center-e onno repo-r kajer list/checkpoint jombe na.\n2) Control-center-er nijer project (engine update ba onno nirdisto kaj).\n3) Video memory dui rokom: (a) channel (English learning): sthayi, eki word ba grammar diye dui video na; (b) random video: temporary, video hoye gele muche fela.\n4) Random kotha/kaj/render: project chhara temporary handoff, onno session-e nite parbe; kaj shesh hole agent nije muchte bolbe.\nProject memory: handoff + joruri conversation; done hole muche fela.\n5) WEAK_POINTS, GAPS, WAITING etc sob note file ek niyom-e ana.\n\nWHY: ekhon niyom confusing.\n\nNOW (read 12-31): project state sob control-center claude-state branch-e (onno repo-r-o). done -> state file delete (git history-te thake). Video memory video/channel.json; alada temporary random-video memory dekha jayni (not verified). Project chhara handoff nei. control-center PUBLIC, tai notes public.\n\nHOW: age ek page niyom-er table, Sajib-er yes, tarpor code + RULES.md, test, ship (ask).\nQUESTION OPEN: public repo-te session notes kothay rakha hobe."
+}
