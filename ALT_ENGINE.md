@@ -41,7 +41,9 @@ Toy shapes (sphere, tubes), valentine-shaped hearts, flat rocks, empty gradient 
 
 - Blender on GitHub Actions: see CAPABILITIES.md section A2 (apt 4.0.2, CPU only, no GPU). Use Cycles + denoise. EEVEE on a runner: not verified.
 - Voice Kokoro af_heart. Word timing: Whisper/WhisperX. FFmpeg for mix and encode. Final audio -14 LUFS, true peak <= -1 dB. Music-led, few accent sounds.
-- ASSETS, PENDING SAJIB'S YES: CC0 3D models, textures and HDRIs (Poly Haven) as raw material; open anatomy such as Z-Anatomy (CC BY-SA 4.0, on-screen credit required). Until he says yes: model in Blender and use procedural textures. Stock pictures and clips stay forbidden.
+- ASSETS AND TOOLS, APPROVED by Sajib (12-31): use any free tool, 3D model, texture or HDRI that runs on GitHub Actions and improves detail (e.g. Poly Haven CC0; Z-Anatomy CC BY-SA 4.0 with on-screen credit). Do not ask again. Free only; check each licence allows use in his channel's videos and give required credit. Stock pictures and clips stay forbidden.
+- SCRIPT: when he gives a script, improve it further (clear simple English that teaches the topic).
+- RENDER TIME: longer is fine when it buys quality; cut it with the 40 chunks / 20 at once method.
 
 ## 6. Workflow
 
