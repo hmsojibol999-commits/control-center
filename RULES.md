@@ -55,7 +55,7 @@ Project = one running job: plan -> progress -> done. Where this section differs 
 
 | Kind | Memory lives in | At the end |
 |---|---|---|
-| Other-repo project (run from control-center) | plan, checkpoints, notes, progress all in THAT repo, on its `dev`; no list or checkpoint of it piles up in control-center. NOT BUILT: today all state is on control-center `claude-state` | remove project memory |
+| Other-repo project (run from control-center) | plan, checkpoints, notes, progress all in THAT repo, on its `dev`; no list or checkpoint of it piles up in control-center. BUILT on dev (not live until ship + connector refresh): new projects only; control-center keeps just a pointer; old states stay. State file: .project/<slug>.json. NOTE: before this, all state was on control-center `claude-state` | remove project memory |
 | control-center project (engine update or a named job) | control-center | remove project memory |
 | Channel video (English learning) | permanent channel memory (`video_memory`); never two videos with the same word or grammar | keep |
 | Random video | temporary memory. NOT BUILT as a separate store | clean it when the video is done |
