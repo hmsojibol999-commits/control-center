@@ -5,7 +5,7 @@
  "repo": "control-center",
  "status": "active",
  "created": "2026-12-31T18:15:12.680Z",
- "updated": "2026-12-31T18:30:52.901Z",
+ "updated": "2026-12-31T18:31:36.306Z",
  "tasks": [
   {
    "id": 1,
@@ -39,7 +39,9 @@
  ],
  "next": "Research TTS + Blender GPU on Kaggle; read scripts/alt_engine4.py (branch test/alt-engine4); build public repo",
  "last_sha": "b14dea67c8e72039c2de418cc65c95a98996a6b4",
- "log": [],
+ "log": [
+  "12-31T18:31 auto: run_command 9fe34c15: set -x; git clone --depth 1 https://github.com/inclusionAI/Ming-3.0-tts /tmp/ming && cd /tmp/ming &&"
+ ],
  "notes": [
   "Sajib: reply in simple Bangla; code quality decides 3D quality, take it seriously.",
   "Manual Kaggle only: he logs in, turns on GPU + internet, pastes one command, leaves.",
