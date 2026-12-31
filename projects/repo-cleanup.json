@@ -1,0 +1,32 @@
+{
+ "slug": "repo-cleanup",
+ "name": "repo-cleanup",
+ "goal": "Remove files of finished videos and other junk the user names.",
+ "repo": "control-center",
+ "status": "planning",
+ "created": "2026-12-31T09:35:41.193Z",
+ "updated": "2026-12-31T09:35:41.193Z",
+ "tasks": [
+  {
+   "id": 1,
+   "title": "Delete finished-video files, run check",
+   "status": "todo"
+  },
+  {
+   "id": 2,
+   "title": "Old docs: only after user's yes",
+   "status": "todo"
+  },
+  {
+   "id": 3,
+   "title": "Ship: ask user",
+   "status": "todo"
+  }
+ ],
+ "decisions": [],
+ "next": "Agree the plan with the user, then checkpoint status active",
+ "last_sha": "2fffcfb49e6396623e088e69bac5e064aea9406c",
+ "log": [],
+ "notes": [],
+ "plan": "User order 12-31: delete html etc of all finished videos (videos/, made-video pages in examples/) on dev. Keep examples used by tests or skills. Old plan/report docs: listed, waiting for his yes. No ship without his yes."
+}
