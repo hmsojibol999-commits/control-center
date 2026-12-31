@@ -27,6 +27,7 @@ type Task = { id: number; title: string; status: "todo" | "doing" | "done" | "bl
 type State = {
   slug: string; name: string; goal: string; status: "planning" | "active" | "paused" | "done";
   created: string; updated: string; tasks: Task[]; decisions: string[]; next: string; last_sha?: string; log: string[];
+  repo?: string; // repo the work happens in; missing = the engine repo
   notes?: string[]; // important points of the last chat with the user; replaced at every checkpoint
   plan?: string; // full what / why / how, written at project_start, replaceable at checkpoint
   report?: string; // latest progress report; replaced at every checkpoint that sends one
@@ -132,12 +133,12 @@ async function devSha(env: RepoEnv): Promise<string | undefined> {
 }
 
 // Called by repo_commit and run_command so progress is recorded even if Claude forgets to checkpoint.
-export async function autoLog(env: RepoEnv, text: string): Promise<void> {
+export async function autoLog(env: RepoEnv, text: string, repo: string = env.GH_REPO): Promise<void> {
   try {
     const a = await readJson<{ slug: string }>(env, "projects/_active.json");
     if (!a) return;
     const p = await readJson<State>(env, `projects/${a.data.slug}.json`);
-    if (!p || !canAutoLog(p.data.status)) return;
+    if (!p || !canAutoLog(p.data.status, p.data.repo ?? env.GH_REPO, repo)) return;
     await mutate(env, a.data.slug, (s) => pushLog(s, `auto: ${text}`));
   } catch { /* never block the real work */ }
 }
@@ -250,14 +251,15 @@ export function registerProjectTools(server: McpServer, env: RepoEnv): void {
       tasks: z.array(z.string().min(1).max(200)).max(40).default([]),
       session_notes: z.array(z.string().min(1).max(300)).max(25).optional().describe("Chat points the tasks do not hold"),
       plan: z.string().min(1).max(6000),
+      repo: z.string().max(100).optional().describe("Repo of the work"),
     },
-  }, async ({ name, goal, tasks, session_notes, plan }) => {
+  }, async ({ name, goal, tasks, session_notes, plan, repo }) => {
     try {
       const slug = slugify(name);
       if (await readJson<State>(env, `projects/${slug}.json`)) throw new Error(`Project "${slug}" already exists. Use project_resume.`);
       const now = new Date().toISOString();
       const state: State = {
-        slug, name, goal, status: "planning", created: now, updated: now,
+        slug, name, goal, repo: repo || env.GH_REPO, status: "planning", created: now, updated: now,
         tasks: tasks.map((title, i) => ({ id: i + 1, title, status: "todo" as const })),
         decisions: [], next: "Agree the plan with the user, then checkpoint status active", last_sha: await devSha(env), log: [], notes: session_notes ?? [], plan,
       };
@@ -283,6 +285,7 @@ export function registerProjectTools(server: McpServer, env: RepoEnv): void {
       add_session_note: z.string().min(1).max(300).optional(),
       status: z.enum(["planning", "active", "paused", "done"]).optional(),
       plan: z.string().min(1).max(6000).optional().describe("Replaces the plan"),
+      repo: z.string().max(100).optional().describe("Repo of the work"),
     },
   }, async (a) => {
     try {
@@ -293,6 +296,7 @@ export function registerProjectTools(server: McpServer, env: RepoEnv): void {
       const s = await mutate(env, slug, (st) => {
         if ((a.status ?? st.status) === "planning" && (a.done?.length || a.doing?.length)) throw new Error("Still planning: get the user's yes and pass status active first.");
         if (a.plan) st.plan = a.plan;
+        if (a.repo) st.repo = a.repo;
         const set = (ids: number[] | undefined, status: Task["status"]) => {
           for (const id of ids ?? []) {
             const t = st.tasks.find((x) => x.id === id);

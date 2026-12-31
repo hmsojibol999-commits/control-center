@@ -2,9 +2,10 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { assertWritable, canAutoLog, ciPassed, CI_CHECK } from "../guard.js";
 
-test("automatic log lines go only into an active project", () => {
-  assert.equal(canAutoLog("active"), true);
-  for (const status of ["paused", "planning", "done"]) assert.equal(canAutoLog(status), false);
+test("automatic log lines go only into an active project of the same repo", () => {
+  assert.equal(canAutoLog("active", "cover-stock", "Cover-Stock"), true);
+  assert.equal(canAutoLog("active", "cover-stock", "control-center"), false);
+  for (const status of ["paused", "planning", "done"]) assert.equal(canAutoLog(status, "a", "a"), false);
 });
 
 test("main is locked in every spelling", () => {

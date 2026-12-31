@@ -475,8 +475,8 @@ function buildServer(controlEnv: Env, origin: string): McpServer {
     html_voices: HTML_VOICES,
   }));
 
-  registerRepoTools(server, controlEnv, (text) => autoLog(controlEnv, text), (branch) => runCheck(controlEnv, branch, ["typecheck", "build", "test"], 90), async (apiUrl) => toBase64(await readAsset(controlEnv, apiUrl)));
-  registerDevTools(server, controlEnv, (text) => autoLog(controlEnv, text));
+  registerRepoTools(server, controlEnv, (text, repo) => autoLog(controlEnv, text, repo), (branch) => runCheck(controlEnv, branch, ["typecheck", "build", "test"], 90), async (apiUrl) => toBase64(await readAsset(controlEnv, apiUrl)));
+  registerDevTools(server, controlEnv, (text, repo) => autoLog(controlEnv, text, repo));
   registerProjectTools(server, controlEnv);
   registerVideoMemoryTool(server, controlEnv);
   registerAssetTool(server);
@@ -485,8 +485,8 @@ function buildServer(controlEnv: Env, origin: string): McpServer {
   registerReleaseTool(server, env, (apiUrl) => readAsset(env, apiUrl));
   registerEditTool(server, env, (apiUrl) => readAsset(env, apiUrl), toBase64);
   registerShotTool(server, env, async (apiUrl) => toBase64(await readAsset(env, apiUrl)));
-  registerAccountTools(server, controlEnv, (text) => autoLog(controlEnv, text));
-  registerOnboardTool(server, controlEnv, (text) => autoLog(controlEnv, text));
+  registerAccountTools(server, controlEnv, (text, repo) => autoLog(controlEnv, text, repo));
+  registerOnboardTool(server, controlEnv, (text, repo) => autoLog(controlEnv, text, repo));
   registerGatewayTools(server, controlEnv);
 
   return server;
