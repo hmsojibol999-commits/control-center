@@ -563,3 +563,80 @@ resume without name only reads; over-limit input is rejected, not cut; unknown t
 
 ### Not verified
 Deployed Worker version (dev and main differ only in docs; deploy not checked); account plan; model and connector limits in practice; how other clients treat server instructions; other repos' own context files, branches and workflows; file-skills.ts and skill text; the original 22,000-character report.
+
+## P2: existing project-state audit (2026-12-31)
+Read: all 8 files in claude-state:projects/ at ffc8ba1 (complete), _active.json, claude-state history, video/channel.json (selected lines), WAITING.md, registry/repos.json, context/*, support files. Branch heads and commit metadata only for other repos (cover-stock, devbridge-bot, cartoon-assets, Fusiondrop). No run_command, workflow, deploy, state edit or source change. dev at read time: 384f72c. Files below are claude-state:projects/<slug>.json unless named.
+
+### Inventory
+All dates are 2026 (UTC). T = tasks done/total; D, L, N = decisions, log entries, session notes. 'name' equals slug except master ('Master Ecosystem Organization') and serious-update-note (Bangla suffix).
+
+| Slug | Goal (short) | Status | Created / updated | T | D/L/N | Latest log entry | Owner action pending |
+|---|---|---|---|---|---|---|---|
+| builder-library | 3D videos from ready parts | planning | 12-27 / 12-27 | 0/2 todo | 0/8/9 | 12-27 15:48 sample run | discuss scope, say start |
+| client-dev-telegram-bot | client/developer Telegram bot | active | 12-23 / 12-24 | 18/18 done | 16/36/14 | 12-24 08:10 ship | check build, OWNER_ID, 2-account test, previews fix |
+| cover-stock-update | matching-search app, APK | paused | 12-30 / 12-30 | 0/7 todo | 2/30/15 | 12-30 17:51 (another project's entry) | resume or not; X7 Pro, 15 Fusion, signing key |
+| creative-engine-upgrade | premium video engine | active | 12-24 / 12-28 | 5 done, 1 doing | 10/40/21 | 12-28 16:04 ship (Fusiondrop) | missing-sheet rule; ear check |
+| master-ecosystem-organization | multi-repo management | active | 12-30 / 12-31 | 2 done, 10 todo | 3/30/6 | 12-31 04:00 commit | none for audits; architecture review later |
+| polishing | lower token cost | active | 12-22 / 12-22 | 9/9 done | 4/15/3 | 12-22 18:03 ship | answer 'remove?' |
+| serious-update-note | high quality 2D video | paused | 12-29 / 12-30 | 1 done, 1 blocked, 3 todo | 0/3/2 | 12-30 05:51 ship | resume only by name |
+| video-channel-memory | memory for video work | active | 12-23 / 12-23 | 4/4 done | 1/35/4 | 12-23 12:43 render | plan first 'Fix the Mistake' video |
+
+Reports: builder-library has none; the other seven separate verified from unverified work. Plans still describe the intended project except where a finding says otherwise. Task notes: none of the task entries carries a note field.
+
+### Repository association and last_sha
+All 8 stored SHAs exist in control-center and are ancestors of dev. For work done in another repo the value says nothing about that repo (extends WP1 7 / WP2-F10, not counted).
+
+| Slug | Target repo (evidence) | last_sha | Behind dev 384f72c | Heads seen |
+|---|---|---|---|---|
+| builder-library | control-center, branch sample-village (plan) | 4b77acb | 64 | sample-village efb688a, as logged |
+| client-dev-telegram-bot | devbridge-bot (decisions) | 66a85f8, a control-center docs commit | 334 | main 9203ac8, dev 1d241d3 |
+| cover-stock-update | cover-stock (goal) | 0b84306, a control-center commit | 16 | dev 8df6a95 as logged, main 9ad8b92 |
+| creative-engine-upgrade | control-center (goal) | d65f7f8 | 50 | main holds 9a737e2 and 8034237 |
+| master-ecosystem-organization | control-center (goal) | 384f72c | 0 | dev head |
+| polishing | control-center (log, plan) | 3e061f2 | 349 | - |
+| serious-update-note | cartoon-assets (notes) + control-center | 8e6199a, control-center | 17 | cartoon-assets dev deef2ba, as reported; repo not in registry |
+| video-channel-memory | control-center; imports from english_short_video_maker | 3970df3 | 347 | - |
+
+### WAITING.md and registry cross-check
+- Started state that was removed: skills-addition, capcut, engine-detail-upgrade (WP2-F14, not counted again); faster render (P2-PS13).
+- Waiting with a state record: builder-library (P2-PS13). later-upload-and-web-testing had a paused record until the 12-22 cleanup; WAITING.md line 9 keeps it.
+- Possible overlap (Proposed, owner to judge): builder-library and creative-engine-upgrade (both rich 3D video); master-ecosystem-organization continues the aim of the removed engine-multi-repo; polishing shares the token-cost theme.
+- One work, two names: client-dev-telegram-bot and repo devbridge-bot.
+- Stale, owner review: client-dev-telegram-bot, polishing, video-channel-memory (7 to 9 days without update).
+- 8 state files and 16 registry entries count different things; not an inconsistency. Unregistered repos: already C15 / WP2-F B.
+
+### Historical state
+- Removals found are deliberate and labelled: 'finished: <slug>' (status done), pro-video-engine (user request, 03e9594), ninja-runner (cancelled, 484bfa8), owner cleanup of 22 records (f66c032, 'Sajib 12-22').
+- Every project the active pointer named after the cleanup is either present or has a 'finished:' commit. Pointer history was read back to 2026-12-11 04:50; no accidental loss was found in that range. This does not prove none exists.
+- serious-update-note decisions, notes and log were pruned on owner request (32414e2, 0ba9993); older versions stay in git history.
+- creative-engine-upgrade is the only record at the 40-entry log cap; older entries are only in git history.
+
+### Findings
+Severity: H1, M6, L7.
+
+| ID | File:lines | Project | Evidence | Impact | Sev | Status | New or extension; related | Suggested next action |
+|---|---|---|---|---|---|---|---|---|
+| P2-PS1 | cover-stock-update.json 8-44, 100-101 | cover-stock-update | All 7 tasks todo; report, log and cover-stock dev show build work and imported data. Plan still says batch group/type unconfirmed; notes 88-97 confirm | A resuming agent may redo work, including task 3 'remove old data' over newly loaded owner data | H | Confirmed | New | On owner resume, reconcile tasks and plan with cover-stock before any edit |
+| P2-PS2 | claude-state history: a removed otp project record (before f66c032); line withheld on purpose | otp-telegram-bot (removed) | A session note in the public branch history contains a password-like string the owner once typed (noted there as invalid and to be changed) | Readable by anyone; risk if reused anywhere | M | Confirmed present; current use not verified | New; D1, C2 | Owner checks it is used nowhere. No history rewrite without approval |
+| P2-PS3 | cover-stock-update.json 45-49, 88, 100 | cover-stock-update | Decision 46 (data only until told) vs 47 (build APK said); note 88 and plan still say collect only; next says check a build. The pause exists only as status and commit 0c946ce message, with no decision, note or new next | Resume by name shows instructions to continue; build permission unclear | M | Confirmed; owner decision needed | New | Owner states whether build permission still stands and why paused |
+| P2-PS4 | creative-engine-upgrade.json 52, 120 | creative-engine-upgrade | Report says warnings not shipped to main and ship is left; next asks to ship 9a737e2. main already contains 9a737e2 and 8034237 | Owner may be asked again; report misleads | M | Confirmed (compare); deployed Worker not verified | New | Re-verify shipped state at next project session |
+| P2-PS5 | client-dev-telegram-bot.json 101-118, 158-175 | client-dev-telegram-bot | Report: main 18c4867, /start fails, D1 not verified. Decisions and repo: main 9203ac8, tables seen in a screenshot. Notes 159, 164, 166-171 are superseded ('do not code until', 'not shipped') | A new agent may chase a fixed fault or refuse to code | M | Confirmed stale; live bot behaviour not verified | New | Owner test result, then refresh report and notes |
+| P2-PS6 | creative-engine-upgrade.json 87-94; serious-update-note.json 40-41 | both | creative log holds Fusiondrop work (9c84ba4, dad7e39, merges b687e1e, 1858b02) while at the 40 cap; paused serious log got control-center entries at 05:49 and 05:51, after its 05:45 pause | Misattributed history; real entries pushed out; paused records still written | M | Confirmed | Extension of WP1 6 and the incident; not a new defect | Keep lines; fix with project/repo-aware logging later |
+| P2-PS7 | project-tools.ts 27, 281, 315-317 (dev) | client-dev, polishing, video-memory | No status for 'work done, waiting on owner'; done deletes the record. Three records show active with all tasks done | Active does not mean being developed | M | Confirmed | Extension of WP1 4; BRIEF lifecycle | Include review/completed/archived states in design |
+| P2-PS8 | cover-stock-update.json 61-65; repo cover-stock | cover-stock-update | Branch claude-fix (4b82bf7) is 5 ahead, 10 behind dev and changes stock/order screens the plan removes. Notes, next and report do not mention it | Unclear whether work is superseded or unmerged | L | Confirmed divergence; intent not verified | New | Owner decides; delete nothing now |
+| P2-PS9 | creative-engine-upgrade.json 97-119 | creative-engine-upgrade | Notes keep superseded instructions (104 'do not start', 113 waiting for ship yes, 115-117 no final yet although video records show done). Plan M4 lists styles later dropped | Old instructions can be followed again | L | Observed | New; WP2-F12 | Prune at next session, history keeps originals |
+| P2-PS10 | builder-library.json 8-19, 33-42 | builder-library | Sample task todo although notes say sent and reviewed; planning stage rejects done/doing (project-tools.ts 291); notes keep 'job running' ids and call creative-engine paused (it is active) | Task list and notes understate or contradict work | L | Confirmed | New | Settle at the planning talk |
+| P2-PS11 | video-channel-memory.json 33, 79 | video-channel-memory | next and report: live test pending. video/channel.json history has tool-format commits (start, save, done, prefer) from 12-23 to 12-28 | Stale record; tool may be re-tested needlessly | L | Observed use; no formal test recorded, none run now | New | Owner confirms, then refresh next |
+| P2-PS12 | polishing.json 82 | polishing | Note asks to raise a PROFILE vs INSTRUCTIONS video-question conflict; both now say ask once | Owner may be asked a settled question | L | Observed | New | Verify when closing polishing |
+| P2-PS13 | WAITING.md 19, 40-45 | faster-render, builder-library | 'Faster render' listed as not started; faster-render with the same goal ran and finished (9b78b85). builder-library 'not started, after visual-engine-v2': that finished (0360704) and a planning record exists | A new agent may restart finished work | L | Confirmed | Extension of WP2-F14 | Owner-approved WAITING update; keep his lines |
+| P2-PS14 | history before f66c032; gh repo list | otp-telegram-bot, engine-multi-repo (removed) | otp record removed with 5 open tasks and status active; not in WAITING.md. engine-multi-repo recorded that the owner would delete repo video-engine; it still exists and no current owner-action list names it | Open work and owner actions live only in history | L | Confirmed; removal itself intentional | Extension of WP2-F5 | Owner says whether to list them in WAITING.md |
+
+### Healthy states and safeguards
+- Active pointer names master-ecosystem-organization.
+- serious-update-note is clearly paused (status, next, notes agree); master, polishing and builder-library status and next agree.
+- resume without a name gives only a short notice for a paused project.
+- polishing and video-channel-memory both say not to clean polishing without the owner's yes.
+- No match for common token/key patterns in current claude-state projects (pattern search only, not a full secret review).
+
+### P2 not verified
+Live bots, APKs, build runs, deployments, render jobs and links; whether old job ids still resolve; cartoon-assets and cover-stock file content; pointer history before 12-11 04:50; every individual historical state write.

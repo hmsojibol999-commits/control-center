@@ -20,7 +20,7 @@ The cloudflare/worker.ts inspection was reported by an earlier session and was n
 Owner request: cover-stock-update is paused and the active pointer is master-ecosystem-organization.
 
 ## Phase status
-P1: done (WP2 baseline audit). Not started: P2 to P11.
+P1: done (WP2 baseline audit). P2: done (existing project-state audit). Not started: P3 to P11.
 
 ## WP2 scope and status (defined 2026-12-31)
 - WP2-C identity, credentials, permissions: DONE (19 findings).
@@ -32,8 +32,15 @@ P1: done (WP2 baseline audit). Not started: P2 to P11.
 - WP2-F not verified: deployed Worker version, account plan, model and connector limits in practice, other repos' own context files, branches and workflows.
 - Outside WP2: video engine internals (engine/, scripts/, other src/) and skill text content.
 
+## P2 result (2026-12-31)
+All 8 project records inspected. 14 findings P2-PS1..PS14 (H1 M6 L7) in AUDIT.md. All stored SHAs exist and are ancestors of control-center dev. No project record other than the master checkpoint was edited.
+
+Owner decisions needed: cover-stock-update build permission and pause (PS3); the password-like string in old public history (PS2); polishing 'remove?'; whether removed open work belongs in WAITING.md (PS14).
+
+P2-PS1 (High): reconcile cover-stock-update tasks with its repo before any work on it; do not resume it without the owner.
+
 ## Next work package
-P2: existing project-state audit (claude-state). Read-only for existing records; do not repeat WP1 or WP2-A to WP2-F. No run_command or workflow dispatch; docs commits with [skip ci].
+P3: repository ecosystem inventory. Read-only; do not repeat WP1, WP2 or P2. No run_command or workflow dispatch; docs commits with [skip ci].
 
 ## Owner attention
 E2-HS1 (High): the whole render_html request (page, script, asset links) is a step env value in public-repo workflows, so run logs are expected to show it (not verified in a render log). Do not put private text or private or signed links in a render request. Nothing was deleted.
