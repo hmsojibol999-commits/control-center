@@ -40,7 +40,9 @@
   "ALT TOOLS extras: PixiJS, OpenSCAD, Vega-Lite, SoX, faster-whisper, Piper (check license), Remotion (alternative to HyperFrames)",
   "ALT TOOLS quality check: FFprobe, OpenCV, FFmpeg, PySceneDetect. Facts from: NCBI/PubMed, OpenAlex, Crossref, Wikimedia, NASA, USGS",
   "ALT METHOD voice: Kokoro af_heart (female), chosen by Sajib 12-31; main engine voice rules unchanged",
-  "ALT METHOD render (Sajib 12-31): from the next video, render in parallel like the main engine: 40 frame chunks, 20 at once. Must be added to the alt pipeline (not built yet)"
+  "ALT METHOD render (Sajib 12-31): from the next video, render in parallel like the main engine: 40 frame chunks, 20 at once. Must be added to the alt pipeline (not built yet)",
+  "ALT METHOD (12-31): use only ALT tools; only render follows main engine (40 chunks, 20 at once). Render final directly in one go, no separate preview run",
+  "ALT METHOD: ask Sajib for his reference videos and study them before the next ALT video (they show the intended video type)"
  ],
  "videos": [
   {
