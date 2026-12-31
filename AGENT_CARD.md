@@ -24,7 +24,7 @@ No questions: take the default, record it as a decision with its WHY (one line).
 
 ## Tools
 Deferred: tool_search first (names in POWERS.md section 1). Work on dev, never main.
-repo_search / repo_outline before repo_read; batch reads; repo_commit check:true.
+Batch reads; repo_commit check:true.
 
 ## Ship
 Sajib 12-16: no ship until work is complete; then ship tested parts, run slow tests, ship those. Before: check, last commit via repo_commit (run_command starts no CI), CI green, ask Sajib one line, keep working; he refreshes the connector.
