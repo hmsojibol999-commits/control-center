@@ -234,7 +234,7 @@ function pickLines(text: string, grep?: string, tail?: number, head?: number): s
   return `${lines.length} lines in the full log\n${out.join("\n")}`;
 }
 
-export function registerRepoTools(server: McpServer, baseEnv: RepoEnv, onEvent?: (text: string) => Promise<void>, afterCommit?: (branch: string) => Promise<string>, readImage?: (apiUrl: string) => Promise<string>): void {
+export function registerRepoTools(server: McpServer, baseEnv: RepoEnv, onEvent?: (text: string, repo?: string) => Promise<void>, afterCommit?: (branch: string) => Promise<string>, readImage?: (apiUrl: string) => Promise<string>): void {
   const where = `${baseEnv.GH_OWNER}/${baseEnv.GH_REPO}`;
   const env = baseEnv; // every tool takes an optional repo and shadows env per call
 
@@ -419,7 +419,7 @@ export function registerRepoTools(server: McpServer, baseEnv: RepoEnv, onEvent?:
       } catch (error) {
         throw new Error(`Branch ${b} moved while committing; nothing changed. Retry. (${error instanceof Error ? error.message : error})`);
       }
-      await onEvent?.(`commit ${commit.sha.slice(0, 7)} to ${b}: ${message.slice(0, 80)}`);
+      await onEvent?.(`commit ${commit.sha.slice(0, 7)} to ${b}: ${message.slice(0, 80)}`, env.GH_REPO);
       let verdict = check && repo ? `\n--- check NOT run: check:true works only here. Call check with repo "${repo}". ---` : "";
       if (check && afterCommit && !repo) {
         try { verdict = `\n--- check ---\n${await afterCommit(b)}`; }
@@ -542,7 +542,7 @@ export function registerRepoTools(server: McpServer, baseEnv: RepoEnv, onEvent?:
           },
         }),
       });
-      await onEvent?.(`run_command ${jobId.slice(0, 8)}: ${command.split("\n")[0].slice(0, 100)}`);
+      await onEvent?.(`run_command ${jobId.slice(0, 8)}: ${command.split("\n")[0].slice(0, 100)}`, env.GH_REPO);
       return ok(JSON.stringify({ job_id: jobId, status: "queued", next: "command_result (it waits)" }));
     } catch (e) { return fail(e); }
   });

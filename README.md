@@ -1,5 +1,7 @@
 # DocuVideo MCP
 
+**Kon file-e ki (ek nojore):** [ENGINE_MAP.md](ENGINE_MAP.md)
+
 An all-in-one video toolbox that runs from a phone: Claude plans, GitHub Actions does the work. Why it exists: [GOAL.md](GOAL.md).
 
 **Flow:** Claude Mobile → Cloudflare Worker (`video-generator`) → GitHub Actions → GitHub Release. Cloudflare handles MCP requests, GitHub API calls and Workers AI (pictures, transcripts); GitHub's temporary Ubuntu runners do the renders.

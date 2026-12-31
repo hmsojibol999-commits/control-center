@@ -30,7 +30,7 @@ async function commitMany(env: RepoEnv, branch: string, message: string, files: 
   return commit.sha.slice(0, 7);
 }
 
-export function registerOnboardTool(server: McpServer, env: RepoEnv, onEvent?: (text: string) => Promise<void>): void {
+export function registerOnboardTool(server: McpServer, env: RepoEnv, onEvent?: (text: string, repo?: string) => Promise<void>): void {
   server.registerTool("repo_onboard", {
     description: "Onboard another repo: dev branch, ci.yml, context note, registry line. exec_on_main adds claude-exec.yml to its default branch (ask first).",
     inputSchema: {
@@ -90,7 +90,7 @@ export function registerOnboardTool(server: McpServer, env: RepoEnv, onEvent?: (
         out.push(`${env.GH_REPO}@dev ${sha}: ${files.map((f) => f.path).join(", ")}`);
       } else out.push("context and registry: already there");
 
-      await onEvent?.(`repo_onboard ${repo} (${type})`);
+      await onEvent?.(`repo_onboard ${repo} (${type})`, repo);
       return ok(out.join("\n"));
     } catch (e) { return fail(e); }
   });
