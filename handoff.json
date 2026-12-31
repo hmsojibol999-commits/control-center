@@ -1,4 +1,4 @@
 {
- "text": "Octopus (ALT), branch test/alt-octopus (df2ac17 fixed preview). User wants one render: final job 22d11267c7734b048cced62f57e041e9 (commits test/octopus/out.mp4). Preview job 005e9d51339b46a19102951754e3382c (sheet.jpg). Next: check both, verify frames/audio, deliver MP4.",
- "updated": "2026-12-31T16:48:53.978Z"
+ "text": "Octopus (ALT), branch test/alt-octopus. Final render job 22d11267c7734b048cced62f57e041e9: let it run (user), then check frames/audio and deliver test/octopus/out.mp4. Then (Sajib 12-31): add parallel render to ALT pipeline, 40 frame chunks / 20 at once like main engine (not built yet; do not change main engine).",
+ "updated": "2026-12-31T17:24:28.706Z"
 }
