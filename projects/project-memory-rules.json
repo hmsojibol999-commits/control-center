@@ -5,7 +5,7 @@
  "repo": "control-center",
  "status": "active",
  "created": "2026-12-31T11:48:45.490Z",
- "updated": "2026-12-31T12:07:45.334Z",
+ "updated": "2026-12-31T12:07:58.976Z",
  "tasks": [
   {
    "id": 1,
@@ -48,7 +48,8 @@
   "12-31T12:05 T2 started: src/project-store.ts (new), project-tools.ts, dev-tools.ts (ship must skip state-only commits), test",
   "12-31T12:06 auto: commit 39478a9 to dev: WIP T2: project-store (where a project's state lives) + test",
   "12-31T12:06 auto: run_command acce1e69: set -e",
-  "12-31T12:07 auto: commit c3bfa60 to dev: RULES 3e: other-repo project state is built on dev"
+  "12-31T12:07 auto: commit c3bfa60 to dev: RULES 3e: other-repo project state is built on dev",
+  "12-31T12:07 auto: run_command 0d4c20a7: set -e"
  ],
  "notes": [
   "Sajib 12-31: niyom table approve korechen (korun).",
