@@ -3,6 +3,7 @@
  "name": "cover-stock-update",
  "goal": "Update repo cover-stock (Flutter, offline Android) into a matching-search-only app for Cover and Glass, then build APK.",
  "status": "paused",
+ "repo": "cover-stock",
  "created": "2026-12-30T07:22:16.063Z",
  "updated": "2026-12-31T06:49:41.412Z",
  "tasks": [
