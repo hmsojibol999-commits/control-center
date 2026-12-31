@@ -6,7 +6,7 @@ State file: claude-state:projects/master-ecosystem-organization.json
 ## Done
 - P0: project created, durable records set up.
 - WP1: project write/resume path (cloudflare/project-tools.ts). See AUDIT.md.
-- WP2-A: completed. cloudflare/repo-tools.ts audit (part of WP2; WP2 is NOT complete). See AUDIT.md.
+- WP2-A: completed. cloudflare/repo-tools.ts audit (part of WP2; WP2 was not complete at that time). See AUDIT.md.
 - WP2-B findings: persisted in AUDIT.md (14 findings, WP2-A correction, incident).
 
 ## WP2-B provenance
