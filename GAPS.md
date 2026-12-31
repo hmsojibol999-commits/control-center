@@ -30,7 +30,7 @@ These lines are sure future projects. Claude's own weaknesses go to `WEAK_POINTS
 - 2026-12-15: make_image refused a harmless prompt (teenage boy, arms crossed, confused face) with '8007 NSFW content'; a rephrase worked. Hurts: random failed calls; no way to know which words trigger it. Also no seed: the same prompt text gives a different face each time (task 2 test).
 - 2026-12-15 (engine-detail-upgrade task 4): DONE gl_join 'blocked gsap.js': cause = render_html.inject adds a gsap script tag when GSAP_JS is set (always in the render image) but gl_join did not serve lib/gsap.js; fixed (commit 2e67a9a), tested: crosswarp join of 2 test clips ran OK with no 'blocked' line. Seeded scramble: FX.morph(el,t,'',text,{style:'scramble'}) already uses seeded rand(t) (read in code, not render-tested), so no new FX.scramble was built. rembg in render image: DECIDED not to bake it in (every render job pulls the image; the ~40 s pip install only hits rare parallax/rmbg runs; model also downloads on first use). Cartoon people workaround: FX.character SVG pack (find_asset has none, Openverse 403 from the runner).
 
-## Found during media-io-and-briefing (2026-12-14; full list in `MEDIA_IO_PROBLEMS.md`)
+## Found during media-io-and-briefing (2026-12-14)
 
 - 2026-12-14: no import by link: a big video from the phone has no easy way into the engine (chat attach cannot reach the MCP; GitHub release upload is too many steps). Planned: `edit_media` mode import from a Drive link (task 3).
 - 2026-12-14: `edit_media` picks the first draft when two share a tag and cannot see Published media releases; no release-list tool. Hurts: wrong or missing file (task 4).

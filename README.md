@@ -62,7 +62,7 @@ What has really been tested: [CAPABILITIES.md](CAPABILITIES.md).
 | [TOOLBOX_ARCHITECTURE.md](TOOLBOX_ARCHITECTURE.md) | How libraries reach the render page. |
 | [SKILLS_ARCHITECTURE.md](SKILLS_ARCHITECTURE.md) | Skills inside the MCP. |
 | [LIBRARY_MAP.md](LIBRARY_MAP.md) | Candidate libraries. |
-| [MEDIA_IO_PROBLEMS.md](MEDIA_IO_PROBLEMS.md) | Upload and download problems (history). |
+| [KEPT_NOTES.md](KEPT_NOTES.md) | Facts kept from deleted plan docs. |
 
 ## Stock footage (`make_video`): Pixabay only
 
