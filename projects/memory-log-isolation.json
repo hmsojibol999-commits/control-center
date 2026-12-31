@@ -4,7 +4,7 @@
  "goal": "Stop auto log lines going into another project's memory; cut needless guide reading at session start.",
  "status": "active",
  "created": "2026-12-31T06:52:01.332Z",
- "updated": "2026-12-31T07:00:40.878Z",
+ "updated": "2026-12-31T09:49:30.717Z",
  "tasks": [
   {
    "id": 1,
@@ -24,7 +24,7 @@
  ],
  "decisions": [],
  "next": "After Sajib refreshes the connector: check live behaviour (log goes only to matching repo), then status done",
- "last_sha": "2fffcfb49e6396623e088e69bac5e064aea9406c",
+ "last_sha": "f89363256b1725be9406c2a1871c766f6171b24c",
  "log": [
   "12-31T06:52 user said: fix these (12-31)",
   "12-31T06:52 auto: commit d33f8a7 to dev: fix: auto log only into an active project of the same repo; RULES: read docs on ",
@@ -32,7 +32,8 @@
   "12-31T06:54 auto: commit 47ed258 to claude-state: state: record repo of cover-stock-update",
   "12-31T06:54 auto: commit 2b0b397 to dev: docs: point to the simple engine map from README, add guide/skill rows [skip ci]",
   "12-31T06:54 auto: commit 2fffcfb to dev: docs: engine map notes the auto log rule (runs CI on dev head)",
-  "12-31T07:00 auto: ship dev -> main 807f037"
+  "12-31T07:00 auto: ship dev -> main 807f037",
+  "12-31T09:49 live test start"
  ],
  "notes": [],
  "plan": "WHAT: auto log writes only when the active project is 'active' AND works in the same repo as the action. Project stores repo (default control-center). RULES.md session start reads docs on demand, no fact deleted. WHY: user saw foreign entries in a project log; guides use up free limit (his guess). HOW: guard.ts, project-tools.ts, onEvent callers, test, RULES.md. Dev only, no ship without user's yes.",
