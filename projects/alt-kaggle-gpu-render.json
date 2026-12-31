@@ -5,7 +5,7 @@
  "repo": "control-center",
  "status": "active",
  "created": "2026-12-31T18:15:12.680Z",
- "updated": "2026-12-31T18:44:58.572Z",
+ "updated": "2026-12-31T18:46:27.602Z",
  "tasks": [
   {
    "id": 1,
@@ -37,7 +37,7 @@
   "Repo PUBLIC (Sajib 01-01): code removed after each one-time job, so no token for cloning. Use a high-quality natural English voice model on the GPU, and best-quality models generally.",
   "01-01 Sajib said start: agent picks voice model by public human ratings (no audition needed); agent builds public repo, tests what CPU allows, gives one Kaggle command; Sajib runs the GPU part."
  ],
- "next": "CPU test of engine-gpu-lab (TEST=1 ALLOW_CPU=1) via run_command; view contact.jpg; fix; give Sajib one Kaggle command",
+ "next": "command_result e508a723df3d4061b3b4a2b48812f440 (grep EXIT|Error|voice|frames), view contact.jpg, fix engine-gpu-lab, then give Sajib the Kaggle command",
  "last_sha": "b14dea67c8e72039c2de418cc65c95a98996a6b4",
  "log": [
   "12-31T18:31 auto: run_command 9fe34c15: set -x; git clone --depth 1 https://github.com/inclusionAI/Ming-3.0-tts /tmp/ming && cd /tmp/ming &&",
@@ -45,7 +45,8 @@
   "12-31T18:39 auto: run_command d6937e17: git clone --depth 1 https://github.com/inclusionAI/Ming-3.0-tts /tmp/ming && cd /tmp/ming && git log",
   "12-31T18:40 auto: run_command 66ee5c8d: git clone -q --depth 1 https://github.com/inclusionAI/Ming-3.0-tts /tmp/ming && cd /tmp/ming; grep -",
   "12-31T18:44 engine-gpu-lab has run.sh, tts.py, scene.py, README; starting CPU pipeline test on GitHub runner",
-  "12-31T18:44 auto: run_command e508a723: set -e"
+  "12-31T18:44 auto: run_command e508a723: set -e",
+  "12-31T18:46 CPU pipeline test running: job e508a723df3d4061b3b4a2b48812f440 (run 53019402556), result not verified"
  ],
  "notes": [
   "Sajib: reply in simple Bangla; code quality decides 3D quality, take it seriously.",
