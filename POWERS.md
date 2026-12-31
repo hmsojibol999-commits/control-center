@@ -8,7 +8,7 @@ All DocuVideo tools are DEFERRED: call `tool_search` first; parameter names come
 - "repo_read repo_commit repo_search repo_outline gh_read" -> repo_read, repo_commit, repo_search, repo_outline, gh_read, gh_tree, gh_repos, gh_runs, gh_run_workflow, gh_commit, gh_create_repo
 - "ship check edit_media command_result" -> ship, check, edit_media, command_result, run_command, repo_commit, analyze_media, render_html, check_render
 - "render_html make_video wait_render list_toolbox screenshot find_asset" -> those + make_image
-- Not loaded by any query yet: actions, kaggle, repo_git, get_html_prompt, list_presets.
+- Not loaded by any query yet: actions, repo_git, get_html_prompt, list_presets.
 
 ## 2. Use
 

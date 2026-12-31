@@ -20,7 +20,6 @@ import { registerProjectTools, autoLog, INSTRUCTIONS } from "./project-tools.js"
 import { registerVideoMemoryTool } from "./video-memory-tool.js";
 import { registerShotTool } from "./shot-tool.js";
 import { registerAssetTool } from "./asset-tool.js";
-import { registerKaggleTool } from "./kaggle-tool.js";
 import { registerAnalyzeTool } from "./analyze-tool.js";
 import { registerReleaseTool } from "./release-tool.js";
 import { registerEditTool } from "./edit-tool.js";
@@ -480,8 +479,7 @@ function buildServer(controlEnv: Env, origin: string): McpServer {
   registerProjectTools(server, controlEnv);
   registerVideoMemoryTool(server, controlEnv);
   registerAssetTool(server);
-  registerKaggleTool(server, env);
-  registerAnalyzeTool(server, env, (apiUrl) => readAsset(env, apiUrl), toBase64);
+    registerAnalyzeTool(server, env, (apiUrl) => readAsset(env, apiUrl), toBase64);
   registerReleaseTool(server, env, (apiUrl) => readAsset(env, apiUrl));
   registerEditTool(server, env, (apiUrl) => readAsset(env, apiUrl), toBase64);
   registerShotTool(server, env, async (apiUrl) => toBase64(await readAsset(env, apiUrl)));
