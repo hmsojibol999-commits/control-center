@@ -654,3 +654,124 @@ Severity: H1, M6, L7.
 
 ### P2 not verified
 Live bots, APKs, build runs, deployments, render jobs and links; whether old job ids still resolve; cartoon-assets and cover-stock file content; pointer history before 12-11 04:50; every individual historical state write.
+
+## P3: repository ecosystem inventory (2026-12-31)
+Read at control-center dev b804259, claude-state e49105d. Sources: gh_repos for all five profiles; public GitHub metadata API and read-only clones for the 11 public repos (nothing from them was run); gh_tree, gh_read, repo_git for private repos; registry/repos.json, context/*, WAITING.md, projects/*, wrangler.jsonc, account-tools.ts. No workflow, run_command, build, deploy, setting or source change.
+
+Labels: Confirmed, Observed, Not verified, Proposed. Accounts: MAIN = hmsojibol999-commits. The four extra accounts are written as their profile IDs GH_TOKEN_2..5 (secret names, not values) because their usernames were not found on dev or claude-state and this file is public; gh_repos shows the mapping.
+
+Correction: C15 says the registry listed 17 repos. registry/repos.json has 16 entries (WP2-F B already says 16). The C15 row is left unchanged.
+
+### Account overview
+| Profile | Public | Private | Total | Registered |
+|---|---|---|---|---|
+| MAIN | 11 | 9 | 20 | 16 |
+| GH_TOKEN_2 | 0 | 3 | 3 | 0 |
+| GH_TOKEN_3 | 0 | 1 | 1 | 0 |
+| GH_TOKEN_4 | 0 | 1 | 1 | 0 |
+| GH_TOKEN_5 | 0 | 1 | 1 | 0 |
+| All | 11 | 15 | 26 | 16 |
+
+All five tokens answered. No repo was flagged archived or fork. Default branch is main for all 26. gh_repos lists only repos owned by each account.
+
+### Inventory: identity (Confirmed unless noted)
+Dates are 2026. 'head' is the default-branch commit.
+
+| Repo (MAIN unless prefixed) | Vis | head | Other branches |
+|---|---|---|---|
+| control-center | public | f2e7737 12-30 | dev b804259 (12-31), claude-state e49105d, sample-village, video-rules, backup/pre-docuvideo, fix-analyze, test-16-jobs, test-circle, test-circle-chunk, test-circle-data |
+| video-engine | public | c527317 12-20 | dev 406922c |
+| cartoon-assets | private | e1109d5 12-29 | dev deef2ba (12-30, ahead 29) |
+| cover-stock | public | 9ad8b92 12-19 | dev 8df6a95 (12-30, ahead 10), claude-fix 4b82bf7, claude-design 4629202 (contained in dev) |
+| devbridge-bot | private | 9203ac8 12-24 | dev 1d241d3 |
+| otp-telegram-bot | private | 21d1bd3 12-21 | dev 7ed2a58 (behind main 6) |
+| Fusiondrop | public | 1858b02 12-28 | dev dad7e39 |
+| english_short_video_maker | public | 678c3df 12-19 | dev same; state bdf2960 (12-26) |
+| NovaArena | public | 836c153 12-19 | dev same; sakurawalk-test c5dfa77 (11-30) |
+| ninja-runner | private | ce21d44 12-22 | none |
+| Syrvexa-Core | private | ab2ee50 12-20 | dev e6bb2bd (behind main 3) |
+| Syrvexa-Text-Tools-Bot | private | e119f6c 12-19 | dev same |
+| Syrvexa-Movie-series-Downloader-Bot | private | 3de429e 12-19 | dev same |
+| e_commerce_website | public | f538a5f 12-19 | dev same |
+| ultimate_engine- | public | f4d3aa4 12-19 | dev same |
+| lockdot | public | b5253a8 12-19 | dev same |
+| auto-click-app | private | b39c8bc 12-19 | dev same |
+| reminder_app | public | a4e9d3a 12-19 | dev same |
+| my_music_player | private | f858cba 12-19 | dev same |
+| Offline-llm-test | public | 92d1c8c 12-19 | dev same |
+| GH_TOKEN_2/SYRVEXA | private | hash not verified; updated 10-04 | no dev |
+| GH_TOKEN_2/Movie-series-bot | private | hash not verified; updated 09-20 | no dev |
+| GH_TOKEN_2..5/mcp-access-test (4 repos) | private | hash not verified; updated 12-27 | not verified |
+
+Repository descriptions: of the 11 public repos only video-engine has one. Private descriptions: not verified (the tools do not return them).
+
+### Inventory: content, registry, class
+Docs = root files seen. WF = workflow files (default branch unless noted). Reg = in registry/repos.json. Ctx = context/<repo>.md. No in-repo CONTEXT, AGENTS or CLAUDE file was found in the public repos.
+
+| Repo | Purpose (from README or files) | Docs | WF | Reg | Ctx | Class and evidence |
+|---|---|---|---|---|---|---|
+| control-center | MCP Worker, tools, skills, project state | README, HANDOFF and others | 13 | yes | yes | Active: commits 12-31, active project |
+| video-engine | Copy of the render pipeline | README, HANDOFF, docs | 9 | no | no | Unknown: split not in use (RI4) |
+| cartoon-assets | Art and code for the 2D story video | README, HANDOFF (dev) | claude-exec, gaze-stills (dev) | no | no | Paused: serious-update-note |
+| cover-stock | Offline accessory inventory app (Flutter) | README, HANDOFF | build, claude-exec | yes | no | Paused: cover-stock-update |
+| devbridge-bot | Client and developer Telegram bot | README | ci | yes | yes | Maintenance: tasks done, owner test pending (P2) |
+| otp-telegram-bot | Telegram OTP bot | README | claude-exec | yes | yes | Unknown: project record removed (P2-PS14) |
+| Fusiondrop | Android file transfer app | README, HANDOFF | build, claude-exec | yes | no | Unknown: commits 12-28, no project record |
+| english_short_video_maker | English short video builder ('WordClip Studio') | README, README_BN, HANDOFF | 7 | yes | no | Unknown: state branch build 12-26 |
+| NovaArena | Godot prototype 'Sakura Walk' (RI3) | README, HANDOFF, BUILD_REPORT | android, claude-exec | yes | no | Sample: README calls it a prototype |
+| ninja-runner | Godot endless runner | README | apk | no | no | Historical: project cancelled (484bfa8, P2) |
+| Syrvexa-Core | Multi-tenant Telegram bot platform | README | ci, claude-exec | no (dropped 130a2ec) | no | Unknown (RI1) |
+| Syrvexa-Text-Tools-Bot | Telegram text tools bot | README, change logs | claude-exec | yes | no | Unknown |
+| Syrvexa-Movie-series-Downloader-Bot | Movie and series Telegram bot | README | claude-exec | yes | no | Unknown |
+| e_commerce_website | Web store ('RIHAM Store') | README, HANDOFF, HANDOFF_BN | claude-exec | yes | no | Unknown |
+| ultimate_engine- | Browser coding workspace ('Shadow-Grid') | README, handoff/ | claude-exec | yes | no | Unknown: handoff/STATUS says unfinished |
+| lockdot | Android device monitor ('DevicePulse') | README, HANDOFF | android, claude-exec | yes | no | Unknown |
+| auto-click-app | Android workflow runner ('StepFlow') | README, HANDOFF | android, claude-exec | yes | no | Unknown |
+| reminder_app | Android reminder app ('RemindMe') | README, HANDOFF | build-apk, claude-exec | yes | no | Unknown |
+| my_music_player | Offline music player ('MyPlayer') | README, FEATURE_CHECKLIST | build, claude-exec | yes | no | Unknown |
+| Offline-llm-test | Title-only README | README | claude-exec | yes | no | Sample |
+| GH_TOKEN_2/SYRVEXA | Same project as Syrvexa-Core (RI1) | README | none | no | no | Unknown |
+| GH_TOKEN_2/Movie-series-bot | Same project as the MAIN movie bot (RI1) | README | none | no | no | Unknown |
+| GH_TOKEN_2/mcp-access-test | Access test | README | none | no | no | Sample (WAITING.md 44) |
+| GH_TOKEN_3..5/mcp-access-test (3) | Access test | README | test.yml | no | no | Sample (WAITING.md 44) |
+
+Class totals (26): Active 1, Maintenance 1, Paused 2, Historical 1, Sample 6, Unknown 15. No deployment status is inferred.
+
+### Project to repository mapping
+No project record has a repo, repository or account field (searched all 8), so every mapping rests on free text.
+
+| Project | Status | Repository | Evidence | Note |
+|---|---|---|---|---|
+| builder-library | planning | control-center (branch sample-village) | plan (P2) | |
+| client-dev-telegram-bot | active | devbridge-bot | decisions, log | names differ |
+| cover-stock-update | paused | cover-stock | goal | names differ slightly |
+| creative-engine-upgrade | active | control-center | goal | log also holds Fusiondrop commits 9c84ba4, dad7e39 (in Fusiondrop, not in control-center; P2-PS6) |
+| master-ecosystem-organization | active | control-center | goal | |
+| polishing | active | control-center | plan, log (P2) | |
+| serious-update-note | paused | cartoon-assets + control-center | notes, report | cartoon-assets unregistered |
+| video-channel-memory | active | control-center; imports from english_short_video_maker | task list | |
+
+Six projects share control-center. 21 of the 26 repos are neither a project target nor an import source. No mapping was found to be wrong; none was changed.
+
+Names that invite a wrong target: Syrvexa-Core / SYRVEXA; the two movie bots; control-center / video-engine; NovaArena / Sakura Walk; client-dev-telegram-bot / devbridge-bot / otp-telegram-bot; cover-stock-update / cover-stock.
+
+### Registry and context coverage
+All 16 registered repos exist under MAIN. context/ has 3 files (control-center, devbridge-bot, otp-telegram-bot), all matching an entry; 13 entries have none (WP2-F5). Not registered (10): cartoon-assets, ninja-runner, video-engine, Syrvexa-Core and the 6 extra-account repos. No duplicate entry. The 'active' phase text still looks old (WP2-F B). The 'onboarded' line says all 15 have claude-exec.yml and dev: true for the public repos; devbridge-bot lacks claude-exec.yml (GAPS 85). No listed repo was inaccessible.
+
+### Findings
+Severity: H1, M5, L3.
+
+| ID | Repo or file | Evidence | Impact | Sev | Status | New or extension | Suggested next step |
+|---|---|---|---|---|---|---|---|
+| P3-RI1 | Syrvexa-Core, GH_TOKEN_2/SYRVEXA; both movie bots | SYRVEXA: same README opening and 677 lines, first 40 listed paths and sizes equal to Syrvexa-Core (253 vs 258 files; full equality not verified). Movie-series-bot: all 27 files have the same path and size as in the MAIN repo, which adds 2 (content hashes not compared). RULES.md 50 says Render auto-deploys Syrvexa-Core main (live setting not verified) | Edits or a deploy may target the wrong copy | H | Observed; authoritative copy not verified | New | Owner names the real copy of each; delete nothing |
+| P3-RI2 | registry/repos.json | 16 entries against 26 repos; 10 unregistered; entries have no account field; the name mcp-access-test exists in 4 accounts | A repo name alone does not identify a repo; 6 repos are outside the inventory | M | Confirmed | Extension of C15, WP2-F B; extra accounts are new evidence | P4: identity = account + repo |
+| P3-RI3 | NovaArena; registry line 25 | README title is Sakura Walk and says it uses no NovaArena code, assets or scenes; its Android workflow builds Sakura Walk. The registry describes it only as a Godot game | NovaArena work could be done in the wrong codebase | M | Confirmed; where NovaArena itself lives not verified | New | Owner says where NovaArena is and what this repo should be called in the registry |
+| P3-RI4 | video-engine; wrangler.jsonc 12 | Its README says the control-center Worker starts workflows there, but VIDEO_REPO is control-center on dev and main. Removed record engine-multi-repo said the owner would delete it (P2-PS14). Not registered | Engine edits made there may have no effect | M | Confirmed in config; deployed value not verified | Extension of C15, P2-PS14 | Owner decides: finish the split or mark it unused |
+| P3-RI5 | cartoon-assets, cover-stock; account-tools.ts 156, 180 | cartoon-assets main holds only README while dev is 29 ahead; cover-stock main lacks 10 dev commits. gh_tree and gh_read use the default branch when no ref is given | An agent sees an empty or old repo and may redo work | M | Confirmed | New | State the working branch per repo in the registry |
+| P3-RI6 | lockdot, e_commerce_website, ultimate_engine-, english_short_video_maker, auto-click-app, my_music_player, reminder_app | README or build settings use another product name (DevicePulse, RIHAM Store, Shadow-Grid, WordClip Studio, StepFlow, MyPlayer, RemindMe); only reminder_app's registry role states it | A request by app name may not find its repo | M | Confirmed | New | Add aliases when the registry is redesigned |
+| P3-RI7 | gh_* and repo_* tools | gh_repos asks for owned repos only; repo_git and repo_read reach only MAIN repos | Extra-account history and branches cannot be listed; collaborator or organization repos would be missed | L | Confirmed from code and tool descriptions | Extension of C1, C15 | P4 |
+| P3-RI8 | account-tools.ts 117 | gh_repos prints updated_at, not the last push: control-center shows 12-19 (pushed 12-31), cover-stock 11-26 (pushed 12-30) | Activity can be badly misjudged | L | Confirmed | New | Show pushed_at |
+| P3-RI9 | registry/repos.json 24 | cover-stock check says tests in tests/; dev has test/ | A check command could miss the tests | L | Confirmed | New | Fix at the next approved registry edit |
+
+### P3 limitations and not verified
+For extra accounts: head hashes, commit history, other branches beyond the dev checks above. Private repo descriptions. Full content equality of the duplicate pairs. Collaborator and organization repos. Where NovaArena's own code is. Live deployments, Cloudflare and Render settings, the deployed Worker's VIDEO_REPO, workflow runs, builds, APKs. Private repo content beyond file lists, branch facts and README openings. Classes marked Unknown need the owner.

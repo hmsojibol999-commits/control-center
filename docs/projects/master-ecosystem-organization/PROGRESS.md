@@ -20,7 +20,7 @@ The cloudflare/worker.ts inspection was reported by an earlier session and was n
 Owner request: cover-stock-update is paused and the active pointer is master-ecosystem-organization.
 
 ## Phase status
-P1: done (WP2 baseline audit). P2: done (existing project-state audit). Not started: P3 to P11.
+P1: done (WP2 baseline audit). P2: done (existing project-state audit). P3: done (repository ecosystem inventory). Not started: P4 to P11.
 
 ## WP2 scope and status (defined 2026-12-31)
 - WP2-C identity, credentials, permissions: DONE (19 findings).
@@ -39,8 +39,15 @@ Owner decisions needed: cover-stock-update build permission and pause (PS3); the
 
 P2-PS1 (High): reconcile cover-stock-update tasks with its repo before any work on it; do not resume it without the owner.
 
+## P3 result (2026-12-31)
+26 repos across 5 profiles (11 public, 15 private); registry has 16, 10 unregistered; context notes for 3 of 16. 9 findings P3-RI1..RI9 (H1 M5 L3) in AUDIT.md. Nothing but these two documents and the master checkpoint was changed.
+
+Incomplete areas: extra-account commit history and head hashes; private repo descriptions; full equality of the duplicate pairs; collaborator or organization repos; where NovaArena's own code is; deployments; 15 repos still classed Unknown.
+
+Owner decisions added: which copy of Syrvexa and of the movie bot is real (RI1); where NovaArena is (RI3); finish or drop video-engine (RI4).
+
 ## Next work package
-P3: repository ecosystem inventory. Read-only; do not repeat WP1, WP2 or P2. No run_command or workflow dispatch; docs commits with [skip ci].
+P4: multi-repository isolation. Do not start until the owner says so. Read-only and design only; docs commits with [skip ci].
 
 ## Owner attention
 E2-HS1 (High): the whole render_html request (page, script, asset links) is a step env value in public-repo workflows, so run logs are expected to show it (not verified in a render log). Do not put private text or private or signed links in a render request. Nothing was deleted.
