@@ -30,7 +30,15 @@
   "ALT METHOD for English learning videos (Sajib 12-31): when he asks for it, build only with the open-source tools he names (planets test: HyperFrames, GSAP, Three.js, Whisper, FFmpeg)",
   "ALT METHOD: do not use engine video powers (render_html etc.). Use MCP for context/memory so another session can continue if the agent's limit ends",
   "ALT METHOD: render inside GitHub Actions, not in the agent's own session. analyze_media or other helper tools only when needed",
-  "ALT METHOD is an extra option: never remove or change any existing engine code or power"
+  "ALT METHOD is an extra option: never remove or change any existing engine code or power",
+  "ALT TOOLS combo A, realistic 3D (animals, anatomy, machines, planets): Blender + Three.js + GSAP",
+  "ALT TOOLS combo B, science/info graphics (stats, processes, maps, diagrams): Manim + D3.js + SVG + MapLibre",
+  "ALT TOOLS combo C, cinematic motion (text, labels, captions, vocabulary): HyperFrames + GSAP + Motion Canvas",
+  "ALT TOOLS audio pipeline (with any combo): Kokoro TTS -> WAV -> WhisperX word timing -> FFmpeg",
+  "ALT TOOLS render: HyperFrames + existing MCP/GitHub Actions render + FFmpeg",
+  "ALT TOOLS benchmark idea: 60s skeleton video with Blender, Three.js, GSAP, Kokoro, WhisperX, FFmpeg",
+  "ALT TOOLS extras: PixiJS, OpenSCAD, Vega-Lite, SoX, faster-whisper, Piper (check license), Remotion (alternative to HyperFrames)",
+  "ALT TOOLS quality check: FFprobe, OpenCV, FFmpeg, PySceneDetect. Facts from: NCBI/PubMed, OpenAlex, Crossref, Wikimedia, NASA, USGS"
  ],
  "videos": [
   {
