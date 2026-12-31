@@ -3,9 +3,9 @@
  "name": "project-memory-rules",
  "goal": "Sajib-er bolar moto project ar memory-r niyom sajano, ekta porishkar niyom-e sob note file ana.",
  "repo": "control-center",
- "status": "active",
+ "status": "done",
  "created": "2026-12-31T11:48:45.490Z",
- "updated": "2026-12-31T12:21:27.310Z",
+ "updated": "2026-12-31T12:25:34.588Z",
  "tasks": [
   {
    "id": 1,
@@ -35,7 +35,7 @@
   {
    "id": 6,
    "title": "Test, then ship (ask)",
-   "status": "doing"
+   "status": "done"
   }
  ],
  "decisions": [
