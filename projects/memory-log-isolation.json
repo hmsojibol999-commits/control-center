@@ -2,9 +2,9 @@
  "slug": "memory-log-isolation",
  "name": "memory-log-isolation",
  "goal": "Stop auto log lines going into another project's memory; cut needless guide reading at session start.",
- "status": "active",
+ "status": "done",
  "created": "2026-12-31T06:52:01.332Z",
- "updated": "2026-12-31T09:49:38.000Z",
+ "updated": "2026-12-31T09:50:13.134Z",
  "tasks": [
   {
    "id": 1,
@@ -38,5 +38,5 @@
  ],
  "notes": [],
  "plan": "WHAT: auto log writes only when the active project is 'active' AND works in the same repo as the action. Project stores repo (default control-center). RULES.md session start reads docs on demand, no fact deleted. WHY: user saw foreign entries in a project log; guides use up free limit (his guess). HOW: guard.ts, project-tools.ts, onEvent callers, test, RULES.md. Dev only, no ship without user's yes.",
- "report": "Shipped to main 807f037 (user said yes). CI + check passed. Not verified: Cloudflare deploy finished, live log behaviour. Same-repo projects can still mix."
+ "report": "Live verified 12-31: control-center run_command logged; cover-stock run_command not logged anywhere checked. Only the run_command path tested. Same-repo projects can still mix."
 }
