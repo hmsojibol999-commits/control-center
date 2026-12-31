@@ -1,4 +1,4 @@
 {
- "text": "Octopus video (ALT METHOD), branch test/alt-octopus, commit 6f08ffc: test/octopus/{make.mjs,scene.html,run.sh preview|render}. Exec job 0ea3f9563fab49edaced1f651b965ff3 (run 53000685729) was still running. Next: command_result on it; view sheet.jpg if preview (or MP4 if render), fix, then final render.",
- "updated": "2026-12-31T16:37:54.707Z"
+ "text": "Octopus (ALT), branch test/alt-octopus (df2ac17 fixed preview). User wants one render: final job 22d11267c7734b048cced62f57e041e9 (commits test/octopus/out.mp4). Preview job 005e9d51339b46a19102951754e3382c (sheet.jpg). Next: check both, verify frames/audio, deliver MP4.",
+ "updated": "2026-12-31T16:48:53.978Z"
 }
