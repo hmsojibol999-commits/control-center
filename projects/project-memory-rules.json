@@ -5,7 +5,7 @@
  "repo": "control-center",
  "status": "active",
  "created": "2026-12-31T11:48:45.490Z",
- "updated": "2026-12-31T12:19:26.838Z",
+ "updated": "2026-12-31T12:19:29.816Z",
  "tasks": [
   {
    "id": 1,
@@ -30,20 +30,20 @@
   {
    "id": 5,
    "title": "Note file-gulor ek niyom (RULES.md)",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": 6,
    "title": "Test, then ship (ask)",
-   "status": "todo"
+   "status": "doing"
   }
  ],
  "decisions": [
   "Public repo-te notes-e kono secret/private tottho na; private jaygay sorano pore Sajib-ke jiggesh kore (notun repo banate hote pare).",
   "Old projects are not moved; only new ones go to the repo (why: no risk of losing state). If the repo/dev cannot be written, state stays in control-center with a warning."
  ],
- "next": "T5: note file-gulor ek niyom (RULES.md 3e). READ: WEAK_POINTS.md, GAPS.md, WAITING.md, KEPT_NOTES.md, TRAPS.md (headings + few lines), RULES.md:52-66. TRAP: kono note/fact delete na. TEST: npm test (budget).",
- "last_sha": "6608f471a56825ebe01ac8630047e4fb34526d4f",
+ "next": "T6: check on dev head + see main..dev, then ask Sajib to ship. After ship: he refreshes the connector, verify T2-T4 live.",
+ "last_sha": "fa45911eede8b82a26bc00a9f0222e38a8c1f95e",
  "log": [
   "12-31T12:05 T2 started: src/project-store.ts (new), project-tools.ts, dev-tools.ts (ship must skip state-only commits), test",
   "12-31T12:06 auto: commit 39478a9 to dev: WIP T2: project-store (where a project's state lives) + test",
