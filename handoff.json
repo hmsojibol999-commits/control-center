@@ -1,4 +1,4 @@
 {
- "text": "Octopus (ALT), branch test/alt-octopus. Final render job 22d11267c7734b048cced62f57e041e9: let it run (user), then check frames/audio and deliver test/octopus/out.mp4. Then (Sajib 12-31): add parallel render to ALT pipeline, 40 frame chunks / 20 at once like main engine (not built yet; do not change main engine).",
- "updated": "2026-12-31T17:24:28.706Z"
+ "text": "NEW SESSION: 1) video_memory get (ALT METHOD rules + purpose: English-learning info videos, detailed 3D). 2) Octopus final job 22d11267c7734b048cced62f57e041e9, branch test/alt-octopus: check, verify frames/audio, deliver out.mp4. 3) Sajib will send reference videos: study them. 4) Add parallel render (40 chunks/20 at once) to ALT pipeline only; not built.",
+ "updated": "2026-12-31T17:28:12.157Z"
 }
