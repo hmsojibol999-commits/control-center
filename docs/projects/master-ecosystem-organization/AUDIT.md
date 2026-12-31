@@ -572,7 +572,7 @@ All dates are 2026 (UTC). T = tasks done/total; D, L, N = decisions, log entries
 
 | Slug | Goal (short) | Status | Created / updated | T | D/L/N | Latest log entry | Owner action pending |
 |---|---|---|---|---|---|---|---|
-| builder-library | 3D videos from ready parts | planning | 12-27 / 12-27 | 0/2 todo | 0/8/9 | 12-27 15:48 sample run | discuss scope, say start |
+| builder-library | 3D videos from ready parts | planning | 12-27 / 12-27 | 0/2 todo | 0/8/8 | 12-27 15:48 sample run | discuss scope, say start |
 | client-dev-telegram-bot | client/developer Telegram bot | active | 12-23 / 12-24 | 18/18 done | 16/36/14 | 12-24 08:10 ship | check build, OWNER_ID, 2-account test, previews fix |
 | cover-stock-update | matching-search app, APK | paused | 12-30 / 12-30 | 0/7 todo | 2/30/15 | 12-30 17:51 (another project's entry) | resume or not; X7 Pro, 15 Fusion, signing key |
 | creative-engine-upgrade | premium video engine | active | 12-24 / 12-28 | 5 done, 1 doing | 10/40/21 | 12-28 16:04 ship (Fusiondrop) | missing-sheet rule; ear check |
@@ -582,6 +582,20 @@ All dates are 2026 (UTC). T = tasks done/total; D, L, N = decisions, log entries
 | video-channel-memory | memory for video work | active | 12-23 / 12-23 | 4/4 done | 1/35/4 | 12-23 12:43 render | plan first 'Fix the Mistake' video |
 
 Reports: builder-library has none; the other seven separate verified from unverified work. Plans still describe the intended project except where a finding says otherwise. Task notes: none of the task entries carries a note field.
+
+### Consistency per project
+| Slug | Real state | Status vs tasks | Tasks vs report | next vs latest notes/decisions |
+|---|---|---|---|---|
+| builder-library | planning | agrees | no report; sample task stale (PS10) | agrees |
+| client-dev-telegram-bot | waiting for owner | no waiting status (PS7) | report stale (PS5) | agrees on owner testing |
+| cover-stock-update | paused | agrees | disagrees (PS1) | conflicts (PS3) |
+| creative-engine-upgrade | development, idle since 12-28 | agrees | stale on ship (PS4) | stale on ship (PS4) |
+| master-ecosystem-organization | in development | agrees | agrees | agrees |
+| polishing | waiting for owner | no waiting status (PS7) | agrees | agrees |
+| serious-update-note | paused; task 2 blocked, reason not recorded | agrees | agrees | agrees |
+| video-channel-memory | waiting for owner | no waiting status (PS7) | agrees | stale (PS11) |
+
+Other WAITING.md entries have no current state record. Kaggle and voice-research still sit under 'Waiting' but line 33 marks them dropped.
 
 ### Repository association and last_sha
 All 8 stored SHAs exist in control-center and are ancestors of dev. For work done in another repo the value says nothing about that repo (extends WP1 7 / WP2-F10, not counted).
@@ -618,12 +632,12 @@ Severity: H1, M6, L7.
 |---|---|---|---|---|---|---|---|---|
 | P2-PS1 | cover-stock-update.json 8-44, 100-101 | cover-stock-update | All 7 tasks todo; report, log and cover-stock dev show build work and imported data. Plan still says batch group/type unconfirmed; notes 88-97 confirm | A resuming agent may redo work, including task 3 'remove old data' over newly loaded owner data | H | Confirmed | New | On owner resume, reconcile tasks and plan with cover-stock before any edit |
 | P2-PS2 | claude-state history: a removed otp project record (before f66c032); line withheld on purpose | otp-telegram-bot (removed) | A session note in the public branch history contains a password-like string the owner once typed (noted there as invalid and to be changed) | Readable by anyone; risk if reused anywhere | M | Confirmed present; current use not verified | New; D1, C2 | Owner checks it is used nowhere. No history rewrite without approval |
-| P2-PS3 | cover-stock-update.json 45-49, 88, 100 | cover-stock-update | Decision 46 (data only until told) vs 47 (build APK said); note 88 and plan still say collect only; next says check a build. The pause exists only as status and commit 0c946ce message, with no decision, note or new next | Resume by name shows instructions to continue; build permission unclear | M | Confirmed; owner decision needed | New | Owner states whether build permission still stands and why paused |
+| P2-PS3 | cover-stock-update.json 45-49, 88, 100 | cover-stock-update | The decision on line 46 (data only until told) conflicts with line 47 (build APK said); note 88 and plan still say collect only; next says check a build. The pause exists only as status and commit 0c946ce message, with no decision, note or new next | Resume by name shows instructions to continue; build permission unclear | M | Confirmed; owner decision needed | New | Owner states whether build permission still stands and why paused |
 | P2-PS4 | creative-engine-upgrade.json 52, 120 | creative-engine-upgrade | Report says warnings not shipped to main and ship is left; next asks to ship 9a737e2. main already contains 9a737e2 and 8034237 | Owner may be asked again; report misleads | M | Confirmed (compare); deployed Worker not verified | New | Re-verify shipped state at next project session |
 | P2-PS5 | client-dev-telegram-bot.json 101-118, 158-175 | client-dev-telegram-bot | Report: main 18c4867, /start fails, D1 not verified. Decisions and repo: main 9203ac8, tables seen in a screenshot. Notes 159, 164, 166-171 are superseded ('do not code until', 'not shipped') | A new agent may chase a fixed fault or refuse to code | M | Confirmed stale; live bot behaviour not verified | New | Owner test result, then refresh report and notes |
 | P2-PS6 | creative-engine-upgrade.json 87-94; serious-update-note.json 40-41 | both | creative log holds Fusiondrop work (9c84ba4, dad7e39, merges b687e1e, 1858b02) while at the 40 cap; paused serious log got control-center entries at 05:49 and 05:51, after its 05:45 pause | Misattributed history; real entries pushed out; paused records still written | M | Confirmed | Extension of WP1 6 and the incident; not a new defect | Keep lines; fix with project/repo-aware logging later |
 | P2-PS7 | project-tools.ts 27, 281, 315-317 (dev) | client-dev, polishing, video-memory | No status for 'work done, waiting on owner'; done deletes the record. Three records show active with all tasks done | Active does not mean being developed | M | Confirmed | Extension of WP1 4; BRIEF lifecycle | Include review/completed/archived states in design |
-| P2-PS8 | cover-stock-update.json 61-65; repo cover-stock | cover-stock-update | Branch claude-fix (4b82bf7) is 5 ahead, 10 behind dev and changes stock/order screens the plan removes. Notes, next and report do not mention it | Unclear whether work is superseded or unmerged | L | Confirmed divergence; intent not verified | New | Owner decides; delete nothing now |
+| P2-PS8 | cover-stock-update.json 60-65; repo cover-stock | cover-stock-update | Branch claude-fix (4b82bf7) is 5 ahead, 10 behind dev and changes stock/order screens the plan removes. Notes, next and report do not mention it | Unclear whether work is superseded or unmerged | L | Confirmed divergence; intent not verified | New | Owner decides; delete nothing now |
 | P2-PS9 | creative-engine-upgrade.json 97-119 | creative-engine-upgrade | Notes keep superseded instructions (104 'do not start', 113 waiting for ship yes, 115-117 no final yet although video records show done). Plan M4 lists styles later dropped | Old instructions can be followed again | L | Observed | New; WP2-F12 | Prune at next session, history keeps originals |
 | P2-PS10 | builder-library.json 8-19, 33-42 | builder-library | Sample task todo although notes say sent and reviewed; planning stage rejects done/doing (project-tools.ts 291); notes keep 'job running' ids and call creative-engine paused (it is active) | Task list and notes understate or contradict work | L | Confirmed | New | Settle at the planning talk |
 | P2-PS11 | video-channel-memory.json 33, 79 | video-channel-memory | next and report: live test pending. video/channel.json history has tool-format commits (start, save, done, prefer) from 12-23 to 12-28 | Stale record; tool may be re-tested needlessly | L | Observed use; no formal test recorded, none run now | New | Owner confirms, then refresh next |
