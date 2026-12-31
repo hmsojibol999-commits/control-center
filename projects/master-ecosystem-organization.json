@@ -2,9 +2,9 @@
  "slug": "master-ecosystem-organization",
  "name": "Master Ecosystem Organization",
  "goal": "Master Ecosystem Organization System: turn hmsojibol999-commits/control-center into a reliable multi-repository, large-project-capable management and orchestration system. Many sessions; architecture review gate before any structural change.",
- "status": "active",
+ "status": "paused",
  "created": "2026-12-30T17:41:14.864Z",
- "updated": "2026-12-31T06:24:01.158Z",
+ "updated": "2026-12-31T06:24:07.827Z",
  "tasks": [
   {
    "id": 1,
@@ -72,10 +72,11 @@
   "Owner 2026-12-31: repo stays PUBLIC (do not propose private); never store secrets or sensitive personal data in public GitHub files.",
   "Owner 2026-12-31 (E2-AS12): own visuals only for all video generation; no find_asset/make_image for video pictures; do not disable find_asset globally; skill alignment needs separate authorization.",
   "Owner 2026-12-31 after P3 (OD1-OD5): MAIN Syrvexa-Core and movie bot are authoritative; GH_TOKEN_2 copies are duplicates, keep untouched. NovaArena is incomplete. video-engine is Unused, preserve. GH_TOKEN_2..5 are other accounts. P4 not authorized.",
-  "Owner 2026-12-31: deliver the full working system; architect decides technical matters; ask only for destructive, paid, permission, irreversible or major scope changes. P4 read-only design authorized; building needs owner approval."
+  "Owner 2026-12-31: deliver the full working system; architect decides technical matters; ask only for destructive, paid, permission, irreversible or major scope changes. P4 read-only design authorized; building needs owner approval.",
+  "CANCELLED by owner 2026-12-31: stop P4 and all later milestones; its rules and approval gates no longer apply to any work."
  ],
- "next": "Owner review of docs/projects/master-ecosystem-organization/P4_ISOLATION_DESIGN.md. Do NOT build before a yes. After yes: S1 guard, then S2 routing, on dev; ship only with owner's yes.",
- "last_sha": "718b8fe10f2a57e8884ba0db832f666761b8c50e",
+ "next": "CANCELLED. Do not resume or build anything from this project.",
+ "last_sha": "e7624979c7e6a6cb0237930403fabc612ec30e1a",
  "log": [
   "12-30T17:41 auto: gh_commit e8330a8 to control-center@dev: docs(master-ecosystem): brief, progress and audit WP1 (project write/resume path",
   "12-30T18:21 auto: commit 0c946ce to claude-state: state: pause cover-stock-update (status only, owner request)",
@@ -118,17 +119,8 @@
   "12-31T06:24 auto: gh_commit e762497 to control-center@dev: revert: remove cancelled Master Ecosystem Organization project files; restore de"
  ],
  "notes": [
-  "WP2 baseline A-F, P2 and P3 are complete; do not repeat those audits.",
-  "P2-PS1..PS14 and P3-RI1..RI9 are in AUDIT.md. They suggest actions only; nothing was fixed.",
-  "cover-stock-update and serious-update-note stay paused; never resume them without the owner. Never delete or mark polishing done without his yes.",
-  "Owner decisions remain: control-center repo PUBLIC; no secrets in public files; own visuals only for all video generation; find_asset stays enabled globally.",
-  "Public files: name extra accounts by profile ID (GH_TOKEN_2..5), not username.",
-  "P3 owner questions: which Syrvexa and movie-bot copy is real (RI1); where NovaArena code is (RI3); finish or drop video-engine (RI4).",
-  "Active project and repository context must be verified separately; the global active-pointer and cross-project logging defects remain open.",
-  "Next: P4 multi-repository isolation, only when the owner says so.",
-  "OD1-OD5 (AUDIT.md, PROGRESS.md, f9efcae) answer the older 'P3 owner questions' note in part. Still open: where NovaArena code is, the README mismatch, content equality of the duplicates.",
-  "P4 design is at review. The probe was run outside the repo and not committed; results are in AUDIT.md section P4. Older 'Next: P4 only when owner says so' note is superseded."
+  "Project cancelled by owner 2026-12-31. All earlier notes, plan rules and approval gates from it are void."
  ],
- "plan": "Canonical documents (control-center, branch dev, folder docs/projects/master-ecosystem-organization/): BRIEF.md (owner requirements, condensed), PROGRESS.md (phases, next action), AUDIT.md (evidence). Read PROGRESS.md first; do not rely on this field for detail.\n\nHow: one work package per session, evidence from source, save after each. Phases 0-10 are read-only audit and design; phase 11+ is implementation, only after the owner approves the architecture.\n\nRules: no new character/size/count limits; no silent truncation; no deletion, migration, permission or main-branch change without approval. Never set this project status=done before the owner says so (done deletes the state file). project_start/checkpoint move projects/_active.json: restore the previous project afterwards with project_resume name=<previous>.",
- "report": "P4 design written, awaiting owner review; P4 NOT done. Commit 718b8fe (4 docs, [skip ci]). Findings P4-IS1..IS11: H5 M5 L1 (AUDIT.md). Reproduced on a fake GitHub with real tool code: cross-project logging, checkpoint into wrong project, unguarded write path to a duplicate, claude-state delete/overwrite, silent loss of log entries. Baseline at f9efcae: typecheck, build, tests 188/188. Design: P4_ISOLATION_DESIGN.md: decisions D1-D7, slices S1-S7, acceptance A1-A10. Not verified: token permissions, branch rules, Cloudflare plan, deployed version. No code, registry, state schema, workflow or other repo changed. Approval needed: build S1+S2 now (includes ship, duplicates and video-engine read-only, no direct live-branch commits, checkpoint needs name); later: private state repo. Optional owner action: read-only token for GH_TOKEN_2."
+ "plan": "Cancelled by owner 2026-12-31. No further work.",
+ "report": "Cancelled by owner. dev restored to the 0b84306 tree by e762497. Backups: backup/dev-before-restore-2026-12-31, backup/state-before-restore-2026-12-31. wip/master-ecosystem-organization kept, unmerged."
 }
