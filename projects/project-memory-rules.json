@@ -5,7 +5,7 @@
  "repo": "control-center",
  "status": "active",
  "created": "2026-12-31T11:48:45.490Z",
- "updated": "2026-12-31T12:02:44.680Z",
+ "updated": "2026-12-31T12:05:49.963Z",
  "tasks": [
   {
    "id": 1,
@@ -15,7 +15,7 @@
   {
    "id": 2,
    "title": "Onno repo-r project state oi repo-r dev-e rakha",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 3,
@@ -43,7 +43,9 @@
  ],
  "next": "T2: onno repo-r project state oi repo-r dev-e rakha. READ: cloudflare/project-tools.ts (readJson/writeJson, resolveSlug, project_start/checkpoint/resume), registry/repos.json. TRAP: purono state jeno na haray; claude-state theke pora chalu thakbe. TEST: check.",
  "last_sha": "3c590bf241ba21c29bd315090100cd433ca4cfac",
- "log": [],
+ "log": [
+  "12-31T12:05 T2 started: src/project-store.ts (new), project-tools.ts, dev-tools.ts (ship must skip state-only commits), test"
+ ],
  "notes": [
   "Sajib 12-31: niyom table approve korechen (korun).",
   "Project = plan -> progress -> done; onno repo-r sob memory oi repo-r dev-e.",
