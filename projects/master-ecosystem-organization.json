@@ -4,7 +4,7 @@
  "goal": "Master Ecosystem Organization System: turn hmsojibol999-commits/control-center into a reliable multi-repository, large-project-capable management and orchestration system. Many sessions; architecture review gate before any structural change.",
  "status": "active",
  "created": "2026-12-30T17:41:14.864Z",
- "updated": "2026-12-31T05:14:36.127Z",
+ "updated": "2026-12-31T05:14:48.294Z",
  "tasks": [
   {
    "id": 1,
@@ -29,7 +29,7 @@
   {
    "id": 5,
    "title": "P4 Multi-repository isolation",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 6,
@@ -71,10 +71,11 @@
   "Owner's 'start now' covers the read-only audit only; status active does not approve any structural change.",
   "Owner 2026-12-31: repo stays PUBLIC (do not propose private); never store secrets or sensitive personal data in public GitHub files.",
   "Owner 2026-12-31 (E2-AS12): own visuals only for all video generation; no find_asset/make_image for video pictures; do not disable find_asset globally; skill alignment needs separate authorization.",
-  "Owner 2026-12-31 after P3 (OD1-OD5): MAIN Syrvexa-Core and movie bot are authoritative; GH_TOKEN_2 copies are duplicates, keep untouched. NovaArena is incomplete. video-engine is Unused, preserve. GH_TOKEN_2..5 are other accounts. P4 not authorized."
+  "Owner 2026-12-31 after P3 (OD1-OD5): MAIN Syrvexa-Core and movie bot are authoritative; GH_TOKEN_2 copies are duplicates, keep untouched. NovaArena is incomplete. video-engine is Unused, preserve. GH_TOKEN_2..5 are other accounts. P4 not authorized.",
+  "Owner 2026-12-31: deliver the full working system; architect decides technical matters; ask only for destructive, paid, permission, irreversible or major scope changes. P4 read-only design authorized; building needs owner approval."
  ],
- "next": "P4: Multi-repository isolation. Do NOT start until the owner says so. Read PROGRESS.md first; read-only and design only; no run_command or workflow dispatch; docs commits with [skip ci].",
- "last_sha": "f9efcae4335d06494182fc1bbebef467b233d3d2",
+ "next": "Owner review of docs/projects/master-ecosystem-organization/P4_ISOLATION_DESIGN.md. Do NOT build before a yes. After yes: S1 guard, then S2 routing, on dev; ship only with owner's yes.",
+ "last_sha": "718b8fe10f2a57e8884ba0db832f666761b8c50e",
  "log": [
   "12-30T17:41 auto: gh_commit e8330a8 to control-center@dev: docs(master-ecosystem): brief, progress and audit WP1 (project write/resume path",
   "12-30T18:21 auto: commit 0c946ce to claude-state: state: pause cover-stock-update (status only, owner request)",
@@ -121,8 +122,9 @@
   "P3 owner questions: which Syrvexa and movie-bot copy is real (RI1); where NovaArena code is (RI3); finish or drop video-engine (RI4).",
   "Active project and repository context must be verified separately; the global active-pointer and cross-project logging defects remain open.",
   "Next: P4 multi-repository isolation, only when the owner says so.",
-  "OD1-OD5 (AUDIT.md, PROGRESS.md, f9efcae) answer the older 'P3 owner questions' note in part. Still open: where NovaArena code is, the README mismatch, content equality of the duplicates."
+  "OD1-OD5 (AUDIT.md, PROGRESS.md, f9efcae) answer the older 'P3 owner questions' note in part. Still open: where NovaArena code is, the README mismatch, content equality of the duplicates.",
+  "P4 design is at review. The probe was run outside the repo and not committed; results are in AUDIT.md section P4. Older 'Next: P4 only when owner says so' note is superseded."
  ],
  "plan": "Canonical documents (control-center, branch dev, folder docs/projects/master-ecosystem-organization/): BRIEF.md (owner requirements, condensed), PROGRESS.md (phases, next action), AUDIT.md (evidence). Read PROGRESS.md first; do not rely on this field for detail.\n\nHow: one work package per session, evidence from source, save after each. Phases 0-10 are read-only audit and design; phase 11+ is implementation, only after the owner approves the architecture.\n\nRules: no new character/size/count limits; no silent truncation; no deletion, migration, permission or main-branch change without approval. Never set this project status=done before the owner says so (done deletes the state file). project_start/checkpoint move projects/_active.json: restore the previous project afterwards with project_resume name=<previous>.",
- "report": "P3 done: repository inventory. AUDIT.md section P3 and PROGRESS.md, commit f8c58c9 (only those two files), read back. 26 repos over 5 profiles (11 public, 15 private); registry 16, 10 unregistered; context notes 3 of 16. Findings P3-RI1..RI9: H1 M5 L3. High: duplicate codebases across accounts (Syrvexa-Core and the movie bot); which copy is real is not known. Medium: registry drift with no account field; NovaArena holds another prototype; video-engine split not in use; default branches stale; product names differ from repo names. Not verified: extra-account commit history, private descriptions, full equality of duplicates, where NovaArena code is, deployments; 15 repos classed Unknown. No source, registry, context, mapping or settings change."
+ "report": "P4 design written, awaiting owner review; P4 NOT done. Commit 718b8fe (4 docs, [skip ci]). Findings P4-IS1..IS11: H5 M5 L1 (AUDIT.md). Reproduced on a fake GitHub with real tool code: cross-project logging, checkpoint into wrong project, unguarded write path to a duplicate, claude-state delete/overwrite, silent loss of log entries. Baseline at f9efcae: typecheck, build, tests 188/188. Design: P4_ISOLATION_DESIGN.md: decisions D1-D7, slices S1-S7, acceptance A1-A10. Not verified: token permissions, branch rules, Cloudflare plan, deployed version. No code, registry, state schema, workflow or other repo changed. Approval needed: build S1+S2 now (includes ship, duplicates and video-engine read-only, no direct live-branch commits, checkpoint needs name); later: private state repo. Optional owner action: read-only token for GH_TOKEN_2."
 }
