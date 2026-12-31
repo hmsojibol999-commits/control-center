@@ -1,8 +1,10 @@
 // Rules of the video channel memory (no I/O). State lives in claude-state: video/channel.json.
 export type Item = { type: string; value: string };
 export type Video = { title: string; date: string; status: "making" | "done"; items: Item[]; next?: string; job_id?: string; better?: string; improve?: string };
-export type Channel = { channel: string; prefs: string[]; used: Item[]; videos: Video[] };
-export type Args = { action: string; title?: string; items?: Item[]; next?: string; job_id?: string; better?: string; improve?: string; channel?: string; add?: string[]; remove?: string[] };
+// temp = a random (non-channel) video: progress only, no used-word list, removed when finished.
+export type Temp = { title: string; date: string; next?: string; job_id?: string };
+export type Channel = { channel: string; prefs: string[]; used: Item[]; videos: Video[]; temp?: Temp };
+export type Args = { action: string; title?: string; items?: Item[]; next?: string; job_id?: string; better?: string; improve?: string; channel?: string; add?: string[]; remove?: string[]; random?: boolean };
 
 export const emptyChannel = (): Channel => ({ channel: "", prefs: [], used: [], videos: [] });
 
@@ -23,7 +25,8 @@ function taken(c: Channel, items: Item[]): string[] {
 
 export function openVideoLine(c: Channel): string {
   const v = making(c);
-  return v ? `## UNFINISHED VIDEO: ${v.title} | next: ${v.next ?? "(not saved)"} (details: video_memory get)\n\n` : "";
+  const line = (label: string, x: { title: string; next?: string }) => `## ${label}: ${x.title} | next: ${x.next ?? "(not saved)"} (details: video_memory get)\n\n`;
+  return (v ? line("UNFINISHED VIDEO", v) : "") + (c.temp ? line("UNFINISHED RANDOM VIDEO", c.temp) : "");
 }
 
 function show(c: Channel): string {
@@ -36,6 +39,7 @@ function show(c: Channel): string {
     "Style the user likes / dislikes:",
     ...(c.prefs.length ? c.prefs.map((p) => `  - ${p}`) : ["  (nothing learned yet)"]),
     v ? `UNFINISHED: ${v.title} | items: ${v.items.map((i) => i.value).join(", ")} | next: ${v.next ?? "(not saved)"}${v.job_id ? ` | job ${v.job_id}` : ""}` : "No unfinished video.",
+    c.temp ? `UNFINISHED RANDOM: ${c.temp.title} | next: ${c.temp.next ?? "(not saved)"}${c.temp.job_id ? ` | job ${c.temp.job_id}` : ""}` : "",
     last?.improve ? `The next video must improve: ${last.improve}` : "",
     `Recent videos: ${c.videos.slice(-5).map((x) => x.title).join("; ") || "none"}`,
     "Already used (never again):",
@@ -57,6 +61,28 @@ export function applyVideo(c: Channel, a: Args, today: string): { changed: boole
     c.prefs = c.prefs.filter((p) => !drop.has(key(p)));
     for (const p of a.add ?? []) if (!c.prefs.some((x) => key(x) === key(p))) c.prefs.push(p);
     return { changed: true, text: `Saved. ${c.prefs.length} style lines.` };
+  }
+  // Without the flag, save/done/drop still reach a random video when no channel video is open.
+  const random = a.random || (!v && !!c.temp && a.action !== "start");
+  if (random) {
+    if (a.action === "start") {
+      if (c.temp) throw new Error(`Random video "${c.temp.title}" is unfinished: continue it, or drop it if the user says so.`);
+      if (!a.title) throw new Error("start needs title.");
+      c.temp = { title: a.title, date: today, next: a.next, job_id: a.job_id };
+      return { changed: true, text: "Started a random video (temporary memory)." };
+    }
+    const t = c.temp;
+    if (!t) throw new Error("No unfinished random video. Use start with random:true.");
+    if (a.action === "save") {
+      if (a.next) t.next = a.next;
+      if (a.job_id) t.job_id = a.job_id;
+      return { changed: true, text: "Saved." };
+    }
+    if (a.action === "done" || a.action === "drop") {
+      delete c.temp;
+      return { changed: true, text: `Removed the memory of "${t.title}".` };
+    }
+    throw new Error(`Unknown action ${a.action}.`);
   }
   if (a.action === "start") {
     if (v) throw new Error(`"${v.title}" is unfinished: continue it, or drop it if the user says so.`);

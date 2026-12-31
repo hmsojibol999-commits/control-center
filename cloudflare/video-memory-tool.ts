@@ -8,9 +8,10 @@ import { ok, fail, type RepoEnv } from "./repo-tools.js";
 export function registerVideoMemoryTool(server: McpServer, env: RepoEnv): void {
   const text = z.string().min(1).max(200);
   server.registerTool("video_memory", {
-    description: "Video channel memory. get first for any video; start(title,items,better) reserves words/grammar; save(next); done(improve); drop; check(items); prefer(add style the user likes/dislikes, channel).",
+    description: "Video channel memory. get first for any video; start(title,items,better) reserves words/grammar; save(next); done(improve); drop; check(items); prefer(add style the user likes/dislikes, channel). Non-channel video: random:true (temporary, removed at done).",
     inputSchema: {
       action: z.enum(["get", "check", "start", "save", "done", "drop", "prefer"]),
+      random: z.boolean().optional(),
       title: text.optional(),
       items: z.array(z.object({ type: z.string().max(20), value: text })).max(30).optional(),
       next: text.optional(),

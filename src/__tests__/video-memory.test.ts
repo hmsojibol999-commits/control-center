@@ -39,3 +39,24 @@ test("style lines are learned once and can be removed", () => {
   applyVideo(c, { action: "prefer", remove: ["likes characters"] }, day);
   assert.deepEqual(c.prefs, []);
 });
+
+test("a random video is temporary and leaves the channel memory alone", () => {
+  const c = emptyChannel();
+  applyVideo(c, { action: "start", title: "ch", items: [word("apple")] }, day);
+  applyVideo(c, { action: "start", title: "fun", random: true }, day);
+  assert.match(openVideoLine(c), /RANDOM VIDEO: fun/);
+  applyVideo(c, { action: "done", random: true }, day);
+  assert.equal(c.temp, undefined);
+  assert.equal(c.videos[0].status, "making");
+  assert.deepEqual(c.used, []);
+});
+
+test("save and done without the flag reach the only open video", () => {
+  const c = emptyChannel();
+  applyVideo(c, { action: "start", title: "fun", random: true }, day);
+  applyVideo(c, { action: "save", next: "render" }, day);
+  assert.equal(c.temp?.next, "render");
+  applyVideo(c, { action: "done" }, day);
+  assert.equal(c.temp, undefined);
+  assert.deepEqual(c.videos, []);
+});
