@@ -17,5 +17,6 @@ Apni + Claude → `cloudflare/worker.ts` (dorja) → nicher tin-ta haat.
 | Clip edit | `cloudflare/edit-tool.ts`, `scripts/edit_run.py` |
 | Claude-er shuru-r niyom | `AGENT_CARD.md`, `PROFILE.md`, `RULES.md` |
 | Skill (kaj shekhar guide) | `skills/` folder |
+| Auto log kothay jay | shudhu active project-e, ar repo milleo (`src/guard.ts`) |
 
 Branch: `dev` = kaj, `main` = live, `claude-state` = memory.
