@@ -5,6 +5,7 @@ import { z } from "zod";
 import { ok, fail, ghJson, seg, defRef, headSha, type RepoEnv } from "./repo-tools.js";
 import { SKILLS, skillType } from "./skills.js";
 import { openVideoLine, type Channel } from "../src/video-memory-lib.js";
+import { canAutoLog } from "../src/guard.js";
 
 const STATE_BRANCH = "claude-state";
 export const VIDEO_STATE = "video/channel.json";
@@ -135,6 +136,8 @@ export async function autoLog(env: RepoEnv, text: string): Promise<void> {
   try {
     const a = await readJson<{ slug: string }>(env, "projects/_active.json");
     if (!a) return;
+    const p = await readJson<State>(env, `projects/${a.data.slug}.json`);
+    if (!p || !canAutoLog(p.data.status)) return;
     await mutate(env, a.data.slug, (s) => pushLog(s, `auto: ${text}`));
   } catch { /* never block the real work */ }
 }

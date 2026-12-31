@@ -12,6 +12,10 @@ export function assertWritable(branch: string, main: string): void {
 
 type CheckRun = { name: string; status: string; conclusion: string | null };
 
+// Automatic log lines go only into a project that is being worked on. A paused or planning project
+// can still be the active pointer, and other work must not be written into it.
+export const canAutoLog = (status: string): boolean => status === "active";
+
 // Only the real CI job counts; other successful workflow runs on the same commit do not.
 export const ciPassed = (runs: CheckRun[], name: string = CI_CHECK): boolean =>
   runs.some((r) => r.name === name && r.status === "completed" && r.conclusion === "success");
