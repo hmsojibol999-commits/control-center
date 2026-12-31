@@ -26,20 +26,21 @@ P1: in progress (WP2 audit). Not started: P2 to P11.
 - WP2-C identity, credentials, permissions: DONE (19 findings).
 - WP2-D workflows and job execution (.github/, wrangler.jsonc): DONE (18 findings).
 - WP2-E1 release, kaggle, analyze tools: DONE. release (5 findings), kaggle (11), analyze (13).
-- WP2-E2 edit, shot, asset, video-memory, images, htmlspec: IN PROGRESS (4/6). edit-tool DONE (14 findings E2-ED1..ED14); shot-tool DONE (16 findings E2-SH1..SH16); asset-tool DONE (13 findings E2-AS1..AS13); video-memory-tool DONE (12 findings E2-VM1..VM12: M7 L5).
+- WP2-E2 edit, shot, asset, video-memory, images, htmlspec: IN PROGRESS (5/6). images DONE (7 findings E2-IM1..IM7: M1 L6). edit-tool DONE (14 findings E2-ED1..ED14); shot-tool DONE (16 findings E2-SH1..SH16); asset-tool DONE (13 findings E2-AS1..AS13); video-memory-tool DONE (12 findings E2-VM1..VM12: M7 L5).
 - WP2-F context loading, limits, support files, checkpoint-size failure: TODO.
 - Outside WP2: video engine internals (engine/, scripts/, other src/) and skill text content.
 
 ## Next work package
-WP2-E2: next module images.ts, then htmlspec (save after each). Do not repeat WP2-A to WP2-E1, E2-ED, E2-SH, E2-AS or E2-VM.
+WP2-E2: next module htmlspec (cloudflare/htmlspec.ts), the last of WP2-E2; then WP2-F. Do not repeat WP2-A to WP2-E1, E2-ED, E2-SH, E2-AS, E2-VM or E2-IM. Lead to check there (not yet counted): the whole render_html payload is a step env value in render-html.yml and render-html-sharded.yml.
 
 ## Owner attention
 E2-ED1 (High): edit job payloads are printed in Actions logs. Owner (2026-12-31): the 9 Drive source videos were already deleted; no sharing change is needed. No deletion of logs, releases or records is authorized.
 E2-SH1 (High): screenshot urls, pictures and reports are public; do not screenshot private or signed links.
 E2-AS1 (High): live find_asset photo search returned no results for 4 of 4 queries on 2026-12-31; cause not verified, not fixed (audit only).
 E2-AS12 (Low): OWNER-CONFIRMED (2026-12-31): the 12-28 'Own visuals only' rule stands for ALL video generation: no stock or AI-generated pictures, icons or clips; visuals are made with HTML, FX, SVG, CSS or 3D; the owner's own supplied clips are allowed; do not call find_asset or make_image for video scene pictures. Video workflows only: do NOT remove or disable find_asset globally. Conflicting skill/instruction texts are unchanged; alignment needs a separately authorized documentation task.
+E2-IM2 (Medium): make_image urls expire after 7 days; videos/engine-explainer/ASSETS.json still points to two from 2026-12-13. Audit only, nothing changed.
 D1 decided (owner, 2026-12-31): the repo stays PUBLIC; do not propose private. Never put secrets or sensitive personal data in public GitHub files.
 
 ## Blockers
-None for documentation. repo_commit, gh_commit, ship, gh_run_workflow, run_command and render_html call autoLog (HANDOFF.md): check the active pointer before writing.
+None for documentation. ci.yml runs on every push to dev; a docs commit with [skip ci] in the message starts no workflow (ship then needs a later commit with a CI run). repo_commit, gh_commit, ship, gh_run_workflow, run_command and render_html call autoLog (HANDOFF.md): check the active pointer before writing.
 The earlier document 'Master Ecosystem Organization System: Architecture...' was not found (artifact title search and list, text search for 'ecosystem' on dev and claude-state).
