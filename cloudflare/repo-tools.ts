@@ -215,6 +215,8 @@ async function jobLogs(env: RepoEnv, runId: number, lines: number): Promise<stri
   return out.join("\n");
 }
 
+const cutLine = (l: string, max: number) => (l.length > max ? `${l.slice(0, max)} [line cut]` : l);
+
 function pickLines(text: string, grep?: string, tail?: number, head?: number): string {
   const lines = text.split("\n");
   let out: string[];
@@ -223,10 +225,10 @@ function pickLines(text: string, grep?: string, tail?: number, head?: number): s
     try { re = new RegExp(grep, "i"); } catch { throw new Error("grep is not a valid regex."); }
     const keep = new Set<number>();
     lines.forEach((l, i) => { if (re.test(l)) for (let k = Math.max(0, i - 2); k <= Math.min(lines.length - 1, i + 2); k++) keep.add(k); });
-    out = [...keep].sort((a, b) => a - b).map((i) => `${i + 1}: ${lines[i].slice(0, 400)}`);
+    out = [...keep].sort((a, b) => a - b).map((i) => `${i + 1}: ${cutLine(lines[i], 400)}`);
     if (!out.length) return `No line matches /${grep}/ in ${lines.length} lines.`;
   } else {
-    out = lines.map((l, i) => `${i + 1}: ${l.slice(0, 400)}`);
+    out = lines.map((l, i) => `${i + 1}: ${cutLine(l, 400)}`);
   }
   if (head) out = out.slice(0, head);
   if (tail) out = out.slice(-tail);
@@ -326,10 +328,10 @@ export function registerRepoTools(server: McpServer, baseEnv: RepoEnv, onEvent?:
           if (!fileHit) { matchedFiles++; fileHit = true; if (files_only) { out.push(f.path); break; } }
           if (context) {
             for (let j = Math.max(0, i - context); j <= Math.min(lines.length - 1, i + context); j++) {
-              out.push(`${f.path}:${j + 1}${j === i ? ":" : "-"} ${lines[j].slice(0, 220)}`);
+              out.push(`${f.path}:${j + 1}${j === i ? ":" : "-"} ${cutLine(lines[j], 220)}`);
             }
             out.push("--");
-          } else out.push(`${f.path}:${i + 1}: ${lines[i].trim().slice(0, 220)}`);
+          } else out.push(`${f.path}:${i + 1}: ${cutLine(lines[i].trim(), 220)}`);
         }
         if (hits >= max_results) break;
       }
