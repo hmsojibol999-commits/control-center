@@ -1,4 +1,4 @@
-// Which repository runs the video work (render, analyze, edit, kaggle, screenshot, releases).
+// Which repository runs the video work (render, analyze, edit, screenshot, releases).
 // VIDEO_REPO unset, empty or equal to GH_REPO -> the same env comes back (one-repo setup, the old behaviour).
 // Otherwise a copy of the env with GH_REPO swapped: same owner, same token.
 // Repo tools, project state, accounts and skills stay on the control repo (GH_REPO) and do not use this.

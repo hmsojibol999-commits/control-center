@@ -20,7 +20,7 @@ An all-in-one video toolbox that runs from a phone: Claude plans, GitHub Actions
 |---|---|
 | HTML video | `list_toolbox`, `get_html_prompt`, `make_image`, `render_html`, `wait_render`, `check_render` |
 | Stock-footage video | `list_presets`, `make_video` |
-| Media | `edit_media`, `analyze_media`, `screenshot`, `find_asset`, `kaggle` |
+| Media | `edit_media`, `analyze_media`, `screenshot`, `find_asset` |
 | This repo | `repo_tree`, `repo_read`, `repo_outline`, `repo_search`, `repo_commit`, `repo_git` |
 | Run and ship | `run_command`, `command_result`, `check`, `actions`, `ship` |
 | GitHub account | `gh_repos`, `gh_create_repo`, `gh_tree`, `gh_read`, `gh_commit`, `gh_runs`, `gh_run_workflow` |
@@ -35,7 +35,7 @@ What has really been tested: [CAPABILITIES.md](CAPABILITIES.md).
 | `cloudflare/` | MCP gateway (`worker.ts`), tool definitions, toolbox and skills text. |
 | `src/` | Spec validation, `make_video` pipeline, Remotion scenes, flows, unit tests. |
 | `scripts/` | Render, edit and analysis engines, `toolbox.js` (`FX` helpers), test scripts. |
-| `.github/workflows/` | Render, edit, analyze, shell, screenshot, Pages, Kaggle, image build and CI jobs. |
+| `.github/workflows/` | Render, edit, analyze, shell, screenshot, Pages, image build and CI jobs. |
 | `docker/render/` | Render image (FFmpeg, fonts, Chromium). |
 | `examples/` | Sample specs and HTML pages. |
 | `presets/` | `make_video` presets, loaded by `src/presets.ts`. |
