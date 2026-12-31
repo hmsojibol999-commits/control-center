@@ -4,7 +4,7 @@
  "goal": "Master Ecosystem Organization System: turn hmsojibol999-commits/control-center into a reliable multi-repository, large-project-capable management and orchestration system. Many sessions; architecture review gate before any structural change.",
  "status": "active",
  "created": "2026-12-30T17:41:14.864Z",
- "updated": "2026-12-31T03:33:40.017Z",
+ "updated": "2026-12-31T03:33:51.412Z",
  "tasks": [
   {
    "id": 1,
@@ -69,10 +69,11 @@
  ],
  "decisions": [
   "Owner's 'start now' covers the read-only audit only; status active does not approve any structural change.",
-  "Owner 2026-12-31: repo stays PUBLIC (do not propose private); never store secrets or sensitive personal data in public GitHub files."
+  "Owner 2026-12-31: repo stays PUBLIC (do not propose private); never store secrets or sensitive personal data in public GitHub files.",
+  "Owner 2026-12-31 (E2-AS12): own visuals only for all video generation; no find_asset/make_image for video pictures; do not disable find_asset globally; skill alignment needs separate authorization."
  ],
- "next": "WP2-E2: audit cloudflare/video-memory-tool.ts, then images, htmlspec; save after each. Audit only, no code changes.",
- "last_sha": "16d53e3e12dcd6754c01dee29912033c9f5c281c",
+ "next": "WP2-E2: audit cloudflare/images.ts, then htmlspec; save after each. Audit only, no code changes.",
+ "last_sha": "15b5eaa10790291b3da437d1bf5fccbfd97a274e",
  "log": [
   "12-30T17:41 auto: gh_commit e8330a8 to control-center@dev: docs(master-ecosystem): brief, progress and audit WP1 (project write/resume path",
   "12-30T18:21 auto: commit 0c946ce to claude-state: state: pause cover-stock-update (status only, owner request)",
@@ -105,5 +106,5 @@
   "Owner paused cover-stock-update and switched the active pointer to master-ecosystem-organization; keep it there"
  ],
  "plan": "Canonical documents (control-center, branch dev, folder docs/projects/master-ecosystem-organization/): BRIEF.md (owner requirements, condensed), PROGRESS.md (phases, next action), AUDIT.md (evidence). Read PROGRESS.md first; do not rely on this field for detail.\n\nHow: one work package per session, evidence from source, save after each. Phases 0-10 are read-only audit and design; phase 11+ is implementation, only after the owner approves the architecture.\n\nRules: no new character/size/count limits; no silent truncation; no deletion, migration, permission or main-branch change without approval. Never set this project status=done before the owner says so (done deletes the state file). project_start/checkpoint move projects/_active.json: restore the previous project afterwards with project_resume name=<previous>.",
- "report": "Done: WP1, WP2-A, B, C, D, E1; WP2-E2 module 1 (edit-tool, b06001d, 14 findings), module 2 (shot-tool, 7f61074, 16 findings E2-SH1..SH16: H1 M9 L6), module 3 (asset-tool, 16d53e3, 13 findings E2-AS1..AS13: H1 M7 L5). E2-AS1: live photo search returned nothing for 4 of 4 queries (observed 2026-12-31, cause not verified). E2-AS12: owner to confirm whether find_asset pictures are still wanted. WP2-E2 3/6. Left: video-memory, images, htmlspec, then WP2-F. No source code changed; no workflow run (only 6 read-only find_asset calls). 22k failure and cross-project logging OPEN. Owner: the 9 Drive source videos behind E2-ED1 are already deleted; no sharing change needed; no log/release deletion authorized."
+ "report": "Done: WP1, WP2-A, B, C, D, E1; WP2-E2 4/6: edit-tool (b06001d, 14), shot-tool (7f61074, 16), asset-tool (16d53e3, 13), video-memory-tool (15b5eaa, 12: E2-VM1..VM12, M7 L5), read back. Left: images, htmlspec, then WP2-F. E2-AS12 owner-confirmed: own visuals only for ALL video generation (no stock/AI pictures, icons, clips; owner's own clips allowed); video only, find_asset not disabled globally; conflicting texts unchanged. E2-AS1 cause not verified. 22k failure and cross-project logging OPEN. No code or skill files changed. Runtime: one run_command job 97a4ebf3 (local pure-function probe + read-only channel.json counts); it dispatched a workflow although the brief said no triggers. video_memory tool and Worker not exercised."
 }
