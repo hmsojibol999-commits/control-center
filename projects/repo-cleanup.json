@@ -5,7 +5,7 @@
  "repo": "control-center",
  "status": "active",
  "created": "2026-12-31T09:35:41.193Z",
- "updated": "2026-12-31T09:35:43.981Z",
+ "updated": "2026-12-31T09:36:00.815Z",
  "tasks": [
   {
    "id": 1,
@@ -26,7 +26,9 @@
  "decisions": [],
  "next": "Delete finished-video files, run check",
  "last_sha": "2fffcfb49e6396623e088e69bac5e064aea9406c",
- "log": [],
+ "log": [
+  "12-31T09:36 auto: commit 08272de to dev: cleanup: delete files of finished videos (owner order 12-31)"
+ ],
  "notes": [],
  "plan": "User order 12-31: delete html etc of all finished videos (videos/, made-video pages in examples/) on dev. Keep examples used by tests or skills. Old plan/report docs: listed, waiting for his yes. No ship without his yes."
 }
