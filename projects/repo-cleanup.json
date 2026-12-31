@@ -3,14 +3,14 @@
  "name": "repo-cleanup",
  "goal": "Remove files of finished videos and other junk the user names.",
  "repo": "control-center",
- "status": "planning",
+ "status": "active",
  "created": "2026-12-31T09:35:41.193Z",
- "updated": "2026-12-31T09:35:41.193Z",
+ "updated": "2026-12-31T09:35:43.981Z",
  "tasks": [
   {
    "id": 1,
    "title": "Delete finished-video files, run check",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 2,
@@ -24,7 +24,7 @@
   }
  ],
  "decisions": [],
- "next": "Agree the plan with the user, then checkpoint status active",
+ "next": "Delete finished-video files, run check",
  "last_sha": "2fffcfb49e6396623e088e69bac5e064aea9406c",
  "log": [],
  "notes": [],
