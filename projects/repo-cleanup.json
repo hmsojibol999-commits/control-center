@@ -3,9 +3,9 @@
  "name": "repo-cleanup",
  "goal": "Remove files of finished videos and other junk the user names.",
  "repo": "control-center",
- "status": "paused",
+ "status": "active",
  "created": "2026-12-31T09:35:41.193Z",
- "updated": "2026-12-31T09:45:21.923Z",
+ "updated": "2026-12-31T09:54:57.477Z",
  "tasks": [
   {
    "id": 1,
@@ -21,6 +21,11 @@
    "id": 3,
    "title": "Ship: ask user",
    "status": "done"
+  },
+  {
+   "id": 4,
+   "title": "Delete one-off scripts, old test pages, Kaggle feature (user yes 12-31); check; ask before ship",
+   "status": "todo"
   }
  ],
  "decisions": [],
