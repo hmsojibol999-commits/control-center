@@ -3,9 +3,9 @@
  "name": "alt-kaggle-gpu-render",
  "goal": "Sajib নিজে Kaggle notebook খুলে GPU + Internet চালু করে একটা command paste করবে; সব install, asset, Blender GPU render, voice, encode নিজে হবে এবং final video ডাউনলোডের জন্য তৈরি থাকবে।",
  "repo": "control-center",
- "status": "planning",
+ "status": "active",
  "created": "2026-12-31T18:15:12.680Z",
- "updated": "2026-12-31T18:28:31.479Z",
+ "updated": "2026-12-31T18:30:52.901Z",
  "tasks": [
   {
    "id": 1,
@@ -34,9 +34,10 @@
   }
  ],
  "decisions": [
-  "Repo PUBLIC (Sajib 01-01): code removed after each one-time job, so no token for cloning. Use a high-quality natural English voice model on the GPU, and best-quality models generally."
+  "Repo PUBLIC (Sajib 01-01): code removed after each one-time job, so no token for cloning. Use a high-quality natural English voice model on the GPU, and best-quality models generally.",
+  "01-01 Sajib said start: agent picks voice model by public human ratings (no audition needed); agent builds public repo, tests what CPU allows, gives one Kaggle command; Sajib runs the GPU part."
  ],
- "next": "Agree the plan with the user, then checkpoint status active",
+ "next": "Research TTS + Blender GPU on Kaggle; read scripts/alt_engine4.py (branch test/alt-engine4); build public repo",
  "last_sha": "b14dea67c8e72039c2de418cc65c95a98996a6b4",
  "log": [],
  "notes": [
