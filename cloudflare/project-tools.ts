@@ -43,6 +43,11 @@ function b64dec(text: string): string {
   const bin = atob(text.replace(/\s/g, ""));
   return new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0)));
 }
+// Never cut silently: say that text is missing and where to read it.
+function clip(text: string, max: number, file: string): string {
+  return text.length > max ? `${text.slice(0, max)}\n[cut ${text.length - max} chars: read ${file}]` : text;
+}
+
 function slugify(name: string): string {
   return name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60) || `p-${Date.now().toString(36)}`;
 }
@@ -163,7 +168,7 @@ async function summary(env: RepoEnv, slug: string, commits: number): Promise<str
   out.push("", "## SESSION NOTES (from the last chat with the user; follow them)", ...(s.notes?.length ? s.notes.map((n) => `  - ${n}`) : ["  (none saved)"]));
   if (s.report) out.push("", "## REPORT (latest progress report)", s.report);
   out.push("", "## NEXT", `  ${s.next || "(not set)"}`);
-  if (s.decisions.length) out.push("", "## DECISIONS", ...s.decisions.slice(-10).map((d) => `  - ${d}`));
+  if (s.decisions.length) out.push("", "## DECISIONS", ...(s.decisions.length > 30 ? [`  (${s.decisions.length - 30} older: repo_read projects/${slug}.json, ref ${STATE_BRANCH})`] : []), ...s.decisions.slice(-30).map((d) => `  - ${d}`));
   // Last 3 only to save tokens; the full log stays in the state file.
   if (s.log.length) out.push("", "## RECENT LOG", ...s.log.slice(-3).map((l) => `  ${l}`));
   out.push("", "## REPO");
@@ -189,7 +194,7 @@ async function profileText(env: RepoEnv): Promise<string> {
   for (const ref of ["dev", defRef(env)]) {
     try {
       const f = await ghJson<{ content: string }>(env, `/contents/PROFILE.md?ref=${encodeURIComponent(ref)}`);
-      return `## PROFILE (who the user is; follow it)\n${b64dec(f.content).trim().slice(0, 2500)}\n\n`;
+      return `## PROFILE (who the user is; follow it)\n${clip(b64dec(f.content).trim(), 6000, "PROFILE.md")}\n\n`;
     } catch { /* try the next ref */ }
   }
   return "";
@@ -204,7 +209,7 @@ async function powersText(env: RepoEnv): Promise<string> {
       const text = b64dec(f.content).trim();
       const at = text.indexOf("\n## 3. Pitfalls");
       const shown = at > 0 ? `${text.slice(0, at).trimEnd()}\nBefore edit_media, media ids, fx, captions or run_command: read POWERS.md section 3 (pitfalls).` : text;
-      return `## POWERS (tools: load with tool_search; full file POWERS.md)\n${shown.slice(0, 2600)}\n\n`;
+      return `## POWERS (tools: load with tool_search; full file POWERS.md)\n${clip(shown, 5000, "POWERS.md")}\n\n`;
     } catch { /* try the next ref */ }
   }
   return "";
@@ -236,7 +241,7 @@ async function cardText(env: RepoEnv): Promise<string> {
   for (const ref of ["dev", defRef(env)]) {
     try {
       const f = await ghJson<{ content: string }>(env, `/contents/AGENT_CARD.md?ref=${encodeURIComponent(ref)}`);
-      return `${b64dec(f.content).trim().slice(0, 2600)}\n${skills}`;
+      return `${clip(b64dec(f.content).trim(), 5000, "AGENT_CARD.md")}\n${skills}`;
     } catch { /* try the next ref */ }
   }
   return skills;
@@ -248,9 +253,9 @@ export function registerProjectTools(server: McpServer, env: RepoEnv): void {
     inputSchema: {
       name: z.string().min(1).max(100),
       goal: z.string().min(1).max(2000),
-      tasks: z.array(z.string().min(1).max(200)).max(40).default([]),
+      tasks: z.array(z.string().min(1).max(200)).max(150).default([]),
       session_notes: z.array(z.string().min(1).max(300)).max(25).optional().describe("Chat points the tasks do not hold"),
-      plan: z.string().min(1).max(6000),
+      plan: z.string().min(1).max(20000),
       repo: z.string().max(100).optional(),
     },
   }, async ({ name, goal, tasks, session_notes, plan, repo }) => {
@@ -276,15 +281,15 @@ export function registerProjectTools(server: McpServer, env: RepoEnv): void {
       done: z.array(z.number().int()).optional(),
       doing: z.array(z.number().int()).optional(),
       blocked: z.array(z.number().int()).optional(),
-      add_tasks: z.array(z.string().min(1).max(200)).max(20).optional(),
+      add_tasks: z.array(z.string().min(1).max(200)).max(60).optional(),
       decision: z.string().max(300).optional(),
       next: z.string().max(300).optional(),
       note: z.string().max(200).optional(),
       session_notes: z.array(z.string().min(1).max(300)).max(25).optional().describe("Full list; REPLACES old notes"),
-      report: z.string().max(1500).optional().describe("Progress report; replaces the old one"),
+      report: z.string().max(6000).optional().describe("Progress report; replaces the old one"),
       add_session_note: z.string().min(1).max(300).optional(),
       status: z.enum(["planning", "active", "paused", "done"]).optional(),
-      plan: z.string().min(1).max(6000).optional().describe("Replaces the plan"),
+      plan: z.string().min(1).max(20000).optional().describe("Replaces the plan"),
       repo: z.string().max(100).optional(),
     },
   }, async (a) => {
@@ -305,7 +310,7 @@ export function registerProjectTools(server: McpServer, env: RepoEnv): void {
         };
         set(a.done, "done"); set(a.doing, "doing"); set(a.blocked, "blocked");
         for (const title of a.add_tasks ?? []) st.tasks.push({ id: Math.max(0, ...st.tasks.map((x) => x.id)) + 1, title, status: "todo" });
-        if (a.decision) { st.decisions.push(a.decision); if (st.decisions.length > 30) st.decisions.shift(); }
+        if (a.decision) { st.decisions.push(a.decision); }
         if (a.next !== undefined) st.next = a.next;
         if (st.status === "planning" && a.status === "active" && a.next === undefined) st.next = st.tasks.find((t) => t.status !== "done")?.title ?? "";
         if (a.status) st.status = a.status;

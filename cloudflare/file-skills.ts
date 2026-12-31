@@ -6,7 +6,7 @@ import { ghJson, defRef, type RepoEnv } from "./repo-tools.js";
 import { SKILLS, skillType } from "./skills.js";
 
 const NAME_RE = /^[a-z0-9][a-z0-9_-]{0,59}$/i; // checked before a name goes into a GitHub path
-const MAX_TEXT = 6000;
+const MAX_TEXT = 12_000;
 
 type Entry = { name: string; type: string };
 
@@ -75,7 +75,9 @@ export async function fileSkillsText(env: RepoEnv, topic: string | undefined, bu
       if (!NAME_RE.test(name)) return undefined;
       const found = await Promise.all((await fileTypes(env)).map((t) => readFile(env, `skills/${t}/${name}.md`)));
       const text = found.find((x) => typeof x === "string");
-      return text ? pickSkillText(text, full).slice(0, MAX_TEXT) : undefined;
+      if (!text) return undefined;
+      const body = pickSkillText(text, full);
+      return body.length > MAX_TEXT ? `${body.slice(0, MAX_TEXT)}\n[cut ${body.length - MAX_TEXT} chars: read skills/*/${name}.md]` : body;
     }
   } catch { return undefined; }
   return undefined;
