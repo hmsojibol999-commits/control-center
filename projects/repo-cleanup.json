@@ -5,12 +5,12 @@
  "repo": "control-center",
  "status": "active",
  "created": "2026-12-31T09:35:41.193Z",
- "updated": "2026-12-31T09:36:00.815Z",
+ "updated": "2026-12-31T09:36:50.828Z",
  "tasks": [
   {
    "id": 1,
    "title": "Delete finished-video files, run check",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 2,
@@ -24,11 +24,12 @@
   }
  ],
  "decisions": [],
- "next": "Delete finished-video files, run check",
- "last_sha": "2fffcfb49e6396623e088e69bac5e064aea9406c",
+ "next": "Ask: delete the 10 old plan/report docs? and ship dev->main?",
+ "last_sha": "08272deecb10e7e005d6f2f09b2b9aab48b826e3",
  "log": [
   "12-31T09:36 auto: commit 08272de to dev: cleanup: delete files of finished videos (owner order 12-31)"
  ],
  "notes": [],
- "plan": "User order 12-31: delete html etc of all finished videos (videos/, made-video pages in examples/) on dev. Keep examples used by tests or skills. Old plan/report docs: listed, waiting for his yes. No ship without his yes."
+ "plan": "User order 12-31: delete html etc of all finished videos (videos/, made-video pages in examples/) on dev. Keep examples used by tests or skills. Old plan/report docs: listed, waiting for his yes. No ship without his yes.",
+ "report": "Deleted 34 finished-video files on dev (08272de); typecheck, build, test PASS. Not shipped. Old docs not touched. GitHub Releases not touched."
 }
