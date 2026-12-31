@@ -5,7 +5,7 @@
  "repo": "control-center",
  "status": "active",
  "created": "2026-12-31T09:35:41.193Z",
- "updated": "2026-12-31T09:36:50.828Z",
+ "updated": "2026-12-31T09:39:24.738Z",
  "tasks": [
   {
    "id": 1,
@@ -27,7 +27,8 @@
  "next": "Ask: delete the 10 old plan/report docs? and ship dev->main?",
  "last_sha": "08272deecb10e7e005d6f2f09b2b9aab48b826e3",
  "log": [
-  "12-31T09:36 auto: commit 08272de to dev: cleanup: delete files of finished videos (owner order 12-31)"
+  "12-31T09:36 auto: commit 08272de to dev: cleanup: delete files of finished videos (owner order 12-31)",
+  "12-31T09:39 auto: commit f893632 to dev: cleanup: delete 10 old plan/report docs (owner order 12-31), keep live facts in "
  ],
  "notes": [],
  "plan": "User order 12-31: delete html etc of all finished videos (videos/, made-video pages in examples/) on dev. Keep examples used by tests or skills. Old plan/report docs: listed, waiting for his yes. No ship without his yes.",
