@@ -5,7 +5,7 @@
  "repo": "control-center",
  "status": "active",
  "created": "2026-12-31T18:15:12.680Z",
- "updated": "2026-12-31T18:31:36.306Z",
+ "updated": "2026-12-31T18:39:41.554Z",
  "tasks": [
   {
    "id": 1,
@@ -20,7 +20,7 @@
   {
    "id": 3,
    "title": "Write one-command script with resume and logs",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 4,
@@ -37,10 +37,11 @@
   "Repo PUBLIC (Sajib 01-01): code removed after each one-time job, so no token for cloning. Use a high-quality natural English voice model on the GPU, and best-quality models generally.",
   "01-01 Sajib said start: agent picks voice model by public human ratings (no audition needed); agent builds public repo, tests what CPU allows, gives one Kaggle command; Sajib runs the GPU part."
  ],
- "next": "Research TTS + Blender GPU on Kaggle; read scripts/alt_engine4.py (branch test/alt-engine4); build public repo",
+ "next": "Read ALT_ENGINE.md + scripts/alt_engine4.py (test/alt-engine4), check Ming-3.0-tts API, write one-command Kaggle script into engine-gpu-lab",
  "last_sha": "b14dea67c8e72039c2de418cc65c95a98996a6b4",
  "log": [
-  "12-31T18:31 auto: run_command 9fe34c15: set -x; git clone --depth 1 https://github.com/inclusionAI/Ming-3.0-tts /tmp/ming && cd /tmp/ming &&"
+  "12-31T18:31 auto: run_command 9fe34c15: set -x; git clone --depth 1 https://github.com/inclusionAI/Ming-3.0-tts /tmp/ming && cd /tmp/ming &&",
+  "12-31T18:39 New session: engine-gpu-lab (public) has README only; last chat's 5 files were not committed. Rewriting and committing in small parts."
  ],
  "notes": [
   "Sajib: reply in simple Bangla; code quality decides 3D quality, take it seriously.",
