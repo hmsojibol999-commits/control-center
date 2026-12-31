@@ -44,7 +44,9 @@
   "ALT METHOD (12-31): use only ALT tools; only render follows main engine (40 chunks, 20 at once). Render final directly in one go, no separate preview run",
   "ALT METHOD: ask Sajib for his reference videos and study them before the next ALT video (they show the intended video type)",
   "ALT METHOD purpose: Sajib's English-learning videos. Info videos in very detailed, attractive 3D that explain things, narrated in English (viral type)",
-  "ALT METHOD scripts: explain clearly and nicely in English so viewers learn the topic and English at the same time"
+  "ALT METHOD scripts: explain clearly and nicely in English so viewers learn the topic and English at the same time",
+  "ALT METHOD: before any ALT video read all of ALT_ENGINE.md (newer than the old ALT TOOLS lines: 3D is Blender only)",
+  "ALT METHOD (12-31): all free tools/models/textures that run on GitHub Actions are approved; do not ask again; follow licences"
  ],
  "videos": [
   {
