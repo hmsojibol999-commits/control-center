@@ -411,3 +411,155 @@ Noted, not counted: the earlier video fetched for reuse_video or patch_video (up
 Safeguards seen: nothing from the payload is interpolated into shell text (env only; matrix values are integers); publish checks job_id format; render jobs have read permission with persist-credentials off, and only publish can write; page network is limited to the page, lib/ and listed assets, with a dead proxy, WebRTC and WebSocket blocks; asset names are plain, unique file names, checked again on the runner; downloads are https only, including redirects, with a 25 MB cap; music files are read with a file-only protocol list and forced format; strict base64 and a bounded gzip read with an end-of-stream check, so no partial payload is accepted; UTF-8 round trip is correct by reading; VOICE JSON escapes '<'; missing voice lines or video chunks stop the render; sound_gate stops unknown, out-of-range or more than 300 cues before frames; query strings are removed from blocked urls in the report; the voice cache key covers text, style, speaker, rate and engine settings; the repo: test payload is refused on main, limited to examples/, and packHtmlSpec cannot produce it.
 Checked, no finding: chunk order and coverage across shards (same bounds function, shard count stored in the timeline, chunk count checked); cross-job artifact isolation (artifacts belong to one run); shell and GITHUB_OUTPUT injection; asset path traversal; token exposure in the payload path (the Worker token is not sent to the runner).
 Not verified: deployed Worker version; account plan, so Worker CPU time for gzip of large pages; log retention period; whether old render logs still exist; the Chromium sandbox setting used by Playwright on the runner; audible and visual results of HS5, HS6, HS9 and HS10; scripts/fx-*.js, toolbox.js, the sound, music and visual check modules and docker/render/Dockerfile were not read.
+
+## WP2-F: context loading, limits, support files, checkpoint-size failure (2026-12-31)
+Read on dev (681ab76): project-tools.ts (all), repo-tools.ts (all), onboard-tool.ts, src/onboard-lib.ts, src/guard.ts, src/trim-output.ts, budget.test.ts, account-tools.ts (limit search, gh_read), dev-tools.ts (limit and log search), worker.ts (wiring, list_toolbox, fetch), skills.ts (serving code, search), PROFILE, AGENT_CARD, POWERS, RULES, CAPABILITIES, HANDOFF, HANDOFF_DESIGN, GAPS, WEAK_POINTS, WAITING, GOAL, TRAPS, context/*, registry/repos.json, claude-state history, this file.
+Method: read-only connector calls, plus a local clone of the public repo in the chat sandbox. The real project-tools.ts was bundled and run there with an in-memory, GET-only fetch mock to measure resume output; that run touched no live tool or state. No GitHub runner, workflow, render, deploy or checkpoint test was run.
+pt = cloudflare/project-tools.ts, rt = cloudflare/repo-tools.ts.
+
+### A. project_resume flow
+Order of the reply: rows of this table, top to bottom (pt 331-344).
+
+| Part | Source and branch | Limit |
+|---|---|---|
+| Active repo | registry/repos.json 'active'; dev, then GH_REF (main) | no cap |
+| PROFILE | PROFILE.md; dev, then main | 2,500 chars, unmarked |
+| AGENT_CARD + skill names | AGENT_CARD.md; dev, then main; names from the deployed code | card 2,600, unmarked |
+| POWERS | POWERS.md sections 1-2; dev, then main | 2,600, unmarked |
+| Unfinished video | claude-state:video/channel.json | one line |
+| Plan, tasks, notes, report, next | claude-state:projects/<slug>.json | full; done tasks cut to 60 (marked, with pointer) |
+| Decisions, log | same file | last 10, last 3 |
+| Commits, changed files, CI | GitHub, control-center dev | 1-15 commits x 90 chars; 15 files (total shown); 20 check runs |
+| Whole reply | rt ok() | 60,000 chars, marked, no paging |
+
+Answers:
+1. New session context: yes for the active project (plan, tasks, notes, report, NEXT), subject to F1, F3, F4.
+2. Active project and repo: two independent pointers, nothing keeps them equal (WP1 7, C15). They agree today. The registry phase text ('setup: skills split + onboarding') looks old.
+3. context/<repo>.md is not loaded (F5).
+4. Reliable context loading: not enforced. The card shown by resume does not mention context/ (F5). In this session the server instructions arrived attached to a tool result; other clients were not checked.
+5. Branches: support files from dev with main fallback, state from claude-state (F3, F16).
+6. Errors: partly silent (F3), partly all-or-nothing (F4). See also E2-VM11.
+7. NEXT and do-not-repeat: present and clear today; NEXT can be cut in large projects (F1).
+8. Confirmed vs guess: free text only (F12).
+9. History: last 10 decisions and 3 log lines; the rest is in the state file and git history (WP1 2, 3, 9).
+10. Isolation: global pointer and missing repo identity (WP1 5-8, C7, C15, cross-project incident); not counted again.
+
+### B. Registry and context inventory
+registry/repos.json: 16 entries. context/: 3 (control-center, devbridge-bot, otp-telegram-bot); 13 registered repos have none. gh_repos on 2026-12-31: 20 repos (11 public, 9 private); 4 unregistered (C15 recorded 3; the fourth is Syrvexa-Core, dropped on purpose by 130a2ec3).
+Cause: the first 15 entries were classified in one pass (22df3ccf, 2026-12-19). repo_onboard writes a context note only when it is run for a repo. devbridge-bot was onboarded with it (74c791bf); the control-center and otp notes exist through other commits. No file read says a repo may go without a note, or that it must have one.
+Registry accuracy: the 'onboarded' line refers to the 12-19 set, which included Syrvexa-Core and not devbridge-bot; GAPS.md 85 records devbridge-bot without claude-exec.yml. Branches and claude-exec.yml in other repos were not re-checked (P3).
+
+### C. Limits
+Kind: Own = self-imposed in this code; Platform; Connector; Model.
+
+| Limit | Where | Kind | On overflow |
+|---|---|---|---|
+| goal 2,000; plan 6,000; report 1,500; notes 25 x 300; decision, next, add_session_note 300; note 200; name 100; tasks 40 x 200 at start, 20 per add | pt 245-282 | Own | rejected before the handler, visible; nothing saved |
+| total task count, done/doing/blocked arrays | pt 271-274, 300 | none | state and resume grow (F1) |
+| log 40 x 200; decisions 30 | pt 47-50, 301 | Own | oldest dropped silently (WP1 2) |
+| slug 60 | pt 45 | Own | silent (WP1 8) |
+| resume PROFILE, AGENT_CARD, POWERS 2,500 / 2,600 / 2,600 | pt 188, 203, 235 | Own | silent |
+| tool reply 60,000; error 800; GitHub detail 300 | rt 23-32, 56 | Own | reply marked; errors unmarked (WP2-A 1, 4) |
+| write conflict: 3 attempts on 409/422 only; no timeout or other retry | pt 82-95 | Own | error returned |
+| gh_read: 10 files, no line default, 60,000 reply | account-tools.ts 165-195 | Own | marked |
+| repo_read, repo_search, repo_tree, repo_commit | see WP2-A 5-19 | Own / mixed | see WP2-A |
+| command_result default view: first 20 + last 80 lines | src/trim-output.ts | Own | marked |
+| MCP request body 4 MiB (SDK 1.32.2 default, not overridden) | SDK server/requestBody.js; worker.ts 528-531 | SDK default | HTTP 413 |
+| Contents API read: full features to 1 MB; 1-100 MB raw/object only | GitHub docs | Platform | readJson would fail above 1 MB (WP1; not tested) |
+| Contents API write 100 MB | GitHub changelog | Platform | error |
+| Worker request body 100 MB (Free/Pro), memory 128 MB, CPU 10 ms (Free) / 30 s default (Paid), 50 subrequests (Free) | Cloudflare docs | Platform (account plan not checked) | error |
+| tool result about 150,000 chars; tool call 240 s | Claude connector docs | Connector (documented, not tested) | - |
+| model output and context per turn | - | Model, not verified | - |
+
+The 60,000 reply cut is our own and is below the documented connector limit.
+BRIEF conflicts: silent loss (log, decisions, three support-file loaders), own caps (all input rows). Fails visibly: input rejection, done-task cut, 60,000 cut.
+
+Sources (accessed 2026-12-31): https://docs.github.com/en/rest/repos/contents ; https://github.blog/changelog/2022-05-03-increased-file-size-limit-when-retrieving-file-contents-via-rest-api ; https://developers.cloudflare.com/workers/platform/limits/ ; https://claude.com/docs/connectors/building
+
+#### Maximum project_resume output
+There is no true maximum: task count has no total cap (registry phase, video title and changed-file paths are uncapped too).
+Measured for a schema-sized state: ASCII text; name 100, goal 2,000, plan 6,000, 25 notes x 300, report 1,500, next 300, 30 decisions x 300, 40 log lines x 200; 40 tasks x 200 (blocked, so not shortened); status planning; commits=15 with long subjects; 15 shown changed files with 100-char paths (assumed); current PROFILE, AGENT_CARD, POWERS, registry; no unfinished video.
+
+| Section | chars |
+|---|---|
+| active repo | 114 |
+| PROFILE | 2,542 |
+| AGENT_CARD | 2,587 |
+| skill names | 277 |
+| POWERS | 1,849 |
+| title + planning notice | 259 |
+| PLAN | 8,036 |
+| PROGRESS (40 tasks) | 8,705 |
+| SESSION NOTES | 7,691 |
+| REPORT | 1,537 |
+| NEXT | 312 |
+| DECISIONS | 3,064 |
+| RECENT LOG | 653 |
+| REPO | 3,205 |
+| total | 40,831 |
+
+With N tasks: about 32,158 + 217 x N (32,158 measured at N=0). The 60,000 cut starts at N=129; NEXT is lost at N=162; the SESSION NOTES heading at N=204. With smaller assumed sizes (goal 1,035, plan 3,687, report 1,152, 8 notes x 150, 10 decisions x 200, 60-char open tasks) NEXT is lost at about N=603. Real output today: 12,829 chars. Lengths are UTF-16 units; no token count is inferred.
+
+### D. Support files (chars, dev 681ab76)
+
+| File | chars | Loaded |
+|---|---|---|
+| PROFILE.md | 2,607 | resume, first 2,500 (106 trimmed chars lost) |
+| AGENT_CARD.md | 2,587 | resume, whole (test limit 2,600) |
+| POWERS.md | 2,365 | resume, sections 1-2 |
+| RULES.md | 10,466 | on demand |
+| CAPABILITIES.md | 51,249 | on demand |
+| HANDOFF.md / HANDOFF_DESIGN.md | 12,813 / 5,316 | on demand |
+| GAPS.md / WEAK_POINTS.md | 17,247 / 9,160 | on demand |
+| WAITING.md / GOAL.md / TRAPS.md | 4,492 / 2,428 / 2,659 | on demand |
+| context notes | 253 / 342 / 263 | on demand |
+| all root *.md | 232,827 | never whole |
+
+Skill loading is selective (names in resume; digest by default, ':full' for the whole body; list_toolbox caps 5 per call and names the rest): full text stays retrievable. file-skills.ts was not audited.
+The support documents searched use no file:line references; AUDIT.md references for pt and rt match where rechecked.
+GAPS and WEAK_POINTS are broadly used for their stated categories.
+
+### E. The approximately 22,000-character checkpoint failure
+Conclusion: NOT EXPLAINED. Root cause unknown. No record of the incident (date, error text, what was counted) was found by searching branch files, commit messages on all branches and claude-state history.
+
+Path traced: (1) Claude emits the arguments; (2) the SDK reads the body (4 MiB) and validates with zod (pt 269-283; a failure returns 'Input validation error' and the handler never runs; unknown argument names are expected to be stripped silently: Inferred, not tested); (3) resolveSlug, devSha; (4) readJson (contents API, Base64 decode, parse); (5) fn mutates; (6) JSON.stringify(data, null, 1); (7) TextEncoder; (8) b64enc in 32 KB chunks, btoa; (9) PUT with sha; ghJson throws 'GitHub <status>...' on error; (10) a short confirmation is returned (the state is not echoed).
+
+Evidence:
+- claude-state history holds 149 'state:' writes of project files above 22,000 bytes, all engine-emotion-and-range; largest 25,401 bytes (3b03f56, 2026-12-16). Serialization, Base64, PUT and GitHub handled files of that size. This does not test a single 22,000-char argument.
+- With the schema as read, one project_checkpoint call carries at most 20,200 chars in all string fields together (6,000+1,500+7,500+300+300+300+200+4,000+100), and any one field above its cap is rejected. project_start can carry 23,600. plan and report have had these caps since d940363b (2026-12-13).
+- Largest values ever stored: goal 1,035, plan 3,687, report 1,152, 47 tasks, 24 notes.
+Unverified hypothesis: the report may refer to one oversized field rejected at step 2, or to a limit before the server (model output, connector). No record supports either.
+Base64 size: 22,000 ASCII chars is about 29,336 Base64 chars; Bangla is 3 bytes per char, about 88,000. Both are far below the documented platform size limits above.
+
+Proposed future acceptance test (NOT run; needs owner approval): an isolated copy of the Worker or a test double, writing to a disposable repo and branch, never claude-state; payloads of 6,001, 22,001 and 100,000 chars in ASCII and Bangla, plus a failed second part for multipart; record the layer that rejects and the exact error, and compare a SHA-256 of the read-back with the input. Under today's schema the BRIEF's above-22,000 test cannot pass through project_checkpoint.
+
+### New findings
+Scope is 'ours' for all. Severity: H1, M8, L7.
+
+| ID | File:lines | Observed behavior and evidence | Impact | Sev | Status | Direction | Related |
+|---|---|---|---|---|---|---|---|
+| WP2-F1 | pt 150-180, 300; rt 23-32 | Task list has no total cap and sits before notes, report and NEXT; the cut removes the end. Measured above | A large project loses commits/CI, log, decisions, then NEXT (marked, not pageable) | H | Confirmed (local run); not reached today | Put NEXT and notes first; page or summarise tasks | WP2-A 4, WP1 1 |
+| WP2-F2 | RULES.md 18 | Orders one repo_read of 8 files = 110,688 chars against a 60,000 cut: CAPABILITIES partial; HANDOFF, GAPS, WAITING, WEAK_POINTS, GOAL absent. Contradicts AGENT_CARD 33, server instructions, HANDOFF_DESIGN ('never whole') | An agent following RULES misses five files | M | Confirmed (computed from current files) | Align RULES with read-on-demand | WP2-A 4 |
+| WP2-F3 | pt 184-219, 230-239 | Loader errors are swallowed: fall back to main (possibly older) or vanish. Invalid registry JSON in the local run removed the ACTIVE REPO header with no message | A new session cannot tell that context is missing or stale | M | Confirmed | Show which file and ref failed | E2-VM11 |
+| WP2-F4 | pt 331-348 | Any other error (transient GitHub failure, corrupt state, pointer to a missing project) returns only the error: profile, card and powers are not returned | A new session gets no rules or guidance | M | Confirmed code | Always return the static context; name the failed file | WP2-A 2 |
+| WP2-F5 | pt 209-219; AGENT_CARD.md; RULES.md 46-48; context/ | resume never reads context/<repo>.md; card and server instructions do not mention it; 13 of 16 have none. context/otp-telegram-bot.md 6 sends open items to project_resume, but that state was removed (f66c032e) | Repo-specific rules can be skipped; a dead pointer | M | Confirmed | Load or link the note of the project's repo; decide which repos need one | C9-C11, WP1 7 |
+| WP2-F6 | RULES.md 48; pt 117-118, 342-348 | Says to switch repo with project_resume name=<repo>. name is a project slug: a repo name with no such project gives 'not found'; the registry active repo does not change | The documented switch does not work as written | M | Confirmed code | Correct the text or add a repo argument | WP1 8, C15 |
+| WP2-F7 | pt 44-46, 118 | A name with no a-z or 0-9 (for example Bangla) slugifies to a time-based value that differs between calls (function executed locally) | Such a project cannot be found again by name | M | Confirmed | Stable Unicode-aware slug, or require the returned slug | WP1 8 |
+| WP2-F8 | pt 261-263, 319, 343 | Pointer write failures on named checkpoint/resume are swallowed; project_start reports failure although the project was saved | Later auto logs can go to another project, unnoticed | M | Confirmed code; trigger not observed | Report the pointer result | WP1 5-6, incident |
+| WP2-F9 | CAPABILITIES.md index, A1, A8, A18; GAPS.md 90 | Trusted section A is stale: trimmed output given as 60+200 lines (code: 20+80); lists the removed live page; A18 is unit/CI only and says 'not shipped' (WAITING.md 17 records the ship); gh_repos 15 (now 20); log 'about an hour' vs minutes; index omits A19, A20; A21 sits after the section C heading | Agents are told to trust A without retesting | M | Confirmed | Separate documentation task | - |
+| WP2-F10 | pt 287, 313 | Every checkpoint sets last_sha to the current dev head, whether or not the caller looked at the new commits | Unreviewed work stops showing as 'Changed since' | L | Confirmed code | Record what was reviewed | WP1 7 |
+| WP2-F11 | pt 117-127, 158-180 | resume does not list other projects; names appear only when no pointer exists. 8 project files today | A new session does not see paused or planned work | L | Confirmed | One-line project index | WP1 4-5 |
+| WP2-F12 | pt 25-32 | Decisions and notes are bare strings: no date, source or verified flag | Old guesses can read like facts | L | Confirmed | Dated, labelled entries | BRIEF labels |
+| WP2-F13 | RULES.md 34, 41, 47, 50; server instructions; AGENT_CARD.md 30; registry 'onboarded' | Ship rule differs (on green CI vs only after asking the owner); Syrvexa-Core still named after removal from the registry; 3a says other-repo tools were never used; onboarding note outdated | Conflicting instructions | L | Confirmed | One owner-approved text | C3-C4 |
+| WP2-F14 | WAITING.md 11-15 | skills-addition 'STARTED 10/12' (state removed 12-22), capcut 'STARTED' (finished 12-14), engine-detail-upgrade 'planning, no editing' (finished 12-15) | A new agent may restart or misreport work | L | Confirmed (claude-state history) | Owner-approved update; keep his lines | RULES 3b |
+| WP2-F15 | HANDOFF_DESIGN.md 6-28 | 12-16 sizes are far off (CAPABILITIES 42,813 to 51,249; GAPS 9,655 to 17,247; AGENT_CARD 1,861 to 2,587; all md 160,214 to 232,827); startup target 4,000 vs 12,829 measured today | Planning from old numbers | L | Confirmed | Re-measure or mark historical | - |
+| WP2-F16 | claude-state tree | The state branch still carries old code, workflows and support files (HANDOFF.md 3,119 bytes vs 12,813 on dev) | Reading ref claude-state returns stale documents | L | Confirmed; loaders do not read them | Keep only state there, after approval; delete nothing now | D1 |
+
+Expansion of WP1 9 (not counted): PROFILE.md now exceeds its cut, so the end of the GAPS/WEAK_POINTS rule is missing from every resume; no test guards PROFILE size.
+Expansion of WP1 1 (not counted): the 20,200-char checkpoint ceiling in E.
+
+### Safeguards seen
+resume without name only reads; over-limit input is rejected, not cut; unknown task ids and a full note list are reported; the done-task cut is marked with where to read it; long replies say how much was cut; writes carry the file sha with bounded conflict retry; paused projects give a short notice; 'Changed since last checkpoint' and a visible 'live repo check unavailable' line exist; a failed state read other than 404 errors instead of starting empty; AGENT_CARD and POWERS sizes are tested; skill full text stays retrievable; no workflow file on claude-state is triggered by a push there, so checkpoints start no job.
+
+### Not verified
+Deployed Worker version (dev and main differ only in docs; deploy not checked); account plan; model and connector limits in practice; how other clients treat server instructions; other repos' own context files, branches and workflows; file-skills.ts and skill text; the original 22,000-character report.

@@ -20,18 +20,20 @@ The cloudflare/worker.ts inspection was reported by an earlier session and was n
 Owner request: cover-stock-update is paused and the active pointer is master-ecosystem-organization.
 
 ## Phase status
-P1: in progress (WP2 audit). Not started: P2 to P11.
+P1: done (WP2 baseline audit). Not started: P2 to P11.
 
 ## WP2 scope and status (defined 2026-12-31)
 - WP2-C identity, credentials, permissions: DONE (19 findings).
 - WP2-D workflows and job execution (.github/, wrangler.jsonc): DONE (18 findings).
 - WP2-E1 release, kaggle, analyze tools: DONE. release (5 findings), kaggle (11), analyze (13).
 - WP2-E2 edit, shot, asset, video-memory, images, htmlspec: DONE (6/6). htmlspec DONE (12 findings E2-HS1..HS12: H1 M7 L4). images DONE (7 findings E2-IM1..IM7: M1 L6). edit-tool DONE (14 findings E2-ED1..ED14); shot-tool DONE (16 findings E2-SH1..SH16); asset-tool DONE (13 findings E2-AS1..AS13); video-memory-tool DONE (12 findings E2-VM1..VM12: M7 L5).
-- WP2-F context loading, limits, support files, checkpoint-size failure: TODO.
+- WP2-F context loading, limits, support files, checkpoint-size failure: DONE (16 findings WP2-F1..F16: H1 M8 L7). All four areas inspected. The 22,000-character failure is NOT explained.
+- WP2 baseline (A to F) is complete for the scope above. Still open inside it: WP2-B was not independently repeated; cloudflare/file-skills.ts was not audited.
+- WP2-F not verified: deployed Worker version, account plan, model and connector limits in practice, other repos' own context files, branches and workflows.
 - Outside WP2: video engine internals (engine/, scripts/, other src/) and skill text content.
 
 ## Next work package
-WP2-F: context loading, limits, support files, checkpoint-size failure. Do not repeat WP2-A to WP2-E2. Audit only; no run_command or workflow dispatch; docs commits with [skip ci].
+P2: existing project-state audit (claude-state). Read-only for existing records; do not repeat WP1 or WP2-A to WP2-F. No run_command or workflow dispatch; docs commits with [skip ci].
 
 ## Owner attention
 E2-HS1 (High): the whole render_html request (page, script, asset links) is a step env value in public-repo workflows, so run logs are expected to show it (not verified in a render log). Do not put private text or private or signed links in a render request. Nothing was deleted.
@@ -41,6 +43,8 @@ E2-AS1 (High): live find_asset photo search returned no results for 4 of 4 queri
 E2-AS12 (Low): OWNER-CONFIRMED (2026-12-31): the 12-28 'Own visuals only' rule stands for ALL video generation: no stock or AI-generated pictures, icons or clips; visuals are made with HTML, FX, SVG, CSS or 3D; the owner's own supplied clips are allowed; do not call find_asset or make_image for video scene pictures. Video workflows only: do NOT remove or disable find_asset globally. Conflicting skill/instruction texts are unchanged; alignment needs a separately authorized documentation task.
 E2-IM2 (Medium): make_image urls expire after 7 days; videos/engine-explainer/ASSETS.json still points to two from 2026-12-13. Audit only, nothing changed.
 D1 decided (owner, 2026-12-31): the repo stays PUBLIC; do not propose private. Never put secrets or sensitive personal data in public GitHub files.
+
+WP2-F1 (High): a project with very many tasks can lose NEXT from project_resume (not reached today). WP2-F2 (Medium): the RULES.md first-steps read is cut at 60,000 characters.
 
 ## Blockers
 None for documentation. ci.yml runs on every push to dev; a docs commit with [skip ci] in the message starts no workflow (ship then needs a later commit with a CI run). repo_commit, gh_commit, ship, gh_run_workflow, run_command and render_html call autoLog (HANDOFF.md): check the active pointer before writing.
