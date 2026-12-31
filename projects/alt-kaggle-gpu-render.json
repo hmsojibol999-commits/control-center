@@ -5,7 +5,7 @@
  "repo": "control-center",
  "status": "planning",
  "created": "2026-12-31T18:15:12.680Z",
- "updated": "2026-12-31T18:18:41.652Z",
+ "updated": "2026-12-31T18:19:33.650Z",
  "tasks": [
   {
    "id": 1,
@@ -44,7 +44,8 @@
   "Manual Kaggle only: he logs in, turns on GPU + internet, pastes one command, leaves.",
   "Use GPU and CPU fully but stay within limits; better models and textures.",
   "Plan not complete yet; discuss more after current stills.",
-  "No secrets in the public repo; deleting files keeps git history. Compare voice samples (Chatterbox, Kokoro af_heart, others) before choosing."
+  "No secrets in the public repo; deleting files keeps git history. Compare voice samples (Chatterbox, Kokoro af_heart, others) before choosing.",
+  "Sajib wants a voice better than Chatterbox. Audition: Magpie TTS, Maya1, Qwen3-TTS, Kokoro af_heart baseline. Breeze TTS 2 is non-commercial: excluded. T4 fit not verified."
  ],
  "plan": "STATUS: planning only. No code until the 3 test stills (GitHub job) are reviewed and Sajib says yes. Main engine code is never changed; follow ALT_ENGINE.md.\nWHY: GPU for better speed/quality; Sajib opens Kaggle by hand (he saw long waits otherwise; not verified). The agent never starts Kaggle itself.\nHOW: separate folder or repo with one entry script. Steps: check GPU -> install pinned Blender + tools -> fetch licensed assets (checksums) -> voice + word timing -> quick test frame with time estimate -> render chunks on both T4 (one Blender process per GPU), CPU used for encode/captions -> resume/skip finished frames -> QC contact sheet + loudness -> final.mp4 in /kaggle/working.\nLIMITS: stay within GPU memory (16 GB per T4) and session/weekly quota; choose samples/model detail by measuring.\nACCESS: private repo needs a read-only fine-grained token kept in Kaggle Secrets; never pasted in chat or code.\nOPEN: delivery method (Output tab download by default); run with tab closed via Save & Run All; Kaggle terms for video rendering not verified."
 }
