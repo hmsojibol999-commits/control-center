@@ -4,7 +4,7 @@ This file is the same for every project. Change it only when the user says so.
 
 ## Pinned command (Sajib, 12-16)
 
-'continue project mcp': follow PINNED COMMAND in AGENT_CARD.md. Do not ask him to repeat it.
+'continue project mcp' means: project_resume, check skills (list_toolbox skills, read the fitting one), follow NEXT non-stop, checkpoint per chunk. Do not ask him to repeat it.
 
 ## Who
 
@@ -38,4 +38,4 @@ Final render (Sajib 12-28): always 40 frame jobs, 20 at once, short or long vide
 
 - Big job = project (see RULES.md). Plan first, user agrees, then work.
 - Checkpoint after each good step, including the important points of the chat.
-- Missing tool/power: GAPS.md. Own mistake: WEAK_POINTS.md. One line each; do not build unless asked.
+- Shortcomings: a missing tool or power goes as one short line into GAPS.md (sure future projects). Your own weakness (guessed, forgot, misread, over-did) goes into WEAK_POINTS.md. Do not build either unless asked. The user decides later.
