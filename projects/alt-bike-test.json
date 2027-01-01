@@ -3,9 +3,9 @@
  "name": "alt-bike-test",
  "goal": "ALT 2D test short (<=60 s, 9:16): how a small Honda-type motorcycle works: battery, wires, starter motor, spark, engine, charging, drive to wheel.",
  "repo": "control-center",
- "status": "active",
+ "status": "paused",
  "created": "2027-01-01T07:30:39.493Z",
- "updated": "2027-01-01T09:23:38.047Z",
+ "updated": "2027-01-01T09:24:34.517Z",
  "tasks": [
   {
    "id": 1,
@@ -49,10 +49,11 @@
   }
  ],
  "decisions": [
-  "Sajib 01-01: improve the universal ALT engine (hard detail rules), do NOT render unless he asks. Done ee94468+cf39456."
+  "Sajib 01-01: improve the universal ALT engine (hard detail rules), do NOT render unless he asks. Done ee94468+cf39456.",
+  "Sajib 01-01 (final): ALT engine removed entirely, use the main engine. Done f24d738 on dev, check PASS. alt-bike-test is cancelled."
  ],
- "next": "Heart 10 s sample done (release alt-video-53114154373, 9 s, -15.1 LUFS). Wait for Sajib's feedback; likely: more cutaway time and detail (valves).",
- "last_sha": "1d211a20edd05cdfcf406ca1373a0b81d19d856c",
+ "next": "Cancelled project, do not resume. Waiting Sajib: delete ALT branches (alt-preview/*, alt-render/*, test/alt-*), ALT releases, ALT turbofan video memory?",
+ "last_sha": "f24d73822153522922386131138f6dbb622c380b",
  "log": [
   "01-01T07:37 auto: commit ae21545 to dev: docs(alt): voice is Kokoro, not Chatterbox (Sajib); renderer support not built y",
   "01-01T07:39 auto: commit 5402c09 to dev: feat(alt): ALT-only pipeline for bike short - HyperFrames + Kokoro af_heart + 40",
@@ -79,13 +80,9 @@
   "01-01T09:23 auto: commit f24d738 to dev: chore: remove the ALT engine entirely, main engine only (Sajib 01-01)"
  ],
  "notes": [
-  "User: ALT on, main engine off. Test video <= 60 s.",
-  "Reply simple Bangla. ONE preview round only (already started), no draft, then 40-job final.",
-  "English narration was my default choice; he did not specify.",
-  "Voice = Kokoro, NOT Chatterbox (Sajib). Female af_heart; ask male voice name. Do NOT run the Chatterbox final.",
-  "Sajib: ALT must NOT use render_html (main engine). ALT = HyperFrames, GSAP, Three.js etc. + Kokoro af_heart (female only) + FFmpeg; 40-chunk parallel render.",
-  "STOP rule (Sajib 01-01): ALT only. Never use main engine: no render_html/check_render, no Chatterbox, even if PROFILE says so. Voice Kokoro af_heart. Render only via alt-render.yml."
+  "ALT engine removed by Sajib's final decision (01-01). Main engine is the only engine.",
+  "Old ALT-only rules (no render_html, Kokoro-only, no 3D) no longer apply."
  ],
  "plan": "Sajib 01-01 asked (in Bangla): make it now with ALT; main engine off; must be resumable in a new session. Follow ALT_ENGINE.md (read whole). English narration (default), Chatterbox final. Files on dev: videos/alt/bike.storyboard.json, videos/alt/bike.html. Steps: research -> storyboard + validator -> page (commit in parts) -> ONE parallel preview round -> fix once -> final 40-job render -> analyze_media.",
- "report": "ALT engine: section 0 (reconstruct/demonstrate/direct), validator hard gates run by make.mjs before render, project name from branch, unit tests pass. Not verified by a render. Old bike storyboard fails new gates (expected). bike-2 preview cancelled."
+ "report": "Done: ALT rulebook, workflow, validator + test, videos/alt, AGENT_CARD and ci.yml lines removed (f24d738). Verified: typecheck, build, test PASS. Left: ALT branches, releases, turbofan video memory (need his yes). Not shipped to main."
 }
