@@ -1,12 +1,14 @@
-{"mode":"short","duration":10.5,"target_seconds":10,"voice_measured":false,
-"script":["Your heart sits inside your chest.","Valves open, and it pumps blood.","Blood then travels around your body."],
+{"mode":"short","duration":22,"voice_measured":false,
+"script":["Behind your ribs sits your heart.","Let us slowly open its front wall.","In slow motion, the valve opens and blood pours down.","Then the ventricle squeezes, and the valve snaps shut.","Blood rushes through the aorta to your whole body."],
 "claims":[
-{"id":"c1","text":"The heart is in the centre of the chest","evidence":"heart marked inside a body outline","status":"verified","source":"https://www.nhlbi.nih.gov/health/heart/anatomy"},
-{"id":"c2","text":"Valves keep blood moving one way as the chambers pump","evidence":"valves open and close with blood dots","status":"verified","source":"https://www.nhlbi.nih.gov/health/heart/blood-flow"},
-{"id":"c3","text":"The heart pumps blood to the body","evidence":"loop through lungs, heart and body","status":"verified","source":"https://www.nhlbi.nih.gov/health/heart/anatomy"}],
+{"id":"c1","text":"The heart is in the chest","evidence":"camera travels through the ribs to it","status":"verified","source":"https://www.nhlbi.nih.gov/health/heart/anatomy"},
+{"id":"c2","text":"Valves let blood move one way","evidence":"mitral leaflets open, then close","status":"verified","source":"https://www.nhlbi.nih.gov/health/heart/blood-flow"},
+{"id":"c3","text":"The left ventricle pumps blood through the aorta to the body","evidence":"cells travel up the aorta and into the body","status":"verified","source":"https://montefioreeinstein.org/heart/conditions/heart-valve-diseases/detail"}],
 "components":[{"id":"heart","important":true}],
-"processes":[{"id":"pump","steps":["fill","push"]}],
+"processes":[{"id":"pump","steps":["fill","push","eject"]}],
 "scenes":[
-{"id":1,"start":0,"end":3,"narration":"Your heart sits inside your chest.","composition":"body","view":"whole","locates":["heart"],"claims":["c1"],"actions":[{"type":"highlight","what":"heart position","at":0.5}]},
-{"id":2,"start":3,"end":7,"narration":"Valves open, and it pumps blood.","composition":"heart-cut","view":"cutaway","detail":["right-atrium","left-atrium","right-ventricle","left-ventricle","septum","tricuspid","mitral","aorta"],"claims":["c2"],"introduces":["heart"],"labels":["heart"],"steps":["pump:fill","pump:push"],"actions":[{"type":"separate","what":"front wall opens","at":3.1},{"type":"flow","what":"blood fills ventricles","at":4},{"type":"move","what":"ventricles squeeze","at":5.5}]},
-{"id":3,"start":7,"end":10.5,"narration":"Blood then travels around your body.","composition":"loop","view":"system","claims":["c3"],"actions":[{"type":"flow","what":"blood loops through lungs and body","at":7.2}]}]}
+{"id":1,"start":0,"end":4,"narration":"Behind your ribs sits your heart.","composition":"journey-in","view":"whole","locates":["heart"],"claims":["c1"],"actions":[{"type":"separate","what":"ribs part","at":2}]},
+{"id":2,"start":4,"end":8,"narration":"Let us slowly open its front wall.","composition":"heart-open","view":"cutaway","detail":["right-atrium","left-atrium","right-ventricle","left-ventricle","septum","aorta"],"introduces":["heart"],"labels":["heart"],"claims":["c1"],"actions":[{"type":"separate","what":"front wall lifts","at":4.2}]},
+{"id":3,"start":8,"end":13,"narration":"In slow motion, the valve opens and blood pours down.","composition":"valve-macro","view":"closeup","detail":["mitral","chordae","papillary","left-ventricle","left-atrium"],"claims":["c2"],"steps":["pump:fill"],"actions":[{"type":"move","what":"leaflets open","at":9}]},
+{"id":4,"start":13,"end":18,"narration":"Then the ventricle squeezes, and the valve snaps shut.","composition":"squeeze","view":"section","detail":["mitral","chordae","papillary","left-ventricle","septum"],"claims":["c2"],"steps":["pump:push"],"actions":[{"type":"move","what":"wall squeezes and valve shuts","at":14}]},
+{"id":5,"start":18,"end":22,"narration":"Blood rushes through the aorta to your whole body.","composition":"body-system","view":"system","claims":["c3"],"steps":["pump:eject"],"actions":[{"type":"flow","what":"blood to body","at":18.5}]}]}

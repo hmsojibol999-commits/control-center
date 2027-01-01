@@ -71,6 +71,7 @@ For each important part or process answer the relevant ones: what is it, where, 
 - A zoom is NOT a new viewpoint. Front, top, section or cutaway each need their own drawing (or a real 3D part seen from a new angle, with its own composition id per angle); never zoom or rotate a flat side view and call it another view.
 - Moves: push-in, pull-back, pan, track, focus shift, parallax, depth slide, reveal, diagram transition. One move per shot, smooth easing, no random motion or shake.
 - Use macro close-ups and inserts where detail matters; the close-up drawing must hold more detail, not bigger pixels.
+- ONE CONTINUOUS SHOT by default (Sajib 01-01): one drawn world, one camera that glides from whole into the part and back. No hard cuts or slide-like scene swaps. Layers open slowly in place; key mechanisms play in slow motion with a close camera. Give the video enough length for this.
 - A new shot or new visible information every 2-5 s; a complex mechanism gets the time it needs. Camera movement alone is not new information.
 - No identical framing in two shots in a row. Labels stay readable while the camera moves.
 
