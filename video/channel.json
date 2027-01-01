@@ -137,7 +137,7 @@
   {
    "title": "Fix the Mistake: 3 common office English errors (document style)",
    "date": "2027-01-01",
-   "status": "making",
+   "status": "done",
    "items": [
     {
      "type": "grammar",
@@ -153,8 +153,8 @@
     }
    ],
    "better": "Document style, no characters or story; check frames and overlaps; natural male voice, normal speed",
-   "next": "Final render running (cef3a4b). When done: analyze_media full job_id, give video_url, video_memory done.",
-   "job_id": "18d9a9173a7e47e7998254e2008248ca"
+   "job_id": "18d9a9173a7e47e7998254e2008248ca",
+   "improve": "Document style: never leave the sheet mostly empty while waiting for a word; add diagrams earlier"
   }
  ],
  "used": [
@@ -677,6 +677,18 @@
   {
    "type": "word",
    "value": "resilient"
+  },
+  {
+   "type": "grammar",
+   "value": "I agree, not I am agree"
+  },
+  {
+   "type": "grammar",
+   "value": "married to, not married with"
+  },
+  {
+   "type": "grammar",
+   "value": "advice is uncountable: some advice"
   }
  ]
 }
