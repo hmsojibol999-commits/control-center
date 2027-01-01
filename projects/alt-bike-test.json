@@ -5,7 +5,7 @@
  "repo": "control-center",
  "status": "active",
  "created": "2027-01-01T07:30:39.493Z",
- "updated": "2027-01-01T08:49:09.310Z",
+ "updated": "2027-01-01T08:49:49.239Z",
  "tasks": [
   {
    "id": 1,
@@ -51,8 +51,8 @@
  "decisions": [
   "Sajib 01-01: improve the universal ALT engine (hard detail rules), do NOT render unless he asks. Done ee94468+cf39456."
  ],
- "next": "No render. Remaining engine gaps: window.CHECKS not run in ALT render; no reusable drawing/camera/exploded helper library; other open-source tools not wired. Ask Sajib before building.",
- "last_sha": "cf394560fd3c00d8f55d622516da7cad7ef5ba1a",
+ "next": "Heart 10 s sample done (release alt-video-53114154373, 9 s, -15.1 LUFS). Wait for Sajib's feedback; likely: more cutaway time and detail (valves).",
+ "last_sha": "1d211a20edd05cdfcf406ca1373a0b81d19d856c",
  "log": [
   "01-01T07:37 auto: commit ae21545 to dev: docs(alt): voice is Kokoro, not Chatterbox (Sajib); renderer support not built y",
   "01-01T07:39 auto: commit 5402c09 to dev: feat(alt): ALT-only pipeline for bike short - HyperFrames + Kokoro af_heart + 40",
