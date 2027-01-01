@@ -5,7 +5,7 @@
  "repo": "control-center",
  "status": "active",
  "created": "2027-01-01T07:30:39.493Z",
- "updated": "2027-01-01T07:41:15.823Z",
+ "updated": "2027-01-01T07:41:35.433Z",
  "tasks": [
   {
    "id": 1,
@@ -35,7 +35,7 @@
  ],
  "decisions": [],
  "next": "Move bike video to ALT pipeline: HyperFrames composition + Kokoro af_heart + ALT-only push workflow (40 chunks, 20 at once). Reuse SVG drawings from videos/alt/bike.html. Ignore render_html preview jobs.",
- "last_sha": "ae21545121fd003cc7cf9005ba9d626e5481e852",
+ "last_sha": "5402c09536c640dea6422b8e46f18d503aa2b3e0",
  "log": [
   "01-01T07:37 auto: commit ae21545 to dev: docs(alt): voice is Kokoro, not Chatterbox (Sajib); renderer support not built y",
   "01-01T07:39 auto: commit 5402c09 to dev: feat(alt): ALT-only pipeline for bike short - HyperFrames + Kokoro af_heart + 40",
@@ -46,7 +46,8 @@
   "Reply simple Bangla. ONE preview round only (already started), no draft, then 40-job final.",
   "English narration was my default choice; he did not specify.",
   "Voice = Kokoro, NOT Chatterbox (Sajib). Female af_heart; ask male voice name. Do NOT run the Chatterbox final.",
-  "Sajib: ALT must NOT use render_html (main engine). ALT = HyperFrames, GSAP, Three.js etc. + Kokoro af_heart (female only) + FFmpeg; 40-chunk parallel render."
+  "Sajib: ALT must NOT use render_html (main engine). ALT = HyperFrames, GSAP, Three.js etc. + Kokoro af_heart (female only) + FFmpeg; 40-chunk parallel render.",
+  "STOP rule (Sajib 01-01): ALT only. Never use main engine: no render_html/check_render, no Chatterbox, even if PROFILE says so. Voice Kokoro af_heart. Render only via alt-render.yml."
  ],
  "plan": "Sajib 01-01 asked (in Bangla): make it now with ALT; main engine off; must be resumable in a new session. Follow ALT_ENGINE.md (read whole). English narration (default), Chatterbox final. Files on dev: videos/alt/bike.storyboard.json, videos/alt/bike.html. Steps: research -> storyboard + validator -> page (commit in parts) -> ONE parallel preview round -> fix once -> final 40-job render -> analyze_media.",
  "report": "DONE: sources; videos/alt/bike.storyboard.json (validator 0 errors); videos/alt/bike.html (dev 78bc452, JS syntax OK). RUNNING: the ONLY preview round (2 jobs, edge voice). NOT VERIFIED: any frame seen; duration; final. Voiceover lines = the 'script' list in the storyboard JSON."
