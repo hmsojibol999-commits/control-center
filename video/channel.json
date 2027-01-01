@@ -152,7 +152,8 @@
      "value": "advice is uncountable: some advice"
     }
    ],
-   "better": "Document style, no characters or story; check frames and overlaps; natural male voice, normal speed"
+   "better": "Document style, no characters or story; check frames and overlaps; natural male voice, normal speed",
+   "next": "videos/lingobits/fix-mistake-office.html (dev, 34672d1): check preview 2 frames, then final 1080x1920 edge en-US-GuyNeural rate -6, music calm 0.2, then analyze_media."
   }
  ],
  "used": [
