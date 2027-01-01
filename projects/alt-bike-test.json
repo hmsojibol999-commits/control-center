@@ -5,7 +5,7 @@
  "repo": "control-center",
  "status": "paused",
  "created": "2027-01-01T07:30:39.493Z",
- "updated": "2027-01-01T09:26:14.636Z",
+ "updated": "2027-01-01T18:45:36.653Z",
  "tasks": [
   {
    "id": 1,
@@ -53,7 +53,7 @@
   "Sajib 01-01 (final): ALT engine removed entirely, use the main engine. Done f24d738 on dev, check PASS. alt-bike-test is cancelled."
  ],
  "next": "Cancelled, do not resume. ALT cleanup done 01-01: code, 9 branches, 5 releases, ALT memory lines, turbofan memory. Only test/hf-planets (HyperFrames test) left: ask Sajib.",
- "last_sha": "f24d73822153522922386131138f6dbb622c380b",
+ "last_sha": "254f5dd4d3c09bc61361cf79ced4bc1d6d6dc9a3",
  "log": [
   "01-01T07:37 auto: commit ae21545 to dev: docs(alt): voice is Kokoro, not Chatterbox (Sajib); renderer support not built y",
   "01-01T07:39 auto: commit 5402c09 to dev: feat(alt): ALT-only pipeline for bike short - HyperFrames + Kokoro af_heart + 40",
@@ -81,7 +81,8 @@
  ],
  "notes": [
   "ALT engine removed by Sajib's final decision (01-01). Main engine is the only engine.",
-  "Old ALT-only rules (no render_html, Kokoro-only, no 3D) no longer apply."
+  "Old ALT-only rules (no render_html, Kokoro-only, no 3D) no longer apply.",
+  "TEST (Sajib, 2027-01-02): ekhon ekta test cholche. DocuVideo-r shudhu context + sound tool use korar onumoti; baki sob kaj chat-e. Sajib bolle ei restriction sorabe."
  ],
  "plan": "Sajib 01-01 asked (in Bangla): make it now with ALT; main engine off; must be resumable in a new session. Follow ALT_ENGINE.md (read whole). English narration (default), Chatterbox final. Files on dev: videos/alt/bike.storyboard.json, videos/alt/bike.html. Steps: research -> storyboard + validator -> page (commit in parts) -> ONE parallel preview round -> fix once -> final 40-job render -> analyze_media.",
  "report": "Done: ALT rulebook, workflow, validator + test, videos/alt, AGENT_CARD and ci.yml lines removed (f24d738). Verified: typecheck, build, test PASS. Left: ALT branches, releases, turbofan video memory (need his yes). Not shipped to main."
