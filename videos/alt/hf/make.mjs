@@ -4,12 +4,17 @@
 import {execFileSync as x} from 'node:child_process';
 import fs from 'node:fs';
 const FPS=30, here=new URL('.',import.meta.url).pathname;
-const script=JSON.parse(fs.readFileSync(here+'../bike.storyboard.json')).script;
+// project name comes from the branch: alt-render/<name>-<n>
+const NAME=(process.env.GITHUB_REF_NAME||'').split('/')[1]?.replace(/-\d+$/,'')||'bike';
+const BOARD=here+'../'+NAME+'.storyboard.json', PAGE=here+'../'+NAME+'.html';
+const script=JSON.parse(fs.readFileSync(BOARD)).script;
 const run=(c,a)=>x(c,a,{stdio:['ignore','pipe','inherit']}).toString();
 const dur=f=>+run('ffprobe',['-v','error','-show_entries','format=duration','-of','csv=p=0',f]);
 const total=V=>V[V.length-1].end+0.3+1.9; // same as DURATION in bike.html
 fs.mkdirSync('out',{recursive:true});
 if(process.argv[2]==='voice'){
+  // hard gate: a thin storyboard or page never reaches the render
+  x('python3',['scripts/alt_storyboard_validate.py',BOARD,PAGE],{stdio:'inherit'});
   run('ffmpeg',['-v','error','-y','-f','lavfi','-i','anullsrc=r=48000:cl=mono','-t','0.3','out/lead.wav']);
   let t=0.3;const V=[],list=["file 'lead.wav'"];
   script.forEach((text,i)=>{
@@ -46,7 +51,7 @@ captions:(el,t,i,o)=>{const W=VOICE[i].words;let w=0;W.forEach((x,k)=>{if(t>=x.s
   const drive=`<script>const T0=${T0},tl=gsap.timeline({paused:true});
 tl.to({v:0},{v:1,duration:${D},ease:'none',onUpdate:()=>seek(T0+tl.time())});
 window.__timelines={bike:tl};window.addEventListener('hf-seek',e=>seek(T0+e.detail.time));seek(T0);</script>`;
-  let html=fs.readFileSync(here+'../bike.html','utf8');
+  let html=fs.readFileSync(PAGE,'utf8');
   const swap=(a,b)=>{if(!html.includes(a))throw new Error('missing in page: '+a);html=html.replace(a,()=>b)};
   swap('<script src="lib/toolbox.js"></script>',shim);
   swap('<svg id="s"',`<div id="root" data-composition-id="bike" data-start="0" data-width="1080" data-height="1920" data-duration="${D}" style="position:relative;width:1080px;height:1920px;overflow:hidden">\n<svg id="s"`);

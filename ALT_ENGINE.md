@@ -4,6 +4,18 @@ Universal high-detail 2D scientific and technical explainer. Redesigned 2027-01-
 Applies ONLY to ALT. Never change main engine code, rules or workflows for ALT.
 2D is the rendering medium. It is NOT a limit on the depth of the explanation.
 
+## 0. DIRECTOR'S ORDERS (any subject; never reduce detail)
+
+You are the researcher, illustrator, engineer and film director. A named box or a labelled icon is NOT an explanation. Never cut detail to save tokens or time: build in small files/commits, scene by scene. Work in this order; all three layers are mandatory.
+
+1. RECONSTRUCT the subject: real shape, proportions, positions, layers, connections. Before drawing, write for every important part: where it sits in the whole, what is inside it, what touches it.
+2. DEMONSTRATE: show where it is -> open it (cutaway/section/exploded) -> every internal piece -> one step of the mechanism at a time, with the moving piece, the flow and the cause visible -> reassemble -> back in the whole. Sound off, the viewer must still follow.
+3. DIRECT: each scene gets the treatment its content needs (editorial whole, schematic, mechanical cutaway, macro, exploded, graph). Camera travels from whole to part; new angle = new drawing. Use the frame: locator on top, large subject in the middle, process state below, captions clear of labels. Cinematic science-film look (depth, light, glow) is welcome; facts stay real.
+
+Hard gates (validator, section 9; a failure blocks the render): every important part has a locator scene before it, a close view and an inside view (or a written reason); detail views list at least 5 drawn pieces that exist in the page; every process step has its own action; at least 3 kinds of view; one drawing per 8 s; the last scene shows the whole system.
+
+Open-source tools: use what explains best (GSAP, Three.js, D3, Rough.js, Matter.js, KaTeX, Manim, Blender stills, FFmpeg, HyperFrames, Kokoro). Check each licence, give credit, add its install to the ALT workflow only. Only HyperFrames, GSAP, Kokoro and FFmpeg are wired today.
+
 This file wins for ALT over: older ALT notes (handoff, project notes, Blender scripts) and these general guide lines: 'show only text that is spoken' (ALT needs labels), 'every motion gets a sound' (ALT uses sound only where it helps), best-video intake questions (ALT asks only the length).
 
 ## 1. Intake: one question
@@ -18,7 +30,7 @@ Ask nothing about camera, style, colour, scenes, effects, labels or assets: deci
 
 ## VOICE (Sajib): Kokoro, never Chatterbox
 
-Female: af_heart. The male Kokoro voice name is not recorded yet: ask him once, then write it here. render_html supports only chatterbox and edge, so Kokoro needs a separate ALT-only step (make voice + word timings, render picture, join with FFmpeg; no main engine change). NOT BUILT yet. This section overrides every other line in this file that names Chatterbox or render_html voice.
+Female: af_heart. The male Kokoro voice name is not recorded yet: ask him once, then write it here. NEVER use the main engine (render_html, make_video, check_render). ALT runs only through videos/alt/hf/make.mjs and .github/workflows/alt-render.yml. This section overrides every other line in this file that names Chatterbox or render_html voice.
 
 ## 2. Script check and adaptation
 
@@ -79,9 +91,9 @@ For each important part or process answer the relevant ones: what is it, where, 
 6. Storyboard JSON (section 9). Run the validator. Fix every error; read every warning.
 7. Build one HTML page (define DURATION and seek(t), time everything from VOICE word times, no CSS animation or timers). Commit the skeleton with the storyboard JSON first, then scene by scene.
 8. Declare window.CHECKS for labels, flow directions and key actions (section 10).
-9. ONE preview round (Sajib 01-01: repeated previews waste his time). First run all free checks (validator, page script syntax). Then start several render_html preview:true jobs together, not one after another: each takes its own group of up to 9 preview_times (and its own motion_at), so all scenes and key mechanisms are seen in one wait. Edge voice is enough for these frames. Look at every sheet, list ALL faults, fix them all in one pass. No second preview. A blocking error (page does not run) is the only reason to repeat, and only the failed job.
-10. No draft render. Go straight to the final render (the existing sharded 40-job path): start once, give the job_id, do not poll. Never guess render time. If the final has a fault, report it; re-render only the bad time range if the tool's patch_video and redo allow it.
-11. analyze_media with the full 32-hex job_id and the script. Check the quality gates, deliver with the report (section 11).
+9. Render only when Sajib asks for a video. ONE preview: run the validator, then create branch alt-preview/<name>-<n> (page videos/alt/<name>.html, storyboard videos/alt/<name>.storyboard.json). Look at the still sheet, fix all faults in one pass.
+10. Final: create branch alt-render/<name>-<n> once; do not poll.
+11. Check the release video with ffprobe/ffmpeg and stills, then report (section 11). The repo is public, so releases are public: tell Sajib.
 
 Speed: reuse drawn layers, cache static art, less per-frame computing. Never less explanation.
 
@@ -90,14 +102,19 @@ Speed: reuse drawn layers, cache static art, less per-frame computing. Never les
 `python3 scripts/alt_storyboard_validate.py storyboard.json` (run with run_command on the branch that holds the file).
 
 ```json
-{"mode":"short","duration":8,"voice_measured":true,
+{"mode":"short","duration":24,"voice_measured":true,
  "script":["The heart pumps blood."],
  "claims":[{"id":"c1","text":"The heart pumps blood","evidence":"blood enters and leaves the chambers","status":"verified","source":"URL"}],
  "components":[{"id":"heart","important":true}],
  "processes":[{"id":"pump","steps":["fill","push"]}],
- "scenes":[{"id":1,"start":0,"end":8,"narration":"The heart pumps blood.","composition":"heart-section","view":"cross-section","camera":"push-in",
-   "claims":["c1"],"introduces":["heart"],"labels":["heart"],"steps":["pump:fill","pump:push"],
-   "actions":[{"type":"flow","what":"blood fills chambers","at":0.5},{"type":"move","what":"walls squeeze","at":4}]}]}
+ "scenes":[
+  {"id":1,"start":0,"end":8,"narration":"","composition":"body","view":"whole","locates":["heart"],
+   "actions":[{"type":"highlight","what":"heart position","at":0.5},{"type":"reveal","what":"chest opens","at":4}]},
+  {"id":2,"start":8,"end":16,"narration":"The heart pumps blood.","composition":"heart-cut","view":"cutaway",
+   "detail":["atria","ventricles","valves","septum","aorta"],"claims":["c1"],"introduces":["heart"],"labels":["heart"],"steps":["pump:fill","pump:push"],
+   "actions":[{"type":"flow","what":"blood fills chambers","at":8.5},{"type":"move","what":"walls squeeze","at":12}]},
+  {"id":3,"start":16,"end":24,"narration":"","composition":"circulation","view":"system",
+   "actions":[{"type":"flow","what":"blood goes round the body","at":16.5},{"type":"highlight","what":"heart in loop","at":20}]}]}
 ```
 
 script = the final (adapted) narration sentences. composition = id of one drawing (one drawing has one view). Action types: reveal, flow, move, assemble, separate, build, highlight, label, compare, chart, camera. status: verified, uncertain, corrected (the last two need note).

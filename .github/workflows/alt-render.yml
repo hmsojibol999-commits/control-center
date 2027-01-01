@@ -52,7 +52,7 @@ jobs:
           node videos/alt/hf/make.mjs chunk 0 1
           hyperframes snapshot --at "$(cat times.txt)"
           i=0; for f in $(find . -path '*snapshots*' -name 'frame-*.png' | sort -V); do cp "$f" $(printf 'p%02d.png' $i); i=$((i+1)); done
-          ffmpeg -v error -y -i p%02d.png -vf "scale=360:-1,tile=4x3" -frames:v 1 sheet.jpg
+          ffmpeg -v error -y -i p%02d.png -vf "scale=360:-1,tile=4x$(( (i+3)/4 ))" -frames:v 1 sheet.jpg
           gh release create "alt-preview-$GITHUB_RUN_ID" sheet.jpg --prerelease --title "ALT preview $GITHUB_RUN_ID" --notes "stills" --target "$GITHUB_SHA"
 
   chunk:
@@ -103,4 +103,4 @@ jobs:
           test "$(ls parts/c*.mp4 | wc -l)" = 40
           ls parts/c*.mp4 | sort | sed "s/^/file '/;s/$/'/" > list.txt
           ffmpeg -v error -y -f concat -safe 0 -i list.txt -i out/mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart video.mp4
-          gh release create "alt-video-$GITHUB_RUN_ID" video.mp4 --title "ALT video $GITHUB_RUN_ID" --notes "ALT bike short" --target "$GITHUB_SHA"
+          gh release create "alt-video-$GITHUB_RUN_ID" video.mp4 --title "ALT video $GITHUB_RUN_ID" --notes "ALT video" --target "$GITHUB_SHA"

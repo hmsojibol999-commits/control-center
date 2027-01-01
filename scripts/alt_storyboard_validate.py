@@ -47,7 +47,57 @@ def _by_id(items, errors, what):
     return out
 
 
-def validate(data):
+INSIDE = {"section", "cutaway", "exploded"}
+CLOSE = INSIDE | {"closeup"}
+VIEWS = CLOSE | {"whole", "system", "schematic", "process", "graph"}
+
+
+def gates(parts, good, page):
+    """Hard detail rules of ALT_ENGINE.md section 0."""
+    errors, located, close, inside = [], set(), set(), set()
+    for a, b, s, tag in good:
+        view = str(s.get("view"))
+        if view not in VIEWS:
+            errors.append(f"{tag}: view must be one of {', '.join(sorted(VIEWS))}")
+        names = _list(s, "introduces", errors, tag, str) + _list(s, "labels", errors, tag, str)
+        if view in ("whole", "system"):
+            located.update(_list(s, "locates", errors, tag, str))
+        if view in CLOSE:
+            detail = set(_list(s, "detail", errors, tag, str)) - {""}
+            if len(detail) < 5:
+                errors.append(f"{tag}: {view} view needs at least 5 drawn pieces in detail")
+            for d in sorted(detail):
+                if page is not None and not re.search(rf"[\"'`]{re.escape(d)}[\"'`]", page):
+                    errors.append(f"{tag}: detail '{d}' is not in the page")
+            for pid in names:
+                if pid not in located:
+                    errors.append(f"{tag}: {pid} shown close before a locator scene")
+                close.add(pid)
+                if view in INSIDE:
+                    inside.add(pid)
+        steps = _list(s, "steps", errors, tag, str)
+        if len(steps) > len([x for x in _list(s, "actions", errors, tag) if x.get("type") != "camera"]):
+            errors.append(f"{tag}: every process step needs its own action")
+    for pid, p in parts.items():
+        if p.get("important") is True:
+            if pid not in close:
+                errors.append(f"component {pid}: no close view")
+            if pid not in inside and not str(p.get("inside_na") or "").strip():
+                errors.append(f"component {pid}: no inside view (or give inside_na reason)")
+    if good:
+        total = max(g[1] for g in good)
+        comps = {str(g[2].get("composition")) for g in good}
+        need = max(3, math.ceil(total / 8))
+        if len(comps) < need:
+            errors.append(f"need at least {need} different drawings, got {len(comps)}")
+        if len({str(g[2].get("view")) for g in good}) < 3:
+            errors.append("need at least 3 kinds of view")
+        if good[-1][2].get("view") not in ("whole", "system"):
+            errors.append("last scene must show the whole system")
+    return errors
+
+
+def validate(data, page=None):
     errors, warnings = [], []
     if not isinstance(data, dict):
         return ["top level must be an object"], warnings
@@ -168,6 +218,7 @@ def validate(data):
             introduced.add(pid)
         shown_steps += _list(s, "steps", errors, tag, str)
 
+    errors += gates(parts, good, page)
     for cid in claims:
         if cid not in covered:
             errors.append(f"claim {cid}: no scene explains it")
@@ -216,16 +267,20 @@ def validate(data):
 
 
 def main(argv):
-    if len(argv) != 2:
-        print("usage: alt_storyboard_validate.py storyboard.json")
+    if len(argv) not in (2, 3):
+        print("usage: alt_storyboard_validate.py storyboard.json [page.html]")
         return 2
     try:
         with open(argv[1], encoding="utf-8") as f:
             data = json.load(f)
+        page = None
+        if len(argv) == 3:
+            with open(argv[2], encoding="utf-8") as f:
+                page = f.read()
     except (OSError, ValueError) as e:
         print(f"ERROR cannot read JSON: {e}")
         return 1
-    errors, warnings = validate(data)
+    errors, warnings = validate(data, page)
     for e in errors:
         print("ERROR", e)
     for w in warnings:
