@@ -61,7 +61,7 @@ case("action outside scene", scene(actions=[{"type": "flow", "what": "x", "at": 
 case("timing gap", lambda d: d["scenes"][0].update(start=0.4), "nothing before")
 case("target missed", lambda d: d.update(target_seconds=60), "from the target")
 case("too long to render", lambda d: d.update(duration=700), "renderer limit")
-case("still picture warns", scene(actions=[{"type": "flow", "what": "x", "at": 8}]), None, "no new visible information")
+case("still picture warns", scene(actions=[{"type": "flow", "what": "x", "at": 8}, {"type": "flow", "what": "y", "at": 8}]), None, "no new visible information")
 case("unmeasured voice warns", lambda d: d.update(voice_measured=False), None, "not measured")
 case("bad types do not crash", scene(claims=[[1]], view=[1], actions="x"), "must be")
 case("bad status type does not crash", lambda d: d["claims"][0].update(status=[1]), "status must be")
