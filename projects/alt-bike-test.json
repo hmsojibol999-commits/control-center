@@ -5,7 +5,7 @@
  "repo": "control-center",
  "status": "active",
  "created": "2027-01-01T07:30:39.493Z",
- "updated": "2027-01-01T07:50:40.461Z",
+ "updated": "2027-01-01T07:51:05.826Z",
  "tasks": [
   {
    "id": 1,
@@ -25,17 +25,17 @@
   {
    "id": 4,
    "title": "Parallel preview round and one fix pass",
-   "status": "doing"
+   "status": "done"
   },
   {
    "id": 5,
    "title": "Final render and QC, report",
-   "status": "todo"
+   "status": "doing"
   }
  ],
  "decisions": [],
- "next": "Check ALT render run 53108439947 (branch alt-preview/bike-1). View sheet.jpg in release alt-preview-<run>, fix all faults once, then push alt-render/** for final.",
- "last_sha": "5402c09536c640dea6422b8e46f18d503aa2b3e0",
+ "next": "Final render started from branch alt-render/bike-1 (c163975). When done: release alt-video-<run>, check duration, frames and audio, report to Sajib. Do not re-render without reason.",
+ "last_sha": "c163975e6aba47c55fa2e7dfbb1d5948d21bd144",
  "log": [
   "01-01T07:37 auto: commit ae21545 to dev: docs(alt): voice is Kokoro, not Chatterbox (Sajib); renderer support not built y",
   "01-01T07:39 auto: commit 5402c09 to dev: feat(alt): ALT-only pipeline for bike short - HyperFrames + Kokoro af_heart + 40",
@@ -54,5 +54,5 @@
   "STOP rule (Sajib 01-01): ALT only. Never use main engine: no render_html/check_render, no Chatterbox, even if PROFILE says so. Voice Kokoro af_heart. Render only via alt-render.yml."
  ],
  "plan": "Sajib 01-01 asked (in Bangla): make it now with ALT; main engine off; must be resumable in a new session. Follow ALT_ENGINE.md (read whole). English narration (default), Chatterbox final. Files on dev: videos/alt/bike.storyboard.json, videos/alt/bike.html. Steps: research -> storyboard + validator -> page (commit in parts) -> ONE parallel preview round -> fix once -> final 40-job render -> analyze_media.",
- "report": "DONE: sources; videos/alt/bike.storyboard.json (validator 0 errors); videos/alt/bike.html (dev 78bc452, JS syntax OK). RUNNING: the ONLY preview round (2 jobs, edge voice). NOT VERIFIED: any frame seen; duration; final. Voiceover lines = the 'script' list in the storyboard JSON."
+ "report": "Preview run 53108439947 OK (Kokoro af_heart, no main engine). 12 stills seen; fixed caption/label overlap, side clipping, spark (c163975, fix not re-previewed). window.CHECKS not run by ALT workflow. Audio not heard. Final started, result not verified."
 }
