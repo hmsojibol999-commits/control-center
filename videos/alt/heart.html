@@ -1,0 +1,99 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#0a0f1f;font-family:Montserrat,sans-serif}
+svg{position:absolute;left:0;top:0}
+#cap{position:absolute;left:80px;width:920px;top:1580px;text-align:center;color:#fff;font:800 56px Montserrat,sans-serif;line-height:1.25}
+text{font-family:Montserrat,sans-serif;font-weight:800}
+</style>
+<svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<div id="cap"></div>
+<script src="lib/toolbox.js"></script>
+<script>
+const NS='http://www.w3.org/2000/svg',svg=document.getElementById('s');
+function E(p,tag,a,txt){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;p.appendChild(e);return e}
+const P=(p,d,fill,stroke,w,a)=>E(p,'path',Object.assign({d,fill:fill||'none',stroke:stroke||'none','stroke-width':w||0,'stroke-linecap':'round','stroke-linejoin':'round'},a||{}));
+const C=(p,cx,cy,r,fill,a)=>E(p,'circle',Object.assign({cx,cy,r,fill},a||{}));
+const T=(p,x,y,s,size,fill)=>E(p,'text',{x,y,'font-size':size,fill:fill||'#fff','text-anchor':'middle'},s);
+const cl=x=>Math.max(0,Math.min(1,x)),io=x=>{x=cl(x);return x*x*(3-2*x)};
+const defs=E(svg,'defs',{});
+function grad(id,stops){const g=E(defs,'radialGradient',{id,cx:'38%',cy:'30%',r:'80%'});stops.forEach((c,i)=>E(g,'stop',{offset:i/(stops.length-1),'stop-color':c}));return 'url(#'+id+')'}
+const muscle=grad('muscle',['#ff9a8c','#c63a45','#5d1020']),blue=grad('blue',['#7db8ff','#2b63c9','#132e6b']),red=grad('red',['#ff8b80','#d9303e','#6e0c1c']),skin=grad('skin',['#3f5f8f','#223757','#101c33']),lung=grad('lung',['#ffc2c9','#c96f83','#6d2d45']);
+P(svg,'M0 0H1080V1920H0Z','#0a0f1f');
+const dust=[];for(let i=0;i<50;i++)dust.push(C(svg,FX.rand(i)*1080,0,2+FX.rand(i+7)*3,'#8fd8ff',{opacity:.25}));
+const HEART='M540 640C420 560 250 640 270 850C290 1060 450 1220 610 1310C760 1180 850 1010 830 830C810 640 650 570 540 640Z';
+
+/* 1 locator on the body */
+const s1=E(svg,'g',{});
+C(s1,540,430,150,skin);
+P(s1,'M455 560H625L640 640Q860 670 900 850L960 1300L860 1320L790 930L760 1480H320L290 930L220 1320L120 1300L180 850Q220 670 440 640Z',skin,'#7fa8e0',5);
+P(s1,'M515 720C420 720 390 810 385 1000Q450 970 510 1000Z',lung,null,0,{opacity:.55});
+P(s1,'M565 720C660 720 690 810 695 1000Q630 970 570 1000Z',lung,null,0,{opacity:.55});
+for(let i=0;i<6;i++)P(s1,`M530 ${730+i*55}Q420 ${720+i*55} 350 ${790+i*55}M550 ${730+i*55}Q660 ${720+i*55} 730 ${790+i*55}`,null,'#cfe2ff',7,{opacity:.25});
+const small=P(s1,HEART,muscle,'#ffd0c8',14,{transform:''});
+const ring=C(s1,556,900,120,'none',{stroke:'#ffd54a','stroke-width':7});
+T(s1,540,180,'WHERE IS IT?',60,'#ffd54a');T(s1,540,1560,'centre of the chest',38,'#cfe2ff');
+
+/* 2 cutaway */
+const s2=E(svg,'g',{});
+const part=(id,d,fill,stroke,w)=>P(s2,d,fill,stroke,w,{'data-part':id});
+P(s2,'M400 700V430',null,'#2b63c9',90);
+part('aorta','M590 760V500Q600 390 720 410Q800 430 800 560',null,'#d9303e',90);
+P(s2,'M520 760V580Q480 480 270 500',null,'#2b63c9',76);
+P(s2,'M760 770H960M760 840H960',null,'#d9303e',50);
+P(s2,HEART,muscle,'#ffd0c8',8);
+part('right-atrium','M330 720Q400 660 520 700V860H310Q300 780 330 720Z',blue,'#ffb9b0',10);
+part('left-atrium','M570 700Q700 660 770 730Q800 790 785 860H570Z',red,'#ffb9b0',10);
+const rv=part('right-ventricle','M315 890H520V1180Q370 1060 315 890Z',blue,'#ffb9b0',10);
+const lv=part('left-ventricle','M580 890H775Q750 1080 610 1220L580 1200Z',red,'#ffb9b0',10);
+part('septum','M548 680V1240',null,'#8e1f2e',42);
+for(let i=0;i<5;i++)P(s2,`M${345+i*36} ${1000+i*28}L${370+i*34} 940M${600+i*34} ${1140-i*38}L${610+i*30} 950`,null,'#ffe3d8',4,{opacity:.6});
+const flap=(id)=>part(id,'',null,'#fff3e0',14);
+const tri=flap('tricuspid'),mit=flap('mitral'),pul=flap('pulmonary'),aov=flap('aortic');
+function valve(el,x,y,half,open,dir){const dx=half*(1-open*0.75),dy=open*half*0.9*dir;el.setAttribute('d',`M${x-half} ${y}L${x-half+dx} ${y+dy}M${x+half} ${y}L${x+half-dx} ${y+dy}`)}
+const lid=E(s2,'g',{});P(lid,HEART,muscle,'#ffd0c8',10);P(lid,'M520 660Q640 850 600 1290M590 820Q700 870 760 980M585 960Q500 1040 420 1050',null,'#ffb04a',14);
+function lab(x,y,ax,ay,s){P(s2,`M${ax} ${ay}L${x} ${y-12}`,null,'#ffd54a',4);C(s2,ax,ay,9,'#ffd54a');const w=s.length*22+30;E(s2,'rect',{x:x-w/2,y:y-42,width:w,height:60,rx:14,fill:'#07111f',stroke:'#ffd54a','stroke-width':3});T(s2,x,y,s,32,'#ffd54a')}
+const marks=E(s2,'g',{});
+lab(190,660,370,760,'RIGHT ATRIUM');lab(890,660,720,760,'LEFT ATRIUM');lab(210,1250,400,1060,'RIGHT VENTRICLE');lab(870,1250,690,1060,'LEFT VENTRICLE');lab(870,390,760,450,'AORTA');lab(390,1370,548,1180,'SEPTUM');
+const dots=[];for(let i=0;i<14;i++)dots.push(C(s2,0,0,13,'#fff',{opacity:0}));
+const state=T(s2,540,1480,'',46,'#7fd4ff');T(s2,540,1535,'simplified, not to scale',28,'#8fa3bd');
+const mini=E(s2,'g',{transform:'translate(468 70) scale(0.13)'});[...s1.children].slice(0,-3).forEach(n=>mini.appendChild(n.cloneNode(true)));
+
+/* 3 whole loop */
+const s3=E(svg,'g',{});
+const loop=P(s3,'M470 900C250 820 250 420 540 430C830 420 830 820 610 900C830 980 830 1390 540 1380C250 1390 250 980 470 900',null,'#31456b',70);
+const half=P(s3,'M610 900C830 980 830 1390 540 1380C250 1390 250 980 470 900',null,'#d9303e',34);
+P(s3,'M470 900C250 820 250 420 540 430C830 420 830 820 610 900',null,'#2b63c9',34);
+P(s3,'M525 340C390 330 350 450 350 560Q450 520 525 560ZM555 340C690 330 730 450 730 560Q630 520 555 560Z',lung,'#ffd9de',5);
+P(s3,HEART,muscle,'#ffd0c8',12,{transform:'translate(348 652) scale(0.355)'});
+C(s3,540,1330,62,skin,{stroke:'#cfe2ff','stroke-width':5});P(s3,'M440 1500Q450 1400 540 1400Q630 1400 640 1500Z',skin,'#cfe2ff',5);
+const cells=[];for(let i=0;i<22;i++)cells.push(C(s3,0,0,15,'#fff'));
+T(s3,540,240,'LUNGS',44,'#ffc2c9');T(s3,540,1560,'BODY',44,'#cfe2ff');T(s3,860,915,'HEART',40,'#ffd54a');
+T(s3,190,660,'oxygen-poor',34,'#7db8ff');T(s3,890,1180,'oxygen-rich',34,'#ff8b80');
+
+const V=window.VOICE,N=V.length;
+const S=V.map((v,i)=>i?v.start-0.15:0);const END=V[N-1].end+0.3,DURATION=END+1.9;S.push(DURATION);
+const along=(path,k)=>path.getPointAtLength(path.getTotalLength()*k);
+function seek(t){
+  const i=t<S[1]?0:t<S[2]?1:2,a=S[i],b=S[i+1],k=cl((t-a)/(b-a));
+  [s1,s2,s3].forEach((g,n)=>{g.setAttribute('display',n===i?'inline':'none');g.setAttribute('opacity',n===0?1:cl((t-S[n])/0.25))});
+  dust.forEach((d,n)=>d.setAttribute('cy',(FX.rand(n+99)*1920-t*(15+n%5*6)+19200)%1920));
+  const beat=1+0.035*Math.max(0,Math.sin(t*7.5));
+  small.setAttribute('transform',`translate(556 900) scale(${0.28*beat}) translate(-550 -940)`);
+  ring.setAttribute('r',120+14*Math.sin(t*5));
+  const open=io((t-a-0.15)/0.8);
+  lid.setAttribute('transform',`translate(${open*900} ${-open*120}) rotate(${open*18} 540 940)`);
+  marks.setAttribute('opacity',open);
+  const push=k>0.58,ph=io((k-(push?0.58:0.28))/0.12);
+  valve(tri,418,875,88,push?1-ph:ph,1);valve(mit,675,875,88,push?1-ph:ph,1);
+  valve(pul,520,725,38,push?ph:0,-1);valve(aov,590,725,44,push?ph:0,-1);
+  const sq=push?1-0.08*Math.sin(cl((k-0.58)/0.42)*Math.PI):1;
+  [[rv,420,1000],[lv,670,1000]].forEach(q=>q[0].setAttribute('transform',`translate(${q[1]} ${q[2]}) scale(${sq}) translate(${-q[1]} ${-q[2]})`));
+  dots.forEach((d,n)=>{const left=n%2,f=((k*4+n/14)%1);let x,y;
+    if(!push){x=left?675:418;y=760+f*300}else if(left){x=675-85*io(f*2);y=1060-f*560}else{x=418+102*io(f*2);y=1060-f*480}
+    d.setAttribute('cx',x+(n%3-1)*18);d.setAttribute('cy',y);d.setAttribute('opacity',open*(k>0.28?0.9:0))});
+  state.textContent=push?'PUSH: ventricles squeeze':'FILL: blood flows down';
+  cells.forEach((c,n)=>{const f=(n/22+t*0.16)%1,p=along(loop,f);c.setAttribute('cx',p.x);c.setAttribute('cy',p.y);c.setAttribute('fill',f<0.25||f>0.75?(f<0.25?'#7db8ff':'#ff8b80'):(f<0.5?'#ff8b80':'#7db8ff'))});
+  FX.captions(document.getElementById('cap'),t,i,{color:'#ffd54a'});
+}
+</script>

@@ -1,0 +1,12 @@
+{"mode":"short","duration":10.5,"target_seconds":10,"voice_measured":false,
+"script":["Your heart sits inside your chest.","Valves open, and it pumps blood.","Blood then travels around your body."],
+"claims":[
+{"id":"c1","text":"The heart is in the centre of the chest","evidence":"heart marked inside a body outline","status":"verified","source":"https://www.nhlbi.nih.gov/health/heart/anatomy"},
+{"id":"c2","text":"Valves keep blood moving one way as the chambers pump","evidence":"valves open and close with blood dots","status":"verified","source":"https://www.nhlbi.nih.gov/health/heart/blood-flow"},
+{"id":"c3","text":"The heart pumps blood to the body","evidence":"loop through lungs, heart and body","status":"verified","source":"https://www.nhlbi.nih.gov/health/heart/anatomy"}],
+"components":[{"id":"heart","important":true}],
+"processes":[{"id":"pump","steps":["fill","push"]}],
+"scenes":[
+{"id":1,"start":0,"end":3,"narration":"Your heart sits inside your chest.","composition":"body","view":"whole","locates":["heart"],"claims":["c1"],"actions":[{"type":"highlight","what":"heart position","at":0.5}]},
+{"id":2,"start":3,"end":7,"narration":"Valves open, and it pumps blood.","composition":"heart-cut","view":"cutaway","detail":["right-atrium","left-atrium","right-ventricle","left-ventricle","septum","tricuspid","mitral","aorta"],"claims":["c2"],"introduces":["heart"],"labels":["heart"],"steps":["pump:fill","pump:push"],"actions":[{"type":"separate","what":"front wall opens","at":3.1},{"type":"flow","what":"blood fills ventricles","at":4},{"type":"move","what":"ventricles squeeze","at":5.5}]},
+{"id":3,"start":7,"end":10.5,"narration":"Blood then travels around your body.","composition":"loop","view":"system","claims":["c3"],"actions":[{"type":"flow","what":"blood loops through lungs and body","at":7.2}]}]}
