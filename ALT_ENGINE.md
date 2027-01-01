@@ -18,7 +18,7 @@ Ask nothing about camera, style, colour, scenes, effects, labels or assets: deci
 
 ## 2. Script check and adaptation
 
-- Measure, do not guess: run render_html preview:true with the real voiceover lines, engine chatterbox, and a placeholder page (DURATION = VOICE.at(-1).end + 1). The report gives duration and each line's start and end. A word count is only a first estimate.
+- Estimate the length by word count first. The preview round (section 8) reports the real duration and line timings; then set voice_measured true. Run a separate measuring preview (placeholder page, DURATION = VOICE.at(-1).end + 1) only when the estimate is close to the limit or over it.
 - The script is narration, not a storyboard. A short or weak script never means weak visuals.
 - Too long, repetitive or badly ordered: condense low-priority parts, keep the mechanism, keep the meaning, change storyboard and timing together. Report: original seconds, new seconds, kept, cut.
 - A wrong or misleading claim: do not draw it as true. Report the correction.
@@ -46,10 +46,13 @@ For each important part or process answer the relevant ones: what is it, where, 
 - Style follows the subject (anatomical, technical drawing, editorial, site illustration, data). New look for every video.
 - Free licensed tools and assets that run on GitHub Actions are approved by Sajib (12-31): check each licence, give the required credit. Stock pictures, stock clips and AI pictures stay forbidden. Do not claim an asset can be generated without a tool that does it.
 - Detail must explain. No decorative complexity.
+- Main goal: 2D that FEELS like 3D. Use layered parallax, perspective and isometric drawing, volume shading (light side, core shadow, rim light), contact shadows, ambient occlusion in joints, depth-of-field blur, overlapping cutaway layers, one consistent light direction.
+- 3D is allowed for a part where it explains better and is quick (three.js, FX.d3 or a pre-made still). Keep it small: the runners have no GPU. A page with three.js must declare window.CHECKS. If it would cost much time, draw it in 2D.
+- Any open-source tool that helps may be used (licence and credit as above). Make assets with it before the render. If it needs a change to a render workflow, ask first.
 
 ## 6. Camera and views
 
-- A zoom is NOT a new viewpoint. Front, top, section or cutaway each need their own drawing; never zoom or rotate a side view and call it another view.
+- A zoom is NOT a new viewpoint. Front, top, section or cutaway each need their own drawing (or a real 3D part seen from a new angle, with its own composition id per angle); never zoom or rotate a flat side view and call it another view.
 - Moves: push-in, pull-back, pan, track, focus shift, parallax, depth slide, reveal, diagram transition. One move per shot, smooth easing, no random motion or shake.
 - Use macro close-ups and inserts where detail matters; the close-up drawing must hold more detail, not bigger pixels.
 - A new shot or new visible information every 2-5 s; a complex mechanism gets the time it needs. Camera movement alone is not new information.
@@ -72,8 +75,8 @@ For each important part or process answer the relevant ones: what is it, where, 
 6. Storyboard JSON (section 9). Run the validator. Fix every error; read every warning.
 7. Build one HTML page (define DURATION and seek(t), time everything from VOICE word times, no CSS animation or timers). Commit the skeleton with the storyboard JSON first, then scene by scene.
 8. Declare window.CHECKS for labels, flow directions and key actions (section 10).
-9. Preview (render_html preview:true). preview_times takes 9 moments: run as many previews as needed so EVERY scene is seen, plus motion strips at mechanisms. Open the pictures, fix the biggest explanation failures first.
-10. Draft render, then final render (the existing sharded 40-job path). Long render: start once, give the job_id, do not poll. Never guess render time.
+9. ONE preview round (Sajib 01-01: repeated previews waste his time). First run all free checks (validator, page script syntax). Then start several render_html preview:true jobs together, not one after another: each takes its own group of up to 9 preview_times (and its own motion_at), so all scenes and key mechanisms are seen in one wait. Edge voice is enough for these frames. Look at every sheet, list ALL faults, fix them all in one pass. No second preview. A blocking error (page does not run) is the only reason to repeat, and only the failed job.
+10. No draft render. Go straight to the final render (the existing sharded 40-job path): start once, give the job_id, do not poll. Never guess render time. If the final has a fault, report it; re-render only the bad time range if the tool's patch_video and redo allow it.
 11. analyze_media with the full 32-hex job_id and the script. Check the quality gates, deliver with the report (section 11).
 
 Speed: reuse drawn layers, cache static art, less per-frame computing. Never less explanation.
