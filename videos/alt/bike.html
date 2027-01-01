@@ -3,7 +3,7 @@
 <style>
 html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#081426;font-family:Montserrat,Inter,sans-serif}
 svg{position:absolute;left:0;top:0}
-#cap{position:absolute;left:80px;width:920px;top:1430px;text-align:center;color:#fff;font:800 56px Montserrat,sans-serif;line-height:1.25}
+#cap{position:absolute;left:80px;width:920px;top:1560px;text-align:center;color:#fff;font:800 56px Montserrat,sans-serif;line-height:1.25}
 text{font-family:Montserrat,sans-serif;font-weight:800}
 </style>
 <svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
@@ -108,7 +108,7 @@ R(en,330,560,420,500,dark,30);for(let i=0;i<11;i++){R(en,230,610+i*38,110,18,ste
 R(en,390,590,300,480,'#0a1220');R(en,376,590,16,480,steel);R(en,688,590,16,480,steel);
 E(en,'path',{d:'M120 500Q330 490 450 600L390 630Q300 570 120 590Z',fill:'#1c3556',stroke:'#aab8cc','stroke-width':6});
 E(en,'path',{d:'M960 500Q750 490 630 600L690 630Q780 570 960 590Z',fill:'#3a2a2a',stroke:'#aab8cc','stroke-width':6});
-T(en,170,470,'AIR + FUEL',34,'#7fd4ff');T(en,905,470,'EXHAUST',34,'#c9b8a8');
+T(en,215,470,'AIR + FUEL',34,'#7fd4ff');T(en,865,470,'EXHAUST',34,'#c9b8a8');
 const gas=R(en,392,600,296,70,'#3aa8ff',0,{opacity:0});
 const mixIn=P(en,'M130 548Q320 535 430 615L500 690','#7fd4ff',26,{'stroke-dasharray':'8 40',opacity:0});
 const exh=P(en,'M580 690L650 615Q760 535 950 548','#b9a99a',26,{'stroke-dasharray':'8 40',opacity:0});
@@ -122,8 +122,8 @@ const rod=P(en,'M540 760L540 1040',steel,46);C(en,540,1150,42,ball);
 const pist=E(en,'g',{});const pistBody=R(pist,394,0,292,150,steel,16,{stroke:'#222c3b','stroke-width':4});[22,42,62].forEach(y=>R(pist,394,y,292,8,'#2a3444'));C(pist,540,82,30,ball);
 const fire=E(en,'g',{opacity:0});for(let i=0;i<9;i++)C(fire,430+i*28,645+FX.rand(i)*40,34+FX.rand(i+9)*30,i%2?'#ff8a1f':'#ffd54a',{opacity:.75});
 const crankDot=C(en,540,1150,70,'none');
-label(pist,'piston',660,75,870,170,'PISTON',null,pistBody,S[4]+0.7);
-label(en,'crank',540,1150,860,1370,'CRANKSHAFT',null,crankDot,wd(4,/crank/,.4));
+label(pist,'piston',660,75,850,170,'PISTON',null,pistBody,S[4]+0.7);
+label(en,'crank',540,1150,800,1370,'CRANKSHAFT',null,crankDot,wd(4,/crank/,.4));
 
 /* 7 spark macro */
 const sp=scene('spark');
@@ -240,7 +240,7 @@ function seek(t){
     const hv=wd(6,/high|voltage/,.4), z=wd(6,/spark/,.9);
     flow(lead,t,hv,600);
     const on=t>=z&&Math.sin((t-z)*38)>-0.3;
-    bolt.setAttribute('opacity',on?1:0);glow.setAttribute('opacity',on?0.45:0);
+    bolt.setAttribute('opacity',t>=z?(on?1:0.6):0);glow.setAttribute('opacity',t>=z?(on?0.45:0.2):0);
   }
   if(name==='fly'){
     const ang=(t-a)*70;fly.setAttribute('transform',`rotate(${ang} 540 760)`);
