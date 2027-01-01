@@ -27,7 +27,8 @@
   "Speaking pace: calm normal, GuyNeural rate -6, about 0.5 s between lines, 0.3 s between main word and its explanation (12-28)",
   "DEFAULT voice from 01-01-2027 (Sajib, heard both samples): Chatterbox default voice for English; not Kokoro, not a pitch-shifted speaker",
   "End with one nice follow/subscribe line",
-  "No long silent gaps between voice lines (Sajib 01-01)"
+  "No long silent gaps between voice lines (Sajib 01-01)",
+  "DEFAULT voice from 01-01-2027 (Sajib, after A/B test): Chatterbox default voice; not Kokoro, and it replaces the older GuyNeural male-voice lines"
  ],
  "videos": [
   {
