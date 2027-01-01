@@ -1,0 +1,46 @@
+{
+ "slug": "alt-bike-test",
+ "name": "alt-bike-test",
+ "goal": "ALT 2D test short (<=60 s, 9:16): how a small Honda-type motorcycle works: battery, wires, starter motor, spark, engine, charging, drive to wheel.",
+ "repo": "control-center",
+ "status": "planning",
+ "created": "2027-01-01T07:30:39.493Z",
+ "updated": "2027-01-01T07:30:39.493Z",
+ "tasks": [
+  {
+   "id": 1,
+   "title": "Research with sources",
+   "status": "todo"
+  },
+  {
+   "id": 2,
+   "title": "Storyboard JSON + validator pass",
+   "status": "todo"
+  },
+  {
+   "id": 3,
+   "title": "Build videos/alt/bike.html and commit",
+   "status": "todo"
+  },
+  {
+   "id": 4,
+   "title": "Parallel preview round and one fix pass",
+   "status": "todo"
+  },
+  {
+   "id": 5,
+   "title": "Final render and QC, report",
+   "status": "todo"
+  }
+ ],
+ "decisions": [],
+ "next": "Agree the plan with the user, then checkpoint status active",
+ "last_sha": "1e5b7d46d75ca07224506203817cbc91232503b3",
+ "log": [],
+ "notes": [
+  "User says: ALT engine ON, main engine OFF. Test video, not everything needs explaining.",
+  "Reply in simple Bangla. No repeated previews or renders; no draft.",
+  "New session: read ALT_ENGINE.md, then the files in the plan; continue from first unfinished task."
+ ],
+ "plan": "Sajib 01-01 asked (in Bangla): make it now with ALT; main engine off; must be resumable in a new session. Follow ALT_ENGINE.md (read whole). English narration (default), Chatterbox final. Files on dev: videos/alt/bike.storyboard.json, videos/alt/bike.html. Steps: research -> storyboard + validator -> page (commit in parts) -> ONE parallel preview round -> fix once -> final 40-job render -> analyze_media."
+}
