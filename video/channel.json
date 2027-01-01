@@ -26,17 +26,7 @@
   "End with one nice follow/subscribe line; final in a professional male voice",
   "Male voice: use natural en-US-GuyNeural (edge); Chatterbox speaker man pitch-shift sounded broken (12-28)",
   "Normal speaking speed, only short gap after the main word; rate +10 felt too fast (12-28)",
-  "Speaking pace: calm normal, GuyNeural rate -6, about 0.5 s between lines, 0.3 s between main word and its explanation (12-28)",
-  "ALT TOOLS extras: PixiJS, OpenSCAD, Vega-Lite, SoX, faster-whisper, Piper (check license), Remotion (alternative to HyperFrames)",
-  "ALT TOOLS quality check: FFprobe, OpenCV, FFmpeg, PySceneDetect. Facts from: NCBI/PubMed, OpenAlex, Crossref, Wikimedia, NASA, USGS",
-  "ALT METHOD voice: Kokoro af_heart (female), chosen by Sajib 12-31; main engine voice rules unchanged",
-  "ALT METHOD render (Sajib 12-31): from the next video, render in parallel like the main engine: 40 frame chunks, 20 at once. Must be added to the alt pipeline (not built yet)",
-  "ALT METHOD (12-31): use only ALT tools; only render follows main engine (40 chunks, 20 at once). Render final directly in one go, no separate preview run",
-  "ALT METHOD: ask Sajib for his reference videos and study them before the next ALT video (they show the intended video type)",
-  "ALT METHOD purpose: Sajib's English-learning videos. Info videos in very detailed, attractive 3D that explain things, narrated in English (viral type)",
-  "ALT METHOD scripts: explain clearly and nicely in English so viewers learn the topic and English at the same time",
-  "ALT METHOD: before any ALT video read all of ALT_ENGINE.md (newer than the old ALT TOOLS lines: 3D is Blender only)",
-  "ALT METHOD (12-31): all free tools/models/textures that run on GitHub Actions are approved; do not ask again; follow licences"
+  "Speaking pace: calm normal, GuyNeural rate -6, about 0.5 s between lines, 0.3 s between main word and its explanation (12-28)"
  ],
  "videos": [
   {
