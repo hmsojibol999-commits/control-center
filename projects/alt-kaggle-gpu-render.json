@@ -5,7 +5,7 @@
  "repo": "control-center",
  "status": "active",
  "created": "2026-12-31T18:15:12.680Z",
- "updated": "2027-01-01T04:33:51.882Z",
+ "updated": "2027-01-01T04:34:01.435Z",
  "tasks": [
   {
    "id": 1,
@@ -38,9 +38,10 @@
   "01-01 Sajib said start: agent picks voice model by public human ratings (no audition needed); agent builds public repo, tests what CPU allows, gives one Kaggle command; Sajib runs the GPU part.",
   "01-01 Sajib's Kaggle flow: he gives a script; agent writes code into a public repo and gives one ready Kaggle command; after the video is done the repo code is deleted. Why: save his time, no token.",
   "01-01 turbofan short (Sajib): only tests run on GitHub; FINAL render on Kaggle GPU via one pasted command (public repo, remove code after). Why: his stated flow.",
-  "01-01 08:30 Sajib: do NOT use GitHub Actions, use Kaggle (also for tests); he is short of time. Gave one command: engine-gpu-lab branch kaggle run.sh (scene pinned f40f485 + anim.py + voice.py). Untested."
+  "01-01 08:30 Sajib: do NOT use GitHub Actions, use Kaggle (also for tests); he is short of time. Gave one command: engine-gpu-lab branch kaggle run.sh (scene pinned f40f485 + anim.py + voice.py). Untested.",
+  "01-01 10:33 Sajib: Kaggle queue too long; render final on GitHub Actions, 40 jobs, 20 at once. Replaces the 08:30 Kaggle-only decision."
  ],
- "next": "Wait for Sajib's Kaggle output (preview stills / errors / turbofan.mp4); fix from that. After the video, remove code from engine-gpu-lab.",
+ "next": "Check control-center run 53089066507 (.github/workflows/alt-turbofan.yml, branch test/alt-turbofan). On success: analyze_media + look at frames, give release link. Then remove engine-gpu-lab kaggle code.",
  "last_sha": "b14dea67c8e72039c2de418cc65c95a98996a6b4",
  "log": [
   "12-31T18:31 auto: run_command 9fe34c15: set -x; git clone --depth 1 https://github.com/inclusionAI/Ming-3.0-tts /tmp/ming && cd /tmp/ming &&",
