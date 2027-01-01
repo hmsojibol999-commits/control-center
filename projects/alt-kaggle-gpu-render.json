@@ -5,7 +5,7 @@
  "repo": "control-center",
  "status": "active",
  "created": "2026-12-31T18:15:12.680Z",
- "updated": "2027-01-01T05:49:24.515Z",
+ "updated": "2027-01-01T05:58:54.454Z",
  "tasks": [
   {
    "id": 1,
@@ -39,9 +39,10 @@
   "01-01 Sajib's Kaggle flow: he gives a script; agent writes code into a public repo and gives one ready Kaggle command; after the video is done the repo code is deleted. Why: save his time, no token.",
   "01-01 turbofan short (Sajib): only tests run on GitHub; FINAL render on Kaggle GPU via one pasted command (public repo, remove code after). Why: his stated flow.",
   "01-01 08:30 Sajib: do NOT use GitHub Actions, use Kaggle (also for tests); he is short of time. Gave one command: engine-gpu-lab branch kaggle run.sh (scene pinned f40f485 + anim.py + voice.py). Untested.",
-  "01-01 10:33 Sajib: Kaggle queue too long; render final on GitHub Actions, 40 jobs, 20 at once. Replaces the 08:30 Kaggle-only decision."
+  "01-01 10:33 Sajib: Kaggle queue too long; render final on GitHub Actions, 40 jobs, 20 at once. Replaces the 08:30 Kaggle-only decision.",
+  "01-01 11:58 Sajib asked to stop the render job; cancel requested for run 53096688050. Do not restart without his word."
  ],
- "next": "Check control-center run 53089066507 (.github/workflows/alt-turbofan.yml, branch test/alt-turbofan). On success: analyze_media + look at frames, give release link. Then remove engine-gpu-lab kaggle code.",
+ "next": "Wait for Sajib. Render run 53096688050 cancelled (voice ok; ~1.7 h per frame job at 32 samples; frames 18 failed with curl exit 22). engine-gpu-lab kaggle branch code still there.",
  "last_sha": "b14dea67c8e72039c2de418cc65c95a98996a6b4",
  "log": [
   "12-31T18:31 auto: run_command 9fe34c15: set -x; git clone --depth 1 https://github.com/inclusionAI/Ming-3.0-tts /tmp/ming && cd /tmp/ming &&",
