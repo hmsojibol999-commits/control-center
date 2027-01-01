@@ -5,7 +5,7 @@
  "repo": "control-center",
  "status": "active",
  "created": "2026-12-31T18:15:12.680Z",
- "updated": "2027-01-01T02:29:44.786Z",
+ "updated": "2027-01-01T02:32:14.624Z",
  "tasks": [
   {
    "id": 1,
@@ -37,9 +37,10 @@
   "Repo PUBLIC (Sajib 01-01): code removed after each one-time job, so no token for cloning. Use a high-quality natural English voice model on the GPU, and best-quality models generally.",
   "01-01 Sajib said start: agent picks voice model by public human ratings (no audition needed); agent builds public repo, tests what CPU allows, gives one Kaggle command; Sajib runs the GPU part.",
   "01-01 Sajib's Kaggle flow: he gives a script; agent writes code into a public repo and gives one ready Kaggle command; after the video is done the repo code is deleted. Why: save his time, no token.",
-  "01-01 turbofan short (Sajib): only tests run on GitHub; FINAL render on Kaggle GPU via one pasted command (public repo, remove code after). Why: his stated flow."
+  "01-01 turbofan short (Sajib): only tests run on GitHub; FINAL render on Kaggle GPU via one pasted command (public repo, remove code after). Why: his stated flow.",
+  "01-01 08:30 Sajib: do NOT use GitHub Actions, use Kaggle (also for tests); he is short of time. Gave one command: engine-gpu-lab branch kaggle run.sh (scene pinned f40f485 + anim.py + voice.py). Untested."
  ],
- "next": "Check job 89b4b046ad5c4fb8a4a4ec8642498903 (turbofan stills v2, branch test/alt-turbofan) for flame, orange shaft, dashed airflow, core focus; then voice + shot table; final on Kaggle.",
+ "next": "Wait for Sajib's Kaggle output (preview stills / errors / turbofan.mp4); fix from that. After the video, remove code from engine-gpu-lab.",
  "last_sha": "b14dea67c8e72039c2de418cc65c95a98996a6b4",
  "log": [
   "12-31T18:31 auto: run_command 9fe34c15: set -x; git clone --depth 1 https://github.com/inclusionAI/Ming-3.0-tts /tmp/ming && cd /tmp/ming &&",
