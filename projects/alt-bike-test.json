@@ -5,7 +5,7 @@
  "repo": "control-center",
  "status": "active",
  "created": "2027-01-01T07:30:39.493Z",
- "updated": "2027-01-01T07:44:05.954Z",
+ "updated": "2027-01-01T07:49:43.906Z",
  "tasks": [
   {
    "id": 1,
@@ -40,7 +40,8 @@
   "01-01T07:37 auto: commit ae21545 to dev: docs(alt): voice is Kokoro, not Chatterbox (Sajib); renderer support not built y",
   "01-01T07:39 auto: commit 5402c09 to dev: feat(alt): ALT-only pipeline for bike short - HyperFrames + Kokoro af_heart + 40",
   "01-01T07:41 auto: run_command e5f4a55b: cat .github/workflows/alt-render.yml videos/alt/hf/make.mjs; git diff fa45911 HEAD -- .github/workfl",
-  "01-01T07:42 auto: run_command 8247d3c4: sleep 60; echo ok"
+  "01-01T07:42 auto: run_command 8247d3c4: sleep 60; echo ok",
+  "01-01T07:49 auto: run_command 912ab225: set -e"
  ],
  "notes": [
   "User: ALT on, main engine off. Test video <= 60 s.",
