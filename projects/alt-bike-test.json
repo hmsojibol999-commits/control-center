@@ -5,7 +5,7 @@
  "repo": "control-center",
  "status": "active",
  "created": "2027-01-01T07:30:39.493Z",
- "updated": "2027-01-01T08:25:01.025Z",
+ "updated": "2027-01-01T08:31:40.499Z",
  "tasks": [
   {
    "id": 1,
@@ -66,7 +66,8 @@
   "01-01T08:23 auto: commit ee94468 to dev: feat(alt): universal ALT engine - three mandatory layers, hard detail gates that",
   "01-01T08:24 auto: run_command b2895194: python3 scripts/test_alt_storyboard.py; echo \"--- bike storyboard against new gates\"; python3 script",
   "01-01T08:24 auto: commit cf39456 to dev: test(alt): still-picture case keeps one action per process step",
-  "01-01T08:24 auto: run_command 42f3d4b8: python3 scripts/test_alt_storyboard.py | tail -n 4"
+  "01-01T08:24 auto: run_command 42f3d4b8: python3 scripts/test_alt_storyboard.py | tail -n 4",
+  "01-01T08:31 auto: commit 0c4c3ae to dev: docs(alt): no 3D in ALT (Sajib)"
  ],
  "notes": [
   "User: ALT on, main engine off. Test video <= 60 s.",
