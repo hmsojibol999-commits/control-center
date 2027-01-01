@@ -16,6 +16,10 @@ Ask nothing about camera, style, colour, scenes, effects, labels or assets: deci
 - LONG: the full important explanation, more parts and interactions, no filler. Technical limit of the renderer: 600 s, 100 voice lines of 600 characters, page 500 KB, 40 asset files. If the script needs more, say so and propose parts.
 - Default frame: 9:16, width 1080, height 1920 (pass both; the tool default is landscape), 30 fps. Other shape or fps only if he asks.
 
+## VOICE (Sajib): Kokoro, never Chatterbox
+
+Female: af_heart. The male Kokoro voice name is not recorded yet: ask him once, then write it here. render_html supports only chatterbox and edge, so Kokoro needs a separate ALT-only step (make voice + word timings, render picture, join with FFmpeg; no main engine change). NOT BUILT yet. This section overrides every other line in this file that names Chatterbox or render_html voice.
+
 ## 2. Script check and adaptation
 
 - Estimate the length by word count first. The preview round (section 8) reports the real duration and line timings; then set voice_measured true. Run a separate measuring preview (placeholder page, DURATION = VOICE.at(-1).end + 1) only when the estimate is close to the limit or over it.
