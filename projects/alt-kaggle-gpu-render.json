@@ -5,7 +5,7 @@
  "repo": "control-center",
  "status": "active",
  "created": "2026-12-31T18:15:12.680Z",
- "updated": "2027-01-01T06:08:04.611Z",
+ "updated": "2027-01-01T06:14:43.348Z",
  "tasks": [
   {
    "id": 1,
@@ -43,7 +43,7 @@
   "01-01 11:58 Sajib asked to stop the render job; cancel requested for run 53096688050. Do not restart without his word.",
   "01-01 12:04 Sajib: make the turbofan short in 2D, detail must be very good. Preview job 6ce268217d174ad38d7d892214181950 (render_html, inline HTML)."
  ],
- "next": "check_render 6ce268217d174ad38d7d892214181950; fix detail; if the HTML can't be recovered from the job, rewrite and COMMIT it; then final render 1080x1920 and analyze_media.",
+ "next": "check_render 6ce268217d174ad38d7d892214181950 once; judge detail; rewrite 2D HTML if not recoverable and COMMIT it; preview; final 1080x1920; analyze_media.",
  "last_sha": "b14dea67c8e72039c2de418cc65c95a98996a6b4",
  "log": [
   "12-31T18:31 auto: run_command 9fe34c15: set -x; git clone --depth 1 https://github.com/inclusionAI/Ming-3.0-tts /tmp/ming && cd /tmp/ming &&",
@@ -66,7 +66,8 @@
   "01-01T05:48 auto: run_command 2ae1e27a: gh api --allow-escape-sequences repos/hmsojibol999-commits/control-center/actions/jobs/164396138496/",
   "01-01T05:49 auto: commit 919d4f8 to test/alt-turbofan: ci(alt): pin torch so kokoro imports",
   "01-01T05:49 auto: run_command c470cb23: R=hmsojibol999-commits/control-center",
-  "01-01T06:06 auto: render_html job 6ce268217d174ad38d7d892214181950 (preview)"
+  "01-01T06:06 auto: render_html job 6ce268217d174ad38d7d892214181950 (preview)",
+  "01-01T06:14 01-01: preview 6ce268217d174ad38d7d892214181950 (Actions run 53098379150) still running at 'Render video' after ~8 min; frames not seen."
  ],
  "notes": [
   "Sajib: reply in simple Bangla; code quality decides 3D quality, take it seriously.",
