@@ -5,7 +5,7 @@
  "repo": "control-center",
  "status": "active",
  "created": "2027-01-01T07:30:39.493Z",
- "updated": "2027-01-01T08:49:49.239Z",
+ "updated": "2027-01-01T08:52:32.953Z",
  "tasks": [
   {
    "id": 1,
@@ -74,7 +74,8 @@
   "01-01T08:37 auto: run_command 8ba4ac49: set -e",
   "01-01T08:37 auto: commit 1d211a2 to dev: fix(alt): heart loop labels off the vessel",
   "01-01T08:37 auto: run_command 9039814b: set -e",
-  "01-01T08:49 auto: run_command a9e3a08a: set -e"
+  "01-01T08:49 auto: run_command a9e3a08a: set -e",
+  "01-01T08:52 auto: commit 219dc8d to dev: feat(alt): heart sample v2 - one continuous camera, slow-motion mitral valve wit"
  ],
  "notes": [
   "User: ALT on, main engine off. Test video <= 60 s.",
