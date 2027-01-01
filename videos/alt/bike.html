@@ -3,7 +3,7 @@
 <style>
 html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#081426;font-family:Montserrat,Inter,sans-serif}
 svg{position:absolute;left:0;top:0}
-#cap{position:absolute;left:80px;width:920px;top:1500px;text-align:center;color:#fff;font:800 56px Montserrat,sans-serif;line-height:1.25}
+#cap{position:absolute;left:80px;width:920px;top:1430px;text-align:center;color:#fff;font:800 56px Montserrat,sans-serif;line-height:1.25}
 text{font-family:Montserrat,sans-serif;font-weight:800}
 </style>
 <svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
@@ -46,7 +46,8 @@ function label(p,key,ax,ay,tx,ty,name,sub,target,at){
   R(g,x-w/2,ty-40,w,sub?112:72,'#07111f',18,{stroke:'#ffd54a','stroke-width':3,opacity:.95});
   T(g,x,ty+10,name,40,'#ffd54a');if(sub)T(g,x,ty+55,sub,30,'#fff');
   labels.push({g,at});
-  CH.push({name:key+' label on part',at:[Math.min(at+0.6,DURATION-0.05)],test:()=>{const b=target.getBBox();return ax>=b.x&&ax<=b.x+b.width&&ay>=b.y&&ay<=b.y+b.height||key+' leader misses part'}});
+  let k=0;while(k<S.length-2&&at>=S[k+1])k++;
+  CH.push({name:key+' label on part',at:[Math.min(at+0.6,S[k+1]-0.05)],test:()=>{const b=target.getBBox();return ax>=b.x&&ax<=b.x+b.width&&ay>=b.y&&ay<=b.y+b.height||key+' leader misses part'}});
 }
 function wire(p,d,w,color){P(p,d,'#02060c',w+12);P(p,d,'#3a4558',w);return P(p,d,color,w*0.45,{'stroke-dasharray':'26 34',opacity:0})}
 function flow(el,t,at,speed){el.setAttribute('opacity',t>=at?1:0);el.setAttribute('stroke-dashoffset',-(t-at)*(speed||170))}
@@ -121,7 +122,7 @@ const rod=P(en,'M540 760L540 1040',steel,46);C(en,540,1150,42,ball);
 const pist=E(en,'g',{});const pistBody=R(pist,394,0,292,150,steel,16,{stroke:'#222c3b','stroke-width':4});[22,42,62].forEach(y=>R(pist,394,y,292,8,'#2a3444'));C(pist,540,82,30,ball);
 const fire=E(en,'g',{opacity:0});for(let i=0;i<9;i++)C(fire,430+i*28,645+FX.rand(i)*40,34+FX.rand(i+9)*30,i%2?'#ff8a1f':'#ffd54a',{opacity:.75});
 const crankDot=C(en,540,1150,70,'none');
-label(en,'piston',660,720,870,820,'PISTON',null,pistBody,S[4]+0.7);
+label(pist,'piston',660,75,870,170,'PISTON',null,pistBody,S[4]+0.7);
 label(en,'crank',540,1150,860,1370,'CRANKSHAFT',null,crankDot,wd(4,/crank/,.4));
 
 /* 7 spark macro */
