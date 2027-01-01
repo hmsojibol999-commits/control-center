@@ -5,7 +5,7 @@
  "repo": "control-center",
  "status": "active",
  "created": "2026-12-31T18:15:12.680Z",
- "updated": "2027-01-01T06:37:17.464Z",
+ "updated": "2027-01-01T06:37:22.964Z",
  "tasks": [
   {
    "id": 1,
@@ -43,7 +43,7 @@
   "01-01 11:58 Sajib asked to stop the render job; cancel requested for run 53096688050. Do not restart without his word.",
   "01-01 12:04 Sajib: make the turbofan short in 2D, detail must be very good. Preview job 6ce268217d174ad38d7d892214181950 (render_html, inline HTML)."
  ],
- "next": "check_render 6ce268217d174ad38d7d892214181950 once; judge detail; rewrite 2D HTML if not recoverable and COMMIT it; preview; final 1080x1920; analyze_media.",
+ "next": "check_render 0452e8581c3c4f39830c7a67ea68049d, then analyze_media ear:basic, send video to Sajib.",
  "last_sha": "b14dea67c8e72039c2de418cc65c95a98996a6b4",
  "log": [
   "12-31T18:31 auto: run_command 9fe34c15: set -x; git clone --depth 1 https://github.com/inclusionAI/Ming-3.0-tts /tmp/ming && cd /tmp/ming &&",
@@ -89,5 +89,5 @@
   "Sajib: short replies, save tokens, don't poll/wait unless he says. 2D turbofan must be very highly detailed. Reply in simple Bangla."
  ],
  "plan": "STATUS: planning only. No code until the 3 test stills (GitHub job) are reviewed and Sajib says yes. Main engine code is never changed; follow ALT_ENGINE.md.\nWHY: GPU for better speed/quality; Sajib opens Kaggle by hand (he saw long waits otherwise; not verified). The agent never starts Kaggle itself.\nHOW: separate folder or repo with one entry script. Steps: check GPU -> install pinned Blender + tools -> fetch licensed assets (checksums) -> voice + word timing -> quick test frame with time estimate -> render chunks on both T4 (one Blender process per GPU), CPU used for encode/captions -> resume/skip finished frames -> QC contact sheet + loudness -> final.mp4 in /kaggle/working.\nLIMITS: stay within GPU memory (16 GB per T4) and session/weekly quota; choose samples/model detail by measuring.\nACCESS: private repo needs a read-only fine-grained token kept in Kaggle Secrets; never pasted in chat or code.\nOPEN: delivery method (Output tab download by default); run with tab closed via Save & Run All; Kaggle terms for video rendering not verified.",
- "report": "Turbofan short handoff (01-01 12:07). DONE: script approved; 3D stills ok (branch test/alt-turbofan); 3D render cancelled at Sajib's word. NOW 2D: render_html preview job 6ce268217d174ad38d7d892214181950 (1080x1920, 30fps, 18 voice lines, canvas cutaway), NOT checked. Final not rendered. The 2D HTML was passed inline, NOT committed to the repo."
+ "report": "2D turbofan: page committed videos/turbofan2d.html (branch test/alt-turbofan, 0ddc179). Preview ef4ea012 viewed, fan redrawn, 6 local stills shown. Final 0452e8581c3c4f39830c7a67ea68049d queued (Chatterbox, 1080x1920 30fps); not verified. Old preview 6ce26821 cancel requested."
 }
