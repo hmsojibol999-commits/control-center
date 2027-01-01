@@ -5,7 +5,7 @@
  "repo": "control-center",
  "status": "active",
  "created": "2026-12-31T18:15:12.680Z",
- "updated": "2027-01-01T02:29:39.694Z",
+ "updated": "2027-01-01T02:29:44.786Z",
  "tasks": [
   {
    "id": 1,
@@ -39,7 +39,7 @@
   "01-01 Sajib's Kaggle flow: he gives a script; agent writes code into a public repo and gives one ready Kaggle command; after the video is done the repo code is deleted. Why: save his time, no token.",
   "01-01 turbofan short (Sajib): only tests run on GitHub; FINAL render on Kaggle GPU via one pasted command (public repo, remove code after). Why: his stated flow."
  ],
- "next": "Check job 215cc91710d143929fb2d03d30fc322a stills against ALT_ENGINE.md 2+4, fix, then voice + shot table. Script: core/bypass short, add 'One turbine drives the compressor. Another turns the fan, through a shaft inside a shaft.'",
+ "next": "Check job 89b4b046ad5c4fb8a4a4ec8642498903 (turbofan stills v2, branch test/alt-turbofan) for flame, orange shaft, dashed airflow, core focus; then voice + shot table; final on Kaggle.",
  "last_sha": "b14dea67c8e72039c2de418cc65c95a98996a6b4",
  "log": [
   "12-31T18:31 auto: run_command 9fe34c15: set -x; git clone --depth 1 https://github.com/inclusionAI/Ming-3.0-tts /tmp/ming && cd /tmp/ming &&",
@@ -69,7 +69,8 @@
   "01-01 wish: first a 10 s test video on Kaggle GPU via one pasted command from a PUBLIC repo, to measure time. Fix still errors, stronger 3D using GPU, best natural English documentary voice (he picks), strong code. He asked for a short plan first; await yes.",
   "01-01 Kaggle GPU run works through voice + probe: 307 frames, 33s each, 2 workers, ~84 min. Log: samples done ~11s, frame ends ~32s (likely CPU denoise). Gave sed one-liner setting denoising_use_gpu=True; not verified.",
   "01-01: Sajib wants every time-saving trick applied BEFORE giving the command, no stop/restart. engine-gpu-lab dev bd70202: OptiX denoiser + samples 64 (not verified on GPU). ALT_ENGINE.md says voice Kokoro and never lower quality: ask/reconcile.",
-  "01-01: turbofan ALT short (9:16 ~75s) started; script approved in chat (bypass vs core, two shafts). Stills: branch test/alt-turbofan, scripts/alt_turbofan.py, job 215cc91710d143929fb2d03d30fc322a, result not checked."
+  "01-01: turbofan ALT short (9:16 ~75s) started; script approved in chat (bypass vs core, two shafts). Stills: branch test/alt-turbofan, scripts/alt_turbofan.py, job 215cc91710d143929fb2d03d30fc322a, result not checked.",
+  "Stills v1 (job 215cc917) failed self-check: solid flame blob, HP shaft hidden, airflow lines through fan, blurry core shot, faceted shells. Fixed in f40f485. Render ~6-11 min per still CPU."
  ],
  "plan": "STATUS: planning only. No code until the 3 test stills (GitHub job) are reviewed and Sajib says yes. Main engine code is never changed; follow ALT_ENGINE.md.\nWHY: GPU for better speed/quality; Sajib opens Kaggle by hand (he saw long waits otherwise; not verified). The agent never starts Kaggle itself.\nHOW: separate folder or repo with one entry script. Steps: check GPU -> install pinned Blender + tools -> fetch licensed assets (checksums) -> voice + word timing -> quick test frame with time estimate -> render chunks on both T4 (one Blender process per GPU), CPU used for encode/captions -> resume/skip finished frames -> QC contact sheet + loudness -> final.mp4 in /kaggle/working.\nLIMITS: stay within GPU memory (16 GB per T4) and session/weekly quota; choose samples/model detail by measuring.\nACCESS: private repo needs a read-only fine-grained token kept in Kaggle Secrets; never pasted in chat or code.\nOPEN: delivery method (Output tab download by default); run with tab closed via Save & Run All; Kaggle terms for video rendering not verified."
 }
