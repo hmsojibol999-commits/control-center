@@ -5,7 +5,7 @@
  "repo": "control-center",
  "status": "active",
  "created": "2027-01-01T07:30:39.493Z",
- "updated": "2027-01-01T07:38:56.122Z",
+ "updated": "2027-01-01T07:39:47.245Z",
  "tasks": [
   {
    "id": 1,
@@ -37,7 +37,8 @@
  "next": "Move bike video to ALT pipeline: HyperFrames composition + Kokoro af_heart + ALT-only push workflow (40 chunks, 20 at once). Reuse SVG drawings from videos/alt/bike.html. Ignore render_html preview jobs.",
  "last_sha": "ae21545121fd003cc7cf9005ba9d626e5481e852",
  "log": [
-  "01-01T07:37 auto: commit ae21545 to dev: docs(alt): voice is Kokoro, not Chatterbox (Sajib); renderer support not built y"
+  "01-01T07:37 auto: commit ae21545 to dev: docs(alt): voice is Kokoro, not Chatterbox (Sajib); renderer support not built y",
+  "01-01T07:39 auto: commit 5402c09 to dev: feat(alt): ALT-only pipeline for bike short - HyperFrames + Kokoro af_heart + 40"
  ],
  "notes": [
   "User: ALT on, main engine off. Test video <= 60 s.",
