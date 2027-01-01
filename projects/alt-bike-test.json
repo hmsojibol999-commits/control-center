@@ -5,7 +5,7 @@
  "repo": "control-center",
  "status": "active",
  "created": "2027-01-01T07:30:39.493Z",
- "updated": "2027-01-01T08:20:01.593Z",
+ "updated": "2027-01-01T08:20:26.609Z",
  "tasks": [
   {
    "id": 1,
@@ -31,11 +31,26 @@
    "id": 5,
    "title": "Final render and QC, report",
    "status": "done"
+  },
+  {
+   "id": 6,
+   "title": "v2: locator + stroke bar preview, then final",
+   "status": "todo"
+  },
+  {
+   "id": 7,
+   "title": "v2: starter motor exploded view + rectifier internals (research first)",
+   "status": "todo"
+  },
+  {
+   "id": 8,
+   "title": "v2: detailed art, camera moves, full-system ending",
+   "status": "todo"
   }
  ],
  "decisions": [],
- "next": "Wait for Sajib's feedback on the video; he decides about the public release link.",
- "last_sha": "c163975e6aba47c55fa2e7dfbb1d5948d21bd144",
+ "next": "Check preview of alt-preview/bike-2 (b5d9ca9) sheet.jpg for overlaps, then continue v2 tasks before the final render.",
+ "last_sha": "b5d9ca9ee0001698abe6852ce5bbda23aadf7fb0",
  "log": [
   "01-01T07:37 auto: commit ae21545 to dev: docs(alt): voice is Kokoro, not Chatterbox (Sajib); renderer support not built y",
   "01-01T07:39 auto: commit 5402c09 to dev: feat(alt): ALT-only pipeline for bike short - HyperFrames + Kokoro af_heart + 40",
