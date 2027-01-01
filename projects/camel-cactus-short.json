@@ -3,9 +3,9 @@
  "name": "camel-cactus-short",
  "goal": "~60s Bangla 1080x1920 premium 2.5D explainer: ut ki vabe cactus khay, mukher vitore ki thake. Visuals chat-e banate hobe; DocuVideo shudhu context + sound.",
  "repo": "control-center",
- "status": "planning",
+ "status": "active",
  "created": "2027-01-01T18:47:58.494Z",
- "updated": "2027-01-01T18:47:58.494Z",
+ "updated": "2027-01-01T18:48:30.539Z",
  "tasks": [
   {
    "id": 1,
@@ -39,13 +39,14 @@
   }
  ],
  "decisions": [],
- "next": "Agree the plan with the user, then checkpoint status active",
+ "next": "Voice render job check, scene 1 build in chat",
  "last_sha": "254f5dd4d3c09bc61361cf79ced4bc1d6d6dc9a3",
  "log": [],
  "notes": [
   "DocuVideo shudhu context + sound; baki sob chat-e (test, Sajib bolle soriye debe)",
   "Continue bolle onno chat-e eikhan theke kaj",
-  "Code o DocuVideo context-e rakhte hobe, chat-er file muche jay"
+  "Code o DocuVideo context-e rakhte hobe, chat-er file muche jay",
+  "User OK (2027-01-02): video ENGLISH-e, shuru. Option A dhora: MCP sudhu voice file, mux chat-e."
  ],
  "plan": "STATUS: script+storyboard user-er OK-r opekkhay. Tarpor shudhu scene 1 banao, dekhao, OK nao.\nART: layered SVG isometric 2.5D, main object 8+ parts, ek dik theke alo, soft shadow, texture, depth background, cutaway/exploded/zoom. seek(t) deterministic. Captions word highlight, safe margin. Kichu change prottek 1-2s.\nSOUND: bn-BD edge voice age banao, real timing diye sync (max 0.1s). SFX shudhu visible action-e. Music 0.15-0.25.\nQA: prottek line start+middle frame, score /10, <8 fix; draft tarpor final; durbolota bolo.\nOPEN: net chara chat-e MCP audio ana jay na. Option A: user audio file upload kore, chat-e mux. Option B: user render_html onumoti dey.\nSCRIPT:\n1 কাঁটায় ভরা ক্যাকটাস... আর উট সেটা চিবিয়ে খাচ্ছে! (hook: close-up bite)\n2 মুখ কেটে যায় না কেন? চলুন, ভেতরে ঢুকি। (camera into mouth)\n3 প্রথমে কাজ করে ঠোঁট। উপরের ঠোঁট দুই ভাগে চেরা, আলাদা আলাদা নড়ে। (lips)\n4 গালের ভেতরে সারি সারি শক্ত কোণের মতো কাঁটা কাঁটা গঠন। (cutaway)\n5 এদের নাম প্যাপিলা। (zoom, label)\n6 এগুলোর কিছু অংশে আছে কেরাটিন, যা দিয়ে আমাদের নখ তৈরি। (exploded layers)\n7 তাই কাঁটার খোঁচা থেকে গাল অনেকটাই বাঁচে। (spine deflect)\n8 উপরে শক্ত তালু, নিচে দাঁত, চোয়াল ঘুরিয়ে ঘুরিয়ে পিষে ফেলে। (grind)\n9 প্যাপিলা খাবারকে একদিকে, গলার দিকে ঠেলে দেয়। (flow)\n10 তবে ব্যথা একেবারে লাগে না, তা কিন্তু নয়। (wince)\n11 শক্ত মুখ আর একটু সহ্যশক্তি, এটাই উটের গোপন অস্ত্র! (payoff)\nSOURCES: nationalgeographic.com/animals/article/camels-cactus-mouth-papillae-animals ; mentalfloss.com/article/55790/why-inside-camels-mouth-looks-sarlacc-pit"
 }
