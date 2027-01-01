@@ -1,61 +1,121 @@
-# ALT ENGINE: read this whole file before any ALT METHOD video
+# ALT ENGINE: read this whole file before any ALT / Alternative Engine video
 
-Applies ONLY to the alternative method. Never change main engine code or rules.
-Written 2026-12-31 from Sajib's 5 reference videos (frames viewed; their audio was measured, not listened to) and our octopus test.
+Universal high-detail 2D scientific and technical explainer. Redesigned 2027-01-01 on Sajib's order; it replaces the Blender 3D rules.
+Applies ONLY to ALT. Never change main engine code, rules or workflows for ALT.
+2D is the rendering medium. It is NOT a limit on the depth of the explanation.
 
-## 1. What we make
+This file wins for ALT over: older ALT notes (handoff, project notes, Blender scripts) and these general guide lines: 'show only text that is spoken' (ALT needs labels), 'every motion gets a sound' (ALT uses sound only where it helps), best-video intake questions (ALT asks only the length).
 
-Viral-type explainer for English learners: one object, mechanism, mistake or body part, explained in rich 3D, narrated in simple clear English, 9:16, 45-90 s.
-Shape: hook in the first 2 s (problem or question on screen with the subject already moving) -> look closer / open it up -> how it works, step by step -> wrong vs right, or a surprise -> short payoff and follow line.
-Prefer objects, tools, machines, buildings, anatomy. Use a human only when the story needs one (hard to make well).
+## 1. Intake: one question
 
-## 2. What the references do (the bar)
+Input is a script. Any subject: living things, anatomy, machines, electronics, construction, physics, chemistry, space, earth, abstract ideas, unfamiliar things. Never refuse a subject because it fits no template.
+If Sajib did not give the length, ask exactly: Short or Long?
+Ask nothing about camera, style, colour, scenes, effects, labels or assets: decide. Ask one more question only for a serious ambiguity or factual conflict that makes accurate production impossible.
 
-- toenail: photo-like skin, metal clipper, cutaway showing flesh, soft blurred room, macro shots, big 2-4 word captions in white/yellow/red, green tick.
-- column rebar: real concrete and ribbed steel, building site behind, contact shadows, concrete broken open, dimension lines, arrows, standard-code card.
-- drone car: detailed parts (tyre tread, belt, coil, battery), street set, depth of field, motion blur, glass-body x-ray, air-flow lines, pinned labels, number cards, camera keeps changing.
-- skeleton: every bone separate, assembles piece by piece, current part highlighted, counter + progress bar, x-ray ghost of what is missing, studio floor and light.
-- chair helicopter: one continuous story, full neighbourhood set, rigged person, step-by-step invention, funny consequence each step.
-All five: loudness -14.1 LUFS.
+- SHORT: about 45-90 s, or his exact number. Keep the main message, mechanism and cause and effect. Never rush the voice.
+- LONG: the full important explanation, more parts and interactions, no filler. Technical limit of the renderer: 600 s, 100 voice lines of 600 characters, page 500 KB, 40 asset files. If the script needs more, say so and propose parts.
+- Default frame: 9:16, width 1080, height 1920 (pass both; the tool default is landscape), 30 fps. Other shape or fps only if he asks.
 
-## 3. Why the octopus test failed the bar
+## 2. Script check and adaptation
 
-Toy shapes (sphere, tubes), valentine-shaped hearts, flat rocks, empty gradient water, no soft shadows or depth of field, nearly the same framing for 90 s, subject small with large empty areas, organs as flat stickers, -12.7 LUFS. Cause: all 3D built by hand in Three.js. Never do this again.
+- Measure, do not guess: run render_html preview:true with the real voiceover lines, engine chatterbox, and a placeholder page (DURATION = VOICE.at(-1).end + 1). The report gives duration and each line's start and end. A word count is only a first estimate.
+- The script is narration, not a storyboard. A short or weak script never means weak visuals.
+- Too long, repetitive or badly ordered: condense low-priority parts, keep the mechanism, keep the meaning, change storyboard and timing together. Report: original seconds, new seconds, kept, cut.
+- A wrong or misleading claim: do not draw it as true. Report the correction.
+- Do not add narration claims silently; mark a proposed addition. Supporting labels and visuals from research are allowed.
 
-## 4. Hard rules (a video that breaks one is not delivered)
+## 3. Research
 
-1. 3D scene = Blender (model, material, light, animate, render). Three.js/HyperFrames/GSAP only for captions, labels and cards on top.
-2. Materials: bevelled edges, roughness variation, bump or normal detail. No single flat colour on a main object.
-3. Light: HDRI or studio set + key, fill, rim; contact shadows always.
-4. A real environment with depth behind the subject (or a designed studio with floor, shadow, backdrop light). Depth of field and motion blur.
-5. Subject fills at least 60% of frame width in most shots.
-6. New shot or clear camera move every 2-5 s; at least 2 macro close-ups.
-7. At least one cutaway, x-ray or exploded view.
-8. Every narration line has a visible action that shows exactly what it says.
-9. Real shapes: collect facts and describe real proportions before modelling. No symbols standing in for parts.
-10. Labels pinned to the 3D point with a leader line; numbers and dimensions where true; no overlap with captions or the subject.
-11. Captions: 2-5 words, large, keyword coloured, inside safe area.
-12. New look for every video. References teach technique only; never copy their layout, brand or story.
+Research every subject before drawing (web search; official, academic, engineering or standards sources). Never invent anatomy, names, measurements, positions, connections, flow directions, sequences, reactions or mechanisms. Keep a source for each claim. Uncertain = say it. Conceptual or not to scale = mark it on screen. If research is not possible, say so and do not deliver invented detail.
 
-## 5. Tools
+## 4. Choose how to explain (per subject, not one formula)
 
-- Blender on GitHub Actions: see CAPABILITIES.md section A2 (apt 4.0.2, CPU only, no GPU). Use Cycles + denoise. EEVEE on a runner: not verified.
-- Voice Kokoro af_heart. Word timing: Whisper/WhisperX. FFmpeg for mix and encode. Final audio -14 LUFS, true peak <= -1 dB. Music-led, few accent sounds.
-- ASSETS AND TOOLS, APPROVED by Sajib (12-31): use any free tool, 3D model, texture or HDRI that runs on GitHub Actions and improves detail (e.g. Poly Haven CC0; Z-Anatomy CC BY-SA 4.0 with on-screen credit). Do not ask again. Free only; check each licence allows use in his channel's videos and give required credit. Stock pictures and clips stay forbidden.
-- SCRIPT: when he gives a script, improve it further (clear simple English that teaches the topic).
-- RENDER TIME: longer is fine when it buys quality; cut it with the 40 chunks / 20 at once method.
+Usual path for a physical thing: whole -> major structure -> isolate parts -> close-up -> function -> connections -> complete process -> back to whole. This is reasoning help, not a template.
 
-## 6. Workflow
+- Body / living thing: full body, then anatomy in correct positions, one system at a time; exploded or layered view keeps a ghost of the whole as reference; then processes (blood, gas exchange, digestion, signals). Anatomy differs between species. A transparent view is an explanation device.
+- Machine: complete object, cutaway, exploded view, each part, flows (air, fluid, fuel, current, power), input -> output.
+- Construction: chronological stages for the verified method and road or structure type; site view, cross-section layers, machines working, connections, dimensions only when verified.
+- Abstract: particle, force, energy, field, graph, timeline, scale, flowchart. Never force an exploded view.
 
-1. Facts with sources.
-2. Script, then a shot table: line | shot | camera | action | overlay.
-3. Asset list; build the hero object first.
-4. Self-check 3 still frames at final quality against sections 2 and 4. Fix before animating. (Stills only, not a preview video; do not ask Sajib to review.)
-5. Time 3 frames, then compute total render time. Never guess it.
-6. Make voice and word timing ONCE; every render chunk reuses them. Fixed random seeds, bake simulations first.
-7. Final render in one go: 40 frame chunks, 20 at once. NOT BUILT for ALT yet: build and test it first.
-8. QC: 16-frame contact sheet, label/caption overlap, script words, loudness, check every rule in section 4. Report what was not verified.
+For each important part or process answer the relevant ones: what is it, where, what does it look like, connected to what, what does it do, how, what moves through it, before and after, what interacts, why it matters. The picture must answer, not only the voice.
 
-## 7. Instruction for the agent
+## 5. Art
 
-You are a 3D director, not a slide maker. Before building, say in 3 lines: the hero object, the best moment, and how this video looks different from the last. Spend effort on the hero object, light and camera first. If a shot would look like a toy or a diagram, rebuild it. Never lower quality to save time; tell Sajib the real render time instead.
+- Own drawn artwork: layered inline SVG, Canvas, HTML/CSS. Real recognisable shapes with internal detail, line weight, shading, texture, highlights, background and depth. No circle-and-tube engine, flat-silhouette anatomy, block building or blank rectangle phone.
+- Make a separate detailed drawing for each explanatory need (whole, section, exploded, part close-up, other view). One base drawing reused all video is a fail.
+- Style follows the subject (anatomical, technical drawing, editorial, site illustration, data). New look for every video.
+- Free licensed tools and assets that run on GitHub Actions are approved by Sajib (12-31): check each licence, give the required credit. Stock pictures, stock clips and AI pictures stay forbidden. Do not claim an asset can be generated without a tool that does it.
+- Detail must explain. No decorative complexity.
+
+## 6. Camera and views
+
+- A zoom is NOT a new viewpoint. Front, top, section or cutaway each need their own drawing; never zoom or rotate a side view and call it another view.
+- Moves: push-in, pull-back, pan, track, focus shift, parallax, depth slide, reveal, diagram transition. One move per shot, smooth easing, no random motion or shake.
+- Use macro close-ups and inserts where detail matters; the close-up drawing must hold more detail, not bigger pixels.
+- A new shot or new visible information every 2-5 s; a complex mechanism gets the time it needs. Camera movement alone is not new information.
+- No identical framing in two shots in a row. Labels stay readable while the camera moves.
+
+## 7. Labels and information graphics
+
+- Each introduced part: correct name, leader line ending ON the part, highlight, short function. Flows: start, direction, path, change, next, output.
+- Add when needed: numbered stage, small panel, verified dimension.
+- Colour has one meaning each (air/fuel, hot/cold, in/out, active/inactive), same through the whole video. Conventional colours are not real colours.
+- Show labels when the narration needs them, not all at once. No label pointing vaguely.
+
+## 8. Workflow (do all, in order)
+
+1. Read the whole script: subject, goal, claims.
+2. Length (section 1), measure voice (section 2).
+3. Research (section 3). video_memory get (channel rules).
+4. Choose the strategy (section 4).
+5. Coverage map: every claim -> visual evidence.
+6. Storyboard JSON (section 9). Run the validator. Fix every error; read every warning.
+7. Build one HTML page (define DURATION and seek(t), time everything from VOICE word times, no CSS animation or timers). Commit the skeleton with the storyboard JSON first, then scene by scene.
+8. Declare window.CHECKS for labels, flow directions and key actions (section 10).
+9. Preview (render_html preview:true). preview_times takes 9 moments: run as many previews as needed so EVERY scene is seen, plus motion strips at mechanisms. Open the pictures, fix the biggest explanation failures first.
+10. Draft render, then final render (the existing sharded 40-job path). Long render: start once, give the job_id, do not poll. Never guess render time.
+11. analyze_media with the full 32-hex job_id and the script. Check the quality gates, deliver with the report (section 11).
+
+Speed: reuse drawn layers, cache static art, less per-frame computing. Never less explanation.
+
+## 9. Storyboard validator (planning check, not a renderer)
+
+`python3 scripts/alt_storyboard_validate.py storyboard.json` (run with run_command on the branch that holds the file).
+
+```json
+{"mode":"short","duration":8,"voice_measured":true,
+ "script":["The heart pumps blood."],
+ "claims":[{"id":"c1","text":"The heart pumps blood","evidence":"blood enters and leaves the chambers","status":"verified","source":"URL"}],
+ "components":[{"id":"heart","important":true}],
+ "processes":[{"id":"pump","steps":["fill","push"]}],
+ "scenes":[{"id":1,"start":0,"end":8,"narration":"The heart pumps blood.","composition":"heart-section","view":"cross-section","camera":"push-in",
+   "claims":["c1"],"introduces":["heart"],"labels":["heart"],"steps":["pump:fill","pump:push"],
+   "actions":[{"type":"flow","what":"blood fills chambers","at":0.5},{"type":"move","what":"walls squeeze","at":4}]}]}
+```
+
+script = the final (adapted) narration sentences. composition = id of one drawing (one drawing has one view). Action types: reveal, flow, move, assemble, separate, build, highlight, label, compare, chart, camera. status: verified, uncertain, corrected (the last two need note).
+It checks: script and claim coverage, sources, part introduction and labels, process steps and order, camera-only scenes, repeated scenes, one drawing used as two views, timing, length. It CANNOT check truth, art quality, or whether the page really draws what the storyboard says. Those are your job on the preview frames.
+
+## 10. Page checks (window.CHECKS, existing visual gate)
+
+`window.CHECKS = [{name:'heart label on heart', at:[2.0], test:() => inside(leaderEnd, heartPath) || 'leader misses the heart'}];`
+The test is your own JS and returns true or an error text (write helpers such as inside() yourself; CHECK.pos/touch/facing are for three.js only). A failed check stops the full render. It proves only what you declare.
+
+## 11. Quality gates (a video that fails one is fixed or reported, not delivered as done)
+
+- Teaching: the real subject is explained; important parts, context, function, relations shown; the ending connects them; understandable with the sound low.
+- Detail: drawings recognisable; internals, close-ups, cutaways or layers where needed; arrows and particles mean something.
+- Camera: real view changes where useful; close-ups reveal something; no zoom-only repeats; readable on a phone.
+- Narration: every important line has a matching action at the right words; length matches the mode or number.
+- Facts: positions, directions, numbers, order correct; uncertainty shown.
+- Output: every scene viewed in frames; audio measured.
+A finished MP4 is not proof of success. Never lower quality to render faster.
+
+Report to Sajib (simple Bangla): video link; length (original and adapted); kept and cut; corrections and uncertain claims; sources; credits; validator result; what was NOT verified; any missing capability.
+
+## 12. What exists and what does not
+
+Exists: render_html (HTML/SVG/Canvas, GSAP, Chatterbox and edge voice, word timings, sound effects, music), helpers such as FX.callout, FX.arrow, FX.draw, FX.flow, FX.parallax, FX.lineChart (read list_toolbox topics api, v4, libs before writing), preview frames with motion, layout and visual scans, window.CHECKS, sharded final render, analyze_media, the validator above.
+Helper coordinates are fixed screen pixels: when the camera moves, draw labels inside the moving SVG group or compute their positions from the same camera function.
+Does NOT exist: automatic judging of art or facts; automatic drawing of a subject (you draw it); a 2D asset library for every topic.
+Not verified: a full video made under these rules.
