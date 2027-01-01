@@ -5,7 +5,7 @@
  "repo": "control-center",
  "status": "active",
  "created": "2027-01-01T07:30:39.493Z",
- "updated": "2027-01-01T08:33:10.978Z",
+ "updated": "2027-01-01T08:33:17.243Z",
  "tasks": [
   {
    "id": 1,
@@ -69,7 +69,8 @@
   "01-01T08:24 auto: run_command 42f3d4b8: python3 scripts/test_alt_storyboard.py | tail -n 4",
   "01-01T08:31 auto: commit 0c4c3ae to dev: docs(alt): no 3D in ALT (Sajib)",
   "01-01T08:33 auto: commit aed67fa to dev: feat(alt): 10 s heart sample - 2D body locator, opening cutaway with valves, cir",
-  "01-01T08:33 auto: commit fa6bb03 to dev: fix(alt): heart loop - oxygen-poor side blue, oxygen-rich side red"
+  "01-01T08:33 auto: commit fa6bb03 to dev: fix(alt): heart loop - oxygen-poor side blue, oxygen-rich side red",
+  "01-01T08:33 auto: run_command eb0a5696: sleep 75; gh run list --branch alt-preview/heart-1 --json databaseId,status,conclusion"
  ],
  "notes": [
   "User: ALT on, main engine off. Test video <= 60 s.",
