@@ -3,29 +3,29 @@
  "name": "alt-bike-test",
  "goal": "ALT 2D test short (<=60 s, 9:16): how a small Honda-type motorcycle works: battery, wires, starter motor, spark, engine, charging, drive to wheel.",
  "repo": "control-center",
- "status": "planning",
+ "status": "active",
  "created": "2027-01-01T07:30:39.493Z",
- "updated": "2027-01-01T07:30:39.493Z",
+ "updated": "2027-01-01T07:34:11.418Z",
  "tasks": [
   {
    "id": 1,
    "title": "Research with sources",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": 2,
    "title": "Storyboard JSON + validator pass",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": 3,
    "title": "Build videos/alt/bike.html and commit",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": 4,
    "title": "Parallel preview round and one fix pass",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "id": 5,
@@ -34,13 +34,14 @@
   }
  ],
  "decisions": [],
- "next": "Agree the plan with the user, then checkpoint status active",
- "last_sha": "1e5b7d46d75ca07224506203817cbc91232503b3",
+ "next": "check_render preview jobs be56a3549ab847c98d3f3c5e27200171 + ffa1405b263e4f08ad6242a1c0da797c; fix all faults once; final render_html (same 11 lines, engine chatterbox, 1080x1920, 30 fps, preview false).",
+ "last_sha": "78bc4523f74ce5c9e2b63a403574f592b4cf7eb8",
  "log": [],
  "notes": [
-  "User says: ALT engine ON, main engine OFF. Test video, not everything needs explaining.",
-  "Reply in simple Bangla. No repeated previews or renders; no draft.",
-  "New session: read ALT_ENGINE.md, then the files in the plan; continue from first unfinished task."
+  "User: ALT on, main engine off. Test video <= 60 s.",
+  "Reply simple Bangla. ONE preview round only (already started), no draft, then 40-job final.",
+  "English narration was my default choice; he did not specify."
  ],
- "plan": "Sajib 01-01 asked (in Bangla): make it now with ALT; main engine off; must be resumable in a new session. Follow ALT_ENGINE.md (read whole). English narration (default), Chatterbox final. Files on dev: videos/alt/bike.storyboard.json, videos/alt/bike.html. Steps: research -> storyboard + validator -> page (commit in parts) -> ONE parallel preview round -> fix once -> final 40-job render -> analyze_media."
+ "plan": "Sajib 01-01 asked (in Bangla): make it now with ALT; main engine off; must be resumable in a new session. Follow ALT_ENGINE.md (read whole). English narration (default), Chatterbox final. Files on dev: videos/alt/bike.storyboard.json, videos/alt/bike.html. Steps: research -> storyboard + validator -> page (commit in parts) -> ONE parallel preview round -> fix once -> final 40-job render -> analyze_media.",
+ "report": "DONE: sources; videos/alt/bike.storyboard.json (validator 0 errors); videos/alt/bike.html (dev 78bc452, JS syntax OK). RUNNING: the ONLY preview round (2 jobs, edge voice). NOT VERIFIED: any frame seen; duration; final. Voiceover lines = the 'script' list in the storyboard JSON."
 }
