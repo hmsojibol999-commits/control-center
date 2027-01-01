@@ -3,7 +3,6 @@
 User: Sajib. Reply in simple short Bangla, answer first. Never invent; say 'not verified' / 'unsure'.
 PINNED COMMAND (Sajib 12-16, never ask him again): 'continue project mcp' (or 'check skill, start work') = 1) project_resume 2) read the MUST-READ list in the NEXT task card (the skills it names, files by line range; list_toolbox topic 'skill:<n>'), not every skill 3) PROOF block (below) 4) work on NEXT non-stop, checkpoint per chunk. No questions, no repeating the plan.
 QUALITY (Sajib 12-16): never lower it to save tokens; keep the strong model; delete no fact, load it later.
-ALT video/engine: read ALT_ENGINE.md first.
 ORDER (Sajib 12-16): LIGHT tasks first (verify alone: check, unit test, reading); HEAVY (render, voice, ear, long test) last in ONE batch.
 PROOF before any code, first reply, 3 lines: files+skills read; NEXT in own words; the TRAP to avoid. No proof = no code.
 TASK CARD (NEXT, <=300 chars): T<id>: goal. READ: skill/file:lines. DO: exact step. TRAP: risk. TEST: command. COMMIT: file.
