@@ -23,11 +23,11 @@
   "Wants a better explaining script: one connected story with feeling, not dictionary lines",
   "Picture must match the spoken line exactly (feet said under blanket but drawn outside)",
   "Lingobits shorts (12-28): white professional colourful background with details; small non-annoying channel name watermark",
-  "End with one nice follow/subscribe line; final in a professional male voice",
-  "Male voice: use natural en-US-GuyNeural (edge); Chatterbox speaker man pitch-shift sounded broken (12-28)",
   "Normal speaking speed, only short gap after the main word; rate +10 felt too fast (12-28)",
   "Speaking pace: calm normal, GuyNeural rate -6, about 0.5 s between lines, 0.3 s between main word and its explanation (12-28)",
-  "DEFAULT voice from 01-01-2027 (Sajib): Kokoro female af_heart; replaces older male/Chatterbox voice lines. render_html cannot use it yet (needs engine work, Sajib's yes)"
+  "DEFAULT voice from 01-01-2027 (Sajib, heard both samples): Chatterbox default voice for English; not Kokoro, not a pitch-shifted speaker",
+  "End with one nice follow/subscribe line",
+  "No long silent gaps between voice lines (Sajib 01-01)"
  ],
  "videos": [
   {
