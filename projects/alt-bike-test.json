@@ -5,7 +5,7 @@
  "repo": "control-center",
  "status": "active",
  "created": "2027-01-01T07:30:39.493Z",
- "updated": "2027-01-01T07:34:11.418Z",
+ "updated": "2027-01-01T07:37:38.035Z",
  "tasks": [
   {
    "id": 1,
@@ -36,7 +36,9 @@
  "decisions": [],
  "next": "check_render preview jobs be56a3549ab847c98d3f3c5e27200171 + ffa1405b263e4f08ad6242a1c0da797c; fix all faults once; final render_html (same 11 lines, engine chatterbox, 1080x1920, 30 fps, preview false).",
  "last_sha": "78bc4523f74ce5c9e2b63a403574f592b4cf7eb8",
- "log": [],
+ "log": [
+  "01-01T07:37 auto: commit ae21545 to dev: docs(alt): voice is Kokoro, not Chatterbox (Sajib); renderer support not built y"
+ ],
  "notes": [
   "User: ALT on, main engine off. Test video <= 60 s.",
   "Reply simple Bangla. ONE preview round only (already started), no draft, then 40-job final.",
