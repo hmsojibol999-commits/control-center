@@ -153,7 +153,8 @@
     }
    ],
    "better": "Document style, no characters or story; check frames and overlaps; natural male voice, normal speed",
-   "next": "videos/lingobits/fix-mistake-office.html (dev, 34672d1): check preview 2 frames, then final 1080x1920 edge en-US-GuyNeural rate -6, music calm 0.2, then analyze_media."
+   "next": "Final render running (cef3a4b). When done: analyze_media full job_id, give video_url, video_memory done.",
+   "job_id": "18d9a9173a7e47e7998254e2008248ca"
   }
  ],
  "used": [
