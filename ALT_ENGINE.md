@@ -14,7 +14,7 @@ You are the researcher, illustrator, engineer and film director. A named box or 
 
 Hard gates (validator, section 9; a failure blocks the render): every important part has a locator scene before it, a close view and an inside view (or a written reason); detail views list at least 5 drawn pieces that exist in the page; every process step has its own action; at least 3 kinds of view; one drawing per 8 s; the last scene shows the whole system.
 
-Open-source tools: use what explains best (GSAP, Three.js, D3, Rough.js, Matter.js, KaTeX, Manim, Blender stills, FFmpeg, HyperFrames, Kokoro). Check each licence, give credit, add its install to the ALT workflow only. Only HyperFrames, GSAP, Kokoro and FFmpeg are wired today.
+Open-source tools: use what explains best (GSAP, D3, Rough.js, Matter.js, KaTeX, Manim, FFmpeg, HyperFrames, Kokoro). Check each licence, give credit, add its install to the ALT workflow only. Only HyperFrames, GSAP, Kokoro and FFmpeg are wired today.
 
 This file wins for ALT over: older ALT notes (handoff, project notes, Blender scripts) and these general guide lines: 'show only text that is spoken' (ALT needs labels), 'every motion gets a sound' (ALT uses sound only where it helps), best-video intake questions (ALT asks only the length).
 
@@ -63,7 +63,7 @@ For each important part or process answer the relevant ones: what is it, where, 
 - Free licensed tools and assets that run on GitHub Actions are approved by Sajib (12-31): check each licence, give the required credit. Stock pictures, stock clips and AI pictures stay forbidden. Do not claim an asset can be generated without a tool that does it.
 - Detail must explain. No decorative complexity.
 - Main goal: 2D that FEELS like 3D. Use layered parallax, perspective and isometric drawing, volume shading (light side, core shadow, rim light), contact shadows, ambient occlusion in joints, depth-of-field blur, overlapping cutaway layers, one consistent light direction.
-- 3D is allowed for a part where it explains better and is quick (three.js, FX.d3 or a pre-made still). Keep it small: the runners have no GPU. A page with three.js must declare window.CHECKS. If it would cost much time, draw it in 2D.
+- NO 3D (Sajib 01-01: it takes too long): no Three.js, Blender or 3D models. Make cutaways, exploded views and depth in 2D (SVG layers, GSAP, parallax, shading). This overrides any other 3D mention in this file.
 - Any open-source tool that helps may be used (licence and credit as above). Make assets with it before the render. If it needs a change to a render workflow, ask first.
 
 ## 6. Camera and views
