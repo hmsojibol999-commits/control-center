@@ -133,6 +133,26 @@
    ],
    "better": "Premium kinetic typography, no cartoon, few accents, end card keeps moving.",
    "improve": "Check frames and overlaps before sending; keep natural male voice and normal speed (no pitch shift)."
+  },
+  {
+   "title": "Fix the Mistake: 3 common office English errors (document style)",
+   "date": "2027-01-01",
+   "status": "making",
+   "items": [
+    {
+     "type": "grammar",
+     "value": "I agree, not I am agree"
+    },
+    {
+     "type": "grammar",
+     "value": "married to, not married with"
+    },
+    {
+     "type": "grammar",
+     "value": "advice is uncountable: some advice"
+    }
+   ],
+   "better": "Document style, no characters or story; check frames and overlaps; natural male voice, normal speed"
   }
  ],
  "used": [
