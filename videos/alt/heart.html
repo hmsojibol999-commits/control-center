@@ -62,8 +62,8 @@ const mini=E(s2,'g',{transform:'translate(468 70) scale(0.13)'});[...s1.children
 /* 3 whole loop */
 const s3=E(svg,'g',{});
 const loop=P(s3,'M470 900C250 820 250 420 540 430C830 420 830 820 610 900C830 980 830 1390 540 1380C250 1390 250 980 470 900',null,'#31456b',70);
-const half=P(s3,'M610 900C830 980 830 1390 540 1380C250 1390 250 980 470 900',null,'#d9303e',34);
-P(s3,'M470 900C250 820 250 420 540 430C830 420 830 820 610 900',null,'#2b63c9',34);
+P(s3,'M540 1380C250 1390 250 980 470 900C250 820 250 420 540 430',null,'#2b63c9',34);
+P(s3,'M540 430C830 420 830 820 610 900C830 980 830 1390 540 1380',null,'#d9303e',34);
 P(s3,'M525 340C390 330 350 450 350 560Q450 520 525 560ZM555 340C690 330 730 450 730 560Q630 520 555 560Z',lung,'#ffd9de',5);
 P(s3,HEART,muscle,'#ffd0c8',12,{transform:'translate(348 652) scale(0.355)'});
 C(s3,540,1330,62,skin,{stroke:'#cfe2ff','stroke-width':5});P(s3,'M440 1500Q450 1400 540 1400Q630 1400 640 1500Z',skin,'#cfe2ff',5);
@@ -93,7 +93,7 @@ function seek(t){
     if(!push){x=left?675:418;y=760+f*300}else if(left){x=675-85*io(f*2);y=1060-f*560}else{x=418+102*io(f*2);y=1060-f*480}
     d.setAttribute('cx',x+(n%3-1)*18);d.setAttribute('cy',y);d.setAttribute('opacity',open*(k>0.28?0.9:0))});
   state.textContent=push?'PUSH: ventricles squeeze':'FILL: blood flows down';
-  cells.forEach((c,n)=>{const f=(n/22+t*0.16)%1,p=along(loop,f);c.setAttribute('cx',p.x);c.setAttribute('cy',p.y);c.setAttribute('fill',f<0.25||f>0.75?(f<0.25?'#7db8ff':'#ff8b80'):(f<0.5?'#ff8b80':'#7db8ff'))});
+  cells.forEach((c,n)=>{const f=(n/22+t*0.16)%1,p=along(loop,f);c.setAttribute('cx',p.x);c.setAttribute('cy',p.y);c.setAttribute('fill',p.x<540?'#7db8ff':'#ff8b80')});
   FX.captions(document.getElementById('cap'),t,i,{color:'#ffd54a'});
 }
 </script>
