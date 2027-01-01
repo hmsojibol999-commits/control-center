@@ -5,7 +5,7 @@
  "repo": "control-center",
  "status": "paused",
  "created": "2027-01-01T07:30:39.493Z",
- "updated": "2027-01-01T09:24:34.517Z",
+ "updated": "2027-01-01T09:26:14.636Z",
  "tasks": [
   {
    "id": 1,
@@ -52,7 +52,7 @@
   "Sajib 01-01: improve the universal ALT engine (hard detail rules), do NOT render unless he asks. Done ee94468+cf39456.",
   "Sajib 01-01 (final): ALT engine removed entirely, use the main engine. Done f24d738 on dev, check PASS. alt-bike-test is cancelled."
  ],
- "next": "Cancelled project, do not resume. Waiting Sajib: delete ALT branches (alt-preview/*, alt-render/*, test/alt-*), ALT releases, ALT turbofan video memory?",
+ "next": "Cancelled, do not resume. ALT cleanup done 01-01: code, 9 branches, 5 releases, ALT memory lines, turbofan memory. Only test/hf-planets (HyperFrames test) left: ask Sajib.",
  "last_sha": "f24d73822153522922386131138f6dbb622c380b",
  "log": [
   "01-01T07:37 auto: commit ae21545 to dev: docs(alt): voice is Kokoro, not Chatterbox (Sajib); renderer support not built y",
