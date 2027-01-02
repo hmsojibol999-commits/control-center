@@ -24,6 +24,7 @@ import { registerAnalyzeTool } from "./analyze-tool.js";
 import { registerReleaseTool } from "./release-tool.js";
 import { registerEditTool } from "./edit-tool.js";
 import { registerGatewayTools } from "./gateway-tools.js";
+import { CONTEXT_RULES, lockTools, registerContextTool } from "./context-tool.js";
 
 export { ImageStore };
 
@@ -214,7 +215,9 @@ async function readAsset(env: Env, apiUrl: string): Promise<Uint8Array> {
 function buildServer(controlEnv: Env, origin: string): McpServer {
   // `env` = where the video work runs (VIDEO_REPO). Repo, dev, project and account tools, the project log and the skills use controlEnv.
   const env = videoRepo(controlEnv);
-  const server = new McpServer({ name: "docuvideo-remote", version: "1.6.0" }, { instructions: INSTRUCTIONS });
+  const server = new McpServer({ name: "docuvideo-remote", version: "1.6.0" }, { instructions: `${CONTEXT_RULES} ${INSTRUCTIONS}` });
+  lockTools(server, controlEnv);
+  registerContextTool(server, controlEnv);
 
   server.registerTool("make_video", {
     description:
