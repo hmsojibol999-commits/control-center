@@ -986,3 +986,24 @@ KEPT FROM OLDER NOTES (moved here 2027-01-02; all topics)
 - Always show synced subtitles and name labels with pointer lines; keep them clear of each other, the title and the bottom app area.
 - Context first: show the whole thing and where the part sits, zoom in, then show how it connects back.
 - Keep one main object on screen with camera push in/out and few hard cuts. Add only the sounds a scene needs.
+
+
+---
+
+LINGOBITS FORMAT (channel "LingoBits Official": English learning + facts; approved by owner 2027-01-02. Where it differs from anything above, follow this.)
+
+LENGTH: as long as the topic needs to be explained well, never padded. Guide: simple fact 40–60 s; a process 60–90 s; complex topic up to 3 min (YouTube Shorts limit, vertical or square). This replaces "30–60 seconds". In longer videos add a new question or surprise along the way. Over 1 min, use only own-made or clearly free sound (claimed music can block the Short).
+
+STRUCTURE:
+1. HOOK (0–3 s): straight into a surprise, no greeting.
+2. BRAND: small corner "LingoBits" logo; no separate intro.
+3. STORY: simple English (A2–B1), spoken word highlighted in subtitles, new words in yellow.
+4. WORD BITS (about 8 s): 3 words from the video with Bangla meanings.
+5. SAY IT (about 6 s): one useful line spoken slowly; viewer repeats.
+6. ENDING (about 3 s): one question inviting a comment.
+
+CONSISTENCY: same voice, colours, subtitle style, Word Bits card and end sound in every video.
+
+PACE: 130–140 words per minute for learners (replaces 145–165); "Say it" line slower.
+
+ASSUMPTION: viewers are Bangla speakers.
