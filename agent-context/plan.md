@@ -9,3 +9,5 @@ What makes it work (from 24 frames + Whisper transcript):
 - Exaggeration and a comedy ending (nail becomes a sword, ninja).
 Next: agree art method, then ONE still frame for approval. Topic not decided.
 Still test done (2027-01-02): code SVG frame = anatomy correct, clean illustration. AI image (MCP make_image) = richer texture but wrong anatomy. Waiting for owner's choice. Tools locked again.
+
+2027-01-02: Owner chose option 1 (code SVG) over AI image, after showing the SVG still ("A TINY SPIKE"). Next: improve detailing of this still for approval.
