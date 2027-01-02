@@ -5,7 +5,7 @@
  "repo": "control-center",
  "status": "active",
  "created": "2027-01-01T18:47:58.494Z",
- "updated": "2027-01-02T03:31:08.301Z",
+ "updated": "2027-01-02T03:31:19.084Z",
  "tasks": [
   {
    "id": 1,
@@ -43,7 +43,8 @@
  "last_sha": "254f5dd4d3c09bc61361cf79ced4bc1d6d6dc9a3",
  "log": [
   "01-01T18:48 auto: render_html job 054c46bbabea4e069a49e2ba8c914856",
-  "01-02T03:31 auto: commit df12f14 to dev: Context-only mode: hide all tools behind one switch, add context tool (save/load"
+  "01-02T03:31 auto: commit df12f14 to dev: Context-only mode: hide all tools behind one switch, add context tool (save/load",
+  "01-02T03:31 auto: commit 0e65638 to dev: Import context-only server in worker"
  ],
  "notes": [
   "DocuVideo shudhu context + sound; baki sob chat-e (test, Sajib bolle soriye debe)",
