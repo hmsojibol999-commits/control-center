@@ -11,3 +11,4 @@ Next: agree art method, then ONE still frame for approval. Topic not decided.
 Still test done (2027-01-02): code SVG frame = anatomy correct, clean illustration. AI image (MCP make_image) = richer texture but wrong anatomy. Waiting for owner's choice. Tools locked again.
 
 2027-01-02: Owner chose option 1 (code SVG) over AI image, after showing the SVG still ("A TINY SPIKE"). Next: improve detailing of this still for approval.
+GENERAL STYLE (any topic, not only nails; nail stills are only a test, exact match to reference not needed): code SVG 2.5D; one hero object stays on screen; camera push in/out, few hard cuts; every line shown as an action; cutaway/magnified inset when useful; soft blurred background, one light direction, texture; 2-4 word captions above the bottom app area (yellow key, red danger, blue term); reuse the same drawn parts across scenes for consistency.
