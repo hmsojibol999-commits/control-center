@@ -5,7 +5,7 @@
  "repo": "control-center",
  "status": "active",
  "created": "2027-01-01T18:47:58.494Z",
- "updated": "2027-01-02T03:37:09.411Z",
+ "updated": "2027-01-02T03:40:06.900Z",
  "tasks": [
   {
    "id": 1,
@@ -47,7 +47,8 @@
   "01-02T03:31 auto: commit 0e65638 to dev: Import context-only server in worker",
   "01-02T03:32 auto: commit 05871aa to dev: Budget test: room for the context tool",
   "01-02T03:36 auto: commit 529adce to dev: Soft lock instead of hiding tools: context unlock/lock, unlimited context with a",
-  "01-02T03:37 auto: run_command 59fe91ca: npm ci --ignore-scripts --no-audit --no-fund >/dev/null 2>&1"
+  "01-02T03:37 auto: run_command 59fe91ca: npm ci --ignore-scripts --no-audit --no-fund >/dev/null 2>&1",
+  "01-02T03:40 auto: ship dev -> main 1e88cad"
  ],
  "notes": [
   "DocuVideo shudhu context + sound; baki sob chat-e (test, Sajib bolle soriye debe)",
