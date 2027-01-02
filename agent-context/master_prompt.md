@@ -1007,3 +1007,11 @@ CONSISTENCY: same voice, colours, subtitle style, Word Bits card and end sound i
 PACE: 130–140 words per minute for learners (replaces 145–165); "Say it" line slower.
 
 ASSUMPTION: viewers are Bangla speakers.
+
+
+---
+
+OPENING RULES (from owner 2027-01-02; apply to EVERY video, any topic)
+1. Show the whole thing first (e.g. the full hand), then zoom into the part being explained. Never open on a huge cropped part.
+2. In the first seconds, say and show what the viewer will learn: LingoBits = English practice + a fact.
+These are examples of weak points: check every video for similar ones (missing context, unclear purpose) before delivery.
