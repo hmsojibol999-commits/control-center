@@ -5,7 +5,7 @@
  "repo": "control-center",
  "status": "active",
  "created": "2027-01-01T18:47:58.494Z",
- "updated": "2027-01-02T03:32:14.135Z",
+ "updated": "2027-01-02T03:36:57.605Z",
  "tasks": [
   {
    "id": 1,
@@ -45,7 +45,8 @@
   "01-01T18:48 auto: render_html job 054c46bbabea4e069a49e2ba8c914856",
   "01-02T03:31 auto: commit df12f14 to dev: Context-only mode: hide all tools behind one switch, add context tool (save/load",
   "01-02T03:31 auto: commit 0e65638 to dev: Import context-only server in worker",
-  "01-02T03:32 auto: commit 05871aa to dev: Budget test: room for the context tool"
+  "01-02T03:32 auto: commit 05871aa to dev: Budget test: room for the context tool",
+  "01-02T03:36 auto: commit 529adce to dev: Soft lock instead of hiding tools: context unlock/lock, unlimited context with a"
  ],
  "notes": [
   "DocuVideo shudhu context + sound; baki sob chat-e (test, Sajib bolle soriye debe)",
