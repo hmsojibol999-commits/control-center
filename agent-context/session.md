@@ -1,0 +1,1 @@
+- 2027-01-02: Owner compared Kokoro af_heart, Pocket TTS, Supertonic 3 and chose Kokoro af_heart for videos made in the chat sandbox.
