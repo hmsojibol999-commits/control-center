@@ -1,0 +1,10 @@
+# Video style plan (discussion stage, no video yet)
+Reference from owner: "Stop Cutting Your Toenails Round" (43.7s, 720x1280, 3D). Goal: 2.5D that explains as clearly and looks as rich.
+What makes it work (from 24 frames + Whisper transcript):
+- One hero object stays on screen; camera pushes in and out, few hard cuts.
+- Every line is shown as an action (tool cuts, spike grows, skin swells).
+- Cutaway opens the skin; macro view shows fibers and white blood cells.
+- Soft blurred background; one light direction; realistic texture.
+- Big captions, 2-4 words, colour by meaning (yellow key, red danger, blue term).
+- Exaggeration and a comedy ending (nail becomes a sword, ninja).
+Next: agree art method, then ONE still frame for approval. Topic not decided.
