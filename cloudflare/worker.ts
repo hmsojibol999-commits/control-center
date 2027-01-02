@@ -24,6 +24,7 @@ import { registerAnalyzeTool } from "./analyze-tool.js";
 import { registerReleaseTool } from "./release-tool.js";
 import { registerEditTool } from "./edit-tool.js";
 import { registerGatewayTools } from "./gateway-tools.js";
+import { CONTEXT_ONLY, buildContextServer } from "./context-tool.js";
 
 export { ImageStore };
 
