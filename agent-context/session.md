@@ -9,3 +9,5 @@ Before full render: show word list + a sample and wait for approval.
 DONE EARLIER: finger-wrinkle Short in English, Hindi, Bangla delivered (owner said done).
 Owner likes: whole thing first then zoom, say what viewer will learn at start, lively camera, no boring static screens. Owner writes Banglish; reply in Banglish.
 plan.md was removed at owner's request.
+
+UPDATE 2027-01-02: Owner: cartoon style is OK if the action is clearly understood; wants unique actions. Draft made in chat sandbox (PIL + ffmpeg): action_words_draft.mp4, 21.7 s, 1080x1920, silent. PEEL, SQUEEZE, POUR, TEAR + recap. Kokoro not installed there, no internet. Next: wait for owner feedback (voice, more actions, quiz). Script /home/claude/v/a.py is temporary, may be lost.
