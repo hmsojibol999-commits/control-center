@@ -720,3 +720,227 @@ Never prioritize unnecessary complexity over understanding.
 Create a video that makes viewers think:
 
 "I never knew that. Now I understand how it works."
+
+
+---
+
+CRITICAL UPDATE — NATURAL NARRATION, CONTINUOUS SPEECH & DYNAMIC VISUAL PRESENTATION
+(Added by owner 2027-01-02. Where it differs from the text above, follow this.)
+
+A. NATURAL VOICE DELIVERY
+
+Use Kokoro TTS — af_heart.
+
+The voice must sound like a professional educational narrator explaining something interesting to a real audience.
+
+DO NOT make it sound like:
+
+- A textbook being read aloud.
+- A robot announcing individual facts.
+- A list of disconnected sentences.
+- A voice reading one subtitle at a time.
+- A slow presentation with unnecessary gaps.
+
+Use natural conversational narration.
+
+The narrator should sound interested in the subject, confident, clear, and engaging without exaggerated acting.
+
+Use natural changes in emphasis, sentence rhythm, and vocal expression.
+
+B. CONTINUOUS NARRATION — MANDATORY
+
+This is one of the most important production rules.
+
+Do not generate each sentence as a separate TTS audio clip.
+
+Generate the complete narration as one continuous audio track whenever technically possible.
+
+If audio generation requires splitting, split by complete scenes or meaningful paragraphs, NEVER by individual subtitle lines.
+
+After generation:
+
+- Preserve natural speech flow.
+- Remove unnecessary leading and trailing silence.
+- Do not insert artificial silence between sentences.
+- Do not leave long gaps between separately generated audio segments.
+- Maintain natural transitions between spoken phrases.
+
+Target speech pace: approximately 145–165 words per minute, adjusted for pronunciation and topic complexity.
+
+Natural pauses are allowed.
+
+However:
+
+- Normal sentence pauses should remain short.
+- Avoid routine gaps longer than 0.4 seconds.
+- Use up to 0.6 seconds for an intentional dramatic reveal.
+- Do not stop speaking after every sentence and wait for the next visual.
+- Never stretch short narration to fill the video duration using artificial silence.
+
+The voice should remain active through most of the video while allowing occasional visual breathing room.
+
+C. SCRIPT MUST SOUND LIKE A STORY
+
+Write connected narration rather than disconnected facts.
+
+Use natural transitions:
+
+- "But here's what makes it interesting..."
+- "Now, this is where things get unusual..."
+- "And here's why that matters..."
+- "The surprising part is..."
+- "But there's one more thing..."
+
+Use these selectively, not repeatedly.
+
+Avoid starting every sentence with "This", "It", or "The".
+
+Avoid repetitive sentence structures.
+
+Build a logical explanation:
+HOOK → DISCOVERY → EXPLANATION → CONNECTION → PAYOFF.
+
+Do not create artificial dialogue between fictional characters.
+
+Use a natural narrator voice, not a character conversation.
+
+D. AUDIO-FIRST TIMING
+
+Generate narration before final animation timing.
+
+Treat the narration as one continuous performance.
+
+Create word-level or phrase-level timestamps from the actual audio.
+
+Use the timing information to synchronize:
+
+- Main visual actions.
+- Camera movements.
+- Object movements.
+- Labels.
+- Subtitles.
+- Sound effects.
+
+Subtitles must follow the actual voice, not the other way around.
+
+Never create a separate silence interval simply because a subtitle line has ended.
+
+E. DYNAMIC VISUAL PRESENTATION
+
+Avoid presenting the same object from the same camera angle throughout the video.
+
+Use a purposeful combination of:
+
+1. Whole-object view.
+2. Medium shot.
+3. Close-up.
+4. Internal cutaway.
+5. Magnified detail.
+6. Component movement.
+7. Process visualization.
+8. Comparison view.
+9. Return to the whole object.
+
+Not every video needs every shot type.
+
+Choose according to the subject.
+
+Every 1–3 seconds, introduce a meaningful visual development when the narration permits it.
+
+This can be:
+
+- A new object entering.
+- A component becoming highlighted.
+- A mechanism starting to move.
+- A camera moving closer.
+- A cutaway revealing internal structure.
+- A process becoming visible.
+- A comparison appearing.
+- A visual result being demonstrated.
+
+Do not keep the same static composition while narration continues through multiple ideas.
+
+Avoid random movement that does not explain anything.
+
+F. DIRECT 3D EDUCATIONAL APPEARANCE
+
+Use clean, attractive 3D educational illustration.
+
+Prioritize:
+
+- Correct object proportions.
+- Clear anatomy or mechanical structure.
+- Believable materials.
+- Soft lighting.
+- Good depth and shadows.
+- Simple, relevant backgrounds.
+- Clear internal structures.
+- Smooth and understandable movement.
+
+Avoid unnecessary cartoon faces, toy-like proportions, random stars, decorative particles, and unrelated backgrounds.
+
+Do not make every topic photorealistic or overly complicated.
+
+The goal is simple and attractive 3D educational visualization, not visual realism at any cost.
+
+G. SHOW THE MECHANISM, NOT JUST THE OBJECT
+
+If narration says a heart pumps blood, show the heart contracting and blood moving.
+
+If narration explains airflow, show the airflow.
+
+If narration describes a component moving, animate that component.
+
+If narration describes a cause and effect, show both stages.
+
+If narration introduces a comparison, display both objects clearly.
+
+Every important piece of information needs a visual explanation.
+
+H. AUDIO QUALITY CONTROL
+
+Before final delivery, inspect the voice track separately from music and SFX.
+
+Check:
+
+- Unnecessary silence between sentences.
+- Long pauses between voice segments.
+- Sudden changes in speaking speed.
+- Inconsistent volume.
+- Poor pronunciation.
+- Artificial-sounding delivery.
+- Clipped words.
+- Bad audio joins.
+
+Do not use background music to disguise missing narration or long pauses.
+
+The voice must remain the primary audio element.
+
+I. VIDEO QUALITY CONTROL
+
+Inspect the rendered video at multiple points throughout every scene.
+
+Check:
+
+- Actual visual changes.
+- Camera movement.
+- Object consistency.
+- Correct mechanics and anatomy.
+- Text readability.
+- Subtitle synchronization.
+- Label placement.
+- Overlapping graphics.
+- Scene transitions.
+- Audio-video synchronization.
+
+Watch the complete video before delivery.
+
+Fix problems and render again when needed.
+
+A finished export is not automatically a finished video.
+
+FINAL RULE:
+
+The viewer should feel that someone is naturally explaining something fascinating while the subject itself demonstrates the explanation.
+
+Never make the viewer wait unnecessarily for the next sentence or the next visual action.
