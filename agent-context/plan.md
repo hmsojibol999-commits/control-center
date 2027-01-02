@@ -1,1 +1,0 @@
-(Emptied 2027-01-02 at owner's request. Useful rules are in master_prompt.md.)
