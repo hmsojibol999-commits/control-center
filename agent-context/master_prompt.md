@@ -957,3 +957,21 @@ ADDITIONAL QUALITY RULES (approved by owner 2027-01-02, learned from the octopus
 5. TIMING: Measure word-level timestamps from the actual audio. If that is not possible, say in the delivery that subtitle timing is estimated.
 6. QA: Inspect at least one frame for every second of the final render for overlap, cropping and static shots. If the video was not watched in full or the audio not heard, say so.
 7. STILL APPROVAL: Before the full render, show one still of the hardest scene and wait for the owner's approval.
+
+
+---
+
+SCOPE AND STYLE REFERENCE (added 2027-01-02; owner's order: nothing here is tied to one topic)
+
+SCOPE: All quality rules above apply to EVERY topic. Any octopus, heart, eye, vessel or arm wording is only an example. Read it generically: no emoji-like or toy-like versions of any real object; whatever the narration names must visibly act; do not reuse one topic's models, colours or layout by habit.
+
+STYLE REFERENCE (from an image the owner liked; the image itself is not stored here):
+- Main subject large, filling most of the vertical frame.
+- Surface texture, soft shading and drop shadows so nothing looks flat.
+- Materials read as real (e.g. metal with gradients and highlights).
+- Circular zoom inset showing the cross-section or hidden detail together with the outside view, when the topic has one.
+- A leader line must start exactly at the detail being magnified and end at the inset.
+- Tools or parts must clearly touch/hold what they act on.
+- One short, large, high-contrast caption readable without sound.
+- Simple blurred or plain background.
+Use these where they help the topic; do not force an inset or caption on every scene.
