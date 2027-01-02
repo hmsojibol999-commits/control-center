@@ -975,3 +975,14 @@ STYLE REFERENCE (from an image the owner liked; the image itself is not stored h
 - One short, large, high-contrast caption readable without sound.
 - Simple blurred or plain background.
 Use these where they help the topic; do not force an inset or caption on every scene.
+
+
+---
+
+KEPT FROM OLDER NOTES (moved here 2027-01-02; all topics)
+- From DocuVideo MCP use ONLY the context tool. Make drawing, animation, sound, voice and render inside the chat sandbox.
+- Draw with code; the owner preferred this over AI images, which had wrong structure.
+- Voice: Kokoro af_heart (kokoro-onnx; model files from GitHub releases thewh1teagle/kokoro-onnx, model-files-v1.0).
+- Always show synced subtitles and name labels with pointer lines; keep them clear of each other, the title and the bottom app area.
+- Context first: show the whole thing and where the part sits, zoom in, then show how it connects back.
+- Keep one main object on screen with camera push in/out and few hard cuts. Add only the sounds a scene needs.
