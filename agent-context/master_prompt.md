@@ -944,3 +944,16 @@ FINAL RULE:
 The viewer should feel that someone is naturally explaining something fascinating while the subject itself demonstrates the explanation.
 
 Never make the viewer wait unnecessarily for the next sentence or the next visual action.
+
+
+---
+
+ADDITIONAL QUALITY RULES (approved by owner 2027-01-02, learned from the octopus video)
+
+1. FACT CHECK: Before writing the script, check every claim against reliable sources. If research is not available, say so in the delivery.
+2. REFERENCE FIRST: Before modelling, study real anatomy/structure pictures or diagrams. No emoji-like hearts, toy eyes or bead-string vessels.
+3. LINE–VISUAL TABLE: For every phrase, write what new thing appears on screen. No near-identical picture for more than 3 seconds.
+4. SAID = SHOWN: Every part or action named in the narration must be visibly doing it (e.g. "around the body" means blood visibly reaching the arms). Comparisons must be understandable without the voice.
+5. TIMING: Measure word-level timestamps from the actual audio. If that is not possible, say in the delivery that subtitle timing is estimated.
+6. QA: Inspect at least one frame for every second of the final render for overlap, cropping and static shots. If the video was not watched in full or the audio not heard, say so.
+7. STILL APPROVAL: Before the full render, show one still of the hardest scene and wait for the owner's approval.
